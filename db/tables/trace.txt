@@ -67,6 +67,10 @@ ptrfield D9:C2B0 ptr16 bank=99 stride=2 count=64
 # 99:F046: 30 words, records of words, read at 8D:A0D5
 unit D9:F046-D9:F082
 ptrfield D9:F048 ptr16 bank=99 stride=2 count=24
+# 8D:BCC3: 99 words, values of an enemy by its kind, read at 80:B511, 80:FAD9 and 84:C2D3
+unit CD:BCC3-CD:BD89
+ptrfield CD:BCC5 ptr16 bank=8D stride=2 count=73
+ptrfield CD:BD59 ptr16 bank=8D stride=2 count=24
 # 86:959C: 1104 addresses, scene data of each map, by $047E + $0480 (86:9010); the next table starts behind it
 unit C6:959C-C6:A28C
 ptrfield C6:959C ptr24 stride=3 count=8
@@ -113,6 +117,23 @@ ptrfield C6:A2C5 ptr24 stride=3 count=10
 ptrfield C6:A2E6 ptr24 stride=3 count=35
 ptrfield C6:A352 ptr24 stride=3 count=72
 ptrfield C6:A42D ptr24 stride=3 count=72
+# DA:0002: 256 words, a row of the world map each: list of pieces, read at 8D:8565
+unit DA:0000-DA:0202
+ptrfield DA:004A ptr16 bank=DA stride=2 count=1
+ptrfield DA:0072 ptr16 bank=DA stride=2 count=1
+ptrfield DA:0084 ptr16 bank=DA stride=2 count=1
+ptrfield DA:0096 ptr16 bank=DA stride=2 count=1
+ptrfield DA:009A ptr16 bank=DA stride=2 count=7
+ptrfield DA:00B0 ptr16 bank=DA stride=2 count=6
+ptrfield DA:00C2 ptr16 bank=DA stride=2 count=12
+ptrfield DA:00E2 ptr16 bank=DA stride=2 count=1
+ptrfield DA:00E6 ptr16 bank=DA stride=2 count=2
+ptrfield DA:0100 ptr16 bank=DA stride=2 count=1
+ptrfield DA:010A ptr16 bank=DA stride=2 count=2
+ptrfield DA:011C ptr16 bank=DA stride=2 count=1
+ptrfield DA:0120 ptr16 bank=DA stride=2 count=1
+ptrfield DA:012C ptr16 bank=DA stride=2 count=18
+ptrfield DA:0158 ptr16 bank=DA stride=2 count=2
 # lists of exits, and lists from which event flags choose one (8D:8911)
 unit C1:88AC-C1:8CC1
 unit C1:8CC1-C1:8D2E

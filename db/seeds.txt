@@ -486,6 +486,9 @@ ptrimm C7:B39F bank=87
 ptrimm C7:B3B0 bank=87
 ptrimm C7:B3C1 bank=87
 ptrimm C7:B3D2 bank=87
+# the tables of COP $4F at C7:98DA-C7:9942: number of lines and address of the words, up to a 0
+ptrfield C7:9950 ptr16 bank=87 stride=3 count=3
+ptrfield C7:995F ptr16 bank=87 stride=3 count=3
 
 # Texts of the menus in bank 92, passed in Y to 87:CD0E and 87:CD38, and the staff roll
 ptrimm C7:8242 bank=92

@@ -31,6 +31,7 @@ WORDS = [
     (0x92D2BB, "names by number, read at 85:8D5A and 85:97CE"),
     (0x99C2AE, "records of five words, read at 86:8C7E"),
     (0x99F046, "records of words, read at 8D:A0D5"),
+    (0x8DBCC3, "values of an enemy by its kind, read at 80:B511, 80:FAD9 and 84:C2D3"),
 ]
 # run address, number of entries, what it is
 LONGS = [
@@ -80,6 +81,16 @@ def exits():
     return done, sorted(set(at))
 
 
+def pieces_of_rows():
+    """The words from DA:0002 on, one for each of the 256 rows of the world map: 0, or the address of a list (8D:855D).
+    -> (start, number, [good])"""
+    base = actors.off(0xDA0000)
+    v = [R[base + 2 + 2 * i] | R[base + 3 + 2 * i] << 8 for i in range(256)]
+    if min(x for x in v if x) != 2 + 2 * len(v):
+        raise SystemExit("tables: the lists behind DA:0002 do not start where the table ends")
+    return base + 2, len(v), [x != 0 for x in v]
+
+
 def lines():
     out = ["# Written by `python tools/game/tables.py --write`. Do not edit; the docstring of the tool says how long a table is."]
     seen = []
@@ -105,6 +116,12 @@ def lines():
         out.append("unit %s-%s" % (name(o), name(o + 3 * n)))
         for at, k in runs(o, 3, good):
             out.append("ptrfield %s ptr24 stride=3 count=%d" % (name(at), k))
+    o, n, good = pieces_of_rows()
+    seen.append((0xDA0002, n, sum(good), "lists of pieces for each row of the world map"))
+    out.append("# DA:0002: %d words, a row of the world map each: list of pieces, read at 8D:8565" % n)
+    out.append("unit DA:0000-%s" % name(o + 2 * n))
+    for at, k in runs(o, 2, good):
+        out.append("ptrfield %s ptr16 bank=DA stride=2 count=%d" % (name(at), k))
     pieces, at = exits()
     seen.append((0x810000 | pieces[0][0] & 0xFFFF, len(pieces), len(at), "lists of exits and choices by flags"))
     out.append("# lists of exits, and lists from which event flags choose one (8D:8911)")
