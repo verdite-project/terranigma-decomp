@@ -103,9 +103,9 @@ C5:DC77 head Uses the hardware multiplier.
 C5:DDE3 head Takes the defence of the enemy target from damage: (level + 11) * defence / 12, against a spell (level + 11)
 C5:DDE3 head * luck / 12. If nothing is left: minimumBase / 32 + 1. In: 16-bit A and index, DB = $8D, X = attacker,
 C5:DDE3 head damage. Out: damage, X = Monster record of the target. Keeps Y; clobbers A, $12-$15.
-C5:DED2 head Varies damage by frameCounter: bit 3 clear: not; else by an eighth (bit 2 set) or a sixteenth of it, at
-C5:DED2 head least 1, which is added, or taken away when bit 8 is set (at least 1 stays). In: 16-bit A, D = 0. Clobbers
-C5:DED2 head A, $12.
+C5:DED2 head Varies damage by frameCounter: bit 3 clear: not; else by a quarter (bit 2 set) or an eighth of it, at least
+C5:DED2 head 1, which is added, or taken away when bit 8 is set (at least 1 stays). The ROL doubles the damage before the
+C5:DED2 head three shifts; with ROR for the 32-bit number it would be half as much. In: 16-bit A, D = 0. Clobbers A, $12.
 C5:DF27 head Attack of the enemy X = attacker: (level + 7) * power of its attack / 8. In: 16-bit A and index, DB = $8D.
 C5:DF27 head Out: damage, minimumBase = its level, ailmentRow from the attack, Y = record + 5 * number of the attack;
 C5:DF27 head carry clear. Clobbers A.
@@ -396,9 +396,9 @@ CD:DC96 head Out: carry set = there is no spell. In: 16-bit A and index. Keeps X
 CD:DCAA head Takes the spell at spellMenuPlace (or the first one there is) as activeSpell, chosenItem and itemNumber,
 CD:DCAA head chosenItemCount = its number, and loads its pictures. A spell that is not allowed here is shown grey. In:
 CD:DCAA head 16-bit A and index. Keeps X; clobbers A, Y.
-CD:DCFE head Script of the player's record for spell 7: raises the arms, stays untouchable. Remembers the facing in
-CD:DCFE head castFacing. 16-bit A and index, X = player; so all of these.
-CD:DD21 head Lowers the arms.
+CD:DCFE head Script of the player's record for spell 7: puts the weapon upright in front, stays untouchable. Remembers
+CD:DCFE head the facing in castFacing. 16-bit A and index, X = player; so all of these.
+CD:DD21 head Takes the weapon down again.
 CD:DD34 head Pose for spells with a screen of their own that harm: the player goes to the middle of the screen;
 CD:DD34 head castFromX, castFromY = place before.
 CD:DD8D head Goes back from there.
@@ -416,8 +416,8 @@ CD:DFCB head A missile to the left or right: from the player 80 pixels ahead and
 CD:DFCB head It harms by the attack box as a weapon does; attackKind 1 has the values of the spell.
 CD:E03F head A missile up or down.
 CD:E0B3 head A missile that met a wall: bursts.
-CD:E0CF head Pyro ring: the screen of the spell with a wall of fire that rises, and pillars of flame. The damage is done
-CD:E0CF head by Hits_TestSpell while the spell is on.
+CD:E0CF head Pyro ring: a screen of its own: a starry sky, a sun that rises, and flames that fall. The damage is done by
+CD:E0CF head Hits_TestSpell while the spell is on.
 CD:E311 head COLDATA for the flash at the end of the spell.
 CD:E318 head Actor that starts a part every few frames by Spell2_PartList, then again from the beginning.
 CD:E37F head Frames until the next part and place of this one; $FF = from the beginning.
@@ -425,7 +425,7 @@ CD:E391 head Places on the spell's layer, x and y.
 CD:E3A1 head One part: two animations, the second above the layer.
 CD:E3D1 head Ice ring: one missile that leaves sparks at its sides, two on each side in turn, until it meets a wall or
 CD:E3D1 head leaves the screen.
-CD:E6B6 head Snow ring: a storm on both layers, faster in five steps, 480 frames in all.
+CD:E6B6 head Snow ring: a storm of ice needles on both layers, faster in five steps, 480 frames in all.
 CD:E8A0 head Zap ring: AIL_SHIELD for 900 frames.
 CD:E8EC head The shield that a blow of the weapon throws (from C4:942A): a missile in the player's direction, on which
 CD:E8EC head AF_MISSILE and AF_COLLIDES are set, but not AF_HIDDEN. 16-bit A and index, X = actor.
@@ -441,26 +441,28 @@ CD:EC3D head Places of it on the screen for the three pictures.
 CD:EC43 head The same, y.
 CD:EC49 head Geo ring: the picture shakes for 180 frames; enemies on the ground are stopped for 480 frames.
 CD:ECCB head Offsets of the shake in turns of four; the last two are never used.
-CD:ECD7 head Sky ring: light from a window that opens from the middle over the whole screen and closes after 240 frames.
+CD:ECD7 head Sky ring: glowing ground in a round window that opens at the player over the whole screen and closes after
+CD:ECD7 head 240 frames, with a beam of light above it.
 CD:EE46 head Ray ring: one missile that flies through walls and hits on all levels, until it leaves the screen.
-CD:EFAF head Elec ring: gathers sparks to a ball at the middle, which bursts, with a window that grows in 24 steps.
+CD:EFAF head Elec ring: balls of light fly from all sides to the player, then a window of light grows from there in 24
+CD:EFAF head steps, with rings that burst in it.
 CD:F107 head Next step of the window. 16-bit A and index. Keeps X; clobbers A.
 CD:F11B head Size of the window for the 24 steps.
-CD:F133 head Actor of the ball: a spark every 2 frames flies to the middle from one of 32 directions; after effectStep 1
-CD:F133 head the ball is seen, and at step $18 six bursts, one after another.
+CD:F133 head Actor of the balls: every 2 frames one flies to the middle from one of 32 directions; after effectStep 1 the
+CD:F133 head actor itself is seen there, and at step $18 come six bursts, one after another.
 CD:F251 head Place, attributes and velocity number for each of the 32 directions.
 CD:F351 head Order of the directions.
 CD:F371 head Frames and place of the bursts; the list of six is there twice, $FF ends it.
 CD:F38B head Places of the bursts, x and y from the middle.
 CD:F3A3 head Task that plays colour animation $54 until effectStep reaches $19, then takes fixedColors down to 0. X =
 CD:F3A3 head task.
-CD:F3FD head Grass pin: gives all life back.
-CD:F52E head Wind pin: ends all lasting ailments.
-CD:F7A9 head Bone pin: out of the dungeon, to the map, place and facing kept in returnMap2, returnX2, returnY2,
-CD:F7A9 head returnFacing2.
-CD:FA07 head Horn pin: AIL_SPELL14 for 600 frames.
+CD:F3FD head Grass pin: a tree in changing colours; gives all life back.
+CD:F52E head Wind pin: a flock of red birds over a green ground; ends all lasting ailments.
+CD:F7A9 head Bone pin: two hands, a star and a white screen; out of the dungeon, to the map, place and facing kept in
+CD:F7A9 head returnMap2, returnX2, returnY2, returnFacing2.
+CD:FA07 head Horn pin: two dragons with a white ball between them, from which rays fly; AIL_SPELL14 for 600 frames.
 CD:FD6C head Order of the rays: index in Spell14_RayAnims.
 CD:FD7C head Animation of a ray, by which it also takes its velocity.
-CD:FD9C head Water pin: the player cannot be hit for 660 frames.
+CD:FD9C head Water pin: a pool and two knights with crossed swords; the player cannot be hit for 660 frames.
 CD:FF3C head Pose of the player for the bulbs. 16-bit A and index, X = player.
 CD:FF46 head The longer one for the large bulb.

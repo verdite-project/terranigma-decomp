@@ -3,7 +3,7 @@
 # Monster: record in the table Monster_Records, address in ActorHooks::statRecord. The first attack begins at $0F: attack n is at
 # $0F + 5 * n, so code with Y = record + 5 * n reads it with the fields of attack 0. Attack 0 is the touch; its other fields hold the defence and the luck.
 struct Monster size=$14
-  $00 2 resists          # bits 15-11: elements; bits 2n, 2n+1: degree for bit 11 + n .. (0 none, 1 half, 2 and 3 a quarter)
+  $00 2 resists          # bits 15-11: elements; bits 2n, 2n+1: degree for bit 15 - n (0 none, 1 half, 2 and 3 a quarter)
   $02 2 typeResists      # the same for the attack types
   $04 2 weaknesses       # the same: 0 as usual, 1 half more, 2 and 3 double
   $06 2 typeWeaknesses

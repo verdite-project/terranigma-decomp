@@ -1,0 +1,4 @@
+# Trace lines of the battle module. Format: docs/database.md of the toolkit.
+
+# Nothing reads the end of bank $CD: zeros with single bits set, as at the end of other banks.
+filler CD:FF64-CE:0000

@@ -15,7 +15,7 @@
 7E:0667 2 spellPower           note=of the spell being cast, from Spell_Rows
 7E:0669 2 spellElements
 7E:066B 1 spellLuck            note=copy of playerLuck2; nothing reads it
-7E:066E 2 playerAttackTypes    note=way of the blow, set by the attack scripts of bank $84: bit 15 thrust, 14 .. 11 the others; bit 10 is set too
+7E:066E 2 playerAttackTypes    note=way of the blow, set by the attack scripts of bank $84: bit 15 rapid, 14 in a jump, 13 in a running jump, 12 running; bit 10 is set too. 0 = a single blow
 7E:0670 $20 ailmentTimers      note=one word for each bit of playerAilments, highest first
 7E:0690 3 experience           note=BCD, 6 digits
 7E:0698 2 lifeBonus            note=sum of the bonus rows of weapon and armour
@@ -24,7 +24,7 @@
 7E:069E 2 baseLuck
 7E:06A0 2 baseStrength
 7E:06A2 2 baseDefense
-7E:07EF 2 weaponsHealAllowed   note=not 0: weapons $81 and $9C give life back
+7E:07EF 2 weaponsHealAllowed   note=not 0: weapons $81 and $9C give life back. A script of map 282 sets it (D3:E1EA), one of map 129 clears it (D0:87E7)
 # --- life
 7E:04CE 2 pendingLife          note=life still to be given, one point a frame
 7E:04FC 2 lastElements         note=element word of the last attack

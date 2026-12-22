@@ -11,8 +11,8 @@ AIL_FROZEN             $0100 Ailment
 AIL_IMMOBILE           $0080 Ailment
 AIL_ASLEEP             $0040 Ailment   # button A shortens it
 AIL_BURNT              $0020 Ailment
-AIL_SHIELD             $0010 Ailment   # no harm: spell 5 is at work
-AIL_SPELL14            $0008 Ailment   # no harm: spell 14 is at work
+AIL_SHIELD             $0010 Ailment   # spell 5 is at work: a blow of the weapon throws Spell5_ShieldScript
+AIL_SPELL14            $0008 Ailment   # spell 14 is at work; only Spell_IsUseless tests it
 AIL_ANY_LASTING        $FE00 Ailment   # those that show an icon
 AILMENT_ROW_CRITICAL   $0068 AilmentRow
 # degree of a resistance or weakness
