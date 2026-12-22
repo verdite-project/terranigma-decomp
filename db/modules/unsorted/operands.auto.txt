@@ -180,9 +180,6 @@ D0:FB62 .loword(Player_PushDown)  # ptrimm, trace.txt:2166
 D0:FB7B .loword(Player_PushUp)  # ptrimm, trace.txt:2167
 D0:FB94 .loword(Player_PushLeft)  # ptrimm, trace.txt:2168
 D0:FBAA .loword(Player_PushRight)  # ptrimm, trace.txt:2169
-D1:875E .loword(sub_D18773)  # ptrimm, trace.txt:2170
-D1:8798 .loword(sub_D187AD)  # ptrimm, trace.txt:2171
-D1:87D2 .loword(sub_D187E7)  # ptrimm, trace.txt:2172
 D2:E352 .loword(Shop_Records)  # ptrimm, seeds.txt:406
 D2:E40D .loword(Carried_HoldStart)  # ptrimm, trace.txt:2173
 D2:E53F .loword(sub_D2E874)  # ptrimm, trace.txt:2174

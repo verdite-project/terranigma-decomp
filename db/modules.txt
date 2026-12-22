@@ -159,17 +159,34 @@ CF:B7FE-D0:0000  enemy  enemy/scripts_cf_b7fe.s  run=8F
 D0:0000-D0:8000  unsorted  unsorted/bank_d0_lo.s
 D0:8000-D1:0000  unsorted  unsorted/bank_d0_hi.s  run=90
 D1:0000-D1:8000  data  data/bank_d1_lo.s
-D1:8000-D2:0000  unsorted  unsorted/bank_d1_hi.s  run=91
+D1:8000-D1:8742  norfest  norfest/forest.s  run=91
+D1:8742-D1:87F0  norfest  norfest/beasts.s  run=91
+D1:87F0-D1:9133  norfest  norfest/storkolm.s  run=91
+D1:9133-D1:9DC9  sylvain_castle  sylvain_castle/rooms.s  run=91
+D1:9DC9-D1:A268  sylvain_castle  sylvain_castle/ghost.s  run=91
+D1:A268-D1:A6EB  sylvain_castle  sylvain_castle/acid.s  run=91
+D1:A6EB-D1:AD99  sylvain_castle  sylvain_castle/towers.s  run=91
+D1:AD99-D1:B29C  sylvain_castle  sylvain_castle/jewels.s  run=91
+D1:B29C-D1:B870  sylvain_castle  sylvain_castle/columbus.s  run=91
+D1:B870-D1:C0EA  great_lakes  great_lakes/caves.s  run=91
+D1:C0EA-D1:C4D8  berugas_lab  berugas_lab/first_floor.s  run=91
+D1:C4D8-D1:C8F5  berugas_lab  berugas_lab/lift.s  run=91
+D1:C8F5-D1:D0B1  berugas_lab  berugas_lab/beruga.s  run=91
+D1:D0B1-D1:D84F  berugas_lab  berugas_lab/computer.s  run=91
+D1:D84F-D1:DDC2  norfest  norfest/storkolm_later.s  run=91
+D1:DDC2-D1:E1FE  rebirth  rebirth/cradle.s  run=91
+D1:E1FE-D1:F7DF  rebirth  rebirth/two_elles.s  run=91
+D1:F7DF-D2:0000  rebirth  rebirth/hero_arms.s  run=91
 D2:0000-D2:8000  data  data/bank_d2_lo.s
 D2:8000-D2:BE51  text  text/menus.s  run=92
 D2:BE51-D2:C407  unsorted  unsorted/bank_d2_hi.s  run=92
 D2:C407-D2:E2F3  text  text/words.s  run=92
 D2:E2F3-D3:0000  unsorted  unsorted/bank_d2_end.s  run=92
 D3:0000-D3:8000  data  data/bank_d3_lo.s
-D3:8000-D3:8491  louran  louran/streets.s  run=93
-D3:8491-D3:888D  louran  louran/inn_and_houses.s  run=93
-D3:888D-D3:8C66  louran  louran/turbo.s  run=93
-D3:8C66-D3:989C  louran  louran/meilin.s  run=93
+D3:8000-D3:8491  louran_night  louran_night/streets.s  run=93
+D3:8491-D3:888D  louran_night  louran_night/inn_and_houses.s  run=93
+D3:888D-D3:8C66  louran_night  louran_night/turbo.s  run=93
+D3:8C66-D3:989C  louran_night  louran_night/meilin.s  run=93
 D3:989C-D3:A1B5  mermaid_tower  mermaid_tower/tower.s  run=93
 D3:A1B5-D3:A83A  neotokio  neotokio/transceiver.s  run=93
 D3:A83A-D3:B2F1  neotokio  neotokio/sewer.s  run=93

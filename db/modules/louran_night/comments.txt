@@ -1,8 +1,8 @@
 # <address> head|pre|eol <text>
 D3:8003 head Task of the outdoor maps that does nothing.
 D3:8003 head Maps $1A4 Louran, $1A5 W Side, $1A6 Square, $1A7 E Side, $1A8 N Side, $1A9 Cemetery.
-D3:8028 head Barrel (docs/story/louran.md). Lies still until it is on the screen and the hero comes within $20 pixels of its row; then it rolls
-D3:8028 head along the row towards him until a wall breaks it.
+D3:8028 head Barrel (docs/story/louran_night.md). Lies still until it is on the screen and the hero comes within $20 pixels of its row; then it
+D3:8028 head rolls along the row towards him until a wall breaks it.
 D3:8028 head Maps $1AE, $1B3 Meilin's, $1C5 (3).
 D3:8077 head The same for a column: rolls up or down towards the hero.
 D3:8077 head Maps $1B6 (4), $1C5 (3).
@@ -12,7 +12,7 @@ D3:81C6 head Map $1C7: sets $001 when the hero comes to the middle of the room.
 D3:81C6 head Map $1C7.
 D3:81DE head Room $1CD: Yomi warns that some of the dead are coming; the door is closed, down pressed there brings another warning. When the hero
 D3:81DE head stands in the hiding place $001 lets them in; after them Yomi's remark opens the door.
-D3:81DE head Map $1CD. Tests FLAG_LOURAN_DONE ($152).
+D3:81DE head Map $1CD. Tests FLAG_MIRAGE_LIFTED ($152).
 D3:824D head First of the two dead who come into room $1CD: walks in, talks, sets $002, leaves, clears $001.
 D3:824D head Map $1CD.
 D3:82A0 head Second of them: walks in, waits for $002, leaves.
@@ -40,20 +40,20 @@ D3:8BE0 head Map $1D0. Tests FLAG_MEILIN_LEFT_LOURAN ($133), FLAG_TURBO_AT_MEILI
 D3:8BE0 head ($147).
 D3:8C6B head The figure as which Meilin appears in $1D0, until she speaks to the dog ($002): a palette fade and a flicker, then it is gone; $003.
 D3:8C6B head Map $1D0. Tests FLAG_MEILIN_LEFT_LOURAN ($133).
-D3:8CA8 head Task: fades one row of sprite colours to the table at Louran_MeilinWhitePalette in $3C frames, then ends.
-D3:8CC3 head Task: fades the same row from Louran_MeilinWhitePalette to the colours of Meilin.
+D3:8CA8 head Task: fades one row of sprite colours to the table at LouranNight_MeilinWhitePalette in $3C frames, then ends.
+D3:8CC3 head Task: fades the same row from LouranNight_MeilinWhitePalette to the colours of Meilin.
 D3:8D03 head Meilin's scene in $1D0, starts with FLAG_TURBO_AT_MEILIN ($147): calls the dog, takes her own shape, scolds the hero for waking her
 D3:8D03 head from the dream of the town; it grows light, the voice of Meihou speaks to her; she runs away. FLAG_MEILIN_LEFT_LOURAN ($133) makes
 D3:8D03 head Louran a ruin; $0FF.
 D3:8D03 head Map $1D0. Tests FLAG_MEILIN_LEFT_LOURAN ($133), FLAG_TURBO_AT_MEILIN ($147). Sets FLAG_MEILIN_LEFT_LOURAN ($133), $0FF.
-D3:90F1 head Meihou on the north side between FLAG_MEILIN_LEFT_LOURAN ($133) and FLAG_LOURAN_DONE ($152): speaks as soon as the hero has control,
-D3:90F1 head sets FLAG_LOURAN_DONE ($152), clears $0FF, sends him to the square.
-D3:90F1 head Map $1A8 N Side. Tests FLAG_LOURAN_DONE ($152), FLAG_MEILIN_LEFT_LOURAN ($133). Sets FLAG_LOURAN_DONE ($152). Clears $0FF. Goes to
-D3:90F1 head map $1A6.
-D3:928A head The traveller Hedyn on map $1AF, until FLAG_LOURAN_DONE ($152): first talk, FLAG_HEDYN_MET ($1B5).
-D3:928A head Map $1AF. Tests FLAG_LOURAN_DONE ($152), FLAG_HEDYN_MET ($1B5). Sets FLAG_HEDYN_MET ($1B5).
-D3:9373 head Hedyn in the house of the mage, after FLAG_HEDYN_MET ($1B5) and until FLAG_LOURAN_DONE ($152).
-D3:9373 head Map $1C2 Mage's. Tests FLAG_LOURAN_DONE ($152), FLAG_HEDYN_MET ($1B5).
+D3:90F1 head Meihou on the north side between FLAG_MEILIN_LEFT_LOURAN ($133) and FLAG_MIRAGE_LIFTED ($152): speaks as soon as the hero has
+D3:90F1 head control, sets FLAG_MIRAGE_LIFTED ($152), clears $0FF, sends him to the square.
+D3:90F1 head Map $1A8 N Side. Tests FLAG_MIRAGE_LIFTED ($152), FLAG_MEILIN_LEFT_LOURAN ($133). Sets FLAG_MIRAGE_LIFTED ($152). Clears $0FF. Goes
+D3:90F1 head to map $1A6.
+D3:928A head The traveller Hedyn on map $1AF, until FLAG_MIRAGE_LIFTED ($152): first talk, FLAG_HEDYN_MET ($1B5).
+D3:928A head Map $1AF. Tests FLAG_MIRAGE_LIFTED ($152), FLAG_HEDYN_MET ($1B5). Sets FLAG_HEDYN_MET ($1B5).
+D3:9373 head Hedyn in the house of the mage, after FLAG_HEDYN_MET ($1B5) and until FLAG_MIRAGE_LIFTED ($152).
+D3:9373 head Map $1C2 Mage's. Tests FLAG_MIRAGE_LIFTED ($152), FLAG_HEDYN_MET ($1B5).
 D3:9455 head The bed in the house of the mage. The hero comes back out of it: nothing. Steps into it: life full, the sleep of D6:C678, and the
 D3:9455 head map again beside the bed.
 D3:9455 head Map $1C2 Mage's. Goes to map $1C2.
@@ -61,8 +61,8 @@ D3:9487 head A diary in the house of the mage.
 D3:9487 head Map $1C2 Mage's.
 D3:9550 head A book there: the history of the town.
 D3:9550 head Map $1C2 Mage's.
-D3:96DD head Hedyn in the ruin after FLAG_LOURAN_DONE ($152), once; FLAG_HEDYN_AFTER_LOURAN ($1A2).
-D3:96DD head Map $1A4 Louran. Tests FLAG_HEDYN_AFTER_LOURAN ($1A2), FLAG_LOURAN_DONE ($152). Sets FLAG_HEDYN_AFTER_LOURAN ($1A2).
+D3:96DD head Hedyn in the ruin after FLAG_MIRAGE_LIFTED ($152), once; FLAG_HEDYN_AFTER_LOURAN ($1A2).
+D3:96DD head Map $1A4 Louran. Tests FLAG_HEDYN_AFTER_LOURAN ($1A2), FLAG_MIRAGE_LIFTED ($152). Sets FLAG_HEDYN_AFTER_LOURAN ($1A2).
 D3:9878 head Three barrels at the east end of the west side. When the hero carries the scarf they roll away to the left while the map appears,
 D3:9878 head unless he comes in at that end; without the scarf they are not there.
 D3:9878 head Map $1A5 W Side (3).

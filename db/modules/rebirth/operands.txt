@@ -1,0 +1,21 @@
+# Operand expressions. Format: docs/database.md of the toolkit.
+# <address of the instruction> <expression>
+D1:DDE0 AF_HIDDEN
+D1:DE9F AF_HIDDEN
+D1:DEB4 .loword(~AF_HIDDEN)
+D1:E0E9 .loword(~AF_HIDDEN)
+D1:E212 AF_HIDDEN
+D1:E218 PS_FALLING
+D1:E800 .loword(~AF2_TURNED)
+D1:EDCF .loword(~AF_HIDDEN)
+D1:EE1B AF_HIDDEN
+D1:EE32 .loword(~AF_HIDDEN)
+D1:F0E4 AF_HIDDEN
+D1:F106 .loword(~AF_HIDDEN)
+D1:F10C PS_FALLING
+D1:F1C0 AF2_SORT_FIRST
+D1:F7F4 .loword(~AF_HIDDEN)
+D1:F83D AF_HIDDEN
+D1:F848 .loword(~AF_HIDDEN)
+D1:F853 AF_HIDDEN
+D1:FA8C .loword(~AF_HIDDEN)

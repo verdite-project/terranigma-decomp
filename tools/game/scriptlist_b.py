@@ -76,42 +76,56 @@ def entries(texts):
                 break
         else:
             continue
-        o, found, title, seen, todo = (bank << 16 | v) + 2, [], "", set(), []
-        todo.append((o, ""))
+        found, title, seen = {}, "", set()
+        todo = [((bank << 16 | v) + 2, ())]
         while todo:
             o, cond = todo.pop()
-            while o not in seen:
-                seen.add(o)
-                k = R[o]
+            while (o, cond) not in seen:
+                seen.add((o, cond))
+                k, entry, size = R[o], None, 0
                 if k == 0xFF:
                     title = title or short(texts.get(0xC00000 + o + 1, []), 40)
                     break
                 if k == 0xFC:
-                    o += 1
-                    continue
-                if k == 0xFE:
-                    found.append((i, "helper", None, None, R[o + 1], w24(o + 2), 0, 0, cond, 0))
-                    o += 5
+                    size = 1
+                elif k in (0xFE, 0xFB):
+                    size, entry = 5, ("helper" if k == 0xFE else "task", None, None, R[o + 1], w24(o + 2), 0, 0)
                 elif k == 0xFD:
-                    found.append((i, "helper", R[o + 1], R[o + 2], R[o + 3], w24(o + 4), 0, 0, cond, 0))
-                    o += 7
-                elif k == 0xFB:
-                    found.append((i, "task", None, None, R[o + 1], w24(o + 2), 0, 0, cond, 0))
-                    o += 5
+                    size, entry = 7, ("helper", R[o + 1], R[o + 2], R[o + 3], w24(o + 4), 0, 0)
                 elif k == 0xF0:
-                    o += 7
+                    size = 7
                 elif k == 0xFA:
                     words, q = flag_list(o + 1)
-                    todo.append((o & 0x3F0000 | w16(q), cond + "+(" + words + ")"))
-                    cond += "-(" + words + ")"
-                    o = q + 2
+                    todo.append((o & 0x3F0000 | w16(q), cond + ((words, "+"),)))
+                    cond += ((words, "-"),)
+                    size = q + 2 - o
                 else:
                     more = R[o + 3] & 0xC0 == 0xC0
-                    found.append((i, "actor", R[o + 1], R[o + 2], R[o + 3], w24(o + 4), w24(o + 7), k, cond,
-                                  w24(o + 10) if more else 0))
-                    o += 16 if more else 10
-        out += [Entry(f[0], title, *f[1:]) for f in found]
+                    size = 16 if more else 10
+                    entry = ("actor", R[o + 1], R[o + 2], R[o + 3], w24(o + 4), w24(o + 7), k)
+                if entry:
+                    found.setdefault(o, (entry, w24(o + 10) if k < 0xF0 and more else 0, set()))[2].add(cond)
+                o += size
+        for entry, breaks, conds in found.values():
+            out.append(Entry(i, title, *entry, joined(conds), breaks))
     return out
+
+
+def joined(conds):
+    """The ways to an entry as text; a condition that both its sides lead to the entry is none."""
+    again = True
+    while again:
+        again = False
+        for c in sorted(conds):
+            for n, (words, sign) in enumerate(c):
+                other = c[:n] + ((words, "-" if sign == "+" else "+"),) + c[n + 1:]
+                if other in conds:
+                    conds = conds - {c, other} | {c[:n] + c[n + 1:]}
+                    again = True
+                    break
+            if again:
+                break
+    return " or ".join("".join("%s(%s)" % (sign, words) for words, sign in c) for c in sorted(conds))
 
 
 def flag_list(o):

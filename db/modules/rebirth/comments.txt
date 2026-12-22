@@ -1,0 +1,37 @@
+# <address> head|pre|eol <text>
+D1:DDC7 head House $1F9 between $186 and FLAG_BABY_CARRIED_OFF ($183): the hero is a baby in the bed; life full, his own sprite is hidden. He
+D1:DDC7 head cries and wakes Elle ($001). Carried off at $003.
+D1:DDC7 head Map $1F9. Tests FLAG_BABY_CARRIED_OFF ($183), $186.
+D1:DE4F head Elle of the surface in the same scene: comes to the bed, tells how she found the baby, goes out for food ($002). Back after $004 she
+D1:DE4F head finds the bed empty; FLAG_BABY_CARRIED_OFF ($183), map $203. After FLAG_HERO_ARMS_TAKEN ($185) she waits at home.
+D1:DE4F head Map $1F9. Tests FLAG_HERO_ARMS_TAKEN ($185), FLAG_BABY_CARRIED_OFF ($183), $186. Sets FLAG_BABY_CARRIED_OFF ($183). Goes to map
+D1:DE4F head $203.
+D1:E0D6 head Elle of Crysta in the same scene, after $002: a voice orders her to kill the baby. She takes it instead ($003) and leaves with it
+D1:E0D6 head ($004).
+D1:E0D6 head Map $1F9. Tests FLAG_BABY_CARRIED_OFF ($183), $186.
+D1:E203 head Elle of Crysta on map $203 until FLAG_CRYSTA_ELLE_GONE ($184): the voice orders her again. At $001 the other Elle stops her, at $005
+D1:E203 head the baby glows, at $006 the grown hero stands there. Talked to she tells the truth. When Yomi wants to kill the hero ($009) she
+D1:E203 head flies at Yomi, and both vanish in a light ($00A); FLAG_CRYSTA_ELLE_GONE ($184).
+D1:E203 head Map $203. Tests FLAG_CRYSTA_ELLE_GONE ($184), FLAG_HERO_ARMS_TAKEN ($185). Sets FLAG_CRYSTA_ELLE_GONE ($184). Clears $0FE.
+D1:E7B6 head Elle of the surface on map $203 until FLAG_HERO_ARMS_TAKEN ($185): comes at $001 and stops the other. After FLAG_CRYSTA_ELLE_GONE
+D1:E7B6 head ($184) she asks what she is to the hero; both answers lead to the tale of the hero's arms, and she shows the box ($00B).
+D1:E7B6 head Map $203. Tests FLAG_HERO_ARMS_TAKEN ($185), FLAG_CRYSTA_ELLE_GONE ($184).
+D1:EDC4 head Yomi of the box on map $203 until FLAG_CRYSTA_ELLE_GONE ($184): comes at $002 and wants both killed. At $008 Yomi shakes the ground,
+D1:EDC4 head so that the hero cannot move ($009), and vanishes with Elle ($00A).
+D1:EDC4 head Map $203. Tests FLAG_CRYSTA_ELLE_GONE ($184).
+D1:F05F head The baby on map $203 until FLAG_CRYSTA_ELLE_GONE ($184). At $003 the picture grows bright, the voices of plants, birds, animals and
+D1:F05F head people call the hero, sparkles gather (Rebirth_BabyGrowsUpSparkle), and the grown hero takes the baby's place. $005 to $007 lead the
+D1:F05F head others.
+D1:F05F head Map $203. Tests FLAG_CRYSTA_ELLE_GONE ($184).
+D1:F709 head House $1F6 after FLAG_BABY_CARRIED_OFF ($183): puts the open door into the map.
+D1:F709 head Map $1F6. Tests FLAG_BABY_CARRIED_OFF ($183).
+D1:F728 head Actor script: the light in which Elle and Yomi vanish. The window opens as a circle while the backdrop colour grows bright; after
+D1:F728 head $00A her last words, and it closes. $00A clear ends it.
+D1:F7E4 head The box with the hero's arms on map $203, between FLAG_CRYSTA_ELLE_GONE ($184) and FLAG_HERO_ARMS_TAKEN ($185), in a circle of
+D1:F7E4 head light. After $00B a touch opens it: the Yomi of the surface comes out ($00C) and speaks, the hero gets weapon $9C and armor $BC;
+D1:F7E4 head FLAG_HERO_ARMS_TAKEN ($185), $40A, $0FE.
+D1:F7E4 head Map $203. Tests FLAG_HERO_ARMS_TAKEN ($185), FLAG_CRYSTA_ELLE_GONE ($184). Sets FLAG_HERO_ARMS_TAKEN ($185), $40A, $0FE. Gives item
+D1:F7E4 head $9C, $BC.
+D1:FA81 head The Yomi of the surface: comes out of the box at $00C and stays until FLAG_HERO_ARMS_TAKEN ($185).
+D1:FA81 head Map $203. Tests FLAG_HERO_ARMS_TAKEN ($185).
+D1:F198 head The white colours between baby and hero.
