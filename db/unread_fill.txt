@@ -1,0 +1,17 @@
+# Fill runs a padded shifted build may take room from only with the emulator's evidence
+# (tools/dis/unreadfill.py; docs/relocation.md, "How to run the proof").
+#
+# Each run is 32 or more bytes of one $00/$FF value inside a movable ROM area that ends an object
+# (a label or a typed/codec range starts at `end`). `unread`: no byte of start..end-1 was executed
+# or read while the comparison runs played the original ROM, so `--shift pad=N` / `data=N` may take
+# bytes out of it; `read`: it may not. Runs that end a file or are followed by code are not listed
+# (always allowed), but a run at the end of a bank is, unless it is right behind code or typed data.
+#
+# Made by `python tools/dis/unreadfill.py --write --cdl build/emu/coverage/merged.cdl` from the
+# emulator's code/data log of the original ROM (flags per ROM address, no ROM bytes); the OR of the
+# three cdl_base_*.bin logs of a full selection run gives the same file. Addresses, end exclusive.
+#
+# start   end      state
+C0:FF7F C0:FFB0  unread
+D7:FF77 D8:0000  unread
+E3:CE60 E4:0000  unread

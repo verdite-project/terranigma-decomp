@@ -2,9 +2,11 @@
 # Change the seeds (db/seeds.txt, trace.txt in this directory) and re-run the tracer.
 # code <range> <A width> <index width> <tier>   tier 1 = reached from a vector or a
 #   hand-verified seed, tier 2/3 = heuristic (see docs/database.md)
-# jumptable <range> ...  16-bit code pointers read by the dispatch at site=
+# jumptable <range> ...  16-bit code pointers read by the dispatch at site= (minus1: the byte before,
+#   as RTS takes it)
 # immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
-# copargs <COP> +<n> ...  n bytes of parameters behind the COP; addresses among them at these offsets
+#   (minus1: of the byte before it)
+# copargs <COP or BRK> +<n> ...  n bytes of parameters behind it; addresses among them at these offsets
 code C0:8000-C0:8007 m8 x8 t1
 code C0:8007-C0:8017 m16 x16 t1
 code C0:8017-C0:808D m8 x8 t1

@@ -2,9 +2,11 @@
 # Change the seeds (db/seeds.txt, trace.txt in this directory) and re-run the tracer.
 # code <range> <A width> <index width> <tier>   tier 1 = reached from a vector or a
 #   hand-verified seed, tier 2/3 = heuristic (see docs/database.md)
-# jumptable <range> ...  16-bit code pointers read by the dispatch at site=
+# jumptable <range> ...  16-bit code pointers read by the dispatch at site= (minus1: the byte before,
+#   as RTS takes it)
 # immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
-# copargs <COP> +<n> ...  n bytes of parameters behind the COP; addresses among them at these offsets
+#   (minus1: of the byte before it)
+# copargs <COP or BRK> +<n> ...  n bytes of parameters behind it; addresses among them at these offsets
 code C4:80E8-C4:80F9 m16 x16 t1
 copargs C4:80F7 +6 bank=84 code16=4
 code C4:80FF-C4:8190 m16 x16 t1
@@ -40,13 +42,13 @@ copargs C4:88E2 +4 bank=84
 code C4:88E8-C4:88EC m16 x16 t1
 copargs C4:88EA +4 bank=84 code16=2
 code C4:88F0-C4:88F2 m16 x16 t1
-copargs C4:88F0 +7 bank=84
+copargs C4:88F0 +7 bank=84 code16=2 code24=4
 code C4:88F9-C4:88FB m16 x16 t1
-copargs C4:88F9 +7 bank=84
+copargs C4:88F9 +7 bank=84 code16=2 code24=4
 code C4:8902-C4:8904 m16 x16 t1
-copargs C4:8902 +7 bank=84
+copargs C4:8902 +7 bank=84 code16=2 code24=4
 code C4:890B-C4:890D m16 x16 t1
-copargs C4:890B +7 bank=84
+copargs C4:890B +7 bank=84 code16=2 code24=4
 code C4:8914-C4:8916 m16 x16 t1
 copargs C4:8914 +4 bank=84 code16=2
 code C4:891A-C4:891C m16 x16 t1
@@ -81,13 +83,13 @@ copargs C4:8A07 +4 bank=84
 code C4:8A0D-C4:8A11 m16 x16 t1
 copargs C4:8A0F +4 bank=84 code16=2
 code C4:8A15-C4:8A17 m16 x16 t1
-copargs C4:8A15 +7 bank=84
+copargs C4:8A15 +7 bank=84 code16=2 code24=4
 code C4:8A1E-C4:8A20 m16 x16 t1
-copargs C4:8A1E +7 bank=84
+copargs C4:8A1E +7 bank=84 code16=2 code24=4
 code C4:8A27-C4:8A29 m16 x16 t1
-copargs C4:8A27 +7 bank=84
+copargs C4:8A27 +7 bank=84 code16=2 code24=4
 code C4:8A30-C4:8A32 m16 x16 t1
-copargs C4:8A30 +7 bank=84
+copargs C4:8A30 +7 bank=84 code16=2 code24=4
 code C4:8A39-C4:8A3B m16 x16 t1
 copargs C4:8A39 +4 bank=84 code16=2
 code C4:8A3F-C4:8A41 m16 x16 t1
@@ -122,13 +124,13 @@ copargs C4:8AF2 +4 bank=84
 code C4:8AF8-C4:8AFC m16 x16 t1
 copargs C4:8AFA +4 bank=84 code16=2
 code C4:8B00-C4:8B02 m16 x16 t1
-copargs C4:8B00 +7 bank=84
+copargs C4:8B00 +7 bank=84 code16=2 code24=4
 code C4:8B09-C4:8B0B m16 x16 t1
-copargs C4:8B09 +7 bank=84
+copargs C4:8B09 +7 bank=84 code16=2 code24=4
 code C4:8B12-C4:8B14 m16 x16 t1
-copargs C4:8B12 +7 bank=84
+copargs C4:8B12 +7 bank=84 code16=2 code24=4
 code C4:8B1B-C4:8B1D m16 x16 t1
-copargs C4:8B1B +7 bank=84
+copargs C4:8B1B +7 bank=84 code16=2 code24=4
 code C4:8B24-C4:8B26 m16 x16 t1
 copargs C4:8B24 +4 bank=84 code16=2
 code C4:8B2A-C4:8B2C m16 x16 t1
@@ -163,13 +165,13 @@ copargs C4:8BDD +4 bank=84
 code C4:8BE3-C4:8BE7 m16 x16 t1
 copargs C4:8BE5 +4 bank=84 code16=2
 code C4:8BEB-C4:8BED m16 x16 t1
-copargs C4:8BEB +7 bank=84
+copargs C4:8BEB +7 bank=84 code16=2 code24=4
 code C4:8BF4-C4:8BF6 m16 x16 t1
-copargs C4:8BF4 +7 bank=84
+copargs C4:8BF4 +7 bank=84 code16=2 code24=4
 code C4:8BFD-C4:8BFF m16 x16 t1
-copargs C4:8BFD +7 bank=84
+copargs C4:8BFD +7 bank=84 code16=2 code24=4
 code C4:8C06-C4:8C08 m16 x16 t1
-copargs C4:8C06 +7 bank=84
+copargs C4:8C06 +7 bank=84 code16=2 code24=4
 code C4:8C0F-C4:8C11 m16 x16 t1
 copargs C4:8C0F +4 bank=84 code16=2
 code C4:8C15-C4:8C17 m16 x16 t1
@@ -189,11 +191,11 @@ code C4:8CDD-C4:8CDE m16 x16 t1
 code C4:8D22-C4:8D33 m16 x16 t1
 copargs C4:8D31 +4 bank=84
 code C4:8D37-C4:8D4C m16 x16 t1
-copargs C4:8D4A +7 bank=84
+copargs C4:8D4A +7 bank=84 code16=2 code24=4
 code C4:8D53-C4:8D55 m16 x16 t1
-copargs C4:8D53 +7 bank=84
+copargs C4:8D53 +7 bank=84 code16=2 code24=4
 code C4:8D5C-C4:8D5E m16 x16 t1
-copargs C4:8D5C +7 bank=84
+copargs C4:8D5C +7 bank=84 code16=2 code24=4
 code C4:8D65-C4:8D6C m16 x16 t1
 copargs C4:8D6A +4 bank=84 code16=2
 code C4:8D70-C4:8D72 m16 x16 t1
@@ -213,11 +215,11 @@ copargs C4:8D94 +4 bank=84 code16=2
 code C4:8D9A-C4:8DAE m16 x16 t1
 copargs C4:8DAC +4 bank=84
 code C4:8DB2-C4:8DC7 m16 x16 t1
-copargs C4:8DC5 +7 bank=84
+copargs C4:8DC5 +7 bank=84 code16=2 code24=4
 code C4:8DCE-C4:8DD0 m16 x16 t1
-copargs C4:8DCE +7 bank=84
+copargs C4:8DCE +7 bank=84 code16=2 code24=4
 code C4:8DD7-C4:8DD9 m16 x16 t1
-copargs C4:8DD7 +7 bank=84
+copargs C4:8DD7 +7 bank=84 code16=2 code24=4
 code C4:8DE0-C4:8DE7 m16 x16 t1
 copargs C4:8DE5 +4 bank=84 code16=2
 code C4:8DEB-C4:8DED m16 x16 t1
@@ -237,11 +239,11 @@ copargs C4:8E0F +4 bank=84 code16=2
 code C4:8E15-C4:8E29 m16 x16 t1
 copargs C4:8E27 +4 bank=84
 code C4:8E2D-C4:8E42 m16 x16 t1
-copargs C4:8E40 +7 bank=84
+copargs C4:8E40 +7 bank=84 code16=2 code24=4
 code C4:8E49-C4:8E4B m16 x16 t1
-copargs C4:8E49 +7 bank=84
+copargs C4:8E49 +7 bank=84 code16=2 code24=4
 code C4:8E52-C4:8E54 m16 x16 t1
-copargs C4:8E52 +7 bank=84
+copargs C4:8E52 +7 bank=84 code16=2 code24=4
 code C4:8E5B-C4:8E62 m16 x16 t1
 copargs C4:8E60 +4 bank=84 code16=2
 code C4:8E66-C4:8E68 m16 x16 t1
@@ -261,11 +263,11 @@ copargs C4:8E8A +4 bank=84 code16=2
 code C4:8E90-C4:8EA4 m16 x16 t1
 copargs C4:8EA2 +4 bank=84
 code C4:8EA8-C4:8EBD m16 x16 t1
-copargs C4:8EBB +7 bank=84
+copargs C4:8EBB +7 bank=84 code16=2 code24=4
 code C4:8EC4-C4:8EC6 m16 x16 t1
-copargs C4:8EC4 +7 bank=84
+copargs C4:8EC4 +7 bank=84 code16=2 code24=4
 code C4:8ECD-C4:8ECF m16 x16 t1
-copargs C4:8ECD +7 bank=84
+copargs C4:8ECD +7 bank=84 code16=2 code24=4
 code C4:8ED6-C4:8EDD m16 x16 t1
 copargs C4:8EDB +4 bank=84 code16=2
 code C4:8EE1-C4:8EE3 m16 x16 t1
@@ -289,9 +291,9 @@ copargs C4:8F1D +4 bank=84
 code C4:8F23-C4:8F25 m16 x16 t1
 copargs C4:8F23 +2 bank=84
 code C4:8F27-C4:8F29 m16 x16 t1
-copargs C4:8F27 +7 bank=84
+copargs C4:8F27 +7 bank=84 code16=2 code24=4
 code C4:8F30-C4:8F32 m16 x16 t1
-copargs C4:8F30 +7 bank=84
+copargs C4:8F30 +7 bank=84 code16=2 code24=4
 code C4:8F39-C4:8F3B m16 x16 t1
 copargs C4:8F39 +4 bank=84 code16=2
 code C4:8F3F-C4:8F41 m16 x16 t1
@@ -307,9 +309,9 @@ copargs C4:8F6A +4 bank=84
 code C4:8F70-C4:8F72 m16 x16 t1
 copargs C4:8F70 +2 bank=84
 code C4:8F74-C4:8F76 m16 x16 t1
-copargs C4:8F74 +7 bank=84
+copargs C4:8F74 +7 bank=84 code16=2 code24=4
 code C4:8F7D-C4:8F7F m16 x16 t1
-copargs C4:8F7D +7 bank=84
+copargs C4:8F7D +7 bank=84 code16=2 code24=4
 code C4:8F86-C4:8F88 m16 x16 t1
 copargs C4:8F86 +4 bank=84 code16=2
 code C4:8F8C-C4:8F8E m16 x16 t1
@@ -325,9 +327,9 @@ copargs C4:8FB7 +4 bank=84
 code C4:8FBD-C4:8FBF m16 x16 t1
 copargs C4:8FBD +2 bank=84
 code C4:8FC1-C4:8FC3 m16 x16 t1
-copargs C4:8FC1 +7 bank=84
+copargs C4:8FC1 +7 bank=84 code16=2 code24=4
 code C4:8FCA-C4:8FCC m16 x16 t1
-copargs C4:8FCA +7 bank=84
+copargs C4:8FCA +7 bank=84 code16=2 code24=4
 code C4:8FD3-C4:8FD5 m16 x16 t1
 copargs C4:8FD3 +4 bank=84 code16=2
 code C4:8FD9-C4:8FDB m16 x16 t1
@@ -343,9 +345,9 @@ copargs C4:9004 +4 bank=84
 code C4:900A-C4:900C m16 x16 t1
 copargs C4:900A +2 bank=84
 code C4:900E-C4:9010 m16 x16 t1
-copargs C4:900E +7 bank=84
+copargs C4:900E +7 bank=84 code16=2 code24=4
 code C4:9017-C4:9019 m16 x16 t1
-copargs C4:9017 +7 bank=84
+copargs C4:9017 +7 bank=84 code16=2 code24=4
 code C4:9020-C4:9022 m16 x16 t1
 copargs C4:9020 +4 bank=84 code16=2
 code C4:9026-C4:9028 m16 x16 t1
@@ -361,9 +363,9 @@ copargs C4:9054 +4 bank=84
 code C4:905A-C4:905E m16 x16 t1
 copargs C4:905C +2 bank=84
 code C4:9060-C4:9062 m16 x16 t1
-copargs C4:9060 +7 bank=84
+copargs C4:9060 +7 bank=84 code16=2 code24=4
 code C4:9069-C4:906B m16 x16 t1
-copargs C4:9069 +7 bank=84
+copargs C4:9069 +7 bank=84 code16=2 code24=4
 code C4:9072-C4:9074 m16 x16 t1
 copargs C4:9072 +4 bank=84 code16=2
 code C4:9078-C4:907A m16 x16 t1
@@ -381,9 +383,9 @@ copargs C4:90A5 +4 bank=84
 code C4:90AB-C4:90AF m16 x16 t1
 copargs C4:90AD +2 bank=84
 code C4:90B1-C4:90B3 m16 x16 t1
-copargs C4:90B1 +7 bank=84
+copargs C4:90B1 +7 bank=84 code16=2 code24=4
 code C4:90BA-C4:90BC m16 x16 t1
-copargs C4:90BA +7 bank=84
+copargs C4:90BA +7 bank=84 code16=2 code24=4
 code C4:90C3-C4:90C5 m16 x16 t1
 copargs C4:90C3 +4 bank=84 code16=2
 code C4:90C9-C4:90CB m16 x16 t1
@@ -401,9 +403,9 @@ copargs C4:90F6 +4 bank=84
 code C4:90FC-C4:9100 m16 x16 t1
 copargs C4:90FE +2 bank=84
 code C4:9102-C4:9104 m16 x16 t1
-copargs C4:9102 +7 bank=84
+copargs C4:9102 +7 bank=84 code16=2 code24=4
 code C4:910B-C4:910D m16 x16 t1
-copargs C4:910B +7 bank=84
+copargs C4:910B +7 bank=84 code16=2 code24=4
 code C4:9114-C4:9116 m16 x16 t1
 copargs C4:9114 +4 bank=84 code16=2
 code C4:911A-C4:911C m16 x16 t1
@@ -421,9 +423,9 @@ copargs C4:9147 +4 bank=84
 code C4:914D-C4:9151 m16 x16 t1
 copargs C4:914F +2 bank=84
 code C4:9153-C4:9155 m16 x16 t1
-copargs C4:9153 +7 bank=84
+copargs C4:9153 +7 bank=84 code16=2 code24=4
 code C4:915C-C4:915E m16 x16 t1
-copargs C4:915C +7 bank=84
+copargs C4:915C +7 bank=84 code16=2 code24=4
 code C4:9165-C4:9167 m16 x16 t1
 copargs C4:9165 +4 bank=84 code16=2
 code C4:916B-C4:916D m16 x16 t1
@@ -803,7 +805,40 @@ copargs C4:A2E0 +3 bank=84
 code C4:A2E5-C4:A2E9 m16 x16 t1
 code C4:A2F3-C4:A300 m16 x16 t1
 copargs C4:A2FE +3 bank=84
-code C4:A303-C4:A308 m16 x16 t1
+code C4:A303-C4:A315 m16 x16 t1
+copargs C4:A313 +3 bank=84
+code C4:A318-C4:A337 m16 x16 t1
+copargs C4:A335 +3 bank=84
+code C4:A33A-C4:A341 m16 x16 t1
+copargs C4:A33F +1 bank=84
+code C4:A342-C4:A34F m16 x16 t1
+copargs C4:A34D +2 bank=84
+code C4:A351-C4:A357 m16 x16 t1
+copargs C4:A355 +1 bank=84
+code C4:A358-C4:A365 m16 x16 t1
+copargs C4:A363 +2 bank=84
+code C4:A367-C4:A36B m16 x16 t1
+code C4:A377-C4:A382 m16 x16 t1
+copargs C4:A380 +3 bank=84
+code C4:A385-C4:A389 m16 x16 t1
+code C4:A606-C4:A60A m16 x16 t1
+copargs C4:A608 +3 bank=84
+code C4:A60D-C4:A614 m16 x16 t1
+copargs C4:A612 +1 bank=84
+code C4:A615-C4:A617 m16 x16 t1
+copargs C4:A615 +2 bank=84
+code C4:A619-C4:A61D m16 x16 t1
+copargs C4:A61B +2 bank=84
+code C4:A61F-C4:A624 m16 x16 t1
+code C4:A646-C4:A64A m16 x16 t1
+copargs C4:A648 +3 bank=84
+code C4:A64D-C4:A654 m16 x16 t1
+copargs C4:A652 +1 bank=84
+code C4:A655-C4:A657 m16 x16 t1
+copargs C4:A655 +2 bank=84
+code C4:A659-C4:A65D m16 x16 t1
+copargs C4:A65B +2 bank=84
+code C4:A65F-C4:A664 m16 x16 t1
 code C4:A8FF-C4:A901 m16 x16 t1
 copargs C4:A8FF +1 bank=84
 code C4:A902-C4:A90D m16 x16 t1
@@ -1371,7 +1406,43 @@ code C5:9EA1-C5:9F80 m16 x16 t1
 code C5:9F80-C5:9F92 m8 x16 t1
 code C5:9F92-C5:A12C m16 x16 t1
 code C5:A12C-C5:A188 m8 x16 t1
+code C5:A211-C5:A21A m16 x16 t1
+copargs C5:A218 +4 bank=85 code16=2
+code C5:A21E-C5:A231 m16 x16 t1
+copargs C5:A22F +4 bank=85
+code C5:A235-C5:A240 m16 x16 t1
+copargs C5:A23E +2 bank=85
+code C5:A242-C5:A24E m16 x16 t1
+copargs C5:A24C +2 bank=85
+code C5:A250-C5:A2BD m16 x16 t1
+copargs C5:A2BB +5 bank=85 code24=0
+code C5:A2C2-C5:A2C4 m16 x16 t1
+copargs C5:A2C2 +5 bank=85 code24=0
+code C5:A2C9-C5:A2F4 m16 x16 t1
+code C5:A487-C5:A4A3 m16 x16 t1
+code C5:ACC7-C5:ACC9 m16 x16 t1
+copargs C5:ACC7 +5 bank=85 code24=0
+code C5:ACCE-C5:ACE4 m16 x16 t1
+code C5:BBF3-C5:BC0A m16 x16 t1
 code C5:C3EA-C5:C431 m16 x16 t1
+code C5:C675-C5:C677 m16 x16 t1
+copargs C5:C675 +3 bank=85
+code C5:C67A-C5:C683 m16 x16 t1
+copargs C5:C681 +1 bank=85
+code C5:C684-C5:C693 m16 x16 t1
+copargs C5:C691 +5 bank=85 code24=0
+code C5:C698-C5:C6B6 m16 x16 t1
+code C5:C6EB-C5:C6FA m16 x16 t1
+code C5:C72D-C5:C765 m16 x16 t1
+code C5:CB6E-C5:CB81 m16 x16 t1
+code C5:CB95-C5:CBC2 m16 x16 t1
+code C5:D0A3-C5:D15F m16 x16 t1
+code C5:D163-C5:D174 m16 x16 t1
+code C5:D178-C5:D210 m16 x16 t1
+code C5:D211-C5:D26F m8 x16 t1
+code C5:D270-C5:D288 m8 x16 t1
+copargs C5:D286 +1 bank=85
+code C5:D289-C5:D28D m16 x16 t1
 code C5:D290-C5:D2F6 m16 x16 t1
 code C5:D316-C5:D318 m16 x16 t1
 code C5:D318-C5:D3A3 m8 x16 t1
@@ -1395,6 +1466,7 @@ code C5:E1E3-C5:E2A8 m16 x16 t1
 copargs C5:E2A6 +4 bank=85
 code C5:E2AC-C5:E313 m16 x16 t1
 code C5:E685-C5:E6B1 m16 x16 t1
+code C5:E731-C5:E7AE m16 x16 t1
 code C5:E7AE-C5:E82E m8 x16 t1
 code C5:E82E-C5:E975 m8 x16 t1
 code C5:E975-C5:E976 m8 x16 t1
@@ -2278,6 +2350,7 @@ code CD:9105-CD:91A0 m8 x16 t1
 code CD:91A0-CD:91A2 m8 x16 t1
 code CD:91A2-CD:91EB m16 x16 t1
 code CD:9202-CD:9223 m16 x16 t1
+code CD:9223-CD:924D m8 x16 t1
 code CD:9274-CD:92B3 m16 x16 t1
 code CD:92C3-CD:92E8 m8 x16 t1
 code CD:9328-CD:9331 m8 x16 t1
@@ -2301,6 +2374,8 @@ code CD:9732-CD:9790 m8 x16 t1
 code CD:9BC9-CD:9C3B m8 x16 t1
 code CD:9C3B-CD:9CD5 m16 x16 t1
 code CD:9FB5-CD:A051 m8 x16 t1
+code CD:A3EE-CD:A403 m16 x16 t1
+code CD:A41A-CD:A529 m16 x16 t1
 code CD:A764-CD:A84F m16 x16 t1
 code CD:A867-CD:A8EA m16 x16 t1
 code CD:A8EA-CD:AA2B m16 x16 t1
@@ -2330,6 +2405,10 @@ code CD:B65F-CD:B669 m8 x16 t1
 code CD:B669-CD:B7D8 m16 x16 t1
 code CD:B7EA-CD:B801 m8 x16 t1
 code CD:B848-CD:B90A m16 x16 t1
+code CD:C735-CD:C752 m16 x16 t1
+copargs CD:C750 +4 bank=8D code16=2
+code CD:C756-CD:C795 m16 x16 t1
+code CD:C796-CD:C7A1 m16 x16 t1
 code CD:E8EC-CD:E905 m16 x16 t1
 copargs CD:E903 +3 bank=8D
 code CD:E908-CD:E917 m16 x16 t1

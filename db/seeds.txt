@@ -52,7 +52,7 @@ cop $29 2
 cop $2A 2
 cop $2B 4 code16=2
 cop $2C 4 code16=2
-cop $2D 7
+cop $2D 7 code16=2 code24=4
 cop $2E 4 code16=2
 cop $2F 4 code16=2
 cop $30 1
@@ -219,7 +219,7 @@ cop $EC 8
 cop $ED 5
 cop $EF 1
 
-# from the recorded runs (coverage.py seeds): how each place was reached
+# from the recorded runs : how each place was reached
 tablelen 85:8760 39   # at least 39; the trace took 4
 tablelen 85:91E1 39   # at least 39; the trace took 32
 seed 80:805D m8 x16 t1   # indirect jump at 80:805A
@@ -263,32 +263,156 @@ ptrimm C0:F66A bank=9C
 ptrfield C3:92C7 ptr16 bank=86
 ptrimm C0:90DA bank=8D
 
-# proposed by movefix.py, from one run each: read the code
+# proposed from one run each: read the code
 ptrfield C2:97FB ptr16 bank=90
 
-# proposed by movefix.py, from one run each: read the code
+# proposed from one run each: read the code
 unit D0:87AB-D0:87B1
 ptrfield C3:8D2C ptr16 bank=84
 ptrfield C4:87FE ptr16 bank=84
 ptrfield C4:88E5 ptr16 bank=84
 ptrfield C4:88FD ptr16 bank=84
 
-# proposed by movefix.py, from one run each: read the code
+# proposed from one run each: read the code
 ptrimm C0:821D bank=80
 
-# proposed by movefix.py, from one run each: read the code
+# proposed from one run each: read the code
 ptrfield C3:88B2 ptr16 bank=87
 ptrfield C3:88B5 ptr16 bank=AD
 ptrfield C3:892F ptr16 bank=87
 ptrfield C3:8D3B ptr16 bank=87
 ptrfield C4:88FF ptr16 bank=87
 
-# proposed by movefix.py, from one run each: read the code
+# proposed from one run each: read the code
 unit C7:8000-C7:8006
 
-# proposed by movefix.py, from one run each: read the code
+# proposed from one run each: read the code
 ptrfield C4:974E ptr16 bank=84
 ptrfield C4:9758 ptr16 bank=84
 ptrfield C4:8D34 ptr16 bank=84
 ptrfield C4:8EA5 ptr16 bank=84
 ptrfield C4:8BE0 ptr16 bank=84
+
+# from emu audit over inputs/walk.inp and inputs/scout.inp: addresses that this run used
+seed 84:A308 m16 x16
+seed 84:A318 m16 x16
+seed 84:A33A m16 x16
+seed 84:A385 m16 x16
+seed 84:A606 m16 x16
+seed 84:A60D m16 x16
+seed 84:A646 m16 x16
+seed 84:A64D m16 x16
+seed 8D:C750 m16 x16
+seed 8D:C756 m16 x16
+ptrfield C5:8161 ptr16 bank=85 stride=3 count=7
+ptrfield C5:8177 ptr16 bank=85 stride=3 count=7
+ptrfield C4:8A0A ptr24
+ptrfield C4:8AF5 ptr24
+ptrfield C4:8DAF ptr24
+ptrfield C4:8E2A ptr24
+ptrfield C4:9792 ptr24
+ptrfield C4:979C ptr24
+ptrfield C3:8002 ptr16 bank=83
+ptrfield C3:8008 ptr16 bank=83
+ptrfield C3:801E ptr16 bank=83
+ptrfield C3:8044 ptr16 bank=83
+ptrfield C6:959F ptr24
+ptrfield C6:95C9 ptr24
+ptrfield C6:9602 ptr24
+ptrfield C6:959C ptr24
+ptrfield DC:8000 ptr16 bank=9C stride=2 count=6
+ptrfield DC:80C3 ptr16 bank=9C stride=6 count=8
+ptrfield DC:81E4 ptr16 bank=9C stride=6 count=8
+ptrfield DC:8305 ptr16 bank=9C stride=6 count=8
+ptrfield DC:8426 ptr16 bank=9C stride=6 count=8
+ptrfield DC:8547 ptr16 bank=9C stride=6 count=8
+ptrfield DC:8668 ptr16 bank=9C stride=6 count=8
+ptrfield D9:FA62 ptr24
+ptrfield C6:EAD7 ptr16 bank=92
+ptrfield C6:EAE2 ptr16 bank=92
+ptrfield C7:80A7 ptr16 bank=92
+ptrfield C7:8131 ptr16 bank=92
+ptrfield C7:8138 ptr16 bank=92
+ptrfield D2:D437 ptr16 bank=92
+ptrfield C6:F3FA ptr24
+ptrfield C6:F3D6 ptr24
+ptrfield C6:95A8 ptr24
+ptrfield C6:9917 ptr24
+ptrfield C6:A28F ptr24
+ptrfield C6:A29E ptr24
+ptrfield C6:A2A1 ptr24
+ptrfield C6:A2BC ptr24
+ptrfield C6:A307 ptr24
+ptrfield C7:8098 ptr24
+ptrfield C7:842F ptr24
+ptrfield D2:C8CF ptr16 bank=92
+ptrfield C2:8252 ptr16 bank=82
+ptrfield D9:FA5E ptr24
+ptrfield D0:8867 ptr16 bank=90
+ptrfield D0:8888 ptr24
+ptrfield D2:C7A7 ptr16 bank=92
+ptrfield D2:C7AD ptr16 bank=92
+ptrfield D2:C82F ptr16 bank=92
+ptrfield D2:C8E5 ptr16 bank=92
+ptrfield D2:C929 ptr16 bank=92
+ptrfield C3:8D42 ptr24
+ptrfield C3:8D4C ptr24
+ptrfield C3:8D54 ptr24
+ptrfield C3:8D5B ptr24
+ptrfield C3:8D45 ptr24
+ptrfield C3:8D4F ptr24
+ptrfield C3:ECF7 ptr24
+ptrfield C3:F829 ptr24
+ptrfield C0:FDD4 ptr24
+ptrfield C0:A24F ptr24
+ptrfield C4:A90D ptr24
+ptrfield C8:E451 ptr24
+ptrfield CD:9407 ptr24
+ptrfield C0:F915 ptr16 bank=B3
+ptrfield C0:F944 ptr16 bank=B3
+ptrfield C0:FC72 ptr16 bank=CE
+ptrfield C0:FCA2 ptr16 bank=CE
+ptrfield C0:A252 ptr24
+ptrfield C1:801E ptr16 bank=81
+ptrfield C8:9B9B ptr16 bank=88 stride=6 count=3
+ptrfield D2:C5D1 ptr16 bank=92
+ptrfield D2:C5DB ptr16 bank=92
+ptrfield D2:D3E1 ptr16 bank=92
+ptrfield C0:A261 ptr24
+ptrfield C0:A264 ptr24
+ptrfield C0:A26D ptr24
+ptrfield C0:A255 ptr24
+ptrfield C0:A258 ptr24
+ptrimm C0:F4D1 bank=85
+ptrimm C5:80FA bank=85
+ptrimm C5:810A bank=85
+ptrimm C5:872F bank=B6
+ptrimm C5:93B2 bank=B6
+ptrimm C5:9EF3 bank=CD
+ptrimm C5:D2BF bank=B3
+ptrimm C6:AADF bank=BA
+ptrimm C6:AB46 bank=BB
+ptrimm C6:C388 bank=AB
+ptrimm C6:C3B8 bank=B4
+ptrimm C6:E9FE bank=F7
+ptrimm C6:EA2E bank=FC
+ptrimm C6:EA4B bank=F9
+ptrimm C6:EA62 bank=FC
+ptrimm C7:8037 bank=AD
+ptrimm C7:8067 bank=B6
+ptrimm C7:80AB bank=92
+ptrimm C7:8108 bank=E0
+ptrimm C7:8239 bank=92
+ptrimm C7:8FB5 bank=87
+ptrimm C7:8FC6 bank=87
+ptrimm C7:97A4 bank=B3
+ptrimm C7:9826 bank=9C
+ptrimm C7:9849 bank=9C
+ptrimm C7:CB5E bank=92
+ptrimm CD:87B2 bank=81
+seed 84:A31D m16 x16
+seed 84:A33F m16 x16
+seed 84:A612 m16 x16
+seed 84:A652 m16 x16
+seed 84:A32A m16 x16
+seed 84:A355 m16 x16

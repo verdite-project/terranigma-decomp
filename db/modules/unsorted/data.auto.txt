@@ -1,21 +1,144 @@
 # Pointer fields derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
 # Words/longs inside data or codec ranges that the generator writes as label references.
+C1:801E +$2 ptr16 bank=81  # ptrfield, seeds.txt:376
+C2:8252 +$2 ptr16 bank=82  # ptrfield, seeds.txt:349
 C2:97FB +$2 ptr16 bank=90  # ptrfield, seeds.txt:267
+C3:8002 +$2 ptr16 bank=83  # ptrfield, seeds.txt:315
+C3:8008 +$2 ptr16 bank=83  # ptrfield, seeds.txt:316
+C3:801E +$2 ptr16 bank=83  # ptrfield, seeds.txt:317
+C3:8044 +$2 ptr16 bank=83  # ptrfield, seeds.txt:318
 C3:88B2 +$2 ptr16 bank=87  # ptrfield, seeds.txt:280
 C3:88B5 +$2 ptr16 bank=AD  # ptrfield, seeds.txt:281
 C3:892F +$2 ptr16 bank=87  # ptrfield, seeds.txt:282
 C3:8D2C +$2 ptr16 bank=84  # ptrfield, seeds.txt:271
 C3:8D3B +$2 ptr16 bank=87  # ptrfield, seeds.txt:283
+C3:8D42 +$3 ptr24  # ptrfield, seeds.txt:358
+C3:8D45 +$3 ptr24  # ptrfield, seeds.txt:362
+C3:8D4C +$3 ptr24  # ptrfield, seeds.txt:359
+C3:8D4F +$3 ptr24  # ptrfield, seeds.txt:363
+C3:8D54 +$3 ptr24  # ptrfield, seeds.txt:360
+C3:8D5B +$3 ptr24  # ptrfield, seeds.txt:361
 C3:92C2 +$2 ptr16 bank=86  # ptrfield, seeds.txt:261
 C3:92C7 +$2 ptr16 bank=86  # ptrfield, seeds.txt:263
+C3:ECF7 +$3 ptr24  # ptrfield, seeds.txt:364
+C3:F829 +$3 ptr24  # ptrfield, seeds.txt:365
 C4:87FE +$2 ptr16 bank=84  # ptrfield, seeds.txt:272
 C4:88E5 +$2 ptr16 bank=84  # ptrfield, seeds.txt:273
 C4:88FD +$2 ptr16 bank=84  # ptrfield, seeds.txt:274
 C4:88FF +$2 ptr16 bank=87  # ptrfield, seeds.txt:284
+C4:8A0A +$3 ptr24  # ptrfield, seeds.txt:309
+C4:8AF5 +$3 ptr24  # ptrfield, seeds.txt:310
 C4:8BE0 +$2 ptr16 bank=84  # ptrfield, seeds.txt:294
 C4:8D34 +$2 ptr16 bank=84  # ptrfield, seeds.txt:292
+C4:8DAF +$3 ptr24  # ptrfield, seeds.txt:311
+C4:8E2A +$3 ptr24  # ptrfield, seeds.txt:312
 C4:8EA5 +$2 ptr16 bank=84  # ptrfield, seeds.txt:293
 C4:974E +$2 ptr16 bank=84  # ptrfield, seeds.txt:290
 C4:9758 +$2 ptr16 bank=84  # ptrfield, seeds.txt:291
+C4:9792 +$3 ptr24  # ptrfield, seeds.txt:313
+C4:979C +$3 ptr24  # ptrfield, seeds.txt:314
+C4:A90D +$3 ptr24  # ptrfield, seeds.txt:368
+C5:8161 +$2 ptr16 bank=85  # ptrfield, seeds.txt:307
+C5:8164 +$2 ptr16 bank=85  # ptrfield, seeds.txt:307
+C5:8167 +$2 ptr16 bank=85  # ptrfield, seeds.txt:307
+C5:816A +$2 ptr16 bank=85  # ptrfield, seeds.txt:307
+C5:816D +$2 ptr16 bank=85  # ptrfield, seeds.txt:307
+C5:8170 +$2 ptr16 bank=85  # ptrfield, seeds.txt:307
+C5:8173 +$2 ptr16 bank=85  # ptrfield, seeds.txt:307
+C5:8177 +$2 ptr16 bank=85  # ptrfield, seeds.txt:308
+C5:817A +$2 ptr16 bank=85  # ptrfield, seeds.txt:308
+C5:817D +$2 ptr16 bank=85  # ptrfield, seeds.txt:308
+C5:8180 +$2 ptr16 bank=85  # ptrfield, seeds.txt:308
+C5:8183 +$2 ptr16 bank=85  # ptrfield, seeds.txt:308
+C5:8186 +$2 ptr16 bank=85  # ptrfield, seeds.txt:308
+C5:8189 +$2 ptr16 bank=85  # ptrfield, seeds.txt:308
+C6:959C +$3 ptr24  # ptrfield, seeds.txt:322
+C6:959F +$3 ptr24  # ptrfield, seeds.txt:319
+C6:95A8 +$3 ptr24  # ptrfield, seeds.txt:339
+C6:95C9 +$3 ptr24  # ptrfield, seeds.txt:320
+C6:9602 +$3 ptr24  # ptrfield, seeds.txt:321
+C6:9917 +$3 ptr24  # ptrfield, seeds.txt:340
+C6:A28F +$3 ptr24  # ptrfield, seeds.txt:341
+C6:A29E +$3 ptr24  # ptrfield, seeds.txt:342
+C6:A2A1 +$3 ptr24  # ptrfield, seeds.txt:343
+C6:A2BC +$3 ptr24  # ptrfield, seeds.txt:344
+C6:A307 +$3 ptr24  # ptrfield, seeds.txt:345
+C6:EAD7 +$2 ptr16 bank=92  # ptrfield, seeds.txt:331
+C6:EAE2 +$2 ptr16 bank=92  # ptrfield, seeds.txt:332
+C6:F3D6 +$3 ptr24  # ptrfield, seeds.txt:338
+C6:F3FA +$3 ptr24  # ptrfield, seeds.txt:337
+C7:8098 +$3 ptr24  # ptrfield, seeds.txt:346
+C7:80A7 +$2 ptr16 bank=92  # ptrfield, seeds.txt:333
+C7:8131 +$2 ptr16 bank=92  # ptrfield, seeds.txt:334
+C7:8138 +$2 ptr16 bank=92  # ptrfield, seeds.txt:335
+C7:842F +$3 ptr24  # ptrfield, seeds.txt:347
+C8:9B9B +$2 ptr16 bank=88  # ptrfield, seeds.txt:377
+C8:9BA1 +$2 ptr16 bank=88  # ptrfield, seeds.txt:377
+C8:9BA7 +$2 ptr16 bank=88  # ptrfield, seeds.txt:377
+C8:E451 +$3 ptr24  # ptrfield, seeds.txt:369
+CD:9407 +$3 ptr24  # ptrfield, seeds.txt:370
 CD:B038 +$2 ptr16 bank=8D  # loaded at CD:B005, used as the index of CD:B00C
+D0:8867 +$2 ptr16 bank=90  # ptrfield, seeds.txt:351
+D0:8888 +$3 ptr24  # ptrfield, seeds.txt:352
+D2:C5D1 +$2 ptr16 bank=92  # ptrfield, seeds.txt:378
+D2:C5DB +$2 ptr16 bank=92  # ptrfield, seeds.txt:379
+D2:C7A7 +$2 ptr16 bank=92  # ptrfield, seeds.txt:353
+D2:C7AD +$2 ptr16 bank=92  # ptrfield, seeds.txt:354
+D2:C82F +$2 ptr16 bank=92  # ptrfield, seeds.txt:355
+D2:C8CF +$2 ptr16 bank=92  # ptrfield, seeds.txt:348
+D2:C8E5 +$2 ptr16 bank=92  # ptrfield, seeds.txt:356
+D2:C929 +$2 ptr16 bank=92  # ptrfield, seeds.txt:357
+D2:D3E1 +$2 ptr16 bank=92  # ptrfield, seeds.txt:380
+D2:D437 +$2 ptr16 bank=92  # ptrfield, seeds.txt:336
 D9:F9EA +$3 ptr24  # loaded at CD:957B/CD:9586 as address and bank
+D9:FA5E +$3 ptr24  # ptrfield, seeds.txt:350
+D9:FA62 +$3 ptr24  # ptrfield, seeds.txt:330
+DC:8000 +$C ptr16 bank=9C  # ptrfield, seeds.txt:323
+DC:80C3 +$2 ptr16 bank=9C  # ptrfield, seeds.txt:324
+DC:80C9 +$2 ptr16 bank=9C  # ptrfield, seeds.txt:324
+DC:80CF +$2 ptr16 bank=9C  # ptrfield, seeds.txt:324
+DC:80D5 +$2 ptr16 bank=9C  # ptrfield, seeds.txt:324
+DC:80DB +$2 ptr16 bank=9C  # ptrfield, seeds.txt:324
+DC:80E1 +$2 ptr16 bank=9C  # ptrfield, seeds.txt:324
+DC:80E7 +$2 ptr16 bank=9C  # ptrfield, seeds.txt:324
+DC:80ED +$2 ptr16 bank=9C  # ptrfield, seeds.txt:324
+DC:81E4 +$2 ptr16 bank=9C  # ptrfield, seeds.txt:325
+DC:81EA +$2 ptr16 bank=9C  # ptrfield, seeds.txt:325
+DC:81F0 +$2 ptr16 bank=9C  # ptrfield, seeds.txt:325
+DC:81F6 +$2 ptr16 bank=9C  # ptrfield, seeds.txt:325
+DC:81FC +$2 ptr16 bank=9C  # ptrfield, seeds.txt:325
+DC:8202 +$2 ptr16 bank=9C  # ptrfield, seeds.txt:325
+DC:8208 +$2 ptr16 bank=9C  # ptrfield, seeds.txt:325
+DC:820E +$2 ptr16 bank=9C  # ptrfield, seeds.txt:325
+DC:8305 +$2 ptr16 bank=9C  # ptrfield, seeds.txt:326
+DC:830B +$2 ptr16 bank=9C  # ptrfield, seeds.txt:326
+DC:8311 +$2 ptr16 bank=9C  # ptrfield, seeds.txt:326
+DC:8317 +$2 ptr16 bank=9C  # ptrfield, seeds.txt:326
+DC:831D +$2 ptr16 bank=9C  # ptrfield, seeds.txt:326
+DC:8323 +$2 ptr16 bank=9C  # ptrfield, seeds.txt:326
+DC:8329 +$2 ptr16 bank=9C  # ptrfield, seeds.txt:326
+DC:832F +$2 ptr16 bank=9C  # ptrfield, seeds.txt:326
+DC:8426 +$2 ptr16 bank=9C  # ptrfield, seeds.txt:327
+DC:842C +$2 ptr16 bank=9C  # ptrfield, seeds.txt:327
+DC:8432 +$2 ptr16 bank=9C  # ptrfield, seeds.txt:327
+DC:8438 +$2 ptr16 bank=9C  # ptrfield, seeds.txt:327
+DC:843E +$2 ptr16 bank=9C  # ptrfield, seeds.txt:327
+DC:8444 +$2 ptr16 bank=9C  # ptrfield, seeds.txt:327
+DC:844A +$2 ptr16 bank=9C  # ptrfield, seeds.txt:327
+DC:8450 +$2 ptr16 bank=9C  # ptrfield, seeds.txt:327
+DC:8547 +$2 ptr16 bank=9C  # ptrfield, seeds.txt:328
+DC:854D +$2 ptr16 bank=9C  # ptrfield, seeds.txt:328
+DC:8553 +$2 ptr16 bank=9C  # ptrfield, seeds.txt:328
+DC:8559 +$2 ptr16 bank=9C  # ptrfield, seeds.txt:328
+DC:855F +$2 ptr16 bank=9C  # ptrfield, seeds.txt:328
+DC:8565 +$2 ptr16 bank=9C  # ptrfield, seeds.txt:328
+DC:856B +$2 ptr16 bank=9C  # ptrfield, seeds.txt:328
+DC:8571 +$2 ptr16 bank=9C  # ptrfield, seeds.txt:328
+DC:8668 +$2 ptr16 bank=9C  # ptrfield, seeds.txt:329
+DC:866E +$2 ptr16 bank=9C  # ptrfield, seeds.txt:329
+DC:8674 +$2 ptr16 bank=9C  # ptrfield, seeds.txt:329
+DC:867A +$2 ptr16 bank=9C  # ptrfield, seeds.txt:329
+DC:8680 +$2 ptr16 bank=9C  # ptrfield, seeds.txt:329
+DC:8686 +$2 ptr16 bank=9C  # ptrfield, seeds.txt:329
+DC:868C +$2 ptr16 bank=9C  # ptrfield, seeds.txt:329
+DC:8692 +$2 ptr16 bank=9C  # ptrfield, seeds.txt:329
