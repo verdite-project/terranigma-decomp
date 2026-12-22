@@ -105,8 +105,8 @@ C7:DEB4-C7:E0B9  ending  ending/vehicles.s  run=87
 C7:E0B9-C7:E3C6  ending  ending/floor.s  run=87
 C7:E3C6-C7:E993  ending  ending/flights.s  run=87
 C7:E993-C7:EBFD  ending  ending/scroll_names.s  run=87
-C7:EBFD-C7:F358  text  text/staff.s  run=87
-C7:F358-C7:F64E  opening  opening/demo.s  run=87
+C7:EBFD-C7:F357  text  text/staff.s  run=87
+C7:F357-C7:F64E  opening  opening/demo.s  run=87
 C7:F64E-C8:0000  common  common/towers.s  run=87
 C8:0000-C8:8000  unsorted  unsorted/bank_c8_lo.s
 C8:8000-C8:C07D  unsorted  unsorted/bank_c8_hi.s  run=88

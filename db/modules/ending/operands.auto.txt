@@ -1,6 +1,6 @@
 # Operand expressions derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
-C7:CF0E .loword(StaffRoll)  # ptrimm, seeds.txt:501
+C7:CF0E .loword(data_C7ED24)  # ptrimm, seeds.txt:501
 C7:CF2E .loword(Extra_Mode7TilesE155D7)  # ptrimm, trace.txt:921
 C7:CF5E .loword(Extra_Mode7MapEB1BEE)  # ptrimm, trace.txt:922
 C7:CF95 .loword(Extra_ScreenFC671C)  # ptrimm, trace.txt:923
