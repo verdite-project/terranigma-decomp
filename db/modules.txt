@@ -22,7 +22,16 @@ C5:0000-C5:8000  unsorted  unsorted/bank_c5_lo.s
 C5:8000-C5:A188  text  text/engine.s  run=85
 C5:A188-C5:C06C  menu  menu/menu_c5_a188.s  run=85
 C5:C06C-C5:D197  menu  menu/menu_c5_c06c.s  run=85
-C5:D197-C5:FA27  battle  battle/fight_c5_d197.s  run=85
+C5:D197-C5:D290  battle  battle/menu_marks.s  run=85
+C5:D290-C5:D316  battle  battle/player_palette.s  run=85
+C5:D316-C5:D7EF  battle  battle/hits.s  run=85
+C5:D7EF-C5:D9A4  battle  battle/spell_hits.s  run=85
+C5:D9A4-C5:E0D5  battle  battle/damage.s  run=85
+C5:E0D5-C5:E5F4  battle  battle/after_hit.s  run=85
+C5:E5F4-C5:E7AE  battle  battle/number_sprites.s  run=85
+C5:E7AE-C5:F3B1  battle  battle/status_display.s  run=85
+C5:F3B1-C5:F6D6  battle  battle/level.s  run=85
+C5:F6D6-C5:FA27  battle  battle/hit_boxes.s  run=85
 C5:FA27-C6:0000  screen  screen/nmi.s  run=85
 C6:0000-C6:8000  unsorted  unsorted/bank_c6_lo.s
 C6:8000-C6:82EB  screen  screen/frame.s  run=86
@@ -78,7 +87,14 @@ CD:A889-CD:AB5F  screen  screen/palette_fades.s  run=8D
 CD:AB5F-CD:AC3D  scene  scene/map_state.s  run=8D
 CD:AC3D-CD:AFA1  scene  scene/follow.s  run=8D
 CD:AFA1-CD:B841  screen  screen/polygon.s  run=8D
-CD:B841-CE:0000  battle  battle/tables_cd_b841.s  run=8D
+CD:B841-CD:B92A  battle  battle/map_extras.s  run=8D
+CD:B92A-CD:C6FD  battle  battle/stats.s  run=8D
+CD:C6FD-CD:D95A  battle  battle/item_use.s  run=8D
+CD:D95A-CD:DCFE  battle  battle/spell_menu.s  run=8D
+CD:DCFE-CD:DEF3  battle  battle/spell_poses.s  run=8D
+CD:DEF3-CD:F3FD  battle  battle/spells_attack.s  run=8D
+CD:F3FD-CD:FF3C  battle  battle/spells_help.s  run=8D
+CD:FF3C-CE:0000  battle  battle/item_poses.s  run=8D
 CE:0000-CE:8000  data  data/bank_ce_lo.s
 CE:8000-CE:BF9D  enemy  enemy/scripts_ce_8000.s  run=8E
 CE:BF9D-CF:0000  enemy  enemy/scripts_ce_bf9d.s  run=8E

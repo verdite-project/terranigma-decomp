@@ -1,0 +1,30 @@
+# <range> <type>
+C5:D2F6-C5:D316 bytes cols=16      # PlayerPalette_OfWeapon
+C5:D8BC-C5:D8DA ptr16 to=code      # SpellHit_OfSpell
+C5:D986-C5:D9A4 ptr16 to=code      # SpellHit_WholeScreenOfSpell
+C5:E976-C5:E97E words cols=4       # Status_FramePlaces: offset of the record of each layout
+C5:E97E-C5:E996 words cols=3       # source, destination, bytes
+C5:E996-C5:E9D6 words cols=16      # Status_BlankRow
+C5:EB11-C5:EB31 words cols=4       # Status_LifePlaces, MaxLife, Level, Money
+C5:EBFD-C5:EC05 words cols=4       # Status_RowsOfLayout
+C5:EE48-C5:EE4E words cols=3       # Status_CoinTimes
+C5:F30A-C5:F33A words cols=2       # Status_ItemIconPlaces, AilmentIcon, Seconds
+C5:F94E-C5:F969 bytes cols=3       # Hit_ParryFacings
+CD:B841-CD:B843 words              # MapExtra_PicturesOfMap
+CD:B843-CD:B846 ptr24
+CD:B846-CD:B848 words
+CD:B90A-CD:B92A struct of=MapChange
+CD:DADD-CD:DAED bytes cols=16      # Spell_ActionMapsOnly
+CD:E311-CD:E318 bytes cols=7       # Spell2_FlashColors
+CD:E37F-CD:E391 bytes cols=2       # Spell2_PartList: frames, place
+CD:E391-CD:E3A1 words cols=2       # Spell2_PartsPlaces
+CD:EB77-CD:EB83 words cols=3       # Spell6_ScrollX, ScrollY
+CD:EC3D-CD:EC49 words cols=3       # Spell6_ImpactX, ImpactY
+CD:ECCB-CD:ECD7 words cols=6       # Spell7_QuakeSteps
+CD:F11B-CD:F133 bytes cols=12      # Spell10_WindowSizes
+CD:F251-CD:F351 words cols=4       # Spell10_SparkPlaces: x, y, attributes, animation
+CD:F351-CD:F371 bytes cols=16      # Spell10_SparkOrder
+CD:F371-CD:F38B bytes cols=2       # Spell10_BurstOrder: frames, place
+CD:F38B-CD:F3A3 words cols=2       # Spell10_BurstPlaces
+CD:FD6C-CD:FD7C bytes cols=16      # Spell14_RayOrder
+CD:FD7C-CD:FD9C words cols=8       # Spell14_RayAnims
