@@ -162,7 +162,7 @@ controller of the player. What it shows was seen in runs: `python tools/game/hit
 ## Status display
 
 `Status_DrawFrame` puts the frame into `windowMap` in one of four layouts (`statusLayout`, buttons L and R); `Status_Update` compares the values with those shown and draws only what changed. Rows of the money and of a new layout go to VRAM one
-per frame. The coin turns while money is counted. The icon of the strongest lasting ailment takes the place of the level, with the seconds of the timer below. `MAPF_NO_STATUS` leaves the display out, `MAPF_NO_ICONS` the icons, and `MAPF_0400` takes the icons from other tiles.
+per frame. The coin turns while money is counted. The icon of the strongest lasting ailment takes the place of the level, with the seconds of the timer below. `MAPF_NO_STATUS` leaves the display out, `MAPF_NO_ICONS` the icons, and `MAPF_IN_MENU` takes the icons from other tiles.
 
 ## On moved ROMs
 

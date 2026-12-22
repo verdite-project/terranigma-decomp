@@ -7,11 +7,6 @@
 # immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
 #   (minus1: of the byte before it)
 # copargs <COP or BRK> +<n> ...  n bytes of parameters behind it; addresses among them at these offsets
-code C5:D197-C5:D210 m16 x16 t1
-code C5:D211-C5:D26F m8 x16 t1
-code C5:D270-C5:D288 m8 x16 t1
-copargs C5:D286 +1 bank=85
-code C5:D289-C5:D290 m16 x16 t1
 code C5:D290-C5:D2F6 m16 x16 t1
 code C5:D316-C5:D318 m16 x16 t1
 code C5:D318-C5:D3A3 m8 x16 t1

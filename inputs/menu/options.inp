@@ -1,0 +1,83 @@
+wait 30
+hold Select 4
+wait 170
+hold Down 4
+wait 26
+hold Down 4
+wait 46
+hold A 4
+wait 86
+hold L 30
+wait 90
+hold Down 4
+wait 46
+hold Right 4
+wait 26
+hold Left 4
+wait 26
+hold Down 4
+wait 26
+hold Right 4
+wait 26
+hold Left 4
+wait 26
+hold Down 4
+wait 26
+hold Right 4
+wait 26
+hold Right 4
+wait 26
+hold Down 4
+wait 26
+hold Right 4
+wait 26
+hold Right 4
+wait 26
+hold Right 4
+wait 26
+hold Left 4
+wait 26
+hold Down 4
+wait 26
+hold Right 4
+wait 26
+hold Right 4
+wait 26
+hold Left 4
+wait 26
+hold Up 4
+wait 26
+hold Up 4
+wait 26
+hold Up 4
+wait 26
+hold Up 4
+wait 26
+hold Up 4
+wait 26
+hold Right 4
+wait 66
+hold Down 4
+wait 56
+hold X 4
+wait 66
+hold Down 4
+wait 26
+hold Y 4
+wait 66
+hold Select+Start 10
+wait 40
+hold Up 4
+wait 26
+hold Up 4
+wait 26
+hold Up 4
+wait 26
+hold Up 4
+wait 26
+hold Left 4
+wait 86
+hold B 4
+wait 86
+hold Select 4
+wait 120

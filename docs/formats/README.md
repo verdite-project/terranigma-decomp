@@ -12,6 +12,7 @@ Data that a codec knows is not in git. `tools/build.py` takes it from the ROM in
 | `scenes` | load scripts of all maps: text | [maps.md](maps.md) |
 | `sound` | driver, songs, effects, samples | [sound.md](sound.md) |
 | `stats` | levels, weapons, armour, spells, ailments, monsters: text | [stats.md](stats.md) |
+| `menus` | shops, prices of the spells, places of the menu cursor, plans of the dungeons: text | [menus.md](menus.md) |
 
 Packing: [packing.md](packing.md).
 

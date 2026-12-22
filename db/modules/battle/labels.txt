@@ -1,18 +1,5 @@
 # Fights, level, status display, use of items, spells. <address> <kind> <name>
 # --- menu_marks
-C5:D197 routine MenuMark_DrawDifference
-C5:D1D3 local better
-C5:D1EB routine MenuMark_DrawWornArmor
-C5:D1F7 local worn
-C5:D200 local nextPlace
-C5:D211 local found
-C5:D225 entry MenuMark_DrawAtPlace
-C5:D24A routine MenuMark_DrawWornWeapon
-C5:D256 local worn
-C5:D25F local nextPlace
-C5:D270 local found
-C5:D286 routine MenuTiles_Animate
-C5:D28D routine MenuTiles_End
 # --- player_palette
 C5:D290 routine PlayerPalette_Set
 C5:D2A7 local compare
@@ -409,7 +396,7 @@ C5:F0F6 local shown
 C5:F112 local countdown
 C5:F12F local done
 C5:F131 local noAilment
-C5:F142 routine Status_DrawIconsOfMap400
+C5:F142 routine Status_DrawMenuIcons
 C5:F151 local actionMap
 C5:F153 local draw
 C5:F1D7 local ailment

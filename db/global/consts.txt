@@ -89,6 +89,9 @@ PM_TILE_15             $0020 PlayerMove  # tile type $15: pose repeated while th
 PM_LEDGE               $0040 PlayerMove  # tile types 8-$B: jump down the ledge; also bumps like PM_BUMP
 PM_PUSH                $0080 PlayerMove  # tile type 5: pushing after 30 frames (84:8CDE, 8CEF, 8D00, 8D11)
 # mapFlags, from the map's header
+MAPF_NO_ICONS          $0200 MapFlag     # no icons in the status display
+MAPF_IN_MENU           $0400 MapFlag     # the box is open: status display and text windows in their form for the menu
+MAPF_NO_STATUS         $0800 MapFlag     # no status display
 MAPF_WATER_VEHICLE     $2000 MapFlag     # world map: water ($A0-$BF) is free, land is not
 MAPF_4000              $4000 MapFlag     # no status display and no player palette; leaving the map stores the place in the second return record
 MAPF_ACTION            $8000 MapFlag     # map with fights: running and attacks

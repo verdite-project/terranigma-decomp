@@ -26,7 +26,4 @@ FIRST_WEAPON           $0080 Item
 FIRST_ARMOR            $00A0 Item
 MAX_DAMAGE             9999  Damage
 MAX_LIFE               999   Damage
-MAPF_0400              $0400 MapFlag   # map with fights and the other set of status icons
-MAPF_NO_STATUS         $0800 MapFlag   # no status display
-MAPF_NO_ICONS          $0200 MapFlag   # no icons in the status display
 AF2_SPELL_NO_SCRIPT    $0008 ActorFlag2  # a spell does not start its onHitScript (Hit_NoteHitScript)

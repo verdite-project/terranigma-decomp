@@ -1,16 +1,4 @@
 # Header and line comments of the battle module. Format: docs/database.md of the toolkit.
-C5:D197 head Draws the difference that a piece of equipment would make beside its place in the menu: number and arrow,
-C5:D197 head moving up and down with frameCounter. In: 16-bit A and index, D = 0; X = offset of the place in D2:BE51 (x,
-C5:D197 head y), Y = actor whose place and attributes are used, $00 = new value, $02 = value now. A smaller new value:
-C5:D197 head arrow down (NumberSprite_DrawWorse), else arrow up. Clobbers A, X, Y, $00, $12, $14, $1C, $22.
-C5:D1EB head Draws the mark of the worn armour at its place in the inventory. In: 16-bit A and index, X = actor for the
-C5:D1EB head attributes (it gets $3E00). Nothing when activeArmor is 0; BRK when the inventory does not hold it. Keeps X
-C5:D1EB head unless there is a mark, then X = Y = actor. Clobbers A, Y, $00, $1C.
-C5:D225 head The end of both: A = first place of the row + 12 * number, the actor is Y and on the stack.
-C5:D24A head The same for activeWeapon. The mark is also drawn when no list of weapons is on the screen; the caller tests
-C5:D24A head that.
-C5:D286 head Task script: tile animation $3C, again and again.
-C5:D28D head Task script: ends the task. The menu puts it in place of MenuTiles_Animate.
 C5:D290 head Copies one of the player's palettes to paletteBuffer. In: 16-bit A and index; A = number of the palette, 0 =
 C5:D290 head that of activeWeapon (PlayerPalette_OfWeapon; 0 again without a weapon). Nothing happens when playerPalette
 C5:D290 head has the number already, and on maps with MAPF_4000 (but playerPalette is set). The 12 bytes from F3:DDF2 +
@@ -239,7 +227,7 @@ C5:EF9C head Script of the icons: loads palette and tiles of the active item, th
 C5:EF9C head ailment, its blinking icon, and the seconds left with the curse of death, as map sprites at the places of
 C5:EF9C head the layout. Runs also in spell frames. C4:D04A, called from here, lets the ailments take effect. 16-bit A
 C5:EF9C head and index.
-C5:F142 head The same for maps with MAPF_0400, whose pictures stand at other tiles. Out: carry set = done, or not a map
+C5:F142 head The same for maps with MAPF_IN_MENU, whose pictures stand at other tiles. Out: carry set = done, or not a map
 C5:F142 head with fights; carry clear = draw as usual. In: 16-bit A and index. Keeps X; clobbers A, Y, $12-$24.
 C5:F2B9 head Draws A / 60 in two digits at the place of the seconds. In: 16-bit A and index, X = offset in mapSprites, Y
 C5:F2B9 head = actor for the attributes (its yPos is set). Clobbers A, X, $12-$15, $1C.
@@ -396,7 +384,7 @@ CD:DC74 head First place with a spell in the row that begins with place A. Out: 
 CD:DC74 head when found; carry set = the row is empty and A as before. In: 16-bit A and index. Clobbers X, $00.
 CD:DC96 head Out: carry set = there is no spell. In: 16-bit A and index. Keeps X; clobbers A.
 CD:DCAA head Takes the spell at spellMenuPlace (or the first one there is) as activeSpell, chosenItem and itemNumber,
-CD:DCAA head chosenItemCount = its number, and loads its pictures. A spell that is not allowed here is shown grey. In:
+CD:DCAA head chosenCount = its number, and loads its pictures. A spell that is not allowed here is shown grey. In:
 CD:DCAA head 16-bit A and index. Keeps X; clobbers A, Y.
 CD:DCFE head Script of the player's record for spell 7: puts the weapon upright in front, stays untouchable. Remembers
 CD:DCFE head the facing in castFacing. 16-bit A and index, X = player; so all of these.

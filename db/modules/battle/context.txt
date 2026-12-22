@@ -1,5 +1,4 @@
 # Register contexts. Format: docs/database.md of the toolkit.
-C5:D197-C5:FA27 X=Actor Y=Actor
 C5:D66B-C5:D6A8 X=Actor Y=Monster
 C5:D813-C5:D829 X=Actor Y=Monster
 C5:D829-C5:D84C X=Monster Y=Monster

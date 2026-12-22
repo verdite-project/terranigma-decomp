@@ -48,7 +48,8 @@ code C5:A37E-C5:A3CD m16 x16 t1
 copargs C5:A3CB +2 bank=85
 code C5:A3CF-C5:A46A m16 x16 t1
 copargs C5:A468 +4 bank=85 code24=1
-code C5:A46E-C5:A4A3 m16 x16 t1
+code C5:A46E-C5:A487 m16 x16 t1
+code C5:A487-C5:A4A3 m16 x16 t1
 jumptable C5:A4A3-C5:A4BD site=C5:A4A2 bank=85 m16 x16 minus1
 code C5:A4BD-C5:A5EB m16 x16 t1
 copargs C5:A5E9 +5 bank=85
@@ -108,7 +109,8 @@ code C5:A962-C5:A964 m16 x16 t1
 copargs C5:A962 +5 bank=85
 code C5:A969-C5:A96B m16 x16 t1
 copargs C5:A969 +5 bank=85
-code C5:A970-C5:AA22 m16 x16 t1
+code C5:A970-C5:AA20 m16 x16 t1
+code C5:AA20-C5:AA22 m16 x16 t1
 copargs C5:AA20 +3 bank=85 ptr24=0
 code C5:AA25-C5:AA27 m16 x16 t1
 copargs C5:AA25 +1 bank=85
@@ -189,7 +191,8 @@ code C5:ABEB-C5:AC20 m16 x16 t1
 copargs C5:AC1E +1 bank=85
 code C5:AC21-C5:AC64 m16 x16 t1
 copargs C5:AC62 +1 bank=85
-code C5:AC65-C5:ACC9 m16 x16 t1
+code C5:AC65-C5:ACC7 m16 x16 t1
+code C5:ACC7-C5:ACC9 m16 x16 t1
 copargs C5:ACC7 +5 bank=85 code24=0
 code C5:ACCE-C5:ACE4 m16 x16 t1
 jumptable C5:ACE4-C5:ACF0 site=C5:ACE3 bank=85 m16 x16 minus1
@@ -213,7 +216,8 @@ code C5:AD86-C5:AD88 m16 x16 t1
 copargs C5:AD86 +4 bank=85 code24=1
 code C5:AD8C-C5:ADA7 m16 x16 t1
 copargs C5:ADA5 +4 bank=85 code24=1
-code C5:ADAB-C5:ADCE m16 x16 t1
+code C5:ADAB-C5:ADCC m16 x16 t1
+code C5:ADCC-C5:ADCE m16 x16 t1
 copargs C5:ADCC +3 bank=85
 code C5:ADD1-C5:ADE0 m16 x16 t1
 copargs C5:ADDE +3 bank=85
@@ -347,8 +351,9 @@ copargs C5:B0C2 +3 bank=85
 code C5:B0C7-C5:B0D3 m16 x16 t1
 copargs C5:B0C9 +0 bank=85 end
 copargs C5:B0D1 +3 bank=85
-code C5:B0D6-C5:B0DC m16 x16 t1
+code C5:B0D6-C5:B0DA m16 x16 t1
 copargs C5:B0D8 +0 bank=85 end
+code C5:B0DA-C5:B0DC m16 x16 t1
 copargs C5:B0DA +3 bank=85
 code C5:B0DF-C5:B0EE m16 x16 t1
 copargs C5:B0EC +3 bank=85
@@ -475,7 +480,8 @@ code C5:B48A-C5:B491 m16 x16 t1
 copargs C5:B48F +3 bank=85
 code C5:B494-C5:B49B m16 x16 t1
 copargs C5:B499 +3 bank=85
-code C5:B49E-C5:B4AD m16 x16 t1
+code C5:B49E-C5:B4A3 m16 x16 t1
+code C5:B4A3-C5:B4AD m16 x16 t1
 copargs C5:B4AB +3 bank=85
 code C5:B4B0-C5:B4BE m16 x16 t1
 copargs C5:B4BC +3 bank=85
@@ -492,8 +498,9 @@ code C5:B508-C5:B516 m16 x16 t1
 copargs C5:B514 +3 bank=85
 code C5:B519-C5:B51F m16 x16 t1
 copargs C5:B51D +3 bank=85
-code C5:B522-C5:B54F m16 x16 t1
+code C5:B522-C5:B531 m16 x16 t1
 copargs C5:B52F +0 bank=85 end
+code C5:B531-C5:B54F m16 x16 t1
 copargs C5:B54D +3 bank=85
 code C5:B552-C5:B556 m16 x16 t1
 copargs C5:B554 +4 bank=85 code24=1
@@ -851,7 +858,8 @@ code C5:BB7B-C5:BB81 m16 x16 t1
 copargs C5:BB7F +1 bank=85
 code C5:BB82-C5:BBAC m16 x16 t1
 copargs C5:BBAA +1 bank=85
-code C5:BBAD-C5:BC55 m16 x16 t1
+code C5:BBAD-C5:BC37 m16 x16 t1
+code C5:BC37-C5:BC55 m16 x16 t1
 copargs C5:BC53 +3 bank=85
 code C5:BC58-C5:BC84 m16 x16 t1
 copargs C5:BC82 +3 bank=85
@@ -881,9 +889,9 @@ copargs C5:BF84 +1 bank=85
 code C5:BF87-C5:BFB5 m16 x16 t1
 copargs C5:BFB3 +1 bank=85
 code C5:BFB6-C5:BFBE m16 x16 t1
-code C5:BFC8-C5:C06C m16 x16 t1
-code C5:C06C-C5:C26E m16 x16 t1
-code C5:C273-C5:C2D6 m16 x16 t1
+code C5:BFC8-C5:C26E m16 x16 t1
+code C5:C273-C5:C2D1 m16 x16 t1
+code C5:C2D1-C5:C2D6 m16 x16 t1
 copargs C5:C2D4 +3 bank=85
 code C5:C2D9-C5:C2E6 m16 x16 t1
 copargs C5:C2E4 +3 bank=85
@@ -891,14 +899,16 @@ code C5:C2E9-C5:C2F8 m16 x16 t1
 copargs C5:C2F6 +3 bank=85
 code C5:C2FB-C5:C474 m16 x16 t1
 copargs C5:C472 +5 bank=85 code24=0
-code C5:C479-C5:C61C m16 x16 t1
+code C5:C479-C5:C4E5 m16 x16 t1
+code C5:C4E5-C5:C61C m16 x16 t1
 code C5:C675-C5:C677 m16 x16 t1
 copargs C5:C675 +3 bank=85 ptr24=0
 code C5:C67A-C5:C683 m16 x16 t1
 copargs C5:C681 +1 bank=85
 code C5:C684-C5:C693 m16 x16 t1
 copargs C5:C691 +5 bank=85 code24=0
-code C5:C698-C5:C78C m16 x16 t1
+code C5:C698-C5:C784 m16 x16 t1
+code C5:C784-C5:C78C m16 x16 t1
 copargs C5:C78A +2 bank=85
 code C5:C78E-C5:C79F m16 x16 t1
 copargs C5:C79D +2 bank=85
@@ -937,10 +947,12 @@ jumptable C5:CA95-C5:CA97 site=C5:CA7E bank=85 m16 x16 minus1
 jumptable C5:CA99-C5:CA9B site=C5:CA7E bank=85 m16 x16 minus1
 jumptable C5:CA9D-C5:CA9F site=C5:CA7E bank=85 m16 x16 minus1
 jumptable C5:CAA1-C5:CAA3 site=C5:CA7E bank=85 m16 x16 minus1
-code C5:CAA3-C5:CB49 m16 x16 t1
+code C5:CAA3-C5:CB47 m16 x16 t1
+code C5:CB47-C5:CB49 m16 x16 t1
 copargs C5:CB47 +1 bank=85
 code C5:CB4A-C5:CB81 m16 x16 t1
-code C5:CB95-C5:CCC7 m16 x16 t1
+code C5:CB95-C5:CCC5 m16 x16 t1
+code C5:CCC5-C5:CCC7 m16 x16 t1
 copargs C5:CCC5 +3 bank=85
 code C5:CCCA-C5:CCE3 m16 x16 t1
 copargs C5:CCE1 +3 bank=85
@@ -973,7 +985,14 @@ code C5:CEDE-C5:CEE0 m16 x16 t1
 copargs C5:CEDE +3 bank=85 code24=0 end
 code C5:CEE3-C5:CEE5 m16 x16 t1
 copargs C5:CEE3 +3 bank=85 code24=0 end
-code C5:CEE8-C5:D197 m16 x16 t1
+code C5:CEE8-C5:CF36 m16 x16 t1
+code C5:CF36-C5:D0A3 m16 x16 t1
+code C5:D0A3-C5:D197 m16 x16 t1
+code C5:D197-C5:D210 m16 x16 t1
+code C5:D211-C5:D26F m8 x16 t1
+code C5:D270-C5:D288 m8 x16 t1
+copargs C5:D286 +1 bank=85
+code C5:D289-C5:D290 m16 x16 t1
 code CD:A080-CD:A35F m16 x16 t1
 code CD:A39F-CD:A3EE m16 x16 t1
 code CD:A6FB-CD:A889 m16 x16 t1

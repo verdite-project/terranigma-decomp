@@ -1,0 +1,39 @@
+wait 330
+hold Select 4
+wait 170
+hold Down 4
+wait 56
+hold A 4
+wait 126
+hold A 4
+wait 126
+hold A 4
+wait 86
+hold A 4
+wait 26
+hold A 4
+wait 86
+hold Up 4
+wait 66
+hold Right 4
+wait 26
+hold Right 4
+wait 26
+hold Right 4
+wait 26
+hold Right 4
+wait 26
+hold Right 4
+wait 66
+hold Down 4
+wait 26
+hold Down 4
+wait 26
+hold Down 4
+wait 66
+hold L 20
+wait 60
+hold A 4
+wait 86
+hold B 4
+wait 146
