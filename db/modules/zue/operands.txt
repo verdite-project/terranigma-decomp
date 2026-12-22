@@ -1,0 +1,6 @@
+# Operand expressions. Format: docs/database.md of the toolkit.
+# <address of the instruction> <expression>
+D0:AC65 AIL_ANY_LASTING
+D0:B2D3 AF_HIDDEN
+D0:B2D9 PS_FALLING
+D0:B319 AF_RUN_NESTED

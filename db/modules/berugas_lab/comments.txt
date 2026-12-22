@@ -12,7 +12,7 @@ D1:C256 head Shutters on maps $228 and $22C: closed until FLAG_LAB_LIGHT_ON ($15
 D1:C256 head Maps $228 (3), $22C. Tests FLAG_LAB_LIGHT_ON ($15A).
 D1:C27A head The two red and white devices on the wall of map $259; no action.
 D1:C27A head Map $259 (2).
-D1:C2C1 head Cabinets on map $22C that the hero can push: starts Prop_PushScript as a child and deletes itself.
+D1:C2C1 head Cabinets on map $22C that the hero can push: starts Prop_PushFromMiddleScript as a child and deletes itself.
 D1:C2C1 head Map $22C (3).
 D1:C2D1 head Task: tile animation $30 of the machines, once there is power (FLAG_LAB_POWER_ON ($15B)).
 D1:C2D1 head Maps $227 Lab 1F, $228. Tests FLAG_LAB_POWER_ON ($15B).

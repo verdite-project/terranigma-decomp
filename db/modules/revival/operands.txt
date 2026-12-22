@@ -1,0 +1,24 @@
+# Operand expressions. Format: docs/database.md of the toolkit.
+# <address of the instruction> <expression>
+D0:F2C4 AF_HIDDEN
+D0:F2CF .loword(~AF_HIDDEN)
+D0:F2DA .loword(~AF_HIDDEN)
+D0:F309 AF_HIDDEN
+D0:F314 .loword(~AF_HIDDEN)
+D0:F353 .loword(~AF_HIDDEN)
+D0:F3AD AF_HIDDEN
+D0:F3B8 .loword(~AF_HIDDEN)
+D0:F3F3 .loword(~AF_HIDDEN)
+D0:F469 AF_HIDDEN
+D0:F474 .loword(~AF_HIDDEN)
+D0:F4A9 .loword(~AF_HIDDEN)
+D0:F4E4 AF_HIDDEN
+D0:F4EF .loword(~AF_HIDDEN)
+D0:F526 .loword(~AF_HIDDEN)
+D0:F5A4 .loword(~AF_COLLIDES)
+D0:F5C6 AF_HIDDEN
+D0:F5D1 .loword(~AF_HIDDEN)
+D0:F611 AF_HIDDEN
+D0:F61C .loword(~AF_HIDDEN)
+D0:F633 AF_HIDDEN
+D0:F63F .loword(~AF_HIDDEN)

@@ -157,7 +157,32 @@ CF:0000-CF:8000  unsorted  unsorted/bank_cf_lo.s
 CF:8000-CF:B7FE  enemy  enemy/scripts_cf_8000.s  run=8F
 CF:B7FE-D0:0000  enemy  enemy/scripts_cf_b7fe.s  run=8F
 D0:0000-D0:8000  unsorted  unsorted/bank_d0_lo.s
-D0:8000-D1:0000  unsorted  unsorted/bank_d0_hi.s  run=90
+D0:8000-D0:8935  underworld  underworld/hole.s  run=90
+D0:8935-D0:8C52  underworld  underworld/portal.s  run=90
+D0:8C52-D0:8D89  towers  towers/star_shrine.s  run=90
+D0:8D89-D0:9264  towers  towers/gates.s  run=90
+D0:9264-D0:977B  towers  towers/tower1.s  run=90
+D0:977B-D0:9CE4  towers  towers/tower2.s  run=90
+D0:9CE4-D0:A12B  towers  towers/tower3.s  run=90
+D0:A12B-D0:A3E2  towers  towers/tower4.s  run=90
+D0:A3E2-D0:A7A9  towers  towers/tower5.s  run=90
+D0:A7A9-D0:AC4F  grecliff  grecliff/grecliff.s  run=90
+D0:AC4F-D0:B2BE  zue  zue/zue.s  run=90
+D0:B2BE-D0:B88E  zue  zue/altars.s  run=90
+D0:B88E-D0:BA0B  zue  zue/river.s  run=90
+D0:BA0B-D0:D0BA  canyon  canyon/leim.s  run=90
+D0:D0BA-D0:DBC0  canyon  canyon/old_lion.s  run=90
+D0:DBC0-D0:E64C  eklemata  eklemata/snow.s  run=90
+D0:E64C-D0:F28D  eklemata  eklemata/goat_cave.s  run=90
+D0:F28D-D0:F6F8  revival  revival/life.s  run=90
+D0:F6F8-D0:F70C  grecliff  grecliff/tint.s  run=90
+D0:F70C-D0:F720  zue  zue/tint.s  run=90
+D0:F720-D0:F7B2  eklemata  eklemata/filled_lake.s  run=90
+D0:F7B2-D0:F7D0  props  props/pushing.s  run=90
+D0:F7D0-D0:F8B8  props  props/hero.s  run=90
+D0:F8B8-D0:F935  props  props/souls.s  run=90
+D0:F935-D0:F9F0  props  props/levers.s  run=90
+D0:F9F0-D1:0000  props  props/push.s  run=90
 D1:0000-D1:8000  data  data/bank_d1_lo.s
 D1:8000-D1:8742  norfest  norfest/forest.s  run=91
 D1:8742-D1:87F0  norfest  norfest/beasts.s  run=91

@@ -1,3 +1,7 @@
 # Operand expressions. Format: docs/database.md of the toolkit.
 # <address of the instruction> <expression>
+D0:802B AF_HIDDEN
+D0:803D AF_COLLIDES
+D0:8509 PS_FALLING
+D0:8AD1 .loword(~AF_HIDDEN)
 D3:DB8E .loword(~AF_HIDDEN)

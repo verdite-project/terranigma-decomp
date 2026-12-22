@@ -1,0 +1,3 @@
+# Register contexts. Format: docs/database.md of the toolkit.
+D0:BA0B-D0:D0BA X=Actor Y=Actor
+D0:D0BA-D0:DBC0 X=Actor Y=Actor

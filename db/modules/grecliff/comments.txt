@@ -1,0 +1,21 @@
+# <address> head|pre|eol <text>
+D0:A7AE head Plant in Guiana, map $208, after $15E: tells the way to the birds, until FLAG_DARK_MORPH_BEATEN ($161). Before $15E only the haze of
+D0:A7AE head the dead world.
+D0:A7AE head Map $208 Guiana. Tests $15E.
+D0:A801 head The glittering thing in Periton's nest, map $145: gives item $7D, once.
+D0:A801 head Map $145. Gives item $7D.
+D0:A8BD head Boulders in the way on maps $154 and $165: only weapon $83 breaks them, others ring off.
+D0:A8BD head Maps $154 (4), $165 (2).
+D0:A900 head Floor pieces on map $156: fall one by one at random when the monster Quaker shakes the ground ($01E), and leave holes.
+D0:A900 head Map $156 (17). Tests $01E.
+D0:A9A1 head Map $157, once: as soon as the hero has weapon $83 a boulder falls and shuts him in; a hit with that weapon breaks it,
+D0:A9A1 head FLAG_GRECLIFF_BOULDER_BROKEN ($19E).
+D0:A9A1 head Map $157. Tests FLAG_GRECLIFF_BOULDER_BROKEN ($19E). Sets FLAG_GRECLIFF_BOULDER_BROKEN ($19E).
+D0:AA91 head Maps $15A and $15B: the hero falls through the shaft, faster and faster up to 8 pixels in a frame, then at that speed; left and
+D0:AA91 head right steer 2 pixels.
+D0:AA91 head Maps $15A, $15B.
+D0:AB13 head Map $14D, until $15F, when no monster is left: fanfare, the voice, new return places; then world map scene 7 with $04CC = 6, the
+D0:AB13 head birds.
+D0:AB13 head Map $14D. Tests $15F.
+D0:F6FD head Maps $154 and $157: makes the colours of the map darker once.
+D0:F6FD head Maps $154, $157.

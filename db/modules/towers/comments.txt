@@ -1,0 +1,127 @@
+# <address> head|pre|eol <text>
+D0:8C57 head Map $106: moves the starry sky slowly, one pixel right in 4 frames and one down in 8.
+D0:8C57 head Map $106.
+D0:8C77 head Map $106, the shrine on top of each tower: the hero steps to the stone (@heroSteps), which moves and shines. Then world map scene 7;
+D0:8C77 head $04CC tells it which continent comes back, 0 to 4 by the map the hero comes from ($105, $10C, $113, $11A, $123).
+D0:8C77 head Map $106.
+D0:8D8E head Gate of Tower 1. The first time a face appears on it and questions the hero; any answer opens the gate (FLAG_TOWER1_GATE_SPOKE
+D0:8D8E head ($115)). It is open at once for one who comes out, and closed once $196 is set.
+D0:8D8E head Map $100 Tower 1. Tests FLAG_BERUGA_DEAD ($196), FLAG_TOWER1_GATE_SPOKE ($115). Sets FLAG_TOWER1_GATE_SPOKE ($115).
+D0:90EA head Left part of the gate wall of a tower, moved half a tile out.
+D0:90EA head Maps $024, $100 Tower 1, $107 Tower 2, $10E Tower 3, $115 Tower 4, $11C Tower 5.
+D0:90F6 head Right part, turned.
+D0:90F6 head Maps $024, $100 Tower 1, $107 Tower 2, $10E Tower 3, $115 Tower 4, $11C Tower 5.
+D0:9104 head Tower 1, once: the camera climbs up the tower and the hero speaks; FLAG_TOWER1_LOOK ($100).
+D0:9104 head Map $100 Tower 1. Tests FLAG_TOWER1_LOOK ($100). Sets FLAG_TOWER1_LOOK ($100).
+D0:917F head Gate of Towers 2 to 5. Flag $100 + parameter tells whether the tower before is done: if not, two cells are closed and the face sends
+D0:917F head the hero away. Else it opens as at Tower 1. One who falls down from above ($0300) finds it open when he has landed; closed once $196
+D0:917F head is set.
+D0:917F head Maps $107 Tower 2, $10E Tower 3, $115 Tower 4, $11C Tower 5. Tests FLAG_BERUGA_DEAD ($196).
+D0:9269 head Map $101, once: opens the grate when no monster is left; FLAG_TOWER1_DOOR1_OPEN ($280), $281.
+D0:9269 head Map $101. Tests FLAG_TOWER1_DOOR1_OPEN ($280). Sets FLAG_TOWER1_DOOR1_OPEN ($280), $281.
+D0:92BB head Wandering soul on map $102, comes out of a broken thing. Its first talk (FLAG_TOWER1_SOUL1_MET ($10B)) also opens the way: the
+D0:92BB head camera shows it, FLAG_TOWER1_DOOR2_OPEN ($282), $283.
+D0:92BB head Map $102. Tests FLAG_TOWER1_SOUL1_MET ($10B). Sets FLAG_TOWER1_DOOR2_OPEN ($282), $283, FLAG_TOWER1_SOUL1_MET ($10B).
+D0:93F8 head Wandering soul on map $103, with a hint; FLAG_TOWER1_SOUL2_MET ($113).
+D0:93F8 head Map $103. Sets FLAG_TOWER1_SOUL2_MET ($113).
+D0:9470 head The cloaked guardian in front of the shrine of Tower 1 until FLAG_TOWER1_TRIAL_DONE ($114): talked to he vanishes, and four Huballs
+D0:9470 head come ($001).
+D0:9470 head Map $105. Tests FLAG_TOWER1_TRIAL_DONE ($114).
+D0:95FF head Huballs of maps $105 and $10B that stay hidden until $001: a puff (@puff), and they fight as monsters (D9:80E8).
+D0:95FF head Maps $105 (4), $10B (12).
+D0:964F head Door of the shrine of Tower 1, until $101. When no monster is left the voice praises the hero, FLAG_TOWER1_TRIAL_DONE ($114); then
+D0:964F head the door opens to one who stands before it: map $106.
+D0:964F head Map $105. Tests $101, FLAG_TOWER1_TRIAL_DONE ($114). Sets FLAG_TOWER1_TRIAL_DONE ($114). Goes to map $106.
+D0:977B head Wandering soul on map $108: hint on the statues; FLAG_TOWER2_SOUL1_MET ($116).
+D0:977B head Map $108. Sets FLAG_TOWER2_SOUL1_MET ($116).
+D0:97D8 head Wandering soul on map $109: hint on the switches; FLAG_TOWER2_SOUL2_MET ($118).
+D0:97D8 head Map $109. Sets FLAG_TOWER2_SOUL2_MET ($118).
+D0:9830 head Left statue on map $108: pushed right for $3C frames it slides one cell and opens a way; FLAG_TOWER2_STATUE_LEFT ($284).
+D0:9830 head Map $108. Tests FLAG_TOWER2_STATUE_LEFT ($284). Sets FLAG_TOWER2_STATUE_LEFT ($284).
+D0:989F head Right statue on map $108, pushed left; FLAG_TOWER2_STATUE_RIGHT ($285).
+D0:989F head Map $108. Tests FLAG_TOWER2_STATUE_RIGHT ($285). Sets FLAG_TOWER2_STATUE_RIGHT ($285).
+D0:990E head The two statues on map $10A that the hero can push about: starts Prop_PushFromMiddleScript as a child.
+D0:990E head Map $10A (2).
+D0:991D head Left statue on map $10B. The hero pushes it to one of its neighbours: to the left (x $90) is right, $002; to the right, up or down
+D0:991D head is wrong, $001, and the hidden Huballs come. Then it stands fast.
+D0:991D head Map $10B.
+D0:9987 head Right statue on map $10B: right (x $270) is the right side, $003; the others are wrong.
+D0:9987 head Map $10B.
+D0:99C1 head Left switch on map $109; FLAG_TOWER2_109_SWITCH_A ($286).
+D0:99C1 head Map $109. Tests FLAG_TOWER2_109_SWITCH_A ($286). Sets FLAG_TOWER2_109_SWITCH_A ($286).
+D0:99EB head Right switch on map $109; FLAG_TOWER2_109_SWITCH_B ($287).
+D0:99EB head Map $109. Tests FLAG_TOWER2_109_SWITCH_B ($287). Sets FLAG_TOWER2_109_SWITCH_B ($287).
+D0:9A15 head Upper left switch on map $10A; FLAG_TOWER2_10A_SWITCH_A ($288).
+D0:9A15 head Map $10A. Tests FLAG_TOWER2_10A_SWITCH_A ($288). Sets FLAG_TOWER2_10A_SWITCH_A ($288).
+D0:9A3F head Upper right switch on map $10A; FLAG_TOWER2_10A_SWITCH_B ($289).
+D0:9A3F head Map $10A. Tests FLAG_TOWER2_10A_SWITCH_B ($289). Sets FLAG_TOWER2_10A_SWITCH_B ($289).
+D0:9A69 head Lower left switch on map $10A; FLAG_TOWER2_10A_SWITCH_C ($28A).
+D0:9A69 head Map $10A. Tests FLAG_TOWER2_10A_SWITCH_C ($28A). Sets FLAG_TOWER2_10A_SWITCH_C ($28A).
+D0:9A93 head Lower right switch on map $10A; FLAG_TOWER2_10A_SWITCH_D ($28B).
+D0:9A93 head Map $10A. Tests FLAG_TOWER2_10A_SWITCH_D ($28B). Sets FLAG_TOWER2_10A_SWITCH_D ($28B).
+D0:9ABD head Switch on the island of map $10C: too far to press, a hit on it lays a bridge. Works again on each visit.
+D0:9ABD head Map $10C.
+D0:9B08 head Map $109, once: both switches (FLAG_TOWER2_109_SWITCH_A ($286), FLAG_TOWER2_109_SWITCH_B ($287)) open the way; FLAG_TOWER2_109_OPEN
+D0:9B08 head ($28C), $28D.
+D0:9B08 head Map $109. Tests FLAG_TOWER2_109_OPEN ($28C), FLAG_TOWER2_109_SWITCH_A ($286), FLAG_TOWER2_109_SWITCH_B ($287). Sets
+D0:9B08 head FLAG_TOWER2_109_OPEN ($28C), $28D.
+D0:9B7A head Map $10A, once: all four switches (FLAG_TOWER2_10A_SWITCH_A ($288) to FLAG_TOWER2_10A_SWITCH_D ($28B)) open the way;
+D0:9B7A head FLAG_TOWER2_10A_OPEN ($28E), $28F.
+D0:9B7A head Map $10A. Tests FLAG_TOWER2_10A_OPEN ($28E), FLAG_TOWER2_10A_SWITCH_A ($288), FLAG_TOWER2_10A_SWITCH_B ($289),
+D0:9B7A head FLAG_TOWER2_10A_SWITCH_C ($28A), FLAG_TOWER2_10A_SWITCH_D ($28B). Sets FLAG_TOWER2_10A_OPEN ($28E), $28F.
+D0:9BC9 head Map $10B, once: both statues at their right sides ($002, $003) open the way; FLAG_TOWER2_10B_OPEN ($290), $291.
+D0:9BC9 head Map $10B. Tests FLAG_TOWER2_10B_OPEN ($290). Sets FLAG_TOWER2_10B_OPEN ($290), $291.
+D0:9C10 head The guardian on map $10C until FLAG_TOWER2_GUARDIAN_MET ($117): talks and vanishes without a fight.
+D0:9C10 head Map $10C. Tests FLAG_TOWER2_GUARDIAN_MET ($117). Sets FLAG_TOWER2_GUARDIAN_MET ($117).
+D0:9C9F head Door of the shrine of Tower 2, until $103: opens after FLAG_TOWER2_GUARDIAN_MET ($117); map $106.
+D0:9C9F head Map $10C. Tests $103, FLAG_TOWER2_GUARDIAN_MET ($117). Goes to map $106.
+D0:9CE9 head First of four floor plates side by side over the gap on map $110. While its flag $001 is set the plate moves up and down and its
+D0:9CE9 head cell is a hole; with the flag clear it stands where it is, and one can walk on it. The levers (Prop_LeverScript) turn the flags.
+D0:9CE9 head Map $110.
+D0:9CF6 head Second plate, flag $002.
+D0:9CF6 head Map $110.
+D0:9D03 head Third plate, flag $003.
+D0:9D03 head Map $110.
+D0:9D10 head Fourth plate, flag $004.
+D0:9D10 head Map $110.
+D0:9D86 head Map $111: stairs come out of the wall step by step when the hero comes to the wall, once (FLAG_TOWER3_STAIRS_111 ($111)); later they
+D0:9D86 head are there at once.
+D0:9D86 head Map $111. Tests FLAG_TOWER3_STAIRS_111 ($111). Sets FLAG_TOWER3_STAIRS_111 ($111).
+D0:9E64 head Map $112: both levers ($001, $002) bring the stairs, and also a swarm of Huballs ($003); FLAG_TOWER3_STAIRS_112 ($112).
+D0:9E64 head Map $112. Tests FLAG_TOWER3_STAIRS_112 ($112). Sets FLAG_TOWER3_STAIRS_112 ($112).
+D0:9EB7 head The eight Huballs of map $112: jump out one after another behind $003 and fight (D9:80E8).
+D0:9EB7 head Map $112 (8).
+D0:9EFC head First floor plate at the right of the narrow way on map $10F, drawn in front; else as the next.
+D0:9EFC head Map $10F.
+D0:9F06 head Floor plates at the right on map $10F: when the hero is level with one it slides left into the gap and can be walked on.
+D0:9F06 head Map $10F (3).
+D0:9F2D head The same from the left.
+D0:9F2D head Map $10F (4).
+D0:9F54 head Floor plates on map $10F that break away $3C frames after the hero has come within $30 pixels.
+D0:9F54 head Map $10F (8).
+D0:9FA0 head Map $113, once: in the middle of the hall the guardian's voice speaks, the ways are taken away and the monsters come ($001). When
+D0:9FA0 head they are beaten ($002) the voice lets the hero go on; FLAG_TOWER3_TRIAL_DONE ($11A).
+D0:9FA0 head Map $113. Tests FLAG_TOWER3_TRIAL_DONE ($11A). Sets FLAG_TOWER3_TRIAL_DONE ($11A).
+D0:A0EE head Door of the shrine of Tower 3, until $105: opens after FLAG_TOWER3_TRIAL_DONE ($11A); map $106.
+D0:A0EE head Map $113. Tests $105, FLAG_TOWER3_TRIAL_DONE ($11A). Goes to map $106.
+D0:A130 head The guardian on map $118 until FLAG_TOWER4_CADETS_BEATEN ($11C): speaks when the hero comes, vanishes, and three Cadets come ($001).
+D0:A130 head Map $118. Tests FLAG_TOWER4_CADETS_BEATEN ($11C).
+D0:A206 head The three Cadets: hidden until $001, then they flicker in and fight (D9:87E9).
+D0:A206 head Map $118 (3).
+D0:A24F head Map $118: counts the monsters; when three are gone FLAG_TOWER4_CADETS_BEATEN ($11C) is set and the spikes at both sides open. Later
+D0:A24F head they are open at once.
+D0:A24F head Map $118. Tests FLAG_TOWER4_CADETS_BEATEN ($11C). Sets FLAG_TOWER4_CADETS_BEATEN ($11C).
+D0:A2D2 head Door of the shrine of Tower 4, map $11A, until $107. Before FLAG_TOWER4_SHOW_SEEN ($11D) the voice takes the hero to its show on map
+D0:A2D2 head $11B, after it the door leads to map $106.
+D0:A2D2 head Map $11A. Tests $107, FLAG_TOWER4_SHOW_SEEN ($11D). Goes to map $106, $11B.
+D0:A376 head Map $11B: at $001 the show is over, FLAG_TOWER4_SHOW_SEEN ($11D); back to $11A.
+D0:A376 head Map $11B. Sets FLAG_TOWER4_SHOW_SEEN ($11D). Goes to map $11A.
+D0:A38B head Wandering soul on map $118; FLAG_TOWER4_SOUL_MET ($11B).
+D0:A38B head Map $118. Sets FLAG_TOWER4_SOUL_MET ($11B).
+D0:A3E7 head The guardian on map $11D until FLAG_TOWER5_ORB_REFLECTED ($19B): holds the hero fast, gathers six lights and throws an orb. If the
+D0:A3E7 head hero wears Elle's Cape (armor $BF) the orb is thrown back and the guardian vanishes ($001); else it hits him (Tower5_OrbHitsHero).
+D0:A3E7 head Map $11D. Tests FLAG_TOWER5_ORB_REFLECTED ($19B). Sets FLAG_TOWER5_ORB_REFLECTED ($19B).
+D0:A5D5 head Script of the orb when it hits: moves the hero 8 times 4 pixels down, then deletes the orb.
+D0:A6BB head Common start of the six lights: in front of the map, effect frames, their stats. X = actor.
+D0:A6D2 head Map $123, until $109, when no monster is left: fanfare, the voice, map $106.
+D0:A6D2 head Map $123. Tests $109. Goes to map $106.

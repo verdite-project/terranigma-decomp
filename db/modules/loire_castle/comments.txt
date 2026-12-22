@@ -12,7 +12,7 @@ D4:830B head Map $0A3 Quarters. Tests $065, FLAG_PORTRAIT_FOUND ($148). Clears $
 D4:843E head Guard who blocks the corridor, two texts in turn. He is there except in the night when the guards are drugged, when
 D4:843E head LoireCastle_FallenGuardScript takes his place.
 D4:843E head Map $0B4. Tests $065, FLAG_PORTRAIT_FOUND ($148).
-D4:845C head The same guard asleep on the floor in the drugged night: a thing that the hero can push aside (Prop_HeavyPushScript).
+D4:845C head The same guard asleep on the floor in the drugged night: a thing that the hero can push aside (Prop_PushScript).
 D4:845C head Map $0B4. Tests $065, FLAG_PORTRAIT_FOUND ($148).
 D4:84F8 head Guard of the lounge ($0A9) and of the hall in front of it ($0AB); gone once exactly one of FLAG_CANDIDATES_CALLED ($060) and
 D4:84F8 head FLAG_AUDIENCE_OVER ($06E) is set. In the hall he asks whether the hero wants to marry the Princess and closes the way to the right
@@ -100,8 +100,8 @@ D4:AAFF head The King asleep in his bed in room $0B3: animation only.
 D4:AAFF head Map $0B3 King.
 D4:AB0F head What the King says in his sleep: do not touch the statue.
 D4:AB0F head Map $0B3 King.
-D4:AB62 head The statue in the bedroom of the King, a thing that can be pushed (Prop_HeavyPushScript). When the hero arrives in the cell beside
-D4:AB62 head it, he comes out from behind it: the statue slides away and back.
+D4:AB62 head The statue in the bedroom of the King, a thing that can be pushed (Prop_PushScript). When the hero arrives in the cell beside it, he
+D4:AB62 head comes out from behind it: the statue slides away and back.
 D4:AB62 head Map $0B3 King.
 D4:ABA6 head Player script: animation 1 of set 3, then control back.
 D4:ABBA head Meilin in the hall $0AB. After FLAG_PORTRAIT_FOUND ($148) she runs to the hero and takes the portrait back (FLAG_MEILIN_HAS_PORTRAIT

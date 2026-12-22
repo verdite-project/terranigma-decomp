@@ -1,0 +1,59 @@
+# <address> head|pre|eol <text>
+D0:BA10 head Two cacti on map $212 that talk until FLAG_DARK_MORPH_BEATEN ($161); another text before $160.
+D0:BA10 head Map $212 Canyon (2). Tests $160.
+D0:BB08 head Owl at the way into the canyon, talks until FLAG_DARK_MORPH_BEATEN ($161). While $0A9 is clear or after FLAG_CANYON_DONE ($162) it
+D0:BB08 head stops a hero who goes down at its side.
+D0:BB08 head Map $212 Canyon. Tests FLAG_CANYON_DONE ($162), $0A9, FLAG_DARK_MORPH_BEATEN ($161), $160.
+D0:BC8C head Script part (COP_CALL_SCRIPT): one hop of Leim, up 40 pixels and down 8.
+D0:BD0E head Two birds beside Leim on map $213, until FLAG_CANYON_DONE ($162): they attack like the crested birds (CE:8CBB) when the hero is
+D0:BD0E head within $40 pixels.
+D0:BD0E head Map $213 (2). Tests FLAG_CANYON_DONE ($162).
+D0:BD2F head Leim on map $213 until FLAG_LEIM_213_DONE ($155). After the first talk (FLAG_LEIM_MET ($127)) he walks and hops his way through the
+D0:BD2F head map, and monsters can hit him; the hero follows and guards him. If he is hit he is lost (Canyon_LeimCaught213). At the end he waits
+D0:BD2F head below a cliff until the hero stands at its wall, leaps up over him, waits for him on top and runs ahead; FLAG_LEIM_213_DONE ($155).
+D0:BD2F head Map $213. Tests FLAG_CANYON_DONE ($162), FLAG_LEIM_213_DONE ($155), FLAG_LEIM_MET ($127). Sets FLAG_LEIM_MET ($127),
+D0:BD2F head FLAG_LEIM_213_DONE ($155).
+D0:BF3E head Death script of Leim on map $213: the stage begins again.
+D0:BF3E head Goes to map $213.
+D0:C142 head Leim on map $214 between FLAG_LEIM_213_DONE ($155) and FLAG_LEIM_214_DONE ($156): comes in with the hero, waits for the first talk
+D0:C142 head ($001), goes ahead to the end of the map as before; FLAG_LEIM_214_DONE ($156).
+D0:C142 head Map $214. Tests FLAG_CANYON_DONE ($162), FLAG_LEIM_214_DONE ($156), FLAG_LEIM_213_DONE ($155). Sets FLAG_LEIM_214_DONE ($156).
+D0:C279 head Death script on map $214.
+D0:C279 head Goes to map $214.
+D0:C330 head Leim on map $215 between FLAG_LEIM_214_DONE ($156) and FLAG_LEIM_215_DONE ($157). He stops where he does not know the way:
+D0:C330 head Canyon_Leim215LeimMistakeTalk, the fork Canyon_Leim215LeimForkTalk with a question to the hero, and Canyon_Leim215LeimDeadEndTalk at
+D0:C330 head a dead end. FLAG_LEIM_215_DONE ($157) at the end.
+D0:C330 head Map $215. Tests FLAG_CANYON_DONE ($162), FLAG_LEIM_215_DONE ($157), FLAG_LEIM_214_DONE ($156). Sets FLAG_LEIM_215_DONE ($157).
+D0:C840 head Death script on map $215.
+D0:C840 head Goes to map $215.
+D0:CAB3 head Leim on map $216 between FLAG_LEIM_215_DONE ($157) and FLAG_LEIM_216_DONE ($158): follows the hero to see him fight, with praise for
+D0:CAB3 head each monster. At the stone bridge he runs ahead, and falls where the stones have gone; else he waits on the other side;
+D0:CAB3 head FLAG_LEIM_216_DONE ($158).
+D0:CAB3 head Map $216. Tests FLAG_CANYON_DONE ($162), FLAG_LEIM_216_DONE ($158), FLAG_LEIM_215_DONE ($157). Sets FLAG_LEIM_216_DONE ($158).
+D0:CD14 head Leim on map $217 between FLAG_LEIM_216_DONE ($158) and FLAG_LEIM_217_DONE ($159): shows the cliff and races the hero to its top in
+D0:CD14 head leaps from side to side.
+D0:CD14 head Map $217. Tests FLAG_CANYON_DONE ($162), FLAG_LEIM_217_DONE ($159), FLAG_LEIM_216_DONE ($158). Sets FLAG_LEIM_217_DONE ($159).
+D0:CFC1 head Leim on map $218 between FLAG_LEIM_217_DONE ($159) and FLAG_LEIM_218_DONE ($128): feels a monster, then leaps on ahead;
+D0:CFC1 head FLAG_LEIM_218_DONE ($128).
+D0:CFC1 head Map $218. Tests FLAG_CANYON_DONE ($162), FLAG_LEIM_218_DONE ($128), FLAG_LEIM_217_DONE ($159). Sets FLAG_LEIM_218_DONE ($128).
+D0:D059 head The six stones of the bridge on map $216 until FLAG_LEIM_216_DONE ($158): a stone falls when the hero or Leim is on it, and leaves a
+D0:D059 head hole after $1E frames.
+D0:D059 head Map $216 (6). Tests FLAG_LEIM_216_DONE ($158).
+D0:D0BF head Leim on the ledge of map $219 during the fight with the old lion, between FLAG_LEIM_218_DONE ($128) and FLAG_CANYON_DONE ($162). As
+D0:D0BF head long as the cell $0B/$0A is free (type 0 or 1) he pushes the next boulder down ($008, $004).
+D0:D0BF head Map $219. Tests FLAG_CANYON_DONE ($162), FLAG_LEIM_218_DONE ($128).
+D0:D123 head The boulder: rolls along the ledge to x = $B8, falls, and becomes a tile that the hero can lift. The first time Leim says so ($002).
+D0:D123 head Map $219.
+D0:D1B1 head The old lion on map $219, between FLAG_LEIM_218_DONE ($128) and FLAG_CANYON_DONE ($162). He greets the hero and then spits at him.
+D0:D1B1 head His life is set back to 10000 on each hit; after the sixth hit he asks for mercy and opens a way up. When the hero has gone up to
+D0:D1B1 head the row $60 the ground breaks and he falls to map $21A.
+D0:D1B1 head Map $219. Tests FLAG_CANYON_DONE ($162), FLAG_LEIM_218_DONE ($128). Sets $0FF.
+D0:D25F head Hit and death script of the old lion: life back to 10000; counts five hits in frame cell $26, then he gives up.
+D0:D25F head Clears $0FF. Goes to map $21A.
+D0:D3A5 head Script of the shot when the hero parries it: harmless, a small burst, gone.
+D0:D535 head Map $21A, the pit: the hero hears how Leim fights the old lion above and wins; $001.
+D0:D535 head Map $21A.
+D0:D83D head Leim on map $21A after $001: comes down, thanks the hero; a thing falls from above (@fallenThing) and he wonders about it ($002). He
+D0:D83D head leaves to call a gull: FLAG_CANYON_DONE ($162), and the hero stands on the world map.
+D0:D83D head Map $21A. Sets FLAG_CANYON_DONE ($162).
+D0:CD03 head Animations of Leim behind the hero by direction, for COP_FOLLOW_ACTOR.
