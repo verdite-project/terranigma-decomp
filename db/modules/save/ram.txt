@@ -1,0 +1,11 @@
+# RAM of the save module. Format: docs/database.md of the toolkit.
+7E:0496 2 saveSlot            note=game that is played, 0-2
+7E:04C8 2 menuRow             in=C7:8000-C7:8FDE,C7:CA62-C7:CD0E note=entry of the list, or row of the letters
+7E:04C6 2 menuColumn          in=C7:8000-C7:8FDE note=column of the letters; copy: the game to copy; saved: number for the text
+7E:04C4 2 nameKana            in=C7:8000-C7:8FDE note=not 0 = letters from $80 on are being entered
+7E:04BC 2 nameLength          in=C7:8000-C7:8FDE note=letters entered
+7E:04BE 2 namePtr             in=C7:8000-C7:8FDE note=bytes in playerName
+7E:04C0 2 nameLetter          in=C7:8000-C7:8FDE note=letter under the hand
+7E:0610 $C playerName         note=bytes of the text code, 0 ends it
+7E:061C $C slotName           note=name of the game being listed
+30:7FFE 2 slotLast            note=save RAM: game used last, 0-2, or 3

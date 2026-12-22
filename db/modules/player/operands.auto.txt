@@ -80,100 +80,19 @@ C4:D832 .loword(SwimSpeed_Table)  # ptrimm, seeds.txt:427
 C4:D851 .loword(SwimSpeed_Table)  # ptrimm, seeds.txt:428
 C4:DC83 .loword(Carried_ThrowDown)  # ptrimm, trace.txt:1937
 C4:DD9E .loword(Magirock_HoldControl)  # ptrimm, trace.txt:1938
-C7:8037 .loword(Extra_TilesED9543)  # ptrimm, trace.txt:906
-C7:8067 .loword(Font)  # ptrimm, seeds.txt:390
-C7:80AB .loword(SaveMenuTexts)  # ptrimm, seeds.txt:391
-C7:8108 .loword(Extra_ScreenE06DBF)  # ptrimm, trace.txt:907
-C7:8239 .loword(SaveMenuTexts+131)  # ptrimm, seeds.txt:392
-C7:8242 .loword(SaveMenuTexts+129)  # ptrimm, seeds.txt:491
-C7:8249 .loword(SaveMenuTexts)  # ptrimm, seeds.txt:492
-C7:8666 .loword(Extra_TilesED9543)  # ptrimm, trace.txt:908
-C7:8696 .loword(Extra_ScreenE9198F)  # ptrimm, trace.txt:909
-C7:86AE .loword(Extra_PaletteCE7096)  # ptrimm, trace.txt:910
-C7:86CB .loword(Map004_Tiles0)  # ptrimm, seeds.txt:450
-C7:86FB .loword(Extra_PaletteCF0953)  # ptrimm, trace.txt:911
-C7:8728 .loword(SaveMenuTexts+53)  # ptrimm, seeds.txt:493
-C7:8735 .loword(SaveMenuTexts+206)  # ptrimm, seeds.txt:494
-C7:873B .loword(SaveMenuTexts+256)  # ptrimm, seeds.txt:495
-C7:87F6 .loword(SaveMenuTexts+129)  # ptrimm, seeds.txt:496
-C7:87FD .loword(SaveMenuTexts+96)  # ptrimm, seeds.txt:497
-C7:88C9 .loword(SaveMenuTexts+276)  # ptrimm, seeds.txt:498
-C7:88D0 .loword(SaveMenuTexts+131)  # ptrimm, seeds.txt:499
-C7:8DA1 .loword(Font)  # ptrimm, seeds.txt:422
-C7:8FB5 .loword(data_C78FD0)  # ptrimm, seeds.txt:393
-C7:8FC6 .loword(data_C78FD7)  # ptrimm, seeds.txt:394
-C7:91DC .loword(loc_C79212-1)  # ptrimm, seeds.txt:504
-C7:920A .loword(loc_C79212-1)  # ptrimm, seeds.txt:505
-C7:922E .loword(loc_C79264-1)  # ptrimm, seeds.txt:506
-C7:925C .loword(loc_C79264-1)  # ptrimm, seeds.txt:507
-C7:9280 .loword(loc_C792B7-1)  # ptrimm, seeds.txt:508
-C7:92AF .loword(loc_C792B7-1)  # ptrimm, seeds.txt:509
-C7:92D6 .loword(loc_C7930D-1)  # ptrimm, seeds.txt:510
-C7:9305 .loword(loc_C7930D-1)  # ptrimm, seeds.txt:511
+C7:91DC .loword(Player_UseRightEnd-1)  # ptrimm, seeds.txt:504
+C7:920A .loword(Player_UseRightEnd-1)  # ptrimm, seeds.txt:505
+C7:922E .loword(Player_UseLeftEnd-1)  # ptrimm, seeds.txt:506
+C7:925C .loword(Player_UseLeftEnd-1)  # ptrimm, seeds.txt:507
+C7:9280 .loword(Player_UseDownEnd-1)  # ptrimm, seeds.txt:508
+C7:92AF .loword(Player_UseDownEnd-1)  # ptrimm, seeds.txt:509
+C7:92D6 .loword(Player_UseUpEnd-1)  # ptrimm, seeds.txt:510
+C7:9305 .loword(Player_UseUpEnd-1)  # ptrimm, seeds.txt:511
 C7:9520 .loword(Carried_Idle)  # ptrimm, trace.txt:1955
 C7:9646 .loword(Carried_LiftObject)  # ptrimm, trace.txt:1956
 C7:96CD .loword(Extra_FramesF287D9)  # ptrimm, trace.txt:912
 C7:96D5 .loword(Extra_FramesF287D9)  # ptrimm, trace.txt:913
 C7:96DD .loword(Extra_FramesF287D9)  # ptrimm, trace.txt:914
 C7:970A .loword(Extra_TilesE6C278)  # ptrimm, trace.txt:915
-C7:97A4 .loword(Extra_PaletteF3EAE6)  # ptrimm, trace.txt:916
-C7:9826 .loword(Extra_PaletteAnimsDC8000)  # ptrimm, trace.txt:917
-C7:9849 .loword(Extra_PaletteAnimsDC8000)  # ptrimm, trace.txt:918
-C7:987F .loword(Extra_PaletteAnimsDC8000)  # ptrimm, trace.txt:919
-C7:98F9 .loword(data_C79B28)  # ptrimm, seeds.txt:482
-C7:9905 .loword(data_C79B59)  # ptrimm, seeds.txt:483
-C7:9911 .loword(data_C79BE1)  # ptrimm, seeds.txt:484
-C7:AC16 .loword(SineBytes)  # ptrimm, seeds.txt:476
-C7:AD22 .loword(SineBytes)  # ptrimm, seeds.txt:477
-C7:B39F .loword(data_C7B3ED)  # ptrimm, seeds.txt:485
-C7:B3B0 .loword(data_C7B3DC)  # ptrimm, seeds.txt:486
-C7:B3C1 .loword(data_C7B3E6)  # ptrimm, seeds.txt:487
-C7:B3D2 .loword(data_C7B3F7)  # ptrimm, seeds.txt:488
-C7:B79A .loword(sub_C7B7A1)  # ptrimm, trace.txt:1957
 C7:C863 .loword(data_D9D859)  # ptrimm, trace.txt:920
 C7:C915 .loword(Player_CrawlStart)  # ptrimm, trace.txt:1958
-C7:CB0D .loword(SaveMenuTexts+134)  # ptrimm, seeds.txt:500
-C7:CB5A .loword(SaveMenuTexts+134)  # ptrimm, seeds.txt:408
-C7:CB5E .loword(SaveMenuTexts+170)  # ptrimm, seeds.txt:395
-C7:CF0E .loword(StaffRoll)  # ptrimm, seeds.txt:501
-C7:CF2E .loword(Extra_Mode7TilesE155D7)  # ptrimm, trace.txt:921
-C7:CF5E .loword(Extra_Mode7MapEB1BEE)  # ptrimm, trace.txt:922
-C7:CF95 .loword(Extra_ScreenFC671C)  # ptrimm, trace.txt:923
-C7:CFC5 .loword(Extra_TilesF96E10)  # ptrimm, trace.txt:924
-C7:CFF5 .loword(Actor_Tiles021)  # ptrimm, seeds.txt:451
-C7:D025 .loword(Extra_TilesF84249)  # ptrimm, trace.txt:925
-C7:D055 .loword(Extra_Mode7TilesF60000)  # ptrimm, trace.txt:926
-C7:D06D .loword(Extra_Mode7MapFA4C0B)  # ptrimm, trace.txt:927
-C7:D144 .loword(Extra_PaletteFD06E2)  # ptrimm, trace.txt:930
-C7:D161 .loword(Extra_PaletteEE7F75)  # ptrimm, trace.txt:931
-C7:D3A9 .loword(Extra_Mode7TilesF4711B)  # ptrimm, trace.txt:962
-C7:D3DF .loword(Extra_Mode7MapFB3CD3)  # ptrimm, trace.txt:963
-C7:D41C .loword(Extra_TilesF837F4)  # ptrimm, trace.txt:964
-C7:D54B .loword(Extra_Mode7TilesF663F1)  # ptrimm, trace.txt:973
-C7:D57B .loword(Extra_Mode7MapF82D90)  # ptrimm, trace.txt:974
-C7:D5AB .loword(Extra_PaletteFD0F85)  # ptrimm, trace.txt:975
-C7:D5CF .loword(Extra_TilesFB7ABD)  # ptrimm, trace.txt:976
-C7:D5FF .loword(Extra_ScreenFD36D4)  # ptrimm, trace.txt:977
-C7:D62F .loword(Extra_PaletteFD4358)  # ptrimm, trace.txt:978
-C7:D64C .loword(Extra_Mode7TilesEF46C0)  # ptrimm, trace.txt:979
-C7:D79D .loword(Extra_PaletteFD1085)  # ptrimm, trace.txt:980
-C7:D8C9 .loword(Extra_Mode7TilesE155D7)  # ptrimm, trace.txt:981
-C7:D8F9 .loword(Extra_Mode7MapEB1BEE)  # ptrimm, trace.txt:982
-C7:D929 .loword(Extra_PaletteFD04A2)  # ptrimm, trace.txt:983
-C7:D94D .loword(Extra_Tiles2bppEBD625)  # ptrimm, trace.txt:984
-C7:D97D .loword(Extra_ScreenFC671C)  # ptrimm, trace.txt:985
-C7:DFC9 .loword(sub_C7DFD0)  # ptrimm, trace.txt:1959
-C7:E1B3 ^data_C7E329  # ptrarg bank of the call at C7:E1B8
-C7:E1B5 .loword(data_C7E329)  # ptrarg Y of the call at C7:E1B8
-C7:E1BF ^data_C7E32C  # ptrarg bank of the call at C7:E1C4
-C7:E1C1 .loword(data_C7E32C)  # ptrarg Y of the call at C7:E1C4
-C7:E1DC ^data_C7E32F  # ptrarg bank of the call at C7:E1E1
-C7:E1DE .loword(data_C7E32F)  # ptrarg Y of the call at C7:E1E1
-C7:E311 ^data_C7E329  # ptrarg bank of the call at C7:E316
-C7:E313 .loword(data_C7E329)  # ptrarg Y of the call at C7:E316
-C7:E31D ^data_C7E32C  # ptrarg bank of the call at C7:E322
-C7:E31F .loword(data_C7E32C)  # ptrarg Y of the call at C7:E322
-C7:F35F .loword(Extra_InputCE057D)  # ptrimm, trace.txt:1007
-C7:F665 .loword(Extra_PaletteCE2A0C+96)  # ptrimm, trace.txt:1008
-C7:F682 .loword(Extra_PaletteCE2A0C+96)  # ptrimm, trace.txt:1009
-C7:F69F .loword(Extra_PaletteCE2A0C+96)  # ptrimm, trace.txt:1010

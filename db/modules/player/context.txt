@@ -8,7 +8,5 @@ C4:CD4C-C4:CFAB X=SwimControl
 C4:D6D0-C4:D869 X=SwimControl
 # two records of the list of VRAM copies
 C4:CFB7-C4:D018 Y=?
-C7:8000-C7:C0D6 D=$0000 X=Actor Y=Actor
-C7:C740-C7:CD0E D=$0000 X=Actor Y=Actor
-C7:CEB1-C7:EBFD D=$0000 X=Actor Y=Actor
-C7:F358-C8:0000 D=$0000 X=Actor Y=Actor
+C7:9160-C7:979F D=$0000 X=Actor Y=Actor
+C7:C740-C7:C91D D=$0000 X=Actor Y=Actor

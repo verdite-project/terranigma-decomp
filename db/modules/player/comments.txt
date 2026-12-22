@@ -2,9 +2,9 @@
 C4:8000 head Control script after a hit: the fight code writes its address into the controller (C5:D7EA) with the
 C4:8000 head direction of the push in anim (0 = down, 1 = up, 2 = right, 3 = left). While on a ladder, a cliff or
 C4:8000 head a ledge (playerState $0061) the player lets go and falls (Player_LetGoDown, facing up
-C4:8000 head Player_DropUp); in a crawl passage or in the water only stunTimer = -48 is set and that control goes
-C4:8000 head on. Otherwise the body gets a knock-back pose, a carried thing is dropped, and after 26 frames the
-C4:8000 head player stands, looking at what hit them.
+C4:8000 head Player_LetGoUp); in a crawl passage or in the water only stunTimer = -48 is set and that control
+C4:8000 head goes on. Otherwise the body gets a knock-back pose, a carried thing is dropped, and after 26 frames
+C4:8000 head the player stands, looking at what hit them.
 C4:809B head Drops the carried thing in front of the player: Carried_DropForward becomes the script of
 C4:809B head carriedActor, both carry bits of playerState go. In: 16-bit A. Clobbers A, Y.
 C4:80B2 head Body script: knock-back downwards (set 0, animation $0D), then frozen until the control script goes
@@ -346,8 +346,8 @@ C4:A44F head The same upwards.
 C4:A460 head The same to the right.
 C4:A464 head The same to the left.
 C4:A466 head Common end of left and right.
-C4:A475 head Body script: thrust facing down (set 4, animation 0, sound 1), once; attack kind 0, attackPower 0.
-C4:A475 head Moves forward with velocity $54 only while DOWN is held.
+C4:A475 head Body script: thrust facing down (set 4, animation 0, sound 1), once; attack kind 0, attackKindBits
+C4:A475 head 0. Moves forward with velocity $54 only while DOWN is held.
 C4:A49C head The same facing up.
 C4:A4C3 head The same facing right.
 C4:A4C7 head The same facing left.
@@ -356,7 +356,7 @@ C4:A4C9 head is closed for the player (Player_IsPointBlocked) a short thrust wit
 C4:A52D head In: testX, testY. Out: carry set = that cell is closed for the player (PlayerBlocked_Table). Keeps
 C4:A52D head X.
 C4:A540 head Body script: rapid thrusts facing down (set 5, animation 0, sound 4), repeated; attack kind 1,
-C4:A540 head attackPower $8400.
+C4:A540 head attackKindBits $8400.
 C4:A55B head The same facing up.
 C4:A576 head The same facing right.
 C4:A587 head The same facing left.
@@ -378,14 +378,14 @@ C4:A646 head PlayerPose_CrouchDown facing left.
 C4:A648 head Common end of left and right.
 C4:A652 head PlayerPose_JumpDown for left and right; the mirroring comes from the crouch.
 C4:A664 head Body script: attack in a jump, facing down (set 4, animation 6, sound 5), once; attack kind 2,
-C4:A664 head attackPower $4400.
+C4:A664 head attackKindBits $4400.
 C4:A67F head The same facing up.
 C4:A69A head The same facing left.
 C4:A69E head The same facing right.
 C4:A6A0 head Common end of left and right.
 C4:A6B9 head Body script: lands from the jump attack, by playerFacing: sound $0F, attack kind 0.
 C4:A6F1 head Body script: attack out of the run, facing down (set 4, animation $0C, velocity $27, sound 6), then
-C4:A6F1 head slower with set 3; attack kind 3, attackPower $1400, no hits for 38 frames.
+C4:A6F1 head slower with set 3; attack kind 3, attackKindBits $1400, no hits for 38 frames.
 C4:A717 head The same facing up.
 C4:A73D head The same facing right.
 C4:A741 head The same facing left.
@@ -395,13 +395,13 @@ C4:A77B head The same facing up.
 C4:A78F head The same facing right.
 C4:A7A3 head The same facing left.
 C4:A7B7 head Body script: attack in a run jump, facing down: sound $0E, a start animation (set 4, $18), then
-C4:A7B7 head sound 3 and the spin repeated; attack kind 4, attackPower $2400.
+C4:A7B7 head sound 3 and the spin repeated; attack kind 4, attackKindBits $2400.
 C4:A7DB head The same facing up.
 C4:A7FF head The same facing right.
 C4:A803 head The same facing left.
 C4:A805 head Common end of left and right.
 C4:A827 head Body script: slides on after the run-jump attack, by playerFacing, repeated; attack kind 4 stays,
-C4:A827 head attackPower $1400.
+C4:A827 head attackKindBits $1400.
 C4:A859 head Body script: falls down a ledge, facing down: AF_COLLIDES off, AF_NO_HIT on, sound $10; fallRounds
 C4:A859 head counts the rounds of the animation.
 C4:A87F head The same facing up.
@@ -883,3 +883,53 @@ C4:DD82 head Magirock_HoldControl, plays the lifting pose by playerFacing, sets 
 C4:DD82 head Status_Text15, adds one to counterTotal (decimal) and sets the flag; then the player stands and this
 C4:DD82 head actor is deleted.
 C4:DE80 head Control script without an exit: nothing until the text is over.
+C7:9160 head End of what the A button did with a thing: stunTimer 0, AF_FROZEN of the player off, then
+C7:9160 head Player_ReturnControl. In: X = controller.
+C7:9175 head PS_LOCKED off; the script of the controller goes on where Player_Use was called (returnAddr,
+C7:9175 head returnBank, kept in turnTime and velNumber). The directions that are held now do not count until
+C7:9175 head they are released (padIgnore, padRepeat).
+C7:9199 head Script part of the controller, called when A is pressed (L and A on a map without fights): with the
+C7:9199 head thing in front of the player, by playerFacing. Nothing while a text is open. Order: somebody to talk
+C7:9199 head to (Actor_FindAt, Actor_Talk), a chest, a thing to lift or a plate to push up (Cell_FindUsable,
+C7:9199 head Player_OpenOrLift), then somebody two cells further behind a counter (cell $20), and up or down a
+C7:9199 head low passage (Player_TryCrawl).
+C7:9215 head The same to the left.
+C7:9267 head The same downwards; at the end the low passage.
+C7:92BD head The same upwards.
+C7:9313 head In: X = actor in front of the player, Y = way back - 1 if it has nothing to say, the controller on
+C7:9313 head the stack. An actor with a talkRoutine runs it: at once with AF2_TURNED, with AF2_TALK_ANY only when
+C7:9313 head it looks at the player. talkFlag with talkChoice: if the flag is set and talkChoice is not negative
+C7:9313 head one of the short refusals comes instead (bank 92).
+C7:939A head The chest cannot be opened (its first flag is clear), or a thing is already lifted: back to
+C7:939A head Player_ReturnControl.
+C7:939E head In: X = record of the chest (offset at D9:D859), $00 = kind from Cell_FindUsable: 0 = a thing to
+C7:939E head lift, the tile number at $01; 1 = chest on the ground, 2 = chest in front (tile $F0); 3 = plate
+C7:939E head (Player_PushPlateUp). $02 bit 15 = the chest stands behind a wall edge.
+C7:939E head Chest: PS_LOCKED, stunTimer $300. The record: x, y, flags, then with bit 7 of the flags a flag that
+C7:939E head must be set, with bit 6 a flag that picks one of two items, then the item (bit 15 = money) and the
+C7:939E head number of its own flag. The thing comes up over the head (Item_LoadIcon4, PlayerPose_LiftFront ..),
+C7:939E head the tile changes to the open chest, text, Item_Give or Money_Add; bits 3 and 4 of the flags = a
+C7:939E head great item: song $34 for 360 frames. Then the flag is set. If Item_HasRoom says no, only a text
+C7:939E head (local noRoom).
+C7:939E head Thing to lift: liftedKind = the record of tile $FA, $FB or $FC; PlayerPose_PickUp,
+C7:939E head Carried_LiftObject, PS_HOLDS, and Player_CarryStand. The counter of the controller is the statistics
+C7:939E head of the thing or $F8. Seen in a run: lifting.
+C7:967E head In: X = controller, $1C, $22 = map point. xPos, yPos = middle and lower edge of its cell, for
+C7:967E head COP_SET_TILE_AT.
+C7:9697 head The picture of the lifted thing for the sprites: 16 colours of its palette (from blockTable1 of its
+C7:9697 head tile) to line 7F:07F0 and four tiles for VRAM $46A0 (list of VRAM copies), by the frame number at +2
+C7:9697 head of the record liftedKind. In: itemNumber = tile. Keeps X, DB; clobbers A, Y.
+C7:9724 head Kind 3 of Player_OpenOrLift: a plate over the player ($F3): PlayerPose_PushUp, then the tiles $F5,
+C7:9724 head $F4, $F7, $F6 one after the other, sound $1A; then Player_StandUp.
+C7:C740 head In: $1C, $22 = map point, $20, $26 = a second point or $20 = 0. Out: carry set, X = first actor
+C7:C740 head whose box holds one of them (AF_NO_TOUCH_ATTACK set, so persons and things, no enemies), and A does
+C7:C740 head not count any more (padIgnore, padHeld). 16-bit A and index. Clobbers $1E, $24, Y kept.
+C7:C7AE head In: $1C, $22 = map point in front of the player, carry set = the player looks up or down (x may be
+C7:C7AE head between two cells, y not), clear = left or right. Out: carry set = something is there, Y = X, X =
+C7:C7AE head chest record, $00 = kind (Player_OpenOrLift), A does not count any more. Kinds: tile $FA to $FC = to
+C7:C7AE head lift; tile type 4 or tile $F0 (only upwards) with a chest record of this map and cell; tile $F3 =
+C7:C7AE head plate. Above an edge (type $10) the cell over it is taken. With something in the hands only $F3.
+C7:C7AE head 16-bit A and index. Clobbers A, $1E, $24.
+C7:C8B4 head In: playerX, playerY, playerFacing 0 to 2. When the player stands on a whole cell and all cells in
+C7:C8B4 head front are of type $1B, the script of the controller goes on with Player_CrawlStart (returnAddr).
+C7:C8B4 head Clobbers A, X, $1C, $22.

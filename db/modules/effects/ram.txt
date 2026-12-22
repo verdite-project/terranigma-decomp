@@ -1,0 +1,6 @@
+# RAM of the effects module. Format: docs/database.md of the toolkit.
+7E:04C2 2 spellFxPhase        in=C7:B046-C7:C0D6 note=step of a spell, shared with its script in bank CD
+7E:00FB 2 beamCenterX         in=C7:A916-C7:B046 note=on the screen
+7E:00F9 2 beamCenterY         in=C7:A916-C7:B046
+7E:00FD 2 beamCounter         in=C7:A916-C7:B046 note=error term of the circle
+7E:5100 $100 beamWave         in=C7:A916-C7:B046

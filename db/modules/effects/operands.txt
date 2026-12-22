@@ -1,0 +1,12 @@
+# Names for the operands that are flags. Format: docs/database.md of the toolkit.
+C7:9FB6 .loword(~AF_HIDDEN)
+C7:A087 .loword(~AF_HIDDEN)
+C7:A0B1 .loword(~AF_HIDDEN)
+C7:A17F .loword(~AF_COLLIDES)
+C7:A188 AF_MOVES_HIDDEN
+C7:A1BE .loword(~AF_COLLIDES)
+C7:A1C7 AF_MOVES_HIDDEN
+C7:A27C .loword(~AF_HIDDEN)
+C7:B421 .loword(~AF_HIDDEN)
+C7:C079 AF_MOVES_HIDDEN
+C7:C0AE AF_MOVES_HIDDEN

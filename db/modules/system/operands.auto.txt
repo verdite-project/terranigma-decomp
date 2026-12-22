@@ -11,22 +11,22 @@ C0:9A17 .loword(PlayerPose_GetItem)  # ptrimm, trace.txt:1825
 C0:9A44 .loword(Player_ControlParked)  # ptrimm, trace.txt:1826
 C0:9C29 .loword(Cop_SetPlayerVelocity-1)  # retaddr pushed for RTS/RTL, $9C66+1 is a labelled instruction
 C0:9C4F .loword(Cop_SetPlayerVelocity-1)  # retaddr pushed for RTS/RTL, $9C66+1 is a labelled instruction
-C0:9CBB .loword(sub_C7A418)  # ptrimm, trace.txt:1827
-C0:9CC0 .loword(sub_C7A43A)  # ptrimm, trace.txt:1828
-C0:9CD3 .loword(sub_C7A614)  # ptrimm, trace.txt:1829
-C0:9CD8 .loword(sub_C7A636)  # ptrimm, trace.txt:1830
-C0:9CF4 .loword(sub_C7A206)  # ptrimm, trace.txt:1831
-C0:9CF9 .loword(sub_C7A228)  # ptrimm, trace.txt:1832
+C0:9CBB .loword(WindowCircle_RoundInit)  # ptrimm, trace.txt:1827
+C0:9CC0 .loword(WindowCircle_Round)  # ptrimm, trace.txt:1828
+C0:9CD3 .loword(WindowCircle_ClippedInit)  # ptrimm, trace.txt:1829
+C0:9CD8 .loword(WindowCircle_Clipped)  # ptrimm, trace.txt:1830
+C0:9CF4 .loword(WindowCircle_FlatInit)  # ptrimm, trace.txt:1831
+C0:9CF9 .loword(WindowCircle_Flat)  # ptrimm, trace.txt:1832
 C0:9DF3 .loword(Polygon_Script)  # ptrimm, trace.txt:1833
-C0:A079 .loword(sub_C7A916)  # ptrimm, trace.txt:1834
-C0:A07E .loword(sub_C7A922)  # ptrimm, trace.txt:1835
-C0:A083 .loword(sub_C7A94C)  # ptrimm, trace.txt:1836
+C0:A079 .loword(BeamWindow_MainInverted)  # ptrimm, trace.txt:1834
+C0:A07E .loword(BeamWindow_MainInside)  # ptrimm, trace.txt:1835
+C0:A083 .loword(BeamWindow_Main)  # ptrimm, trace.txt:1836
 C0:B0CB .loword(Chase_Aim)  # ptrimm, seeds.txt:312
-C0:B3E1 .loword(sub_C7A17C)  # ptrimm, trace.txt:1837
-C0:B451 .loword(sub_C7A1BB)  # ptrimm, trace.txt:1838
+C0:B3E1 .loword(NumberPop_Main)  # ptrimm, trace.txt:1837
+C0:B451 .loword(NumberPop_MainB)  # ptrimm, trace.txt:1838
 C0:B51E .loword(data_CDBCC3)  # ptrimm, seeds.txt:401
-C0:B6AE .loword(sub_C7C9A2)  # ptrimm, trace.txt:1839
-C0:B755 .loword(sub_C7C91D)  # ptrimm, trace.txt:1840
+C0:B6AE .loword(Camera_FlyScroll)  # ptrimm, trace.txt:1839
+C0:B755 .loword(Camera_FlyActor)  # ptrimm, trace.txt:1840
 C0:B85B .loword(Player_ControlParked)  # ptrimm, trace.txt:1841
 C0:B86F .loword(Carried_Drop)  # ptrimm, trace.txt:1842
 C0:C56C .loword(SineBytes)  # ptrimm, seeds.txt:455
@@ -44,7 +44,7 @@ C0:C92E .loword(loc_C0C956-1)  # retaddr pushed for RTS/RTL, $C955+1 is a labell
 C0:C9FA .loword(sub_C5E313)  # ptrimm, trace.txt:1843
 C0:CA4B .loword(sub_C5E0D5)  # ptrimm, trace.txt:1844
 C0:CA66 .loword(sub_C5E191)  # ptrimm, trace.txt:1845
-C0:CA87 .loword(sub_C7CA22)  # ptrimm, trace.txt:1846
+C0:CA87 .loword(Actor_TalkBreak)  # ptrimm, trace.txt:1846
 C0:CAC8 .loword(sub_C5E5D7)  # ptrimm, trace.txt:1847
 C0:CB7F .loword(sub_C5E5D7)  # ptrimm, trace.txt:1848
 C0:CCDC .loword(Player_BalanceOnEdge)  # ptrimm, trace.txt:1849
