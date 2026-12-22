@@ -1,0 +1,682 @@
+# Map of the SPC700 sound driver of Terranigma (Europe): three pieces that the main CPU sends from
+# C6:AC42. Input of driver.py (syntax: tools/snesdis/spc700/gensrc.py). Names say what the code shows.
+# driver.py adds the free stretches between the pieces and the names in tcall/pcall instructions.
+
+org 01E0
+top driver.s
+inc spc700.inc
+
+ext F0 TEST
+ext F1 CONTROL
+ext F2 DSPADDR
+ext F3 DSPDATA
+ext F4 CPUIO0
+ext F5 CPUIO1
+ext F6 CPUIO2
+ext F7 CPUIO3
+ext FA T0DIV
+ext FB T1DIV
+ext FC T2DIV
+ext FD T0OUT
+ext FE T1OUT
+ext FF T2OUT
+
+const - Channels are indexed by X = channel * 2: 0-$0E are the eight music channels, $10 and $12 the
+const - two effect channels, which play on voices 6 and 7. All tables have 11 pairs of bytes ($16).
+const FIRST_EFFECT_CHANNEL $10
+const -
+const - Bytes of a track: 0 end, 1-$7F note length, then:
+const FIRST_NOTE $80
+const TIE $C8
+const REST $C9
+const FIRST_PERCUSSION $CA
+const FIRST_COMMAND $E0
+const CMD_CALL $EF
+const CMD_SLIDE $F9
+const PERCUSSION_NOTE $A4        ; every percussion note sounds at this pitch
+const -
+const MAX_VOLUME $C8
+const EFFECT_VOLUME $96          ; volume of an effect channel before its first command
+const PAN_CENTRE $0A
+const EFFECT_VOICES_OFF $3F      ; music voices that an effect leaves alone (0-5)
+const START_TEMPO $20
+const MAIN_VOLUME $60
+const FIRST_HOST_COMMAND $F0
+const EFFECTS_REPLACED $11       ; high byte of orderStart: the song lies where the effects were
+
+rcmt ---- direct page: host
+var 00 hostLast 2 ports 0 and 1 as last taken
+var 02 effectRequest 2 effect number for channel $10 and for channel $12
+var 04 hostAck 2 shown in ports 0 and 1: the command that was carried out
+var 06 songState 2 shown in ports 2 and 3: 1 while a song plays
+var 08 hostCommand 1 waiting command, 0 = none
+var 09 hostParam 1 its parameter
+var 0C musicVolume 1 host command $F5
+var 0D tempoAdd 1 host command $F6
+var 0E mono 1 host commands $F7, $F8
+var 0F nextEchoDelay 1 echo delay to set when the song has stopped
+rcmt
+rcmt ---- direct page: work and song state
+var 10 songStarted
+var 11 work11
+var 12 work12 1 DSP register of a voice; bit 7: sign of a step
+var 13 channelFlags 1 bit 7: the pitch must be written
+var 14 value 2 pitch or pan as fraction and whole number
+var 16 tmpA 2
+var 18 tmpB 2
+var 1A zero 2 never written after the start
+var 1C fading 1 host command $F1: a slow fade-out runs
+var 1D musicLevel 1 falls to 0 in a slow fade-out
+var 1E startWait 1 ticks before a new song starts
+var 1F volumeDirty 1 voices whose volume must be calculated again
+var 20 adsrMask 1 $7F while a song is stopped: voices fall back to GAIN
+var 21 globalTranspose
+var 22 patternCount 1 only written
+var 23 orderPtr 2
+var 25 repeatCount
+var 26 channelIndex 1 X of the current channel
+var 27 channelBit 1 bit of its voice
+var 28 mutedVoices 1 voices that must not be written
+var 29 mutedMusic 1 mutedVoices while the effect channels run
+var 2A effectPass 1 $FF while the effect channels run
+rcmt
+rcmt ---- direct page: DSP registers and what they are made of (Dsp_Sources)
+var 2B echoVoices
+var 2C echoWait 1 counts up to echoDelay: the echo buffer is not valid before
+var 2D echoTicks
+var 2E echoLeftOut
+var 2F echoRightOut
+var 30 keyOn
+var 31 keyOff
+var 32 flags 1 DSP register FLG
+var 33 echoFeedback
+var 34 pitchModulation 1 never set
+var 35 noiseVoices
+var 36 echoVoicesOut
+var 37 echoDelay
+rcmt
+rcmt ---- direct page: values of the whole song, each with its fade
+var 38 tempoFraction
+var 39 tempoLow
+var 3A tempo
+var 3B tempoFadeTime
+var 3C tempoTarget
+var 3D tempoStep 2
+var 3F masterVolumeLow
+var 40 masterVolume
+var 41 masterFadeTime
+var 42 masterTarget
+var 43 masterStep 2
+var 45 echoLeftLow
+var 46 echoLeft
+var 47 echoRightLow
+var 48 echoRight
+var 49 echoLeftStep 2
+var 4B echoRightStep 2
+var 4D echoFadeTime
+var 4E echoLeftTarget
+var 4F echoRightTarget
+rcmt
+rcmt ---- channels, + X
+var 50 chNoteTime 1 ticks to the next note
+var 51 chGateTime 1 ticks to the end of the sound
+var 66 chVolumeFadeTime
+var 67 chPanFadeTime
+var 7C chSlideTime
+var 7D chSlideDelay
+var 92 chVibratoWait
+var 93 chVibratoDepth
+var A8 chTremoloWait
+var A9 chTremoloDepth
+var BE chTrack 1 next byte of the track
+var BF chTrackHigh 1 0 = the channel is off
+var D4 chTuning
+var D5 chTuningHigh
+var 0100 chVolumeLow
+var 0101 chVolume
+var 0116 chVolumeStep
+var 0117 chVolumeStepHigh
+var 012C chCallCount 1 how often the called track still plays
+var 012D chLevel 1 volume with all factors
+var 0142 chPanLow
+var 0143 chPan
+var 0158 chPanStep
+var 0159 chPanStepHigh
+var 016E chVibratoFadePos
+var 016F chPanPhase 1 parameter of `pan`; bits 7 and 6 turn the phase of a side
+var 0184 chPitchLow
+var 0185 chPitch
+var 019A chPitchStep
+var 019B chPitchStepHigh
+var 01B0 chSlideTarget
+var 01B1 chTune
+var 0200 chNoteLength
+var 0201 chDuration
+var 0216 chVelocity
+var 0217 chInstrument
+var 022C chReturn
+var 022D chReturnHigh
+var 0242 chCalled
+var 0243 chCalledHigh
+var 0258 chBendTime
+var 0259 chBendDelay
+var 026E chBendAfter 1 1: from the note away; 0: towards the note
+var 026F chBendRange
+var 0284 chVibratoPhase
+var 0285 chVibratoRate
+var 029A chVibratoDelay
+var 029B chVibratoFade
+var 02B0 chVibratoFadeStep
+var 02B1 chVibratoFullDepth
+var 02C6 chTremoloPhase
+var 02C7 chTremoloRate
+var 02DC chTremoloDelay
+var 02DD chTranspose
+rcmt
+rcmt ---- sent by the main CPU with every song
+var 0FE8 durations 8 the first digit after a note length
+var 0FF0 velocities 16 the second digit
+var 10FC orderStart 2 address of the word in front of the order list
+var 10FE echoStart 2 first byte after the samples
+var 1100 effectTable 2 addresses of the effects; entry 0 is not used
+var FF00 chPercussionBase
+var FF01 chPercussionSaved
+var FFAB instrumentMap 1 instrument number of a song -> instrument slot
+var FFC0 tcallVectors
+
+# ---------------------------------------------------------------------------------- the pieces
+file 01E0 vectors.s Addresses for tcall 15 to tcall 0. They lie where the stack begins: Driver_Start pops them to $FFC0.
+file 0300 main.s Start, main loop and commands of the main CPU.
+file 058E music.s Order list, tracks and notes.
+file 0772 channel.s Fades, vibrato, tremolo and slides of a channel.
+file 098C commands.s The commands of a track.
+file 0C2E effects.s Effect channels, ports and echo buffer.
+file 0DCE tables.s Tables.
+file FF16 page_ff.s Short routines for pcall, in the page $FF.
+
+ptrs 01E0 16 Tcall_Vectors 1
+entry 0300
+label 0300 Driver_Start
+cmt 0300 Clears the direct page, moves the tcall vectors to $FFC0, sets the timers and the DSP registers.
+eol 0303 Tcall_Vectors - 1
+local 0307 clear
+local 0311 vectors
+eol 031A 64 / 8000 s = 8 ms: effects
+eol 031D 128 / 8000 s = 16 ms: not read
+eol 0320 128 / 64000 s = 2 ms: main loop and tempo
+imm 0325 DSP_MVOLL
+imm 0329 DSP_MVOLR
+imm 032D DSP_EVOLL
+imm 0331 DSP_EVOLR
+imm 0337 DSP_DIR
+eol 0335 sample directory at $0F00
+imm 033B DSP_GAIN
+imm 033D $AF
+local 033F gain
+imm 0350 START_TEMPO
+
+label 0356 Driver_Loop
+cmt 0356 One pass for each step of timer 2 (2 ms). Writes the DSP registers, looks for effects every 8 ms,
+cmt 0356 and moves the song on when tempoFraction runs over.
+local 036E echoReady
+local 0378 register
+eol 037E echo registers wait until the buffer has been filled
+local 0383 echoOff
+local 0386 write
+opnd 0386 0 Dsp_Registers-1
+opnd 038B 0 Dsp_Sources-1
+local 0392 next
+imm 039F EFFECTS_REPLACED
+eol 03A1 no effects with this song
+eol 03A7 every 8 ms
+local 03AD noEffects
+eol 03BB two timer steps at once: also a tick
+label 03BF Driver_Tick
+cmt 03BF One tick of the song, then the echo and main volume. Ticks for each second: (tempo + tempoAdd) * 500 / 256.
+imm 03D6 MAIN_VOLUME
+imm 03DA DSP_MVOLL
+imm 03DE DSP_MVOLR
+eol 03EC the slow fade-out has reached 0
+label 03EF Driver_LoopEnd
+label 03F2 Driver_BetweenTicks
+cmt 03F2 No tick in this pass: vibrato, tremolo and slides are drawn between two ticks.
+local 03FB channel
+local 0402 next2
+label 0408 Driver_LoopEnd2
+
+label 040B Loader_Start
+cmt 040B Host command $FF: takes blocks with the protocol of the IPL ROM ($AA and $BB, $CC, counter in port 0).
+cmt 040B A block with 0 in port 1 ends it; the driver then goes on, its state is kept.
+imm 040B $BB
+local 0411 wait
+label 0419 Loader_Block
+label 041D Loader_Byte
+label 0425 Loader_Store
+opnd 0425 0 a:$0000
+opnd 042B 0 Loader_Store+2
+opnd 0439 0 Loader_Store+1
+opnd 043C 0 Loader_Store+2
+eol 0425 the address is written into the instruction
+label 0431 Loader_Counter
+label 0437 Loader_Next
+eol 0447 timers on, ports cleared
+
+label 044D Host_Command
+cmt 044D In: A = hostCommand. Jumps through Host_Handlers with A = parameter; below $F0 nothing happens.
+imm 044E FIRST_HOST_COMMAND
+imm 0452 $0F
+eol 0452 $FF
+eol 0456 $FE, set by Host_Stop itself
+opnd 045C 0 Host_Handlers+1
+opnd 0460 0 Host_Handlers
+eol 0466 the main CPU sees that the command was taken
+label 0468 Host_Done
+ptrs 046E 9 Host_Handlers 1
+cmt 046E Host commands $F0-$F8. $F9-$FD would read the words behind it.
+eol 046E $F0
+eol 0470 $F1
+eol 0472 $F2
+eol 0474 $F3
+eol 0476 $F4
+eol 0478 $F5
+eol 047A $F6
+eol 047C $F7
+eol 047E $F8
+
+label 0480 Host_WaitSilence
+cmt 0480 Second half of Host_Stop: waits until no voice gives a sound (OUTX), switches the channels off and sets
+cmt 0480 the echo delay of the next song; when the echo buffer has moved, all variables of the ports become 0.
+imm 0487 DSP_OUTX
+local 0489 voice
+local 049A silent
+opnd 04A1 0 chTrackHigh+2
+opnd 04A3 0 chTrackHigh+4
+opnd 04A5 0 chTrackHigh+6
+opnd 04A7 0 chTrackHigh+8
+opnd 04A9 0 chTrackHigh+10
+opnd 04AB 0 chTrackHigh+12
+opnd 04AD 0 chTrackHigh+14
+opnd 04AF 0 chTrackHigh+16
+opnd 04B1 0 chTrackHigh+18
+label 04C6 Host_WaitEcho
+imm 04D3 DSP_MVOLL
+imm 04D7 DSP_MVOLR
+label 04DB Host_ClearPorts
+eol 04DB called with A = 0
+label 04E4 Host_WaitEnd
+
+label 04E5 Host_Stop
+cmt 04E5 $F0: ends the song at once. In: A = echo delay of the next song (0 becomes 1).
+cmt 04E5 ADSR is switched off in every voice, so that GAIN lets it fall; command $FE does the rest.
+local 04EA store
+imm 04EC DSP_ADSR1
+local 04EE voice2
+imm 0500 $FE
+label 0506 Host_FadeOut
+cmt 0506 $F1: fades the song out, then stops it. In: A = echo delay of the next song.
+local 050B store2
+label 0511 Host_MuteAll
+cmt 0511 $F2: no voice is written any more.
+label 0513 Host_Mute
+cmt 0513 $F3: In: A = voices that are muted.
+label 0518 Host_Play
+cmt 0518 $F4: starts the song in memory.
+opnd 0534 0 chTrackHigh+FIRST_EFFECT_CHANNEL
+opnd 0536 0 chTrackHigh+FIRST_EFFECT_CHANNEL+2
+label 0545 Host_SetVolume
+cmt 0545 $F5: In: A = music volume.
+label 0548 Host_SetTempoAdd
+cmt 0548 $F6: In: A = value added to the tempo.
+label 054B Host_SetStereo
+label 054F Host_SetMono
+
+label 0553 Song_Init
+cmt 0553 Sets all music channels to their start values; runs in each tick of startWait.
+local 0558 channel3
+imm 055D PAN_CENTRE
+imm 0587 START_TEMPO
+label 058D Song_Return
+
+label 058E Song_Tick
+cmt 058E One tick: a host command if one waits, then order list, notes and fades. X, Y, A are free.
+label 0595 Song_Run
+label 05A0 Order_Next
+cmt 05A0 Reads the order list up to the next pattern and starts its eight tracks.
+local 05B0 repeat
+eol 05B0 0 before: the count starts; from $81 on it starts again each time
+local 05B9 target
+label 05C3 Order_Pattern
+imm 05C7 15
+local 05C9 track
+opnd 05CB 0 chTrack
+local 05D6 channel4
+eol 05E1 a channel without instrument gets number 0
+local 05E2 clear2
+label 05F4 Song_Channels
+label 05FB Song_Channel
+label 0605 Track_Next
+eol 0605 0 = end
+eol 0609 inside a call?
+eol 060C the pattern is over
+label 0623 Track_Length
+eol 0628 a second byte below $80: duration and velocity
+opnd 0631 0 durations
+opnd 063B 0 velocities
+label 0643 Track_Event
+imm 0643 FIRST_COMMAND
+label 064A Track_Note
+local 0659 gate
+label 065D Song_Hold
+label 065E Song_Slide
+label 065F Song_NextChannel
+local 0672 tempo
+local 0674 echoFade
+local 068B echoRight2
+local 068D masterFade
+local 069A master
+local 069F output
+local 06AB channel6
+local 06B0 next3
+label 06B7 Note_Return
+label 06B8 Note_Start
+cmt 06B8 tcall 11. In: Y = note byte, X = channel. Keys the voice on; ties and rests do nothing here.
+imm 06B8 FIRST_PERCUSSION
+imm 06BD PERCUSSION_NOTE
+local 06BF pitch
+imm 06BF TIE
+local 0713 bendTarget
+label 071D Note_WritePitch
+label 071F Pitch_Write
+cmt 071F In: value = pitch (note number and fraction), X = channel. Writes the DSP pitch of the voice.
+opnd 0723 0 Pitch_Table+1
+opnd 0728 0 Pitch_Table
+opnd 072D 0 Pitch_Table+3
+opnd 0731 0 Pitch_Table+2
+eol 0741 pitch * tuning / 256
+imm 0765 DSP_PITCHL
+
+label 0772 Channel_Output
+cmt 0772 tcall 13. In: X = channel. Volume and pan fades, tremolo, and the two volume registers of the voice.
+imm 0776 <chVolumeLow
+imm 0778 >chVolumeLow
+eol 077C chVolume
+local 077E tremolo
+local 0797 wave
+local 079B store3
+local 07A3 waiting
+local 07A5 noTremolo
+local 07AA panFade
+imm 07AE <chPanLow
+imm 07B0 >chPanLow
+eol 07B4 chPan
+local 07B6 changed
+label 07C5 Channel_WriteVolume
+cmt 07C5 In: value = pan (0-20 and fraction), X = channel. Writes left, then right volume.
+local 07DC side
+opnd 07DE 0 Pan_Curve+1
+opnd 07E2 0 Pan_Curve
+opnd 07EC 0 Pan_Curve
+local 07FB phase
+local 0801 write2
+imm 0805 20
+label 0812 Channel_OutputEnd
+label 0813 Channel_Gate
+cmt 0813 tcall 15. In: X = channel. Between two notes: keys the voice off at the end of its duration unless a
+cmt 0813 tie follows (looks ahead through commands and calls), then slides and vibrato.
+local 0820 lookAhead
+local 0829 from
+local 082D look
+local 0833 lengths
+local 0838 event
+imm 0838 TIE
+imm 083C CMD_CALL
+imm 0840 FIRST_COMMAND
+opnd 0847 0 Command_Lengths-FIRST_COMMAND
+local 084D trackEnd
+local 085E again
+local 0867 call
+label 0872 Channel_KeyOff
+imm 0874 DSP_KOF
+label 0878 Channel_Pitch
+cmt 0878 Moves a slide on by one tick, then the vibrato.
+local 0886 sliding
+local 0897 step
+local 08A7 store4
+label 08AA Channel_Vibrato
+local 08C3 deeper
+local 08CC add
+local 08D0 depth
+label 08DC Vibrato_Apply
+cmt 08DC In: A = phase, value = pitch. Adds the vibrato and writes the pitch.
+local 08E4 rising
+local 08F0 fine
+eol 08E7 $F1 and more: 0-15 whole steps
+label 08F4 Vibrato_Add
+label 08FA Channel_PitchWrite
+label 08FD Vibrato_Wait
+label 08FF Channel_PitchEnd
+label 0903 Channel_BetweenTicks
+cmt 0903 In: X = channel. Draws tremolo, pan, slide and vibrato at the part of a tick in tempoFraction.
+local 0921 pan
+local 0936 panWrite
+local 093C pitch2
+local 0950 vibrato
+label 0968 Tremolo_Apply
+cmt 0968 In: A = phase, X = channel.
+local 096D falling
+label 0973 Channel_CalcLevel
+cmt 0973 In: A = factor of the tremolo, X = channel. Out: chLevel. An effect channel leaves out the master volume.
+local 097A noMaster
+
+label 098C Command_Run
+cmt 098C tcall 12. In: A = command, X = channel. Reads the first parameter into A and jumps to the handler;
+cmt 098C the handlers get Z set for a music channel and clear for an effect channel.
+opnd 098E 0 Command_Handlers-$C0+1
+opnd 0992 0 Command_Handlers-$C0
+opnd 0999 0 Command_Lengths-$60
+local 09A6 go
+ptrs 09A9 32 Command_Handlers 1
+cmt 09A9 $E0-$FF. $FB-$FE have no handler.
+eol 09A9 $E0 instrument
+eol 09AB $E1 pan
+eol 09AD $E2 panfade
+eol 09AF $E3 vibrato
+eol 09B1 $E4 vibrato_off
+eol 09B3 $E5 mastervolume
+eol 09B5 $E6 mastervolume_fade
+eol 09B7 $E7 tempo
+eol 09B9 $E8 tempo_fade
+eol 09BB $E9 transpose_all
+eol 09BD $EA transpose
+eol 09BF $EB tremolo
+eol 09C1 $EC tremolo_off
+eol 09C3 $ED volume
+eol 09C5 $EE volume_fade
+eol 09C7 $EF call
+eol 09C9 $F0 vibrato_fade
+eol 09CB $F1 bend_after
+eol 09CD $F2 bend_before
+eol 09CF $F3 bend_off
+eol 09D1 $F4 tune
+eol 09D3 $F5 echo
+eol 09D5 $F6 echo_off
+eol 09D7 $F7 echo_setup
+eol 09D9 $F8 echo_fade
+eol 09DB $F9 slide
+eol 09DD $FA percussion
+eol 09E7 $FF envelope
+bytes 09E9 32 Command_Lengths 16
+cmt 09E9 Parameters of each command. $FF has 3, not 1: Channel_Gate then reads the last two as notes or lengths.
+label 0A09 Instrument_Load
+cmt 0A09 tcall 7. In: A = instrument number, or a percussion note.
+label 0A0B Command_Instrument
+cmt 0A0B In: A = number. A song's number goes through instrumentMap; percussion notes count from chPercussionBase.
+imm 0A14 FIRST_PERCUSSION
+local 0A1A map
+opnd 0A1C 0 instrumentMap
+local 0A22 effect
+imm 0A26 FIRST_PERCUSSION
+label 0A2C Instrument_Write
+cmt 0A2C In: A = slot. Six bytes at $1000 + 6 * slot: source, ADSR1, ADSR2, GAIN, tuning (high byte first).
+imm 0A42 DSP_SRCN
+eol 0A49 bit 7 of the source: noise, bits 0-4 are its clock
+local 0A59 sample
+local 0A5E register2
+local 0A60 write3
+local 0A68 write4
+label 0A7A Instrument_End
+label 0A7B Command_Pan
+label 0A89 Command_PanFade
+label 0A9D Command_Vibrato
+label 0AA7 Command_VibratoOff
+label 0AB2 Command_MasterVolume
+cmt 0AB2 Works in a song only. The first one of a song sets musicLevel and musicVolume to $FF; before it the main
+cmt 0AB2 volume is not written and no effect plays.
+label 0AC3 Command_MasterVolumeEnd
+label 0AC4 Command_MasterVolumeFade
+label 0AD4 Command_Tempo
+label 0ADB Command_TempoEnd
+label 0ADC Command_TempoFade
+label 0AEC Command_TransposeAll
+label 0AEF Command_Transpose
+label 0AF3 Command_Tremolo
+label 0AFD Command_TremoloOff
+label 0B00 Command_Volume
+imm 0B02 MAX_VOLUME
+imm 0B06 MAX_VOLUME
+local 0B08 store5
+label 0B11 Command_VolumeFade
+label 0B25 Command_Call
+label 0B3C Track_EnterCall
+label 0B47 Command_VibratoFade
+label 0B57 Command_BendAfter
+label 0B5B Command_BendBefore
+label 0B5D Command_Bend
+label 0B6F Command_BendOff
+label 0B73 Command_Tune
+label 0B77 Command_Echo
+label 0B88 Command_EchoOff
+label 0B90 Command_EchoSetup
+cmt 0B90 In: A = echo delay; then feedback and the number of a set in Fir_Sets.
+imm 0B9B DSP_FIR
+local 0B9D tap
+opnd 0B9D 0 Fir_Sets
+label 0BAD Command_EchoFade
+label 0BCA Slide_CheckNext
+cmt 0BCA tcall 14. In: X = channel. A slide command directly after a note starts with the note.
+imm 0BD0 CMD_SLIDE
+label 0BD8 Command_Slide
+label 0BE6 Slide_SetTarget
+cmt 0BE6 In: A = pitch to reach after chSlideTime ticks, X = channel.
+label 0BFC Slide_End
+label 0BFD Command_Percussion
+cmt 0BFD In: A = instrument number of the first percussion note; 0 clears it in all music channels.
+opnd 0C04 0 chPercussionBase-2
+local 0C04 clear3
+local 0C0C set
+label 0C10 Command_Envelope
+cmt 0C10 In: A = ADSR1 without bit 7; then sustain rate and sustain level.
+imm 0C14 DSP_ADSR1
+
+label 0C2E Effects_Run
+cmt 0C2E Both effect channels, every 8 ms: takes a request, plays one tick.
+imm 0C34 EFFECT_VOICES_OFF
+imm 0C3A FIRST_EFFECT_CHANNEL
+local 0C49 run1
+local 0C58 run2
+label 0C60 Effect_Start
+cmt 0C60 tcall 9. In: A = effect number (1 and up), channelIndex = channel. Takes the voice from the music.
+opnd 0C62 0 effectTable+1
+opnd 0C66 0 effectTable
+imm 0C77 DSP_KOF
+imm 0C7B EFFECT_VOLUME
+imm 0C80 PAN_CENTRE
+eol 0CA5 the music channel of the same voice
+label 0CB2 Effect_End
+cmt 0CB2 Gives the voice back and loads the instrument of its music channel again.
+label 0CD8 Effect_Tick
+cmt 0CD8 tcall 8. In: X = channel. The same steps as Song_Channels; there is no call and no order list.
+label 0CE0 Effect_Next
+label 0D04 Effect_Event
+imm 0D04 FIRST_COMMAND
+opnd 0CF2 0 durations
+opnd 0CFC 0 velocities
+label 0D0B Effect_Note
+local 0D1A gate2
+label 0D1E Effect_Hold
+label 0D1F Effect_Slide
+label 0D21 Effect_TickEnd
+label 0D22 Host_ReadCommand
+cmt 0D22 Reads ports 0 and 1 until they are stable; a new pair becomes hostCommand. Shows the driver's own ports.
+local 0D28 param
+local 0D3A same
+label 0D43 Host_ReadEffects
+cmt 0D43 Reads ports 2 and 3 until they are stable, into effectRequest.
+local 0D4B second
+label 0D54 Echo_SetDelay
+cmt 0D54 tcall 6. In: A = echo delay (EDL, 16 ms each). Switches the echo off, and puts the buffer below $FF00.
+imm 0D58 DSP_EDL
+local 0D6D wait2
+imm 0D76 DSP_FLG
+local 0D7C off
+opnd 0D7C 0 Dsp_Registers-1
+eol 0D7A EVOLL, EVOLR, EFB, EON
+imm 0D88 DSP_EDL
+label 0D8C Echo_SetBuffer
+imm 0D94 DSP_ESA
+label 0D99 Echo_Clear
+cmt 0D99 Fills the memory from echoStart to $FEFF with 0.
+local 0DA4 fill
+label 0DB2 Fade_Between
+cmt 0DB2 tcall 10. In: value, YA = step for a whole tick. Adds the part of the step in tempoFraction to value.
+
+bytes 0DCE 20 Voice_Registers 2
+cmt 0DCE First DSP register of the voice of each channel (+ X); the second byte is not used.
+bytes 0DE2 10 Dsp_Registers 10
+cmt 0DE2 Written in every pass, last one first, from Dsp_Sources.
+row 0DE2 .byte DSP_EVOLL, DSP_EVOLR, DSP_EFB, DSP_EON, DSP_FLG, DSP_KON, DSP_KOF, DSP_NON, DSP_PMON, DSP_KOF
+bytes 0DEC 10 Dsp_Sources 10
+row 0DEC .byte echoLeftOut, echoRightOut, echoFeedback, echoVoicesOut, flags, keyOn, zero, noiseVoices, pitchModulation, keyOff
+bytes 0DF6 21 Pan_Curve 21
+cmt 0DF6 Share of a side at pan 0-20.
+bytes 0E0B 40 Fir_Sets 8
+cmt 0E0B Echo filters for the last parameter of echo_setup.
+bytes 0E33 194 Pitch_Table 24
+cmt 0E33 DSP pitch of each half tone, eight octaves; $1000 plays a sample at 32000 Hz.
+
+entry FF16
+label FF16 Dsp_WriteVoice
+cmt FF16 In: Y = DSP register, A = value. Does nothing if the current voice is muted. Keeps A, X, Y.
+entry FF1E
+label FF1E Dsp_Write
+cmt FF1E In: Y = DSP register, A = value. Keeps A, X, Y.
+label FF22 Dsp_WriteEnd
+entry FF23
+label FF23 Track_ReadByte
+cmt FF23 In: X = channel. Out: A = Y = next byte of the track, flags for it.
+entry FF25
+label FF25 Track_Advance
+local FF2B read
+entry FF2D
+label FF2D Order_ReadWord
+cmt FF2D Out: YA = next word of the order list, flags for its high byte.
+entry FF3B
+label FF3B Fade_CalcStep
+cmt FF3B In: carry and A = result of target - value, X = ticks. Out: YA = signed step, X = channelIndex.
+local FF43 divide
+entry FF4D
+label FF4D Math_ApplySign
+cmt FF4D In: YA, work12 bit 7. Out: YA, negated if the bit is set.
+label FF56 Math_ApplySignEnd
+entry FF57
+label FF57 Fade_Tick
+cmt FF57 In: YA = address of a value (chVolumeLow, chPanLow), X = channel. Adds the step 22 bytes behind it.
+eol FF61 always taken: the or above leaves Z clear
+cmt FF63 For the last tick: take over the target. Never runs, and no target is kept 44 bytes behind the value.
+label FF6E Fade_AddStep
+entry FF74
+label FF74 Fade_AddByte
+label FF76 Fade_AddCarry
+entry FF7B
+label FF7B Channel_LoadPitch
+cmt FF7B In: X = channel. Out: value = its pitch.

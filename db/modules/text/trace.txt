@@ -1,0 +1,16 @@
+# Code and pointers of the text module that no call shows. Format: docs/database.md of the toolkit.
+seed 87:CD38 m16 x16 t1       # Text2_RunToEnd: called by JSL from the menu scripts of bank C7
+seed 87:EBFD m16 x16 t1       # StaffRoll_DrawPage: JSR from C7:EBC6, EBD9, EBE7
+seed 87:ECF0 m16 x16 t1       # StaffRoll_SetColors: JSR from the same script
+# colour lists of the window background: entries of 3 bytes, lines + pointer
+ptrfield C5:818D ptr16 bank=85 stride=3 count=7
+ptrfield C5:81A3 ptr16 bank=85 stride=3 count=7
+ptrfield C5:81B9 ptr16 bank=85 stride=3 count=7
+ptrfield C5:81CF ptr16 bank=85 stride=3 count=7
+ptrimm C5:811E bank=85
+ptrimm C5:812E bank=85
+ptrimm C5:813F bank=85
+ptrimm C5:814F bank=85
+
+# The font is sent to video memory as one block of $4000 bytes (C7:8067), its empty second half included.
+unit F6:8000-F6:C000

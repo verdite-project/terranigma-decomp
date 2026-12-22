@@ -25,3 +25,4 @@ boot = ["inputs/start.inp"]
 
 [plugins]
 emulator = "tools/game/emu.py"
+codecs = "tools/formats/plugin.py"

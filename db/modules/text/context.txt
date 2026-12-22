@@ -1,0 +1,9 @@
+# Register contexts of the text module. Format: docs/database.md of the toolkit.
+# scripts of the two helpers of every map
+C5:8008-C5:8160 D=$0000 DB=$81 X=Actor
+# the text engine: DB is the bank of the text, Y its next byte; only low RAM is used without a bank
+C5:84E4-C5:84FA D=$0000 DB=$81 X=Actor
+C5:84FA-C5:85A6 D=$0000 DB=? Y=PlaceName
+C5:85A6-C5:869B D=$0000
+C5:869B-C5:A12C D=$0000 Y=ptr
+C7:EBFD-C7:ECE7 D=$0000 DB=$87 Y=ptr

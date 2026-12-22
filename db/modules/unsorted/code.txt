@@ -1367,45 +1367,6 @@ code C4:D6C1-C4:D6D0 m16 x16 t1
 code C4:DCD9-C4:DCE3 m16 x16 t1
 copargs C4:DCE1 +2 bank=84
 code C4:DCE5-C4:DCEA m16 x16 t1
-code C5:8008-C5:800A m16 x16 t1
-copargs C5:8008 +2 bank=85
-code C5:800C-C5:8016 m16 x16 t1
-copargs C5:8014 +3 bank=85 code24=0
-code C5:8019-C5:801B m16 x16 t1
-copargs C5:8019 +4 bank=85 code16=2
-code C5:801F-C5:803B m16 x16 t1
-copargs C5:8039 +2 bank=85
-code C5:803D-C5:8065 m16 x16 t1
-copargs C5:8063 +3 bank=85 code24=0
-code C5:8068-C5:806C m16 x16 t1
-copargs C5:806A +2 bank=85
-code C5:806E-C5:8160 m16 x16 t1
-code C5:84E4-C5:8631 m16 x16 t1
-code C5:8656-C5:86AD m16 x16 t1
-code C5:86AD-C5:8704 m16 x16 t1
-code C5:8704-C5:8759 m8 x16 t1
-code C5:8759-C5:8763 m8 x16 t1
-jumptable C5:8763-C5:87B1 site=C5:8760 bank=85 m16 x16
-code C5:87B1-C5:8960 m16 x16 t1
-code C5:8960-C5:8A01 m16 x16 t1
-code C5:8A01-C5:8B09 m16 x16 t1
-code C5:8B09-C5:9045 m16 x16 t1
-code C5:9045-C5:9159 m16 x16 t1
-code C5:9159-C5:91B7 m16 x16 t1
-code C5:91B7-C5:91DA m8 x16 t1
-code C5:91DA-C5:91E4 m8 x16 t1
-jumptable C5:91E4-C5:9232 site=C5:91E1 bank=85 m16 x16
-code C5:9232-C5:94CE m16 x16 t1
-code C5:94CE-C5:9531 m16 x16 t1
-code C5:9531-C5:960C m16 x16 t1
-code C5:960C-C5:975D m16 x16 t1
-code C5:9775-C5:9B56 m16 x16 t1
-code C5:9B56-C5:9C14 m16 x16 t1
-code C5:9C14-C5:9E9C m16 x16 t1
-code C5:9EA1-C5:9F80 m16 x16 t1
-code C5:9F80-C5:9F92 m8 x16 t1
-code C5:9F92-C5:A12C m16 x16 t1
-code C5:A12C-C5:A188 m8 x16 t1
 code C5:A211-C5:A21A m16 x16 t1
 copargs C5:A218 +4 bank=85 code16=2
 code C5:A21E-C5:A231 m16 x16 t1
@@ -1532,7 +1493,6 @@ code C6:945A-C6:948D m16 x16 t1
 code C6:94CD-C6:94F6 m16 x16 t1
 code C6:9536-C6:959C m8 x16 t1
 code C6:A505-C6:A6C6 m8 x16 t1
-code C6:AA9C-C6:AC42 m8 x16 t1
 code C6:B8D6-C6:B93F m8 x16 t1
 code C6:B9CB-C6:B9E6 m8 x16 t1
 code C6:B9E6-C6:B9E7 m16 x16 t1
@@ -2185,7 +2145,6 @@ code C7:C71A-C7:C72D m8 x16 t1
 code C7:C72D-C7:C91D m8 x16 t1
 code C7:CA62-C7:CA76 m16 x16 t1
 code C7:CB08-C7:CCC6 m16 x16 t1
-code C7:CD0E-C7:CD38 m16 x16 t1
 code C7:CD62-C7:CD6A m16 x16 t1
 code C7:CD6A-C7:CD71 m16 x16 t1
 code C7:CD71-C7:CD72 m16 x16 t1
@@ -2356,10 +2315,6 @@ code CD:92C3-CD:92E8 m8 x16 t1
 code CD:9328-CD:9331 m8 x16 t1
 code CD:9331-CD:9407 m16 x16 t1
 code CD:940D-CD:94C5 m16 x16 t1
-code CD:950A-CD:9512 m16 x16 t1
-copargs CD:9510 +2 bank=8D
-code CD:9514-CD:956E m16 x16 t1
-code CD:956E-CD:95A8 m8 x16 t1
 code CD:95DB-CD:9683 m16 x16 t1
 code CD:9683-CD:9685 m16 x16 t1
 code CD:9685-CD:969E m8 x16 t1

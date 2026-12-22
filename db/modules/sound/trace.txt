@@ -1,0 +1,12 @@
+# The song table: 24-bit address and echo delay of each song (Sound_GetEchoDelay, SongChange_Upload).
+ptrfield D9:F9EE ptr24 stride=4 count=59
+
+# The scene loader finds the same songs through packed pointers that count from bank $9A (Sound_SongScript, C6:90E7).
+# The one to the effect pack at F5:8009 is reported by the codec of the load scripts (tools/formats/pointers.py).
+ptrfield DA:8005 ptr24 lin=9A stride=6 count=59
+
+# Sound_UploadPack walks through the samples by the end of each bank: they start at an upper half and fill it.
+align FA:8000-FB:0000 $10000
+align FB:8000-FC:0000 $10000
+align FC:8000-FD:0000 $10000
+align FD:8000-FD:8D38 $10000
