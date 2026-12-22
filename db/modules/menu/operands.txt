@@ -38,6 +38,7 @@ C5:A440 MAPF_IN_MENU
 C5:A446 PS_MENU
 C5:A472 PS_LOCKED
 C5:A47E .loword(~AF_RUN_NESTED)
+C5:A4D6 .loword(blockTable2)
 C5:A612 ROOM_FIRST_ITEM
 C5:A6A9 ROOM_FIRST_ITEM
 C5:A6B2 ROOM_DOOR_MIDDLE
@@ -75,6 +76,11 @@ C5:AE94 PAD_B
 C5:AE9C PAD_A
 C5:AEA1 PAD_L
 C5:AEA6 .loword(itemCursor)
+C5:AF34 ITEM_FIRST_WEAPON
+C5:AF39 ITEM_FIRST_USABLE
+C5:AF40 ITEM_FIRST_HELD
+C5:AF77 ITEM_FIRST_PASSIVE
+C5:AFB7 ITEM_FIRST_ARMOR
 C5:B0E4 ROOM_FIRST_ITEM
 C5:B101 PAD_B | PAD_SELECT | PAD_A
 C5:B106 PAD_L
@@ -286,8 +292,10 @@ CD:A0D5 Plan_Records
 CD:A0DA .loword(Plan_Records)
 CD:A0E3 Plan_Records+PlanHeader::blocks
 CD:A0E9 Plan_Records+PlanHeader::blocks+2
+CD:A0EF .loword(blockTable2)
 CD:A0FE Plan_Records+PlanHeader::tilemap
 CD:A104 Plan_Records+PlanHeader::tilemap+2
+CD:A13B .loword(storedMap)
 CD:A2A0 .sizeof(PlanHeader)
 CD:A2A6 Plan_Records+PlanRoom::xPos
 CD:A2B4 Plan_Records+PlanRoom::yPos
@@ -311,8 +319,10 @@ CD:A3D4 .sizeof(PlanArea)
 CD:A3DA Plan_Records+PlanArea::text
 CD:A3E1 Plan_Records+PlanArea::text+2
 CD:A72F .loword(saveSlots)
+CD:A733 .loword(returnMap)
 CD:A736 SaveSlot::stores-1
 CD:A739 $000000,saveSlots
+CD:A73C .loword(inventory)
 CD:A73F SaveSlot::sum-SaveSlot::stores-1
 CD:A742 $7F0000,saveSlots
 CD:A74D .loword(saveSlots)
@@ -320,8 +330,10 @@ CD:A755 SAVE_COPY
 CD:A759 SaveSlot::unused-1
 CD:A75C saveSlots,saveSlots
 CD:A783 .loword(saveSlots)
+CD:A787 .loword(returnMap)
 CD:A78A SaveSlot::stores-1
 CD:A78D saveSlots,$000000
+CD:A790 .loword(inventory)
 CD:A793 SaveSlot::sum-SaveSlot::stores-1
 CD:A796 saveSlots,$7F0000
 CD:A7CC .loword(saveSlots)
