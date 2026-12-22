@@ -441,7 +441,8 @@ C4:AB40 head The same upwards.
 C4:AB4E head The same to the right.
 C4:AB5C head The same to the left.
 C4:AB6A head After a jump with a carried thing: attack, guard and no-hit flags to normal, jumping, edge, drop and
-C4:AB6A head swimming bits off, and walks on by the pad (the axis of playerFacing first), or stands.
+C4:AB6A head swimming bits off, then stands in the direction held on the pad (the axis of playerFacing first;
+C4:AB6A head from there the player walks on), else Player_CarryStand.
 C4:ABCB head Standing while carrying in the present direction, PS bit $0100 set: from 87:967A after the lift, and
 C4:ABCB head when Player_CarryLand finds no direction.
 C4:AC02 head Player_LandDown while carrying: 10 frames, 34 after a fall of five or more rounds.
@@ -597,8 +598,8 @@ C4:B803 head Puts actor X on the place safeX, safeY, moved to whole cells by saf
 C4:B803 head clear of the edge, if one of the cells there is free (Cell_IsBlockedForPlayer); else, and for a
 C4:B803 head player in the water, on the safe place itself. In: X = actor, 16-bit A and index. Keeps X; clobbers
 C4:B803 head A, Y, $14.., $1E, $24, testX, testY.
-C4:B8E4 head Actor script: a puff of dust at the feet of the skidding player, on the side it slides to (one
-C4:B8E4 head animation of frame set A4:C000), then deleted.
+C4:B8E4 head Actor script: a puff of dust at the feet of the skidding player, 8 pixels behind (2 when facing up)
+C4:B8E4 head (one animation of frame set A4:C000), then deleted.
 C4:B94D head Control script, number 4 of Map_LeaveScripts: walks out of the map downwards. First lets a jump end
 C4:B94D head (playerHeight not negative); then the player walks through walls (Player_BeginPassage), also in the
 C4:B94D head nested frames of the fade; mapLeaveDelay = 0 lets the picture go dark at once. Never ends by itself.
@@ -909,17 +910,15 @@ C7:9199 head thing in front of the player, by playerFacing. Nothing while a text
 C7:9199 head to (Actor_FindAt, Actor_Talk), a chest, a thing to lift or a plate to push up (Cell_FindUsable,
 C7:9199 head Player_OpenOrLift), then somebody two cells further behind a counter (cell $20), and up or down a
 C7:9199 head low passage (Player_TryCrawl).
-C7:9212 head Nothing to use in front: tries to crawl (Player_TryCrawl), then the script goes back into
-C7:9212 head Player_Use.
+C7:9212 head Nothing to use in front: the script goes on where Player_Use was called.
 C7:9215 head The same to the left.
-C7:9264 head Nothing to use in front: tries to crawl (Player_TryCrawl), then the script goes back into
-C7:9264 head Player_Use.
+C7:9264 head Nothing to use in front: the script goes on where Player_Use was called.
 C7:9267 head The same downwards; at the end the low passage.
-C7:92B7 head Nothing to use in front: tries to crawl (Player_TryCrawl), then the script goes back into
-C7:92B7 head Player_Use.
+C7:92B7 head Nothing to use in front: tries to crawl (Player_TryCrawl), then the script goes on where Player_Use
+C7:92B7 head was called.
 C7:92BD head The same upwards.
-C7:930D head Nothing to use in front: tries to crawl (Player_TryCrawl), then the script goes back into
-C7:930D head Player_Use.
+C7:930D head Nothing to use in front: tries to crawl (Player_TryCrawl), then the script goes on where Player_Use
+C7:930D head was called.
 C7:9313 head In: X = actor in front of the player, Y = way back - 1 if it has nothing to say, the controller on
 C7:9313 head the stack. An actor with a talkRoutine runs it: at once with AF2_TURNED, with AF2_TALK_ANY only when
 C7:9313 head it looks at the player. talkFlag with talkChoice: if the flag is set and talkChoice is not negative
@@ -941,9 +940,9 @@ C7:939E head Carried_LiftObject, PS_HOLDS, and Player_CarryStand. The counter of
 C7:939E head of the thing or $F8. Seen in a run: lifting.
 C7:967E head In: X = controller, $1C, $22 = map point. xPos, yPos = middle and lower edge of its cell, for
 C7:967E head COP_SET_TILE_AT.
-C7:9697 head The picture of the lifted thing for the sprites: 16 colours of its palette (from blockTable1 of its
-C7:9697 head tile) to line 7F:07F0 and four tiles for VRAM $46A0 (list of VRAM copies), by the frame number at +2
-C7:9697 head of the record liftedKind. In: itemNumber = tile. Keeps X, DB; clobbers A, Y.
+C7:9697 head The picture of the lifted thing for the sprites: the upper 8 colours of its palette (from
+C7:9697 head blockTable1 of its tile) to 7F:07F0 and four tiles for VRAM $46A0 (list of VRAM copies), by the
+C7:9697 head frame number at +2 of the record liftedKind. In: itemNumber = tile. Keeps X, DB; clobbers A, Y.
 C7:9724 head Kind 3 of Player_OpenOrLift: a plate over the player ($F3): PlayerPose_PushUp, then the tiles $F5,
 C7:9724 head $F4, $F7, $F6 one after the other, sound $1A; then Player_StandUp.
 C7:C740 head In: $1C, $22 = map point, $20, $26 = a second point or $20 = 0. Out: carry set, X = first actor
@@ -955,6 +954,6 @@ C7:C7AE head chest record, $00 = kind (Player_OpenOrLift), A does not count any 
 C7:C7AE head lift; tile type 4 or tile $F0 (only upwards) with a chest record of this map and cell; tile $F3 =
 C7:C7AE head plate. Above an edge (type $10) the cell over it is taken. With something in the hands only $F3.
 C7:C7AE head 16-bit A and index. Clobbers A, $1E, $24.
-C7:C8B4 head In: playerX, playerY, playerFacing 0 to 2. When the player stands on a whole cell and all cells in
-C7:C8B4 head front are of type $1B, the script of the controller goes on with Player_CrawlStart (returnAddr).
-C7:C8B4 head Clobbers A, X, $1C, $22.
+C7:C8B4 head In: playerX, playerY, playerFacing 0 (down) or 1 (up); the way right does nothing, left is never
+C7:C8B4 head asked. When the player stands on a whole cell and all cells in front are of type $1B, the script of
+C7:C8B4 head the controller goes on with Player_CrawlStart (returnAddr). Clobbers A, X, $1C, $22.
