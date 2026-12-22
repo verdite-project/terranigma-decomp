@@ -405,6 +405,17 @@ ptrimm C5:D193 bank=92      # 92:BE51
 ptrimm C5:D22A bank=92
 ptrimm D2:E352 bank=99      # 99:CE26
 ptrimm D2:E84A bank=92      # 92:81A4
+# That index has 16 bits: a record below its table would be looked for in the next bank. So table and records stay together:
+unit D2:81A4-D2:8EA4        # names of items
+unit D2:8EA4-D2:A423        # descriptions of items
+unit D2:BE51-D2:C407        # places of the box's menus
+unit CD:BCC3-CD:C6FD        # values of enemies
+unit D9:C2AE-D9:C57A        # screen settings
+unit D9:CE26-D9:D4E7        # shops
+unit D9:D859-D9:E507        # chests
+unit D9:E507-D9:EA76        # extra sets of a map
+unit D9:F046-D9:F9EE        # plans of rooms
+unit D9:FCFA-D9:FD2C        # ways of the vehicle
 ptrimm C7:CB5A bank=92      # 92:E244, as distance between two forms of the same text
 ptrimm CE:FE42 bank=84      # 84:B7E3, a place in the player's script
 ptrimm C4:D639 bank=AA      # AA:8000 (DB=$AA)
@@ -497,6 +508,8 @@ ptrimm C7:AC16 bank=81
 ptrimm C7:AD22 bank=81
 unit C1:F422-C1:F562        # 320 bytes: a sine of 256 steps and its first quarter again
 unit C1:F562-C1:FA62        # 640 words: a sine of 512 steps and its first quarter again
+
+ptrfield CD:B843 ptr24        # packed graphics of map 123, in a list of 5 bytes for each map up to $FFFF (8D:B84C)
 
 # HDMA tables for 8D:92C3 (Y: address, high half of A: bank, loaded in two bytes)
 ptrimm C7:98F9 bank=87

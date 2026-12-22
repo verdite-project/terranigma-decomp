@@ -150,7 +150,7 @@ CE:F975 .loword(sub_CEF97F)  # ptrimm, trace.txt:2114
 CE:F9C5 .loword(sub_CEFA11)  # ptrimm, trace.txt:2115
 CE:FBAA .loword(sub_CEFBF2)  # ptrimm, trace.txt:2116
 CE:FBB1 .loword(sub_CEFBF2)  # ptrimm, trace.txt:2117
-CE:FE42 .loword(sub_C4B7E3)  # ptrimm, seeds.txt:409
+CE:FE42 .loword(sub_C4B7E3)  # ptrimm, seeds.txt:420
 CF:816D .loword(Extra_PaletteAnimsDC8000)  # ptrimm, trace.txt:1054
 CF:82B5 .loword(data_CF8DD5)  # mvn source of CF:82BE
 CF:82BE data_CF8DD5,$7F0000  # mvn bank of CF:82BE
@@ -189,12 +189,12 @@ CF:B495 .loword(sub_CFB6CE)  # ptrimm, trace.txt:2147
 CF:B4C3 .loword(sub_CFB590)  # ptrimm, trace.txt:2148
 CF:B5CA .loword(sub_CFB590)  # ptrimm, trace.txt:2149
 CF:B815 .loword(sub_CFC60D)  # ptrimm, trace.txt:2150
-CF:DA41 .loword(CosineBytes)  # ptrimm, seeds.txt:484
-CF:DA6F .loword(SineBytes)  # ptrimm, seeds.txt:485
+CF:DA41 .loword(CosineBytes)  # ptrimm, seeds.txt:495
+CF:DA6F .loword(SineBytes)  # ptrimm, seeds.txt:496
 CF:DB85 .loword(sub_CFE9BD)  # ptrimm, trace.txt:2151
 CF:E08B .loword(sub_CFE31C)  # ptrimm, trace.txt:2152
 CF:E411 .loword(sub_CFE04E)  # ptrimm, trace.txt:2153
 CF:E53A .loword(sub_CFE5C0)  # ptrimm, trace.txt:2154
 CF:E541 .loword(sub_CFE5C0)  # ptrimm, trace.txt:2155
-CF:EA25 .loword(CosineBytes)  # ptrimm, seeds.txt:486
-CF:EA59 .loword(SineBytes)  # ptrimm, seeds.txt:487
+CF:EA25 .loword(CosineBytes)  # ptrimm, seeds.txt:497
+CF:EA59 .loword(SineBytes)  # ptrimm, seeds.txt:498

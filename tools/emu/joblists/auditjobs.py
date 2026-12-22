@@ -7,8 +7,9 @@
 in work RAM is known, and then one job of the list after the other in the same log, each from the state `control` of
 DIR of --states (default build/cmp/states/base). The report is that of audit.py. A job that needs another state is left out.
 Loading a state fills work RAM behind the back of the log: a cell that then holds the same number as in the job before keeps
-that job's origin. So a finding under "in another bank" can name an instruction of the job before ($8000 is the start of
-several tables). Play the one job with --ids before believing it.
+that job's origin. So a finding under "in another bank" or "reach another byte" can name an instruction of the job before
+($8000 is the start of several tables; C0:805A and C6:80A5 use what the state had in $049E and on the stack). Play the one
+job with --ids before believing it.
 """
 import argparse
 import json

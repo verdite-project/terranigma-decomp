@@ -91,6 +91,21 @@ def pieces_of_rows():
     return base + 2, len(v), [x != 0 for x in v]
 
 
+def places():
+    """The places of the box's menus behind the lists at 92:BE51: 12 bytes each up to the choice menus at 92:C407: x, y and
+    the addresses of the four neighbours in the same bank, 0 for none (85:D22E, 85:D239). -> [places of the addresses]"""
+    start, end = actors.off(0x92BE67), actors.off(0x92C407)
+    at = []
+    for o in range(start, end, 12):
+        for p in range(o + 4, o + 12, 2):
+            v = R[p] | R[p + 1] << 8
+            if v and ((start & 0xFFFF) > v or v >= (end & 0xFFFF) or (v - (start & 0xFFFF)) % 12):
+                raise SystemExit("tables: %s is not the address of a place" % name(p))
+            if v:
+                at.append(p)
+    return at
+
+
 def lines():
     out = ["# Written by `python tools/game/tables.py --write`. Do not edit; the docstring of the tool says how long a table is."]
     seen = []
@@ -122,6 +137,10 @@ def lines():
     out.append("unit DA:0000-%s" % name(o + 2 * n))
     for at, k in runs(o, 2, good):
         out.append("ptrfield %s ptr16 bank=DA stride=2 count=%d" % (name(at), k))
+    at = places()
+    seen.append((0x92BE67, 120, len(at), "places of the box's menus and their neighbours"))
+    out.append("# 92:BE67: places of the box's menus, 12 bytes each: x, y, addresses of the four neighbours")
+    out += ["ptrfield %s ptr16 bank=92" % name(o) for o in at]
     pieces, at = exits()
     seen.append((0x810000 | pieces[0][0] & 0xFFFF, len(pieces), len(at), "lists of exits and choices by flags"))
     out.append("# lists of exits, and lists from which event flags choose one (8D:8911)")
