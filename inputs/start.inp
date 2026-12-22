@@ -1,0 +1,215 @@
+# Power-on to the first moment of control (state control): title, name entry with the given name, the first talk, out of the bed.
+# Then to the desk, a game saved in the first place there (state saved: the same with one saved game in the save memory).
+wait 700
+hold Start 6
+wait 40
+hold A 6
+wait 60
+hold Start 6
+wait 40
+hold A 6
+wait 60
+hold Start 6
+wait 40
+hold A 6
+wait 60
+hold Start 6
+wait 40
+hold A 6
+wait 60
+hold Start 6
+wait 40
+hold A 6
+wait 60
+hold Start 6
+wait 40
+hold A 6
+wait 60
+hold Start 6
+wait 40
+hold A 6
+wait 60
+hold Start 6
+wait 40
+hold A 6
+wait 60
+hold Start 6
+wait 40
+hold A 6
+wait 60
+hold Start 6
+wait 40
+hold A 6
+wait 60
+hold Start 6
+wait 40
+hold A 6
+wait 60
+hold Start 6
+wait 40
+hold A 6
+wait 60
+hold B 4
+wait 30
+hold A 4
+wait 40
+hold B 4
+wait 30
+hold A 4
+wait 40
+hold B 4
+wait 30
+hold A 4
+wait 40
+hold B 4
+wait 30
+hold A 4
+wait 40
+hold B 4
+wait 30
+hold A 4
+wait 40
+hold B 4
+wait 30
+hold A 4
+wait 40
+hold B 4
+wait 30
+hold A 4
+wait 64
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 62
+hold Right 20
+wait 38
+save control
+hold Left 4
+hold Down 56
+hold Up 4
+hold Right 100
+hold Up 40
+wait 6
+hold A 4
+wait 122
+hold A 4
+wait 152
+hold B 4
+wait 152
+save saved

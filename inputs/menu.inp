@@ -1,0 +1,4 @@
+# opens the box (needs story flag 0FE): for the menu jobs of tools/emu/joblists/extra.jsonl
+wait 20
+hold Select 4
+wait 150

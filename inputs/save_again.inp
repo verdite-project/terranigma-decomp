@@ -1,0 +1,10 @@
+# at the desk with one game saved: saves again, in the second place, and leaves the list
+wait 10
+hold A 4
+wait 150
+hold Down 4
+wait 16
+hold A 4
+wait 152
+hold B 4
+wait 200

@@ -21,6 +21,8 @@ trap = ["BRK"]     # 85:ED15 bcc over a BRK: a debug stop
 
 [emulator]
 wram_exclude = "inputs/wram_exclude.txt"   # pages that hold addresses of the code: learned from the rotated ROM
+boot = ["inputs/start.inp"]
 
 [plugins]
+emulator = "tools/game/emu.py"
 codecs = "tools/formats/plugin.py"
