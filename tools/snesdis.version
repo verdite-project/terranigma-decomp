@@ -1,15 +1,15 @@
 # The copy of the toolkit in tools/snesdis/ (`python tools/kit.py verify`). Do not edit either.
-commit d5247f6f5b9b1c9584a60cf3bc541ef0f573c6c0
-tree b4ea1df1085e9b312be5beb27033be1d86ed4bcf
+commit f7a26e2dd942430406772f7d020b0498f4b77aa5
+tree 89cda1f96bc9d9e9806919d8236c74ed39b34624
 file ace0a2f1deb77c55c79d65692cbf0abe79bd1405 __init__.py
 file af6380379faf1341dd959f638b72d42745b6e7ff __main__.py
 file da39a3ee5e6b4b0d3255bfef95601890afd80709 build/__init__.py
 file d715eb9cf43709e06771ccf3f42cf3c95b40a6c5 build/assettree.py
 file 2fd6b024107daac578e168fc90051a4d4923e054 build/build.py
-file 8923eebb4d6188925197dcad9a3a73beaee48b09 build/modbuild.py
+file 6f15d212f204ceee5b75e0b45f5f2388b470b904 build/modbuild.py
 file 015b0a5c38c072710006c5f2824c4e905a74b4f9 build/overlays.py
-file 650835ba1d78e9db5841b11e61fe8f75c9459e35 build/shiftcheck.py
-file fee18bbc20176090e0214bd2ec1143d382272f32 build/shiftcheck_test.py
+file a2f3994f65be37a7ad0df3d3a018504800440f69 build/shiftcheck.py
+file f4eaa6ca58afef6001e38337912e52da5a8a2666 build/shiftcheck_test.py
 file 77ba4deb5dd1d0bd4fb627d52f90997c88234413 build/unreadfill.py
 file e38fb50a720957eafa7bb7e3a5f20f6f4e2b3b44 c816.py
 file 5aa20a81ff124b73f615ff889571bd1da4283ecf cli.py
@@ -18,9 +18,9 @@ file d9b9128491ab3bcd67a5bac0134796f8d5d0ba27 codec/bitmap.py
 file c403f128787c39f2bf0004c42ca6c27c2bdb7374 codec/brr.py
 file 97f852a344c105749fd4333ecea9a3f23103cbf5 codec/palette.py
 file c07d966b5421f44ca377e01138bbdaa1eb9c7157 codec/png.py
-file 683ff3d1eb2b0548a305f71acc55a16a359ec67f codec/registry.py
+file a83f545265f580f0d1c5994f7c37828f9cc074d1 codec/registry.py
 file 06389819f5d52b8fc30df58db174f30721a7b2cc codec/tiles.py
-file 0d90165eaed2795900889cb9694b0e4b2c11647c db.py
+file 2390726b7deea90b1148e0f62d65a5d46d953d3b db.py
 file da39a3ee5e6b4b0d3255bfef95601890afd80709 emu/__init__.py
 file b4bab3731e1075f262554ca26c961fdbb11afbe2 emu/audit.py
 file 9efdf9f831acad7700bbae08a71e6ee7b544be06 emu/batch.py
@@ -30,7 +30,7 @@ file 97f69c27e91af9c21728b3ff5f7ccca9756780be emu/dbreport.py
 file 9f60e6b23a36cc8ab5ae9d25846a4f3b6cb6e053 emu/diverge.py
 file 5d311eaad68b8a5b13d0da456fd6eafa3e1c483b emu/env.py
 file afb93804df5eea1022815f34108bbd0855c26301 emu/explore.py
-file cc49870ebc164e1fee7a16153dc4225cef8c992d emu/faults.py
+file 9f1fc6768df4acfa93630a646d3398408090bb9d emu/faults.py
 file 0dc9e7d42650babf027605d05a2183348be7c82e emu/game.py
 file bf43155ff493ac379220f76581f147b12faf98a7 emu/inputs.py
 file b8cbf7d2316fa00163948bceadc35655d10b7df5 emu/jobcmp.py
@@ -49,7 +49,7 @@ file 432eb2c901bba82e13eb03a6f4ad940b71c13ccf emu/setup.py
 file b54a68dbc5b020ce7df6e283bf2b13dc2bd35783 emu/traceagg.py
 file ba4e75ac69f5d03382371067b0e4dcdae3f90f06 emu/tracer.py
 file 33c5a109be9821e8b8a29872bfecb23b6bfc2d3d emu/unexec.py
-file bef449ba78ccc10053ef02b5e9a521fcfad0e186 emu/wramptr.py
+file 916d7104591665e95d8d8a0631545072559c92a2 emu/wramptr.py
 file e36a935d48ed82c30310b10a3749eb21b027150e expr.py
 file 3a5869263432b02cc4812f66e832165ddf17cd30 hardware.py
 file 9033e9177d04121f895237deb2749e64442f8e11 kit/__init__.py
@@ -60,32 +60,33 @@ file f4fec4630a11d9d3ba965f2afff687fe43e3c426 kit/template/emu.py
 file bf6666330a19a4fa27822a0e42ad24047861a9cd kit/template/gitattributes
 file ae2bbc3c256e87ae37917898fa7f61c5e8398d57 kit/template/gitignore
 file d93e870ac9c12af373d97100df395a147b5ce9be kit/vendor.py
-file 46e9e69a9771c723e32f1fffdceef9ae3fba6d82 lint.py
+file badb5cecce52567c9c06a8392dfb31269a25d1fe lint.py
 file f62eb4eb785ca03b05a010c931ec28df45c44ba6 mapping.py
 file da39a3ee5e6b4b0d3255bfef95601890afd80709 model/__init__.py
-file 1cf6131798ef978785d6ee7dda73d53a28b4c2a4 model/analysis.py
+file ffcb996916b3a4f023a2a3d15fc3b428331a4b71 model/analysis.py
 file 4f20b9848a4a159794d60109713ecf392dbe6551 model/frames.py
+file 36be92cdf50ae57e8858aec02a4496693d5d30f1 model/packed.py
 file e0db21e0aea91b80213098fe944c62cb941a0bda model/ptrs.py
 file e3b361670467aff85d293d595e408d15bfd9f68a model/regs.py
-file 6a7baf8b56b036fe77b7fee9ac45e7ac60bc0cb3 model/reloc.py
+file e3aaf44b6b3c87f152bf3df8c5439f9135dfd014 model/reloc.py
 file 57faeb9304663c737c60a10c33a9c8a4d3c50c78 profile.py
 file df20ee26edeb84bba0718ca24d2b0e0752887df2 show.py
 file da39a3ee5e6b4b0d3255bfef95601890afd80709 source/__init__.py
-file 48b7d7068679f388cf4c0310025b958be362ab22 source/gen.py
+file b555926248309423ff06e86f696343d060edc9ef source/gen.py
 file aeaa373514f6ae37f34ba02e6bd2f1102138bebb source/layoutdoc.py
 file bace1b73d7e26729a1552daa65b3ee5a562317d8 source/relayout.py
 file 0156d277c3ed09fda6b31599c31dfc575fdf0df7 source/relayout_text.py
 file 941d3c80dc6538d594f353ccbfa29b5fc9a89c88 source/relayout_verify.py
 file da39a3ee5e6b4b0d3255bfef95601890afd80709 spc700/__init__.py
-file 57a8a9f85658ba5d596ce4f4896fcc947cece329 spc700/asm.py
+file 96305a61352378d5f598834b29b2dd2be30d2b7a spc700/asm.py
 file 02d0d59ad4151cd4f7daf20ad4226ce77cf5c97f spc700/disasm.py
-file 21253420bb277ded50e29fa5015f38764b4fee9a spc700/gensrc.py
+file 4a431f71fc68487d15c10db22fe7e3d4dcb8f0d8 spc700/gensrc.py
 file 25cd05457b3446d247d5e2094ea1cae5bcb9e776 spc700/opcodes.py
 file 8bee02a963cdd45cbbcbcf72f0b9b88ec36b1af5 spc700/selftest.py
 file f19d9b6e53da475265c4b80961892b29e551b3cd tests/__init__.py
 file 8e64a3e8f4d734fe3c985b1f3ab768522b4da670 tests/game.toml
 file dd227e4fcd929c6c98b6ff4ae38ded5fb4432d54 tests/test_audit.py
-file 333307f6b9a698c550d67a974e784d3e71923edf tests/test_cop.py
+file 0a6ceaf3bc4f8d5169be9e8fa942e70a854fcadd tests/test_cop.py
 file 22bea8ef01bc7f34c65558ca78536dc7b81aa7b2 tests/test_dispatch.py
 file bf5ea4a1958d79c62a1d816f9a278bad36634f03 tests/test_faults.py
 file d76a1e04569232cca34a3d90d5c11355243abe10 tests/test_kit.py
@@ -93,13 +94,15 @@ file 1c8da3c4b905ff802a3704bf700bc19e310b4d85 tests/test_lorom.py
 file b1bedf3c4d670c4c19aa7c1b01ae0d741021aac9 tests/test_mapping.py
 file aed41f022132d301909938f7acf82c2acdcaa50c tests/test_names.py
 file 5345a2303f21e9c4b82003c8117b92ff58191447 tests/test_open.py
+file 726e06f1879dbaa63ddac5ce5ce5da2a00a4e009 tests/test_packed.py
 file ce631c86340552e93c80f2bd726e04ec36f1af88 tests/test_selftests.py
+file a58c851e793491342e1bebeb49b4a275dfba3d1e tests/test_spc700.py
 file 5164c9716ce13931c94a4c74d624c4c075c2289c tests/test_top_bank.py
-file 96729c5bb71b843d1e18e82ec04d1067593be143 tests/toyrom.py
+file cf9db1fdc158fa9de035a4d09670a813db81b0c5 tests/toyrom.py
 file 89ab987fd0c22b32be21d9ff7f7c18404dcaa983 toolchain.py
 file da39a3ee5e6b4b0d3255bfef95601890afd80709 trace/__init__.py
 file a4b32db39f91f9e55fd162972c427667ef141aa2 trace/discover.py
 file 3bcf836f1854ac1b14855f430cd0c062022c8b7e trace/dispatch.py
-file 514a68d41274035a103617d1e50ca79e0e824fa3 trace/run.py
-file bce509306a68a635111d113b9687a7df5b1079b1 trace/tracer.py
+file 75a66af0f85683683f9a442126652e1eb89777a0 trace/run.py
+file 1dafd87c6e7353ea4636dcfe199e92828e855a0a trace/tracer.py
 file 93c7f47e57a770e114ae91677dcdbd5a989134f3 unrefcheck.py
