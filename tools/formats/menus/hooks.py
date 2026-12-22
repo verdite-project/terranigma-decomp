@@ -1,7 +1,8 @@
 """What the generic tools must know about the tables of the menus: where their pointers are.
 
-    pointer_fields(rom)     the pointers of the original
-    install()               an edited range gets its pointers from the text file: records can come and go
+    pointer_fields(rom)                     the pointers of the original
+    edited_fields(address, data, tree)      the pointers of an edited range, from the text file: records can come and go
+    install()                               such a range has no other pointers and may change its size
 """
 import os
 import sys
@@ -27,7 +28,7 @@ def pointer_fields(rom):
     return out
 
 
-def edited_fields(start, tree):
+def edited_fields(start, _data, tree):
     """The list that snesdis.codec.registry.Codecs.edited_fields describes, for the range at `start`."""
     for name, t in M.TABLES.items():
         if t.start == start & 0x3FFFFF:
@@ -57,7 +58,6 @@ def install():
         old(self, assets_dir)
         for a in self.changed.values():
             if a.man.codec == "menus":
-                a.told = edited_fields(a.o, assets_dir)
                 only_told(self.p, a, original())
     ask_codecs.menus = True
     modbuild.ModPlan.ask_codecs = ask_codecs
