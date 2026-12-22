@@ -154,7 +154,7 @@ for the NMI (`Nmi_CopyWorldEdges`), $180 pixels outside the scroll position. `Wo
 
 ## Not used by the game
 
-No traced path leads to these: `Actor_Free`, `Map_IsOnExit`, the four `Map_Next..Old`, `Map_SetBlockAtActor`, `Actor_StepFarVelLists`, `Mode7_SetMatrixByZoom`. They are named by what
+No traced path leads to these: `Actor_Free`, the four `Map_Next..Old`, `Map_SetBlockAtActor`, `Actor_StepFarVelLists`, `Mode7_SetMatrixByZoom`. They are named by what
 their code does. C5:FE12-FE41 (`SpellScreens_OldTail`) is the rest of an older table.
 
 ## Not understood

@@ -1,0 +1,3 @@
+# Pointers inside the indirect HDMA tables WorldView_FloorList and WorldView_FloorListUnder: a count, then the address of the rows
+ptrfield C7:9950 ptr16 bank=87 stride=3 count=3
+ptrfield C7:995F ptr16 bank=87 stride=3 count=3

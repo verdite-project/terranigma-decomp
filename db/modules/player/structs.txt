@@ -1,0 +1,16 @@
+# The record of the controller while the player swims: four axes, each with a state, a list and a timer. The timer of left is
+# ActorMotion::boxX of the same record. Not all of it is free: these fields are of no use to a record without a picture.
+struct SwimControl size=$40 include=Actor
+  $12 2 listBank       # bank of the lists, $84
+  $14 2 upTimer        # frames left of the current entry
+  $18 2 leftList       # next entry of the velocity list, 0 = none
+  $1A 2 upList
+  $1C 2 rightList
+  $1E 2 downList
+  $20 1 leftState      # SWIM_*
+  $21 1 rightState
+  $22 1 upState
+  $23 1 downState
+  $28 2 rightTimer
+  $2A 2 downTimer
+end

@@ -1,0 +1,27 @@
+# Operand expressions derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
+# A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
+C7:8037 .loword(Extra_TilesED9543)  # ptrimm, trace.txt:906
+C7:8067 .loword(Font)  # ptrimm, seeds.txt:390
+C7:80AB .loword(SaveMenuTexts)  # ptrimm, seeds.txt:391
+C7:8108 .loword(Extra_ScreenE06DBF)  # ptrimm, trace.txt:907
+C7:8239 .loword(SaveMenuTexts+131)  # ptrimm, seeds.txt:392
+C7:8242 .loword(SaveMenuTexts+129)  # ptrimm, seeds.txt:527
+C7:8249 .loword(SaveMenuTexts)  # ptrimm, seeds.txt:528
+C7:8666 .loword(Extra_TilesED9543)  # ptrimm, trace.txt:908
+C7:8696 .loword(Extra_ScreenE9198F)  # ptrimm, trace.txt:909
+C7:86AE .loword(Extra_PaletteCE7096)  # ptrimm, trace.txt:910
+C7:86CB .loword(Map004_Tiles0)  # ptrimm, seeds.txt:461
+C7:86FB .loword(Extra_PaletteCF0953)  # ptrimm, trace.txt:911
+C7:8728 .loword(SaveMenuTexts+53)  # ptrimm, seeds.txt:529
+C7:8735 .loword(SaveMenuTexts+206)  # ptrimm, seeds.txt:530
+C7:873B .loword(SaveMenuTexts+256)  # ptrimm, seeds.txt:531
+C7:87F6 .loword(SaveMenuTexts+129)  # ptrimm, seeds.txt:532
+C7:87FD .loword(SaveMenuTexts+96)  # ptrimm, seeds.txt:533
+C7:88C9 .loword(SaveMenuTexts+276)  # ptrimm, seeds.txt:534
+C7:88D0 .loword(SaveMenuTexts+131)  # ptrimm, seeds.txt:535
+C7:8DA1 .loword(Font)  # ptrimm, seeds.txt:433
+C7:8FB5 .loword(SaveSelect_LayersList)  # ptrimm, seeds.txt:393
+C7:8FC6 .loword(SaveSelect_LayersName)  # ptrimm, seeds.txt:394
+C7:CB0D .loword(SaveMenuTexts+134)  # ptrimm, seeds.txt:536
+C7:CB5A .loword(SaveMenuTexts+134)  # ptrimm, seeds.txt:419
+C7:CB5E .loword(SaveMenuTexts+170)  # ptrimm, seeds.txt:395

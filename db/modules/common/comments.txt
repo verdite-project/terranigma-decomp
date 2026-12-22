@@ -1,0 +1,39 @@
+# Header and line comments. Format: docs/database.md of the toolkit.
+C7:8FDE head Actor script of every map with a player: cameraActor = playerActor, spawns PlayerPlace_Main, on maps
+C7:8FDE head with bit 15 of mapFlags the task MapPalette_Task, and then keeps the camera at cameraActor: 128
+C7:8FDE head pixels to the left, 112 above, inside cameraMinX to cameraMaxY. Without the limits when scrollMode
+C7:8FDE head has bit 1; not at all with bit 0 (COP_MOVE_CAMERA). With bit 7 (mode 7 maps) the centre of the turn
+C7:8FDE head goes along, with bit 6 (world maps) and on the maps 003 and 023 the player stands 160 pixels below
+C7:8FDE head the edge.
+C7:90F9 head Actor script: every frame copies the player's record to playerFlags, playerFlags2, playerX, playerY,
+C7:90F9 head playerLeft, playerTop, playerMapX, playerMapY, playerTileX, playerTileY and playerFacing, and gives
+C7:90F9 head the player's level to the controller.
+C7:987C head Actor header of MapPalette_Task for the actor lists of the maps.
+C7:987F head Task or actor script: colours that change all the time on a map (Extra_PaletteAnimsDC8000). In:
+C7:987F head flags2 = animation number, never drawn.
+C7:98A5 head Actor header of MapTiles_Task.
+C7:98A8 head The same for tiles that change (water, fire): TileAnim_FindBank, TileAnim_NextStep,
+C7:98A8 head TileAnim_QueueTiles. In: flags2 = animation number.
+C7:C91D head Actor script of a COP for camera moves: this actor is the camera and goes from counter, startY2 (its
+C7:C91D head own place) to work2, work8, with at most the pixels a frame at +4 of the list xVelList, x and y
+C7:C91D head each. At the goal spawnParam goes up by one each frame; when helperPhase is set the player is the
+C7:C91D head camera again and the actor ends.
+C7:C9A2 head The same with cameraX and cameraY themselves (SCROLL_CAMERA_FIXED while it runs).
+C7:CA22 head Script of a person when it is hit on a map without fights: no buttons, looks around in all
+C7:CA22 head directions, a text, then its own script again (breakScript, breakScriptBank).
+C7:F64E head Actor header of TowerEnd_Main.
+C7:F653 head Script of the five pictures behind the towers (maps 03C to 040): the people there have one line of
+C7:F653 head blue colours, all three palettes alike; after 300 frames, when the sparks have come down, their own
+C7:F653 head colours return in 31 rounds (COP_FADE_TO_PALETTE); towerRevived = 1 ends the sparks. After that the
+C7:F653 head flag of the tower ($101, $103, $105, $107, $109) is set and the map changes to its place on map 003.
+C7:F653 head Seen in a run (map 03C).
+C7:F74D head Actor headers and scripts of the people on these maps: a spark falls on each (TowerSpark_Main, from
+C7:F74D head 224, 220 or 216 pixels above), then StillPicture_Main.
+C7:F752 head Actor script: spawns the spark at its height, then StillPicture_Main.
+C7:F760 head Actor header of TowerStill2_Main.
+C7:F765 head Actor script: spawns the spark at its height, then StillPicture_Main.
+C7:F773 head Actor header of TowerStill3_Main.
+C7:F778 head Actor script: spawns the spark at its height, then StillPicture_Main.
+C7:F786 head A spark: waits 60 frames and up to 15 more, falls 208 pixels, flickers there until towerRevived, and
+C7:F786 head ends with animation 2.
+C7:F7D3 head Not referenced: rests of data between empty pieces up to the end of the bank.

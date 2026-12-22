@@ -1,0 +1,20 @@
+# Code that nothing refers to. Each piece lies between traced code, decodes to its end without a gap and is an older or a parallel form of
+# a routine next to it; the widths are those of its neighbours. t2: no proof.
+seed 84:9A53 m16 x16 t2            # beside Player_RunJumpDown: the run jump through walls
+seed 84:9A8B m16 x16 t2
+seed 84:9AC3 m16 x16 t2
+seed 84:9AFB m16 x16 t2
+seed 84:A097 m16 x16 t2            # beside Player_ProtectShort: 15 and 30 frames
+seed 84:A09C m16 x16 t2
+seed 84:AAE9 m16 x16 t2            # second pad
+seed 84:B69E m16 x16 t2 entry      # tests that Player_CrawlDown jumps over; Player_CrawlUp uses its own
+seed 84:B6B3 m16 x16 t2 entry
+seed 84:C3D7 m16 x16 t2            # beside Carried_HoldDown and Carried_RunDown
+seed 84:C3E0 m16 x16 t2
+seed 84:C3E9 m16 x16 t2
+seed 84:C3ED m16 x16 t2
+seed 84:C469 m16 x16 t2
+seed 84:C472 m16 x16 t2
+seed 84:C476 m16 x16 t2
+seed 84:DD50 m16 x16 t2            # goes on at Magirock_Show
+ptrimm C7:9341 minus1 bank=87            # way back of a talk routine: @talked

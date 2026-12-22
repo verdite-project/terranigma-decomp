@@ -1,0 +1,14 @@
+# Types of the tables of the player module. Format: docs/database.md of the toolkit.
+C4:85D0-C4:85F0 bytes cols=8       # ClimbExit_Table, one byte for each tile type
+C4:A077-C4:A097 bytes cols=8       # PlayerBlocked_Table
+C4:AAC9-C4:AAE9 bytes cols=8       # ShadowTile_Table
+C4:B7C3-C4:B7E3 bytes cols=8       # PassageTile_Table
+C4:D026-C4:D038 words cols=9       # AilmentIcon_Masks
+C4:D038-C4:D04A words cols=9       # AilmentIcon_Limits
+C4:D5B1-C4:D5D1 words cols=4       # ConfusedPad_Table: up, down, left, right
+C4:D883-C4:D8AD words cols=2       # SwimList_StartSteps: frames, pixels
+C4:D8AF-C4:D8B5 words cols=2
+C4:D8B7-C4:D8E5 words cols=2
+C4:D8E7-C4:D8ED words cols=2
+C4:D8EF-C4:D905 words cols=2
+C4:D907-C4:D931 words cols=2

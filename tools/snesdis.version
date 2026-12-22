@@ -1,6 +1,6 @@
 # The copy of the toolkit in tools/snesdis/ (`python tools/kit.py verify`). Do not edit either.
-commit 4d188dfadef4535a3633e0daf20ff30e31fd279e
-tree 03688b82b82a0e534b24fea36ae5f6b2cad064e7
+commit 9fc5639c5373a065cc0c8e689c0ee876f18dd539
+tree 365b07503b1ad7a14330a13d05baefb9597330c5
 file ace0a2f1deb77c55c79d65692cbf0abe79bd1405 __init__.py
 file af6380379faf1341dd959f638b72d42745b6e7ff __main__.py
 file da39a3ee5e6b4b0d3255bfef95601890afd80709 build/__init__.py
@@ -64,7 +64,7 @@ file d93e870ac9c12af373d97100df395a147b5ce9be kit/vendor.py
 file badb5cecce52567c9c06a8392dfb31269a25d1fe lint.py
 file f62eb4eb785ca03b05a010c931ec28df45c44ba6 mapping.py
 file da39a3ee5e6b4b0d3255bfef95601890afd80709 model/__init__.py
-file d4771d8b24d1d3c0aa79c7d3933e67b7ca5880be model/analysis.py
+file 88e4ed9dffeb2e969ac9d7fc22614916c6c460d1 model/analysis.py
 file 4f20b9848a4a159794d60109713ecf392dbe6551 model/frames.py
 file 36be92cdf50ae57e8858aec02a4496693d5d30f1 model/packed.py
 file fe006eb45ffd62618c54058ab74ef38c4b241a99 model/ptrs.py
@@ -98,7 +98,7 @@ file b1bedf3c4d670c4c19aa7c1b01ae0d741021aac9 tests/test_mapping.py
 file fb3f6deef94d1f89cc11b7151194708523e72ebd tests/test_modbuild.py
 file aed41f022132d301909938f7acf82c2acdcaa50c tests/test_names.py
 file 222e17ecead7d5c62fb856dbb1f5f0fa718fce41 tests/test_open.py
-file 726e06f1879dbaa63ddac5ce5ce5da2a00a4e009 tests/test_packed.py
+file 36462901ef3cd02d912c0ad46ed701c47ed9ea27 tests/test_packed.py
 file 4159db061d8937dc93900444df534b73ba72852a tests/test_pointers.py
 file ce631c86340552e93c80f2bd726e04ec36f1af88 tests/test_selftests.py
 file a58c851e793491342e1bebeb49b4a275dfba3d1e tests/test_spc700.py

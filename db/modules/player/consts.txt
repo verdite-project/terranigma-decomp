@@ -1,0 +1,13 @@
+# Constants of the player module. Format: docs/database.md of the toolkit.
+# playerState, beside those in db/global/consts.txt
+PS_CRASHED             $0400 PlayerState # ran against a wall, until the crash pose is over
+PS_HOLDS               $0100 PlayerState # holds something over the head: the half of PS_CARRYING that the game sets
+PS_CARRYING_2          $0200 PlayerState # the other half: tested, never set
+PS_CRAWLING            $4000 PlayerState # in a low passage (tile type $1B)
+# states of SwimControl
+SWIM_START             0     SwimState
+SWIM_ON                1     SwimState
+SWIM_REST              2     SwimState
+SWIM_DIAGONAL          3     SwimState
+SWIM_GLIDE             4     SwimState   # released, slows down
+SWIM_STROKE            5     SwimState   # with B

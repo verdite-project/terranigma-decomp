@@ -94,9 +94,6 @@ class Exporter:
             elif c == 0x3D:
                 out.append(cur + "<page>")
                 cur = ""
-            elif c == 0:
-                out.append(cur + "<end>")
-                cur = ""
             else:
                 cur += STAFF_CHARS.get(c, chr(c))
         return out, end
@@ -269,8 +266,6 @@ class Book:
                 block.raw(bytes((c,)))
             elif last == "page":
                 block.raw(b"=")
-            elif last == "end":
-                block.raw(b"\0")
             elif last == "pause":
                 block.raw(b"/\x80")
             elif last.startswith("colour "):
@@ -279,7 +274,7 @@ class Book:
                 raise TextError("%s: the staff roll has no <%s>" % (where, last))
         if end != len(line):
             raise TextError("%s: a < or > without its partner" % where)
-        if last not in ("page", "end"):
+        if last != "page":
             block.raw(b"\\")
 
     def place(self, lab, where):

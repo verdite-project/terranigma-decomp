@@ -184,10 +184,10 @@ D0:D37E .loword(sub_D0D3A5)  # ptrimm, trace.txt:2162
 D0:E600 .loword(sub_D0E616)  # ptrimm, trace.txt:2163
 D0:FA09 .loword(sub_D0FA74)  # ptrimm, trace.txt:2164
 D0:FB2C .loword(sub_D0FB39)  # ptrimm, trace.txt:2165
-D0:FB62 .loword(sub_C48CDE)  # ptrimm, trace.txt:2166
-D0:FB7B .loword(sub_C48CEF)  # ptrimm, trace.txt:2167
-D0:FB94 .loword(sub_C48D11)  # ptrimm, trace.txt:2168
-D0:FBAA .loword(sub_C48D00)  # ptrimm, trace.txt:2169
+D0:FB62 .loword(Player_PushDown)  # ptrimm, trace.txt:2166
+D0:FB7B .loword(Player_PushUp)  # ptrimm, trace.txt:2167
+D0:FB94 .loword(Player_PushLeft)  # ptrimm, trace.txt:2168
+D0:FBAA .loword(Player_PushRight)  # ptrimm, trace.txt:2169
 D1:875E .loword(sub_D18773)  # ptrimm, trace.txt:2170
 D1:8798 .loword(sub_D187AD)  # ptrimm, trace.txt:2171
 D1:87D2 .loword(sub_D187E7)  # ptrimm, trace.txt:2172
@@ -199,9 +199,9 @@ D1:C6F8 .loword(Extra_PaletteAnimsDC8000)  # ptrimm, seeds.txt:472
 D1:C70E .loword(Extra_PaletteAnimsDC8000)  # ptrimm, seeds.txt:473
 D1:C8E0 .loword(Extra_PaletteAnimsDC8000)  # ptrimm, seeds.txt:474
 D2:E352 .loword(Shop_Records)  # ptrimm, seeds.txt:406
-D2:E40D .loword(sub_C4C3B7)  # ptrimm, trace.txt:2173
+D2:E40D .loword(Carried_HoldStart)  # ptrimm, trace.txt:2173
 D2:E53F .loword(sub_D2E874)  # ptrimm, trace.txt:2174
-D2:E54B .loword(sub_C4BFDF)  # ptrimm, trace.txt:2175
+D2:E54B .loword(Carried_Idle)  # ptrimm, trace.txt:2175
 D2:E84A .loword(ItemNamesCentered)  # ptrimm, seeds.txt:407
 D2:E878 .loword(sub_D2EA57)  # ptrimm, trace.txt:2176
 D3:804F .loword(sub_D380BD)  # ptrimm, trace.txt:2177

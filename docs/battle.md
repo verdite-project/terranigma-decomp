@@ -121,7 +121,7 @@ of attack hit. The line `cases:` says how often each case came up; what is not i
 | Address | Holds |
 |---|---|
 | 7E:064E-066B | the player as a `Monster` record: resistance of the armour, level `$0656`, highest life `$0657`, attack and defence of the equipment `$0659`, `$065B`, life `$065D`, defence `$065F`, luck `$0661`, strength `$0662`, elements of the weapon `$0664`, chance and spell strength `$0666`, spell power and elements `$0667`, `$0669` |
-| 7E:066C, 0670 | `playerAilments`, and a timer for each bit, the highest first |
+| 7E:066C, 0670 | `playerAilments`, and its timers: that of bit 15 at 7E:0672, one word for each lower bit behind it |
 | 7E:066E | `playerAttackTypes` |
 | 7E:0690 | `experience`, 3 bytes BCD |
 | 7E:0698-06A3 | bonus of life and luck, base values |
