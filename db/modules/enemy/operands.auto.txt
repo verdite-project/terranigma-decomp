@@ -189,12 +189,12 @@ CF:B495 .loword(sub_CFB6CE)  # ptrimm, trace.txt:2147
 CF:B4C3 .loword(sub_CFB590)  # ptrimm, trace.txt:2148
 CF:B5CA .loword(sub_CFB590)  # ptrimm, trace.txt:2149
 CF:B815 .loword(sub_CFC60D)  # ptrimm, trace.txt:2150
-CF:DA41 .loword(CosineBytes)  # ptrimm, seeds.txt:464
-CF:DA6F .loword(SineBytes)  # ptrimm, seeds.txt:465
+CF:DA41 .loword(CosineBytes)  # ptrimm, seeds.txt:484
+CF:DA6F .loword(SineBytes)  # ptrimm, seeds.txt:485
 CF:DB85 .loword(sub_CFE9BD)  # ptrimm, trace.txt:2151
 CF:E08B .loword(sub_CFE31C)  # ptrimm, trace.txt:2152
 CF:E411 .loword(sub_CFE04E)  # ptrimm, trace.txt:2153
 CF:E53A .loword(sub_CFE5C0)  # ptrimm, trace.txt:2154
 CF:E541 .loword(sub_CFE5C0)  # ptrimm, trace.txt:2155
-CF:EA25 .loword(CosineBytes)  # ptrimm, seeds.txt:466
-CF:EA59 .loword(SineBytes)  # ptrimm, seeds.txt:467
+CF:EA25 .loword(CosineBytes)  # ptrimm, seeds.txt:486
+CF:EA59 .loword(SineBytes)  # ptrimm, seeds.txt:487

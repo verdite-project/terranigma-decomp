@@ -450,6 +450,26 @@ ptrimm C6:EB99 bank=C4
 ptrimm C7:86CB bank=C8
 ptrimm C7:CFF5 bank=C3
 
+# 7F:0106 and 7F:0104 of a task: the table of palette animations 9C:8000 and its bank, for CD:9331
+ptrimm D0:8D3B bank=9C
+ptrimm D0:AECA bank=9C
+ptrimm D0:AEE8 bank=9C
+ptrimm D1:A2E3 bank=9C
+ptrimm D1:AA09 bank=9C
+ptrimm D1:C2F8 bank=9C
+ptrimm D1:C314 bank=9C
+ptrimm D1:C6F8 bank=9C
+ptrimm D1:C70E bank=9C
+ptrimm D1:C8E0 bank=9C
+ptrimm D6:8150 bank=9C
+ptrimm D6:8172 bank=9C
+# one of five sets of 16 colours by $04CC; the bank follows at C6:BF29
+ptrimm C6:BF09 bank=ED
+ptrimm C6:BF11 bank=ED
+ptrimm C6:BF17 bank=ED
+ptrimm C6:BF1D bank=ED
+ptrimm C6:BF23 bank=ED
+
 # The sine table 81:F422 and its parts (F462 and F562: a quarter and more further on), and the exits at 81:8000, read with
 # DB=$81, the data bank of all scripts. The trace does not know DB at these places.
 ptrimm C0:C56C bank=81

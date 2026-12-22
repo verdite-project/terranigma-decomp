@@ -5,10 +5,10 @@ C6:8700 .loword(Scene_NextCommand-1)  # retaddr pushed for RTS/RTL, $86F8+1 is a
 C6:8C83 .loword(data_D9C2AE)  # ptrimm, trace.txt:702
 C7:C272 .loword(Chase_Aim)  # ptrimm, seeds.txt:313
 C7:C28F .loword(Chase_LastStep)  # ptrimm, seeds.txt:314
-C7:C6CC .loword(data_C1F663)  # ptrimm, seeds.txt:460
-C7:C6FA .loword(data_C1F563)  # ptrimm, seeds.txt:461
-C7:CDFE .loword(CosineBytes)  # ptrimm, seeds.txt:462
-CD:875F .loword(data_C18000)  # ptrimm, seeds.txt:463
+C7:C6CC .loword(data_C1F663)  # ptrimm, seeds.txt:480
+C7:C6FA .loword(data_C1F563)  # ptrimm, seeds.txt:481
+C7:CDFE .loword(CosineBytes)  # ptrimm, seeds.txt:482
+CD:875F .loword(data_C18000)  # ptrimm, seeds.txt:483
 CD:87B2 .loword(data_C18000)  # ptrimm, seeds.txt:396
 CD:88C4 .loword(sub_C4C5CB)  # ptrimm, trace.txt:1963
 CD:8B50 .loword(Main_FrameNormal)  # ptrimm, seeds.txt:397

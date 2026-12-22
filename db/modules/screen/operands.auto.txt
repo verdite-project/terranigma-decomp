@@ -1,8 +1,8 @@
 # Operand expressions derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
 C6:A727 .loword(Mode7Floor_AddHdma-1)  # retaddr pushed for RTS/RTL, $A75C+1 is a labelled instruction
-C6:A72A .loword(CosineWords)  # ptrimm, seeds.txt:457
-C6:A731 .loword(SineWords)  # ptrimm, seeds.txt:458
-C6:A74A .loword(SineWords)  # ptrimm, seeds.txt:459
+C6:A72A .loword(CosineWords)  # ptrimm, seeds.txt:477
+C6:A731 .loword(SineWords)  # ptrimm, seeds.txt:478
+C6:A74A .loword(SineWords)  # ptrimm, seeds.txt:479
 CD:A8AC ^SineBytes  # ptr24 bank byte of the pointer at CD:A8B1
 CD:A8B1 .loword(SineBytes)  # ptr24 low word to CD:A8B1, used by [$4302]
