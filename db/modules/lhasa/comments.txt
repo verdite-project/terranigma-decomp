@@ -39,6 +39,7 @@ C9:8575 head What Kumari says; the flags are tested from the latest to the earli
 C9:8D38 head Header of Lhasa_PrayingMonksScript (docs/actors-spawn.md).
 C9:8D3D head Four monks on map $085, one line each by the parameter; a second set of lines about the golden child when FLAG_MEILIN_TOLD_ALL is
 C9:8D3D head set.
+C9:8D7A head The second set of lines, about the golden child.
 C9:90E4 head Header of Lhasa_TempleMonksScript (docs/actors-spawn.md).
 C9:90E9 head Two monks beside the carpet in Kumari's temple. The first tells of the Starstones after FLAG_STARSTONES_KNOWN.
 C9:925D head Header of Lhasa_MonkAnnouncesMeihouScript (docs/actors-spawn.md).

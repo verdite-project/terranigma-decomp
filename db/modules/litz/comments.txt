@@ -1,0 +1,112 @@
+# <address> head|pre|eol <text>
+CB:BFAC head Header of Litz_BrotherInChurchScript (docs/actors-spawn.md).
+CB:BFB1 head Man who prays for his sick sister; thanks when the fever medicine is there (FLAG_COLUMBUS_RESTS).
+CB:C05A head Header of Litz_PriestScript (docs/actors-spawn.md).
+CB:C05F head Priest; speaks of the new windows on map $39A.
+CB:C0DA head His talk on map $39A.
+CB:C133 head Header of Litz_WomanInChurchScript (docs/actors-spawn.md).
+CB:C138 head Woman in the church; one text.
+CB:C18F head Header of Litz_CraftsmanScript (docs/actors-spawn.md).
+CB:C194 head Potter who shall make something for the church. The Crystal in hand: he makes the windows of it (FLAG_CRYSTAL_GIVEN, 50 for word 2
+CB:C194 head of gameVars2).
+CB:C1D1 head Choice: no.
+CB:C1D8 head Choice: yes.
+CB:C1EB head Talk with FLAG_CRYSTAL_GIVEN.
+CB:C1F2 head Talk on map $3A0.
+CB:C489 head Header of Litz_Townspeople1Script (docs/actors-spawn.md).
+CB:C48E head Three people who wander through the town, line by parameter. The second follows the preparations for the voyage
+CB:C48E head (FLAG_COLUMBUS_RESTS, FLAG_FYDA_ASKED, FLAG_SAILED); on map $399 the first one speaks of the windows.
+CB:C750 head Header of Litz_Patient1Script (docs/actors-spawn.md).
+CB:C755 head Patient in the waiting room; one text.
+CB:C7B6 head Header of Litz_Patient2Script (docs/actors-spawn.md).
+CB:C7BB head Patient; tells of the medicine after FLAG_COLUMBUS_RESTS.
+CB:C8BF head Header of Litz_Patient3Script (docs/actors-spawn.md).
+CB:C8C4 head Patient; tells of the missing friend, after FLAG_COLUMBUS_RESTS that he is back.
+CB:C975 head Header of Litz_SickChildScript (docs/actors-spawn.md).
+CB:C97A head Child in bed: only the picture, moves up and down by one pixel.
+CB:C996 head Header of Litz_SickChildTalkScript (docs/actors-spawn.md).
+CB:C99B head Its bed: one text.
+CB:C9D6 head Header of Litz_MotherOfSickChildScript (docs/actors-spawn.md).
+CB:C9DB head Its mother; one text.
+CB:CA3D head Header of Litz_EmilioScript (docs/actors-spawn.md).
+CB:CA42 head Dr. Emilio: his study of the fever and his friend Columbus, before and after his return (flag $163), and on map $3A4 in the grown
+CB:CA42 head town. After flag $0B9 he worries about him (FLAG_EMILIO_WORRIED leaves out the first part).
+CB:CF3C head Header of Litz_ColumbusScript (docs/actors-spawn.md).
+CB:CF41 head Columbus in the bed of the hospital, from flag $163 to $0B9; only the picture.
+CB:CF52 head Header of Litz_ColumbusTalkScript (docs/actors-spawn.md).
+CB:CF57 head His bed. When Ark comes in first he tells that he has taught the sailors: FLAG_COLUMBUS_RESTS.
+CB:D035 head Header of Litz_NurseScript (docs/actors-spawn.md).
+CB:D03A head Nurse at the desk: from FLAG_COLUMBUS_RESTS on gives one Fever Medicine at a time.
+CB:D04D head Goes on behind the talk: the pose with it.
+CB:D06F head Her talk: offers the medicine from FLAG_COLUMBUS_RESTS on.
+CB:D09A head Choice: no.
+CB:D0A1 head Choice: yes, if there is room.
+CB:D2A5 head Header of Litz_InnMasterScript (docs/actors-spawn.md).
+CB:D2AA head Master of the inn, 10 gems a night. Stands in the way to the rooms until paid (FLAG_LITZ_BED_PAID), then steps aside; flag $001 =
+CB:D2AA head Ark comes from the rooms, a good morning. FLAG_LITZ_MASTER_MET shortens the greeting.
+CB:D2D1 head His place: talk on, turns to Ark.
+CB:D2E4 head Goes on behind the payment.
+CB:D2F5 head His talk.
+CB:D329 head Choice: yes. Takes 10 gems.
+CB:D350 head Choice: no.
+CB:D357 head Not enough money.
+CB:D35E head Talk while the bed is paid.
+CB:D365 head Talk with flag $001.
+CB:D553 head Header of Litz_InnBedScript (docs/actors-spawn.md).
+CB:D558 head Ark's bed at the inn, while it is paid: he sleeps, FLAG_LITZ_BED_PAID is cleared. In the night after the return of Columbus (flag
+CB:D558 head $163) FLAG_FYDA_COMES is set as well, which brings the three scripts of the night into the list of the map.
+CB:D568 head The sleep; also the end of the night with Fyda.
+CB:D588 head Header of Litz_GuestWithSardinesScript (docs/actors-spawn.md).
+CB:D58D head Guest who praises the sardines; one text.
+CB:D617 head Header of Litz_DrinkerAtInnScript (docs/actors-spawn.md).
+CB:D61C head Man at the table; tells of Columbus, after flag $163 that a ship will sail.
+CB:D83A head Header of Litz_RefugeeFromSpainScript (docs/actors-spawn.md).
+CB:D83F head Man who escaped from the castle of Spain; two texts.
+CB:D92F head Header of Litz_FydaAsksArkScript (docs/actors-spawn.md).
+CB:D934 head Fyda comes in the night and asks Ark to take Elle away by ship. A no only makes her ask again, with two texts by turns (flag
+CB:D934 head $002). Yes: she goes, FLAG_FYDA_ASKED.
+CB:D980 head Choice: no.
+CB:D9A6 head Choice: yes.
+CB:DDEC head Header of Litz_YomiAtNightScript (docs/actors-spawn.md).
+CB:DDF1 head Yomi, who appears when Fyda is gone and hides again at flag $001.
+CB:DE16 head Header of Litz_NightTalkScript (docs/actors-spawn.md).
+CB:DE1B head Task of that night: dark colours, Ark in bed; after Fyda's visit the talk with Yomi, then Ark sleeps on (Litz_ArkSleeps).
+CB:DFB8 head Actor that sets the screens, CGWSEL and CGADSUB for the night, fixedColors and two cells of the colour shadow, and deletes itself.
+CB:DFE1 head Header of Litz_RoydScript (docs/actors-spawn.md).
+CB:DFE6 head Royd at the inn, until FLAG_FYDA_ASKED; asks for Elle and sets flag $093.
+CB:E138 head Header of Litz_Townspeople2Script (docs/actors-spawn.md).
+CB:E13D head Two people who wander through the town; line by parameter.
+CB:E263 head Header of Litz_FishermanScript (docs/actors-spawn.md).
+CB:E268 head Fisherman who wants sardines to keep. The Tin Sheet in hand gives him the idea (FLAG_TIN_GIVEN); when Ark comes again he gives one
+CB:E268 head tin (FLAG_SARDINES_GIVEN). After Stoma has praised them (FLAG_SARDINES_TASTED) he is busy (FLAG_CANNERY_BUSY); the letter of
+CB:E268 head Nirlake in hand: FLAG_CANNERY_PAYS_NIRLAKE, 10 for word 6 of gameVars2.
+CB:E27B head Goes on behind the talk: the pose with the Tinned Sardines, FLAG_SARDINES_GIVEN.
+CB:E2A1 head His talk by FLAG_SARDINES_TASTED, FLAG_SARDINES_GIVEN, flag $001, FLAG_TIN_GIVEN and the thing in hand.
+CB:E2D7 head Choice: no.
+CB:E2DE head Choice: yes, FLAG_TIN_GIVEN.
+CB:E2F0 head Talk with flag $001: he has just got the Tin Sheet.
+CB:E2F7 head Talk with FLAG_TIN_GIVEN: gives one tin when there is room.
+CB:E31D head Talk with FLAG_SARDINES_GIVEN.
+CB:E324 head Talk with FLAG_SARDINES_TASTED.
+CB:E86B head Header of Harbour_LockedDoorScript (docs/actors-spawn.md).
+CB:E870 head Locked door of the ship; one text.
+CB:E893 head Header of Harbour_SailorsScript (docs/actors-spawn.md).
+CB:E898 head Three sailors at the harbour of Litz; text by the state of the voyage.
+CB:EA23 head Header of Harbour_SailorAtShipScript (docs/actors-spawn.md).
+CB:EA28 head Sailor in front of the ship; after flag $163 a choice, but civilians may not come along.
+CB:EA5E head Choice: no.
+CB:EA65 head Choice: yes, in vain.
+CB:EA6C head Talk with FLAG_FYDA_ASKED.
+CB:EC9A head Header of Harbour_SailorAtGangwayScript (docs/actors-spawn.md).
+CB:EC9F head Sailor at the gangway on the day of the voyage (FLAG_FYDA_ASKED without FLAG_SAILED, by the list).
+CB:ED31 head Header of Harbour_OfficerScript (docs/actors-spawn.md).
+CB:ED36 head Officer who calls Ark on deck (flag $001) and walks to his post (flag $0AE).
+CB:EE2E head Header of Harbour_FydaScript (docs/actors-spawn.md).
+CB:EE33 head Fyda on that day: sends Elle on board (FLAG_ELLE_ON_BOARD). When Ark has talked to both and is on deck, the camera moves out, the
+CB:EE33 head anchor is lifted and the ship sails (COP_ENTER_WORLD_MAP2).
+CB:EE39 head Her main loop; leads to Harbour_ShipSails when FLAG_ELLE_ON_BOARD and flag $001 are set.
+CB:EE4E head Both flags are set: waits until Ark stands on tiles 10-23, 11-16 of the ship, then sails.
+CB:EE77 head Goes on behind her first text.
+CB:EE8D head Her talk.
+CB:EF86 head Header of Harbour_ElleScript (docs/actors-spawn.md).
+CB:EF8B head Elle beside her; goes on board at FLAG_ELLE_ON_BOARD.

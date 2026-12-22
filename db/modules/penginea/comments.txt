@@ -8,7 +8,7 @@ C9:EAE3 head Header of Penginea_FishingPenguinsScript (docs/actors-spawn.md).
 C9:EAE8 head Penguins with a fishing rod, two outside and one in the hut with the soup, which turns to the pot when Ark has drunk from it (flag
 C9:EAE8 head $001).
 C9:EB43 head Header of Penginea_PenguinParentScript (docs/actors-spawn.md).
-C9:EB48 head Penguin beside the small bed: after 20 rounds (script variable 0) it moves quickly for a moment and begins again.
+C9:EB48 head Penguin beside the small bed: after 20 rounds (word 0 of gameVars) it moves quickly for a moment and begins again.
 C9:EB97 head Header of Penginea_PenguinChildScript (docs/actors-spawn.md).
 C9:EB9C head The one behind it, which does its own trick at the same moment.
 C9:EBE4 head Header of Penginea_Sled1Script (docs/actors-spawn.md).

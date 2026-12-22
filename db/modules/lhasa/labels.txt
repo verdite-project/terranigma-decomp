@@ -58,11 +58,11 @@ C9:8D5E local otherParam
 C9:8D65 local param1
 C9:8D6C local param2
 C9:8D73 local param3
-C9:8D7A local allTold
-C9:8D84 local otherParam2
-C9:8D8B local param32
-C9:8D92 local param22
-C9:8D99 local param12
+C9:8D7A entry Lhasa_MonksOnGoldenChild
+C9:8D84 local otherParam
+C9:8D8B local param3
+C9:8D92 local param2
+C9:8D99 local param1
 C9:90E4 data Lhasa_TempleMonksHeader
 C9:90E9 routine Lhasa_TempleMonksScript
 C9:90EF local stand

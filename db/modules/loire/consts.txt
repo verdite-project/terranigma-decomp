@@ -1,5 +1,44 @@
 # Constants of the module; FLAG_*: story flags.
-FLAG_TOLL_GATE_OPEN         $072 StoryFlag   # the guard of the toll gate has gone: set by the script CA:C7B0 on map $0C6
+FLAG_LOIRE_KING_DEAD         $072 StoryFlag   # the morning after the death of the King of Loire: set by Bounty_ArkWakesAfterDreamScript; the toll gate is open
 FLAG_MATIS_PAINTING_SOLD    $0DB StoryFlag   # Rich has bought the painting of Matis: set by Rich_BuysPainting
 FLAG_ROYD_LET_PASS          $137 StoryFlag   # Royd has seen the Protect Bell: set by Norfest_RoydAtEntranceScript
 FLAG_RICH_PAYS_NIRLAKE      $210 StoryFlag   # Rich has read the letter of Nirlake: set by Rich_ReadsLetter
+FLAG_LOUIS_CONFESSED        $056 StoryFlag   # Louis has told how he betrayed Storkolm: set by Loire_LouisConfesses
+FLAG_MATIS_CRITICIZED       $057 StoryFlag   # Ark did not understand Matis' paintings: set by Loire_MatisIsCriticized
+FLAG_MATIS_PRAISED          $058 StoryFlag   # Ark likes Matis' paintings: set by Loire_MatisIsPraised
+FLAG_SIMONES_BROTHER_SPOKE  $05B StoryFlag   # the greeting of Simone's brother was shown: set by Loire_SimonesBrotherScript
+FLAG_SIMONE_HEARD           $05C StoryFlag   # Simone has told of White Wind: set by Loire_SimoneTalkScript
+FLAG_PAPILO_GREETED         $05D StoryFlag   # Papilo has sent Ark to the back door: set by Papilo_PapiloScript
+FLAG_FYDA_HELPED            $05E StoryFlag   # Fyda has saved Ark from Bounty: set by Bounty_FydaScript; condition in the list of map $0C3
+FLAG_SLEPT_AT_BOUNTYS       $05F StoryFlag   # Ark has slept at Bounty's Inn: set by Bounty_ArksBedScript
+FLAG_SLEEP_POTION_GIVEN     $064 StoryFlag   # the chemist has given the Sleep Potion: set by Bounty_ChemistGivesPotion
+FLAG_KINGS_DEATH_HEARD      $073 StoryFlag   # the landlady has told of the King's death: set by Bounty_LandladyScript
+FLAG_LOUIS_TOLD_BELL        $077 StoryFlag   # Louis has told of the Protect Bell: set by Loire_LouisTellsOfBell
+FLAG_ELECTION_OVER          $07A StoryFlag   # the result of the election was read: set by Loire_JeanWins and Loire_LouisWins
+FLAG_JEAN_SPOKE             $07B StoryFlag   # the speeches of Jean and Louis are over, the vote is open: set by Loire_JeanElectionScript
+FLAG_VOTER_WENT             $07C StoryFlag   # the first voter has left the ballot box: set by Loire_AdmirerVotes; the queue moves
+FLAG_VOTES_COUNTED          $07D StoryFlag   # the votes are being counted: set by Loire_CountBegins
+FLAG_ARK_VOTED              $07E StoryFlag   # Ark has voted: set by Loire_VoteForJean and Loire_VoteForLouis
+FLAG_VOTED_JEAN             $07F StoryFlag   # Ark's vote was for Jean: set by Loire_VoteForJean
+FLAG_VOTED_LOUIS            $080 StoryFlag   # Ark's vote was for Louis: set by Loire_VoteForLouis
+FLAG_JEAN_WON               $081 StoryFlag   # Jean leads Loire: set by Loire_JeanWins; the town grows
+FLAG_LOUIS_WON              $082 StoryFlag   # Louis leads Loire: set by Loire_LouisWins; the village stays
+FLAG_FANCY_CLOTHES_GIVEN    $084 StoryFlag   # Marily has given the Fancy Clothes: set by Papilo_MarilyGaveClothes
+FLAG_WINE_TRIED             $085 StoryFlag   # Ark has tried the first drink of the winery: set by Winery_ArkTries
+FLAG_WINE_GIVEN             $086 StoryFlag   # the boss of the winery has given the Wine: set by Winery_BossGaveWine
+FLAG_MEILIN_LEFT_LOIRE      $08C StoryFlag   # the landlady has told that Meilin went away: set by Bounty_LandladyScript
+FLAG_JEAN_VISITED           $08E StoryFlag   # Jean has greeted Ark as leader: set by Loire_JeanScript
+FLAG_MATIS_PAINTING_GIVEN   $08F StoryFlag   # Matis has given his painting to be shown: set by Loire_MatisGavePainting
+FLAG_MATIS_SUPPORTED        $0DC StoryFlag   # Matis has told that Rich supports him: set by Loire_MatisTalk
+FLAG_CAMERA_FAILED_1        $0E1 StoryFlag   # Pierre's machine has exploded once: set by Loire_PierreTakesPicture
+FLAG_CAMERA_FAILED_2        $0E2 StoryFlag   # and a second time: set by Loire_PierreTakesPicture
+FLAG_CAMERA_GIVEN           $0E3 StoryFlag   # Pierre has given the Camera: set by Loire_PierreGivesCamera
+FLAG_MATIS_PAYS_NIRLAKE     $211 StoryFlag   # Matis has read the letter of Nirlake: set by Loire_MatisReadsLetter
+FLAG_MARILY_PAYS_NIRLAKE    $212 StoryFlag   # Marily has read the letter of Nirlake: set by Marily_MarilyScript
+FLAG_PIERRE_PAYS_NIRLAKE    $215 StoryFlag   # Pierre has read the letter of Nirlake: set by Loire_PierreReadsLetter
+FLAG_WINERY_PAYS_NIRLAKE    $216 StoryFlag   # the boss of the winery has read the letter of Nirlake: set by Winery_BossReadsLetter
+FLAG_CAMERA_WAITS           $227 StoryFlag   # Ark had no room for the Camera: set by Loire_PierreTakesPicture
+FLAG_MUSHROOM_REFUSED       $23B StoryFlag   # Ark has kept the Mushroom from the chemist: set by Bounty_MushroomRefused
+FLAG_MUSHROOM_GIVEN         $23C StoryFlag   # the chemist has the Mushroom: set by Bounty_MushroomGiven
+FLAG_WINE_LIKED             $259 StoryFlag   # Ark likes the second drink: set by Winery_ArkEnjoysScript
+FLAG_LOUIS_ERA              $25C StoryFlag   # Louis has led Loire for a while: set on the world map by the script D4:FC73; condition in the list of map $0BE
