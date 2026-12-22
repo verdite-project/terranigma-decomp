@@ -1,0 +1,8 @@
+# Seeds and addresses that no traced code shows. Format: docs/database.md of the toolkit.
+seed 95:A85D m16 x16 t2       # text, wait, RTL behind a routine: nothing goes there
+seed 95:ABCC m16 x16 t2       # the same
+seed 95:ADB2 m16 x16 t2       # the same
+seed 95:AFA2 m16 x16 t2       # the same
+seed 95:B269 m16 x16 t2       # the same
+seed 95:B3C8 m16 x16 t2       # the same
+seed 95:B55A m16 x16 t2       # the same

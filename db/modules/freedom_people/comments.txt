@@ -3,7 +3,7 @@ D6:A009 head Header of FreedomPeople_CagedBirdScript (docs/actors-spawn.md).
 D6:A00E head The big bird in its cage on the black market; gone when it is free (FLAG_KING_BIRD_FREED).
 D6:A036 head Header of FreedomPeople_BirdSellerScript (docs/actors-spawn.md).
 D6:A03B head Its seller, who looks up when Ark comes near: 5000 gems, and he lets it go. The king of the birds in Kingnest is away until then
-D6:A03B head once the market has it (Sanctuar_KingScript).
+D6:A03B head once the market has it (Kingnest_KingScript).
 D6:A080 head Answer yes: takes 5000 gems and sets FLAG_KING_BIRD_FREED.
 D6:A0AC head Text of the seller when the bird is free.
 D6:A2DD head Header of FreedomPeople_WalkersScript (docs/actors-spawn.md).

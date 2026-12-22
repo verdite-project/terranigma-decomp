@@ -7,6 +7,50 @@
 # immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
 #   (minus1: of the byte before it)
 # copargs <COP or BRK> +<n> ...  n bytes of parameters behind it; addresses among them at these offsets
+code D5:C4F8-D5:C4FC m16 x16 t2
+copargs D5:C4FA +2 bank=95 code16=0
+code D5:C4FE-D5:C500 m16 x16 t1
+copargs D5:C4FE +1 bank=95
+code D5:C501-D5:C505 m16 x16 t1
+copargs D5:C503 +5 bank=95 code16=3
+code D5:C50A-D5:C50C m16 x16 t1
+copargs D5:C50A +4 bank=95 code16=2
+code D5:C510-D5:C512 m16 x16 t1
+copargs D5:C510 +4 bank=95 code16=2
+code D5:C516-D5:C518 m16 x16 t1
+copargs D5:C516 +2 bank=95 ptr16=0
+code D5:C51A-D5:C51E m16 x16 t1
+copargs D5:C51C +3 bank=95 ptr16=1 end
+jumptable D5:C521-D5:C527 bank=95 m16 x16
+code D5:C527-D5:C529 m16 x16 t1
+copargs D5:C527 +2 bank=95
+code D5:C52B-D5:C52D m16 x16 t1
+copargs D5:C52B +2 bank=95 ptr16=0
+code D5:C52F-D5:C533 m16 x16 t1
+code D5:C533-D5:C535 m16 x16 t2
+copargs D5:C533 +4 bank=95 code16=2
+code D5:C539-D5:C53B m16 x16 t2
+copargs D5:C539 +2 bank=95 ptr16=0
+code D5:C53D-D5:C541 m16 x16 t2
+copargs D5:C53F +3 bank=95 ptr16=1 end
+code D5:C545-D5:C547 m16 x16 t1
+copargs D5:C545 +2 bank=95 ptr16=0
+code D5:C549-D5:C54E m16 x16 t1
+copargs D5:C54C +6 bank=95 code16=4
+code D5:C554-D5:C556 m16 x16 t1
+copargs D5:C554 +5 bank=95 code16=3
+code D5:C55B-D5:C55D m16 x16 t1
+copargs D5:C55B +2 bank=95 ptr16=0
+code D5:C55F-D5:C563 m16 x16 t1
+copargs D5:C561 +2 bank=95
+code D5:C565-D5:C566 m16 x16 t1
+code D5:C566-D5:C568 m16 x16 t2
+copargs D5:C566 +2 bank=95 ptr16=0
+code D5:C56A-D5:C56D m16 x16 t2
+code D5:C56D-D5:C56F m16 x16 t1
+copargs D5:C56D +2 bank=95 ptr16=0
+code D5:C571-D5:C574 m16 x16 t1
+jumptable D5:C574-D5:C57A bank=95 m16 x16
 code D5:C712-D5:C716 m16 x16 t1
 copargs D5:C714 +2 bank=95 code16=0
 code D5:C718-D5:C71A m16 x16 t1

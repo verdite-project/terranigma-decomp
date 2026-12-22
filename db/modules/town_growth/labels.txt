@@ -18,6 +18,7 @@ D6:BF5D data TownGrowth_FreedomAdviserHeader
 D6:BF62 routine TownGrowth_FreedomAdviserScript
 D6:BF68 local stand
 D6:BF75 local talk
+D6:BF8E local notUsed
 D6:C0D5 data TownGrowth_NirlakeAdviserHeader
 D6:C0DA routine TownGrowth_NirlakeAdviserScript
 D6:C0E0 local stand

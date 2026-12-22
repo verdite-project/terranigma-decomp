@@ -1,4 +1,17 @@
 # <address> head|pre|eol <text>
+D5:C4F3 head Header of Inn_OldLiottoKeeperScript.
+D5:C4F8 head Not used: an earlier innkeeper of Liotto, a girl. Like the other keepers: 10 gems, FLAG_ROOM_PAID; when Ark walks down at tile 23,
+D5:C4F8 head 28 she asks whether he stays.
+D5:C4FE head Loop of the keeper.
+D5:C521 head Where the question at the way out goes on: B button, will stay, does not matter.
+D5:C527 head Ark does not stay: the flag is cleared, the money is gone.
+D5:C52B head Ark stays.
+D5:C533 head Talk.
+D5:C545 head Ark does not take the room.
+D5:C54C head He takes it: 10 gems, FLAG_ROOM_PAID.
+D5:C566 head The room is paid: where it is.
+D5:C56D head Not enough money.
+D5:C574 head Where the talk goes on: B button, yes, no.
 D5:C70D head Header of Inn_LoireKeeperScript (docs/actors-spawn.md).
 D5:C712 head Innkeeper of Loire (maps $0DA and $0F8), 10 gems a night. All keepers work alike: the money sets FLAG_ROOM_PAID, and that closes
 D5:C712 head the way out (Inn_ExitBarrierScript). When Ark walks against it, the keeper asks whether he stays; a no clears the flag and does

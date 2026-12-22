@@ -99,6 +99,10 @@ D6:8E02 local playerNear
 D6:8E07 local wait
 D6:8E20 local tell
 D6:8E28 local tell2
+D6:8E6F data Evergreen_BotanistSoulHeader
+D6:8E74 entry Evergreen_BotanistSoulScript
+D6:8E7A local stand
+D6:8E85 local talk
 D6:91DC entry Blackout_SavePalette
 D6:91EF local loop
 D6:91FD local loop2

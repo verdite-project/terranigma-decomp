@@ -72,6 +72,9 @@ copargs D6:BF81 +4 bank=96 code16=2
 code D6:BF87-D6:BF89 m16 x16 t1
 copargs D6:BF87 +2 bank=96 ptr16=0
 code D6:BF8B-D6:BF8E m16 x16 t1
+code D6:BF8E-D6:BF90 m16 x16 t2
+copargs D6:BF8E +2 bank=96 ptr16=0
+code D6:BF92-D6:BF95 m16 x16 t2
 code D6:C0DA-D6:C0DE m16 x16 t1
 copargs D6:C0DC +2 bank=96 code16=0
 code D6:C0E0-D6:C0E2 m16 x16 t1

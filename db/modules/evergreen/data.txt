@@ -127,4 +127,5 @@ D6:8DDB +5 bytes cols=5
 D6:8DE4 +1 bytes cols=1
 D6:8DF0 +2 words cols=1
 D6:8DF6 +5 bytes cols=5
+D6:8E80 +1 bytes cols=1
 D6:91DE +2 words cols=1

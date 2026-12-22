@@ -1,0 +1,14 @@
+# <address> head|pre|eol <text>
+D8:9B8A head Header of Windvale_GullScript (docs/actors-spawn.md).
+D8:9B8F head Gull that waits in Windvale (map $050). When the wind is back it takes Ark to Kingnest at once, FLAG_GULL_FELT_WIND; later it
+D8:9B8F head asks.
+D8:9BA2 head Flight over map 5 to place 1, Sanctuar.
+D8:9BAC head Talk, by FLAG_GULL_FELT_WIND and FLAG_WIND_BACK.
+D8:9DDA head Header of Windvale_WindMarkScript (docs/actors-spawn.md).
+D8:9DDF head Sign over the sleeping spirit (map $051), a gust of the common effects every 120 frames until FLAG_WIND_BACK.
+D8:9E09 head Header of Windvale_SpiritScript (docs/actors-spawn.md).
+D8:9E0E head Stone of the spirit of the wind, there until FLAG_WIND_BACK. An object that can be hit (COP_SET_HIT_SCRIPTS); variable 0 counts
+D8:9E0E head the hits of this visit, variable 128 those of all: the third one wakes the spirit.
+D8:9E2F head Hit script: marks what Ark carries as harmless (AF_NO_ATTACK), sound 6, counts.
+D8:9E57 head The camera moves up, the spirit speaks, FLAG_WIND_BACK, sixty gusts of wind (Windvale_GustScript), song $1F.
+D8:9E9F head A gust: starts at y $50, x $40-$BF at random, blows up and is gone.

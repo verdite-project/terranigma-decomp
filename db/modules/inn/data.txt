@@ -1,5 +1,17 @@
 # <range> <type>
 # parameters of COP
+D5:C500 +1 bytes cols=1
+D5:C505 +3 bytes cols=3
+D5:C50C +2 words cols=1
+D5:C512 +2 words cols=1
+D5:C51E +1 bytes cols=1
+D5:C529 +2 words cols=1
+D5:C535 +2 words cols=1
+D5:C541 +1 bytes cols=1
+D5:C54E +3 longs cols=1
+D5:C551 +1 bytes cols=1
+D5:C556 +3 longs cols=1
+D5:C563 +2 words cols=1
 D5:C71A +1 bytes cols=1
 D5:C71F +2 words cols=1
 D5:C725 +3 bytes cols=3

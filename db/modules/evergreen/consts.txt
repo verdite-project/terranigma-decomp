@@ -5,5 +5,5 @@ FLAG_GRASS_PIN_GIVEN     $03A StoryFlag   # Ra Tree has given the GrassPin: set 
 FLAG_PLANTS_BACK         $15E StoryFlag   # the plants of the world are back: set by the scene of the continents (C6:D489)
 FLAG_BIRDS_BACK          $15F StoryFlag   # the birds are back: set by the same scene (C6:DC70)
 FLAG_ANIMALS_BACK        $160 StoryFlag   # the animals are back: set by the same scene (C6:E041)
-FLAG_NATURE_SILENT       $161 StoryFlag   # Ark no longer understands plants, birds and animals: set on map $18B (D0:F17E)
+FLAG_DARK_MORPH_BEATEN       $161 StoryFlag   # Ark no longer understands plants, birds and animals: set on map $18B (D0:F17E)
 FLAG_RA_TREE_TALK        $293 StoryFlag   # Ra Tree has told of the world: set with FLAG_GRASS_PIN_GIVEN

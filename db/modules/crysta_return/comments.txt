@@ -15,11 +15,11 @@ D7:999E head FLAG_ELDER_AT_GATE.
 D7:99B3 head Goes on here after the talk.
 D7:99D4 head What happens when Ark talks to the actor of CrystaReturn_ElderScript.
 D7:9AB8 head Header of CrystaReturn_ElderAtGateScript (docs/actors-spawn.md).
-D7:9ABD head The Elder in front of the village after FLAG_ELDER_AT_GATE. The first time he tells what the people of Crysta are. A gate of light
-D7:9ABD head opens (window), both turn into light, and Ark is on map $282; the later times on map $280.
+D7:9ABD head The Elder outside in the village (map $00A) after FLAG_ELDER_AT_GATE. The first time he tells what the people of Crysta are. A
+D7:9ABD head gate of light opens (window), both turn into light, and Ark is on map $282; the later times on map $280.
 D7:9BF0 head Hides Ark and plays the light in his place.
 D7:9DCC head Header of CrystaReturn_LastTalkScript (docs/actors-spawn.md).
-D7:9DD1 head In front of the village after flag $1B1 (the end of Dark Gaia): Ark and Yomi talk about what remains; Yomi goes, four lights fly
+D7:9DD1 head The village (map $00A) after flag $1B1 (the end of Dark Gaia): Ark and Yomi talk about what remains; Yomi goes, four lights fly
 D7:9DD1 head round Ark, and Light Gaia speaks to him. FLAG_LAST_DAY; the blue door is whole again (FLAG_BLUE_DOOR_OPEN, FLAG_ELDER_AGREED
 D7:9DD1 head cleared); map $014.
 D7:9E74 head The talk of Ark and Yomi; then flag $002.

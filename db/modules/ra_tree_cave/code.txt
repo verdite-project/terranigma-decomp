@@ -106,6 +106,11 @@ copargs D7:C3FD +2 bank=97 code16=0
 code D7:C401-D7:C406 m16 x16 t1
 copargs D7:C404 +2 bank=97 ptr16=0
 code D7:C408-D7:C40B m16 x16 t1
+code D7:C447-D7:C44B m16 x16 t2
+copargs D7:C449 +2 bank=97 code16=0
+code D7:C44D-D7:C452 m16 x16 t2
+copargs D7:C450 +2 bank=97 ptr16=0
+code D7:C454-D7:C457 m16 x16 t2
 code D7:C490-D7:C492 m16 x16 t1
 copargs D7:C490 +4 bank=97 code16=2
 code D7:C496-D7:C49A m16 x16 t1

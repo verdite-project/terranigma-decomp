@@ -25,7 +25,7 @@ D5:EA8A entry Leftover_ChooserBFirst
 D5:EA9E entry Leftover_ChooserBSecond
 D5:EAB2 entry Leftover_ChooserBThird
 D5:EAC6 entry Leftover_ChooserBFourth
-D5:EAD9 data Leftover_BankD5End
+D5:EB01 data Leftover_BankD5End
 D6:F95E data Leftover_BankD6End
 D7:DC5B data Leftover_TextViewerHeader
 D7:DC60 entry Leftover_TextViewerScript
@@ -40,3 +40,4 @@ D7:DCCA local shown
 D7:DCD0 entry Leftover_IsRomAddress
 D7:DCD7 local notRom
 D7:DCD9 data Leftover_GermanScripts
+D8:E3B4 data Leftover_BankD8End

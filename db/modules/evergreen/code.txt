@@ -370,6 +370,15 @@ copargs D6:8E20 +2 bank=96 ptr16=0
 code D6:8E24-D6:8E2A m16 x16 t1
 copargs D6:8E28 +2 bank=96 ptr16=0
 code D6:8E2C-D6:8E33 m16 x16 t1
+code D6:8E74-D6:8E78 m16 x16 t2
+copargs D6:8E76 +2 bank=96 code16=0
+code D6:8E7A-D6:8E7C m16 x16 t2
+copargs D6:8E7A +2 bank=96 code16=0
+code D6:8E7E-D6:8E80 m16 x16 t2
+copargs D6:8E7E +1 bank=96
+code D6:8E81-D6:8E87 m16 x16 t2
+copargs D6:8E85 +2 bank=96 ptr16=0
+code D6:8E89-D6:8E8C m16 x16 t2
 code D6:91DC-D6:91DE m16 x16 t1
 copargs D6:91DC +2 bank=96
 code D6:91E0-D6:9208 m16 x16 t1

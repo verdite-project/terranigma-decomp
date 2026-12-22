@@ -369,6 +369,9 @@ copargs D7:8BD2 +2 bank=97 ptr16=0
 code D7:8BD6-D7:8BDB m16 x16 t1
 copargs D7:8BD9 +3 bank=97 code24=0
 code D7:8BDE-D7:8BDF m16 x16 t1
+code D7:8BDF-D7:8BE1 m16 x16 t2
+copargs D7:8BDF +2 bank=97 ptr16=0
+code D7:8BE3-D7:8BE6 m16 x16 t2
 code D7:8BE6-D7:8BE8 m16 x16 t1
 copargs D7:8BE6 +2 bank=97 ptr16=0
 code D7:8BEA-D7:8BEF m16 x16 t1

@@ -114,6 +114,9 @@ copargs D5:A851 +2 bank=95 ptr16=0
 code D5:A855-D5:A859 m16 x16 t1
 copargs D5:A857 +3 bank=95 code24=0
 code D5:A85C-D5:A85D m16 x16 t1
+code D5:A85D-D5:A85F m16 x16 t2
+copargs D5:A85D +2 bank=95 ptr16=0
+code D5:A861-D5:A864 m16 x16 t2
 jumptable D5:A864-D5:A86A bank=95 m16 x16
 code D5:A922-D5:A924 m16 x16 t1
 copargs D5:A922 +2 bank=95
@@ -228,6 +231,9 @@ copargs D5:ABC0 +2 bank=95 ptr16=0
 code D5:ABC4-D5:ABC8 m16 x16 t1
 copargs D5:ABC6 +3 bank=95 code24=0
 code D5:ABCB-D5:ABCC m16 x16 t1
+code D5:ABCC-D5:ABCE m16 x16 t2
+copargs D5:ABCC +2 bank=95 ptr16=0
+code D5:ABD0-D5:ABD3 m16 x16 t2
 jumptable D5:ABD3-D5:ABD9 bank=95 m16 x16
 code D5:ACE3-D5:ACE5 m16 x16 t1
 copargs D5:ACE3 +2 bank=95
@@ -298,6 +304,9 @@ copargs D5:ADA6 +2 bank=95 ptr16=0
 code D5:ADAA-D5:ADAE m16 x16 t1
 copargs D5:ADAC +3 bank=95 code24=0
 code D5:ADB1-D5:ADB2 m16 x16 t1
+code D5:ADB2-D5:ADB4 m16 x16 t2
+copargs D5:ADB2 +2 bank=95 ptr16=0
+code D5:ADB6-D5:ADB9 m16 x16 t2
 jumptable D5:ADB9-D5:ADC1 bank=95 m16 x16
 code D5:AE99-D5:AE9D m16 x16 t1
 copargs D5:AE9B +2 bank=95 code16=0
@@ -386,6 +395,9 @@ copargs D5:AF96 +2 bank=95 ptr16=0
 code D5:AF9A-D5:AF9E m16 x16 t1
 copargs D5:AF9C +3 bank=95 code24=0
 code D5:AFA1-D5:AFA2 m16 x16 t1
+code D5:AFA2-D5:AFA4 m16 x16 t2
+copargs D5:AFA2 +2 bank=95 ptr16=0
+code D5:AFA6-D5:AFA9 m16 x16 t2
 jumptable D5:AFA9-D5:AFB3 bank=95 m16 x16
 code D5:B18D-D5:B18F m16 x16 t1
 copargs D5:B18D +2 bank=95
@@ -462,6 +474,9 @@ copargs D5:B25D +2 bank=95 ptr16=0
 code D5:B261-D5:B265 m16 x16 t1
 copargs D5:B263 +3 bank=95 code24=0
 code D5:B268-D5:B269 m16 x16 t1
+code D5:B269-D5:B26B m16 x16 t2
+copargs D5:B269 +2 bank=95 ptr16=0
+code D5:B26D-D5:B270 m16 x16 t2
 jumptable D5:B270-D5:B278 bank=95 m16 x16
 code D5:B33C-D5:B340 m16 x16 t1
 copargs D5:B33E +2 bank=95 code16=0
@@ -510,6 +525,9 @@ copargs D5:B3BC +2 bank=95 ptr16=0
 code D5:B3C0-D5:B3C4 m16 x16 t1
 copargs D5:B3C2 +3 bank=95 code24=0
 code D5:B3C7-D5:B3C8 m16 x16 t1
+code D5:B3C8-D5:B3CA m16 x16 t2
+copargs D5:B3C8 +2 bank=95 ptr16=0
+code D5:B3CC-D5:B3CF m16 x16 t2
 jumptable D5:B3CF-D5:B3D5 bank=95 m16 x16
 code D5:B4D6-D5:B4D8 m16 x16 t1
 copargs D5:B4D6 +2 bank=95
@@ -556,6 +574,9 @@ copargs D5:B54E +2 bank=95 ptr16=0
 code D5:B552-D5:B556 m16 x16 t1
 copargs D5:B554 +3 bank=95 code24=0
 code D5:B559-D5:B55A m16 x16 t1
+code D5:B55A-D5:B55C m16 x16 t2
+copargs D5:B55A +2 bank=95 ptr16=0
+code D5:B55E-D5:B561 m16 x16 t2
 jumptable D5:B561-D5:B567 bank=95 m16 x16
 code D5:B634-D5:B638 m16 x16 t1
 copargs D5:B636 +2 bank=95 code16=0

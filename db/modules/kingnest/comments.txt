@@ -1,0 +1,46 @@
+# <address> head|pre|eol <text>
+D8:87F2 head Header of Kingnest_ProudKingbirdScript (docs/actors-spawn.md).
+D8:87F7 head Kingbird (map $04D) that sits until Ark comes near, comes down and talks of the pride of its kind.
+D8:8888 head Header of Kingnest_BirdFliesPastScript (docs/actors-spawn.md).
+D8:888D head Bird that flies over the nest, right and back, with 120 frames between.
+D8:88D7 head Header of Kingnest_BirdFliesPastBScript (docs/actors-spawn.md).
+D8:88DC head The same in the lower part of the map, 360 frames between.
+D8:8926 head Header of Kingnest_OldBirdScript.
+D8:892B head Not used: a bird with the texts of the singing birds (Sanctuar_SingingBirdsTalk).
+D8:8942 head Header of Kingnest_MerchantScript (docs/actors-spawn.md).
+D8:8947 head Merchant bird behind its counter. While Ark is near it stops and shows by the flags $01B-$01F of the shop how the trade goes.
+D8:8947 head Another text after FLAG_DARK_MORPH_BEATEN: it still understands humans.
+D8:8C2D head Header of Kingnest_KingbirdsScript (docs/actors-spawn.md).
+D8:8C32 head Kingbirds; text by the parameter 1, 2, else.
+D8:8D9B head Header of Kingnest_KingsNeighbourScript (docs/actors-spawn.md).
+D8:8DA0 head Bird that shows the way to the King.
+D8:8E35 head Header of Kingnest_ChickAtHomeScript (docs/actors-spawn.md).
+D8:8E3A head Chick that stays at home alone.
+D8:8EA4 head Header of Kingnest_HungryChickScript (docs/actors-spawn.md).
+D8:8EA9 head Chick that waits for its mother.
+D8:8F10 head Header of Kingnest_GullsScript (docs/actors-spawn.md).
+D8:8F15 head Three gulls that fly far. FLAG_SENT_TO_WINDVALE: each offers the flight to Windvale. FLAG_WIND_BACK: they send Ark to the King.
+D8:8F15 head FLAG_WIND_PIN_GIVEN: by the parameter to the island Kamiyo (1), to Safarium (2), or to Windvale again. FLAG_DARK_MORPH_BEATEN:
+D8:8F15 head Stopover_GullTalkWithoutWords.
+D8:8F36 head Flight over map 5 to place 0, Windvale.
+D8:8F40 head To place 2, Safarium.
+D8:8F4A head To place 3, the small island (map $415).
+D8:8F54 head Talk of the three, by the flags in the header of Kingnest_GullsScript.
+D8:8F85 head Not now.
+D8:8F8C head Ark flies to Windvale.
+D8:8FA0 head Kingnest_GullTalk goes on here when FLAG_WIND_BACK is set.
+D8:8FA7 head Kingnest_GullTalk goes on here when FLAG_WIND_PIN_GIVEN is set.
+D8:8FD3 head Ark flies to the island.
+D8:8FE7 head Ark flies to Windvale another time.
+D8:8FFB head Not now.
+D8:9002 head Parameter 2: offers the flight to Safarium.
+D8:9014 head Ark flies to Safarium.
+D8:9028 head Not now; also for the gull in Safarium.
+D8:943B head Header of Kingnest_KingScript (docs/actors-spawn.md).
+D8:9440 head King of the Kingbirds on the top (map $04D). Absent when Freedom has grown (flag $404) until FLAG_KING_BIRD_FREED: the black
+D8:9440 head market has him. (Absent too if only the second one were set.) He stands up when Ark comes near (flag $002: has bowed). First talk:
+D8:9440 head FLAG_SENT_TO_WINDVALE. After FLAG_WIND_BACK he gives the WindPin (item $0C); without room for it FLAG_WIND_PIN_WAITS, and he
+D8:9440 head offers it again.
+D8:944E head The King can be asked.
+D8:94A3 head Goes on here after the talk: Ark holds the WindPin up for 480 frames, text, FLAG_WIND_PIN_GIVEN.
+D8:94C7 head Talk, by FLAG_WIND_PIN_GIVEN, FLAG_WIND_PIN_WAITS, FLAG_WIND_BACK, FLAG_SENT_TO_WINDVALE.

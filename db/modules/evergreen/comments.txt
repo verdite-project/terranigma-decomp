@@ -16,7 +16,7 @@ D6:8165 head Header of Evergreen_PaletteBScript (docs/actors-spawn.md).
 D6:8168 head Task: the same with animation $59.
 D6:8187 head Header of Evergreen_GuianaPlantScript (docs/actors-spawn.md).
 D6:818C head Plant in Guiana (map $208), there when the plants are back (FLAG_PLANTS_BACK). Sends Ark to Ra Tree, later (FLAG_RA_TREE_TALK,
-D6:818C head FLAG_BIRDS_BACK) wishes him luck. Like all plants it has nothing to say after FLAG_NATURE_SILENT.
+D6:818C head FLAG_BIRDS_BACK) wishes him luck. Like all plants it has nothing to say after FLAG_DARK_MORPH_BEATEN.
 D6:830B head Header of Evergreen_RaTreeScript (docs/actors-spawn.md).
 D6:8310 head Ra Tree in Evegreen. The first talk ends with the GrassPin (item $0B), unless there is no room for it; the next ones tell Ark to
 D6:8310 head go on. When the birds are back (FLAG_BIRDS_BACK) Ark may rest: Evergreen_RaTreeRest.
@@ -49,6 +49,8 @@ D6:8D86 head Header of Evergreen_ShyPlantScript (docs/actors-spawn.md).
 D6:8D8B head Plant that draws in the nearer Ark comes, in four steps, and opens again when he is gone.
 D6:8DE9 head Header of Evergreen_TrampledPlantScript (docs/actors-spawn.md).
 D6:8DEE head Invisible: counts how often Ark lands on the plant after a jump without going away. The second time it cries, the third time it
-D6:8DEE head scolds. Gone with FLAG_NATURE_SILENT.
+D6:8DEE head scolds. Gone with FLAG_DARK_MORPH_BEATEN.
+D6:8E6F head Header of Evergreen_BotanistSoulScript.
+D6:8E74 head Not used: the soul of a botanist who loves nature.
 D6:91DC head Subroutine for scripts (CALL_SCRIPT), also of other banks: Palette_Save, then blackens the palettes 2-7 of the background and 4-6
 D6:91DC head of the sprites in the palette buffer. The caller brings the colours back with FADE_TO_PALETTE. Buttons stay off.

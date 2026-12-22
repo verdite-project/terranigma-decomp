@@ -74,6 +74,7 @@ D7:8BB5 entry Wilderness_ScientistTalk
 D7:8BCC local choices
 D7:8BD2 local disagrees
 D7:8BD9 local agrees
+D7:8BDF local notUsed
 D7:8BE6 local starstoneAirsrock
 D7:8BED local lastLightFell
 D7:900A data Wilderness_AirsrockAnimalHeader
