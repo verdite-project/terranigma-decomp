@@ -1,0 +1,314 @@
+# Data that no table of the scene loader and no graphics set names: code and script commands do.
+# Read by tools/formats/inventory.py. Columns: address, kind, then
+#   raw=N        not packed, N bytes (without it: a packed stream)
+#   colours=A@C  palette used for the picture: address of the colours, number of the first one
+#   by=A,...     where the address is used: a lda of the low word (the bank follows), or a COP with it
+#   seen=...     no use is known; why the range is taken for this kind
+# The kinds are those of docs/formats/README.md.
+CE:057D  input     by=C7:F35F
+CE:2A6C  palette   raw=$20 by=C7:F665,C7:F682,C7:F69F
+CE:394C  palette   raw=$20 by=D1:C906
+CE:3BCC  palette   raw=$20 by=D9:95CB
+CE:484C  palette   raw=$20 by=D1:936C
+CE:4D30  palette   raw=$18 by=D9:9B7D
+CE:4D70  palette   raw=$18 by=D9:9B76
+CE:4E2C  palette   raw=$1C by=CF:82AC
+CE:5C6C  palette   raw=$40 by=D1:ADDE
+CE:7096  palette   raw=$C0 by=C7:86AE
+CF:0953  palette   raw=$A0 by=C7:86FB
+CF:126B  palette   raw=$40 by=CD:FAA0
+CF:1B3F  palette   raw=$20 by=CF:D377
+CF:1B7F  palette   raw=$20 by=CF:D3B0,CF:D448
+DA:91C8  frames    raw=$549D by=C6:F57E
+DA:FE65  frames    raw=$192 by=C6:E2EC
+DB:13CC  tiles8    colours=ED:190E@32,ED:68D1@0 by=C6:CE48
+DB:64F8  mode7     colours=ED:0416@0,ED:0616@0 by=C6:BCC3
+DC:0000  tiles8    colours=F4:909B@144,ED:6811@0 by=C6:C421
+DC:6920  mode7     colours=ED:0416@0,ED:0616@0 by=C6:BC39
+DC:D000  frames    raw=$64 by=D8:9E15
+DD:0000  tiles8    colours=ED:11BE@16,ED:6831@240 by=C6:C67C
+DE:0000  tiles8    colours=ED:5FB0@0,ED:6707@224 by=C6:D8B1
+DF:0000  tiles8    colours=ED:139E@0,ED:6951@240 by=C6:DF06
+DF:7175  mode7map  by=C6:CE11
+E0:0000  mode7     raw=$4000 colours=ED:0616@0,ED:0416@0 by=C6:BD57,C6:F09C
+E0:4000  tiles4    colours=ED:68B1@128 by=C6:CC87
+E0:6DBF  screen    raw=$1000 by=C7:8108
+E1:0000  mode7     colours=ED:1C8E@0,ED:139E@0 by=C6:DDCF
+E1:55D7  mode7     colours=ED:3A92@16,ED:6931@0 by=C6:D30F,C7:CF2E,C7:D8C9
+E2:0000  tiles8    colours=ED:5966@0,ED:6891@112 by=C6:CA04
+E2:531E  tiles8    colours=ED:139E@0,ED:6951@240 by=C6:DF1D
+E3:0000  mode7     colours=ED:174E@0,ED:0616@0 by=C6:BE46
+E3:236C  tiles4    colours=ED:3B92@0 by=C6:DBCF
+E3:430F  mode7     colours=ED:0416@0,ED:0616@0 by=C6:BBF0
+E3:5DD5  tiles4    by=C5:A8FD,C9:CB44
+E4:4B95  mode7     colours=ED:0416@0,ED:0616@0 by=C6:BC15
+E4:C000  frames    raw=$397C by=C4:A90B
+E4:FFC7  paths     raw=$2C by=C6:DD34
+E5:1710  mode7     colours=ED:68D1@0,ED:190E@32 by=C6:CDC4
+E5:2DC4  tiles4    by=C5:A817
+E5:6F94  mode7map  by=C6:BC81
+E6:15CF  mode7     colours=ED:0416@0,ED:0616@0 by=C6:BC5D
+E6:413F  tiles4    colours=ED:3C92@128 by=C6:C01A,D7:BDE8
+E7:155D  tiles4    colours=ED:6891@112 by=C6:CA81
+E7:2A58  mode7     colours=ED:3D92@0,ED:3C92@128 by=C6:C10D
+E7:3CFC  mode7     colours=ED:6707@224,ED:1ACE@0 by=C6:DADB
+E7:4B9F  tiles4    colours=ED:6851@0 by=C6:C6C3
+E7:5756  tiles4    colours=ED:174E@0 by=C6:BED9
+E7:62DC  tiles4    colours=ED:6931@0 by=C6:D393
+E8:16E6  mode7     colours=ED:3D92@0,F4:90DB@0 by=C6:C19F
+E8:21E2  mode7     colours=ED:3D92@0,ED:3C92@128 by=C6:C16F
+E8:5E16  mode7     colours=ED:3D92@0,ED:3C92@128 by=C6:C13E
+E9:198F  screen    raw=$800 by=C7:8696
+E9:71D6  screen    by=C6:DF6A
+E9:78A1  tiles4    colours=ED:68F1@32 by=C6:CFEE
+E9:972B  frames    raw=$1617 by=CD:E3A1
+EA:1A27  mode7     colours=F4:90DB@0,ED:3D92@0 by=C6:C1CF
+EB:166A  screen    by=C6:D8E5
+EB:1BEE  mode7map  by=C6:D35C,C7:CF5E,C7:D8F9
+EB:3634  mode7map  by=C6:C6F3
+EB:622E  screen    by=C6:C438
+EB:6B5D  screen    by=C6:C693
+EB:6FED  tiles4    colours=ED:6707@224 by=C6:DA84
+EB:D625  tiles4    colours=FD:04A2@0 by=C7:D94D
+EB:F02F  tiles4    colours=F4:909B@144 by=C5:A525,C5:A97E,C6:C388,C6:F370
+EC:0D02  tiles4    colours=ED:6911@240 by=C6:D12B
+EC:2F09  screen    by=C6:CE7C
+EC:5D92  screen    by=C6:CACE
+EC:74F9  screen    by=C6:CA51
+EC:7B76  tiles4    colours=ED:6871@0 by=C6:C881
+EC:7D85  tiles4    colours=ED:68F1@32 by=C6:D06B
+EC:E409  frames    raw=$A1B by=CD:FC2E
+ED:0000  screen    by=C6:D03B
+ED:0416  palette   raw=$200 by=C6:BCF3
+ED:0616  palette   raw=$200 by=C6:BDAE
+ED:07D6  palette   raw=$2 by=C6:F0EA
+ED:07DC  palette   raw=$1A by=C6:F0F4
+ED:0C09  mode7map  by=C6:DE1C
+ED:11BE  palette   raw=$E0 by=C6:C554
+ED:139E  palette   raw=$1E0 by=C6:DF4D
+ED:174E  palette   raw=$1C0 by=C6:BEB5
+ED:190E  palette   raw=$1C0 by=C6:CE5F
+ED:1ACE  palette   raw=$1C0 by=C6:DB0B
+ED:1C8E  palette   raw=$1C0 by=C6:DDFF
+ED:21AC  palette   raw=$D0 by=C6:C918
+ED:298B  screen    by=C6:D190
+ED:2B11  screen    by=C6:D178
+ED:2F6D  screen    by=C6:DC1C
+ED:30CD  tiles4    colours=ED:6951@240 by=C6:DF9A
+ED:322C  tiles4    colours=ED:6911@240 by=C6:D0CB
+ED:3385  screen    by=C6:D3E0
+ED:3615  mode7map  by=C6:CC50
+ED:3A92  palette   raw=$100 by=C6:D33F
+ED:3B92  palette   raw=$100 by=C6:DBFF
+ED:3C92  palette   raw=$100 by=C6:C04A,D7:BE18
+ED:3D92  palette   raw=$100 by=C6:C0BA
+ED:3E92  mode7     colours=ED:66C7@0,ED:68B1@128 by=C6:CC03
+ED:5966  palette   raw=$C0 by=C6:CA34
+ED:5A26  screen    by=C6:D0FB
+ED:5AE1  screen    by=C6:C4B5
+ED:5B9B  screen    by=C6:C8CE
+ED:5C55  screen    by=C6:D09B
+ED:5FB0  palette   raw=$A0 by=C6:D8C8
+ED:6050  tiles4    colours=ED:6831@240 by=C6:C4E5
+ED:60D4  tiles4    colours=ED:6811@0 by=C6:C468
+ED:66C7  palette   raw=$40 by=C6:CC33
+ED:6707  palette   raw=$40 by=C6:DAB4
+ED:6811  palette   raw=$20 by=C6:C498
+ED:6831  palette   raw=$20 by=C6:C515
+ED:6851  palette   raw=$20 by=C6:C7F0
+ED:6871  palette   raw=$20 by=C6:C8B1
+ED:6891  palette   raw=$20 by=C6:CAB1
+ED:68B1  palette   raw=$20 by=C6:CCB7
+ED:68D1  palette   raw=$20 by=C6:CDF4
+ED:68F1  palette   raw=$20 by=C6:D01E
+ED:6911  palette   raw=$20 by=C6:D15B,C6:D410
+ED:6931  palette   raw=$20 by=C6:D3C3
+ED:6951  palette   raw=$20 by=C6:DFCA
+ED:9543  tiles4    colours=CE:7096@32 by=C5:A5D1,C7:8037,C7:8666
+ED:E8FA  frames    raw=$8E8 by=C5:C675
+EE:6557  mode7     colours=FD:3F7F@0,FC:4A85@0 by=C6:F2E4,D0:8586
+EE:7F75  palette   raw=$20 by=C7:D161
+EE:7F95  palette   raw=$20 by=C7:D222
+EE:7FB5  palette   raw=$20 by=C7:D2A2
+EE:7FD5  palette   raw=$20 by=C7:D322
+EE:AAC7  frames    raw=$803 by=C6:D599
+EF:0000  tiles8    colours=FC:3957@0,FC:4125@0 by=C6:E9E7
+EF:46C0  mode7     colours=FD:4358@0,FD:0F85@16 by=C7:D64C
+F0:0000  tiles8    colours=FC:4125@0,FC:3957@0 by=C6:EB35
+F0:996A  frames    raw=$60D by=C7:E03A
+F1:0000  tiles8    colours=FC:4305@0,FD:42D8@240 by=C6:EC46
+F1:8546  frames    raw=$524 by=C7:DAFF
+F1:C855  frames    raw=$459 by=CD:F704
+F1:D527  frames    raw=$42A by=CD:EC2A
+F1:FD59  frames    raw=$29C by=CD:E903
+F2:0000  tiles8    colours=FC:44E5@0,FD:42D8@240 by=C6:ED33
+F2:8000  frames    raw=$3EF by=CD:F133
+F2:A535  frames    raw=$360 by=C6:C5D3
+F2:B849  frames    raw=$30A by=C6:E083
+F2:BB53  frames    raw=$308 by=C6:F6EE
+F2:C159  frames    raw=$2FC by=C5:AA20
+F2:CD04  frames    raw=$2DC by=C6:F7CE
+F2:D564  frames    raw=$2B5 by=CD:E43E
+F2:EC53  paths     raw=$270 by=C6:C5D8
+F2:F83B  frames    raw=$258 by=CD:EEB3
+F2:FF15  palette   raw=$E0 by=C5:A915,C9:CB5C
+F3:0000  tiles8    colours=FC:46C5@0,FC:44E5@0 by=C6:EDD6
+F3:9CC8  frames    raw=$1EB by=CD:FF01
+F3:A287  frames    raw=$1E9 by=C6:DCBA
+F3:BFDE  frames    raw=$166 by=C6:CD07
+F3:C144  frames    raw=$166 by=C7:DEB4
+F3:C408  paths     raw=$15C by=C6:D6EA
+F3:CE5E  paths     raw=$13C by=C6:E088
+F3:D0D2  paths     raw=$134 by=CD:FCF6
+F3:D8A3  tiles4    by=C5:A8A9
+F3:DBAF  frames    raw=$102 by=CD:DFCB
+F3:DDB2  palette   raw=$40 by=C0:F929,C0:F935,C0:F941,C4:DEAD
+F3:DDD2  palette   raw=$10 by=C0:F8F9,C0:F909,C0:F912
+F3:E47B  palette   raw=$E0 by=C5:A82F
+F3:EA22  paths     raw=$C4 by=CD:E443
+F3:EAE6  palette   raw=$C0 by=C7:97A4
+F4:0000  tiles8    colours=FD:42D8@240,FC:48A5@0 by=C6:EEBC
+F4:4BD6  tiles8    colours=FD:0E85@128,FC:4A85@0 by=C6:F190
+F4:711B  mode7     colours=FD:0F85@16,EE:7F75@144 by=C7:D3A9
+F4:890E  paths     raw=$8C by=C6:FAA9
+F4:8AB0  frames    raw=$8A by=CD:F95D
+F4:8B3A  paths     raw=$84 by=C6:F583
+F4:8EC1  paths     raw=$5C by=C7:E03F
+F4:909B  palette   raw=$40 by=C6:C3B8,C6:F891
+F4:90BB  palette   raw=$20 by=C5:A875,C5:A969
+F4:90DB  palette   raw=$40 by=C6:C29E
+F4:915B  paths     raw=$28 by=CD:E3A6
+F4:9183  palette   raw=$20 by=C7:D0A0,C7:D462
+F4:91C3  palette   raw=$20 by=C5:A95B
+F5:0000  tiles8    raw=$8000 colours=FD:0E85@128,FC:4A85@0 by=C6:F178
+F6:0000  mode7     colours=FD:06E2@0,EE:7F75@144 by=C7:D055
+F6:63F1  mode7     colours=FD:0F85@16,FD:4358@0 by=C7:D54B
+F7:7B4A  screen    by=C6:E9FE
+F8:0000  tiles4    colours=FD:0E85@128 by=C6:F1D7
+F8:2D90  mode7map  by=C7:D57B
+F8:37F4  tiles4    colours=FD:0F85@16 by=C7:D41C
+F8:4249  tiles4    colours=FD:06E2@0 by=C7:D025
+F8:6063  tiles4    colours=FD:42D8@240 by=C6:ECAA
+F9:1212  tiles4    colours=FC:3957@0 by=C6:EA4B
+F9:6E10  tiles4    colours=FD:06E2@0 by=C7:CFC5
+FA:1E9C  screen    by=C6:F1A7
+FA:4C0B  mode7map  by=C7:D06D
+FA:6513  screen    by=C6:ED4A
+FA:69A8  screen    by=C6:EDED
+FA:6E3C  screen    by=C6:EB4C
+FA:72CF  screen    by=C6:EC5D
+FA:7762  screen    by=C6:EED3
+FB:3CD3  mode7map  by=C7:D3DF
+FB:7ABD  tiles4    colours=FD:0F85@16 by=C7:D5CF
+FC:0000  screen    by=C6:EBB0
+FC:1541  screen    by=C6:EA62
+FC:3957  palette   raw=$200 by=C6:EA2E
+FC:3977  palette   raw=$1E0 by=C6:F3D4
+FC:4125  palette   raw=$1E0 by=C6:EB7C
+FC:4305  palette   raw=$1E0 by=C6:EC8D
+FC:44E5  palette   raw=$1E0 by=C6:ED7A
+FC:46C5  palette   raw=$1E0 by=C6:EE1D
+FC:48A5  palette   raw=$1E0 by=C6:EF03
+FC:4A85  palette   raw=$1E0 by=C6:F22B
+FC:671C  screen    by=C7:CF95,C7:D97D
+FD:0382  palette   raw=$20 by=C7:DA4E
+FD:03A2  palette   raw=$20 by=C7:DA5A
+FD:03C2  palette   raw=$20 by=C7:DA66
+FD:03E2  palette   raw=$20 by=C7:DA72
+FD:0402  palette   raw=$20 by=C7:DA7E
+FD:0422  palette   raw=$20 by=C7:DA8A
+FD:0442  palette   raw=$20 by=C7:DA96
+FD:0462  palette   raw=$20 by=C7:DAA2
+FD:0482  palette   raw=$20 by=C7:DAAE
+FD:04A2  palette   raw=$120 by=C7:D929
+FD:05C2  palette   raw=$20 by=C7:D9DA
+FD:05E2  palette   raw=$20 by=C7:D9E6
+FD:0602  palette   raw=$20 by=C7:D9F2
+FD:0622  palette   raw=$20 by=C7:D9FE
+FD:0642  palette   raw=$20 by=C7:DA0A
+FD:0662  palette   raw=$20 by=C7:DA16
+FD:0682  palette   raw=$20 by=C7:DA22
+FD:06A2  palette   raw=$20 by=C7:DA2E
+FD:06C2  palette   raw=$20 by=C7:DA3A
+FD:06E2  palette   raw=$120 by=C7:D144
+FD:0802  palette   raw=$20 by=C7:D1B6
+FD:0822  palette   raw=$20 by=C7:D1C2
+FD:0842  palette   raw=$20 by=C7:D1CE
+FD:0862  palette   raw=$20 by=C7:D1DA
+FD:0882  palette   raw=$20 by=C7:D1E6
+FD:08A2  palette   raw=$20 by=C7:D1F2
+FD:08C2  palette   raw=$20 by=C7:D1FE
+FD:08E2  palette   raw=$20 by=C7:D20A
+FD:0902  palette   raw=$20 by=C7:D216
+FD:0922  palette   raw=$20 by=C7:D236
+FD:0942  palette   raw=$20 by=C7:D242
+FD:0962  palette   raw=$20 by=C7:D24E
+FD:0982  palette   raw=$20 by=C7:D25A
+FD:09A2  palette   raw=$20 by=C7:D266
+FD:09C2  palette   raw=$20 by=C7:D272
+FD:09E2  palette   raw=$20 by=C7:D27E
+FD:0A02  palette   raw=$20 by=C7:D28A
+FD:0A22  palette   raw=$20 by=C7:D296
+FD:0A42  palette   raw=$20 by=C7:D2B6
+FD:0A62  palette   raw=$20 by=C7:D2C2
+FD:0A82  palette   raw=$20 by=C7:D2CE
+FD:0AA2  palette   raw=$20 by=C7:D2DA
+FD:0AC2  palette   raw=$20 by=C7:D2E6
+FD:0AE2  palette   raw=$20 by=C7:D2F2
+FD:0B02  palette   raw=$20 by=C7:D2FE
+FD:0B22  palette   raw=$20 by=C7:D30A
+FD:0B42  palette   raw=$20 by=C7:D316
+FD:0E85  palette   raw=$100 by=C6:F1EE
+FD:0EA5  palette   raw=$20 by=C6:F739
+FD:0EC5  palette   raw=$20 by=C6:F749
+FD:0F85  palette   raw=$100 by=C7:D5AB
+FD:1085  palette   raw=$100 by=C7:D79D
+FD:36D4  screen    by=C7:D5FF
+FD:3B78  tiles4    colours=FC:48A5@0 by=C6:EF20
+FD:3F7F  palette   raw=$40 by=C6:F353,D0:85F5
+FD:3FBF  palette   raw=$40 by=C7:D476
+FD:411F  screen    by=C6:EF37
+FD:42D8  palette   raw=$20 by=C6:ECC1,C6:EE7B,C6:EFF1,C6:F00E
+FD:42F8  palette   raw=$20 by=C7:D46C
+FD:4318  palette   raw=$20 by=C7:D4C0,C7:D4CA
+FD:4338  palette   raw=$20 by=C7:D4DE,C7:D4E8
+FD:4358  palette   raw=$20 by=C7:D62F
+FD:4378  palette   raw=$20 by=C7:D0B4,C7:D480
+C6:62A6  frames    seen=form
+CB:67CC  tiles4    seen=form
+CD:0000  tilemap   seen=form
+CD:352D  tilemap   by=D9:F124
+CD:37E3  tilemap   by=D9:F17E
+CD:4CB1  tilemap   by=D9:F084
+CD:724E  tilemap   by=D9:F0D4
+CE:15FD  tilemap   by=D9:F1D9
+CF:1443  paths     seen=form
+D1:7FE2  paths     seen=form
+DA:5C20  paths     seen=form
+DA:5CB6  paths     seen=form
+DA:5D06  paths     seen=form
+FC:6A3A  frames    seen=form
+FC:7C4E  frames    seen=form
+FD:3EB8  frames    seen=form
+FD:4152  paths     seen=form
+FD:43FB  paths     seen=form
+FD:440E  tilemap   seen=form
+FD:442C  tilemap   seen=form
+FD:4444  paths     seen=form
+E0:885E  tiles4    raw=$4000 by=C0:A252
+E1:8000  tiles4    raw=$4000 by=C0:A258
+E1:C000  tiles4    raw=$4000 by=C0:A25E
+E2:8000  tiles4    raw=$4000 by=C0:A264
+E2:C000  tiles4    raw=$4000 by=C0:A26A
+E3:8000  tiles4    raw=$4000 by=C0:A270
+F1:E571  tiles4    raw=$1000 by=C0:A276,C5:A84B,C5:A5FC      # six palettes of 8 colours lie in it, F1:E9A1-EA51
+E3:C000  tiles4    raw=$4000 by=C0:A27C
+E4:8000  tiles4    raw=$4000 by=C0:A288
+DC:D064  frames    raw=$2D50 by=C0:A255
+E8:B8B5  frames    raw=$1B92 by=C0:A25B
+E8:9C70  frames    raw=$1C45 by=C0:A261
+E7:A000  frames    raw=$1EC7 by=C0:A267
+E7:DCA6  frames    raw=$1D21 by=C0:A26D
+F3:8896  frames    raw=$210 by=C0:A273
+F0:FCA8  frames    raw=$343 by=C0:A279
+EA:8000  frames    raw=$1404 by=C0:A285

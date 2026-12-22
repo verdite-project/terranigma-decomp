@@ -1,0 +1,7 @@
+# Written by `python tools/formats/cli.py manifest`; docs/formats/README.md describes the codec.
+!build {python} tools/formats/cli.py build scenes --build-dir {build}
+D0:0000  +$AFE   {build}/assets/scenes/LoadScripts0.bin  label=LoadScripts0
+DA:8000  +$11C5  {build}/assets/scenes/LoadScripts1.bin  label=LoadScripts1
+DB:0000  +$13C9  {build}/assets/scenes/LoadScripts2.bin  label=LoadScripts2
+EE:0000  +$C44   {build}/assets/scenes/LoadScripts3.bin  label=LoadScripts3
+F5:8000  +$FFE   {build}/assets/scenes/LoadScripts4.bin  label=LoadScripts4
