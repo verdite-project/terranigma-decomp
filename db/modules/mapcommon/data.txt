@@ -1,0 +1,5 @@
+# <range> <type>
+# parameters of COP
+C8:E41F +4 words cols=2
+C8:E436 +4 words cols=2
+C8:E456 +1 bytes cols=1

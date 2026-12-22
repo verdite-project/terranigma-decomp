@@ -1,0 +1,16 @@
+# <address> head|pre|eol <text>
+C8:D63F head Header of Shop_ClerkGoodsScript (docs/actors-spawn.md).
+C8:D644 head Clerk behind a counter (picture only, the talk is that of Shop_KeeperScript): turns to the front while the player is within five
+C8:D644 head tiles.
+C8:D6A2 head Header of Shop_ClerkWeaponsScript (docs/actors-spawn.md).
+C8:D6A7 head Clerk who gets up when the player comes within four tiles, waits, and sits down when he has gone.
+C8:D6F1 head Header of Shop_ClerkArmorScript (docs/actors-spawn.md).
+C8:D6F6 head Clerk who goes through three movements while alone and stands still while the player is near.
+C8:D744 head Header of Shop_MagirockIntroScript (docs/actors-spawn.md).
+C8:D749 head Invisible keeper of the first Magirock shop as long as the player has no Magirock (counterTotal 0): says what it is for.
+C8:D75A head Header of Shop_ClerkMagirockScript (docs/actors-spawn.md).
+C8:D75F head Picture of the Magirock dealer. Parameter 1: at his place; else 8 pixels lower.
+C8:D76B head Shows animation 0 for ever.
+C8:D772 head What happens when Ark talks to the actor of Shop_MagirockIntroScript.
+C8:D812 head Header of Shop_MagirockBallScript (docs/actors-spawn.md).
+C8:D817 head The thing in front of the dealer, animation 1 for ever, in front of the others.

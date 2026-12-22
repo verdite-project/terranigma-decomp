@@ -1,7 +1,7 @@
 # <range, end exclusive>  <module>  <source file>  [run=BB] [fixed]     (docs/database.md of the toolkit)
 # A first cut: split and name the files as the subsystems become known.
 C0:0000-C0:8000  unsorted  unsorted/bank_c0_lo.s
-C0:8000-C0:8017  system  system/entry.s  run=00 
+C0:8000-C0:8017  system  system/entry.s  run=00
 C0:8017-C0:FFB0  system  system/bank_c0_hi.s  run=80
 C0:FFB0-C1:0000  system  system/header.s  fixed  run=00
 C1:0000-C1:8000  unsorted  unsorted/bank_c1.s
@@ -72,8 +72,21 @@ C7:CEB1-C7:EBFD  player  player/travel_c7_ceb1.s  run=87
 C7:EBFD-C7:F358  text  text/staff.s  run=87
 C7:F358-C8:0000  player  player/travel_c7_f358.s  run=87
 C8:0000-C8:8000  unsorted  unsorted/bank_c8_lo.s
-C8:8000-C8:C07D  unsorted  unsorted/bank_c8_hi.s  run=88
-C8:C07D-C9:0000  unsorted  unsorted/bank_c8_end.s  run=88
+C8:8000-C8:8BCE  crysta  crysta/village.s  run=88
+C8:8BCE-C8:8D06  crysta  crysta/sleep.s  run=88
+C8:8D06-C8:9B7C  crysta  crysta/elder.s  run=88
+C8:9B7C-C8:9D51  crysta  crysta/elle_wakes_ark.s  run=88
+C8:9D51-C8:9F4D  crysta  crysta/sleepy_house.s  run=88
+C8:9F4D-C8:AFBE  crysta  crysta/boys_at_blue_door.s  run=88
+C8:AFBE-C8:B327  crysta  crysta/women_at_home.s  run=88
+C8:B327-C8:B550  crysta  crysta/blue_door.s  run=88
+C8:B550-C8:C07D  crysta  crysta/box_room.s  run=88
+C8:C07D-C8:D25A  crysta  crysta/weavers.s  run=88
+C8:D25A-C8:D63F  crysta  crysta/mill.s  run=88
+C8:D63F-C8:D825  shop  shop/clerks.s  run=88
+C8:D825-C8:DEED  crysta  crysta/domicile.s  run=88
+C8:DEED-C8:E40F  crysta  crysta/people.s  run=88
+C8:E40F-C9:0000  mapcommon  mapcommon/save_points.s  run=88
 C9:0000-C9:8000  data  data/bank_c9_lo.s
 C9:8000-C9:C065  unsorted  unsorted/bank_c9_hi.s  run=89
 C9:C065-CA:0000  unsorted  unsorted/bank_c9_end.s  run=89

@@ -1,0 +1,32 @@
+# Constants of the module; FLAG_*: story flags.
+FLAG_ARK_WOKEN           $020 StoryFlag   # Elle has woken Ark: set by Crysta_ElleWakesArkScript; the bed can be used
+FLAG_ELDER_MET_FROZEN    $021 StoryFlag   # the Elder has told Ark who froze the village: set by Crysta_ElderAtEntranceScript
+FLAG_BOX_UNSEALED        $022 StoryFlag   # the box in the cellar is open: set by Crysta_SealedBoxScript
+FLAG_CRYSTA_FROZEN       $023 StoryFlag   # everybody in Crysta is frozen until the tower that belongs to the house is done: set by Crysta_YomiScript
+FLAG_ELDER_CHESTS_FREE   $025 StoryFlag   # the chests of the Elder may be opened: set by Crysta_ElderChestScript
+FLAG_ELDER_SCOLDED       $026 StoryFlag   # the Elder has sent Ark to the weavers; the way out of his house is free: set by Crysta_ElderTalk
+FLAG_BOYS_ASKED          $027 StoryFlag   # the boys have asked Ark to open the blue door; the Elder is away until $021: set by Crysta_BoyLeaderScript
+FLAG_WEAVERS_APOLOGY     $028 StoryFlag   # Ark has apologized; the boys stand at the blue door: set by Crysta_WeaverHearsApology
+FLAG_THREAD_GIVEN        $029 StoryFlag   # Elle has the Crystal Thread; the next sleep begins the night: set by Crysta_ElleInWeavingScript
+FLAG_CAPE_NIGHT          $02A StoryFlag   # the night in which Elle finishes the cape has begun: set by Crysta_ArkBedScript
+FLAG_CAPE_NIGHT_TALK     $02B StoryFlag   # Ark has talked to Elle in that night; the next sleep ends it: set by Crysta_ElleInWeavingScript
+FLAG_CAPE_MORNING        $02C StoryFlag   # that night is over: set by Crysta_ArkBedScript
+FLAG_CAPE_GIVEN          $02D StoryFlag   # Ark has the ElleCape: set by Crysta_ElleAfterCape
+FLAG_DOOR_REFUSED        $02F StoryFlag   # Ark did not help at the blue door, the three boys have vanished through it: set by Crysta_BoysSecondRefusal
+FLAG_PRAYER_HEARD        $030 StoryFlag   # Ark has heard Elle's prayer in the night: set by Crysta_ElleInWeavingScript
+FLAG_MILL_STOPPED        $035 StoryFlag   # the mill stands: switched by Crysta_MillLeverScript
+FLAG_FROZEN_ELLE_SEEN    $037 StoryFlag   # Ark has talked to the frozen Elle: set by Crysta_ArkThinksOfElderScript
+FLAG_HOLE_SEEN           $03C StoryFlag   # Ark has looked into the hole out of the village: set by Crysta_GateHoleScript
+FLAG_NIGHT_WAKE_SHOWN    $03D StoryFlag   # Ark got up in the night of the cape: set by Crysta_ArkBedScript
+FLAG_MORNING_WAKE_SHOWN  $03E StoryFlag   # Ark got up in the morning after it: set by Crysta_ArkBedScript
+FLAG_ARK_STOOD_ASIDE     $03F StoryFlag   # where Ark lies after the boys vanished: set by Crysta_BlueDoorScript
+FLAG_BOYS_VANISHED_SEEN  $042 StoryFlag   # the girl has told Ark that the boys vanished: set by Crysta_GirlAtBlueDoorScript
+FLAG_ELDER_LEFT          $074 StoryFlag   # after the fifth tower the Elder has sent Ark on and is gone: set by Crysta_ElderSendsArkOn
+FLAG_HAS_BOX             $0FE StoryFlag   # Select opens the box: set by Crysta_YomiScript, taken away and given back in later scenes
+FLAG_TOWER1_DONE         $101 StoryFlag   # first tower done, the weavers' hall is awake: set by the scene of the continents (C7:F6F8)
+FLAG_TOWER2_DONE         $103 StoryFlag   # second tower, the mill is awake: C7:F709
+FLAG_TOWER3_DONE         $105 StoryFlag   # third tower, the domicile is awake: C7:F71A
+FLAG_TOWER4_DONE         $107 StoryFlag   # fourth tower, the Elder's house and house $010 are awake: C7:F72B
+FLAG_TOWER5_DONE         $109 StoryFlag   # fifth tower, the village is awake: C7:F73C
+FLAG_BLUE_DOOR_OPEN      $292 StoryFlag   # the blue door is broken: set by Crysta_BlueDoorScript, which then no longer appears
+FLAG_ELDER_AGREED        $296 StoryFlag   # Ark will go to the towers; the hole out of the village and the Elder's chests are free: set by Crysta_ElderSendsArk, Crysta_ElderAgreedTalk

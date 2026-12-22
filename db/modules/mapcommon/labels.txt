@@ -1,0 +1,8 @@
+# <address> <kind> <name>     (docs/database.md of the toolkit)
+C8:E40F data SavePoint_OnTableHeader
+C8:E414 routine SavePoint_OnTableScript
+C8:E426 data SavePoint_OnGroundHeader
+C8:E42B routine SavePoint_OnGroundScript
+C8:E43D entry SavePoint_Talk
+C8:E443 entry SavePoint_SparkleScript
+C8:E454 local animate

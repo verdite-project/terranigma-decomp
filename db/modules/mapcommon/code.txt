@@ -1,0 +1,25 @@
+# Code map written by tools/dis/trace.py -- do not edit by hand.
+# Change the seeds (db/seeds.txt, trace.txt in this directory) and re-run the tracer.
+# code <range> <A width> <index width> <tier>   tier 1 = reached from a vector or a
+#   hand-verified seed, tier 2/3 = heuristic (see docs/database.md)
+# jumptable <range> ...  16-bit code pointers read by the dispatch at site= (minus1: the byte before,
+#   as RTS takes it)
+# immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
+#   (minus1: of the byte before it)
+# copargs <COP or BRK> +<n> ...  n bytes of parameters behind it; addresses among them at these offsets
+code C8:E414-C8:E418 m16 x16 t1
+copargs C8:E416 +2 bank=88 code16=0
+code C8:E41A-C8:E41C m16 x16 t1
+copargs C8:E41A +7 bank=88 code24=0
+code C8:E423-C8:E426 m16 x16 t1
+code C8:E42B-C8:E42F m16 x16 t1
+copargs C8:E42D +2 bank=88 code16=0
+code C8:E431-C8:E433 m16 x16 t1
+copargs C8:E431 +7 bank=88 code24=0
+code C8:E43A-C8:E43F m16 x16 t1
+copargs C8:E43D +3 bank=88 code24=0
+code C8:E442-C8:E451 m16 x16 t1
+copargs C8:E44F +3 bank=88 ptr24=0
+code C8:E454-C8:E456 m16 x16 t1
+copargs C8:E454 +1 bank=88
+code C8:E457-C8:E45B m16 x16 t1

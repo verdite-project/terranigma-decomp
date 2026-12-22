@@ -1,0 +1,24 @@
+# <address> <kind> <name>     (docs/database.md of the toolkit)
+C8:D63F data Shop_ClerkGoodsHeader
+C8:D644 routine Shop_ClerkGoodsScript
+C8:D646 local animate
+C8:D656 local animate2
+C8:D6A2 data Shop_ClerkWeaponsHeader
+C8:D6A7 routine Shop_ClerkWeaponsScript
+C8:D6B7 local animate
+C8:D6C7 local playerNear
+C8:D6D1 local animate2
+C8:D6E1 local animate3
+C8:D6F1 data Shop_ClerkArmorHeader
+C8:D6F6 routine Shop_ClerkArmorScript
+C8:D734 local animate
+C8:D744 data Shop_MagirockIntroHeader
+C8:D749 routine Shop_MagirockIntroScript
+C8:D75A data Shop_ClerkMagirockHeader
+C8:D75F routine Shop_ClerkMagirockScript
+C8:D767 local otherParam
+C8:D76B routine Shop_ClerkMagirockShowScript
+C8:D772 entry Shop_MagirockIntroTalk
+C8:D812 data Shop_MagirockBallHeader
+C8:D817 routine Shop_MagirockBallScript
+C8:D81E local animate

@@ -129,7 +129,16 @@ class Book:
             while o < end:
                 n = oplen(R[o], m, x)
                 self.op[o] = (n, m, x)
+                if R[o] in (0xC2, 0xE2):                # REP, SEP: the map gives the widths at the start of a range
+                    m = R[o] == 0xE2 if R[o + 1] & 0x20 else m
+                    x = R[o] == 0xE2 if R[o + 1] & 0x10 else x
                 o += n
+        for _p, f in lines("**/trace.txt"):
+            if f[0] == "ptrimm" and re.match(r"bank=\w\w$", f[2]):
+                a = place(f[1])
+                to = (int(f[2][5:], 16) & 0x3F) << 16 | (w16(a + 1) + (f[-1] == "minus1")) & 0xFFFF
+                if a in self.op and self.op[a][0] == 3 and to in self.op:
+                    self.stored.setdefault(a, to)
         self.order = sorted(self.op)
 
     def read_cops(self):
@@ -252,8 +261,10 @@ def text_of(o, kind, limit, depth=0):
         elif what == "speaker":
             out.append(speaker(par[0]))
         elif what in ("jump", "call") and depth < 4:
-            to = par[0] if isinstance(par[0], int) else 0
-            to = (o & 0x3F0000 | to) if what == "jump" else (off(to) if to > 0xFFFF else (par[1] & 0x3F) << 16 | to if len(par) > 1 else to)
+            to = par[0] | par[1] << 8 | ((par[2] & 0x3F) << 16 if what == "call" else o & 0x3F0000)
+            if not to & 0x8000:
+                out.append("NAME")          # a name in RAM
+                continue
             out.append(text_of(to, kind, limit, depth + 1))
         elif what in ("number", "bcd", "pick", "add", "count"):
             out.append("<%s %s>" % (what, " ".join("%X" % p for p in par)))

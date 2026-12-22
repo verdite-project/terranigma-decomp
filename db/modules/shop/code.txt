@@ -1,0 +1,82 @@
+# Code map written by tools/dis/trace.py -- do not edit by hand.
+# Change the seeds (db/seeds.txt, trace.txt in this directory) and re-run the tracer.
+# code <range> <A width> <index width> <tier>   tier 1 = reached from a vector or a
+#   hand-verified seed, tier 2/3 = heuristic (see docs/database.md)
+# jumptable <range> ...  16-bit code pointers read by the dispatch at site= (minus1: the byte before,
+#   as RTS takes it)
+# immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
+#   (minus1: of the byte before it)
+# copargs <COP or BRK> +<n> ...  n bytes of parameters behind it; addresses among them at these offsets
+code C8:D644-C8:D648 m16 x16 t1
+copargs C8:D646 +1 bank=88
+code C8:D649-C8:D64D m16 x16 t1
+copargs C8:D64B +7 bank=88 code16=5
+code C8:D654-C8:D658 m16 x16 t1
+copargs C8:D656 +1 bank=88
+code C8:D659-C8:D65D m16 x16 t1
+copargs C8:D65B +7 bank=88 code16=5
+code C8:D664-C8:D666 m16 x16 t1
+code C8:D6A7-C8:D6A9 m16 x16 t1
+copargs C8:D6A7 +1 bank=88
+code C8:D6AA-C8:D6AE m16 x16 t1
+copargs C8:D6AC +7 bank=88 code16=5
+code C8:D6B5-C8:D6B9 m16 x16 t1
+copargs C8:D6B7 +1 bank=88
+code C8:D6BA-C8:D6BE m16 x16 t1
+copargs C8:D6BC +7 bank=88 code16=5
+code C8:D6C5-C8:D6C9 m16 x16 t1
+copargs C8:D6C7 +1 bank=88
+code C8:D6CA-C8:D6CE m16 x16 t1
+copargs C8:D6CC +1 bank=88
+code C8:D6CF-C8:D6D3 m16 x16 t1
+copargs C8:D6D1 +1 bank=88
+code C8:D6D4-C8:D6D8 m16 x16 t1
+copargs C8:D6D6 +7 bank=88 code16=5
+code C8:D6DF-C8:D6E3 m16 x16 t1
+copargs C8:D6E1 +1 bank=88
+code C8:D6E4-C8:D6E8 m16 x16 t1
+copargs C8:D6E6 +7 bank=88 code16=5
+code C8:D6EF-C8:D6F1 m16 x16 t1
+code C8:D6F6-C8:D6F8 m16 x16 t1
+copargs C8:D6F6 +2 bank=88
+code C8:D6FA-C8:D6FC m16 x16 t1
+copargs C8:D6FA +1 bank=88
+code C8:D6FD-C8:D701 m16 x16 t1
+copargs C8:D6FF +7 bank=88 code16=5
+code C8:D708-C8:D70C m16 x16 t1
+copargs C8:D70A +2 bank=88
+code C8:D70E-C8:D710 m16 x16 t1
+copargs C8:D70E +1 bank=88
+code C8:D711-C8:D715 m16 x16 t1
+copargs C8:D713 +7 bank=88 code16=5
+code C8:D71C-C8:D720 m16 x16 t1
+copargs C8:D71E +2 bank=88
+code C8:D722-C8:D724 m16 x16 t1
+copargs C8:D722 +1 bank=88
+code C8:D725-C8:D729 m16 x16 t1
+copargs C8:D727 +7 bank=88 code16=5
+code C8:D730-C8:D736 m16 x16 t1
+copargs C8:D734 +1 bank=88
+code C8:D737-C8:D73B m16 x16 t1
+copargs C8:D739 +7 bank=88 code16=5
+code C8:D742-C8:D744 m16 x16 t1
+code C8:D749-C8:D752 m16 x16 t1
+copargs C8:D750 +2 bank=88 code16=0
+code C8:D754-C8:D75A m16 x16 t1
+code C8:D75F-C8:D763 m16 x16 t1
+copargs C8:D761 +2 bank=88 end
+jumptable C8:D765-C8:D767 bank=88 m16 x16
+code C8:D767-C8:D769 m16 x16 t1
+copargs C8:D767 +2 bank=88
+code C8:D76B-C8:D76D m16 x16 t1
+copargs C8:D76B +1 bank=88
+code C8:D76E-C8:D774 m16 x16 t1
+copargs C8:D772 +2 bank=88 ptr16=0
+code C8:D776-C8:D779 m16 x16 t1
+code C8:D817-C8:D819 m16 x16 t1
+copargs C8:D817 +1 bank=88
+code C8:D81A-C8:D81C m16 x16 t1
+copargs C8:D81A +2 bank=88
+code C8:D81E-C8:D820 m16 x16 t1
+copargs C8:D81E +1 bank=88
+code C8:D821-C8:D825 m16 x16 t1
