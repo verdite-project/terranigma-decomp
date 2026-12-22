@@ -88,6 +88,7 @@ C7:9280 .loword(Player_UseDownEnd-1)  # ptrimm, seeds.txt:508
 C7:92AF .loword(Player_UseDownEnd-1)  # ptrimm, seeds.txt:509
 C7:92D6 .loword(Player_UseUpEnd-1)  # ptrimm, seeds.txt:510
 C7:9305 .loword(Player_UseUpEnd-1)  # ptrimm, seeds.txt:511
+C7:9341 .loword(loc_C79350-1)  # ptrimm, trace.txt:20
 C7:9520 .loword(Carried_Idle)  # ptrimm, trace.txt:1955
 C7:9646 .loword(Carried_LiftObject)  # ptrimm, trace.txt:1956
 C7:96CD .loword(Extra_FramesF287D9)  # ptrimm, trace.txt:912

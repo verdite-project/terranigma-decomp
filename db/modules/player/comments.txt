@@ -858,6 +858,22 @@ C4:D869 head Two words for each SWIM_* state: a number the code does not read, a
 C4:D869 head list is a velocity list as in the actors' tables: the first word is the link of the list before it,
 C4:D869 head then pairs of frames - 1 and pixels, then $FFFF.
 C4:D881 head The lists of the states, and the places where a repeated one would go on.
+C4:D883 head First step of the list: frames less one, pixels.
+C4:D8AD head Place that starts the next list, two bytes before its first step. The word here is the link of the
+C4:D8AD head list before.
+C4:D8AF head First step of the list: frames less one, pixels.
+C4:D8B5 head Place that starts the next list, two bytes before its first step. The word here is the link of the
+C4:D8B5 head list before.
+C4:D8B7 head First step of the list: frames less one, pixels.
+C4:D8E5 head Place that starts the next list, two bytes before its first step. The word here is the link of the
+C4:D8E5 head list before.
+C4:D8E7 head First step of the list: frames less one, pixels.
+C4:D8ED head Place that starts the next list, two bytes before its first step. The word here is the link of the
+C4:D8ED head list before.
+C4:D8EF head First step of the list: frames less one, pixels.
+C4:D905 head Place that starts the next list, two bytes before its first step. The word here is the link of the
+C4:D905 head list before.
+C4:D907 head First step of the list: frames less one, pixels.
 C4:D935 head Body script for AIL_IMMOBILE (COP_START_PLAYER_SCRIPT, controller parked): stands still by
 C4:D935 head playerFacing for 180 frames or until the bit is gone, no hits for 60 frames; its text by an actor of
 C4:D935 head its own. Then Player_Stand for the controller.
@@ -893,13 +909,22 @@ C7:9199 head thing in front of the player, by playerFacing. Nothing while a text
 C7:9199 head to (Actor_FindAt, Actor_Talk), a chest, a thing to lift or a plate to push up (Cell_FindUsable,
 C7:9199 head Player_OpenOrLift), then somebody two cells further behind a counter (cell $20), and up or down a
 C7:9199 head low passage (Player_TryCrawl).
+C7:9212 head Nothing to use in front: tries to crawl (Player_TryCrawl), then the script goes back into
+C7:9212 head Player_Use.
 C7:9215 head The same to the left.
+C7:9264 head Nothing to use in front: tries to crawl (Player_TryCrawl), then the script goes back into
+C7:9264 head Player_Use.
 C7:9267 head The same downwards; at the end the low passage.
+C7:92B7 head Nothing to use in front: tries to crawl (Player_TryCrawl), then the script goes back into
+C7:92B7 head Player_Use.
 C7:92BD head The same upwards.
+C7:930D head Nothing to use in front: tries to crawl (Player_TryCrawl), then the script goes back into
+C7:930D head Player_Use.
 C7:9313 head In: X = actor in front of the player, Y = way back - 1 if it has nothing to say, the controller on
 C7:9313 head the stack. An actor with a talkRoutine runs it: at once with AF2_TURNED, with AF2_TALK_ANY only when
 C7:9313 head it looks at the player. talkFlag with talkChoice: if the flag is set and talkChoice is not negative
-C7:9313 head one of the short refusals comes instead (bank 92).
+C7:9313 head one of the short refusals comes instead (bank 92). The talk routine ends with RTL and comes back to
+C7:9313 head local talked (the pushed address).
 C7:939A head The chest cannot be opened (its first flag is clear), or a thing is already lifted: back to
 C7:939A head Player_ReturnControl.
 C7:939E head In: X = record of the chest (offset at D9:D859), $00 = kind from Cell_FindUsable: 0 = a thing to

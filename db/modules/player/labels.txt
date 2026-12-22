@@ -1385,6 +1385,7 @@ C7:9313 entry Actor_Talk
 C7:9333 local talk
 C7:9340 local start
 C7:934F local frozen
+C7:9350 local talked
 C7:9353 local no
 C7:9354 local testFlag
 C7:9376 local refusal0

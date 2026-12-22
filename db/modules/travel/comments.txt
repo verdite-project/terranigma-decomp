@@ -6,17 +6,37 @@ C4:DEAA head Seen in a run: the walking picture belongs to this record.
 C4:DED4 head Script without work: set for the walker when the ship reaches a port and the map changes.
 C4:DED7 head Body scripts of the player on the world map: stands, by direction (graphics set 6, animations 0 to
 C4:DED7 head 2), repeated.
+C4:DEE2 head Body script: stands on the world map looking up, as WorldWalkPose_StandDown.
+C4:DEED head Body script: stands on the world map looking to the right, as WorldWalkPose_StandDown.
+C4:DEF1 head Body script: stands on the world map looking to the left, as WorldWalkPose_StandDown.
+C4:DEF3 head Loop of left and right; the mirror bit is set before.
 C4:DEFC head Body scripts: walks 2 pixels a frame, by direction (graphics set 6, animations 3 to 5, velocities
 C4:DEFC head $88, $89 and $80), repeated.
+C4:DF07 head Body script: walks up on the world map, as WorldWalkPose_WalkDown.
+C4:DF12 head Body script: walks to the right on the world map, as WorldWalkPose_WalkDown.
+C4:DF16 head Body script: walks to the left on the world map, as WorldWalkPose_WalkDown.
+C4:DF18 head Loop of left and right; the mirror bit is set before.
 C4:DF21 head Body scripts: after 16 frames walks once down, up, right or left on board, stands, is hidden; then
 C4:DF21 head camera and playerActor are the ship's record and the controller goes on with WorldShip_StandDown
 C4:DF21 head (.._StandUp, .._StandRight, .._StandLeft).
+C4:DF50 head Body script: goes on board up, as WorldWalkPose_BoardDown; the controller goes on with
+C4:DF50 head WorldShip_RestUp.
+C4:DF91 head Body script: goes on board to the right, as WorldWalkPose_BoardDown; the controller goes on with
+C4:DF91 head WorldShip_RestRight.
+C4:DFC0 head Body script: goes on board to the left, as WorldWalkPose_BoardDown; the controller goes on with
+C4:DFC0 head WorldShip_RestLeft.
 C4:DFEF head Control script: controllerActor = this record. With flag $0F2 the ship is steered (WorldShip_Start),
 C4:DFEF head else starts by the arrival animation of the player: WorldWalk_StartTable.
 C4:E013 head Control script by arrival animation 0 to 14.
 C4:E031 head Control scripts: stands on the world map looking down, up, right or left; the pad starts
 C4:E031 head WorldWalk_Down .., A tests the place (WorldWalk_TryPlaneDown ..).
 C4:E039 head The pad tests alone, without a new pose.
+C4:E058 head Control script: stands on the world map looking up, as WorldWalk_StandDown.
+C4:E060 head The pad tests of WorldWalk_StandUp alone.
+C4:E07F head Control script: stands on the world map looking to the right, as WorldWalk_StandDown.
+C4:E087 head The pad tests of WorldWalk_StandRight alone.
+C4:E0A6 head Control script: stands on the world map looking to the left, as WorldWalk_StandDown.
+C4:E0AE head The pad tests of WorldWalk_StandLeft alone.
 C4:E0CD head Control script: walks on the world map tile by tile while the direction is held. A blocked half
 C4:E0CD head makes the player slide to the other side, a landing tile ($88 to $8F) starts WorldWalk_DownToShip.
 C4:E0D3 head The test of the way; its parameters are the four words that follow.
@@ -64,11 +84,18 @@ C4:E26D head Landing tile: World_FindPort; without a port the player stands, els
 C4:E26D head (WorldWalkPose_BoardDown ..) and World_EnterShip.
 C4:E289 head A while standing on the world map: on a tile $90 to $9F the flight begins (World_RequestPlane), else
 C4:E289 head nothing.
+C4:E29D head A in WorldWalk_StandUp, as WorldWalk_TryPlaneDown.
+C4:E2B1 head A in WorldWalk_StandRight, as WorldWalk_TryPlaneDown.
+C4:E2C5 head A in WorldWalk_StandLeft, as WorldWalk_TryPlaneDown.
 C4:E2D9 head No more pad, flag $0F1 set: the map script changes to the flight (map 5), where WorldPlane_TakeOff
 C4:E2D9 head sees the flag.
 C4:E2E6 head Control scripts: the player comes out of a place and walks two rounds down, up, right or left
 C4:E2E6 head (velocities $78, $79, $70); World_LockExits so that the way out does not lead back at once. Then
 C4:E2E6 head stands.
+C4:E300 head Control script: comes out of a place up, as WorldWalk_ArriveDown; then WorldWalk_StandUp.
+C4:E31A head Control script: comes out of a place to the right, as WorldWalk_ArriveDown; then
+C4:E31A head WorldWalk_StandRight.
+C4:E32C head Control script: comes out of a place to the left, as WorldWalk_ArriveDown; then WorldWalk_StandLeft.
 C4:E33C head Loop of the two last poses.
 C4:E346 head Called script part (COP_CALL_SCRIPT): mapIndex is 0 for 16 frames, kept in helperPhase, so no exit
 C4:E346 head works; controller, player and the actor behind the player get AF_RUN_NESTED for that time. Clobbers
@@ -82,13 +109,27 @@ C4:E3ED head The ship on the world map: worldShip = this record. With flag $0F2 
 C4:E3ED head takes the player's place and arrival animation, becomes playerActor and cameraActor, and mapFlags
 C4:E3ED head bit $2000 is set. Shown while the flag is set. Seen in a run.
 C4:E448 head Body scripts of the ship: rests, by direction (animations 3 to 5), repeated.
+C4:E452 head Body script: the ship rests, bow up.
+C4:E45C head Body script: the ship rests, bow to the right.
+C4:E460 head Body script: the ship rests, bow to the left.
+C4:E462 head Loop of left and right; the mirror bit is set before.
 C4:E46A head Body scripts: sails 2 pixels a frame, by direction, repeated.
+C4:E474 head Body script: the ship sails up, 2 pixels a frame.
+C4:E47E head Body script: the ship sails to the right, 2 pixels a frame.
+C4:E482 head Body script: the ship sails to the left, 2 pixels a frame.
+C4:E484 head Loop of left and right; the mirror bit is set before.
 C4:E48C head Body scripts: rests at the port while the player goes ashore, is hidden after 16 frames.
 C4:E49D head Common end of the four.
+C4:E4B6 head Body script: the ship rests at the port, bow up, as WorldShipPose_LandDown.
+C4:E4C0 head Body script: the ship rests at the port, bow to the right, as WorldShipPose_LandDown.
+C4:E4CA head Body script: the ship rests at the port, bow to the left, as WorldShipPose_LandDown.
 C4:E4D4 head Control script on board: with worldPlace2 the ship sails by itself (WorldShip_RouteStart), else
 C4:E4D4 head starts by the arrival animation: WorldShip_StartTable.
 C4:E4FA head Control script by arrival animation 0 to 14.
 C4:E518 head Control scripts: the ship rests; the pad starts WorldShip_Down .. .
+C4:E539 head Control script: the ship rests, bow up, as WorldShip_RestDown.
+C4:E55A head Control script: the ship rests, bow to the right, as WorldShip_RestDown.
+C4:E57B head Control script: the ship rests, bow to the left, as WorldShip_RestDown.
 C4:E59C head Control script: steers the ship on the world map, tile by tile, as WorldWalk_Down. Seen in a run. A
 C4:E59C head landing tile starts WorldShip_DownToLand.
 C4:E5A2 head The test of the way; its parameters are the four words that follow.
@@ -139,8 +180,20 @@ C4:E798 head animation (WorldShip_RouteRestTable), then follows the steps. Seen 
 C4:E7BA head Scripts that rest, by arrival animation 0 to 4.
 C4:E7C4 head Scripts that sail, by the direction of a step: down, up, left, right.
 C4:E7CC head The ship rests on its route; WorldRoute_Begin takes the first step, or ends the route.
+C4:E7D8 head The ship rests on its route, bow up, as WorldShip_RouteRestDown.
+C4:E7E4 head The ship rests on its route, bow to the right, as WorldShip_RouteRestDown.
+C4:E7F0 head The ship rests on its route, bow to the left, as WorldShip_RouteRestDown.
 C4:E7FC head Sails; every 8 frames WorldRoute_Step counts one tile and chooses the next script.
+C4:E80B head Sails up on the route, as WorldShip_RouteDown.
+C4:E81A head Sails to the right on the route, as WorldShip_RouteDown.
+C4:E829 head Sails to the left on the route, as WorldShip_RouteDown.
 C4:E838 head Control scripts: the ship leaves a port, as WorldWalk_ArriveDown.
+C4:E851 head Control script by arrival animation: the ship moves up, as WorldShip_ArriveDown; then
+C4:E851 head WorldShip_RestUp.
+C4:E86A head Control script by arrival animation: the ship moves to the right, as WorldShip_ArriveDown; then
+C4:E86A head WorldShip_RestRight.
+C4:E87C head Control script by arrival animation: the ship moves to the left, as WorldShip_ArriveDown; then
+C4:E87C head WorldShip_RestLeft.
 C4:E88C head Loop of the two last poses.
 C4:E895 head Actor header of WorldPlane_Main.
 C4:E89A head The aeroplane over the world (map 5), not when flag $0F3 (flight of the bird) is set. Spawns its
@@ -148,8 +201,14 @@ C4:E89A head control (WorldPlane_Start), the horizon (WorldPlane_Horizon) and th
 C4:E89A head spawnParam is the animation of the shadow. Seen in a run.
 C4:E8CE head Body scripts: the plane without a direction held, seen from the front, the back or the side:
 C4:E8CE head planeSpeed 0, animation by planeHeight, repeated.
+C4:E8F6 head Body script: the plane stays in the air, nose up, as WorldPlanePose_HoverDown.
+C4:E921 head Body script: the plane stays in the air, nose to the right, as WorldPlanePose_HoverDown.
+C4:E92E head Body script: the plane stays in the air, nose to the left, as WorldPlanePose_HoverDown.
 C4:E939 head Loop of the two.
 C4:E959 head Body scripts: the plane flies; WorldPlane_SetVelocity after every round of the animation.
+C4:E97E head Body script: the plane flies up; picture by planeHeight, as WorldPlanePose_FlyDown.
+C4:E9A6 head Body script: the plane flies to the right; picture by planeHeight, as WorldPlanePose_FlyDown.
+C4:E9B0 head Body script: the plane flies to the left; picture by planeHeight, as WorldPlanePose_FlyDown.
 C4:E9B8 head Loop of the two.
 C4:E9D8 head Body script of the take-off: animation 8, repeated.
 C4:E9E7 head Body script of the take-off, second part: animation 9.
@@ -163,8 +222,17 @@ C4:EA4C head picture goes dark and comes again in flight; flags $0F1 and $014 cl
 C4:EC11 head Control scripts of the plane at rest: directions = WorldPlane_FlyDown .., R higher, L lower, A
 C4:EC11 head lands.
 C4:EC19 head The pad tests alone.
+C4:EC44 head Control script: the plane at rest, nose up, as WorldPlane_HoverDown.
+C4:EC4C head The pad tests of WorldPlane_HoverUp alone.
+C4:EC77 head Control script: the plane at rest, nose to the right, as WorldPlane_HoverDown.
+C4:EC7F head The pad tests of WorldPlane_HoverRight alone.
+C4:ECAA head Control script: the plane at rest, nose to the left, as WorldPlane_HoverDown.
+C4:ECB2 head The pad tests of WorldPlane_HoverLeft alone.
 C4:ECDD head Control scripts: flies while the direction is held; Y faster, B slower (WorldPlane_ReadSpeed), R
 C4:ECDD head higher, L lower; released = WorldPlane_SlowDown and hover. Seen in a run: right, down, Y and R.
+C4:ED14 head Control script: flies up, as WorldPlane_FlyDown.
+C4:ED4B head Control script: flies to the right, as WorldPlane_FlyDown.
+C4:ED82 head Control script: flies to the left, as WorldPlane_FlyDown.
 C4:EDB9 head WorldPlane_Raise, then back to WorldPlane_HoverDown.
 C4:EDC1 head WorldPlane_Sink, then back to WorldPlane_HoverDown.
 C4:EDC9 head WorldPlane_Raise, then back to WorldPlane_HoverUp.
@@ -183,6 +251,9 @@ C4:EE29 head WorldPlane_Raise, then back to WorldPlane_FlyLeft.
 C4:EE31 head WorldPlane_Sink, then back to WorldPlane_FlyLeft.
 C4:EE39 head A in the air: over a tile $90 to $9F and at a landing place (WorldPlane_FindLanding)
 C4:EE39 head WorldPlane_Land, else nothing.
+C4:EE52 head A in WorldPlane_HoverUp, as WorldPlane_TryLandDown.
+C4:EE6B head A in WorldPlane_HoverRight, as WorldPlane_TryLandDown.
+C4:EE84 head A in WorldPlane_HoverLeft, as WorldPlane_TryLandDown.
 C4:EE9D head The landing: the picture goes dark, the plane is put at the start of the landing way (workX, workY),
 C4:EE9D head then WorldPlane_TakeOff backwards. planeHeight = $FFFF, flag $014 set. At the end flag $0F0 is set:
 C4:EE9D head the map script goes back to map 2.
@@ -206,9 +277,71 @@ C4:F219 head player hanging below the bird; the bird itself is WorldBird_Bird. I
 C4:F219 head (WorldBird_Control), the horizon and the bird. Seen in a run with place 0.
 C4:F284 head Body scripts for the 32 headings, clockwise in steps of 11.25 degrees from 0 = up: velocities $80 to
 C4:F284 head $88, mirrored as needed.
+C4:F28F head Body script: the bird flies at 11.25 degrees clockwise from up.
+C4:F29C head Body script: the bird flies at 22.5 degrees clockwise from up.
+C4:F2A9 head Body script: the bird flies at 33.75 degrees clockwise from up.
+C4:F2B6 head Body script: the bird flies at 45 degrees clockwise from up.
+C4:F2C3 head Body script: the bird flies at 56.25 degrees clockwise from up.
+C4:F2D0 head Body script: the bird flies at 67.5 degrees clockwise from up.
+C4:F2DD head Body script: the bird flies at 78.75 degrees clockwise from up.
+C4:F2EA head Body script: the bird flies at 90 degrees clockwise from up.
+C4:F2F5 head Body script: the bird flies at 101.25 degrees clockwise from up.
+C4:F302 head Body script: the bird flies at 112.5 degrees clockwise from up.
+C4:F30F head Body script: the bird flies at 123.75 degrees clockwise from up.
+C4:F31C head Body script: the bird flies at 135 degrees clockwise from up.
+C4:F329 head Body script: the bird flies at 146.25 degrees clockwise from up.
+C4:F336 head Body script: the bird flies at 157.5 degrees clockwise from up.
+C4:F343 head Body script: the bird flies at 168.75 degrees clockwise from up.
+C4:F350 head Body script: the bird flies at 180 degrees clockwise from up.
+C4:F35B head Body script: the bird flies at 191.25 degrees clockwise from up.
+C4:F368 head Body script: the bird flies at 202.5 degrees clockwise from up.
+C4:F375 head Body script: the bird flies at 213.75 degrees clockwise from up.
+C4:F382 head Body script: the bird flies at 225 degrees clockwise from up.
+C4:F38F head Body script: the bird flies at 236.25 degrees clockwise from up.
+C4:F39C head Body script: the bird flies at 247.5 degrees clockwise from up.
+C4:F3A9 head Body script: the bird flies at 258.75 degrees clockwise from up.
+C4:F3B6 head Body script: the bird flies at 270 degrees clockwise from up.
+C4:F3C1 head Body script: the bird flies at 281.25 degrees clockwise from up.
+C4:F3CE head Body script: the bird flies at 292.5 degrees clockwise from up.
+C4:F3DB head Body script: the bird flies at 303.75 degrees clockwise from up.
+C4:F3E8 head Body script: the bird flies at 315 degrees clockwise from up.
+C4:F3F5 head Body script: the bird flies at 326.25 degrees clockwise from up.
+C4:F402 head Body script: the bird flies at 337.5 degrees clockwise from up.
+C4:F40F head Body script: the bird flies at 348.75 degrees clockwise from up.
 C4:F41C head Body script: slowly forward at the beginning of the flight.
 C4:F433 head End of the scripts below: stops after 16 frames.
 C4:F43D head Body scripts of the arrival for the 32 headings: a slower velocity ($70 to $78).
+C4:F443 head Body script: the bird comes to rest at 11.25 degrees clockwise from up.
+C4:F449 head Body script: the bird comes to rest at 22.5 degrees clockwise from up.
+C4:F44F head Body script: the bird comes to rest at 33.75 degrees clockwise from up.
+C4:F455 head Body script: the bird comes to rest at 45 degrees clockwise from up.
+C4:F45B head Body script: the bird comes to rest at 56.25 degrees clockwise from up.
+C4:F461 head Body script: the bird comes to rest at 67.5 degrees clockwise from up.
+C4:F467 head Body script: the bird comes to rest at 78.75 degrees clockwise from up.
+C4:F46D head Body script: the bird comes to rest at 90 degrees clockwise from up.
+C4:F473 head Body script: the bird comes to rest at 101.25 degrees clockwise from up.
+C4:F479 head Body script: the bird comes to rest at 112.5 degrees clockwise from up.
+C4:F47F head Body script: the bird comes to rest at 123.75 degrees clockwise from up.
+C4:F485 head Body script: the bird comes to rest at 135 degrees clockwise from up.
+C4:F48B head Body script: the bird comes to rest at 146.25 degrees clockwise from up.
+C4:F491 head Body script: the bird comes to rest at 157.5 degrees clockwise from up.
+C4:F497 head Body script: the bird comes to rest at 168.75 degrees clockwise from up.
+C4:F49D head Body script: the bird comes to rest at 180 degrees clockwise from up.
+C4:F4A3 head Body script: the bird comes to rest at 191.25 degrees clockwise from up.
+C4:F4A9 head Body script: the bird comes to rest at 202.5 degrees clockwise from up.
+C4:F4AF head Body script: the bird comes to rest at 213.75 degrees clockwise from up.
+C4:F4B5 head Body script: the bird comes to rest at 225 degrees clockwise from up.
+C4:F4BB head Body script: the bird comes to rest at 236.25 degrees clockwise from up.
+C4:F4C1 head Body script: the bird comes to rest at 247.5 degrees clockwise from up.
+C4:F4C7 head Body script: the bird comes to rest at 258.75 degrees clockwise from up.
+C4:F4CD head Body script: the bird comes to rest at 270 degrees clockwise from up.
+C4:F4D3 head Body script: the bird comes to rest at 281.25 degrees clockwise from up.
+C4:F4D9 head Body script: the bird comes to rest at 292.5 degrees clockwise from up.
+C4:F4DF head Body script: the bird comes to rest at 303.75 degrees clockwise from up.
+C4:F4E5 head Body script: the bird comes to rest at 315 degrees clockwise from up.
+C4:F4EB head Body script: the bird comes to rest at 326.25 degrees clockwise from up.
+C4:F4F1 head Body script: the bird comes to rest at 337.5 degrees clockwise from up.
+C4:F4F7 head Body script: the bird comes to rest at 348.75 degrees clockwise from up.
 C4:F4FD head Actor script: the bird above the player; controllerActor = this record while it flies. Spawns
 C4:F4FD head WorldBird_Follow.
 C4:F51B head Scripts of the bird: animation 1, straight on, repeated.
@@ -260,6 +393,9 @@ C4:FD10 head Compares the way to the goal (table D9:FD2C, records of 12 bytes: g
 C4:FD10 head y) with birdHeading; the world is round, so on each axis the shorter way counts. Out: birdTurn = 1
 C4:FD10 head clockwise, $FFFF against it, 0 = course is right. Clobbers A, Y, $00-$03, $1C-$27; keeps X.
 C4:FD94 head The two distances for the angle, by quarter: along the axis where the quarter begins, and across it.
+C4:FDAA head The same for a place to the left and below.
+C4:FDC0 head The same for a place to the right and above.
+C4:FDD6 head The same for a place to the right and below.
 C4:FDEC head birdTurn by the difference between the wanted heading and birdHeading; exactly behind goes on
 C4:FDEC head turning as before, or by the lowest bit of the wanted heading.
 C4:FE31 head First heading of each quarter.

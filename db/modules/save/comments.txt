@@ -12,6 +12,7 @@ C7:842D head copy or to erase is taken) it blinks. Deleted by flag $0FB.
 C7:8489 head Actor script: a second hand that stays at the game to copy until flag $0FC is clear.
 C7:84BD head In: X = actor; its place from SaveCursor_Places by menuRow. Clobbers A, Y.
 C7:84D4 head Two words x, y for each of the six entries.
+C7:84D6 head Second word of the first entry.
 C7:84EC head Actor script: the upper roll of the scroll at 128, 80 of the picture, in the record screen (scrollX,
 C7:84EC head scrollY).
 C7:853E head The same for the lower one, at 128, 228.
@@ -41,6 +42,7 @@ C7:8F64 head The same for the lower one, at 128, 228.
 C7:8FA8 head Task: which layers are on in which lines (HDMA to TM and TS by one of two tables, by flag $0FB =
 C7:8FA8 head name entry).
 C7:8FD0 head HDMA tables of lines, main screen, sub screen.
+C7:8FD7 head The table for the name entry.
 C7:CA62 head Writes the list of the three games into the text map (the text in Y, then SaveSlots_CheckAndShow
 C7:CA62 head with DB = bank 92). In: Y = text of the frame of the list, 16-bit A and index. Keeps X, DB.
 C7:CA76 head Name of the present game, level (gameVars + 22) and play time (playSeconds) into line $15 of the
@@ -54,3 +56,5 @@ C7:CC64 head Memory_ResetFirstValues. Keeps X.
 C7:CC8B head First values of a new game from NewGame_Values (pairs address, value; a negative address ends) and,
 C7:CC8B head with DB = $7E, from NewGame_ValuesHigh, which is empty. Keeps X, DB.
 C7:CCC6 head Pairs of words: address in bank 0, value.
+C7:CCC8 head Second word of the first pair.
+C7:CD0C head The same for bank $7E: only the end mark.

@@ -6,8 +6,16 @@ C7:98C7 head the layers (TM, TS). Else, for the maps under the ground, only the 
 C7:98C7 head one of two tables. mode7A to mode7D = 0, the NMI writes them. Every frame the tables are asked for
 C7:98C7 head anew.
 C7:994F head HDMA tables of the three pictures.
+C7:9959 head HDMA table for M7SEL.
+C7:995E head As WorldView_FloorList for the maps under the ground.
 C7:9968 head Size of the floor for each line, 224 words.
+C7:9B28 head HDMA table for CGADSUB and COLDATA: haze towards the horizon.
+C7:9B59 head HDMA table for CGADD and CGDATA: colour of the sky by line.
+C7:9BDC head HDMA table for MOSAIC.
+C7:9BE1 head HDMA table for TM and TS.
 C7:9BEB head The same for the maps under the ground, 256 words.
+C7:9DEB head COLDATA by line for the maps under the ground, when flag $15E is set.
+C7:9E0C head COLDATA by line for the maps under the ground.
 C7:9E2D head Actor header of FlightView_Main.
 C7:9E30 head Task of map 005 (flights): the task Mode7Floor_Script with its first values, and each frame three
 C7:9E30 head HDMA tables by the horizon worldFloorTop: haze over the floor (COLDATA, 7E:6100 from
@@ -21,6 +29,7 @@ C7:9F4E head at a quarter of the speed of waveCounter.
 C7:A003 head 32 offsets, twice, so that a start in the first half reaches 32 lines.
 C7:A083 head Actor script for maps, set by a script of bank CC: the same waves without the drift, at the full
 C7:A083 head speed, with MapWave_Rows.
+C7:A0FC head 32 offsets, twice, for the waves at full speed.
 C7:A17C head Script of the actor of COP_SHOW_NUMBER: the number rises for 8 frames, sinks for 24, rests for 16
 C7:A17C head and is gone; C5:E5F4 draws it every frame. Moves without collision, hidden for the ordinary drawing
 C7:A17C head (AF_MOVES_HIDDEN).
@@ -38,8 +47,12 @@ C7:A614 head Kind 2: the same registers, then WindowCircle_Clipped.
 C7:A636 head Task (kind 3): as WindowCircle_Round, but right also when the actor is outside the screen: x and y
 C7:A636 head with 16 bits, edges cut at 1 and 255. Edges at 7E:6400 to 7E:67FF, tables at 7E:467C and 7E:4696.
 C7:A8DA head First HDMA tables (lines, address), three bytes for each part, for WH0 and WH1.
+C7:A8DB head The address words of WindowCircle_Lists.
+C7:A8F8 head As WindowCircle_List, for WindowCircle_Clipped.
+C7:A8F9 head Its address words.
 C7:A916 head Task of COP_START_BEAM with type $0004: colour math everywhere but in the circle (WOBJSEL $30).
 C7:A922 head The other types: colour math only in the circle.
+C7:A92C head Common end. In: A = WOBJSEL, 8-bit A. Colour math adds to BG1, BG2, sprites and backdrop.
 C7:A94C head Task, type $0010 begins here, without the registers: a circle of radius beamSize around the actor
 C7:A94C head 7F:0100,x, every frame, as window 1. The low byte of 7F:0102,x is the edge: 0 = waves of constant
 C7:A94C head size (high byte = size; Beam_MakeWave, Beam_WaveEdges), 1 = Beam_WobbleMirrored, else
@@ -75,11 +88,17 @@ C7:B136 head BG2HOFS = its own value + the same.
 C7:B192 head The lines of both layers, 224 words each. Keeps X, DB.
 C7:B1CC head One offset for each line.
 C7:B38C head Window 1 (WH0, WH1) by one of four fixed tables: spellFxPhase negative, 0, 1 or more.
+C7:B3DC head HDMA table for WH0 and WH1, spellFxPhase 0.
+C7:B3E6 head The same for phase 1.
+C7:B3ED head The same for phase 2 and more.
+C7:B3F7 head The same for a negative phase: closed.
 C7:B3FB head Window 2 (WH2, WH3) is a pillar in the upper 112 lines, as wide as the middle of the ellipse of
 C7:B3FB head WindowCircle_Flat, which runs at the same time.
 C7:B451 head BG1VOFS of the lines: spellScrollY + SpellFx_WaveLarge, one line further every 2 frames.
+C7:B4BF head 32 offsets, twice.
 C7:B53F head BG1 is torn apart: each frame the offset of every line grows by its own speed (SpellFx_TearSpeeds);
 C7:B53F head the lower half goes the other way.
+C7:B5B3 head One word for each line: growth of its offset per frame.
 C7:B697 head BG1 comes up out of a single line: BG1VOFS first shows line 0 everywhere for 16 frames, then
 C7:B697 head SpellFx_StretchStep.
 C7:B719 head One of 38 steps of SpellFx_StretchSteps: how many lines, how far to step in the curve, how much the
@@ -89,6 +108,10 @@ C7:B7A1 head Shows it for the frames of the step (loop of COP_LOOP_END_YIELD).
 C7:B7B9 head In: A = 1 the first 112 bytes of the curve become 0, 2 a half, 3 three quarters, else seven eighths.
 C7:B7B9 head DB = $7E. Clobbers A, X, Y, $12.
 C7:B824 head Four bytes for each step.
+C7:B825 head Second byte of a step: distance in the curve.
+C7:B826 head Third byte: for SpellFx_FlattenCurve, 0 = not.
+C7:B827 head Fourth byte: frames.
+C7:B8C0 head The curve, 128 bytes. 256 are copied, so the code behind it goes along.
 C7:B940 head BG2HOFS of all lines in a sine (words at C1:F563) that moves with twice the speed of waveCounter.
 C7:B9B8 head After 192 frames BG1 scrolls down 2 pixels a frame (spellScrollRateY) and window 1 opens with it
 C7:B9B8 head from the top to the bottom, 2 lines a frame.
@@ -96,14 +119,18 @@ C7:BA3F head The same for BG2 and window 2 after 224 frames, one pixel and one l
 C7:BAC4 head COLDATA of the lines: a ribbon of colours (SpellFx_RibbonColours, each step dithered in lines) comes
 C7:BAC4 head down from the top after 224 frames, runs through the picture for 96, and leaves at the bottom.
 C7:BAC4 head flags2 = place in the ribbon.
+C7:BCC2 head COLDATA values, in the order of the ribbon.
 C7:BCD5 head BG1 and BG2 come together out of lines that are shifted 64 pixels to the left and right by turns:
 C7:BCD5 head from the edge inwards each shift goes to 0 by 16 a frame, the next ones follow. oamAttr = first line
 C7:BCD5 head that still moves; ends when all are 0.
 C7:BDC3 head The lines of both layers from the shifts at 7E:6B00, upper half mirrored. DB = $7E. Clobbers A, X,
 C7:BDC3 head Y.
 C7:BE00 head As SpellFx_WaveBg2Slow with SpellFx_WaveMiddle, one line further every 2 frames.
+C7:BE6E head 32 offsets, twice.
 C7:BEEE head BG1HOFS and BG1VOFS of the lines from two waves of 16 lines (SpellFx_ShakeX, SpellFx_ShakeY), one
 C7:BEEE head line further every 2 frames.
+C7:BF53 head Offsets to the side, 16 lines, twice.
+C7:BF93 head Offsets up and down, 16 lines, twice.
 C7:BFD3 head BG2 appears line by line (TM $13 instead of $11): from spellFxPhase 1 on every fourth line from the
 C7:BFD3 head bottom up, then the next ones downwards, then the rest upwards; at the end spellFxPhase goes up by
 C7:BFD3 head one. oamAttr = place in the table.

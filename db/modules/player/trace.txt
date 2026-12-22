@@ -17,3 +17,4 @@ seed 84:C469 m16 x16 t2
 seed 84:C472 m16 x16 t2
 seed 84:C476 m16 x16 t2
 seed 84:DD50 m16 x16 t2            # goes on at Magirock_Show
+ptrimm C7:9341 minus1 bank=87            # way back of a talk routine: @talked

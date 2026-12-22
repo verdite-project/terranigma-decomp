@@ -147,7 +147,7 @@ C7:E7EA routine EndFlight_City
 C7:E819 local start
 C7:E88B local near
 C7:E8C5 local there
-C7:E8EE routine EndFlight_Fall
+C7:E8EE routine EndFlight_FlyOff
 C7:E91D routine EndFlight_ForestAgain
 C7:E928 local start
 C7:E993 entry EndSky_ByAngle

@@ -13,16 +13,37 @@ C7:F431 head Actor header of DemoStander_Main.
 C7:F436 head A person of map 025 that stands: spawnParam 0 = seen from the front, 1 = back, 2 = left, 3 = right,
 C7:F436 head else animation 6; repeated.
 C7:F43F head The four of them, by spawnParam (parameters of the COP call in front).
+C7:F44E head Stands, seen from the front, repeated.
+C7:F455 head Stands, seen from the back, repeated.
+C7:F45C head Stands, seen from the left, repeated.
+C7:F465 head Stands, seen from the right, repeated.
 C7:F46C head Actor header of StillPicture_Main.
 C7:F471 head An actor that is one picture of animation spawnParam (0 to 7: 0, 1, 2 mirrored, 2, 6, 9, 14
 C7:F471 head mirrored, 14) and rests. Maps 025 and, after a GOTO, 03C to 040.
 C7:F47A head The eight of them, by spawnParam.
+C7:F48A head spawnParam 0: one animation of the set, its first step only.
+C7:F496 head spawnParam 1: one animation of the set, its first step only.
+C7:F4A2 head spawnParam 2: one animation of the set, its first step only.
+C7:F4B0 head spawnParam 3: one animation of the set, its first step only.
 C7:F4BA head Common end: the first step of the animation, then nothing more.
+C7:F4C1 head spawnParam 4: one animation of the set, its first step only.
+C7:F4CD head spawnParam 5: one animation of the set, its first step only.
+C7:F4D9 head spawnParam 6: one animation of the set, its first step only.
+C7:F4E7 head spawnParam 7: one animation of the set, its first step only.
 C7:F4F3 head Actor headers and scripts of the five persons who look at the player in map 025: they wait until the
 C7:F4F3 head player has jumped three or five times (jumpsSeen), come nearer and applaud (DemoPerson_Applaud).
+C7:F4F8 head Waits for three landings, walks to the player and applauds (DemoPerson_Applaud).
 C7:F529 head Common end of four of them: eight times animation 9, then looks around for ever.
+C7:F552 head Actor header of the person behind it.
+C7:F557 head The second person, as DemoPerson1_Main.
+C7:F588 head Actor header of the person behind it.
 C7:F58D head This one goes away at the end.
+C7:F5BE head Actor header of the person behind it.
+C7:F5C3 head Waits for five landings and applauds where it stands.
+C7:F5D3 head Actor header of the person behind it.
 C7:F5D8 head This one jumps down 32 pixels (COP_ARC_INIT).
+C7:F5F8 head Actor header of DemoWalker_Main.
 C7:F5FD head A figure of map 025 that waits, turns four times and walks on, for ever; spawnParam not 0 = 16
 C7:F5FD head frames later.
+C7:F638 head Actor header of DemoWanderer_Main.
 C7:F63D head A figure that wanders in a small field of cells, only while it is on the screen.
