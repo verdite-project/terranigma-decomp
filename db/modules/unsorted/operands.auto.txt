@@ -198,7 +198,7 @@ D1:C314 .loword(Extra_PaletteAnimsDC8000)  # ptrimm, seeds.txt:471
 D1:C6F8 .loword(Extra_PaletteAnimsDC8000)  # ptrimm, seeds.txt:472
 D1:C70E .loword(Extra_PaletteAnimsDC8000)  # ptrimm, seeds.txt:473
 D1:C8E0 .loword(Extra_PaletteAnimsDC8000)  # ptrimm, seeds.txt:474
-D2:E352 .loword(data_D9CE26)  # ptrimm, seeds.txt:406
+D2:E352 .loword(Shop_Records)  # ptrimm, seeds.txt:406
 D2:E40D .loword(sub_C4C3B7)  # ptrimm, trace.txt:2173
 D2:E53F .loword(sub_D2E874)  # ptrimm, trace.txt:2174
 D2:E54B .loword(sub_C4BFDF)  # ptrimm, trace.txt:2175

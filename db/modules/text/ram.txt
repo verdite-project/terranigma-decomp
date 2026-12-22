@@ -62,7 +62,7 @@
 7E:09C5 2 text2Advance        note=pixels from glyph to glyph
 7F:0B12 $180 textMotions      of=TextMotion
 7F:0C92 2 text2ReturnBytes    note=used bytes of text2Returns
-7F:0C94 $2A text2Returns      of=TextReturn
+7F:0C94 $12 text2Returns      of=TextReturn
 7F:D800 $80 text2Tiles        note=glyph as sprite tiles: upper pair at +0, lower pair at +$40
 # --- names of places
 7F:0806 2 placeText           note=name of the place the player is in: sprite text, 0:0 = none

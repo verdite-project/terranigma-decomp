@@ -154,7 +154,7 @@ for the NMI (`Nmi_CopyWorldEdges`), $180 pixels outside the scroll position. `Wo
 
 ## Not used by the game
 
-No traced path leads to these: `Actor_Free`, `Map_IsOnExit`, the four `Map_Next..Old`, `Map_SetBlockAtActor`, `Counter_Add`, `Actor_StepFarVelLists`, `Arc_InitIfGoal`, `Mode7_SetMatrixByZoom`. They are named by what
+No traced path leads to these: `Actor_Free`, `Map_IsOnExit`, the four `Map_Next..Old`, `Map_SetBlockAtActor`, `Actor_StepFarVelLists`, `Mode7_SetMatrixByZoom`. They are named by what
 their code does. C5:FE12-FE41 (`SpellScreens_OldTail`) is the rest of an older table.
 
 ## Not understood
@@ -179,20 +179,6 @@ Every routine has a name. Open are:
 - `Task_Allocate` never gives out record 0.
 - `Map_SetSize` (layer 2 too large) and `TileAnim_QueueTiles` (too many bytes) stop in an endless loop.
 
-## Neighbouring areas in `unsorted`
+## Neighbours
 
-| Range | Purpose |
-|---|---|
-| C5:A188-D190 | menus and shops |
-| C5:D190-E7AE | fights: hits, damage, its numbers, experience |
-| C5:E7AE-F8CD | status display; C5:E7AE and C5:E9D6 are called by the main loop and by the map change |
-| C5:F8CD-FA27 | helpers of the fights |
-| C6:AA9C-B8D6 | song upload (module `sound`) |
-| C6:BB4A-E7EE, C6:E932-C7:0000 | title, intro and scene scripts |
-| C7:8005-BFxx | save point, record, menu and ship scripts; C7:9118 keeps the player's place |
-| C7:CC64 | reset for a new game (calls `Memory_ResetFirstValues`) |
-| CD:A07F-A3EE | overview plan of the dungeons |
-| CD:A6FB-A889 | save RAM: slots of $500 bytes from $30:6100, checksum |
-| CD:B841-B90A | script that depends on the map |
-| CD:B90A, CD:BC9B, CD:BCC3 | tables: change of the map, attack values of the spells (four bytes each), monsters |
-| CD:DAxx-F7xx | scripts of the spells |
+Menus, saved games and the plan of the dungeons: [menus.md](menus.md). Fights, status display and spells: [battle.md](battle.md). C6:BB4A-E7EE and C6:E932-C7:0000 hold the scripts of the title, the intro and some scenes.

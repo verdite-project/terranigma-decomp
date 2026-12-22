@@ -47,7 +47,7 @@ struct ActorMotion size=$40
   $16 2 yVelRestart
   $18 2 xStep          # pixels to move in this pass; Actor_Move uses it up
   $1A 2 yStep
-  $1C 2 turnTime       # COP_CHASE_INIT: frames between two aims; saved returnAddr while a talk or spell script runs
+  $1C 2 turnTime       # COP_CHASE_INIT: aims again when the phase (work0, grows by the speed, modulo 16) equals it; saved returnAddr while a talk or spell script runs
   $1E 2 parent         # record that created this one; $FFFF = root of a family
   $20 2 talkRoutine    # COP_SET_TALK_SCRIPT, 0 = none
   $22 2 velTable       # velocity table: two list addresses (x, y) for each number

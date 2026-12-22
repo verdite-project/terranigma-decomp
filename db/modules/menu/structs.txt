@@ -1,0 +1,109 @@
+# Records of the menu module. Format: docs/database.md of the toolkit.
+
+# A place of the cursor. Lists at D2:BE67-C407, one for each menuScreen (Menu_PlaceLists); the number of an entry is the value of
+# the cursor cell of the screen.
+struct MenuPlace size=$0C
+  $00 2 xPos            # pixels in the picture of the box
+  $02 2 yPos
+  $04 2 up              # address of the entry above, 0 = the cursor stays
+  $06 2 down
+  $08 2 left
+  $0A 2 right
+end
+
+# DoorLeaf_States: what DoorLeaf_Draw does for its parameter
+struct DoorLeaf size=4
+  $00 1 xPos            # pixels on the map: left edge of the block
+  $01 1 yPos            # top of the lower block
+  $02 2 drawer          # address - 1 of the routine that puts two blocks there
+end
+
+# Zoom_DoorPlaces: middle of a door on the screen
+struct ScreenPoint size=2
+  $00 1 xPos
+  $01 1 yPos
+end
+
+# Zoom_CornerWays: way of a corner of the turning square
+struct ZoomWay size=8
+  $00 2 startX          # beside the middle of the door
+  $02 2 startY
+  $04 2 goalX           # corner of the screen
+  $06 2 goalY
+end
+
+# places of the cursor on the options page
+struct OptionPlace size=4
+  $00 2 xPos
+  $02 2 yPos
+end
+
+# Plan of a dungeon (Plan_Records): PlanHeader, PlanRoom records as long as the first word has bit 14 and not bit 15, PlanArea records
+# until $FFFF
+struct PlanHeader size=6
+  $00 3 blocks          # packed, to blockTable
+  $03 3 tilemap         # one byte each for width and height in screens, then packed map words
+end
+
+struct PlanRoom size=$0A
+  $00 2 xPos            # pixels, bits 3-11; bit 14 = this is a room
+  $02 2 yPos
+  $04 2 map             # bits 0-13 number of the map, bits 14-15 shape
+  $06 2 flag            # script flag, $FFFF = counts as set
+  $08 2 flag2
+end
+
+struct PlanArea size=$0B
+  $00 2 left            # pixels; $FFFF ends the list
+  $02 2 top
+  $04 2 width
+  $06 2 height
+  $08 3 text
+end
+
+# Plan_RoomBlocks: the two blocks of a room
+struct PlanBlocks size=2
+  $00 1 leftBlock
+  $01 1 rightBlock
+end
+
+# A saved game in the save RAM: 3 slots at 30:6100, and a second copy of each $1000 behind it. The first $200 bytes are 7E:0600-07FF
+# as they are, so a field here is a cell there; the next $2FA bytes are 7F:8000-82F9.
+struct SaveSlot size=$500
+  $000 $200 variables   # 7E:0600-07FF
+  $000 2 map            view=vars   # returnMap .. returnY: where the game goes on; $FFFE = the slot was deleted
+  $002 2 facing         view=vars
+  $004 2 xPos           view=vars
+  $006 2 yPos           view=vars
+  $008 8 secondReturn   view=vars   # returnMap2 .. returnY2
+  $010 $0C playerName   view=vars   # six words; the file list copies them to $01C
+  $02C 2 clockFrames    view=vars
+  $02E 4 clockSeconds   view=vars   # play time; at most $58000 (C7:87DF)
+  $034 $0C buttons      view=vars   # buttonActionA .. buttonActionR
+  $040 $40 gameVars     view=vars   # with activeItem, activeWeapon, activeArmor and the values of the player
+  $048 2 item           view=vars
+  $04A 2 weapon         view=vars
+  $04C 2 armor          view=vars
+  $056 1 level          view=vars   # shown in the file list
+  $057 2 maxHp          view=vars
+  $05D 2 hp             view=vars
+  $090 3 experience     view=vars   # BCD
+  $094 3 money          view=vars   # BCD
+  $0A4 2 textSpeed      view=vars
+  $0A6 $E mainPlaces    view=vars   # cursor cells mainCursor .. optionRow
+  $0B4 2 settings       view=vars   # SETTING_*
+  $0B6 2 windowColor    view=vars
+  $0BA 2 spellPlace     view=vars
+  $0BC 2 screen         view=vars
+  $0BE 2 gauge          view=vars   # statusLayout
+  $0C0 $E0 flags        view=vars   # scriptFlags
+  $1A0 $4D monsters     view=vars   # clearedFlags
+  $1ED 2 magirock       view=vars   # counterTotal, BCD
+  $200 $2FA stores      # 7F:8000-82F9
+  $200 $A0 items        view=stores # inventory, pairs of item and number
+  $2E0 $70 places       view=stores # placesVisited
+  $360 $40 gameVars2    view=stores
+  $4FA 2 sum            # sum of the words in front, from SAVE_SUM_START
+  $4FC 2 xorSum         # exclusive or of the same words
+  $4FE 2 unused         # copied, never written
+end

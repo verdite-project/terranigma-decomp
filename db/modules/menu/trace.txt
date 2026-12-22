@@ -1,0 +1,2 @@
+# Pointers of the menu module that no traced call shows. Format: docs/database.md of the toolkit.
+ptrimm C5:CA44 bank=A4        # Icons_EraseIfLast: the first byte of the tiles there is 0; the transfer repeats it

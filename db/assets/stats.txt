@@ -1,0 +1,9 @@
+# Written by `python tools/formats/stats/cli.py manifest`; docs/formats/stats.md describes the codec.
+!build {python} tools/formats/stats/cli.py build --build-dir {build}
+C5:DBF7  +$80  {build}/assets/stats/Ailment_Rows.bin  label=Ailment_Rows
+C5:F68A  +$4C  {build}/assets/stats/Bonus_Rows.bin  label=Bonus_Rows
+CD:B92A  +$231  {build}/assets/stats/Level_Rows.bin  label=Level_Rows
+CD:BB5B  +$100  {build}/assets/stats/Equipment_Rows.bin  label=Equipment_Rows
+CD:BC5B  +$40  {build}/assets/stats/Armor_PreventedAilments.bin  label=Armor_PreventedAilments
+CD:BC9B  +$28  {build}/assets/stats/Spell_Rows.bin  label=Spell_Rows
+CD:BCC3  +$A3A  {build}/assets/stats/Monster_Records.bin  label=Monster_Records

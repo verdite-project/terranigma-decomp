@@ -58,7 +58,7 @@ Commands with first byte $08; the second byte says which:
 | $F9 | `call N` | word | runs script N and comes back at its `return`; with bit 15 it comes back at the next `label` |
 | $F8 | `return` | - | |
 | $FB | `nothing` | - | |
-| $00 | `display A B C` | the $00 and two more | skipped here |
+| $00 | `display A B C` | the $00 and two more | the third byte is a settings byte, as in the header of the map (C6:8C5D) |
 
 Most maps load little themselves: a map gives its tilemap and goes on with a script that a whole region shares.
 
@@ -74,7 +74,7 @@ When a script or an asset moves, the number changes: the database knows this for
 
 ## Tilemaps, blocks, attributes
 
-- **Tilemap** (615): width and height in screens of 16 by 16 blocks, then one byte for each block, row by row over the whole width.
+- **Tilemap** (615): width and height in screens of 16 by 16 blocks, then one word for each block (number in bits 0-8, attribute in bits 9-15), row by row over the whole width.
 - **Blocks** (82): 8 bytes for each block, tile words for the top left, top right, bottom left and bottom right. In RAM at 7E:2000 (layer 1) and 7E:3000 (layer 2).
 - **Attributes** (61): one byte for each block, in RAM at 7F:0000 and 7F:0200: how the block takes part in collision ([engine.md](../engine.md)).
 - **Screen** (49): 32 by 32 tile words as the PPU reads them. **mode7map** (9): tile numbers of a mode 7 layer.

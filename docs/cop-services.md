@@ -145,7 +145,7 @@ Parameters: `b` byte, `w` word, `l` three bytes; `[...]` only in some cases, `..
 | $67 | `COP_LOAD_CIRCLE` | b shape | 1 | no | Loads the shape of the round window (8D:B038, 4 bytes each). |
 | $68 | `COP_CIRCLE_AT_ACTOR_LOOP` | - | 0 | repeats | Draws the round window around the actor every frame; never goes on by itself. |
 | $69 | `COP_CIRCLE_AT_ACTOR` | - | 0 | no | Draws the round window around the actor for this frame. |
-| $6A | `COP_START_CIRCLE` | b shape, b growth | 2 | no | Loads the shape and starts a task (8D:AFA1) that draws it around the actor and adds growth to its size every frame. Y = task. Runs into BRK when no task is free. |
+| $6A | `COP_START_CIRCLE` | b shape, b growth | 2 | no | Loads the shape, a polygon, and starts a task (8D:AFA1) that draws it around the actor and turns it by growth steps every frame. Y = task. Runs into BRK when no task is free. |
 | $6B | `COP_SHOW_TEXT2` | w text | 2 | repeats | Starts text in stream 2 (sprite text) and goes on; waits while it is busy or a menu is open. Swallows A and B. |
 | $6C | `COP_SHOW_TEXT2_FAR` | b bank, w text | 3 | repeats | The same with a bank. |
 | $6D | `COP_RUN_TEXT2` | - | 0 | no | COP_RUN_TEXT for stream 2. |

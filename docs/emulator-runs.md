@@ -88,7 +88,7 @@ make moved BUILD=build/play
 for r in base rot pad; do python tools/emu/mkstate.py --rom ROM --states build/cmp/states/$r; done
 python tools/emu/jobcmp.py run tools/emu/joblists/maps.jsonl build/cmp/maps --states build/cmp/states \
     --b rot=build/play-rot/terranigma.sfc --b pad=build/play-pad/terranigma.sfc --workers 4
-python tools/emu/joblists/firstdiff.py build/cmp/maps --states build/cmp/states --b pad=build/play-pad/terranigma.sfc
+python tools/emu/firstdiff.py build/cmp/maps --states build/cmp/states --b pad=build/play-pad/terranigma.sfc
 ```
 
 ROM is `baserom.sfc`, `build/play-rot/terranigma.sfc` and `build/play-pad/terranigma.sfc`. At present `mkstate.py` ends with an

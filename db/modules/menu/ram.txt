@@ -1,0 +1,35 @@
+# RAM of the menu module. Format: docs/database.md of the toolkit.
+7E:0496 2 saveSlot            note=slot of the game that is played, 0-2
+7E:06A6 2 mainCursor          note=place in the main room, MAIN_*
+7E:06A8 2 itemCursor          note=place in the item room, ROOM_*
+7E:06AA 2 weaponCursor
+7E:06AC 2 armorCursor
+7E:06AE 2 actionCursor        note=action that is shown, 0-5
+7E:06B0 2 attackCursor        note=attack that is shown, 0-5
+7E:06B2 2 optionRow           note=OPTION_*, or BUTTONROW_* in the button setup
+7E:06B4 2 menuSettings        note=SETTING_*
+7E:06BA 2 spellCursor         note=spell 0-14, or SPELL_MAGIROCK
+7E:06BC 2 menuScreen          note=MENU_*
+7E:06BE 1 statusLayout        note=form of the status display, 0-3; 1 while the menu is open (menuStatusLayout has the player's)
+7E:06BF 1 statusLayoutDrawn   note=statusLayout for which the frame of the display was drawn
+7E:0DD0 2 chosenItem          note=item under the cursor of a room of the box or of a shop, 0 = none
+7E:0DD2 2 chosenCount         note=how many of it there are; in a shop how many are bought
+7E:3F00 $100 itemIconBlocks   in=C5:CF36-C5:D0A3 note=32 blocks of the map for the icons of the items: tiles $180-$1FF, palette of the item
+7E:4500 2 planRecord          in=CD:A07F-CD:A3EE note=offset of the plan from Plan_Records; after drawing that of its list of areas
+7E:450E 2 menuSavedFacing     in=C5:A188-C5:D197 note=playerFacing when the menu was opened
+7E:4558 2 planCursorX         in=C5:AA20-C5:ACC7,CD:A07F-CD:A3EE note=pixels on the plan
+7E:455A 2 planCursorY         in=C5:AA20-C5:ACC7,CD:A07F-CD:A3EE
+7E:474E $6A menuSavedPolygon  note=copy of 7E:46E4-474D while the menu is open
+7E:5000 $19 waveTableA        in=C5:C4E5-C5:C675 note=indirect HDMA table for COLDATA, in frames with an odd number
+7E:5080 $19 waveTableB        in=C5:C4E5-C5:C675 note=the same for the other frames
+7E:5100 $C0 waveColors        in=C5:C4E5-C5:C675 note=MenuWave_Colors three times
+7F:0CBE 2 menuStatusLayout    note=statusLayout of the player while the menu is open
+7F:0CC0 2 menuSavedPlayerAttr note=oamAttr of the player while the menu is open
+7F:0CE0 2 menuTileTask        note=task that moves the tiles of the box
+7F:8040 $20 weaponPlaces      note=pairs of weapon and number: 12 places, then 4 of the last weapons
+7F:8060 $20 armorPlaces       note=the same for the armour
+7F:8080 $20 ownedSpells       note=pairs of spell and number; Item_PlacesOfFirst says which place a spell has
+7F:80A0 $1A sortKeys          note=attack or defence of the 12 places that are sorted, and one word behind them
+30:6100 $F00 saveSlots        of=SaveSlot note=three saved games
+30:7100 $F00 saveCopies       of=SaveSlot note=second copy of each
+30:7FFE 2 lastSaveSlot        note=slot that was used last

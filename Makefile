@@ -27,8 +27,9 @@ check:
 
 # (parts that do not depend on each other run side by side; logs in $(BUILD)/check)
 
-# `make -j2 moved` builds both at once: the same game with every file at another address, and with bytes inserted
-moved: moved-rot moved-pad
+# both moved ROMs side by side: the same game with every file at another address, and with bytes inserted
+moved:
+	$(PYTHON) tools/build.py --build-dir $(BUILD) --moved
 
 moved-rot:
 	$(PYTHON) tools/build.py --build-dir $(BUILD)-rot --shift rotate

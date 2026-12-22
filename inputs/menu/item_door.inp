@@ -1,0 +1,5 @@
+wait 30
+hold Select 4
+wait 170
+hold A 4
+wait 96

@@ -1,0 +1,67 @@
+# Records of the battle module. Format: docs/database.md of the toolkit. How they are used: docs/battle.md.
+
+# Monster: record in the table Monster_Records, address in ActorHooks::statRecord. The first attack begins at $0F: attack n is at
+# $0F + 5 * n, so code with Y = record + 5 * n reads it with the fields of attack 0. Attack 0 is the touch; its other fields hold the defence and the luck.
+struct Monster size=$14
+  $00 2 resists          # bits 15-11: elements; bits 2n, 2n+1: degree for bit 15 - n (0 none, 1 half, 2 and 3 a quarter)
+  $02 2 typeResists      # the same for the attack types
+  $04 2 weaknesses       # the same: 0 as usual, 1 half more, 2 and 3 double
+  $06 2 typeWeaknesses
+  $08 1 level
+  $09 2 life
+  $0B 2 experience       # BCD
+  $0D 2 money            # bits 0-11 BCD, bits 12-15 mask for the chance
+  $0F 2 power            # attack: bits 0-9 power, bits 11-14 row of Ailment_Rows
+  $11 2 elements         # attack: elements; bit 10 = bits 11-15 are attack types. In attack 0: defence
+  $13 1 chance           # attack: chance of the ailment. In attack 0: luck
+end
+
+# Box: signed distances from the actor's place. Three of them follow each other in a frame: body, attack, hit box.
+struct Box size=4
+  $00 1 left
+  $01 1 width
+  $02 1 top
+  $03 1 height
+end
+
+# LevelRow: what level n + 1 needs and the values of a player of level n + 1 without equipment and potions.
+struct LevelRow size=$0B
+  $00 3 experience       # BCD; $FFFFFF ends the table
+  $03 2 life
+  $05 2 strength
+  $07 2 defense
+  $09 2 luck
+end
+
+# EquipmentRow: item $80 + n; $80-$9F weapons, $A0-$BF armour.
+struct EquipmentRow size=4
+  $00 2 value            # bits 0-9 attack or defence, bits 10-14 row of Bonus_Rows, bit 15 = has a bonus
+  $02 2 elements         # weapon: elements of the attack; armour: resistance (bit 10: against attack types)
+end
+
+struct SpellRow size=4
+  $00 2 power
+  $02 2 elements
+end
+
+struct BonusRow size=4
+  $00 1 life             # signed
+  $01 1 strength
+  $02 1 defense
+  $03 1 luck
+end
+
+struct AilmentRow size=8
+  $00 2 blockedBy        # ailments that keep it away
+  $02 2 keeps            # ailments that stay beside it
+  $04 2 sets             # its bit in playerAilments
+  $06 2 time             # first value of its timer
+end
+
+struct MapChange size=8
+  $00 2 map
+  $02 1 kind             # low bits: way of the screen change
+  $03 1 arrival          # animation and arrival script
+  $04 2 xPos
+  $06 2 yPos
+end

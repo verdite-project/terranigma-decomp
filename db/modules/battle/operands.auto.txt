@@ -1,22 +1,21 @@
 # Operand expressions derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
-C5:D22A .loword(data_D2BE51)  # ptrimm, seeds.txt:405
 C5:D2BF .loword(Extra_PaletteF3DDB2)  # ptrimm, seeds.txt:387
-C5:E3DA .loword(sub_C5E467)  # ptrimm, trace.txt:1952
-C5:E44A .loword(sub_C5E3EB)  # ptrimm, trace.txt:1953
-C5:E626 .loword(sub_C5E64A-1)  # retaddr pushed for RTS/RTL, $E649+1 is a labelled instruction
-C5:E849 .loword(data_C5E996)  # mvn source of C5:E852
-C5:E852 data_C5E996,$7F0000  # mvn bank of C5:E852
-C5:E85B .loword(data_C5E996)  # mvn source of C5:E861
-C5:E861 data_C5E996,$7F0000  # mvn bank of C5:E861
-C5:E86A .loword(data_C5E996)  # mvn source of C5:E873
-C5:E873 data_C5E996,$7F0000  # mvn bank of C5:E873
-C5:E876 .loword(data_C5E996)  # mvn source of C5:E87C
-C5:E87C data_C5E996,$7F0000  # mvn bank of C5:E87C
-C5:E87F .loword(data_C5E996)  # mvn source of C5:E888
-C5:E888 data_C5E996,$7F0000  # mvn bank of C5:E888
-C5:E88B .loword(data_C5E996)  # mvn source of C5:E891
-C5:E891 data_C5E996,$7F0000  # mvn bank of C5:E891
+C5:E3DA .loword(Coin_Script)  # ptrimm, trace.txt:1952
+C5:E44A .loword(Death_FamilyScript)  # ptrimm, trace.txt:1953
+C5:E626 .loword(NumberSprite_DrawDigits-1)  # retaddr pushed for RTS/RTL, $E649+1 is a labelled instruction
+C5:E849 .loword(Status_BlankRow)  # mvn source of C5:E852
+C5:E852 Status_BlankRow,$7F0000  # mvn bank of C5:E852
+C5:E85B .loword(Status_BlankRow)  # mvn source of C5:E861
+C5:E861 Status_BlankRow,$7F0000  # mvn bank of C5:E861
+C5:E86A .loword(Status_BlankRow)  # mvn source of C5:E873
+C5:E873 Status_BlankRow,$7F0000  # mvn bank of C5:E873
+C5:E876 .loword(Status_BlankRow)  # mvn source of C5:E87C
+C5:E87C Status_BlankRow,$7F0000  # mvn bank of C5:E87C
+C5:E87F .loword(Status_BlankRow)  # mvn source of C5:E888
+C5:E888 Status_BlankRow,$7F0000  # mvn bank of C5:E888
+C5:E88B .loword(Status_BlankRow)  # mvn source of C5:E891
+C5:E891 Status_BlankRow,$7F0000  # mvn bank of C5:E891
 C5:E8B7 .loword(data_CD2CF5)  # mvn source of C5:E8BE
 C5:E8BE data_CD2CF5,$7F0000  # mvn bank of C5:E8BE
 C5:E8D4 .loword(data_CD2CF5)  # mvn source of C5:E8DB
