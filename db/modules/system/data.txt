@@ -1,4 +1,20 @@
 # <range> <type>
+C0:8F6D-C0:8F85 bytes cols=8       # Wander_WalkTable: animation offset, velocity number for down, up, left, right
+C0:8FB5-C0:8FD5 bytes cols=8       # Wander_PauseTable: animation offset, rounds
+C0:9F15-C0:9F21 words cols=6
+C0:A24F-C0:A27F ptr24              # GfxSet_Table, sets 0-7: frame set, tile data
+C0:A27F-C0:A285 longs cols=2       # set 8: only the tiles of streamed monsters in RAM
+C0:A285-C0:A28B ptr24              # set 9
+C0:BBD3-C0:BBDB bytes cols=8       # BitMasks
+C0:CEB1-C0:CED1 bytes cols=16      # TileLevel_Table
+C0:CF30-C0:CF50 bytes cols=16      # TileLedge_Table
+C0:E11C-C0:E15C words cols=8       # TileRules
+C0:E730-C0:E750 bytes cols=16      # TileClass_Table
+C0:E85C-C0:E87C bytes cols=16      # TileSolid_Table
+C0:E88F-C0:E8AF bytes cols=16      # TileSolid2_Table
+C0:FA2E-C0:FA4E bytes cols=16      # SpawnLevel_Table
+C0:FC72-C0:FCD2 ptr24              # Gfx_CommonPalettes
+C0:FDA4-C0:FE04 ptr24              # Gfx_CommonTiles
 C0:FFE4-C0:FFE6 ptr16 to=code      # Cop
 C0:FFE6-C0:FFE8 ptr16 to=code      # Brk
 C0:FFEA-C0:FFEC ptr16 to=code      # Nmi

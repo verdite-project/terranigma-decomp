@@ -34,7 +34,6 @@ end
 # First extension plane, 7F:0000 + X.
 struct ActorMotion size=$40
   $00 2 loopStart      # COP_LOOP_BEGIN: address of the loop body
-  $00 2 unused00       view=wave
   $02 2 loopsLeft      # rounds left of it
   $04 2 returnAddr     # COP_CALL_SCRIPT: where COP_RETURN goes on; 0 = nowhere
   $06 2 returnBank
@@ -68,7 +67,7 @@ struct ActorHooks size=$40
   $04 2 onWallRight    # EV_WALL_RIGHT, used once
   $06 2 onWallUp       # EV_WALL_UP, used once
   $08 2 onWallDown     # EV_WALL_DOWN, used once
-  $0A 2 onDoorTile     # EV_TILE_CD: walked against a tile of type $C or $D
+  $0A 2 onTileCd       # EV_TILE_CD: walked against a tile of type $C or $D
   $0C 2 onLedge        # EV_LEDGE: walked over the edge of a tile of type 8-$B from level 1
   $0E 2 onParried      # EV_PARRIED: its attack box met the parry box of the target
   $10 2 onHitTarget    # EV_HIT_TARGET: its attack met a target

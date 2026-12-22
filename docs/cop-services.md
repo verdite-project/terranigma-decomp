@@ -120,9 +120,9 @@ Parameters: `b` byte, `w` word, `l` three bytes; `[...]` only in some cases, `..
 | $4E | `COP_ADD_HDMA` | w table, b bank, b register | 4 | no | Adds an HDMA channel (direct table) for this frame. |
 | $4F | `COP_ADD_HDMA_INDIRECT` | w table, b bank, b register | 4 | no | Adds an HDMA channel with an indirect table for this frame. |
 | $50 | `COP_WAVE_INIT` | w buffer, b lines | 3 | no | (task) Builds two repeating HDMA tables of lines-high strips at 7E:buffer and buffer + $200 whose data lies at buffer + $100 and + $300; prepares COP_WAVE_STEP. |
-| $51 | `COP_WAVE_ROWS_X` | b layer | 1 | no | (task) Computes the horizontal wave of BG1 (0) or BG2 (2) at 7E:6800 when TF_WAVE of the task is set, and clears that flag; step = 7F:010C and height = 7F:010A of the task;, moves its HDMA table 7E:46B0 on with frameCounter. |
+| $51 | `COP_WAVE_ROWS_X` | b layer | 1 | no | (task) Computes the horizontal wave of BG1 (0) or BG2 (2) at 7E:6800 when TF_WAVE of the task is set, and clears that flag; step = 7F:010C and height = 7F:010A of the task; moves its HDMA table 7E:46B0 on with frameCounter. |
 | $52 | `COP_WAVE_ROWS_Y` | b layer | 1 | no | (task) The same for the vertical wave at 7E:6C00, table 7E:46CA. |
-| $53 | `COP_WAVE_STEP` | b frames, b layer | 2 | no | (task) Recomputes both data tables of COP_WAVE_INIT around the scroll position of the layer (bit 7: of 7E:4500 / 4504); the phase moves on every frames + 1 calls. |
+| $53 | `COP_WAVE_STEP` | b frames, b layer | 2 | no | (task) Recomputes both data tables of COP_WAVE_INIT around the camera position of the layer (bit 7: of 7E:4500 / 4504); the phase moves on every frames + 1 calls. |
 | $54 | `COP_GIVE_ITEM` | b item, w target | 3 | no | Adds one item to the inventory; jumps when there is no room. |
 | $55 | `COP_TAKE_ITEM` | b item | 1 | no | Removes one of the item. |
 | $56 | `COP_IF_NO_ROOM_FOR_ITEM` | b item, w target | 3 | no | Jumps when the item could not be added (9 owned, or no free place). |
@@ -152,7 +152,7 @@ Parameters: `b` byte, `w` word, `l` three bytes; `[...]` only in some cases, `..
 | $6E | `COP_WAIT_TEXT2` | - | 0 | repeats | COP_WAIT_TEXT for stream 2. |
 | $6F | `COP_SHAKE_SCREEN` | - | 0 | repeats | Shakes both layers for 7F:201A frames (adds 1, 0, 2, 0 to the camera targets in turn). |
 | $70 | `COP_FOLLOW_ACTOR` | w cell, w anims | 4 | no | Moves the actor one step after the actor whose record number stands in the word at cell, on its trail; anims = table of animation numbers by direction. Its own address stays the resume address, so it runs again after the next end of the frame; it does not end the frame itself. |
-| $71 | `COP_IF_PLAYER_BUSY` | w mask2, w mask, w target | 6 | no | Jumps when the player's events are locked, AF_INACTIVE is set or AF_FREE_MOVE clear in the player's flags, or a bit of mask2 is set in playerRequest or of mask in playerState. |
+| $71 | `COP_IF_PLAYER_BUSY` | w mask2, w mask, w target | 6 | no | Jumps when the player's events are locked, AF_INACTIVE is set or AF_COLLIDES clear in the player's flags, or a bit of mask2 is set in playerRequest or of mask in playerState. |
 | $72 | `COP_START_BEAM` | w type, b size | 3 | no | Starts a window task (87:A916 with $0004, 87:A922, or 87:A94C with $0010) that follows the actor; beamSize = size. Y = task. |
 | $73 | `COP_RAMP_BEAM` | b delta, w limit | 3 | repeats | beamSize += delta every frame until it reaches limit. |
 | $74 | `COP_SET_SPELL_REACTION` | b spell, w action | 3 | no | What happens to this actor when spell number spell is cast: action below $8000 = script flag to set, else script in the actor's bank. |

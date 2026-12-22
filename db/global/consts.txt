@@ -26,7 +26,7 @@ AF2_SPELL_EFFECT       $0002 ActorFlag2  # deleted when the spell is over (spell
 AF2_OWN_PRIORITY       $0004 ActorFlag2  # sprite priority only from oamAttr, even when it is 0 (else a 0 leaves the priority of the pieces)
 AF2_NO_KNOCKBACK       $0010 ActorFlag2  # a hit does not start the hurt script
 AF2_NO_DAMAGE          $0020 ActorFlag2  # hits do no harm
-AF2_X_LIST_ONCE        $0040 ActorFlag2  # with AF2_LISTS_ONCE: COP_MOVE_WAIT, the animation keeps the lists when it ends
+AF2_KEEP_LISTS         $0040 ActorFlag2  # the end of the animation does not end the velocity lists (COP_MOVE_WAIT)
 AF2_LISTS_ONCE         $0080 ActorFlag2  # velocity lists stop at their end instead of going round
 AF2_TALK_ANY           $0100 ActorFlag2  # can be talked to when it looks at the player already
 AF2_TURNED             $0200 ActorFlag2  # turned to the player by COP_FACE_TALKING_PLAYER
@@ -84,7 +84,7 @@ PS_CARRYING            $0300 PlayerState # carries something (carriedActor)
 PS_MENU                $0800 PlayerState # menu open
 PS_LOCKED              $8000 PlayerState # no control
 # playerMoveModes: what a blocked way may start (COP_SET_PLAYER_SCRIPT, first byte)
-PM_BUMP                $0010 PlayerMove  # any wall: bump sound and the script onWallUp or onWallDown of the player
+PM_BUMP                $0010 PlayerMove  # any wall: bump sound, or the script onWallUp .. onWallRight of the player
 PM_TILE_15             $0020 PlayerMove  # tile type $15: pose repeated while the button is held (84:8C3A, 8C5F, 8C84, 8CA9)
 PM_LEDGE               $0040 PlayerMove  # tile types 8-$B: jump down the ledge; also bumps like PM_BUMP
 PM_PUSH                $0080 PlayerMove  # tile type 5: pushing after 30 frames (84:8CDE, 8CEF, 8D00, 8D11)
@@ -100,5 +100,5 @@ SCROLL_WORLD_NEAR      $0040 ScrollMode  # world map with the other camera heigh
 SCROLL_WORLD           $0080 ScrollMode  # mode 7 world map
 # frameMode
 FM_SPELL_SCROLL        $0001 FrameMode   # the layers scroll as usual in spell frames
-FM_MENU                $4000 FrameMode   # tested in the low byte as $40: menu frames
-FM_SPELL               $8000 FrameMode
+FM_MENU                $4040 FrameMode   # menu frames; set in both bytes, tested in 8 bits ($40)
+FM_SPELL               $8080 FrameMode   # spell frames; set in both bytes, tested as the sign in 8 and 16 bits
