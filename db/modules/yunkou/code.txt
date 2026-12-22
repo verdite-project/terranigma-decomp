@@ -1,0 +1,751 @@
+# Code map written by tools/dis/trace.py -- do not edit by hand.
+# Change the seeds (db/seeds.txt, trace.txt in this directory) and re-run the tracer.
+# code <range> <A width> <index width> <tier>   tier 1 = reached from a vector or a
+#   hand-verified seed, tier 2/3 = heuristic (see docs/database.md)
+# jumptable <range> ...  16-bit code pointers read by the dispatch at site= (minus1: the byte before,
+#   as RTS takes it)
+# immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
+#   (minus1: of the byte before it)
+# copargs <COP or BRK> +<n> ...  n bytes of parameters behind it; addresses among them at these offsets
+code CC:90FD-CC:90FF m16 x16 t1
+copargs CC:90FD +2 bank=8C
+code CC:9101-CC:9105 m16 x16 t1
+copargs CC:9103 +2 bank=8C code16=0
+code CC:9107-CC:9109 m16 x16 t1
+copargs CC:9107 +2 bank=8C code16=0
+code CC:910B-CC:910F m16 x16 t1
+copargs CC:910D +1 bank=8C
+code CC:9110-CC:9116 m16 x16 t1
+copargs CC:9114 +2 bank=8C ptr16=0
+code CC:9118-CC:911C m16 x16 t1
+copargs CC:911A +2 bank=8C code16=0
+code CC:911E-CC:9121 m16 x16 t1
+copargs CC:911F +2 bank=8C ptr16=0
+code CC:9123-CC:9126 m16 x16 t1
+code CC:91AA-CC:91AE m16 x16 t1
+copargs CC:91AC +2 bank=8C code16=0
+code CC:91B0-CC:91B2 m16 x16 t1
+copargs CC:91B0 +2 bank=8C end
+jumptable CC:91B4-CC:91B6 bank=8C m16 x16
+code CC:91B6-CC:91B8 m16 x16 t1
+copargs CC:91B6 +2 bank=8C
+code CC:91BA-CC:91BC m16 x16 t1
+copargs CC:91BA +2 bank=8C code16=0
+code CC:91BE-CC:91C2 m16 x16 t1
+copargs CC:91C0 +1 bank=8C
+code CC:91C3-CC:91C9 m16 x16 t1
+copargs CC:91C7 +2 bank=8C end
+jumptable CC:91CB-CC:91CD bank=8C m16 x16
+code CC:91CD-CC:91CF m16 x16 t1
+copargs CC:91CD +4 bank=8C code16=2
+code CC:91D3-CC:91D5 m16 x16 t1
+copargs CC:91D3 +6 bank=8C code16=4
+code CC:91DB-CC:91DD m16 x16 t1
+copargs CC:91DB +4 bank=8C code16=2
+code CC:91E1-CC:91E3 m16 x16 t1
+copargs CC:91E1 +2 bank=8C ptr16=0
+code CC:91E5-CC:91E9 m16 x16 t1
+copargs CC:91E7 +2 bank=8C
+code CC:91EB-CC:91ED m16 x16 t1
+copargs CC:91EB +3 bank=8C ptr16=1 end
+jumptable CC:91F1-CC:91F7 bank=8C m16 x16
+code CC:91F7-CC:91F9 m16 x16 t1
+copargs CC:91F7 +2 bank=8C ptr16=0
+code CC:91FB-CC:9200 m16 x16 t1
+copargs CC:91FE +2 bank=8C ptr16=0
+code CC:9202-CC:9207 m16 x16 t1
+copargs CC:9205 +2 bank=8C ptr16=0
+code CC:9209-CC:920E m16 x16 t1
+copargs CC:920C +2 bank=8C ptr16=0
+code CC:9210-CC:9215 m16 x16 t1
+copargs CC:9213 +2 bank=8C ptr16=0
+code CC:9217-CC:921C m16 x16 t1
+copargs CC:921A +2 bank=8C ptr16=0
+code CC:921E-CC:9221 m16 x16 t1
+code CC:948F-CC:9493 m16 x16 t1
+copargs CC:9491 +2 bank=8C code16=0
+code CC:9495-CC:9497 m16 x16 t1
+copargs CC:9495 +2 bank=8C code16=0
+code CC:9499-CC:949D m16 x16 t1
+copargs CC:949B +1 bank=8C
+code CC:949E-CC:94A4 m16 x16 t1
+copargs CC:94A2 +2 bank=8C ptr16=0
+code CC:94A6-CC:94AA m16 x16 t1
+copargs CC:94A8 +2 bank=8C code16=0
+code CC:94AC-CC:94AF m16 x16 t1
+copargs CC:94AD +2 bank=8C ptr16=0
+code CC:94B1-CC:94B5 m16 x16 t1
+copargs CC:94B3 +2 bank=8C code16=0
+code CC:94B7-CC:94BA m16 x16 t1
+copargs CC:94B8 +2 bank=8C ptr16=0
+code CC:94BC-CC:94C0 m16 x16 t1
+copargs CC:94BE +2 bank=8C code16=0
+code CC:94C2-CC:94C3 m16 x16 t1
+code CC:960B-CC:960D m16 x16 t1
+copargs CC:960B +4 bank=8C
+code CC:9611-CC:9615 m16 x16 t1
+copargs CC:9613 +2 bank=8C code16=0
+code CC:9617-CC:9619 m16 x16 t1
+copargs CC:9617 +2 bank=8C code16=0
+code CC:961B-CC:961F m16 x16 t1
+copargs CC:961D +1 bank=8C
+code CC:9620-CC:9626 m16 x16 t1
+copargs CC:9624 +4 bank=8C code16=2
+code CC:962A-CC:962C m16 x16 t1
+copargs CC:962A +2 bank=8C ptr16=0
+code CC:962E-CC:9632 m16 x16 t1
+copargs CC:9630 +2 bank=8C
+code CC:9634-CC:9636 m16 x16 t1
+copargs CC:9634 +2 bank=8C code16=0
+code CC:9638-CC:963B m16 x16 t1
+copargs CC:9639 +2 bank=8C ptr16=0
+code CC:963D-CC:9642 m16 x16 t1
+copargs CC:9640 +2 bank=8C ptr16=0
+code CC:9644-CC:9647 m16 x16 t1
+code CC:97A2-CC:97B2 m16 x16 t1
+copargs CC:97B0 +1 bank=8C
+code CC:97B3-CC:97B5 m16 x16 t1
+copargs CC:97B3 +4 bank=8C code16=2
+code CC:97B9-CC:97C0 m16 x16 t1
+code CC:97C5-CC:97C7 m16 x16 t1
+copargs CC:97C5 +4 bank=8C
+code CC:97CB-CC:97CD m16 x16 t1
+copargs CC:97CB +6 bank=8C code16=4
+code CC:97D3-CC:97D7 m16 x16 t1
+copargs CC:97D5 +2 bank=8C code16=0
+code CC:97D9-CC:97DE m16 x16 t1
+copargs CC:97DC +2 bank=8C
+code CC:97E0-CC:97E2 m16 x16 t1
+copargs CC:97E0 +2 bank=8C
+code CC:97E4-CC:97E6 m16 x16 t1
+copargs CC:97E4 +2 bank=8C ptr16=0
+code CC:97E8-CC:97EC m16 x16 t1
+copargs CC:97EA +2 bank=8C
+code CC:97EE-CC:97F0 m16 x16 t1
+copargs CC:97EE +1 bank=8C
+code CC:97F1-CC:97F3 m16 x16 t1
+copargs CC:97F1 +2 bank=8C
+code CC:97F5-CC:97F7 m16 x16 t1
+copargs CC:97F5 +2 bank=8C
+code CC:97F9-CC:97FB m16 x16 t1
+copargs CC:97F9 +2 bank=8C
+code CC:97FD-CC:97FF m16 x16 t1
+copargs CC:97FD +3 bank=8C code24=0
+code CC:9802-CC:9803 m16 x16 t1
+code CC:9840-CC:9842 m16 x16 t1
+copargs CC:9840 +2 bank=8C
+code CC:9844-CC:9846 m16 x16 t1
+copargs CC:9844 +1 bank=8C
+code CC:9847-CC:9849 m16 x16 t1
+copargs CC:9847 +2 bank=8C ptr16=0
+code CC:984B-CC:984F m16 x16 t1
+copargs CC:984D +1 bank=8C
+code CC:9850-CC:9852 m16 x16 t1
+copargs CC:9850 +2 bank=8C
+code CC:9854-CC:9856 m16 x16 t1
+copargs CC:9854 +2 bank=8C
+code CC:9858-CC:985A m16 x16 t1
+copargs CC:9858 +3 bank=8C code24=0
+code CC:985D-CC:985F m16 x16 t1
+copargs CC:985D +5 bank=8C
+code CC:9864-CC:9866 m16 x16 t1
+copargs CC:9864 +2 bank=8C
+code CC:9868-CC:986A m16 x16 t1
+copargs CC:9868 +2 bank=8C
+code CC:986C-CC:986E m16 x16 t1
+copargs CC:986C +2 bank=8C
+code CC:9870-CC:9872 m16 x16 t1
+copargs CC:9870 +2 bank=8C
+code CC:9874-CC:9876 m16 x16 t1
+copargs CC:9874 +2 bank=8C
+code CC:9878-CC:987A m16 x16 t1
+copargs CC:9878 +8 bank=8C
+code CC:9882-CC:9887 m16 x16 t1
+copargs CC:9885 +4 bank=8C code16=2
+code CC:988B-CC:988D m16 x16 t1
+copargs CC:988B +4 bank=8C code16=2
+code CC:9891-CC:9893 m16 x16 t1
+copargs CC:9891 +4 bank=8C code16=2
+code CC:9897-CC:9899 m16 x16 t1
+copargs CC:9897 +3 bank=8C code16=1
+code CC:989C-CC:989E m16 x16 t1
+copargs CC:989C +2 bank=8C ptr16=0
+code CC:98A0-CC:98A5 m16 x16 t1
+copargs CC:98A3 +2 bank=8C ptr16=0
+code CC:98A7-CC:98AC m16 x16 t1
+copargs CC:98AA +2 bank=8C ptr16=0
+code CC:98AE-CC:98B2 m16 x16 t1
+copargs CC:98B0 +2 bank=8C
+code CC:98B4-CC:98B6 m16 x16 t1
+copargs CC:98B4 +2 bank=8C code16=0
+code CC:98B8-CC:98BA m16 x16 t1
+copargs CC:98B8 +3 bank=8C code24=0
+code CC:98BD-CC:98C0 m16 x16 t1
+copargs CC:98BE +2 bank=8C ptr16=0
+code CC:98C2-CC:98C7 m16 x16 t1
+copargs CC:98C5 +2 bank=8C ptr16=0
+code CC:98C9-CC:98CD m16 x16 t1
+copargs CC:98CB +3 bank=8C ptr16=1 end
+jumptable CC:98D1-CC:98D7 bank=8C m16 x16
+code CC:98D7-CC:98D9 m16 x16 t1
+copargs CC:98D7 +2 bank=8C ptr16=0
+code CC:98DB-CC:98E0 m16 x16 t1
+copargs CC:98DE +2 bank=8C ptr16=0
+code CC:98E2-CC:98E6 m16 x16 t1
+copargs CC:98E4 +2 bank=8C
+code CC:98E8-CC:98EA m16 x16 t1
+copargs CC:98E8 +2 bank=8C code16=0
+code CC:98EC-CC:98EE m16 x16 t1
+copargs CC:98EC +3 bank=8C code24=0
+code CC:98F1-CC:98F2 m16 x16 t1
+code CC:9AFD-CC:9AFF m16 x16 t1
+copargs CC:9AFD +4 bank=8C
+code CC:9B03-CC:9B05 m16 x16 t1
+copargs CC:9B03 +2 bank=8C
+code CC:9B07-CC:9B09 m16 x16 t1
+copargs CC:9B07 +2 bank=8C
+code CC:9B0B-CC:9B0D m16 x16 t1
+copargs CC:9B0B +1 bank=8C
+code CC:9B0E-CC:9B12 m16 x16 t1
+copargs CC:9B10 +4 bank=8C code16=2
+code CC:9B16-CC:9B1A m16 x16 t1
+copargs CC:9B18 +3 bank=8C code24=0
+code CC:9B1D-CC:9B1F m16 x16 t1
+copargs CC:9B1D +2 bank=8C
+code CC:9B21-CC:9B23 m16 x16 t1
+code CC:9B28-CC:9B2A m16 x16 t1
+copargs CC:9B28 +4 bank=8C
+code CC:9B2E-CC:9B32 m16 x16 t1
+copargs CC:9B30 +2 bank=8C code16=0
+code CC:9B34-CC:9B36 m16 x16 t1
+copargs CC:9B34 +2 bank=8C
+code CC:9B38-CC:9B3A m16 x16 t1
+copargs CC:9B38 +3 bank=8C code16=1
+code CC:9B3D-CC:9B41 m16 x16 t1
+copargs CC:9B3F +1 bank=8C
+code CC:9B42-CC:9B48 m16 x16 t1
+copargs CC:9B46 +9 bank=8C code24=0
+code CC:9B51-CC:9B53 m16 x16 t1
+copargs CC:9B51 +2 bank=8C
+code CC:9B55-CC:9B59 m16 x16 t1
+copargs CC:9B57 +2 bank=8C
+code CC:9B5B-CC:9B63 m16 x16 t1
+copargs CC:9B61 +2 bank=8C
+code CC:9B65-CC:9B69 m16 x16 t1
+copargs CC:9B67 +2 bank=8C
+code CC:9B6B-CC:9B70 m16 x16 t1
+copargs CC:9B6E +1 bank=8C
+code CC:9B71-CC:9B75 m16 x16 t1
+copargs CC:9B73 +2 bank=8C
+code CC:9B77-CC:9B79 m16 x16 t1
+copargs CC:9B77 +2 bank=8C
+code CC:9B7B-CC:9B80 m16 x16 t1
+copargs CC:9B7E +4 bank=8C code16=2
+code CC:9B84-CC:9B86 m16 x16 t1
+copargs CC:9B84 +2 bank=8C ptr16=0
+code CC:9B88-CC:9B8C m16 x16 t1
+copargs CC:9B8A +3 bank=8C ptr16=1 end
+code CC:9B90-CC:9B92 m16 x16 t1
+copargs CC:9B90 +2 bank=8C ptr16=0
+code CC:9B94-CC:9B98 m16 x16 t1
+copargs CC:9B96 +3 bank=8C ptr16=1 end
+jumptable CC:9B9C-CC:9BA2 bank=8C m16 x16
+code CC:9BA2-CC:9BA4 m16 x16 t1
+copargs CC:9BA2 +2 bank=8C ptr16=0
+code CC:9BA6-CC:9BAA m16 x16 t1
+copargs CC:9BA8 +2 bank=8C
+code CC:9BAC-CC:9BAE m16 x16 t1
+copargs CC:9BAC +2 bank=8C code16=0
+code CC:9BB0-CC:9BB2 m16 x16 t1
+copargs CC:9BB0 +2 bank=8C
+code CC:9BB4-CC:9BB6 m16 x16 t1
+copargs CC:9BB4 +3 bank=8C code24=0
+code CC:9BB9-CC:9BBC m16 x16 t1
+copargs CC:9BBA +2 bank=8C ptr16=0
+code CC:9BBE-CC:9BC2 m16 x16 t1
+copargs CC:9BC0 +2 bank=8C
+code CC:9BC4-CC:9BC5 m16 x16 t1
+code CC:9FE2-CC:9FE4 m16 x16 t1
+copargs CC:9FE2 +1 bank=8C
+code CC:9FE5-CC:9FE7 m16 x16 t1
+copargs CC:9FE5 +16 bank=8C
+code CC:9FF7-CC:9FFB m16 x16 t1
+code CC:A000-CC:A004 m16 x16 t1
+copargs CC:A002 +2 bank=8C code16=0
+code CC:A006-CC:A008 m16 x16 t1
+copargs CC:A006 +2 bank=8C code16=0
+code CC:A00A-CC:A00E m16 x16 t1
+copargs CC:A00C +1 bank=8C
+code CC:A00F-CC:A015 m16 x16 t1
+copargs CC:A013 +2 bank=8C ptr16=0
+code CC:A017-CC:A01B m16 x16 t1
+copargs CC:A019 +2 bank=8C ptr16=0
+code CC:A01D-CC:A021 m16 x16 t1
+copargs CC:A01F +3 bank=8C ptr16=1 end
+jumptable CC:A025-CC:A02B bank=8C m16 x16
+code CC:A02B-CC:A02D m16 x16 t1
+copargs CC:A02B +2 bank=8C ptr16=0
+code CC:A02F-CC:A034 m16 x16 t1
+copargs CC:A032 +2 bank=8C ptr16=0
+code CC:A036-CC:A039 m16 x16 t1
+code CC:A1BF-CC:A1C3 m16 x16 t1
+copargs CC:A1C1 +2 bank=8C code16=0
+code CC:A1C5-CC:A1C7 m16 x16 t1
+copargs CC:A1C5 +2 bank=8C code16=0
+code CC:A1C9-CC:A1CD m16 x16 t1
+copargs CC:A1CB +1 bank=8C
+code CC:A1CE-CC:A1D4 m16 x16 t1
+copargs CC:A1D2 +4 bank=8C code16=2
+code CC:A1D8-CC:A1DA m16 x16 t1
+copargs CC:A1D8 +2 bank=8C ptr16=0
+code CC:A1DC-CC:A1E1 m16 x16 t1
+copargs CC:A1DF +2 bank=8C ptr16=0
+code CC:A1E3-CC:A1E6 m16 x16 t1
+code CC:A2AF-CC:A2B1 m16 x16 t1
+copargs CC:A2AF +6 bank=8C code16=4
+code CC:A2B7-CC:A2BB m16 x16 t1
+copargs CC:A2B9 +2 bank=8C code16=0
+code CC:A2BD-CC:A2BF m16 x16 t1
+copargs CC:A2BD +2 bank=8C code16=0
+code CC:A2C1-CC:A2C5 m16 x16 t1
+copargs CC:A2C3 +1 bank=8C
+code CC:A2C6-CC:A2CC m16 x16 t1
+copargs CC:A2CA +2 bank=8C
+code CC:A2CE-CC:A2D2 m16 x16 t1
+copargs CC:A2D0 +2 bank=8C
+code CC:A2D4-CC:A2D8 m16 x16 t1
+copargs CC:A2D6 +2 bank=8C ptr16=0
+code CC:A2DA-CC:A2DE m16 x16 t1
+copargs CC:A2DC +8 bank=8C
+code CC:A2E6-CC:A2EB m16 x16 t1
+copargs CC:A2E9 +2 bank=8C
+code CC:A2ED-CC:A2EF m16 x16 t1
+copargs CC:A2ED +2 bank=8C
+code CC:A2F1-CC:A2F3 m16 x16 t1
+copargs CC:A2F1 +1 bank=8C
+code CC:A2F4-CC:A2F8 m16 x16 t1
+copargs CC:A2F6 +2 bank=8C
+code CC:A2FA-CC:A2FC m16 x16 t1
+copargs CC:A2FA +2 bank=8C ptr16=0
+code CC:A2FE-CC:A302 m16 x16 t1
+copargs CC:A300 +3 bank=8C ptr16=1 end
+code CC:A307-CC:A309 m16 x16 t1
+copargs CC:A307 +4 bank=8C
+code CC:A30D-CC:A30F m16 x16 t1
+copargs CC:A30D +2 bank=8C
+code CC:A311-CC:A319 m16 x16 t1
+copargs CC:A317 +3 bank=8C
+code CC:A31C-CC:A320 m16 x16 t1
+copargs CC:A31E +2 bank=8C
+code CC:A322-CC:A324 m16 x16 t1
+copargs CC:A322 +2 bank=8C
+code CC:A326-CC:A328 m16 x16 t1
+copargs CC:A326 +2 bank=8C
+code CC:A32A-CC:A32C m16 x16 t1
+copargs CC:A32A +3 bank=8C code24=0
+code CC:A32F-CC:A332 m16 x16 t1
+copargs CC:A330 +4 bank=8C code16=2
+code CC:A336-CC:A338 m16 x16 t1
+copargs CC:A336 +4 bank=8C code16=2
+code CC:A33C-CC:A33E m16 x16 t1
+copargs CC:A33C +4 bank=8C code16=2
+code CC:A342-CC:A344 m16 x16 t1
+copargs CC:A342 +4 bank=8C code16=2
+code CC:A348-CC:A34A m16 x16 t1
+copargs CC:A348 +2 bank=8C ptr16=0
+code CC:A34C-CC:A350 m16 x16 t1
+copargs CC:A34E +2 bank=8C
+code CC:A352-CC:A355 m16 x16 t1
+copargs CC:A353 +2 bank=8C ptr16=0
+code CC:A357-CC:A35B m16 x16 t1
+copargs CC:A359 +3 bank=8C ptr16=1 end
+code CC:A35F-CC:A361 m16 x16 t1
+copargs CC:A35F +2 bank=8C ptr16=0
+code CC:A363-CC:A367 m16 x16 t1
+copargs CC:A365 +3 bank=8C ptr16=1 end
+jumptable CC:A36B-CC:A371 bank=8C m16 x16
+code CC:A371-CC:A373 m16 x16 t1
+copargs CC:A371 +2 bank=8C ptr16=0
+code CC:A375-CC:A37A m16 x16 t1
+copargs CC:A378 +2 bank=8C ptr16=0
+code CC:A37C-CC:A380 m16 x16 t1
+copargs CC:A37E +3 bank=8C ptr16=1 end
+jumptable CC:A384-CC:A38A bank=8C m16 x16
+code CC:A38A-CC:A38C m16 x16 t1
+copargs CC:A38A +2 bank=8C ptr16=0
+code CC:A38E-CC:A392 m16 x16 t1
+copargs CC:A390 +2 bank=8C code16=0
+code CC:A394-CC:A396 m16 x16 t1
+copargs CC:A394 +2 bank=8C
+code CC:A398-CC:A39A m16 x16 t1
+copargs CC:A398 +3 bank=8C code24=0
+code CC:A39D-CC:A3A0 m16 x16 t1
+copargs CC:A39E +2 bank=8C ptr16=0
+code CC:A3A2-CC:A3A5 m16 x16 t1
+jumptable CC:A3A5-CC:A3AB bank=8C m16 x16
+code CC:A3AB-CC:A3AD m16 x16 t1
+copargs CC:A3AB +3 bank=8C code16=1
+code CC:A3B0-CC:A3B2 m16 x16 t1
+copargs CC:A3B0 +2 bank=8C code16=0
+code CC:A3B4-CC:A3BC m16 x16 t1
+copargs CC:A3BA +2 bank=8C ptr16=0
+code CC:A3BE-CC:A3C2 m16 x16 t1
+copargs CC:A3C0 +2 bank=8C
+code CC:A3C4-CC:A3C6 m16 x16 t1
+copargs CC:A3C4 +3 bank=8C code24=0
+code CC:A3C9-CC:A3CC m16 x16 t1
+copargs CC:A3CA +2 bank=8C ptr16=0
+code CC:A3CE-CC:A3D2 m16 x16 t1
+copargs CC:A3D0 +2 bank=8C code16=0
+code CC:A3D4-CC:A3D6 m16 x16 t1
+copargs CC:A3D4 +2 bank=8C
+code CC:A3D8-CC:A3DA m16 x16 t1
+copargs CC:A3D8 +3 bank=8C code24=0
+code CC:A3DD-CC:A3E0 m16 x16 t1
+copargs CC:A3DE +2 bank=8C ptr16=0
+code CC:A3E2-CC:A3E7 m16 x16 t1
+copargs CC:A3E5 +2 bank=8C ptr16=0
+code CC:A3E9-CC:A3EE m16 x16 t1
+copargs CC:A3EC +2 bank=8C ptr16=0
+code CC:A3F0-CC:A3F4 m16 x16 t1
+copargs CC:A3F2 +2 bank=8C code16=0
+code CC:A3F6-CC:A3F8 m16 x16 t1
+copargs CC:A3F6 +2 bank=8C
+code CC:A3FA-CC:A3FC m16 x16 t1
+copargs CC:A3FA +3 bank=8C code24=0
+code CC:A3FF-CC:A400 m16 x16 t1
+code CC:A8E6-CC:A8E8 m16 x16 t1
+copargs CC:A8E6 +2 bank=8C
+code CC:A8EA-CC:A8F8 m16 x16 t1
+copargs CC:A8F6 +2 bank=8C
+code CC:A8FA-CC:A8FC m16 x16 t1
+copargs CC:A8FA +2 bank=8C ptr16=0
+code CC:A8FE-CC:A902 m16 x16 t1
+copargs CC:A900 +2 bank=8C
+code CC:A904-CC:A906 m16 x16 t1
+copargs CC:A904 +2 bank=8C ptr16=0
+code CC:A908-CC:A90C m16 x16 t1
+copargs CC:A90A +2 bank=8C
+code CC:A90E-CC:A910 m16 x16 t1
+copargs CC:A90E +2 bank=8C ptr16=0
+code CC:A912-CC:A916 m16 x16 t1
+copargs CC:A914 +2 bank=8C
+code CC:A918-CC:A91A m16 x16 t1
+copargs CC:A918 +2 bank=8C ptr16=0
+code CC:A91C-CC:A920 m16 x16 t1
+copargs CC:A91E +2 bank=8C
+code CC:A922-CC:A924 m16 x16 t1
+copargs CC:A922 +2 bank=8C ptr16=0
+code CC:A926-CC:A92A m16 x16 t1
+copargs CC:A928 +2 bank=8C
+code CC:A92C-CC:A92E m16 x16 t1
+copargs CC:A92C +8 bank=8C
+code CC:A936-CC:A939 m16 x16 t1
+code CC:AA35-CC:AA37 m16 x16 t1
+copargs CC:AA35 +1 bank=8C
+code CC:AA38-CC:AA3C m16 x16 t1
+copargs CC:AA3A +2 bank=8C
+code CC:AA3E-CC:AA42 m16 x16 t1
+copargs CC:AA40 +1 bank=8C
+code CC:AA43-CC:AA47 m16 x16 t1
+copargs CC:AA45 +2 bank=8C
+code CC:AA49-CC:AA4B m16 x16 t1
+copargs CC:AA49 +1 bank=8C
+code CC:AA4C-CC:AA50 m16 x16 t1
+copargs CC:AA4E +2 bank=8C
+code CC:AA52-CC:AA54 m16 x16 t1
+copargs CC:AA52 +2 bank=8C
+code CC:AA56-CC:AA58 m16 x16 t1
+copargs CC:AA56 +1 bank=8C
+code CC:AA59-CC:AA5E m16 x16 t1
+code CC:AA63-CC:AA65 m16 x16 t1
+copargs CC:AA63 +1 bank=8C
+code CC:AA66-CC:AA6A m16 x16 t1
+copargs CC:AA68 +2 bank=8C
+code CC:AA6C-CC:AA6E m16 x16 t1
+copargs CC:AA6C +3 bank=8C
+code CC:AA71-CC:AA79 m16 x16 t1
+copargs CC:AA77 +3 bank=8C
+code CC:AA7C-CC:AA84 m16 x16 t1
+copargs CC:AA82 +1 bank=8C
+code CC:AA85-CC:AA89 m16 x16 t1
+copargs CC:AA87 +2 bank=8C
+code CC:AA8B-CC:AA8F m16 x16 t1
+copargs CC:AA8D +1 bank=8C
+code CC:AA90-CC:AA94 m16 x16 t1
+copargs CC:AA92 +2 bank=8C
+code CC:AA96-CC:AA9A m16 x16 t1
+copargs CC:AA98 +1 bank=8C
+code CC:AA9B-CC:AA9F m16 x16 t1
+copargs CC:AA9D +2 bank=8C
+code CC:AAA1-CC:AAA3 m16 x16 t1
+copargs CC:AAA1 +3 bank=8C
+code CC:AAA6-CC:AAAE m16 x16 t1
+copargs CC:AAAC +3 bank=8C
+code CC:AAB1-CC:AAB9 m16 x16 t1
+copargs CC:AAB7 +2 bank=8C
+code CC:AABB-CC:AAC8 m16 x16 t1
+copargs CC:AAC6 +2 bank=8C
+code CC:AACA-CC:AACD m16 x16 t1
+code CC:AAD2-CC:AAD6 m16 x16 t1
+copargs CC:AAD4 +2 bank=8C code16=0
+code CC:AAD8-CC:AADA m16 x16 t1
+copargs CC:AAD8 +2 bank=8C code16=0
+code CC:AADC-CC:AAE0 m16 x16 t1
+copargs CC:AADE +1 bank=8C
+code CC:AAE1-CC:AAE7 m16 x16 t1
+copargs CC:AAE5 +2 bank=8C ptr16=0
+code CC:AAE9-CC:AAED m16 x16 t1
+copargs CC:AAEB +3 bank=8C ptr16=1 end
+jumptable CC:AAF1-CC:AAF7 bank=8C m16 x16
+code CC:AAF7-CC:AAF9 m16 x16 t1
+copargs CC:AAF7 +2 bank=8C ptr16=0
+code CC:AAFB-CC:AB00 m16 x16 t1
+copargs CC:AAFE +2 bank=8C ptr16=0
+code CC:AB02-CC:AB05 m16 x16 t1
+code CC:AC30-CC:AC34 m16 x16 t1
+copargs CC:AC32 +2 bank=8C code16=0
+code CC:AC36-CC:AC38 m16 x16 t1
+copargs CC:AC36 +2 bank=8C code16=0
+code CC:AC3A-CC:AC3E m16 x16 t1
+copargs CC:AC3C +1 bank=8C
+code CC:AC3F-CC:AC45 m16 x16 t1
+copargs CC:AC43 +2 bank=8C ptr16=0
+code CC:AC47-CC:AC4A m16 x16 t1
+code CC:AC90-CC:AC94 m16 x16 t1
+copargs CC:AC92 +2 bank=8C code16=0
+code CC:AC96-CC:AC98 m16 x16 t1
+copargs CC:AC96 +2 bank=8C code16=0
+code CC:AC9A-CC:AC9E m16 x16 t1
+copargs CC:AC9C +1 bank=8C
+code CC:AC9F-CC:ACA5 m16 x16 t1
+copargs CC:ACA3 +4 bank=8C code16=2
+code CC:ACA9-CC:ACAB m16 x16 t1
+copargs CC:ACA9 +3 bank=8C code16=1
+code CC:ACAE-CC:ACB0 m16 x16 t1
+copargs CC:ACAE +4 bank=8C code16=2
+code CC:ACB4-CC:ACB6 m16 x16 t1
+copargs CC:ACB4 +4 bank=8C code16=2
+code CC:ACBA-CC:ACBC m16 x16 t1
+copargs CC:ACBA +2 bank=8C ptr16=0
+code CC:ACBE-CC:ACC3 m16 x16 t1
+copargs CC:ACC1 +2 bank=8C ptr16=0
+code CC:ACC5-CC:ACC9 m16 x16 t1
+copargs CC:ACC7 +2 bank=8C
+code CC:ACCB-CC:ACCE m16 x16 t1
+copargs CC:ACCC +2 bank=8C ptr16=0
+code CC:ACD0-CC:ACD4 m16 x16 t1
+copargs CC:ACD2 +2 bank=8C
+code CC:ACD6-CC:ACD9 m16 x16 t1
+copargs CC:ACD7 +2 bank=8C ptr16=0
+code CC:ACDB-CC:ACDF m16 x16 t1
+copargs CC:ACDD +2 bank=8C
+code CC:ACE1-CC:ACE4 m16 x16 t1
+copargs CC:ACE2 +2 bank=8C ptr16=0
+code CC:ACE6-CC:ACE9 m16 x16 t1
+code CC:AF64-CC:AF68 m16 x16 t1
+copargs CC:AF66 +2 bank=8C code16=0
+code CC:AF6A-CC:AF6C m16 x16 t1
+copargs CC:AF6A +2 bank=8C code16=0
+code CC:AF6E-CC:AF72 m16 x16 t1
+copargs CC:AF70 +1 bank=8C
+code CC:AF73-CC:AF79 m16 x16 t1
+copargs CC:AF77 +4 bank=8C code16=2
+code CC:AF7D-CC:AF7F m16 x16 t1
+copargs CC:AF7D +4 bank=8C code16=2
+code CC:AF83-CC:AF85 m16 x16 t1
+copargs CC:AF83 +2 bank=8C ptr16=0
+code CC:AF87-CC:AF8C m16 x16 t1
+copargs CC:AF8A +2 bank=8C ptr16=0
+code CC:AF8E-CC:AF93 m16 x16 t1
+copargs CC:AF91 +2 bank=8C ptr16=0
+code CC:AF95-CC:AF98 m16 x16 t1
+code CC:B167-CC:B16B m16 x16 t1
+copargs CC:B169 +4 bank=8C code16=2
+code CC:B16F-CC:B171 m16 x16 t1
+copargs CC:B16F +2 bank=8C code16=0
+code CC:B173-CC:B175 m16 x16 t1
+copargs CC:B173 +2 bank=8C code16=0
+code CC:B177-CC:B17B m16 x16 t1
+copargs CC:B179 +1 bank=8C
+code CC:B17C-CC:B182 m16 x16 t1
+copargs CC:B180 +2 bank=8C code16=0
+code CC:B184-CC:B186 m16 x16 t1
+copargs CC:B184 +2 bank=8C code16=0
+code CC:B188-CC:B18C m16 x16 t1
+copargs CC:B18A +1 bank=8C
+code CC:B18D-CC:B193 m16 x16 t1
+copargs CC:B191 +4 bank=8C code16=2
+code CC:B197-CC:B199 m16 x16 t1
+copargs CC:B197 +6 bank=8C code16=4
+code CC:B19F-CC:B1A1 m16 x16 t1
+copargs CC:B19F +2 bank=8C ptr16=0
+code CC:B1A3-CC:B1A7 m16 x16 t1
+copargs CC:B1A5 +2 bank=8C
+code CC:B1A9-CC:B1AC m16 x16 t1
+copargs CC:B1AA +2 bank=8C ptr16=0
+code CC:B1AE-CC:B1B2 m16 x16 t1
+copargs CC:B1B0 +2 bank=8C
+code CC:B1B4-CC:B1B7 m16 x16 t1
+copargs CC:B1B5 +2 bank=8C ptr16=0
+code CC:B1B9-CC:B1BE m16 x16 t1
+copargs CC:B1BC +4 bank=8C code16=2
+code CC:B1C2-CC:B1C4 m16 x16 t1
+copargs CC:B1C2 +2 bank=8C ptr16=0
+code CC:B1C6-CC:B1CA m16 x16 t1
+copargs CC:B1C8 +2 bank=8C
+code CC:B1CC-CC:B1CF m16 x16 t1
+copargs CC:B1CD +2 bank=8C ptr16=0
+code CC:B1D1-CC:B1D4 m16 x16 t1
+code CC:B418-CC:B41A m16 x16 t1
+copargs CC:B418 +2 bank=8C
+code CC:B41C-CC:B420 m16 x16 t1
+copargs CC:B41E +2 bank=8C code16=0
+code CC:B422-CC:B426 m16 x16 t1
+copargs CC:B424 +2 bank=8C
+code CC:B428-CC:B429 m16 x16 t1
+code CC:B42E-CC:B432 m16 x16 t1
+copargs CC:B430 +2 bank=8C code16=0
+code CC:B434-CC:B436 m16 x16 t1
+copargs CC:B434 +2 bank=8C code16=0
+code CC:B438-CC:B43C m16 x16 t1
+copargs CC:B43A +1 bank=8C
+code CC:B43D-CC:B443 m16 x16 t1
+copargs CC:B441 +2 bank=8C ptr16=0
+code CC:B445-CC:B448 m16 x16 t1
+code CC:B46B-CC:B46E m16 x16 t1
+code CC:B473-CC:B475 m16 x16 t1
+copargs CC:B473 +2 bank=8C
+code CC:B477-CC:B479 m16 x16 t1
+copargs CC:B477 +3 bank=8C
+code CC:B47C-CC:B484 m16 x16 t1
+copargs CC:B482 +1 bank=8C
+code CC:B485-CC:B48A m16 x16 t1
+code CC:B48F-CC:B491 m16 x16 t1
+copargs CC:B48F +2 bank=8C
+code CC:B493-CC:B4A1 m16 x16 t1
+copargs CC:B49F +10 bank=8C
+code CC:B4AB-CC:B4AE m16 x16 t1
+code CC:B4B3-CC:B4B5 m16 x16 t1
+copargs CC:B4B3 +2 bank=8C
+code CC:B4B7-CC:B4B9 m16 x16 t1
+copargs CC:B4B7 +3 bank=8C
+code CC:B4BC-CC:B4C4 m16 x16 t1
+copargs CC:B4C2 +2 bank=8C
+code CC:B4C6-CC:B4CA m16 x16 t1
+copargs CC:B4C8 +2 bank=8C ptr16=0
+code CC:B4CC-CC:B4D0 m16 x16 t1
+copargs CC:B4CE +2 bank=8C
+code CC:B4D2-CC:B4D4 m16 x16 t1
+copargs CC:B4D2 +2 bank=8C
+code CC:B4D6-CC:B4D8 m16 x16 t1
+copargs CC:B4D6 +2 bank=8C ptr16=0
+code CC:B4DA-CC:B4DE m16 x16 t1
+copargs CC:B4DC +2 bank=8C
+code CC:B4E0-CC:B4E2 m16 x16 t1
+copargs CC:B4E0 +2 bank=8C
+code CC:B4E4-CC:B4E8 m16 x16 t1
+copargs CC:B4E6 +2 bank=8C ptr16=0
+code CC:B4EA-CC:B4EE m16 x16 t1
+copargs CC:B4EC +2 bank=8C
+code CC:B4F0-CC:B4F4 m16 x16 t1
+copargs CC:B4F2 +2 bank=8C ptr16=0
+code CC:B4F6-CC:B4FA m16 x16 t1
+copargs CC:B4F8 +2 bank=8C
+code CC:B4FC-CC:B4FE m16 x16 t1
+copargs CC:B4FC +3 bank=8C
+code CC:B501-CC:B509 m16 x16 t1
+copargs CC:B507 +2 bank=8C
+code CC:B50B-CC:B50D m16 x16 t1
+copargs CC:B50B +3 bank=8C
+code CC:B510-CC:B518 m16 x16 t1
+copargs CC:B516 +3 bank=8C code24=0
+code CC:B51B-CC:B51D m16 x16 t1
+copargs CC:B51B +3 bank=8C code24=0
+code CC:B520-CC:B522 m16 x16 t1
+copargs CC:B520 +2 bank=8C
+code CC:B524-CC:B532 m16 x16 t1
+copargs CC:B530 +1 bank=8C
+code CC:B533-CC:B535 m16 x16 t1
+copargs CC:B533 +1 bank=8C
+code CC:B536-CC:B53A m16 x16 t1
+copargs CC:B538 +2 bank=8C
+code CC:B53C-CC:B53E m16 x16 t1
+copargs CC:B53C +2 bank=8C ptr16=0
+code CC:B540-CC:B544 m16 x16 t1
+copargs CC:B542 +3 bank=8C ptr16=1 end
+jumptable CC:B549-CC:B54F bank=8C m16 x16
+code CC:B54F-CC:B551 m16 x16 t1
+copargs CC:B54F +2 bank=8C ptr16=0
+code CC:B553-CC:B557 m16 x16 t1
+copargs CC:B555 +2 bank=8C
+code CC:B559-CC:B55B m16 x16 t1
+copargs CC:B559 +3 bank=8C code24=0
+code CC:B55E-CC:B561 m16 x16 t1
+copargs CC:B55F +2 bank=8C ptr16=0
+code CC:B563-CC:B567 m16 x16 t1
+copargs CC:B565 +3 bank=8C code24=0
+code CC:B56A-CC:B56D m16 x16 t1
+copargs CC:B56B +2 bank=8C
+code CC:B56F-CC:B571 m16 x16 t1
+copargs CC:B56F +8 bank=8C
+code CC:B579-CC:B57C m16 x16 t1
+code CC:B8F9-CC:B8FB m16 x16 t1
+copargs CC:B8F9 +2 bank=8C
+code CC:B8FD-CC:B8FF m16 x16 t1
+copargs CC:B8FD +3 bank=8C
+code CC:B902-CC:B90A m16 x16 t1
+copargs CC:B908 +1 bank=8C
+code CC:B90B-CC:B90F m16 x16 t1
+copargs CC:B90D +2 bank=8C ptr16=0
+code CC:B911-CC:B915 m16 x16 t1
+copargs CC:B913 +2 bank=8C
+code CC:B917-CC:B919 m16 x16 t1
+copargs CC:B917 +2 bank=8C
+code CC:B91B-CC:B91D m16 x16 t1
+copargs CC:B91B +2 bank=8C ptr16=0
+code CC:B91F-CC:B923 m16 x16 t1
+copargs CC:B921 +2 bank=8C
+code CC:B925-CC:B927 m16 x16 t1
+copargs CC:B925 +2 bank=8C
+code CC:B929-CC:B92B m16 x16 t1
+copargs CC:B929 +2 bank=8C ptr16=0
+code CC:B92D-CC:B931 m16 x16 t1
+copargs CC:B92F +2 bank=8C
+code CC:B933-CC:B935 m16 x16 t1
+copargs CC:B933 +2 bank=8C
+code CC:B937-CC:B939 m16 x16 t1
+copargs CC:B937 +2 bank=8C
+code CC:B93B-CC:B93F m16 x16 t1
+copargs CC:B93D +2 bank=8C
+code CC:B941-CC:B945 m16 x16 t1
+copargs CC:B943 +3 bank=8C
+code CC:B948-CC:B950 m16 x16 t1
+copargs CC:B94E +3 bank=8C
+code CC:B953-CC:B95B m16 x16 t1
+copargs CC:B959 +8 bank=8C
+code CC:B963-CC:B966 m16 x16 t1
+code CC:BB8C-CC:BB8E m16 x16 t1
+copargs CC:BB8C +2 bank=8C
+code CC:BB90-CC:BB92 m16 x16 t1
+copargs CC:BB90 +3 bank=8C
+code CC:BB95-CC:BB9D m16 x16 t1
+copargs CC:BB9B +3 bank=8C
+code CC:BBA0-CC:BBA8 m16 x16 t1
+copargs CC:BBA6 +1 bank=8C
+code CC:BBA9-CC:BBAD m16 x16 t1
+copargs CC:BBAB +2 bank=8C
+code CC:BBAF-CC:BBB1 m16 x16 t1
+copargs CC:BBAF +3 bank=8C
+code CC:BBB4-CC:BBBD m16 x16 t1
+code CC:BBC2-CC:BBC6 m16 x16 t1
+copargs CC:BBC4 +1 bank=8C
+code CC:BBC7-CC:BBCB m16 x16 t1
+copargs CC:BBC9 +2 bank=8C
+code CC:BBCD-CC:BBCF m16 x16 t1
+copargs CC:BBCD +3 bank=8C
+code CC:BBD2-CC:BBDA m16 x16 t1
+copargs CC:BBD8 +3 bank=8C
+code CC:BBDD-CC:BBE5 m16 x16 t1
+copargs CC:BBE3 +3 bank=8C
+code CC:BBE8-CC:BBF1 m16 x16 t1

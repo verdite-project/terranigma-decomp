@@ -1,0 +1,14 @@
+# <range> <type>
+# parameters of COP
+CC:BC51 +1 bytes cols=1
+CC:BC5A +4 bytes cols=4
+CC:BC66 +2 bytes cols=2
+CC:BD1A +1 bytes cols=1
+CC:BD23 +1 bytes cols=1
+CC:BD2A +2 words cols=1
+CC:BD30 +2 bytes cols=2
+CC:BDF9 +1 bytes cols=1
+CC:BEB2 +1 bytes cols=1
+CC:BF54 +1 bytes cols=1
+CC:BF5B +2 words cols=1
+CC:C031 +2 words cols=1

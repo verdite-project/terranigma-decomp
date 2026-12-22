@@ -41,7 +41,7 @@ CB:8D1C head The same man on map $356.
 CB:8D8B head The same man on map $36F.
 CB:8DD1 head Header of Freedom_LandladyOfKidsgartScript (docs/actors-spawn.md).
 CB:8DD6 head Woman who waits for the rent of Kidsgart. A choice: Ark is new there (FLAG_TAKEN_FOR_KIDSGART) or not (FLAG_NOT_OF_KIDSGART);
-CB:8DD6 head praises the children when Will's plane has flown (flag $0B5).
+CB:8DD6 head praises the children when Will's plane has flown (FLAG_WILLS_PLANE_READY).
 CB:8E27 head Choice 1.
 CB:8E32 head Other choices.
 CB:8FFD head Header of Freedom_WomanAtStomasScript (docs/actors-spawn.md).
@@ -140,16 +140,16 @@ CB:AB39 head Helper in Bell's old room: waits until the stone that he gives as t
 CB:AB39 head 4 of gameVars2. Not before FLAG_BELL_RECOVERED.
 CB:AB51 head Header of Freedom_BellScript (docs/actors-spawn.md).
 CB:AB56 head Bell, the inventor of the telephone, on three maps. First he asks Ark to look after his girl friend Amanda (FLAG_BELL_ASKED).
-CB:AB56 head After flag $203 (Ark has seen her) a choice: the truth breaks his heart and he goes to the pub (FLAG_BELL_HEARTBROKEN); the lie,
-CB:AB56 head twice, gives 100 gems (FLAG_BELL_DECEIVED). Not at home between FLAG_BELL_HEARTBROKEN and FLAG_BELL_RECOVERED. On map $359 the
-CB:AB56 head telephone (FLAG_PHONE_INVENTED), on map $372 the letter of Nirlake (FLAG_BELL_PAYS_NIRLAKE, 10 for word 6) and his joy when the
-CB:AB56 head town is rebuilt.
+CB:AB56 head After FLAG_AMANDA_SEEN (Ark has seen her) a choice: the truth breaks his heart and he goes to the pub (FLAG_BELL_HEARTBROKEN); the
+CB:AB56 head lie, twice, gives 100 gems (FLAG_BELL_DECEIVED). Not at home between FLAG_BELL_HEARTBROKEN and FLAG_BELL_RECOVERED. On map $359
+CB:AB56 head the telephone (FLAG_PHONE_INVENTED), on map $372 the letter of Nirlake (FLAG_BELL_PAYS_NIRLAKE, 10 for word 6) and his joy when
+CB:AB56 head the town is rebuilt.
 CB:AB6F head Goes on behind the truth: takes his things together and leaves.
 CB:AC35 head What he says.
 CB:AC73 head First question: no.
 CB:AC7A head First question: yes, FLAG_BELL_ASKED.
 CB:AC85 head Talk with FLAG_BELL_ASKED, before Ark has seen Amanda.
-CB:AC8C head Talk with flag $203: the question what Ark has seen.
+CB:AC8C head Talk with FLAG_AMANDA_SEEN: the question what Ark has seen.
 CB:AC9E head Second question: a lie; he doubts.
 CB:ACB0 head A lie again: FLAG_BELL_DECEIVED, 100 gems.
 CB:ACC0 head The truth: FLAG_BELL_HEARTBROKEN.

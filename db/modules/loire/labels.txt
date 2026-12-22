@@ -292,7 +292,7 @@ CA:9F68 routine Loire_AvenuePerson4Talk
 CA:9FDF routine Loire_AvenuePerson3Talk
 CA:A01D routine Loire_AvenuePerson2Talk
 CA:A074 routine Loire_AvenuePerson1Talk
-CA:A081 local afterNeotokio
+CA:A081 local neotokioDead
 CA:A139 data Loire_ManOnBalconyHeader
 CA:A13E routine Loire_ManOnBalconyScript
 CA:A144 local stand

@@ -1,0 +1,18 @@
+# Constants of the module; FLAG_*: story flags.
+FLAG_NIGHTMARE_ENTERED      $0BA StoryFlag   # Ark has been in Fyda's nightmare: set by Yunkou_ArkEntersNightmare; condition in the lists of the maps $00B and $00C
+FLAG_FYDA_COMFORTED         $0BB StoryFlag   # Ark has comforted Fyda there: set by Nightmare_FydaIsComforted
+FLAG_DRAGOON_ASKED          $0C0 StoryFlag   # the travel agent has told that Dragoon Castle is sold: set by Yunkou_TourAgentScript
+FLAG_LON_MET                $0C1 StoryFlag   # Lon has sent Ark away: set by Yunkou_LonTalk
+FLAG_LON_TELLS              $0CE StoryFlag   # Lon begins the story of his brother: set by Yunkou_LonBeginsStory; condition of the memory on map $3CC
+FLAG_LON_HAS_TOLD           $0CF StoryFlag   # that memory is over: set by Yunkou_LonsMemoryScript
+FLAG_GINSENG_GIVEN          $0D0 StoryFlag   # Lon has given the ginseng: set by Yunkou_LonGivesGinseng
+FLAG_GINSENG_KNOWN          $0D1 StoryFlag   # the doctor has named the ginseng and Lon: set by Yunkou_DoctorScript
+FLAG_LON_OFFER_HEARD        $0D2 StoryFlag   # Lon has asked Ark to look after Wong: set by Yunkou_LonEndsStory
+FLAG_SICK_FYDA_SEEN         $0D3 StoryFlag   # Ark has seen the sick Fyda: set by Yunkou_MasterAtSickRoomScript
+FLAG_FYDA_HEALED            $0D4 StoryFlag   # Fyda has woken: set by Yunkou_FydaIsHealed
+FLAG_DOCTOR_ADVISED         $0D5 StoryFlag   # the doctor has told how to use the ginseng: set by Yunkou_DoctorScript
+FLAG_PEREL_MET_AGAIN        $0D6 StoryFlag   # Perel asks in Yunkou, no answer yet: set by Yunkou_PerelIsNotTold
+FLAG_PEREL_JOINS            $0D7 StoryFlag   # Perel goes ahead to Dragoon Castle: set by Yunkou_PerelIsTold
+FLAG_CHIJA_STORY_HEARD      $0EE StoryFlag   # Chija's father has told what they did: set by Yunkou_FatherTalk
+FLAG_CHIJAS_PARENTS_TOLD    $0EF StoryFlag   # the parents know that Chija lives and leave: set by Yunkou_FatherHearsOfChija
+FLAG_CHIJA_STONE_OFFERED    $201 StoryFlag   # the father has offered the blue stone, its cell is free: set by Yunkou_FatherOffersStone

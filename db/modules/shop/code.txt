@@ -80,3 +80,90 @@ copargs C8:D81A +2 bank=88
 code C8:D81E-C8:D820 m16 x16 t1
 copargs C8:D81E +1 bank=88
 code C8:D821-C8:D825 m16 x16 t1
+code D2:E2F3-D2:E2F7 m16 x16 t1
+code D2:E2FC-D2:E326 m16 x16 t1
+copargs D2:E324 +3 bank=92 code24=0
+code D2:E329-D2:E3CF m16 x16 t1
+copargs D2:E3CD +2 bank=92 code16=0
+code D2:E3D1-D2:E3D6 m16 x16 t1
+copargs D2:E3D4 +3 bank=92
+code D2:E3D9-D2:E3F5 m16 x16 t1
+copargs D2:E3F3 +3 bank=92
+code D2:E3F8-D2:E3FC m16 x16 t1
+copargs D2:E3FA +3 bank=92
+code D2:E3FF-D2:E403 m16 x16 t1
+copargs D2:E401 +5 bank=92 code24=0
+code D2:E408-D2:E43F m16 x16 t1
+copargs D2:E43D +3 bank=92
+code D2:E442-D2:E476 m16 x16 t1
+copargs D2:E474 +3 bank=92
+code D2:E479-D2:E488 m16 x16 t1
+copargs D2:E486 +3 bank=92
+code D2:E48B-D2:E49F m16 x16 t1
+copargs D2:E49D +3 bank=92
+code D2:E4A2-D2:E4A6 m16 x16 t1
+copargs D2:E4A4 +3 bank=92 ptr16=1 end
+jumptable D2:E4A9-D2:E4AF bank=92 m16 x16
+code D2:E4AF-D2:E4B1 m16 x16 t1
+copargs D2:E4AF +3 bank=92
+code D2:E4B4-D2:E4B8 m16 x16 t1
+copargs D2:E4B6 +1 bank=92
+code D2:E4B9-D2:E4E0 m16 x16 t1
+copargs D2:E4DE +4 bank=92 code24=1
+code D2:E4E4-D2:E503 m16 x16 t1
+copargs D2:E501 +4 bank=92 code24=1
+code D2:E507-D2:E535 m16 x16 t1
+copargs D2:E533 +3 bank=92
+code D2:E538-D2:E562 m16 x16 t1
+copargs D2:E560 +3 bank=92
+code D2:E565-D2:E572 m16 x16 t1
+copargs D2:E570 +3 bank=92
+code D2:E575-D2:E57E m16 x16 t1
+copargs D2:E57C +3 bank=92
+code D2:E581-D2:E585 m16 x16 t1
+copargs D2:E583 +3 bank=92
+code D2:E588-D2:E592 m16 x16 t1
+copargs D2:E590 +3 bank=92
+code D2:E595-D2:E59B m16 x16 t1
+copargs D2:E599 +3 bank=92
+code D2:E59E-D2:E5A2 m16 x16 t1
+code D2:E5A2-D2:E601 m16 x16 t1
+copargs D2:E5FF +1 bank=92
+code D2:E602-D2:E628 m16 x16 t1
+copargs D2:E626 +1 bank=92
+code D2:E629-D2:E6B9 m16 x16 t1
+copargs D2:E6B7 +1 bank=92
+code D2:E6BA-D2:E802 m16 x16 t1
+code D2:E802-D2:E81B m16 x16 t1
+copargs D2:E819 +5 bank=92 code24=0
+code D2:E820-D2:E837 m16 x16 t1
+copargs D2:E835 +3 bank=92
+code D2:E83A-D2:E86D m16 x16 t1
+copargs D2:E86B +3 bank=92
+code D2:E870-D2:E88A m16 x16 t1
+copargs D2:E888 +5 bank=92 code24=0
+code D2:E88F-D2:E891 m16 x16 t1
+copargs D2:E88F +5 bank=92 code24=0
+code D2:E896-D2:E898 m16 x16 t1
+copargs D2:E896 +5 bank=92 code24=0
+code D2:E89D-D2:E8A8 m16 x16 t1
+copargs D2:E8A6 +1 bank=92
+code D2:E8A9-D2:E8AD m16 x16 t1
+copargs D2:E8AB +1 bank=92
+code D2:E8AE-D2:E8B0 m16 x16 t1
+copargs D2:E8AE +4 bank=92
+code D2:E8B4-D2:EB90 m16 x16 t1
+copargs D2:EB8E +1 bank=92
+code D2:EB91-D2:EB93 m16 x16 t1
+copargs D2:EB91 +3 bank=92 ptr24=0
+code D2:EB96-D2:EB98 m16 x16 t1
+copargs D2:EB96 +1 bank=92
+code D2:EB99-D2:EBDB m16 x16 t1
+copargs D2:EBD9 +1 bank=92
+code D2:EBDC-D2:EBDE m16 x16 t1
+copargs D2:EBDC +3 bank=92 ptr24=0
+code D2:EBE1-D2:EBE3 m16 x16 t1
+copargs D2:EBE1 +1 bank=92
+code D2:EBE4-D2:EBE8 m16 x16 t1
+copargs D2:EBE6 +2 bank=92
+code D2:EBEA-D2:EBEF m16 x16 t1

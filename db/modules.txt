@@ -209,8 +209,31 @@ CB:F2C8-CB:F3A1  voyage  voyage/cabin.s  run=8B
 CB:F3A1-CB:F988  voyage  voyage/night_on_deck.s  run=8B
 CB:F988-CC:0000  voyage  voyage/crew.s  run=8B
 CC:0000-CC:8000  data  data/bank_cc_lo.s
-CC:8000-CC:C02A  unsorted  unsorted/bank_cc_hi.s  run=8C
-CC:C02A-CD:0000  unsorted  unsorted/bank_cc_end.s  run=8C
+CC:8000-CC:81E7  mermaids  mermaids/gift.s  run=8C
+CC:81E7-CC:852E  neotokio_town  neotokio_town/attack.s  run=8C
+CC:852E-CC:8A68  neotokio_town  neotokio_town/passers_by.s  run=8C
+CC:8A68-CC:90F8  neotokio_town  neotokio_town/houses.s  run=8C
+CC:90F8-CC:9606  yunkou  yunkou/tourists.s  run=8C
+CC:9606-CC:9B23  yunkou  yunkou/sick_fyda.s  run=8C
+CC:9B23-CC:9FFB  yunkou  yunkou/perel.s  run=8C
+CC:9FFB-CC:A1BA  yunkou  yunkou/shopkeeper.s  run=8C
+CC:A1BA-CC:AACD  yunkou  yunkou/lon.s  run=8C
+CC:AACD-CC:AF5F  yunkou  yunkou/townspeople.s  run=8C
+CC:AF5F-CC:B466  yunkou  yunkou/chijas_parents.s  run=8C
+CC:B466-CC:BBF1  yunkou  yunkou/fydas_nightmare.s  run=8C
+CC:BBF1-CC:C0C5  mosque  mosque/believers.s  run=8C
+CC:C0C5-CC:CAC3  nirlake  nirlake/villagers.s  run=8C
+CC:CAC3-CC:D75C  nirlake  nirlake/will.s  run=8C
+CC:D75C-CC:DE1A  nirlake  nirlake/mick.s  run=8C
+CC:DE1A-CC:E018  nirlake  nirlake/amanda.s  run=8C
+CC:E018-CC:E755  nirlake  nirlake/after_the_fire.s  run=8C
+CC:E755-CC:E935  nirlake  nirlake/city.s  run=8C
+CC:E935-CC:ED4F  nirlake  nirlake/bridge_builder.s  run=8C
+CC:ED4F-CC:EF3B  suncoast  suncoast/beach.s  run=8C
+CC:EF3B-CC:F0BA  suncoast  suncoast/zoo.s  run=8C
+CC:F0BA-CC:F898  suncoast  suncoast/square.s  run=8C
+CC:F898-CC:FD23  suncoast  suncoast/rancher.s  run=8C
+CC:FD23-CD:0000  nirlake  nirlake/cows.s  run=8C
 CD:0000-CD:7A98  unsorted  unsorted/bank_cd_lo.s
 CD:7A98-CD:7B98  text  text/cursor.s
 CD:7B98-CD:8000  unsorted  unsorted/bank_cd_lo_7b98.s
@@ -252,9 +275,12 @@ D1:8000-D1:C0EA  unsorted  unsorted/bank_d1_hi.s  run=91
 D1:C0EA-D2:0000  unsorted  unsorted/bank_d1_end.s  run=91
 D2:0000-D2:8000  data  data/bank_d2_lo.s
 D2:8000-D2:BE51  text  text/menus.s  run=92
-D2:BE51-D2:C407  unsorted  unsorted/bank_d2_hi.s  run=92
+D2:BE51-D2:C407  menu  menu/place_lists.s  run=92
 D2:C407-D2:E2F3  text  text/words.s  run=92
-D2:E2F3-D3:0000  unsorted  unsorted/bank_d2_end.s  run=92
+D2:E2F3-D2:E5A2  shop  shop/keeper.s  run=92
+D2:E5A2-D2:E802  shop  shop/choose.s  run=92
+D2:E802-D2:EC0F  shop  shop/windows.s  run=92
+D2:EC0F-D3:0000  shop  shop/bank_rest.s  run=92
 D3:0000-D3:8000  data  data/bank_d3_lo.s
 D3:8000-D3:C011  unsorted  unsorted/bank_d3_hi.s  run=93
 D3:C011-D4:0000  unsorted  unsorted/bank_d3_end.s  run=93

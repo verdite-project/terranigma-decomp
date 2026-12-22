@@ -30,9 +30,9 @@ CB:C9D6 head Header of Litz_MotherOfSickChildScript (docs/actors-spawn.md).
 CB:C9DB head Its mother; one text.
 CB:CA3D head Header of Litz_EmilioScript (docs/actors-spawn.md).
 CB:CA42 head Dr. Emilio: his study of the fever and his friend Columbus, before and after his return (flag $163), and on map $3A4 in the grown
-CB:CA42 head town. After flag $0B9 he worries about him (FLAG_EMILIO_WORRIED leaves out the first part).
+CB:CA42 head town. After FLAG_NEOTOKIO_DEAD he worries about him (FLAG_EMILIO_WORRIED leaves out the first part).
 CB:CF3C head Header of Litz_ColumbusScript (docs/actors-spawn.md).
-CB:CF41 head Columbus in the bed of the hospital, from flag $163 to $0B9; only the picture.
+CB:CF41 head Columbus in the bed of the hospital, from flag $163 to FLAG_NEOTOKIO_DEAD; only the picture.
 CB:CF52 head Header of Litz_ColumbusTalkScript (docs/actors-spawn.md).
 CB:CF57 head His bed. When Ark comes in first he tells that he has taught the sailors: FLAG_COLUMBUS_RESTS.
 CB:D035 head Header of Litz_NurseScript (docs/actors-spawn.md).

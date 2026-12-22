@@ -38,6 +38,6 @@ CB:F98D head Two sailors on deck; line by parameter.
 CB:FA61 head Header of Voyage_SailorAtMastScript (docs/actors-spawn.md).
 CB:FA66 head Sailor; one text.
 CB:FABA head Header of Voyage_OfficerScript (docs/actors-spawn.md).
-CB:FABF head Officer at the wheel, one text; on map $3C5 the script makes the owner of a dancing monkey, who is angry after flag $232.
+CB:FABF head Officer at the wheel, one text; on map $3C5 the script makes the owner of a dancing monkey, who is angry after FLAG_MONKEY_HIT.
 CB:FB65 head The same script on map $3C5: the owner of the monkey.
-CB:FB9C head His talk with flag $232.
+CB:FB9C head His talk with FLAG_MONKEY_HIT.

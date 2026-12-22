@@ -86,7 +86,7 @@ C9:932B local notOverheard
 C9:9351 local talk
 C9:936E local louranKnown
 C9:9375 local mirageLifted
-C9:937C local flag0B4Set
+C9:937C local castleFallen
 C9:9763 data Lhasa_TurboHeader
 C9:9768 routine Lhasa_TurboScript
 C9:9772 local wander
@@ -206,7 +206,7 @@ C9:B14E local friendly
 C9:B155 local map08B
 C9:B178 local flag002Set
 C9:B17F local chijaSpoke
-C9:B186 local chijaGone
+C9:B186 local parentsTold
 C9:B371 data Nomads_ChildrenHeader
 C9:B376 routine Nomads_ChildrenScript
 C9:B37C local stand

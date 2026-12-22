@@ -1,0 +1,90 @@
+# Code map written by tools/dis/trace.py -- do not edit by hand.
+# Change the seeds (db/seeds.txt, trace.txt in this directory) and re-run the tracer.
+# code <range> <A width> <index width> <tier>   tier 1 = reached from a vector or a
+#   hand-verified seed, tier 2/3 = heuristic (see docs/database.md)
+# jumptable <range> ...  16-bit code pointers read by the dispatch at site= (minus1: the byte before,
+#   as RTS takes it)
+# immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
+#   (minus1: of the byte before it)
+# copargs <COP or BRK> +<n> ...  n bytes of parameters behind it; addresses among them at these offsets
+code CC:BBF6-CC:BBF8 m16 x16 t1
+copargs CC:BBF6 +3 bank=8C code24=0
+code CC:BBFB-CC:BBFE m16 x16 t1
+code CC:BC49-CC:BC4D m16 x16 t1
+copargs CC:BC4B +2 bank=8C code16=0
+code CC:BC4F-CC:BC51 m16 x16 t1
+copargs CC:BC4F +1 bank=8C
+code CC:BC52-CC:BC54 m16 x16 t1
+copargs CC:BC52 +2 bank=8C code16=0
+code CC:BC56-CC:BC5A m16 x16 t1
+copargs CC:BC58 +4 bank=8C
+code CC:BC5E-CC:BC66 m16 x16 t1
+copargs CC:BC64 +2 bank=8C end
+jumptable CC:BC68-CC:BC6A bank=8C m16 x16
+code CC:BC6A-CC:BC6C m16 x16 t1
+copargs CC:BC6A +2 bank=8C ptr16=0
+code CC:BC6E-CC:BC71 m16 x16 t1
+code CC:BCC8-CC:BCCA m16 x16 t1
+copargs CC:BCC8 +2 bank=8C ptr16=0
+code CC:BCCC-CC:BCCF m16 x16 t1
+code CC:BD12-CC:BD16 m16 x16 t1
+copargs CC:BD14 +2 bank=8C code16=0
+code CC:BD18-CC:BD1A m16 x16 t1
+copargs CC:BD18 +1 bank=8C
+code CC:BD1B-CC:BD1D m16 x16 t1
+copargs CC:BD1B +2 bank=8C code16=0
+code CC:BD1F-CC:BD23 m16 x16 t1
+copargs CC:BD21 +1 bank=8C
+code CC:BD24-CC:BD2A m16 x16 t1
+copargs CC:BD28 +4 bank=8C code16=2
+code CC:BD2E-CC:BD30 m16 x16 t1
+copargs CC:BD2E +2 bank=8C end
+jumptable CC:BD32-CC:BD34 bank=8C m16 x16
+code CC:BD34-CC:BD36 m16 x16 t1
+copargs CC:BD34 +2 bank=8C ptr16=0
+code CC:BD38-CC:BD3B m16 x16 t1
+code CC:BD9E-CC:BDA0 m16 x16 t1
+copargs CC:BD9E +2 bank=8C ptr16=0
+code CC:BDA2-CC:BDA5 m16 x16 t1
+code CC:BDF1-CC:BDF3 m16 x16 t1
+copargs CC:BDF1 +2 bank=8C ptr16=0
+code CC:BDF5-CC:BDF9 m16 x16 t1
+copargs CC:BDF7 +3 bank=8C ptr16=1 end
+jumptable CC:BDFD-CC:BE03 bank=8C m16 x16
+code CC:BE03-CC:BE05 m16 x16 t1
+copargs CC:BE03 +2 bank=8C ptr16=0
+code CC:BE07-CC:BE0C m16 x16 t1
+copargs CC:BE0A +2 bank=8C ptr16=0
+code CC:BE0E-CC:BE11 m16 x16 t1
+code CC:BEA4-CC:BEA8 m16 x16 t1
+copargs CC:BEA6 +2 bank=8C code16=0
+code CC:BEAA-CC:BEAC m16 x16 t1
+copargs CC:BEAA +2 bank=8C code16=0
+code CC:BEAE-CC:BEB2 m16 x16 t1
+copargs CC:BEB0 +1 bank=8C
+code CC:BEB3-CC:BEB9 m16 x16 t1
+copargs CC:BEB7 +2 bank=8C ptr16=0
+code CC:BEBB-CC:BEBE m16 x16 t1
+code CC:BF46-CC:BF4A m16 x16 t1
+copargs CC:BF48 +2 bank=8C code16=0
+code CC:BF4C-CC:BF4E m16 x16 t1
+copargs CC:BF4C +2 bank=8C code16=0
+code CC:BF50-CC:BF54 m16 x16 t1
+copargs CC:BF52 +1 bank=8C
+code CC:BF55-CC:BF5B m16 x16 t1
+copargs CC:BF59 +4 bank=8C code16=2
+code CC:BF5F-CC:BF61 m16 x16 t1
+copargs CC:BF5F +2 bank=8C ptr16=0
+code CC:BF63-CC:BF66 m16 x16 t1
+code CC:BFAE-CC:BFB0 m16 x16 t1
+copargs CC:BFAE +2 bank=8C ptr16=0
+code CC:BFB2-CC:BFB5 m16 x16 t1
+code CC:C02F-CC:C031 m16 x16 t1
+copargs CC:C02F +2 bank=8C
+code CC:C033-CC:C036 m16 x16 t1
+code CC:C03B-CC:C03F m16 x16 t1
+copargs CC:C03D +2 bank=8C code16=0
+code CC:C041-CC:C046 m16 x16 t1
+copargs CC:C044 +2 bank=8C ptr16=0
+code CC:C048-CC:C04B m16 x16 t1
+code CC:C0C2-CC:C0C5 m16 x16 t1
