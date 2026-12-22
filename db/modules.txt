@@ -111,16 +111,18 @@ D6:BF5D-D7:0000  unsorted  unsorted/bank_d6_end.s  run=96
 D7:0000-D7:8000  data  data/bank_d7_lo.s
 D7:8000-D7:C007  unsorted  unsorted/bank_d7_hi.s  run=97
 D7:C007-D8:0000  unsorted  unsorted/bank_d7_end.s  run=97
-D8:0000-D8:8000  data  data/bank_d8_lo.s
+# World maps: CD:850A makes the address of a row from its bank and an offset that counts from the start of the half bank
+D8:0000-D8:1000  data  data/world_map_small.s  fixed
+D8:1000-D8:8000  data  data/bank_d8_lo.s
 D8:8000-D8:C0A1  unsorted  unsorted/bank_d8_hi.s  run=98
 D8:C0A1-D9:0000  unsorted  unsorted/bank_d8_end.s  run=98
-D9:0000-D9:8000  data  data/bank_d9_lo.s
+D9:0000-D9:8000  data  data/bank_d9_lo.s  fixed
 D9:8000-D9:C213  unsorted  unsorted/bank_d9_hi.s  run=99
 D9:C213-DA:0000  unsorted  unsorted/bank_d9_end.s  run=99
 DA:0000-DA:8000  data  data/bank_da_lo.s
 DA:8000-DB:0000  data  data/bank_da_hi.s  run=9A
 DB:0000-DB:8000  data  data/bank_db_lo.s
-DB:8000-DC:0000  data  data/bank_db_hi.s  run=9B
+DB:8000-DC:0000  data  data/bank_db_hi.s  fixed  run=9B
 DC:0000-DC:8000  data  data/bank_dc_lo.s
 DC:8000-DD:0000  data  data/bank_dc_hi.s  run=9C
 DD:0000-DD:8000  data  data/bank_dd_lo.s
@@ -189,7 +191,8 @@ FB:8000-FC:0000  unsorted  unsorted/bank_fb.s  run=BB
 FC:0000-FC:8000  data  data/bank_fc_lo.s
 FC:8000-FD:0000  unsorted  unsorted/bank_fc.s  run=BC
 FD:0000-FD:8000  unsorted  unsorted/bank_fd.s
-FD:8000-FE:0000  data  data/bank_fd_hi.s  run=BD
+FD:8000-FD:B0B6  data  data/bank_fd_hi.s  run=BD
+FD:B0B6-FE:0000  data  data/bank_fd_end.s  run=BD
 FE:0000-FE:8000  unsorted  unsorted/bank_fe.s
 FE:8000-FF:0000  data  data/bank_fe_hi.s  run=BE
 FF:0000-FF:8000  unsorted  unsorted/bank_ff.s

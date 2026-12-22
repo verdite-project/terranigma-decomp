@@ -114,6 +114,7 @@ C7:9280 .loword(loc_C792B7-1)  # ptrimm, seeds.txt:508
 C7:92AF .loword(loc_C792B7-1)  # ptrimm, seeds.txt:509
 C7:92D6 .loword(loc_C7930D-1)  # ptrimm, seeds.txt:510
 C7:9305 .loword(loc_C7930D-1)  # ptrimm, seeds.txt:511
+C7:9341 .loword(loc_C79350-1)  # ptrimm, seeds.txt:512
 C7:9520 .loword(sub_C4BFDF)  # ptrimm, trace.txt:1955
 C7:9646 .loword(sub_C4C2B8)  # ptrimm, trace.txt:1956
 C7:96CD .loword(Extra_FramesF287D9)  # ptrimm, trace.txt:912

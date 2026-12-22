@@ -38,5 +38,5 @@ C5:D04D .loword(Extra_FramesEA8000)  # xptr adc base, then the index of C5:D051
 C5:D055 .loword(Extra_FramesEA8000)  # xptr adc base, then the index of C5:D059
 C5:D05D .loword(Extra_FramesEA8000)  # ptrimm, seeds.txt:411
 C5:D073 .loword(Extra_TilesE48000)  # ptr24 table base added to an offset, stored to [$4302] (bank $A4)
-CD:A0DA .loword(data_D9F046)  # ptrimm, trace.txt:1037
 C5:D193 .loword(data_D2BE51)  # ptrimm, seeds.txt:404
+CD:A0DA .loword(data_D9F046)  # ptrimm, trace.txt:1037

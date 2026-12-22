@@ -509,3 +509,15 @@ ptrimm C7:9280 minus1 bank=87
 ptrimm C7:92AF minus1 bank=87
 ptrimm C7:92D6 minus1 bank=87
 ptrimm C7:9305 minus1 bank=87
+ptrimm C7:9341 minus1 bank=87      # goes on at 87:9350
+
+# Tiles of an item and the colours behind them: C0:F136 copies a second row from $200 behind the first, and for the
+# last tiles that is past the end of the set, in the colours
+unit F1:E571-F1:EA71
+seed 87:9350 m16 x16 t1 entry      # where the RTL behind the PEA of C7:9341 comes back; without a name of its own the operand would stay a number
+
+# Tiles of the player: four sets of $4000 bytes that fill two half banks. C0:F136 copies a second row from $200 behind
+# the first: the last tiles of the first set in a bank go on in the second, and those of the second run over the end of
+# the bank into work RAM. So a set must keep its neighbour, or its place at the end
+unit E1:8000-E2:0000
+unit E2:8000-E3:0000
