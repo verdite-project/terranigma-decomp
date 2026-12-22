@@ -1,0 +1,27 @@
+C6:AA9C head Sends the sound driver to the sound CPU after the reset. In: 8-bit A, 16-bit X. Clobbers A, X, Y.
+C6:AAA9 head Sends a song pack or the effect pack, then its samples, to the loader of the driver (host command $FF)
+C6:AAA9 head or to the IPL ROM. In: z:$72 24-bit address of the pack. Keeps Y and P, clobbers A, X, $28-$35, $76-$78.
+C6:AAA9 head Behind the blocks of a pack: a count and that many sample numbers. The samples lie one after the other from
+C6:AAA9 head Sound_Samples, each with a length word; one is found by walking over all in front of it.
+C6:AAB2 eol destination in the end mark of the blocks: where the samples go
+C6:AACA eol the loader ran to its end mark: start it again
+C6:AADF eol the walk needs the whole stream in the upper halves of four banks in a row
+C6:AAF5 eol bit 7: leave this one out; no pack has it
+C6:AB1E eol end of the bank: go on in the upper half of the next
+C6:AB54 eol byte in port 1, counter in port 0
+C6:AB8A eol sets V while a block follows
+C6:ABB0 head Sends a list of blocks (length word, destination word, bytes) up to one with length 0, whose destination is
+C6:ABB0 head the start address. In: z:$72 24-bit address. Out: Y = length of the list. Clobbers A, X.
+C6:ABB0 head The protocol is that of the IPL ROM of the sound CPU. The NMI is off while a block starts; it is switched on
+C6:ABB0 head again if nmiDuringUpload is set.
+C6:AC26 head Echo delay of a song. In: 16-bit A = song number + 1, 0 = none. Out: A, 0 for none. Keeps X and P.
+C6:AC26 head It is the parameter of the host commands $F0 and $F1: the echo buffer moves before the new samples arrive.
+CD:950A head Script of the actor that changes the song. In: $7F:2014,x = song number + 1. Stops the song, waits for
+CD:950A head silence, lets SongChange_Upload send the new one, and starts it. An actor that waits for the change looks at
+CD:950A head songRequest.
+CD:9514 head Second entry point of the script: one step in each frame.
+CD:9524 eol host command $F0: stop
+CD:953B eol host command $FF: the loader waits
+CD:9553 eol host command $F4: start
+CD:956E head Called in each frame: if songRequest is positive, sends that song and sets songRequest to $FFFF.
+CD:956E head In: 8-bit A, 16-bit X. Clobbers A, X, Y.

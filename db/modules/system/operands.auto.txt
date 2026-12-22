@@ -2,7 +2,7 @@
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
 C0:8205 .loword(sub_C0805D)  # ptrimm, seeds.txt:260
 C0:821D .loword(sub_C0805D)  # ptrimm, seeds.txt:277
-C0:90DA .loword(sub_CD950A)  # ptrimm, seeds.txt:264
+C0:90DA .loword(SongChange_Init)  # ptrimm, seeds.txt:264
 C0:9C29 .loword(sub_C09C67-1)  # retaddr pushed for RTS/RTL, $9C66+1 is a labelled instruction
 C0:9C4F .loword(sub_C09C67-1)  # retaddr pushed for RTS/RTL, $9C66+1 is a labelled instruction
 C0:C716 .loword(loc_C0C753-1)  # retaddr pushed for RTS/RTL, $C752+1 is a labelled instruction

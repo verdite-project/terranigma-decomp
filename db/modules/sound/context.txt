@@ -1,0 +1,4 @@
+# <range> <register facts>
+# The only callers run with D = 0: the reset (C0:8030), the scene loader and the main loop (C0:8080).
+C6:AA9C-C6:AC42 D=$0000
+CD:956E-CD:95A8 D=$0000

@@ -33,9 +33,6 @@ C5:F3AB $800000 | ($3FFFFF & (data_F1E981)),$7F0000  # mvn bank of C5:F3AB
 C5:FAA2 .loword(data_C1E080)  # ptr16 stored to $0000, used as ($0000) at a known data bank
 C6:86A4 .loword(loc_C6861A-1)  # retaddr pushed for RTS/RTL, $8619+1 is a labelled instruction
 C6:8700 .loword(loc_C686F9-1)  # retaddr pushed for RTS/RTL, $86F8+1 is a labelled instruction
-C6:AA9C .loword(data_C6AC42)  # ptrimm, seeds.txt:258
-C6:AADF .loword(data_FA8000)  # ptrimm, seeds.txt:393
-C6:AB46 .loword(data_FB8000)  # ptrimm, seeds.txt:394
 C6:C388 .loword(data_EBF02F)  # ptrimm, seeds.txt:395
 C6:C3B8 .loword(data_F4909B)  # ptrimm, seeds.txt:396
 C6:E9FE .loword(data_F77B4A)  # ptrimm, seeds.txt:397
@@ -58,5 +55,5 @@ C7:CB5E .loword(data_D2E268)  # ptrimm, seeds.txt:411
 CD:87B2 .loword(data_C18000)  # ptrimm, seeds.txt:412
 CD:8B50 .loword(sub_C0805D)  # ptrimm, seeds.txt:259
 CD:8FF4 .loword(data_D9D4EB)  # mvn source of CD:8FFE
-CD:8FFE $800000 | ($3FFFFF & (data_D9D4EB)),$810000  # mvn bank of CD:8FFE
+CD:8FFE data_D9D4EB,$810000  # mvn bank of CD:8FFE
 CD:A8B1 .loword(data_C1F422)  # ptr24 low word to CD:A8B1, used by [$4302]

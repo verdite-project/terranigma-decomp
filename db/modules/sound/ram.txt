@@ -1,0 +1,17 @@
+# <address> <size> <name>
+7E:0072 3 packPtr      in=C6:AA9C-C6:AC42,CD:956E-CD:95A8
+7E:0028 2 sampleLength  in=C6:AAA9-C6:ABB0
+7E:002A 2 sampleDest    in=C6:AAA9-C6:ABB0
+7E:002C 2 uploadCounter in=C6:AAA9-C6:ABB0
+7E:002E 2 packOffset    in=C6:AAA9-C6:ABB0
+7E:0030 2 sampleLengthCopy in=C6:AAA9-C6:ABB0
+7E:0032 2 samplesLeft   in=C6:AAA9-C6:ABB0
+7E:0034 2 sampleNumber  in=C6:AAA9-C6:ABB0
+7E:0076 3 streamPtr     in=C6:AAA9-C6:ABB0
+7E:044E 3 loadedPack    note=address of the song pack in the memory of the sound CPU
+7E:04B0 2 songStarts    note=first parameter of the load command: start the song after the upload
+7E:04B2 2 songNumber    note=song in the memory of the sound CPU
+7E:04B4 2 songWanted    note=song number the scene loader looks for
+7E:04B6 2 effectRequest note=effect for channel $10 (low byte) and $12 (high byte); the NMI sends and clears it
+7E:04B8 2 songRequest   note=song number + 1 for SongChange_Upload; $FFFF = sent
+7E:04BA 2 nmiDuringUpload

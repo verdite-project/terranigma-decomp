@@ -1,0 +1,8 @@
+# <address of the instruction> <expression>
+C6:AB46 $8000
+# the index is (song number + 1) * 4
+C6:AC32 $800000 | ($3FFFFF & (Sound_SongTable-1))
+CD:957B $800000 | ($3FFFFF & (Sound_SongTable-4))
+CD:9586 $800000 | ($3FFFFF & (Sound_SongTable-2))
+C6:AAE6 ^Sound_Samples & $BF
+C6:AAA1 ^Sound_Driver & $BF
