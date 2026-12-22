@@ -1,0 +1,18 @@
+# Operand expressions. Format: docs/database.md of the toolkit.
+# <address of the instruction> <expression>
+D3:8033 AF_OFF_SCREEN
+D3:8082 AF_OFF_SCREEN
+D3:80C6 AF2_SORT_FIRST
+D3:8254 .loword(~AF_HIDDEN)
+D3:82A7 .loword(~AF_HIDDEN)
+D3:8632 .loword(~AF_HIDDEN)
+D3:88B0 .loword(~AF_COLLIDES)
+D3:8BFE .loword(~AF_COLLIDES)
+D3:8C11 AF_COLLIDES
+D3:8C92 AF_HIDDEN
+D3:8C9D .loword(~AF_HIDDEN)
+D3:8D0B AIL_ANY_LASTING
+D3:8D2B AF_HIDDEN
+D3:8D36 .loword(~AF_HIDDEN)
+D3:8D41 .loword(~AF_HIDDEN)
+D3:9109 AF_COLLIDES

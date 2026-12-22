@@ -1,0 +1,70 @@
+# <address> head|pre|eol <text>
+D3:8003 head Task of the outdoor maps that does nothing.
+D3:8003 head Maps $1A4 Louran, $1A5 W Side, $1A6 Square, $1A7 E Side, $1A8 N Side, $1A9 Cemetery.
+D3:8028 head Barrel (docs/story/louran.md). Lies still until it is on the screen and the hero comes within $20 pixels of its row; then it rolls
+D3:8028 head along the row towards him until a wall breaks it.
+D3:8028 head Maps $1AE, $1B3 Meilin's, $1C5 (3).
+D3:8077 head The same for a column: rolls up or down towards the hero.
+D3:8077 head Maps $1B6 (4), $1C5 (3).
+D3:80BD head Script of the walls (EV_WALL_*, EV_TILE_CD) of a rolling barrel: sound, four splinters as children, then deletes the barrel. X =
+D3:80BD head actor.
+D3:81C6 head Map $1C7: sets $001 when the hero comes to the middle of the room.
+D3:81C6 head Map $1C7.
+D3:81DE head Room $1CD: Yomi warns that some of the dead are coming; the door is closed, down pressed there brings another warning. When the hero
+D3:81DE head stands in the hiding place $001 lets them in; after them Yomi's remark opens the door.
+D3:81DE head Map $1CD. Tests FLAG_LOURAN_DONE ($152).
+D3:824D head First of the two dead who come into room $1CD: walks in, talks, sets $002, leaves, clears $001.
+D3:824D head Map $1CD.
+D3:82A0 head Second of them: walks in, waits for $002, leaves.
+D3:82A0 head Map $1CD.
+D3:8496 head Guest room $1AA, once: the hero lies in bed (player script @lies), Yomi wakes him; FLAG_LOURAN_NIGHT_BEGAN ($132); the return places
+D3:8496 head are set to Louran. Near the door he notices the smell.
+D3:8496 head Map $1AA Guests. Tests FLAG_LOURAN_NIGHT_BEGAN ($132). Sets FLAG_LOURAN_NIGHT_BEGAN ($132).
+D3:8543 head In front of the inn, once: the hero and Yomi see the walking dead; FLAG_LOURAN_DEAD_SEEN ($142).
+D3:8543 head Map $1AB Front. Tests FLAG_LOURAN_DEAD_SEEN ($142). Sets FLAG_LOURAN_DEAD_SEEN ($142).
+D3:8608 head Map $1B5 after the Red Scarf ($34) was found, once: Yomi comes out of the box and speaks about it; FLAG_SCARF_TALK ($143).
+D3:8608 head Map $1B5 Meilin's. Tests FLAG_SCARF_TALK ($143). Sets FLAG_SCARF_TALK ($143).
+D3:8892 head Meilin's dog Turbo in the cemetery, until FLAG_TURBO_HAS_SCARF ($134). Talked to with the Red Scarf selected he takes it and follows
+D3:8892 head the hero from then on, also over walls.
+D3:8892 head Map $1A9 Cemetery. Tests FLAG_TURBO_HAS_SCARF ($134). Sets FLAG_TURBO_HAS_SCARF ($134). Takes item $34.
+D3:8A63 head The dog on the north side between FLAG_TURBO_HAS_SCARF ($134) and FLAG_TURBO_REACHED_DOOR ($145). When the hero comes in from the
+D3:8A63 head east he barks first, once (FLAG_TURBO_CALLED ($144)). Then he walks eight legs from corner to corner up to a door, waits there for
+D3:8A63 head the hero, runs in; FLAG_TURBO_REACHED_DOOR ($145).
+D3:8A63 head Map $1A8 N Side. Tests FLAG_TURBO_REACHED_DOOR ($145), FLAG_TURBO_HAS_SCARF ($134), FLAG_TURBO_CALLED ($144). Sets FLAG_TURBO_CALLED
+D3:8A63 head ($144), FLAG_TURBO_REACHED_DOOR ($145).
+D3:8BC6 head The dog on map $1CF, once: runs up the room and is gone; FLAG_TURBO_WENT_UP ($146).
+D3:8BC6 head Map $1CF. Tests FLAG_TURBO_WENT_UP ($146), FLAG_TURBO_REACHED_DOOR ($145). Sets FLAG_TURBO_WENT_UP ($146).
+D3:8BE0 head The dog in Meilin's hiding place $1D0: jumps in and stops at her; FLAG_TURBO_AT_MEILIN ($147) lets her speak. At $004 he turns to
+D3:8BE0 head her, at $005 he runs after her.
+D3:8BE0 head Map $1D0. Tests FLAG_MEILIN_LEFT_LOURAN ($133), FLAG_TURBO_AT_MEILIN ($147), FLAG_TURBO_WENT_UP ($146). Sets FLAG_TURBO_AT_MEILIN
+D3:8BE0 head ($147).
+D3:8C6B head The figure as which Meilin appears in $1D0, until she speaks to the dog ($002): a palette fade and a flicker, then it is gone; $003.
+D3:8C6B head Map $1D0. Tests FLAG_MEILIN_LEFT_LOURAN ($133).
+D3:8CA8 head Task: fades one row of sprite colours to the table at Louran_MeilinWhitePalette in $3C frames, then ends.
+D3:8CC3 head Task: fades the same row from Louran_MeilinWhitePalette to the colours of Meilin.
+D3:8D03 head Meilin's scene in $1D0, starts with FLAG_TURBO_AT_MEILIN ($147): calls the dog, takes her own shape, scolds the hero for waking her
+D3:8D03 head from the dream of the town; it grows light, the voice of Meihou speaks to her; she runs away. FLAG_MEILIN_LEFT_LOURAN ($133) makes
+D3:8D03 head Louran a ruin; $0FF.
+D3:8D03 head Map $1D0. Tests FLAG_MEILIN_LEFT_LOURAN ($133), FLAG_TURBO_AT_MEILIN ($147). Sets FLAG_MEILIN_LEFT_LOURAN ($133), $0FF.
+D3:90F1 head Meihou on the north side between FLAG_MEILIN_LEFT_LOURAN ($133) and FLAG_LOURAN_DONE ($152): speaks as soon as the hero has control,
+D3:90F1 head sets FLAG_LOURAN_DONE ($152), clears $0FF, sends him to the square.
+D3:90F1 head Map $1A8 N Side. Tests FLAG_LOURAN_DONE ($152), FLAG_MEILIN_LEFT_LOURAN ($133). Sets FLAG_LOURAN_DONE ($152). Clears $0FF. Goes to
+D3:90F1 head map $1A6.
+D3:928A head The traveller Hedyn on map $1AF, until FLAG_LOURAN_DONE ($152): first talk, FLAG_HEDYN_MET ($1B5).
+D3:928A head Map $1AF. Tests FLAG_LOURAN_DONE ($152), FLAG_HEDYN_MET ($1B5). Sets FLAG_HEDYN_MET ($1B5).
+D3:9373 head Hedyn in the house of the mage, after FLAG_HEDYN_MET ($1B5) and until FLAG_LOURAN_DONE ($152).
+D3:9373 head Map $1C2 Mage's. Tests FLAG_LOURAN_DONE ($152), FLAG_HEDYN_MET ($1B5).
+D3:9455 head The bed in the house of the mage. The hero comes back out of it: nothing. Steps into it: life full, the sleep of D6:C678, and the
+D3:9455 head map again beside the bed.
+D3:9455 head Map $1C2 Mage's. Goes to map $1C2.
+D3:9487 head A diary in the house of the mage.
+D3:9487 head Map $1C2 Mage's.
+D3:9550 head A book there: the history of the town.
+D3:9550 head Map $1C2 Mage's.
+D3:96DD head Hedyn in the ruin after FLAG_LOURAN_DONE ($152), once; FLAG_HEDYN_AFTER_LOURAN ($1A2).
+D3:96DD head Map $1A4 Louran. Tests FLAG_HEDYN_AFTER_LOURAN ($1A2), FLAG_LOURAN_DONE ($152). Sets FLAG_HEDYN_AFTER_LOURAN ($1A2).
+D3:9878 head Three barrels at the east end of the west side. When the hero carries the scarf they roll away to the left while the map appears,
+D3:9878 head unless he comes in at that end; without the scarf they are not there.
+D3:9878 head Map $1A5 W Side (3).
+D3:88E9 head Animations of the dog behind the hero by direction, for COP_FOLLOW_ACTOR.
+D3:8CDE head Colours of the moment between the two shapes.

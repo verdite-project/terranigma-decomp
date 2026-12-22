@@ -1,0 +1,8 @@
+# <address> head|pre|eol <text>
+D3:DECF head Map $282: throws a light every 90 frames (SunCorridor_Light).
+D3:DECF head Map $282.
+D3:DEDC head Child: appears at a random place near the hero, sparkles, then rises in one of eight arcs chosen at random, sparkles again and is
+D3:DEDC head gone.
+D3:DFBB head Map $282, the endless corridor in the sun: scrolling without edges (scrollMode bit 1), then six texts of the voice while the hero
+D3:DFBB head walks, and on to map $280.
+D3:DFBB head Map $282. Goes to map $280.

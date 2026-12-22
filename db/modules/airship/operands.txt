@@ -1,0 +1,8 @@
+# Operand expressions. Format: docs/database.md of the toolkit.
+# <address of the instruction> <expression>
+D3:C9CD .loword(~AF2_SORT_FIRST)
+D3:C9DE AF2_SORT_FIRST
+D3:CE32 AF_COLLIDES
+D3:D627 .loword(~AF_HIDDEN)
+D3:D81D .loword(~AF_HIDDEN)
+D3:DB25 .loword(~AF_HIDDEN)

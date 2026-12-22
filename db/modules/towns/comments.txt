@@ -1,0 +1,9 @@
+# <address> head|pre|eol <text>
+D4:FC78 head Helper of the world map, runs once at arrival. A town changes behind the back of the hero: when all deeds of a list are done and he
+D4:FC78 head comes to the world map from another map than that of the town (return map) and does not stand on the square of the town, the flags
+D4:FC78 head of the next stage are set. Eleven such lines (the last looks at the place only), then $408 brings $256.
+D4:FC78 head Map $002. Tests $082, FLAG_LOIRE_AFTER_082 ($25C), $081, FLAG_LOIRE_AFTER_081 ($078), $20F, $0D9, $0DC, $0E3, $2A5, $20E, $0B6,
+D4:FC78 head $09D, $09B, $209, $09C, $22A, $0B5, $0EA, $207, $0B9, $210, $211, $212, $213, $214, $215, $216, $217, $218, $20D, $20B,
+D4:FC78 head FLAG_SUNCOAST_AD_LOIRE ($250), FLAG_SUNCOAST_AD_FREEDOM ($251), FLAG_SUNCOAST_AD_NIRLAKE ($252), $0E9, $408. Sets
+D4:FC78 head FLAG_LOIRE_AFTER_082 ($25C), $406, FLAG_LOIRE_AFTER_081 ($078), $407, $2BD, FLAG_TOWN_0DA_AFTER_DEEDS ($079), $415, $404, $405,
+D4:FC78 head $0EB, $3B6, $413, $0EC, $414, $40F, $416, $2B1, $256.

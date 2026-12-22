@@ -157,22 +157,45 @@ CF:0000-CF:8000  unsorted  unsorted/bank_cf_lo.s
 CF:8000-CF:B7FE  enemy  enemy/scripts_cf_8000.s  run=8F
 CF:B7FE-D0:0000  enemy  enemy/scripts_cf_b7fe.s  run=8F
 D0:0000-D0:8000  unsorted  unsorted/bank_d0_lo.s
-D0:8000-D0:C13D  unsorted  unsorted/bank_d0_hi.s  run=90
-D0:C13D-D1:0000  unsorted  unsorted/bank_d0_end.s  run=90
+D0:8000-D1:0000  unsorted  unsorted/bank_d0_hi.s  run=90
 D1:0000-D1:8000  data  data/bank_d1_lo.s
-D1:8000-D1:C0EA  unsorted  unsorted/bank_d1_hi.s  run=91
-D1:C0EA-D2:0000  unsorted  unsorted/bank_d1_end.s  run=91
+D1:8000-D2:0000  unsorted  unsorted/bank_d1_hi.s  run=91
 D2:0000-D2:8000  data  data/bank_d2_lo.s
 D2:8000-D2:BE51  text  text/menus.s  run=92
 D2:BE51-D2:C407  unsorted  unsorted/bank_d2_hi.s  run=92
 D2:C407-D2:E2F3  text  text/words.s  run=92
 D2:E2F3-D3:0000  unsorted  unsorted/bank_d2_end.s  run=92
 D3:0000-D3:8000  data  data/bank_d3_lo.s
-D3:8000-D3:C011  unsorted  unsorted/bank_d3_hi.s  run=93
-D3:C011-D4:0000  unsorted  unsorted/bank_d3_end.s  run=93
+D3:8000-D3:8491  louran  louran/streets.s  run=93
+D3:8491-D3:888D  louran  louran/inn_and_houses.s  run=93
+D3:888D-D3:8C66  louran  louran/turbo.s  run=93
+D3:8C66-D3:989C  louran  louran/meilin.s  run=93
+D3:989C-D3:A1B5  mermaid_tower  mermaid_tower/tower.s  run=93
+D3:A1B5-D3:A83A  neotokio  neotokio/transceiver.s  run=93
+D3:A83A-D3:B2F1  neotokio  neotokio/sewer.s  run=93
+D3:B2F1-D3:BCB5  lab_tower  lab_tower/friends.s  run=93
+D3:BCB5-D3:C4F8  lab_tower  lab_tower/machines.s  run=93
+D3:C4F8-D3:D2AE  airship  airship/deck.s  run=93
+D3:D2AE-D3:DB82  airship  airship/bombs.s  run=93
+D3:DB82-D3:DECA  underworld  underworld/elder_at_portal.s  run=93
+D3:DECA-D4:0000  sun_corridor  sun_corridor/corridor.s  run=93
 D4:0000-D4:8000  data  data/bank_d4_lo.s
-D4:8000-D4:C192  unsorted  unsorted/bank_d4_hi.s  run=94
-D4:C192-D5:0000  unsorted  unsorted/bank_d4_end.s  run=94
+D4:8000-D4:8ADE  loire_castle  loire_castle/guards.s  run=94
+D4:8ADE-D4:95B8  loire_castle  loire_castle/household.s  run=94
+D4:95B8-D4:9D58  loire_castle  loire_castle/jail.s  run=94
+D4:9D58-D4:A944  loire_castle  loire_castle/audience.s  run=94
+D4:A944-D4:B097  loire_castle  loire_castle/night.s  run=94
+D4:B097-D4:B394  dragoon_castle  dragoon_castle/gate.s  run=94
+D4:B394-D4:C192  dragoon_castle  dragoon_castle/pit.s  run=94
+D4:C192-D4:C70F  dragoon_castle  dragoon_castle/capture.s  run=94
+D4:C70F-D4:C9E1  dragoon_castle  dragoon_castle/doors.s  run=94
+D4:C9E1-D4:D0D9  dragoon_castle  dragoon_castle/mirages.s  run=94
+D4:D0D9-D4:D847  dragoon_castle  dragoon_castle/hall.s  run=94
+D4:D847-D4:ECA7  dragoon_castle  dragoon_castle/escape.s  run=94
+D4:ECA7-D4:EEB7  quatros  quatros/caravan.s  run=94
+D4:EEB7-D4:F6F7  quatros  quatros/quatros.s  run=94
+D4:F6F7-D4:FC73  tourist_office  tourist_office/photos.s  run=94
+D4:FC73-D5:0000  towns  towns/growth.s  run=94
 D5:0000-D5:8000  data  data/bank_d5_lo.s
 D5:8000-D5:BFBB  unsorted  unsorted/bank_d5_hi.s  run=95
 D5:BFBB-D6:0000  unsorted  unsorted/bank_d5_end.s  run=95

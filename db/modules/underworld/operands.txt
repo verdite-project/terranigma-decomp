@@ -1,0 +1,3 @@
+# Operand expressions. Format: docs/database.md of the toolkit.
+# <address of the instruction> <expression>
+D3:DB8E .loword(~AF_HIDDEN)

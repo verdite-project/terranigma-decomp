@@ -189,10 +189,6 @@ D2:E53F .loword(sub_D2E874)  # ptrimm, trace.txt:2174
 D2:E54B .loword(Carried_Idle)  # ptrimm, trace.txt:2175
 D2:E84A .loword(ItemNamesCentered)  # ptrimm, seeds.txt:407
 D2:E878 .loword(sub_D2EA57)  # ptrimm, trace.txt:2176
-D3:804F .loword(sub_D380BD)  # ptrimm, trace.txt:2177
-D3:809E .loword(sub_D380BD)  # ptrimm, trace.txt:2178
-D3:B2FC .loword(sub_D3B2F6)  # ptrimm, trace.txt:2179
-D4:C820 .loword(sub_D4C847)  # ptrimm, trace.txt:2180
 D5:818D .loword(sub_D58213)  # ptrimm, trace.txt:2181
 D5:81C3 .loword(sub_D58206)  # ptrimm, trace.txt:2182
 D5:81EF .loword(sub_D58206)  # ptrimm, trace.txt:2183

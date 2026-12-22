@@ -1,0 +1,4 @@
+# <address> head|pre|eol <text>
+D3:DB87 head The Elder at the portal after $2AF: clears $199 and $19A; the first talk sets $1AF. When the hero wants to finish what he began, the
+D3:DB87 head six cells of the way down are opened.
+D3:DB87 head Map $128 Portal. Tests $2AF, $1AF. Sets $1AF. Clears $199, $19A.

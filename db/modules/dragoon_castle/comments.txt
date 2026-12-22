@@ -1,0 +1,128 @@
+# <address> head|pre|eol <text>
+D4:B09C head The two inscriptions of map $434: parameter 1 about six lights that show a way, 2 about closed paths.
+D4:B09C head Map $434 (2).
+D4:B16D head Guard at the gate of Dragoon Castle, until FLAG_GATE_GUARD_LURED ($0C8). Before the story reaches the castle ($0D7 clear) he blocks
+D4:B16D head the door and sends the hero away. In the scene with Perel he looks about, then runs after him and sets $003.
+D4:B16D head Map $41E. Tests FLAG_GATE_GUARD_LURED ($0C8), $0D7.
+D4:B243 head Perel arrives with the hero, talks, rides on the skateboard in front of the guard to and fro and leads him away. $001 starts the
+D4:B243 head camera of Dragoon_GateSceneScript, $002 the guard.
+D4:B243 head Map $41E. Tests $0D7, FLAG_GATE_GUARD_LURED ($0C8).
+D4:B36C head Camera and music while Perel lures the guard; sets FLAG_GATE_GUARD_LURED ($0C8) and gives the buttons back.
+D4:B36C head Map $41E. Tests FLAG_GATE_GUARD_LURED ($0C8). Sets FLAG_GATE_GUARD_LURED ($0C8).
+D4:B399 head The false Elle above the pit, until FLAG_MEILIN_LEFT_PIT ($0C3). A row of cells is closed until the hero comes near and hears her
+D4:B399 head call; when he reaches her she vanishes, twelve tile blocks are copied and the floor in front of him is open: he is in the pit. Sets
+D4:B399 head $29F for Dragoon_MeilinAtPitScript.
+D4:B399 head Map $42F. Tests FLAG_MEILIN_LEFT_PIT ($0C3). Sets $29F.
+D4:B61B head Meilin, hidden until $29F. When the hero comes up to her she mocks him, asks a question with three answers and leaves; sets
+D4:B61B head FLAG_MEILIN_LEFT_PIT ($0C3).
+D4:B61B head Map $42F. Tests FLAG_MEILIN_LEFT_PIT ($0C3), $29F. Sets FLAG_MEILIN_LEFT_PIT ($0C3).
+D4:B89E head Yomi in the pit: comes out after Meilin has gone, or, the second time in the pit (FLAG_ELLE_CAUGHT ($0BC) without
+D4:B89E head FLAG_PIT_CHAIN_DOWN ($0BD)), while the hero lies there.
+D4:B89E head Map $42F. Tests FLAG_PIT_CHAIN_DOWN ($0BD), FLAG_ELLE_CAUGHT ($0BC), FLAG_MEILIN_LEFT_PIT ($0C3).
+D4:B8F2 head Talk of the hero and Yomi in the pit. First time (after FLAG_MEILIN_LEFT_PIT ($0C3)): the hero lies down, the camera moves up and
+D4:B8F2 head the story goes to Elle's capture on map $427. Second time: Yomi has heard something above.
+D4:B8F2 head Map $42F. Tests FLAG_PIT_CHAIN_DOWN ($0BD), FLAG_ELLE_CAUGHT ($0BC), FLAG_MEILIN_LEFT_PIT ($0C3). Goes to map $427.
+D4:BBC7 head In the pit after FLAG_ELLE_CAUGHT ($0BC): under the opening a voice asks who is there; whatever the hero says, Fyda lets a chain
+D4:BBC7 head down (eight tiles) and FLAG_PIT_CHAIN_DOWN ($0BD) is set.
+D4:BBC7 head Map $42F. Tests FLAG_ELLE_CAUGHT ($0BC), FLAG_PIT_CHAIN_DOWN ($0BD). Sets FLAG_PIT_CHAIN_DOWN ($0BD).
+D4:BD6A head Fyda on map $423 after the rescue, until FLAG_FYDA_AFTER_PIT ($0C2): two questions, no difference in the end, then she walks off.
+D4:BD6A head Map $423. Tests FLAG_MEILIN_LEFT_PIT ($0C3), FLAG_FYDA_AFTER_PIT ($0C2). Sets FLAG_FYDA_AFTER_PIT ($0C2).
+D4:C197 head Elle in the scene on map $427 that the hero sees from the pit: Wong has caught up with her; talk of Elle, Wong and Royd in the order
+D4:C197 head of the flags $001-$007, then FLAG_ELLE_CAUGHT ($0BC) and back to the pit.
+D4:C197 head Map $427. Sets FLAG_ELLE_CAUGHT ($0BC). Goes to map $42F.
+D4:C68F head Royd in that scene: walks in behind Wong, steps up to Elle when told to guard her ($004) and answers her ($006, $007).
+D4:C68F head Map $427.
+D4:C6DC head Wong in that scene: walks up to Elle, speaks, leaves after $004.
+D4:C6DC head Map $427.
+D4:C714 head The six candlesticks of map $433. A hit puts one out: its tile changes and gameVar $80 counts it.
+D4:C714 head Map $433 (6).
+D4:C742 head Six candles out: the stairs come up in seven steps of a tile block and $2A0 keeps them.
+D4:C742 head Map $433. Tests $2A0. Sets $2A0.
+D4:C800 head The two walls with a crack, on $42B and $42D. When the hero has run against the wall (PS_CRASHED) at the crack, it breaks: tile
+D4:C800 head block, $2AD or $2AE.
+D4:C800 head Maps $42B, $42D. Tests $2AE, $2AD. Sets $2AE, $2AD.
+D4:C887 head The switch in the wall opposite the single statue, between FLAG_SECRET_WALL_TOLD ($0C4) and $2A1. Question; when pushed the camera
+D4:C887 head shows how the door opens, $2A1.
+D4:C887 head Map $426. Tests FLAG_SECRET_WALL_TOLD ($0C4), $2A1. Sets $2A1.
+D4:C9E6 head Apparition of Elle in front of the locked room of map $421, until FLAG_ELLE_VOICE_HEARD ($0CD). Before FLAG_FYDA_AFTER_PIT ($0C2) it
+D4:C9E6 head only copies a tile block over the door and deletes itself. After it she stands there; when the hero presses up in front of her she
+D4:C9E6 head asks for help, flickers and is gone.
+D4:C9E6 head Map $421. Tests FLAG_ELLE_VOICE_HEARD ($0CD), FLAG_FYDA_AFTER_PIT ($0C2). Sets FLAG_ELLE_VOICE_HEARD ($0CD).
+D4:CAC5 head Course of the trap in room $434: after the talk to a false Elle ($00A) the screen goes dark, two Elles circle the hero until Fyda's
+D4:CAC5 head voice breaks the spell. Sets FLAG_MIRAGES_BROKEN ($0BE), then $001-$003 for the others.
+D4:CAC5 head Map $434. Tests FLAG_MIRAGES_BROKEN ($0BE). Sets FLAG_MIRAGES_BROKEN ($0BE).
+D4:CCAD head The two false Elles (parameter 1 and 2). The first can be talked to and starts the trap; after FLAG_MIRAGES_BROKEN ($0BE) both
+D4:CCAD head circle on opposite arcs around the hero, and fly apart at $001.
+D4:CCAD head Map $434 (2). Tests FLAG_MIRAGES_BROKEN ($0BE).
+D4:CD9D head Fyda in room $434: comes after the trap, calls out who made the mirages, strikes at Meilin's words ($009) and argues with her; then
+D4:CD9D head follows the hero until FLAG_FYDA_WENT_AHEAD ($0BF).
+D4:CD9D head Map $434. Tests FLAG_FYDA_WENT_AHEAD ($0BF), FLAG_MIRAGES_BROKEN ($0BE).
+D4:CEFD head Meilin in room $434: comes at $004, quarrels with Fyda and the hero, is thrown back at $009, cries, and runs away at $008; sets
+D4:CEFD head $00B.
+D4:CEFD head Map $434. Tests FLAG_MIRAGES_BROKEN ($0BE).
+D4:D0DE head Meilin in the sealed hall $428, between FLAG_MIRAGES_BROKEN ($0BE) and FLAG_SECRET_WALL_TOLD ($0C4). The talk starts Wong's
+D4:D0DE head treachery; she cries until the hall shakes and Perel breaks in; after FLAG_FYDA_WENT_AHEAD ($0BF) she tells of the secret wall
+D4:D0DE head (FLAG_SECRET_WALL_TOLD ($0C4)).
+D4:D0DE head Map $428. Tests FLAG_MIRAGES_BROKEN ($0BE), FLAG_SECRET_WALL_TOLD ($0C4), FLAG_FYDA_WENT_AHEAD ($0BF). Sets FLAG_SECRET_WALL_TOLD
+D4:D0DE head ($0C4).
+D4:D4E9 head Course of the scene in hall $428: Meilin's tears, quake until $003, four bursts of dust and the hole in the wall, Perel's arrival,
+D4:D4E9 head Fyda's leave. After it keeps the hero from the exit below until FLAG_SECRET_WALL_TOLD ($0C4).
+D4:D4E9 head Map $428. Tests FLAG_MIRAGES_BROKEN ($0BE), FLAG_SECRET_WALL_TOLD ($0C4), FLAG_FYDA_WENT_AHEAD ($0BF).
+D4:D78C head Fyda follows the hero through hall $428; at $00B she walks to the column of the hole, out through it, and sets FLAG_FYDA_WENT_AHEAD
+D4:D78C head ($0BF).
+D4:D78C head Map $428. Tests FLAG_MIRAGES_BROKEN ($0BE), FLAG_FYDA_WENT_AHEAD ($0BF). Sets FLAG_FYDA_WENT_AHEAD ($0BF).
+D4:D81D head Perel jumps about in the hole until he has spoken ($005), then goes; $006.
+D4:D81D head Map $428. Tests FLAG_MIRAGES_BROKEN ($0BE).
+D4:D84C head Princess Elle, freed: on $426, $427, $429 and $42B, until FLAG_WONG_JUDGED ($0CA). The first talk starts Royd's attack on $427
+D4:D84C head (Fyda's help, FLAG_FYDA_FIGHTS_ROYD ($0C5)); then she follows the hero until FLAG_ELLE_STAYS ($0CB), walks to her place at the drain
+D4:D84C head and lets him go first.
+D4:D84C head Maps $426, $427, $429, $42B. Tests FLAG_WONG_JUDGED ($0CA), FLAG_ELLE_STAYS ($0CB), FLAG_DRAIN_OPEN ($0C6), FLAG_FYDA_FIGHTS_ROYD
+D4:D84C head ($0C5), FLAG_HERO_LEFT_BY_DRAIN ($0C9).
+D4:DB73 head Royd on $427 between FLAG_SECRET_WALL_TOLD ($0C4) and FLAG_WONG_JUDGED ($0CA): comes in at $001; after FLAG_FYDA_FIGHTS_ROYD ($0C5)
+D4:DB73 head he stands opposite Fyda.
+D4:DB73 head Map $427. Tests FLAG_FYDA_FIGHTS_ROYD ($0C5).
+D4:DBF0 head Fyda rushes in at $002, turns against Royd and sets FLAG_FYDA_FIGHTS_ROYD ($0C5).
+D4:DBF0 head Map $427. Tests FLAG_FYDA_FIGHTS_ROYD ($0C5), FLAG_ROYD_GAVE_WAY ($0C7). Sets FLAG_FYDA_FIGHTS_ROYD ($0C5).
+D4:DC6C head Talk of Fyda and Royd that the hero does not see (between FLAG_DRAIN_OPEN ($0C6) and FLAG_ROYD_GAVE_WAY ($0C7)); then the map goes
+D4:DC6C head to the drain $429.
+D4:DC6C head Map $427. Tests FLAG_DRAIN_OPEN ($0C6), FLAG_ROYD_GAVE_WAY ($0C7). Sets FLAG_ROYD_GAVE_WAY ($0C7). Goes to map $429.
+D4:DF69 head Meilin on $426 between FLAG_FYDA_FIGHTS_ROYD ($0C5) and FLAG_DRAGOON_FALLS ($0CC): calls the hero, runs through the hall to the
+D4:DF69 head wall, opens the way down with a tile block ($2A3, FLAG_DRAIN_OPEN ($0C6)). Then two texts in turn that press him to go.
+D4:DF69 head Map $426. Tests FLAG_FYDA_FIGHTS_ROYD ($0C5), FLAG_DRAGOON_FALLS ($0CC), FLAG_DRAIN_OPEN ($0C6). Sets $2A3, FLAG_DRAIN_OPEN ($0C6).
+D4:E11B head Closes the three other exits of $426 while Meilin leads the way; up or down pressed there brings her call, another one after
+D4:E11B head FLAG_DRAIN_OPEN ($0C6).
+D4:E11B head Map $426. Tests FLAG_FYDA_FIGHTS_ROYD ($0C5), FLAG_DRAGOON_FALLS ($0CC), FLAG_DRAIN_OPEN ($0C6).
+D4:E1E8 head Map $429: near the drain Elle says that she will wait for Fyda (FLAG_ELLE_STAYS ($0CB)); when the hero stands on the grate he falls
+D4:E1E8 head through it (player script), FLAG_HERO_LEFT_BY_DRAIN ($0C9), Elle says goodbye, back to $427.
+D4:E1E8 head Map $429. Tests FLAG_WONG_JUDGED ($0CA), FLAG_ELLE_STAYS ($0CB). Sets FLAG_ELLE_STAYS ($0CB), FLAG_HERO_LEFT_BY_DRAIN ($0C9). Goes
+D4:E1E8 head to map $427.
+D4:E341 head Last scene on $427: Royd and Elle accuse Wong and name the man behind him; sets FLAG_WONG_JUDGED ($0CA), leads to $424.
+D4:E341 head Map $427. Sets FLAG_WONG_JUDGED ($0CA). Goes to map $424.
+D4:E5F6 head Wong in that scene: walks backwards in front of Royd.
+D4:E5F6 head Map $427. Tests FLAG_WONG_JUDGED ($0CA).
+D4:E629 head Royd in that scene: drives Wong back step by step.
+D4:E629 head Map $427. Tests FLAG_WONG_JUDGED ($0CA).
+D4:E65E head Map $425: Meilin stops the hero, says that the guards run after his mirage; the castle quakes, FLAG_DRAGOON_FALLS ($0CC), $2A4, and
+D4:E65E head the way leads out to $41E.
+D4:E65E head Map $425. Tests FLAG_WONG_JUDGED ($0CA). Sets FLAG_DRAGOON_FALLS ($0CC), $2A4. Goes to map $41E.
+D4:E79E head Meilin on $425: walks in, looks about in alarm at FLAG_DRAGOON_FALLS ($0CC).
+D4:E79E head Map $425. Tests FLAG_WONG_JUDGED ($0CA), FLAG_DRAGOON_FALLS ($0CC).
+D4:E7E8 head Shakes the screen of $425 without end from FLAG_DRAGOON_FALLS ($0CC) on.
+D4:E7E8 head Map $425. Tests FLAG_DRAGOON_FALLS ($0CC).
+D4:E7FF head Outside after the fall: the hero lies on the ground, Perel and Meilin talk to him and leave; sets FLAG_DRAGOON_CASTLE_LEFT ($0B4).
+D4:E7FF head Map $41E. Sets FLAG_DRAGOON_CASTLE_LEFT ($0B4).
+D4:EBAA head Player script: lies on the ground (animation 0 of set $10).
+D4:EBB8 head Perel in that scene: goes at $003.
+D4:EBB8 head Map $41E.
+D4:EBD7 head Meilin in that scene: goes at $005.
+D4:EBD7 head Map $41E.
+D4:EC14 head Yomi comes out of the box when both have gone and stays until FLAG_DRAGOON_CASTLE_LEFT ($0B4).
+D4:EC14 head Map $41E. Tests FLAG_DRAGOON_CASTLE_LEFT ($0B4).
+D4:EC45 head Script part (COP_CALL_SCRIPT, returned from with COP_RETURN): buttons off, the palette is saved with Palette_Save, then colour 0,
+D4:EC45 head colours $20-$80 and colours $D0-$F0 of paletteBuffer are black, so that hero and persons stand in the dark. A and index 16 bit;
+D4:EC45 head destroys A, keeps X. Used by the mirage room and by CC:985A, CC:B518.
+D4:EC71 head Script part: colours 4, 8-10 and 12-15 of palette row 0 black. A 16 bit; destroys A. Used by CC:B51D.
+D4:EC96 head Script part: puts the actor on the place of the player. A and index 16 bit; destroys A and Y. Used by those who walk behind the hero
+D4:EC96 head when a map begins.
+D4:CE56 head Animations of Fyda behind the hero by direction, for COP_FOLLOW_ACTOR.
+D4:EC39 head Animations of Elle behind the hero by direction, for COP_FOLLOW_ACTOR.

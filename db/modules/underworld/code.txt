@@ -1,0 +1,49 @@
+# Code map written by tools/dis/trace.py -- do not edit by hand.
+# Change the seeds (db/seeds.txt, trace.txt in this directory) and re-run the tracer.
+# code <range> <A width> <index width> <tier>   tier 1 = reached from a vector or a
+#   hand-verified seed, tier 2/3 = heuristic (see docs/database.md)
+# jumptable <range> ...  16-bit code pointers read by the dispatch at site= (minus1: the byte before,
+#   as RTS takes it)
+# immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
+#   (minus1: of the byte before it)
+# copargs <COP or BRK> +<n> ...  n bytes of parameters behind it; addresses among them at these offsets
+code D3:DB87-D3:DB89 m16 x16 t1
+copargs D3:DB87 +2 bank=93
+code D3:DB8B-D3:DB96 m16 x16 t1
+copargs D3:DB94 +2 bank=93
+code D3:DB98-D3:DB9A m16 x16 t1
+copargs D3:DB98 +2 bank=93
+code D3:DB9C-D3:DBA0 m16 x16 t1
+copargs D3:DB9E +2 bank=93 code16=0
+code D3:DBA2-D3:DBA4 m16 x16 t1
+copargs D3:DBA2 +2 bank=93 code16=0
+code D3:DBA6-D3:DBA8 m16 x16 t1
+copargs D3:DBA6 +1 bank=93
+code D3:DBA9-D3:DBAF m16 x16 t1
+copargs D3:DBAD +4 bank=93 code16=2
+code D3:DBB3-D3:DBB5 m16 x16 t1
+copargs D3:DBB3 +2 bank=93
+code D3:DBB7-D3:DBB9 m16 x16 t1
+copargs D3:DBB7 +2 bank=93 ptr16=0
+code D3:DBBB-D3:DBBF m16 x16 t1
+copargs D3:DBBD +3 bank=93 ptr16=1 end
+jumptable D3:DBC2-D3:DBC8 bank=93 m16 x16
+code D3:DBC8-D3:DBCA m16 x16 t1
+copargs D3:DBC8 +2 bank=93 ptr16=0
+code D3:DBCC-D3:DBD2 m16 x16 t1
+copargs D3:DBD0 +2 bank=93 ptr16=0
+code D3:DBD4-D3:DBD9 m16 x16 t1
+copargs D3:DBD7 +2 bank=93 ptr16=0
+code D3:DBDB-D3:DBDF m16 x16 t1
+copargs D3:DBDD +3 bank=93
+code D3:DBE2-D3:DBE4 m16 x16 t1
+copargs D3:DBE2 +3 bank=93
+code D3:DBE7-D3:DBE9 m16 x16 t1
+copargs D3:DBE7 +3 bank=93
+code D3:DBEC-D3:DBEE m16 x16 t1
+copargs D3:DBEC +3 bank=93
+code D3:DBF1-D3:DBF3 m16 x16 t1
+copargs D3:DBF1 +3 bank=93
+code D3:DBF6-D3:DBF8 m16 x16 t1
+copargs D3:DBF6 +3 bank=93
+code D3:DBFB-D3:DBFC m16 x16 t1

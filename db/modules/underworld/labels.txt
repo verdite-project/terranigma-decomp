@@ -1,0 +1,10 @@
+# <address> <kind> <name>     (docs/database.md of the toolkit)
+D3:DB82 data Portal_ElderHeader
+D3:DB87 routine Portal_ElderScript
+D3:DBA2 local stand
+D3:DBAD local talk
+D3:DBBD entry Portal_ElderQuestion
+D3:DBC2 table Portal_ElderAnswers
+D3:DBC8 entry Portal_ElderTalkAgain
+D3:DBD0 routine Portal_ElderAdvice
+D3:DBD7 routine Portal_ElderOpensWay

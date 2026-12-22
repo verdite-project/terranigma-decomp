@@ -1,0 +1,92 @@
+# Story flags whose meaning the code shows. Format: docs/database.md of the toolkit.
+FLAG_KING_GOSSIP_HEARD     $059 StoryFlag   # the talk about King and Princess in the dining hall is over: set by LoireCastle_DinerScript
+FLAG_GROOM_CANDIDATE       $05A StoryFlag   # the hero has said that he wants to marry the Princess; the way right in the lounge is free: set by LoireCastle_LoungeGuardScript
+FLAG_CANDIDATES_CALLED     $060 StoryFlag   # the guard of the lounge fetches the candidates to the audience: set by LoireCastle_RoydScript
+FLAG_GROOM_TASK_TAKEN      $061 StoryFlag   # the hero has heard the rules: find out why the Princess does not speak: set by LoireCastle_ButlerScript
+FLAG_FYDA_MET_AT_COURT     $062 StoryFlag   # first talk to the attendant of the Princess: set by LoireCastle_FydaScript
+FLAG_PRINCESS_MET          $063 StoryFlag   # the Princess did not answer; the butler explains only after this and $0E8: set by LoireCastle_PrincessScript
+FLAG_JAIL_KEY_PROMISED     $066 StoryFlag   # the hero will fetch the key for the thief; the sleeping guard can be searched: set by LoireCastle_ThiefScript
+FLAG_THIEF_REFUSED         $067 StoryFlag   # the hero has once said no to the thief: set by LoireCastle_ThiefScript
+FLAG_JAIL_KEY_TAKEN        $068 StoryFlag   # the key of the jail is out of the pocket of the guard: set by LoireCastle_SearchGuard
+FLAG_THIEF_FREED           $069 StoryFlag   # the thief has left the cell: set by LoireCastle_ThiefScript
+FLAG_NIGHT_PRINCESS_LEFT   $06A StoryFlag   # the Princess has walked away from the hero in the night corridor: set by LoireCastle_NightPrincessScript
+FLAG_MEILIN_HAS_PORTRAIT   $06B StoryFlag   # Meilin has taken the portrait back: set by LoireCastle_MeilinScript
+FLAG_AUDIENCE_OVER         $06E StoryFlag   # the Princess has remembered her home and the King has ended the audience: set by LoireCastle_KingScript
+FLAG_MEILIN_AFTER_AUDIENCE $071 StoryFlag   # Meilin has met the hero after that audience: set by LoireCastle_MeilinScript
+FLAG_NIGHT_PRINCESS_MET    $075 StoryFlag   # the hero has met the Princess in the night corridor: set by LoireCastle_NightPrincessScript
+FLAG_LOIRE_AFTER_081       $078 StoryFlag   # Loire has changed after $081: set by Towns_GrowthScript
+FLAG_TOWN_0DA_AFTER_DEEDS  $079 StoryFlag   # the town of map $0DA has changed after five deeds there: set by Towns_GrowthScript
+FLAG_MASSAGE_TIPPED        $090 StoryFlag   # the first tip for the massage has been paid: set by Quatro_MassageDancerScript, later ones are larger
+FLAG_DRAGOON_CASTLE_LEFT   $0B4 StoryFlag   # Meilin and Perel have gone after the fall of the castle: set by Dragoon_FarewellScript
+FLAG_ELLE_CAUGHT           $0BC StoryFlag   # the hero has seen Wong and Royd catch Princess Elle, and is in the pit again: set by Dragoon_CaughtElleScript
+FLAG_PIT_CHAIN_DOWN        $0BD StoryFlag   # Fyda has let a chain down into the pit: set by Dragoon_VoiceAbovePitScript
+FLAG_MIRAGES_BROKEN        $0BE StoryFlag   # the trap with the two mirages of Elle is over: set by Dragoon_MirageRoomScript
+FLAG_FYDA_WENT_AHEAD       $0BF StoryFlag   # Fyda has left the sealed hall through the wall that Perel broke: set by Dragoon_FydaAtHoleScript
+FLAG_FYDA_AFTER_PIT        $0C2 StoryFlag   # Fyda has talked to the hero after pulling him up: set by Dragoon_FydaAfterPitScript
+FLAG_MEILIN_LEFT_PIT       $0C3 StoryFlag   # Meilin has mocked the hero in the pit and gone: set by Dragoon_MeilinAtPitScript
+FLAG_SECRET_WALL_TOLD      $0C4 StoryFlag   # Meilin has told of the wall opposite the statue without a partner; its switch works: set by Dragoon_MeilinInHallScript
+FLAG_FYDA_FIGHTS_ROYD      $0C5 StoryFlag   # Fyda holds Royd back while the hero leaves with the Princess: set by Dragoon_FydaAgainstRoydScript
+FLAG_DRAIN_OPEN            $0C6 StoryFlag   # Meilin has opened the way to the drain: set by Dragoon_MeilinAtDrainScript
+FLAG_ROYD_GAVE_WAY         $0C7 StoryFlag   # Royd lets them go: set by Dragoon_RoydGivesWayScript
+FLAG_GATE_GUARD_LURED      $0C8 StoryFlag   # Perel has led the guard of the gate away: set by Dragoon_GateSceneScript
+FLAG_HERO_LEFT_BY_DRAIN    $0C9 StoryFlag   # the hero is in the drain without the Princess: set by Dragoon_DrainScript
+FLAG_WONG_JUDGED           $0CA StoryFlag   # Royd and Elle have turned on Wong: set by Dragoon_WongJudgedScript
+FLAG_ELLE_STAYS            $0CB StoryFlag   # Elle waits at the drain for Fyda: set by Dragoon_DrainScript
+FLAG_DRAGOON_FALLS         $0CC StoryFlag   # the castle begins to fall: set by Dragoon_MirageFooledGuardsScript
+FLAG_ELLE_VOICE_HEARD      $0CD StoryFlag   # the apparition at the locked cell has asked for help and is gone: set by Dragoon_ElleApparitionScript
+FLAG_KING_GREETED          $0E8 StoryFlag   # the King has welcomed the hero: set by LoireCastle_KingTalkScript
+FLAG_LOURAN_NIGHT_BEGAN    $132 StoryFlag   # the hero has woken in the inn of the dead town: set by Louran_WakeUpScript
+FLAG_MEILIN_LEFT_LOURAN    $133 StoryFlag   # Meilin has learned the truth and run away; Louran is a ruin: set by Louran_MeilinSceneScript
+FLAG_TURBO_HAS_SCARF       $134 StoryFlag   # Meilin's dog has got the scarf and shows the way: set by Louran_TurboAtGraveScript
+FLAG_LOURAN_DEAD_SEEN      $142 StoryFlag   # the first look at the walking dead in front of the inn: set by Louran_FirstLookScript
+FLAG_SCARF_TALK            $143 StoryFlag   # Yomi has spoken about the scarf: set by Louran_YomiScarfScript
+FLAG_TURBO_CALLED          $144 StoryFlag   # the dog has asked the hero to follow: set by Louran_TurboLeadsScript
+FLAG_TURBO_REACHED_DOOR    $145 StoryFlag   # the dog has gone into the house of the mage in the north: set by Louran_TurboLeadsScript
+FLAG_TURBO_WENT_UP         $146 StoryFlag   # the dog has run on through map $1CF: set by Louran_TurboOnStairsScript
+FLAG_TURBO_AT_MEILIN       $147 StoryFlag   # the dog is in Meilin's hiding place: set by Louran_TurboFindsMeilinScript
+FLAG_LOURAN_DONE           $152 StoryFlag   # Meihou has apologized; Louran is over: set by Louran_MeihouScript
+FLAG_MERMAIDS_FREE         $169 StoryFlag   # the monsters of the last room are beaten, the mermaids are back: set by MermaidTower_LastRoomScript
+FLAG_RING_RECEIVED         $16A StoryFlag   # Nana has given the Engagement Ring for Servas: set by MermaidTower_NanaScript
+FLAG_SEWER_SMELL           $16F StoryFlag   # the hero has noticed the smell of the sewer: set by Neotokio_SewerSmellScript
+FLAG_LION_CHASE_SEEN       $170 StoryFlag   # the lion has chased the girl past the hero: set by Neotokio_GirlRunsScript
+FLAG_LEIM_RECOGNIZED       $171 StoryFlag   # the lion of the sewer has turned out to be Leim: set by Neotokio_LeimScript
+FLAG_STARSTONE_FROM_GIRL   $172 StoryFlag   # the girl has given the Starstone: set by Neotokio_GirlScript
+FLAG_LAB_TOWER_BEGUN       $173 StoryFlag   # the friends have gone in by other doors: set by LabTower_MeihouScript
+FLAG_MEILIN_WENT_IN        $174 StoryFlag   # Meilin has run ahead through the first door: set by LabTower_MeilinAtDoorScript
+FLAG_MEILIN_PAST_CAMERA    $175 StoryFlag   # second meeting with Meilin: set by LabTower_MeilinAtCameraScript
+FLAG_ROBOT_MIRAGE          $176 StoryFlag   # Meilin has made the mirage against the robots: set by LabTower_MeilinMirageScript
+FLAG_CRANE_JOKE            $177 StoryFlag   # Perel has owned up to the crane: set by LabTower_PerelAtCraneScript
+FLAG_BOMBS_RECEIVED        $187 StoryFlag   # the hero has the bombs and Fyda and Royd have left the first room: set by Airship_RoydScript
+FLAG_BOMB_1_SET            $188 StoryFlag   # bomb at the machine of map $292: set by the item (CD:D38B)
+FLAG_BOMB_2_SET            $189 StoryFlag   # bomb on map $293: CD:D3A3
+FLAG_BOMB_3_SET            $18A StoryFlag   # first bomb on map $294: CD:D3BB
+FLAG_BOMB_4_SET            $18B StoryFlag   # second bomb on map $294: CD:D3D3
+FLAG_BOMB_5_SET            $18C StoryFlag   # first bomb on map $28E: CD:D3EB
+FLAG_BOMB_6_SET            $18D StoryFlag   # second bomb on map $28E: CD:D404
+FLAG_BOMB_7_SET            $18E StoryFlag   # bomb on map $28D: CD:D41D
+FLAG_ROYD_AT_BOMB_2        $190 StoryFlag   # second talk to Royd in the ship: set by Airship_RoydAtEngineScript
+FLAG_FYDA_AT_BOMB_3        $191 StoryFlag   # second talk to Fyda in the ship: set by Airship_FydaAtEngineScript
+FLAG_LASER_BROKEN          $192 StoryFlag   # Perel has broken the laser: set by LabTower_PerelAtLaserScript
+FLAG_FYDA_AT_LEVER         $193 StoryFlag   # Fyda stands at the second lever: set by LabTower_FydaAtLeverScript
+FLAG_AIRSHIP_BOARDED       $194 StoryFlag   # the hero is on the deck for the first time: set by Airship_ArrivalScript
+FLAG_BOMBS_LIT             $195 StoryFlag   # all seven bombs burn; Beruga has spoken: set by Airship_FydaAtExitScript
+FLAG_BERUGA_DEAD           $196 StoryFlag   # Beruga has fallen into the propeller: set by Airship_BerugaScript
+FLAG_HEDYN_AFTER_LOURAN    $1A2 StoryFlag   # last talk with Hedyn: set by Louran_HedynAfterScript
+FLAG_TRANSCEIVER_FOUND     $1A8 StoryFlag   # the hero has the transceiver and has heard the girl: set by Neotokio_DrawerScript
+FLAG_SECOND_CALL           $1A9 StoryFlag   # second call of the girl: set by Neotokio_SecondCallScript
+FLAG_THIRD_CALL            $1AA StoryFlag   # third call, with the lion; with the second and the Sewer Key it opens the way down: set by Neotokio_ThirdCallScript
+FLAG_SEWER_ENTRY_OPEN      $1AB StoryFlag   # the hero has found the door of map $3E0 open: set by Neotokio_SewerEntryScript
+FLAG_HEDYN_MET             $1B5 StoryFlag   # Hedyn has been met in the dead town: set by Louran_HedynScript
+FLAG_LOIRE_PHOTO           $220 StoryFlag   # a photo of Loire has been taken: set by the item at CD:D65D
+FLAG_LITZ_PHOTO            $221 StoryFlag   # photo of Litz: CD:D681
+FLAG_FREEDOM_PHOTO         $222 StoryFlag   # photo of Freedom: CD:D66F
+FLAG_NIRLAKE_PHOTO         $223 StoryFlag   # photo of Nirlake: CD:D693
+FLAG_SUNCOAST_PHOTO        $224 StoryFlag   # photo of Suncoast: CD:D6A5
+FLAG_SUNCOAST_AD_LOIRE     $250 StoryFlag   # the office in Loire advertises Suncoast: set by TouristOffice_ClerkScript; the first time gameVar $8A grows by $20
+FLAG_SUNCOAST_AD_FREEDOM   $251 StoryFlag   # the same for the office in Freedom
+FLAG_SUNCOAST_AD_NIRLAKE   $252 StoryFlag   # the same for the office on map $436
+FLAG_COOK_SENT_HERO_OUT    $25A StoryFlag   # the cook has thrown the hero out after the potion went into the pot: set by LoireCastle_CookScript
+FLAG_LOIRE_AFTER_082       $25C StoryFlag   # Loire has changed after $082: set by Towns_GrowthScript
+FLAG_TWO_LEVERS_DONE       $2A6 StoryFlag   # both levers are down, the way is open: set by LabTower_LeverScript
+FLAG_ROYD_SHOT_WALL        $2A7 StoryFlag   # Royd's guns have opened the wall: set by LabTower_ShellLastScript
+FLAG_SHUTTERS_OPEN         $2A8 StoryFlag   # the four switches were pressed together: set by LabTower_SwitchScript

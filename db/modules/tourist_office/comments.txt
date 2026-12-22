@@ -1,0 +1,8 @@
+# <address> head|pre|eol <text>
+D4:F6FC head Clerk of every tourist office. With a camera selected ($53) and at least one photo she asks for the photos and goes through the
+D4:F6FC head towns in turn: Loire, Litz, Freedom, Nirlake, Suncoast; each only when its flag is set and it is not the town of the office. $001 =
+D4:F6FC head one was handed over. The first photo of Suncoast in each of three offices adds $20 to gameVar $8A.
+D4:F6FC head Maps $0ED Tourist, $344 Tourist, $36E Tourist, $385 Tourist, $3F0 Tourist, $3FE Tourist, $436. Tests FLAG_LOIRE_PHOTO ($220),
+D4:F6FC head FLAG_LITZ_PHOTO ($221), FLAG_FREEDOM_PHOTO ($222), FLAG_NIRLAKE_PHOTO ($223), FLAG_SUNCOAST_PHOTO ($224), FLAG_SUNCOAST_AD_LOIRE
+D4:F6FC head ($250), FLAG_SUNCOAST_AD_FREEDOM ($251), FLAG_SUNCOAST_AD_NIRLAKE ($252). Sets FLAG_SUNCOAST_AD_LOIRE ($250),
+D4:F6FC head FLAG_SUNCOAST_AD_FREEDOM ($251), FLAG_SUNCOAST_AD_NIRLAKE ($252).
