@@ -91,8 +91,67 @@ D2:C929 +$2 ptr16 bank=92  # ptrfield, seeds.txt:357
 D2:D3E1 +$2 ptr16 bank=92  # ptrfield, seeds.txt:380
 D2:D437 +$2 ptr16 bank=92  # ptrfield, seeds.txt:336
 D9:F9EA +$3 ptr24  # loaded at CD:957B/CD:9586 as address and bank
+D9:F9EE +$3 ptr24  # ptrfield, trace.txt:2
+D9:F9F2 +$3 ptr24  # ptrfield, trace.txt:2
+D9:F9F6 +$3 ptr24  # ptrfield, trace.txt:2
+D9:F9FA +$3 ptr24  # ptrfield, trace.txt:2
+D9:F9FE +$3 ptr24  # ptrfield, trace.txt:2
+D9:FA02 +$3 ptr24  # ptrfield, trace.txt:2
+D9:FA06 +$3 ptr24  # ptrfield, trace.txt:2
+D9:FA0A +$3 ptr24  # ptrfield, trace.txt:2
+D9:FA0E +$3 ptr24  # ptrfield, trace.txt:2
+D9:FA12 +$3 ptr24  # ptrfield, trace.txt:2
+D9:FA16 +$3 ptr24  # ptrfield, trace.txt:2
+D9:FA1A +$3 ptr24  # ptrfield, trace.txt:2
+D9:FA1E +$3 ptr24  # ptrfield, trace.txt:2
+D9:FA22 +$3 ptr24  # ptrfield, trace.txt:2
+D9:FA26 +$3 ptr24  # ptrfield, trace.txt:2
+D9:FA2A +$3 ptr24  # ptrfield, trace.txt:2
+D9:FA2E +$3 ptr24  # ptrfield, trace.txt:2
+D9:FA32 +$3 ptr24  # ptrfield, trace.txt:2
+D9:FA36 +$3 ptr24  # ptrfield, trace.txt:2
+D9:FA3A +$3 ptr24  # ptrfield, trace.txt:2
+D9:FA3E +$3 ptr24  # ptrfield, trace.txt:2
+D9:FA42 +$3 ptr24  # ptrfield, trace.txt:2
+D9:FA46 +$3 ptr24  # ptrfield, trace.txt:2
+D9:FA4A +$3 ptr24  # ptrfield, trace.txt:2
+D9:FA4E +$3 ptr24  # ptrfield, trace.txt:2
+D9:FA52 +$3 ptr24  # ptrfield, trace.txt:2
+D9:FA56 +$3 ptr24  # ptrfield, trace.txt:2
+D9:FA5A +$3 ptr24  # ptrfield, trace.txt:2
 D9:FA5E +$3 ptr24  # ptrfield, seeds.txt:350
+D9:FA5E +$3 ptr24  # ptrfield, trace.txt:2
 D9:FA62 +$3 ptr24  # ptrfield, seeds.txt:330
+D9:FA62 +$3 ptr24  # ptrfield, trace.txt:2
+D9:FA66 +$3 ptr24  # ptrfield, trace.txt:2
+D9:FA6A +$3 ptr24  # ptrfield, trace.txt:2
+D9:FA6E +$3 ptr24  # ptrfield, trace.txt:2
+D9:FA72 +$3 ptr24  # ptrfield, trace.txt:2
+D9:FA76 +$3 ptr24  # ptrfield, trace.txt:2
+D9:FA7A +$3 ptr24  # ptrfield, trace.txt:2
+D9:FA7E +$3 ptr24  # ptrfield, trace.txt:2
+D9:FA82 +$3 ptr24  # ptrfield, trace.txt:2
+D9:FA86 +$3 ptr24  # ptrfield, trace.txt:2
+D9:FA8A +$3 ptr24  # ptrfield, trace.txt:2
+D9:FA8E +$3 ptr24  # ptrfield, trace.txt:2
+D9:FA92 +$3 ptr24  # ptrfield, trace.txt:2
+D9:FA96 +$3 ptr24  # ptrfield, trace.txt:2
+D9:FA9A +$3 ptr24  # ptrfield, trace.txt:2
+D9:FA9E +$3 ptr24  # ptrfield, trace.txt:2
+D9:FAA2 +$3 ptr24  # ptrfield, trace.txt:2
+D9:FAA6 +$3 ptr24  # ptrfield, trace.txt:2
+D9:FAAA +$3 ptr24  # ptrfield, trace.txt:2
+D9:FAAE +$3 ptr24  # ptrfield, trace.txt:2
+D9:FAB2 +$3 ptr24  # ptrfield, trace.txt:2
+D9:FAB6 +$3 ptr24  # ptrfield, trace.txt:2
+D9:FABA +$3 ptr24  # ptrfield, trace.txt:2
+D9:FABE +$3 ptr24  # ptrfield, trace.txt:2
+D9:FAC2 +$3 ptr24  # ptrfield, trace.txt:2
+D9:FAC6 +$3 ptr24  # ptrfield, trace.txt:2
+D9:FACA +$3 ptr24  # ptrfield, trace.txt:2
+D9:FACE +$3 ptr24  # ptrfield, trace.txt:2
+D9:FAD2 +$3 ptr24  # ptrfield, trace.txt:2
+D9:FAD6 +$3 ptr24  # ptrfield, trace.txt:2
 DC:8000 +$C ptr16 bank=9C  # ptrfield, seeds.txt:323
 DC:80C3 +$2 ptr16 bank=9C  # ptrfield, seeds.txt:324
 DC:80C9 +$2 ptr16 bank=9C  # ptrfield, seeds.txt:324

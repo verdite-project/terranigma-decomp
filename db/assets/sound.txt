@@ -1,0 +1,75 @@
+# db/assets/sound.txt -- ROM ranges rebuilt by tools/formats/sound/cli.py from assets/sound/.
+# Format: docs/database.md of the toolkit. Contents of each range: docs/formats/sound.md.
+#
+# start    length    path of the built binary                     fields
+!build {python} tools/formats/sound/cli.py build --build-dir {build}
+
+C6:AC42    +$C94     {build}/assets/sound/driver.bin           label=Sound_Driver  note=upload blocks: program of the sound CPU
+C8:2191    +$AE1     {build}/assets/sound/effects.bin          label=Sound_Effects  note=upload blocks and sample list
+D1:6C03    +$AE1     {build}/assets/sound/effects_copy.bin     label=Sound_EffectsCopy  note=the same bytes once more
+D9:F9EE    +$EC      {build}/assets/sound/song_table.bin       label=Sound_SongTable  note=24-bit address of the pack, echo delay
+DA:8002    +$162     {build}/assets/sound/song_script.bin      label=Sound_SongScript  note=load commands of the scene loader
+DC:FDB4    +$24A     {build}/assets/sound/song_51.bin          label=Sound_Song51
+DE:F6AB    +$951     {build}/assets/sound/song_12.bin          label=Sound_Song12
+DF:FDE7    +$219     {build}/assets/sound/song_28.bin          label=Sound_Song28
+E0:FA38    +$5A9     {build}/assets/sound/song_49.bin          label=Sound_Song49
+E3:D000    +$3000    {build}/assets/sound/spare.bin            label=Sound_Spare  note=unused bytes: room for songs that outgrow their place
+E5:FF83    +$7D      {build}/assets/sound/song_00.bin          label=Sound_Song00
+E6:8000    +$21E4    {build}/assets/sound/song_57.bin          label=Sound_Song57
+E7:F9C7    +$61C     {build}/assets/sound/song_45.bin          label=Sound_Song45
+E8:D447    +$1B54    {build}/assets/sound/song_19.bin          label=Sound_Song19
+E9:AD42    +$15B2    {build}/assets/sound/song_07.bin          label=Sound_Song07
+E9:D7B0    +$14B6    {build}/assets/sound/song_55.bin          label=Sound_Song55
+E9:EC66    +$1320    {build}/assets/sound/song_06.bin          label=Sound_Song06
+EA:9404    +$13DD    {build}/assets/sound/song_04.bin          label=Sound_Song04
+EB:9E9D    +$E9C     {build}/assets/sound/song_20.bin          label=Sound_Song20
+EB:AD39    +$DBC     {build}/assets/sound/song_09.bin          label=Sound_Song09
+EB:C8A1    +$D84     {build}/assets/sound/song_10.bin          label=Sound_Song10
+EB:E34E    +$CE1     {build}/assets/sound/song_21.bin          label=Sound_Song21
+EC:8000    +$C82     {build}/assets/sound/song_23.bin          label=Sound_Song23
+EC:8C82    +$C0F     {build}/assets/sound/song_03.bin          label=Sound_Song03
+EC:9891    +$B8B     {build}/assets/sound/song_17.bin          label=Sound_Song17
+EC:D9D8    +$A31     {build}/assets/sound/song_38.bin          label=Sound_Song38
+ED:9EE4    +$982     {build}/assets/sound/song_42.bin          label=Sound_Song42
+ED:A866    +$976     {build}/assets/sound/song_14.bin          label=Sound_Song14
+ED:CDBD    +$922     {build}/assets/sound/song_18.bin          label=Sound_Song18
+ED:D6DF    +$913     {build}/assets/sound/song_25.bin          label=Sound_Song25
+ED:DFF2    +$908     {build}/assets/sound/song_01.bin          label=Sound_Song01
+ED:F1E2    +$8DE     {build}/assets/sound/song_02.bin          label=Sound_Song02
+EE:9173    +$88F     {build}/assets/sound/song_44.bin          label=Sound_Song44
+EE:9A02    +$87F     {build}/assets/sound/song_08.bin          label=Sound_Song08
+EF:C7E4    +$780     {build}/assets/sound/song_31.bin          label=Sound_Song31
+EF:CF64    +$725     {build}/assets/sound/song_13.bin          label=Sound_Song13
+EF:D689    +$700     {build}/assets/sound/song_39.bin          label=Sound_Song39
+EF:DD89    +$6DE     {build}/assets/sound/song_30.bin          label=Sound_Song30
+EF:E467    +$6DA     {build}/assets/sound/song_43.bin          label=Sound_Song43
+EF:EB41    +$6D9     {build}/assets/sound/song_15.bin          label=Sound_Song15
+EF:F8D1    +$6B1     {build}/assets/sound/song_50.bin          label=Sound_Song50
+F0:A583    +$60B     {build}/assets/sound/song_27.bin          label=Sound_Song27
+F0:EC6E    +$56B     {build}/assets/sound/song_47.bin          label=Sound_Song47
+F0:F1D9    +$568     {build}/assets/sound/song_54.bin          label=Sound_Song54
+F1:9496    +$507     {build}/assets/sound/song_53.bin          label=Sound_Song53
+F1:999D    +$504     {build}/assets/sound/song_05.bin          label=Sound_Song05
+F1:9EA1    +$4FC     {build}/assets/sound/song_24.bin          label=Sound_Song24
+F1:A39D    +$4C7     {build}/assets/sound/song_36.bin          label=Sound_Song36
+F1:A864    +$4B6     {build}/assets/sound/song_37.bin          label=Sound_Song37
+F1:C3E7    +$46E     {build}/assets/sound/song_48.bin          label=Sound_Song48
+F1:DD66    +$407     {build}/assets/sound/song_35.bin          label=Sound_Song35
+F2:9703    +$39D     {build}/assets/sound/song_40.bin          label=Sound_Song40
+F2:BE5B    +$2FE     {build}/assets/sound/song_46.bin          label=Sound_Song46
+F2:C455    +$2ED     {build}/assets/sound/song_34.bin          label=Sound_Song34
+F2:DD51    +$28F     {build}/assets/sound/song_41.bin          label=Sound_Song41
+F2:F12A    +$25C     {build}/assets/sound/song_33.bin          label=Sound_Song33
+F3:8AA6    +$210     {build}/assets/sound/song_32.bin          label=Sound_Song32
+F3:8CB6    +$20F     {build}/assets/sound/song_22.bin          label=Sound_Song22
+F3:AA15    +$1D6     {build}/assets/sound/song_16.bin          label=Sound_Song16
+F3:B68C    +$1BA     {build}/assets/sound/song_26.bin          label=Sound_Song26
+F3:C804    +$14E     {build}/assets/sound/song_58.bin          label=Sound_Song58
+F3:C952    +$148     {build}/assets/sound/song_52.bin          label=Sound_Song52
+F3:CA9A    +$145     {build}/assets/sound/song_11.bin          label=Sound_Song11
+F3:D206    +$134     {build}/assets/sound/song_29.bin          label=Sound_Song29
+F4:899A    +$8C      {build}/assets/sound/song_56.bin          label=Sound_Song56
+FA:8000    +$8000    {build}/assets/sound/samples_FA.bin       label=Sound_Samples  note=BRR samples
+FB:8000    +$8000    {build}/assets/sound/samples_FB.bin       label=Sound_Samples_FB  note=BRR samples, continued
+FC:8000    +$8000    {build}/assets/sound/samples_FC.bin       label=Sound_Samples_FC  note=BRR samples, continued
+FD:8000    +$D38     {build}/assets/sound/samples_FD.bin       label=Sound_Samples_FD  note=BRR samples, continued
