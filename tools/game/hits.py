@@ -512,7 +512,9 @@ def main():
     print("cases:", ", ".join("%s %d" % c for c in sorted(CASES.items())))
     for name in sorted(count):
         print("%-30s %5d results, %d differ%s" % (name, count[name], len(bad[name]), "".join("\n      " + t for t in bad[name][:3])))
-    sys.exit(1 if any(bad.values()) else 0)
+    if not sum(count.values()):
+        print("NOTHING MEASURED: no hit in any job")
+    sys.exit(1 if any(bad.values()) or not sum(count.values()) else 0)
 
 
 if __name__ == "__main__":
