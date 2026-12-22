@@ -8,11 +8,11 @@ Everything below works from the tracked files, the ROM (`baserom.sfc`) and `make
 
 ```
 python tools/emu/mkstate.py --rom baserom.sfc --states build/emu/states     # the start states of the jobs (13 s)
-python tools/emu/movedcheck.py build/play-moved --sample                    # the everyday check of both moved ROMs
-python tools/emu/movedcheck.py build/play-moved --list tools/emu/joblists/milestone.txt      # the milestone check
+python tools/emu/jobcmp.py lint tools/emu/joblists/maps.jsonl               # checks a list without an emulator
 ```
 
-Add `--workers 4` to keep the number of emulators small; the default is the number of processors less two.
+A short sample for every day and one for milestones are not chosen yet: `jobcmp.py sample` wants the result of the
+original for every job of the lists, and the full lists have been compared in part only (below).
 
 ## Input scripts
 
@@ -23,7 +23,7 @@ All begin at power-on, unless the table says otherwise. A script is played with
 | script | frames | what happens |
 |---|---:|---|
 | `start.inp` | 4,093 | title, name, the first talk, out of the bed (state `control`); to the desk, a game saved there (state `saved`) |
-| `story.inp` | 61,713 | the houses, the friends, pots thrown at the blue door, the box and its rooms, the first weapon taken and worn, the frozen village, the way under the ground, the first tower with fights and a stone, a defeat and the return |
+| `story.inp` | 56,925 | the houses, the friends, pots thrown at the blue door, the box and its rooms, the first weapon taken and worn, the frozen village, the way under the ground, the first tower with fights and a stone |
 | `scout.inp`, `walk.inp` | | the first runs: up to the first room |
 | `menu.inp`, `games_*.inp`, `save_again.inp` | | begin at a job's start state; played by the jobs that name them |
 
@@ -38,7 +38,7 @@ them, because each moved ROM would have to play the whole script first.
 |---|---:|---:|---|---|
 | `maps.jsonl` | 911 | 546,600 | forced | one per map that has a list of actors: the game's own map change to the first door that leads there, armed; then from one actor to the next |
 | `flags.jsonl` | 911 | 546,600 | forced | the same with three in eight of the story flags set at random |
-| `extra.jsonl` | 78 | 49,560 | forced | the menu (12), every item (53), fights with eight weapons, loading, copying and erasing saved games, the title sequence, a defeat |
+| `extra.jsonl` | 86 | 63,960 | forced | the menu (12), every item (53), fights with eight weapons, the maps of eight strong enemies, loading, copying and erasing saved games, the title sequence, a defeat |
 | `legit.jsonl` | 7 | 6,100 | legit | from the start states with nothing but the pad |
 
 `python tools/emu/joblists/make.py` prints the first three number columns; `python tools/emu/jobcmp.py lint LIST` checks a list.
@@ -48,14 +48,78 @@ action or writes to work RAM is `forced`: it shows what the code does when it is
 The two coverage sets are kept in separate files, `merged.cov.tsv` and `merged_forced.cov.tsv`.
 
 Every job with an action has a requirement that proves it: the map ran with the change to it finished, the thing is
-in the bag, the menu's own loop ran, experience was won, the list of saved games and then the saved room ran. A job
-whose requirement is not met has failed, whatever else it did.
+in the bag, the menu's own loop ran, experience was won, the enemy with that number was there,
+the list of saved games and then the saved room ran. A job whose requirement is not met has failed, whatever else it did.
 
 ### Maps
 
 A map number is a word; the door lists (81:8000) have $450 entries. 911 of them have a list of actors, and those are the
 maps of the list: `make.py` counts them. 852 are reached through a door, 12 more from a script; the other 47 get a point in
 the corner, where the player may stand outside of the picture.
+
+## How much of the code runs
+
+```
+for s in start walk scout story; do python tools/emu/run.py --rom baserom.sfc --inputs inputs/$s.inp --name $s --trace; done
+for l in maps flags extra legit; do mkdir -p build/emu/batch/$l; cp tools/emu/joblists/$l.jsonl build/emu/batch/$l/jobs.jsonl
+    python tools/emu/batch.py run $l --workers 4; done
+python tools/emu/coverage.py merge; python tools/emu/coverage.py report
+```
+
+The long ones are `story.inp` (14 minutes traced) and the lists `maps` and `flags` (about 50 minutes each with three
+workers). A batch can be stopped (`build/emu/batch/NAME/STOP`) and goes on with the same command. Do not make start states
+while a batch runs: a job whose state is missing at that moment goes on from the job before it.
+
+Of the 81,314 bytes of code in the code map at 5481e7f these ran:
+
+| set | bytes | share |
+|---|---:|---:|
+| `legit`: the four scripts and `legit.jsonl` | 49,914 | 61.4 % |
+| both sets | 64,650 | 79.5 % |
+
+`flags.jsonl` is in these numbers with 455 of its 911 jobs. Besides, 37,546 instructions (85,201 bytes with their operands) ran
+that the code map does not have, most of them scripts of actors, and 146 instructions ran with other register widths than
+the code map says. The report lists both.
+
+## The same jobs on moved ROMs
+
+```
+make moved BUILD=build/play
+for r in base rot pad; do python tools/emu/mkstate.py --rom ROM --states build/cmp/states/$r; done
+python tools/emu/jobcmp.py run tools/emu/joblists/maps.jsonl build/cmp/maps --states build/cmp/states \
+    --b rot=build/play-rot/terranigma.sfc --b pad=build/play-pad/terranigma.sfc --workers 4
+python tools/emu/joblists/firstdiff.py build/cmp/maps --states build/cmp/states --b pad=build/play-pad/terranigma.sfc
+```
+
+ROM is `baserom.sfc`, `build/play-rot/terranigma.sfc` and `build/play-pad/terranigma.sfc`. At present `mkstate.py` ends with an
+error on both moved ROMs, because they do not get to the state `saved`; `control` is made before that, and it is the
+only one that `maps.jsonl` and `flags.jsonl` need.
+
+`firstdiff.py` plays every differing job again on both ROMs, logs the instructions around the first differing
+frame, and puts the jobs into groups by the first instruction that is not the same place in both.
+
+### State of the moved ROMs built from 5481e7f
+
+The scripts, with `python tools/emu/compare.py --a baserom.sfc --b ROM --inputs inputs/NAME.inp --channels video,apu,spc,ppu,wram_safe`:
+`walk.inp` is identical on both (9,788 frames); `start.inp` differs from frame 3,656 on rot and from 3,700 on pad.
+
+The jobs: the first 181 of `maps.jsonl` on rot, of which 2 are identical, and the first 252 on pad, of which 180 are identical
+(`jobcmp.py summary OUT` prints them). The causes that `firstdiff.py` led to, each an address that the database
+does not know as one:
+
+| ROM | jobs | where | what does not move |
+|---|---:|---|---|
+| rot | nearly all | the lists of actors, 82:8000 and 83:8000 | the lists move; the far addresses in their entries (script header, graphics, task) do not |
+| rot | 1, `start.inp` | C4:87FE | entries of the jump table behind the first ones |
+| rot | `start.inp` | C8:E43F | far address behind a COP command in a script |
+| rot | 1 | C7:8DA1, C7:8DA6 | an address in two halves: `adc #$8000`, and the bank `lda #$B6` |
+| pad | 40 | C4:DD47, D2:E5A4, C7:F4BA, D0:919A and others | calls in code that is not in the code map |
+| pad | 5 | C0:D116, C0:D11B | `lda #$E11C` and its bank `$80` |
+| pad | 3 | C4:C287 | `adc #$E981`: palettes in bank B1 |
+| pad | 2 | F1:E971 | the bytes put in front of it cut a set of tiles that is addressed as one |
+
+The asset cache at `$041E` keeps the low byte of an address when an entry is dropped, so its loops may run another
+number of times on a moved ROM. This changes nothing that is seen; `firstdiff.py` passes over it.
 
 ## Cells and tables that the plug-in relies on
 
