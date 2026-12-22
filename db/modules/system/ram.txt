@@ -1,0 +1,71 @@
+# RAM used by the engine itself: direct-page cells that other code uses for other things. Format: docs/database.md of the toolkit.
+7E:0036 2 copParams           in=C0:8378-C0:C440 note=address of the next parameter byte of the COP in progress
+7E:0038 2 copBank             in=C0:8378-C0:C440 note=bank of the COP in progress
+7E:001C 2 pointX              in=C0:89DA-C0:EC1C,C0:F9F7-C0:FA26 note=map point in pixels for 8D:8C7E (map offset of a point)
+7E:0022 2 pointY              in=C0:89DA-C0:EC1C,C0:F9F7-C0:FA26
+7E:003A 3 velListPtr          in=C0:8F32-C0:8F85,C0:B6F9-C0:B729,C0:B7F0-C0:B816,C0:BBDB-C0:BC2F,C0:F251-C0:F3F1 note=entry of a velocity table or list; bank normally $7F
+# --- wall code
+7E:0066 3 tileRules           in=C0:D101-C0:E15C note=80:E11C, one word per tile type: negative = stops, bit 0 = sprite priority 3
+7E:0002 2 tilePriority        in=C0:D101-C0:D1A9 note=priority bits for oamAttr found by the wall code
+7E:000E 2 cellsLeft           in=C0:C092-C0:C164,C0:C4A9-C0:C50F,C0:D295-C0:D344,C0:D682-C0:D739,C0:DA31-C0:DB00,C0:DDA0-C0:DE60 note=map cells of the side still to test
+7E:0000 2 cellTopLeft         in=C0:CB97-C0:CED1 note=map offset of the cell under the top left corner of the player's box
+7E:0002 2 tileTopLeft         in=C0:CB97-C0:D0CF note=tile types under the four corners of the player's box
+7E:0004 2 tileTopRight        in=C0:CB97-C0:D0CF
+7E:0006 2 tileBottomLeft      in=C0:CB97-C0:D0CF
+7E:0008 2 tileBottomRight     in=C0:CB97-C0:D0CF
+7E:001E 2 pixelInCellX        in=C0:CB97-C0:D0CF note=x of the left edge inside its cell, 0 = one column only
+7E:0024 2 pixelInCellY        in=C0:CB97-C0:D0CF
+# --- drawing
+7E:00CD 2 oamHighPtr          in=C0:EC1C-C0:F0B1 note=next byte of oamHighBuffer
+7E:00CF 2 oamHighLeft         in=C0:EC1C-C0:F0B1 note=sprites still to come in that byte
+7E:00D1 2 oamHighBits         in=C0:EC1C-C0:F0B1 note=the byte being collected
+7E:000A 2 streamListPtr1      in=C0:EC1C-C0:F189 note=write position in the list of VRAM copies for upper tile halves (list starts at the address in 7E:0D22)
+7E:0008 2 streamListPtr2      in=C0:EC1C-C0:F189 note=the same for the lower halves, $38 bytes behind
+7E:001E 2 drawScrollX         in=C0:EC1C-C0:F0B1 note=scrollX - $10
+7E:0024 2 drawScrollY         in=C0:EC1C-C0:F0B1 note=scrollY - $10
+7E:001C 2 drawX               in=C0:EE14-C0:F0E0 note=screen position of the frame box + $10
+7E:0022 2 drawY               in=C0:EE14-C0:F0E0
+7E:0004 2 drawAttr            in=C0:EE14-C0:F136 note=oamAttr of the actor
+7E:0002 2 drawPriority        in=C0:EE14-C0:F08A note=always 0; ORed into the attribute word
+7E:0010 2 piecesLeft          in=C0:EE14-C0:F08A,C0:F189-C0:F22E
+7E:000C 2 streamSlot          in=C0:F08A-C0:F136 note=first tile number of the actor's VRAM slot
+7E:0012 2 streamTile          in=C0:EF70-C0:F189
+7E:0014 2 streamTileCount     in=C0:F0B1-C0:F22E
+7E:006A 3 streamTileList      in=C0:EF70-C0:F22E note=7F:0CC2, the different tiles of the frame, each with bit 15 set
+7E:0066 3 streamGfx           in=C0:F0B1-C0:F22E note=tile data of the graphics set
+7F:0CC2 $16 streamTiles       note=tile numbers of the current frame of a streamed actor, 0 ends the list
+7E:0D24 $10 streamedFrames    note=frame address and bank last copied for player, streamedActor1, streamedActor2 and all others (4 bytes each)
+7E:0D22 2 streamListStart     note=start of the list of VRAM copies in use
+7F:0CA0 2 oamAfterOverlay     note=sprite list offset behind the overlay sprites
+7F:0810 2 overlayBytes        note=bytes in overlaySprites (sprites at fixed screen places), 0 = none
+7F:0992 6 overlaySprites      note=x, y, tile word, ended by a tile word 0
+7F:080E 2 mapSpriteBytes      note=bytes in mapSprites, emptied by every OAM build
+7F:0812 6 mapSprites          note=x, y on the map, tile word
+# --- building the actors of a map
+7E:006E 3 spawnListPtr        in=C0:F3F1-C0:F7F3 note=next entry of the spawn list
+7E:006A 3 spawnHeaderPtr      in=C0:F4EA-C0:FA4E note=header in front of the actor's script: animation, flags, flags2
+7E:0066 3 spawnGfxPtr         in=C0:F4EA-C0:FA6E note=graphics record of the entry
+7E:006A 3 gfxRecordPtr        in=C0:FA6E-C0:FE0E note=graphics record being loaded, Y = offset
+7E:0066 3 unpackSource        in=C0:9B29-C0:9B57,C0:FA90-C0:FBA0,C0:FBE4-C0:FE0E note=source of 86:83BE and 86:84B9
+7E:00B7 2 unpackSize          in=C0:9B29-C0:9B57,C0:FA4E-C0:FE8F note=bytes unpacked
+7E:00B9 2 unpackDest          in=C0:9B29-C0:9B57,C0:FA4E-C0:FE8F
+7E:00BB 2 unpackDestBank      in=C0:9B29-C0:9B57,C0:FA4E-C0:FE8F
+7E:00BD 2 frameHeapEnd        in=C0:FA4E-C0:FF0E note=used bytes of the frame sets at 7E:7000
+7E:00BF 2 frameHeapLast       in=C0:FA4E-C0:FF0E note=start of the frame set loaded last
+7E:00C1 2 velHeapEnd          in=C0:FA4E-C0:FF0E note=used bytes of the velocity tables at 7F:4000
+7E:00C3 2 velHeapLast         in=C0:FA4E-C0:FF0E
+7E:00C5 2 pieceOldPalette     in=C0:FA4E-C0:FF0E note=palette bits the pieces of the frame set have
+7E:00C7 2 pieceNewPalette     in=C0:FA4E-C0:FF0E note=palette bits they shall have
+7E:00C9 2 pieceOldTile        in=C0:FA4E-C0:FF0E note=first tile the pieces count from
+7E:00CB 2 pieceNewTile        in=C0:FA4E-C0:FF0E note=first tile in VRAM
+7E:0046 2 lastWanderStyle     in=C0:F4EA-C0:FF0E note=values of the graphics record loaded last, for the next actors that share it
+7E:0048 2 lastVelTable        in=C0:F4EA-C0:FF0E
+7E:004A 2 lastStatRecord      in=C0:F4EA-C0:FF0E
+7E:004C 2 tileBank            in=C0:F4EA-C0:FF0E note=$1000 for actors with tile bit 8 set (second sprite page), else 0
+# --- waves (COP_WAVE_*)
+7E:6800 $400 waveRowsX        note=horizontal scroll value for each line, twice
+7E:6C00 $400 waveRowsY        note=vertical scroll value for each line, twice
+7E:46B0 7 waveHdmaX           note=indirect HDMA table for waveRowsX
+7E:46CA 7 waveHdmaY           note=indirect HDMA table for waveRowsY
+7E:4500 2 spellScrollX        note=scroll position of BG1 in spell frames (7E:4502 of BG2)
+7E:4504 2 spellScrollY

@@ -1,0 +1,1061 @@
+# Header and line comments of the engine. Format: docs/database.md of the toolkit.
+C0:8017 head Start after the reset: native mode, 16-bit A and index, D = 0, stack at $01FF, DB = $81; PPU and CPU
+C0:8017 head registers (86:B9CB), RAM (86:B8D6), sound program (86:AA9C). Then loads map 1 (nextMap = 1, mapLoading)
+C0:8017 head with 8D:86F8 and falls into Main_Loop.
+C0:8043 head One frame: waits for the vertical blank and reads the pads (86:8000), pause (Main_CheckPause), new HDMA
+C0:8043 head list, early tasks, map change if nextMap is set (8D:86F8), exits of the map (8D:8797), then through
+C0:8043 head mainFrame to the part for the current frameMode, which jumps back here.
+C0:805D head Normal frame, NMI off: all actors, drawing order, both fight tests (85:D319 player's side attacks,
+C0:805D head 85:D3A4 enemies attack), scrolling, late tasks, sprite list, status display, song request, choice of the
+C0:805D head next mode; NMI on again.
+C0:80DF head One frame inside a script that keeps the CPU (map change, COP_RUN_TEXT, pause ..): A (both halves), X, Y
+C0:80DF head and DB are kept. Runs only actors with AF_RUN_NESTED, drawing, scrolling, late tasks, the sprite list,
+C0:80DF head waits for the vertical blank and runs the early tasks. In spell frames (FM_SPELL) the actors of the
+C0:80DF head spell run instead. In: 8-bit A, 16-bit index. Ends with NMI off.
+C0:8150 head Frame_RunNested for text and menus: with FM_MENU only actors with AF_RUN_IN_MENU and tasks with
+C0:8150 head TF_RUN_IN_MENU run; without it the same as Frame_RunNested. Keeps A, X, Y, DB.
+C0:818F head Frame that the NMI runs while the main program uploads a song: early tasks, actors without
+C0:818F head AF2_NOT_WHILE_LOADING, drawing, fight tests, scrolling, late tasks, sprite list. Clobbers all registers
+C0:818F head but P.
+C0:81BF head Moves both layers towards their cameras (8D:8071) and fills new map rows and columns (8D:837A), unless
+C0:81BF head SCROLL_OFF is set. In: 8-bit A, 16-bit index. Clobbers A, X. The second call of 8D:8071 (BG2) has no
+C0:81BF head 8D:837A behind it.
+C0:81DA head Scrolling in spell frames: with FM_SPELL_SCROLL as usual, else 8D:9BC9 for both layers. In: 8-bit A,
+C0:81DA head 16-bit index.
+C0:81EF head mainFrame = part of the main loop for frameMode: spell frames (80:808D), menu frames (80:80BE) or
+C0:81EF head Main_FrameNormal. In: 8-bit A, 16-bit index. Clobbers A, X.
+C0:820C head Pause: when Start is down, pauseBlockers is 0, the normal frame runs and the player is not PS_LOCKED,
+C0:820C head darkens the screen to $0A and stays here, turning the status display with 85:EE4E, until Start is
+C0:820C head pressed again; waveCounter is kept, the play clock stands still (inc of 7E:062C against 86:8164). In and
+C0:820C head out: 8-bit A, 16-bit index.
+C0:8378 head Handler of every COP #n: jumps through Cop_Handlers. In: Y = record of the caller (actor or task; it
+C0:8378 head normally holds the same as X), 16-bit A and index, D = 0. Makes A and the index 16-bit, sets copParams
+C0:8378 head to the first parameter byte and copBank to the bank of the caller; every handler starts with X = 2 * n
+C0:8378 head and Y = the caller's X. Services continue in the same frame unless their header says otherwise. A
+C0:8378 head handler that continues writes the new return address over the one on the stack ($02,s) and ends with
+C0:8378 head RTI, which gives the caller its own P back; X = record, A and Y are lost. A handler that ends the frame
+C0:8378 head drops the four bytes of the COP with PLA PLA and returns with RTL to the pass that called the script
+C0:8378 head (Actor_RunAll, Task_RunEarly ..): only correct at the top level of a script, not inside a JSR.
+C0:8390 head End of a handler: goes on two bytes behind copParams (over a branch address that is not taken).
+C0:8397 head The same four bytes behind copParams.
+C0:83A0 head The same five bytes behind copParams.
+C0:83A9 head The same eight bytes behind copParams.
+C0:8592 head COP #$00 l script (3 bytes)
+C0:8592 head Calls a script part: stores the return address in returnAddr / returnBank (one level only, a second call
+C0:8592 head overwrites it), sets scriptBank and goes on at the target in the same frame. COP_RETURN goes back.
+C0:85B8 head COP #$01 (0 bytes)
+C0:85B8 head Goes back to the address stored by COP_CALL_SCRIPT, COP_IF_PAD_ALL_CALL or the talk code and clears it.
+C0:85B8 head Without a stored address (returnAddr 0) it does nothing and the script goes on.
+C0:85DF head COP #$02 w count (2 bytes)
+C0:85DF head Starts a loop: loopsLeft = count, loopStart = address behind the parameter. The body runs count times.
+C0:85DF head One level only.
+C0:85F8 head COP #$03 (0 bytes)
+C0:85F8 head End of a loop body. While rounds are left it ends the frame and the script goes on at loopStart in the
+C0:85F8 head next one; after the last round it continues at once.
+C0:8613 head COP #$04 (0 bytes)
+C0:8613 head End of a loop body without ending the frame: all rounds run in one frame.
+C0:862E head COP #$05 w flag (2 bytes)
+C0:862E head Waits until script flag (bits 0-11) is set, or with bit 15 until it is clear. Repeats itself, one try a
+C0:862E head frame, until done; then goes on in the same frame.
+C0:864C head COP #$06 l script (3 bytes)
+C0:864C head Goes on at the target in the same frame and makes it the resume address. Never goes on behind the
+C0:864C head parameters.
+C0:8669 head COP #$07 w flag (2 bytes)
+C0:8669 head Sets (bit 15 = 1) or clears (bit 15 = 0) script flag bits 0-11.
+C0:8678 head COP #$08 w flag, w target (4 bytes)
+C0:8678 head Jumps to target when the flag is set (bit 15 = 1) or clear (bit 15 = 0).
+C0:8695 head COP #$09 w flag.., w target (list bytes)
+C0:8695 head Flag expression, evaluated from left to right, then a branch. Each word holds a flag number (bits 0-11)
+C0:8695 head and says how the next one is joined: $4000 or, $2000 and, $1000 exclusive or. The word without these
+C0:8695 head bits is the last; its bit 15 negates the result. Jumps to target when the result is true. Once an "and"
+C0:8695 head or "exclusive or" gives false the rest of the list is skipped and counts as false.
+C0:8720 head COP #$0A w map, w target (4 bytes)
+C0:8720 head Jumps when currentMap is map; with bit 15 when it is not.
+C0:8746 head COP #$0B w map, w target (4 bytes)
+C0:8746 head Like COP_IF_MAP for returnMap (7E:0600).
+C0:876C head COP #$0C b facing, b x1, b y1, b x2, b y2, w target (7 bytes)
+C0:876C head Jumps when the player stands in the rectangle x1*16..x2*16, y1*16..y2*16 (both ends included; player x
+C0:876C head and player y - 8) and faces the given way ($7F = any). Bit 7 of the first byte reverses the test. Tile
+C0:876C head numbers are signed bytes.
+C0:87C2 head COP #$0D b facing, b x1, b y1, b x2, b y2, w target (7 bytes)
+C0:87C2 head The same with a rectangle in tiles relative to the actor (its y - 8); a border that would be negative is
+C0:87C2 head 0.
+C0:8820 head COP #$0E b facing, w x1, w y1, w x2, w y2, w target (11 bytes)
+C0:8820 head The same with absolute pixels.
+C0:888A head COP #$0F b facing, b x, b y, w target (5 bytes)
+C0:888A head Jumps when 0 <= x*16 - player x <= 16 and 0 <= y*16 - (player y - 8) <= 16; facing and bit 7 as in
+C0:888A head COP_IF_PLAYER_IN_TILES.
+C0:88D0 head COP #$10 b facing, b dx, b dy, w target (5 bytes)
+C0:88D0 head The same around the actor: 0 <= actor x + dx*16 + 8 - player x <= 16 and 0 <= actor y + dy*16 - (player
+C0:88D0 head y - 8) <= 16.
+C0:890C head COP #$11 b actor, b facing, b x1, b y1, b x2, b y2, w target (8 bytes)
+C0:890C head COP_IF_PLAYER_IN_TILES for actor record number actor; rows are compared as y*16 + 8 with the record's y.
+C0:8978 head COP #$12 b actor, b facing, b x1, b y1, b x2, b y2, w target (8 bytes)
+C0:8978 head Meant as the relative form of COP_IF_ACTOR_IN_TILES. Original bug: X already points at the other record,
+C0:8978 head so the record is compared with a rectangle around itself; the result depends only on the parameters and
+C0:8978 head its facing.
+C0:89DA head COP #$13 b x, b y, b facing (3 bytes)
+C0:89DA head Moves the actor to x*16 + 8, y*16 and turns it; frees the map cells it stood on. Facing left sets the
+C0:89DA head horizontal flip, every other clears it.
+C0:8A23 head COP #$14 w map, b kind, b arrival, w x, w y (8 bytes)
+C0:8A23 head Requests a map change: nextMap, mapChangeKind, arrivalAnim, arrivalX, arrivalY. The main loop carries it
+C0:8A23 head out.
+C0:8A58 head COP #$15 (0 bytes)
+C0:8A58 head The same from record number 7F:101E (low byte) of the table at 8D:B90A (8 bytes: map, kind, arrival, x,
+C0:8A58 head y); number 0 does nothing.
+C0:8A95 head COP #$16 w map, b facing, w x, w y (7 bytes)
+C0:8A95 head Stores a place in the second return record (7E:0608).
+C0:8AC0 head COP #$17 b place, w x, w y (5 bytes)
+C0:8AC0 head worldPlace5 = place, sets flag $0F3 and requests map 5 with kind 1, arrival 0.
+C0:8AF7 head COP #$18 b place, b arrival, w x, w y (6 bytes)
+C0:8AF7 head worldPlace2 = place, sets flag $0F2 and requests map 2 with kind 1.
+C0:8B35 head COP #$19 w map, b facing, w x, w y, w map, b facing, w x, w y (14 bytes)
+C0:8B35 head Fills both return records (7E:0600 and 7E:0608).
+C0:8B85 head COP #$1A b menu, w table (3 end bytes)
+C0:8B85 head Lets the player choose in the open text window; the game stands still meanwhile (nested frames). Goes on
+C0:8B85 head at table[choice]; choice 0 = cancelled. table is in the script's bank. Never goes on behind the
+C0:8B85 head parameters.
+C0:8BEB head COP #$1B w text (2 bytes)
+C0:8BEB head Starts text in window stream 1 (bank of the script) and goes on at once. Waits first until no menu is
+C0:8BEB head open, stream 1 is free and no song is loading. Swallows the held buttons (padIgnore). Repeats itself,
+C0:8BEB head one try a frame, until done; then goes on in the same frame.
+C0:8C00 head COP #$1D w text (2 bytes)
+C0:8C00 head COP_SHOW_TEXT without waiting.
+C0:8C06 head Common end of the services that start text: copParams at the text address, textBank set. Marks the
+C0:8C06 head buttons that are down now as swallowed (padIgnore), stores textPtr and goes on behind the parameter.
+C0:8C1D head Ends the frame and makes the COP itself the resume address, for services without parameters read so far
+C0:8C1D head (copParams still points to the first).
+C0:8C28 head COP #$1C b bank, w text (3 bytes)
+C0:8C28 head COP_SHOW_TEXT with a bank. Repeats itself, one try a frame, until done; then goes on in the same frame.
+C0:8C3D head COP #$1E b bank, w text (3 bytes)
+C0:8C3D head COP_SHOW_TEXT_FAR without waiting.
+C0:8C4A head COP #$1F (0 bytes)
+C0:8C4A head Runs text stream 1 to its end inside this call: the world stands still, only nested frames run
+C0:8C4A head (Frame_RunNestedMenu), this actor not even in those. All buttons are enabled for that time.
+C0:8C9A head COP #$20 (0 bytes)
+C0:8C9A head Runs text stream 1 to its end, one step a frame, while the world goes on. Repeats itself, one try a
+C0:8C9A head frame, until done; then goes on in the same frame.
+C0:8CC8 head COP #$21 w code (2 bytes)
+C0:8CC8 head talkRoutine = code: routine in the actor's bank called (it ends with RTL) when the player talks to the
+C0:8CC8 head actor; 0 = none.
+C0:8CD8 head COP #$22 b first, b last, w table... (2+2*(last-first+1) bytes)
+C0:8CD8 head Jumps to table[spawnParam - first]; a value above last continues behind the table. A value below first
+C0:8CD8 head reads in front of the table.
+C0:8D0B head COP #$24 b anim, w target (3 bytes)
+C0:8D0B head The same with the animations anim + 0, 1, 2; bit 7 = never touch the flip bit.
+C0:8D1E head COP #$23 w target (2 bytes)
+C0:8D1E head If the actor is on screen and the player stands within a tile of it and looks at it, and 7E:0999 is 0:
+C0:8D1E head turns to the player, starts the standing animation of that side (0 down, 1 up, 2 side; left = flipped),
+C0:8D1E head sets AF2_TURNED, makes target the resume address and ends the frame. Otherwise clears AF2_TURNED and
+C0:8D1E head continues.
+C0:8E33 head COP #$25 (0 bytes)
+C0:8E33 head Advances the random generator; the result is in the low byte of randomState (7E:0408).
+C0:8E3D head COP #$27 b walk, b idle, b xmin, b xmax, b ymin, b ymax (6 bytes)
+C0:8E3D head COP_WANDER with the walk animations at walk + 0, 1, 2 and the pause animations at idle + 0, 1, 2.
+C0:8E56 head COP #$26 b xmin, b xmax, b ymin, b ymax (4 bytes)
+C0:8E56 head Takes a random decision: one step in a random direction (animations 3, 4, 5, 5) or a pause (0, 1, 2, 2),
+C0:8E56 head inside the tile rectangle and only onto free cells. Speed and length of the pause come from wanderStyle.
+C0:8E56 head Sets animation, velocity and loopCount for COP_ANIM_LOOP_WAIT; frees the cells the actor stood on when
+C0:8E56 head it walks.
+C0:8F32 head Wander: animation, velocity and loopCount = 1 for a step. In: X = actor, facing set, $04 = first walk
+C0:8F32 head animation - 3. Row of Wander_WalkTable = wanderStyle bits 2-3, column = facing: animation offset, and
+C0:8F32 head number of a velocity entry in the common velocity table at 7F:6000. Out: carry clear.
+C0:8F85 head Wander: animation and loopCount for a pause. In: X = actor, facing set, $06 = first idle animation. Row
+C0:8F85 head of Wander_PauseTable = wanderStyle bits 0-1, column = facing: animation offset and rounds. Out: carry
+C0:8F85 head set.
+C0:8FD5 head COP #$28 b style (1 byte)
+C0:8FD5 head wanderStyle = style: bits 0-1 the pause (0: 16 rounds of the idle animation, 1: 8, 2: 1, 3: one round of
+C0:8FD5 head the walk animation on the spot), bits 2-3 the walking speed (0-2; the table has no row 3).
+C0:8FE6 head COP #$29 w mask (2 bytes)
+C0:8FE6 head Clears mask in padDisabled.
+C0:8FF5 head COP #$2A w mask (2 bytes)
+C0:8FF5 head Sets mask in padDisabled and clears it in padHeld.
+C0:9007 head COP #$2B w mask, w target (4 bytes)
+C0:9007 head Jumps when all buttons of mask are down. Mask bit 0: and only on maps with MAPF_ACTION.
+C0:903C head COP #$2C w mask, w target (4 bytes)
+C0:903C head Jumps when no button of mask is down. Mask bit 0: jumps also on maps without MAPF_ACTION.
+C0:906F head COP #$2D w mask, w return, l script (7 bytes)
+C0:906F head When all buttons of mask are down: COP_CALL_SCRIPT to script with return as the return address.
+C0:90AC head COP #$2E w mask, w target (4 bytes)
+C0:90AC head Jumps when any button of mask is down.
+C0:90C0 head COP #$2F w mask, w target (4 bytes)
+C0:90C0 head Jumps when no button of mask is down.
+C0:90D4 head COP #$30 b song (1 byte)
+C0:90D4 head Starts an actor right behind this one that stops the music and loads and starts the song (8D:950A).
+C0:90D6 head Second half of COP_PLAY_SONG, also used by COP_GIVE_ITEM_POSE. In: X = record, the same value on top of
+C0:90D6 head the stack; copParams at the song number.
+C0:9107 head COP #$31 b song (1 byte)
+C0:9107 head The same with the actor script 8D:94C5 (APU command $F1 instead of $F0).
+C0:913C head COP #$32 b song (1 byte)
+C0:913C head COP_PLAY_SONG for song + 1 and keeps song in mapSong; $FF plays mapSong again.
+C0:918F head COP #$33 (0 bytes)
+C0:918F head Waits until the song is uploaded (songRequest = $FFFF), then two more frames. Ends the frame.
+C0:91B0 head COP #$34 b value (1 byte)
+C0:91B0 head Sends command $F5 with value to the sound program at once.
+C0:91CC head COP #$35 b value (1 byte)
+C0:91CC head Sends command $F6 with value to the sound program at once.
+C0:91E8 head COP #$36 b sound (1 byte)
+C0:91E8 head soundPort3 = sound (written to APUIO3 by the NMI).
+C0:91FC head COP #$37 b sound (1 byte)
+C0:91FC head soundPort2 = sound (APUIO2).
+C0:9210 head COP #$38 b sound2, b sound3 (2 bytes)
+C0:9210 head Both sound ports.
+C0:921F head COP #$39 b anim, b vel, b x (3 bytes)
+C0:921F head Compares the actor's x with x*16 + 8. Not there: turns left or right, starts anim and velocity vel,
+C0:921F head frees the map cells, makes the address behind the parameters the resume address and goes on. There:
+C0:921F head skips the next 6 bytes (10 with bit 7 of anim), so that a COP_ANIM_WAIT and a COP_GOTO back can follow.
+C0:929C head COP #$3A b anim, b vel, b y (3 bytes)
+C0:929C head The same for the row y*16; up uses anim + 1 and vel + 1.
+C0:9301 head COP #$3B (0 bytes)
+C0:9301 head Marks the map cells under the actor's collision box as occupied.
+C0:9314 head COP #$3C (0 bytes)
+C0:9314 head Clears that mark.
+C0:9327 head COP #$3D b absolute, b x, b y (3 bytes)
+C0:9327 head Marks the cells the actor would cover at x*16, y*16 (absolute != 0) or at that distance from it (0).
+C0:935D head COP #$3E b absolute, b x, b y (3 bytes)
+C0:935D head Clears the mark there.
+C0:9393 head COP #$3F b attr, b x, b y (3 bytes)
+C0:9393 head Writes attribute attr (bits 9-14 of the map word, attr * $200) into the cells covered there: distance
+C0:9393 head from the actor, or with bit 7 of attr an absolute place.
+C0:93D4 head COP #$40 b absolute, b x, b y (3 bytes)
+C0:93D4 head Sets the attribute of the cells there to 0; the occupied mark stays.
+C0:940A head COP #$41 w tile, w target (4 bytes)
+C0:940A head Jumps when the BG1 metatile (bits 0-8) under the actor is tile.
+C0:9444 head COP #$42 b dx, b dy, w tile, w target (6 bytes)
+C0:9444 head The same dx, dy tiles away.
+C0:9486 head COP #$43 b x, b y, w tile (4 bytes)
+C0:9486 head Puts metatile bits 0-8 at tile x, y of BG1, or of BG2 with $0200. Bits 10-15: frames to wait afterwards
+C0:9486 head (0 = go on at once). Waits a frame when the tile queue is full. Repeats itself, one try a frame, until
+C0:9486 head done; then goes on in the same frame.
+C0:949B head COP #$44 b dx, b dy, w tile (4 bytes)
+C0:949B head The same at a distance from the actor. Repeats itself, one try a frame, until done; then goes on in the
+C0:949B head same frame.
+C0:94EE head Puts the metatile of the parameter word at pointX, pointY: bits 0-8 the number, bit 9 = BG2 instead of
+C0:94EE head BG1. Leaves copParams on the word.
+C0:9505 head COP #$45 (0 bytes)
+C0:9505 head Puts BG1 metatile 7F:201A at the actor's own cell. Repeats itself, one try a frame, until done; then
+C0:9505 head goes on in the same frame.
+C0:9532 head COP #$46 b width-1, b last, b sx, b sy, b dx, b dy, b wait (7 bytes)
+C0:9532 head Copies a block of metatiles, one row a frame. last = (rows - 1) * 16. 7F:201A must be 0 before (row *
+C0:9532 head 16), 7F:201B chooses the source: 0 BG1, 2 (or any below $80) BG2, $80 and up the store at 7E:C000 (bits
+C0:9532 head 0-1 of it 0: to BG1, else to BG2). At the end wait = b wait. Repeats itself, one try a frame, until
+C0:9532 head done; then goes on in the same frame.
+C0:95DF head One row of COP_COPY_TILE_BLOCK. In: $40 = map offset of the source cell, $10 = source (0 BG1, below $80
+C0:95DF head BG2, else the store at 7E:C000 with bits 0-1 of $10 as target layer), pointX, pointY = target, $3E =
+C0:95DF head cells - 1. Moves $40, pointX and $3E on. Clobbers A, X.
+C0:963A head COP #$47 w flag.. (list bytes)
+C0:963A head COP_IF_FLAGS that deletes the actor when the expression is true.
+C0:96CB head COP #$48 w flag (2 bytes)
+C0:96CB head Deletes the actor when the flag is set (bit 15 = 1) or clear (bit 15 = 0).
+C0:96E6 head COP #$49 w map (2 bytes)
+C0:96E6 head Deletes the actor when currentMap is map; with bit 15 when it is not.
+C0:9713 head COP #$4A b var, w bcd, w target (5 bytes)
+C0:9713 head Compares the BCD word at gameVars + (var & $3F), a byte offset: jumps when equal; with $40 when the
+C0:9713 head variable is less, with $80 when it is greater.
+C0:975B head COP #$4B b var, w bcd (3 bytes)
+C0:975B head Changes the BCD word at gameVars + (var & $3F), a byte offset. Bits of var: none = set to bcd, $80 = add
+C0:975B head (at most 9999), $40 = subtract (at least 0).
+C0:97B9 head COP #$4C b var, w bcd, w target (5 bytes)
+C0:97B9 head COP_IF_VAR for the words at 7F:8160.
+C0:9801 head COP #$4D b var, w bcd (3 bytes)
+C0:9801 head COP_CHANGE_VAR for the words at 7F:8160.
+C0:985F head COP #$4E w table, b bank, b register (4 bytes)
+C0:985F head Adds an HDMA channel (direct table) for this frame.
+C0:9876 head COP #$4F w table, b bank, b register (4 bytes)
+C0:9876 head Adds an HDMA channel with an indirect table for this frame.
+C0:988D head COP #$50 w buffer, b lines (3 bytes)
+C0:988D head (task) Builds two repeating HDMA tables of lines-high strips at 7E:buffer and buffer + $200 whose data
+C0:988D head lies at buffer + $100 and + $300; prepares COP_WAVE_STEP.
+C0:9917 head COP #$51 b layer (1 byte)
+C0:9917 head (task) Computes the horizontal wave of BG1 (0) or BG2 (2) at 7E:6800 when TF_WAVE of the task is set,
+C0:9917 head and clears that flag; step = 7F:010C and height = 7F:010A of the task; moves its HDMA table 7E:46B0 on
+C0:9917 head with frameCounter.
+C0:9954 head COP #$52 b layer (1 byte)
+C0:9954 head (task) The same for the vertical wave at 7E:6C00, table 7E:46CA.
+C0:9991 head COP #$53 b frames, b layer (2 bytes)
+C0:9991 head (task) Recomputes both data tables of COP_WAVE_INIT around the camera position of the layer (bit 7: of
+C0:9991 head 7E:4500 / 4504); the phase moves on every frames + 1 calls.
+C0:99EB head COP #$54 b item, w target (3 bytes)
+C0:99EB head Adds one item to the inventory; jumps when there is no room.
+C0:9A04 head COP #$60 b item, w hideTime, b song (4 bytes)
+C0:9A04 head Adds the item, lets the player hold it up (player script 84:BEA2, controller parked at 84:B7E3),
+C0:9A04 head stunTimer of the player = hideTime, then as COP_PLAY_SONG.
+C0:9A5E head COP #$55 b item (1 byte)
+C0:9A5E head Removes one of the item.
+C0:9A79 head COP #$56 b item, w target (3 bytes)
+C0:9A79 head Jumps when the item could not be added (9 owned, or no free place).
+C0:9A95 head COP #$57 b item, w target (3 bytes)
+C0:9A95 head Jumps when the item is owned; A = its count at the target.
+C0:9AB2 head COP #$58 b item, w target (3 bytes)
+C0:9AB2 head Jumps when activeItem is item.
+C0:9AC7 head COP #$59 b frames (1 byte)
+C0:9AC7 head While the actor is off the screen: sleeps for that many frames and tests again. Repeats itself, one try
+C0:9AC7 head a frame, until done; then goes on in the same frame.
+C0:9AEB head COP #$5A b bank, w source, b color, b count (5 bytes)
+C0:9AEB head Copies count colours to paletteBuffer from colour number color on.
+C0:9B29 head COP #$5B l source, w dest (5 bytes)
+C0:9B29 head Unpacks source to 7E:dest.
+C0:9B57 head COP #$5C l bcd (3 bytes)
+C0:9B57 head Adds to the money.
+C0:9B74 head COP #$5D l bcd, w target (5 bytes)
+C0:9B74 head Takes the amount; jumps, with the money unchanged, when it is not there.
+C0:9B96 head COP #$5E l bcd, b cond, w target (6 bytes)
+C0:9B96 head Jumps when the money is equal (cond 0), less ($40) or greater ($80).
+C0:9BEA head COP #$5F w down, w up, w left, w right (8 bytes)
+C0:9BEA head Jumps by playerFacing; a value above 3 continues.
+C0:9C03 head COP #$61 b dir, b straight, b minus, b plus, w target (6 bytes)
+C0:9C03 head If the pad points to dir (0 down, 1 up, 2 left, 3 right): gives the player velocity straight, or minus /
+C0:9C03 head plus when up / down (for left, right) or left / right (for up, down) is held as well, and jumps. A
+C0:9C03 head running equal velocity is not restarted.
+C0:9C67 head Last part of COP_IF_PAD_DIR_MOVE_PLAYER, reached with RTS through a pushed address. In: Y = 0 straight,
+C0:9C67 head 1 minus, 2 plus. Starts that velocity number for the player when it differs from velNumber or both
+C0:9C67 head velocity lists have ended, then takes the branch.
+C0:9C94 head COP #$62 b frames (1 byte)
+C0:9C94 head stunTimer = frames (positive: AF_FROZEN is cleared at its end).
+C0:9CA5 head COP #$63 b kind, b size (2 bytes)
+C0:9CA5 head Starts one of four window effect tasks (87:A418, A43A, A614, A636) for this actor; windowEffectSize =
+C0:9CA5 head size, windowEffectActor = the actor. Y = task.
+C0:9CE6 head COP #$64 b kind, b size (2 bytes)
+C0:9CE6 head The same with 87:A206 (0) or A228 (else).
+C0:9D25 head COP #$65 w onHit, l onBreak (5 bytes)
+C0:9D25 head Makes the actor an object without stats that can be hit: AF_ENEMY, statRecord = 0, onHitScript (hit
+C0:9D25 head without effect) and breakScript (EV_BREAK, COP_RUN_BREAK_SCRIPT).
+C0:9D5A head COP #$66 (0 bytes)
+C0:9D5A head Goes on at breakScript in the same frame. Never goes on behind the parameters.
+C0:9D72 head COP #$67 b shape (1 byte)
+C0:9D72 head Loads the shape of the round window (8D:B038, 4 bytes each).
+C0:9D83 head COP #$68 (0 bytes)
+C0:9D83 head Draws the round window around the actor every frame; never goes on by itself. Repeats itself, one try a
+C0:9D83 head frame, until done; then goes on in the same frame.
+C0:9DAF head COP #$69 (0 bytes)
+C0:9DAF head Draws the round window around the actor for this frame.
+C0:9DD6 head COP #$6A b shape, b growth (2 bytes)
+C0:9DD6 head Loads the shape and starts a task (8D:AFA1) that draws it around the actor and adds growth to its size
+C0:9DD6 head every frame. Y = task. Runs into BRK when no task is free.
+C0:9E14 head COP #$6B w text (2 bytes)
+C0:9E14 head Starts text in stream 2 (sprite text) and goes on; waits while it is busy or a menu is open. Swallows A
+C0:9E14 head and B. Repeats itself, one try a frame, until done; then goes on in the same frame.
+C0:9E45 head COP #$6C b bank, w text (3 bytes)
+C0:9E45 head The same with a bank. Repeats itself, one try a frame, until done; then goes on in the same frame.
+C0:9E5F head COP #$6D (0 bytes)
+C0:9E5F head COP_RUN_TEXT for stream 2.
+C0:9EAF head COP #$6E (0 bytes)
+C0:9EAF head COP_WAIT_TEXT for stream 2. Repeats itself, one try a frame, until done; then goes on in the same frame.
+C0:9ED9 head COP #$6F (0 bytes)
+C0:9ED9 head Shakes both layers for 7F:201A frames (adds 1, 0, 2, 0 to the camera targets in turn). Repeats itself,
+C0:9ED9 head one try a frame, until done; then goes on in the same frame.
+C0:9F21 head COP #$70 w cell, w anims (4 bytes)
+C0:9F21 head Moves the actor one step after the actor whose record number stands in the word at cell, on its trail;
+C0:9F21 head anims = table of animation numbers by direction. Its own address stays the resume address, so it runs
+C0:9F21 head again after the next end of the frame; it does not end the frame itself.
+C0:9F4C head COP #$ED b anim, w dx, w dy (5 bytes)
+C0:9F4C head Prepares a flight on a sine arc to the point dx, dy away.
+C0:9F93 head COP #$EE b step (1 byte)
+C0:9F93 head One step of it, step of 128 parts of the way; until it is done or the animation number is $FFFF. Repeats
+C0:9F93 head itself, one try a frame, until done; then goes on in the same frame.
+C0:A000 head Not a routine: the vector of the emulation mode COP points into the middle of Cop_ArcStep. The game
+C0:A000 head never runs in emulation mode after the reset.
+C0:A016 head COP #$71 w mask2, w mask, w target (6 bytes)
+C0:A016 head Jumps when the player's events are locked, AF_INACTIVE is set or AF_COLLIDES clear in the player's
+C0:A016 head flags, or a bit of mask2 is set in playerRequest or of mask in playerState.
+C0:A05B head COP #$72 w type, b size (3 bytes)
+C0:A05B head Starts a window task (87:A916 with $0004, 87:A922, or 87:A94C with $0010) that follows the actor;
+C0:A05B head beamSize = size. Y = task.
+C0:A0AC head COP #$73 b delta, w limit (3 bytes)
+C0:A0AC head beamSize += delta every frame until it reaches limit. Repeats itself, one try a frame, until done; then
+C0:A0AC head goes on in the same frame.
+C0:A0F2 head COP #$74 b spell, w action (3 bytes)
+C0:A0F2 head What happens to this actor when spell number spell is cast: action below $8000 = script flag to set,
+C0:A0F2 head else script in the actor's bank.
+C0:A10D head COP #$75 w flag, w choice (4 bytes)
+C0:A10D head Other answer when talked to: with flag set, one of the common answers choice (0-3) instead of
+C0:A10D head talkRoutine; negative = talkRoutine all the same.
+C0:A127 head COP #$76 b register, b value (2 bytes)
+C0:A127 head Queues value for PPU register $21xx; counted in ppuQueueLost when 16 entries are waiting.
+C0:A14B head COP #$78 b register (1 byte)
+C0:A14B head COP_WRITE_PPU with the value in 7E:0000.
+C0:A182 head COP #$85 b loops, b anim (2 bytes)
+C0:A182 head loopCount = loops, then COP_ANIM. For COP_ANIM_LOOP_WAIT.
+C0:A18C head COP #$80 b anim (1 byte)
+C0:A18C head anim = number, starts it at step 0 and clears the restart velocity lists.
+C0:A1AF head COP #$86 b loops, b anim (2 bytes)
+C0:A1AF head loopCount, then COP_ANIM_VEL.
+C0:A1B9 head COP #$81 b anim (1 byte)
+C0:A1B9 head The same with velocity number anim.
+C0:A1D4 head COP #$87 b loops, b anim, b vel (3 bytes)
+C0:A1D4 head loopCount, then COP_ANIM_VEL2.
+C0:A1DE head COP #$82 b anim, b vel (2 bytes)
+C0:A1DE head The same with velocity number vel.
+C0:A200 head COP #$88 b loops, b anim, b set (3 bytes)
+C0:A200 head loopCount, then COP_ANIM_GFX.
+C0:A20A head COP #$83 b anim, b set (2 bytes)
+C0:A20A head COP_ANIM and graphics set number set (table 80:A24F: frame set for frameSet / frameSetBank).
+C0:A24F head Graphics sets for COP_ANIM_GFX: three bytes each, address and bank of a frame set. Stream_CollectTiles
+C0:A24F head reads the entry behind it as the tile data (gfxSet * 6 + 3).
+C0:A28B head COP #$89 b loops, b anim, b vel, b set (4 bytes)
+C0:A28B head loopCount, then COP_ANIM_VEL_GFX.
+C0:A295 head COP #$84 b anim, b vel, b set (3 bytes)
+C0:A295 head COP_ANIM_VEL2 and graphics set.
+C0:A2D9 head COP #$8B b loops, b anim (2 bytes)
+C0:A2D9 head (task) The same with a loop count for COP_PAL_ANIM_LOOP_WAIT. Ends the frame.
+C0:A2E3 head COP #$8A b anim (1 byte)
+C0:A2E3 head (task) Starts palette animation anim and shows its first step. Ends the frame.
+C0:A302 head COP #$8D b loops, b anim (2 bytes)
+C0:A302 head (task) The same with a loop count for COP_TILE_ANIM_LOOP_WAIT. Ends the frame.
+C0:A30C head COP #$8C b anim (1 byte)
+C0:A30C head (task) Starts tile animation anim and queues its first step. Ends the frame.
+C0:A32F head COP #$8E (0 bytes)
+C0:A32F head Shows the next step of the animation and waits for its time, until the animation has ended. Repeats
+C0:A32F head itself, one try a frame, until done; then goes on in the same frame.
+C0:A33E head COP #$8F (0 bytes)
+C0:A33E head COP_ANIM_WAIT until loopCount rounds are done; the velocity lists start again with each round. Repeats
+C0:A33E head itself, one try a frame, until done; then goes on in the same frame.
+C0:A36A head COP #$90 (0 bytes)
+C0:A36A head Repeats the animation until both velocity lists have ended (they do not loop meanwhile). Repeats itself,
+C0:A36A head one try a frame, until done; then goes on in the same frame.
+C0:A395 head COP #$91 (0 bytes)
+C0:A395 head Repeats the animation for ever. Never goes on behind the parameters.
+C0:A39F head COP #$92 (0 bytes)
+C0:A39F head Repeats the animation; at the end of a round off the screen the actor is deleted. Never goes on behind
+C0:A39F head the parameters.
+C0:A3B5 head COP #$93 (0 bytes)
+C0:A3B5 head (task) Runs the palette animation to its end. Repeats itself, one try a frame, until done; then goes on
+C0:A3B5 head in the same frame.
+C0:A3DA head COP #$94 (0 bytes)
+C0:A3DA head (task) Runs it for the loop count. Repeats itself, one try a frame, until done; then goes on in the same
+C0:A3DA head frame.
+C0:A404 head COP #$95 (0 bytes)
+C0:A404 head (task) Runs the tile animation to its end. Repeats itself, one try a frame, until done; then goes on in
+C0:A404 head the same frame.
+C0:A429 head COP #$96 (0 bytes)
+C0:A429 head (task) Runs it for the loop count. Repeats itself, one try a frame, until done; then goes on in the same
+C0:A429 head frame.
+C0:A453 head COP #$97 l palette, w bytes, w offset, b wait (8 bytes)
+C0:A453 head Moves bytes / 2 colours of paletteBuffer from byte offset on one step nearer to palette and sets wait.
+C0:A486 head COP #$98 w red, w green, w blue, w bytes, w offset (10 bytes)
+C0:A486 head Adds signed amounts (each in the place of its component) to bytes / 2 colours, with limits.
+C0:A4B6 head COP #$99 l script, w flags (5 bytes)
+C0:A4B6 head New actor at the head of the list. Sets no parent.
+C0:A50E head COP #$9A l script (3 bytes)
+C0:A50E head New actor in the list in front of this one, as its child.
+C0:A514 head The same for COP_SPAWN_BEFORE and COP_SPAWN_FAMILY_BEFORE.
+C0:A538 head COP #$9B l script, w flags (5 bytes)
+C0:A538 head The same with flags.
+C0:A56B head COP #$9C l script, w dx, w dy (7 bytes)
+C0:A56B head The same at a distance; dx is mirrored when this actor is flipped.
+C0:A5BA head COP #$9D l script, w dx, w dy, w flags (9 bytes)
+C0:A5BA head Both.
+C0:A612 head COP #$9E l script, w x, w y (7 bytes)
+C0:A612 head The same at an absolute place.
+C0:A64E head COP #$9F l script, w x, w y, w flags (9 bytes)
+C0:A64E head Both.
+C0:A693 head COP #$A0 l script, w flags (5 bytes)
+C0:A693 head New actor at the end of the list, as a child.
+C0:A6F1 head COP #$A1 l script (3 bytes)
+C0:A6F1 head New actor in the list behind this one, as its child.
+C0:A6F7 head Reads the script address for the new record X (parent on the stack) and ends the COP; shared by
+C0:A6F7 head COP_SPAWN_AFTER and COP_SPAWN_FAMILY.
+C0:A71B head COP #$A2 l script, w flags (5 bytes)
+C0:A71B head The same with flags.
+C0:A721 head The same with flags.
+C0:A74E head COP #$A3 l script, w dx, w dy (7 bytes)
+C0:A74E head The same at a distance; dx is mirrored when this actor is flipped.
+C0:A79D head COP #$A4 l script, w dx, w dy, w flags (9 bytes)
+C0:A79D head Both.
+C0:A7A3 head The same with distance and flags.
+C0:A7F5 head COP #$A5 l script, w x, w y (7 bytes)
+C0:A7F5 head The same at an absolute place.
+C0:A831 head COP #$A6 l script, w x, w y, w flags (9 bytes)
+C0:A831 head Both.
+C0:A837 head The same with place and flags.
+C0:A876 head COP #$A7 (0 bytes)
+C0:A876 head Frees the actor record. The script goes on and must end with RTL without using the record.
+C0:A880 head COP #$A8 b keepSelf (1 byte)
+C0:A880 head Deletes the children that follow this actor in the list without a gap and its tasks with
+C0:A880 head TF_DIES_WITH_ACTOR; keepSelf = 0: the actor as well.
+C0:A897 head COP #$A9 l script (3 bytes)
+C0:A897 head New task at the head of the task list, run in the early pass. Original bug: without a free task the
+C0:A897 head parameters are not skipped.
+C0:A8DD head COP #$AC b param, l script (4 bytes)
+C0:A8DD head COP_TASK with loopCount of the task = param.
+C0:A8EE head COP #$AA l script (3 bytes)
+C0:A8EE head New task at the end of the list, flags TF_LATE. Y = task.
+C0:A8F3 head Reads the script address for the new task X (owner on the stack), sets TF_LATE and the owner, and ends
+C0:A8F3 head the COP with Y = task.
+C0:A919 head COP #$AD b param, l script, w flags (6 bytes)
+C0:A919 head Both.
+C0:A92A head COP #$AB l script, w flags (5 bytes)
+C0:A92A head The same with flags or TF_LATE.
+C0:A92F head The same with a flags word.
+C0:A95B head COP #$AE (0 bytes)
+C0:A95B head (task) Frees the task; the script must end with RTL.
+C0:A965 head COP #$AF b vel (1 byte)
+C0:A965 head Starts velocity number vel (velocity lists of both axes).
+C0:A975 head COP #$B0 b table [, w addr, b bank] (1 or 4 bytes)
+C0:A975 head Velocity table: 7F:4000 + table * $1000, or with table = $FF the ROM address that follows; then the
+C0:A975 head lists are relative to it.
+C0:A9B9 head COP #$B1 w dx (2 bytes)
+C0:A9B9 head x += dx, mirrored when the actor is flipped.
+C0:A9D7 head COP #$B2 w dy (2 bytes)
+C0:A9D7 head y += dy.
+C0:A9EA head COP #$B3 w dx, w dy (4 bytes)
+C0:A9EA head Both.
+C0:AA15 head COP #$B4 (0 bytes)
+C0:AA15 head Sets the vertical flip.
+C0:AA24 head COP #$B5 (0 bytes)
+C0:AA24 head Clears the vertical flip.
+C0:AA33 head COP #$B6 (0 bytes)
+C0:AA33 head Clears the horizontal flip.
+C0:AA42 head COP #$B7 (0 bytes)
+C0:AA42 head Sets the horizontal flip.
+C0:AA51 head COP #$B8 (0 bytes)
+C0:AA51 head Reverses the horizontal flip.
+C0:AA60 head COP #$B9 (0 bytes)
+C0:AA60 head Reverses the vertical flip.
+C0:AA6F head COP #$BA b bits (1 byte)
+C0:AA6F head Sprite priority: bits 4-5 of the byte become bits 12-13 of oamAttr.
+C0:AA8A head COP #$BB b bits (1 byte)
+C0:AA8A head Sprite palette: bits 1-3 of the byte become bits 9-11 of oamAttr.
+C0:AAA5 head COP #$BC (0 bytes)
+C0:AAA5 head Makes this place the resume address and goes on. The code behind it runs again every frame until an RTL-
+C0:AAA5 head ending part moves on.
+C0:AAB3 head COP #$BD (0 bytes)
+C0:AAB3 head Ends the frame; the script goes on here in the next one. Ends the frame.
+C0:AAC1 head COP #$BE l script, w frames (5 end bytes)
+C0:AAC1 head Ends the frame and goes on at script after frames more frames. Never goes on behind the parameters.
+C0:AAE1 head COP #$BF l script (3 end bytes)
+C0:AAE1 head Ends the frame and goes on at script in the next one. Never goes on behind the parameters.
+C0:AAFB head COP #$C0 l script (3 bytes)
+C0:AAFB head Makes script the resume address; this frame goes on behind the parameters.
+C0:AB17 head COP #$C1 w frames (2 bytes)
+C0:AB17 head Ends the frame and sleeps for frames more frames. Ends the frame.
+C0:AB2E head COP #$C2 w target (2 bytes)
+C0:AB2E head Jumps when the cells above the actor's collision box are blocked. On the world map (SCROLL_WORLD) the
+C0:AB2E head player's record would also take the parameters of COP_IF_PLAYER_BLOCKED_UP.
+C0:AB4C head COP #$C3 w target (2 bytes)
+C0:AB4C head The same below.
+C0:AB6A head COP #$C4 w target (2 bytes)
+C0:AB6A head The same on the left.
+C0:AB88 head COP #$C5 w target (2 bytes)
+C0:AB88 head The same on the right.
+C0:ABA6 head COP #$C6 (0 bytes)
+C0:ABA6 head Reads the tile types under the actor's collision box (world map: the tile under the player). The result
+C0:ABA6 head stays in 7E:003E: the first type above 1, or the last read.
+C0:ABBF head COP #$C7 w target [, w left, w right, w landing] (2 or 8 bytes)
+C0:ABBF head Jumps when the way of the player is blocked above (types of 80:E85C). On the world map three more words
+C0:ABBF head follow: jumps when only the left or only the right half is free, and, if not 0, for a landing tile
+C0:ABBF head ($88-$8F).
+C0:AC3F head COP #$C8 w target [, w left, w right, w landing] (2 or 8 bytes)
+C0:AC3F head The same below.
+C0:ACB9 head COP #$C9 w target [, w up, w down, w landing] (2 or 8 bytes)
+C0:ACB9 head The same on the left; the halves are above and below.
+C0:AD39 head COP #$CA w target [, w up, w down, w landing] (2 or 8 bytes)
+C0:AD39 head The same on the right.
+C0:ADBD head COP #$CB b mode, l script (4 bytes)
+C0:ADBD head Mode bit 0 = 1: new script for the player's controller. 0: new script for the player's own record,
+C0:ADBD head clearing its event scripts, with mode in playerMoveModes (what a blocked way may start) and the player's
+C0:ADBD head palette (bit 1: 3, else 0). Both start in the next pass.
+C0:AE38 head COP #$CC b more, b anim, b speed, b limit, b vel (5 bytes)
+C0:AE38 head Prepares a straight move from here to workX, workY (7F:2004, 2006; set them first) with animation anim,
+C0:AE38 head speed pixels a frame along the longer axis. more: times the distance is travelled again beyond the
+C0:AE38 head target; limit: frames of one distance at most (0 or from $80 on = no limit); vel: velocity number, $FF =
+C0:AE38 head none.
+C0:AF22 head COP #$CD (0 bytes)
+C0:AF22 head One step of it; at the end it ends the frame once more and goes on. Repeats itself, one try a frame,
+C0:AF22 head until done; then goes on in the same frame.
+C0:B055 head COP_MOVE_TO_STEP: distance covered on one axis after travelled frames. In: 8-bit A = distance on this
+C0:B055 head axis, WRMPYA = travelled, travelTime. Out: 16-bit A, $00 and carry set = (travelled * distance) /
+C0:B055 head (travelTime - 1); the caller goes on with SBC in 16-bit A.
+C0:B074 head COP #$CE w frames, w unused, w cell, b turnTime, w speed (9 or 6 bytes)
+C0:B074 head Prepares the pursuit of the actor whose record number stands in the word at cell: frames its length
+C0:B074 head (negative = no end), turnTime frames flown straight after each aim, speed (low byte) and pause (high
+C0:B074 head byte). Short form with frames = 0: w 0, w frames, w speed resumes a pursuit with new values.
+C0:B127 head COP #$CF (0 bytes)
+C0:B127 head One step of the pursuit (87:C0D6). Repeats itself, one try a frame, until done; then goes on in the same
+C0:B127 head frame.
+C0:B136 head COP #$D0 w anim, w cell, w dx, w dy, w angle, w radius, b angleStep, b radiusStep, w end (16 bytes)
+C0:B136 head Prepares a circle around the actor whose record number stands in the word at cell (cell 0 = the parent),
+C0:B136 head centre moved by dx, dy. Both steps are signed, angleStep counts double. end = number of frames, or bit
+C0:B136 head 15 + the radius to reach.
+C0:B1D1 head COP #$D1 (0 bytes)
+C0:B1D1 head One step of it, until the end condition. Repeats itself, one try a frame, until done; then goes on in
+C0:B1D1 head the same frame.
+C0:B26E head COP #$D2 b beside, b ahead, b facing, w target (5 bytes)
+C0:B26E head Jumps when the player is at most ahead pixels in front of the actor and beside pixels to the side.
+C0:B26E head facing: 0 = only if they face each other, 1 = only if not, $7F = always.
+C0:B362 head COP #$D3 w near, w left, w middle, w right (8 end bytes)
+C0:B362 head Jumps by the player's x: more than near pixels to the left, within, or to the right. Never goes on
+C0:B362 head behind the parameters.
+C0:B38A head COP #$D4 w near, w above, w middle, w below (8 end bytes)
+C0:B38A head The same for y. Never goes on behind the parameters.
+C0:B3B6 head COP #$D5 b dy, b attr (2 bytes)
+C0:B3B6 head Number popping up from the actor (script 87:A17C), dy pixels lower, OAM attribute attr, value 7F:201A in
+C0:B3B6 head BCD.
+C0:B426 head COP #$77 (0 bytes)
+C0:B426 head Number popping up from the actor (script 87:A1BB), value 7F:201A in BCD, OAM attribute $3800.
+C0:B474 head COP #$D6 b distance, w target (3 bytes)
+C0:B474 head Jumps when the player is at most distance pixels away on both axes.
+C0:B4B1 head COP #$D7 w horizontal, w vertical (4 end bytes)
+C0:B4B1 head Jumps by the axis on which the player is farther away (equal: vertical). Never goes on behind the
+C0:B4B1 head parameters.
+C0:B4DF head COP #$D8 l frames (3 bytes)
+C0:B4DF head frameSet / frameSetBank = frames; clears bit 8 of oamAttr.
+C0:B501 head COP #$D9 b monster (1 byte)
+C0:B501 head statRecord = entry of the monster table (8D:BCC3) and hp = its full value; with bit 7 hp stays.
+C0:B530 head COP #$DA w script (2 bytes)
+C0:B530 head The same script for all four walls (onWallLeft, onWallRight, onWallUp, onWallDown).
+C0:B54C head COP #$DB b walk, b idle, b vel, w flag, w target (7 bytes)
+C0:B54C head Takes one step towards the player: animation walk + 0, 1, 2 (down, up, side) with velocity vel + 8, 9,
+C0:B54C head 0. Near enough or blocked: stands with idle + side and loopCount 10. Goes on behind the parameters
+C0:B54C head (resume address), or jumps when the flag is set or the actor is off the screen.
+C0:B68E head COP #$DC b again, b absolute, b x, b y, b vel (5 bytes)
+C0:B68E head Moves the camera to tile x, y (absolute) or by that distance, with a helper actor (script 87:C9A2) kept
+C0:B68E head in 7F:2000. again = 0 creates it, else waits for it and gives it a new target. Repeats itself, one try a
+C0:B68E head frame, until done; then goes on in the same frame.
+C0:B729 head Ends the frame for a service of one parameter byte that has to try again: makes the COP the resume
+C0:B729 head address (copParams - 3). In: X = record on the stack in front of the COP frame, copParams behind the
+C0:B729 head byte.
+C0:B735 head COP #$DD b again, b absolute [, b x0, b y0], b x, b y, b vel (7 or 5 bytes)
+C0:B735 head The same with an invisible actor that the camera follows (script 87:C91D). With again = 0 the start
+C0:B735 head place x0, y0 follows. Repeats itself, one try a frame, until done; then goes on in the same frame.
+C0:B7D6 head COP #$DE b vel (1 byte)
+C0:B7D6 head Waits for the helper, sends it back to where it began with velocity vel, waits again and goes on; the
+C0:B7D6 head helper then deletes itself. Repeats itself, one try a frame, until done; then goes on in the same frame.
+C0:B827 head COP #$DF l script (3 bytes)
+C0:B827 head Waits until no menu and no spell runs (playerState & $0810 = 0), then gives the player's record this
+C0:B827 head script, parks the controller (84:B7E3), playerMoveModes = 0 and drops what the player carries. Repeats
+C0:B827 head itself, one try a frame, until done; then goes on in the same frame.
+C0:B885 head COP #$E1 b loops, b anim (2 bytes)
+C0:B885 head (task) COP_TILE_ANIM_LOOP likewise. Ends the frame.
+C0:B88F head COP #$E0 b anim (1 byte)
+C0:B88F head (task) COP_TILE_ANIM with $4000 added to the VRAM address. Ends the frame.
+C0:B8BE head COP #$E2 (0 bytes)
+C0:B8BE head (task) COP_TILE_ANIM_WAIT likewise. Repeats itself, one try a frame, until done; then goes on in the
+C0:B8BE head same frame.
+C0:B8F1 head COP #$E3 (0 bytes)
+C0:B8F1 head (task) COP_TILE_ANIM_LOOP_WAIT likewise. Repeats itself, one try a frame, until done; then goes on in
+C0:B8F1 head the same frame.
+C0:B929 head COP #$E4 (0 bytes)
+C0:B929 head COP_ANIM_WAIT that counts the step time itself (animTimer), so that the script runs in every frame.
+C0:B929 head Repeats itself, one try a frame, until done; then goes on in the same frame.
+C0:B953 head COP #$E5 (0 bytes)
+C0:B953 head COP_ANIM_LOOP_WAIT likewise. Repeats itself, one try a frame, until done; then goes on in the same
+C0:B953 head frame.
+C0:B99A head COP #$E6 l script (3 bytes)
+C0:B99A head COP_SPAWN_AFTER as a member of this actor's family (familyRoot).
+C0:B9A5 head COP #$E7 l script, w flags (5 bytes)
+C0:B9A5 head COP_SPAWN_AFTER_FLAGS likewise.
+C0:B9B0 head COP #$E8 l script, w dx, w dy, w flags (9 bytes)
+C0:B9B0 head COP_SPAWN_AFTER_AT_FLAGS likewise.
+C0:B9BB head COP #$E9 l script, w x, w y, w flags (9 bytes)
+C0:B9BB head COP_SPAWN_AFTER_POS_FLAGS likewise.
+C0:B9C6 head COP #$EA l script (3 bytes)
+C0:B9C6 head COP_SPAWN_BEFORE likewise.
+C0:B9D1 head COP #$EB (0 bytes)
+C0:B9D1 head If this actor is the root of a family (parent = $FFFF): deletes all its members.
+C0:B9FB head COP #$EC l from, l to, b count, b color (8 bytes)
+C0:B9FB head One step a frame from palette from to palette to, count colours written at colour color. Set anim
+C0:B9FB head (7F:0008) to the number of frames and 7F:000A to 0 first. Repeats itself, one try a frame, until done;
+C0:B9FB head then goes on in the same frame.
+C0:BAF9 head COP #$EF b spell (1 byte)
+C0:BAF9 head Deletes the actor when it is off the screen or activeSpell is not spell.
+C0:BB1A head COP_CROSS_FADE: part of a difference. In: flags of A (N = negative), A = signed difference of a colour
+C0:BB1A head component, $08 = steps done, $06 = number of steps. Out: RDDIVL = |A| * done / steps, carry set =
+C0:BB1A head negative. Clobbers A, Y.
+C0:BB5A head Makes the new actor Y a member of the family of X: a creator without a parent becomes the root ($FFFF).
+C0:BB5A head In: X = creator, Y = new record. Out: X = Y = new record, familyRoot set. Clobbers A.
+C0:BB77 head Sets (bit 15 of A = 1) or clears script flag A & $0FFF. Out: 16-bit A. Clobbers A, Y, $3E; keeps X.
+C0:BBA6 head Out: carry = script flag A & $0FFF. Clobbers A, Y, $3E; keeps X.
+C0:BBC7 head Flag_Test for other banks; keeps X and Y.
+C0:BBCD head Flag_Write for other banks; keeps X and Y.
+C0:BBDB head Starts velocity number A of actor X: entry A of its velTable holds the list for x and the list for y.
+C0:BBDB head Clobbers A, velListPtr.
+C0:BBE4 head The same for the table entry at velListPtr: sets both lists and their restart values and clears both
+C0:BBE4 head timers. A table with velTableBank != 0 is read from that bank; the bank byte of velListPtr is put back
+C0:BBE4 head to $7F.
+C0:BC2F head Reads a signed byte from the parameters, times 16. Out: A = pixels, copParams + 1.
+C0:BC43 head Out: A = Y = address of actor record number A (0-62). Keeps X.
+C0:BC54 head New actor in the list in front of actor X, set up by Actor_InitCopy. Out: Y = record, carry clear;
+C0:BC54 head without a free record Y = dummyActor and carry set. Keeps X, clobbers A.
+C0:BC7C head The same behind actor X.
+C0:BCA4 head Fills the new record Y from its creator X: copies x, y, flags, flags2 (only AF2_SPELL_EFFECT stays),
+C0:BCA4 head oamAttr, script, frame set, facing and level, the velocity table and statRecord; sets AF_HIDDEN, clears
+C0:BCA4 head AF_RUN_NESTED; clears wait, spawnParam, velocity lists, steps, all hooks but deathScript (0) and the
+C0:BCA4 head events. The callers set script, parent and place afterwards. Keeps X and Y, clobbers A.
+C0:BD57 head Takes actor X out of the list and gives the record back. The record itself keeps its contents, so `next`
+C0:BD57 head can still be read. Keeps X, clobbers A, Y.
+C0:BD8C head Deletes the actors that directly follow actor Y in the list and have it as parent; the first other one
+C0:BD8C head ends the search. With $3E = 0 deletes Y as well. In: X = Y = record. Out: X = Y. Clobbers A.
+C0:BDF6 head New task at the end of the task list with wait 0. Out: Y = record, carry clear; carry set = none free.
+C0:BDF6 head Clobbers A, X.
+C0:BE18 head Takes task X out of the list and frees it. Clobbers A, X, Y.
+C0:BE45 head Deletes all tasks of actor X that have TF_DIES_WITH_ACTOR. Out: X = actor. Clobbers A, Y.
+C0:BE8E head Sets the occupied mark (bit 15 of the map word at 7E:A000) in the cells an actor of X's size covers at
+C0:BE8E head pointX, pointY. A box smaller than three cells (width / 16 + height / 16 < 3) counts as the one cell
+C0:BE8E head around (x - 8, y - 16); a larger one covers all cells of the body box. Clobbers A, Y, pointX, pointY,
+C0:BE8E head $0E-$10, $3E, $40; keeps X.
+C0:BF0E head The same, but clears the mark.
+C0:BF8E head The same cells: attribute (bits 9-14) = $00, which holds it in place (attr * $200). The occupied mark
+C0:BF8E head stays.
+C0:C012 head The same cells: attribute = 0.
+C0:C092 head Out: carry set = a cell in the row above actor X's body box has a tile type of 2 or more, other than
+C0:C092 head $16. Sets pointX, pointY; clobbers A, $0E; keeps X.
+C0:C0AD head The same for the row below the body box.
+C0:C0FB head The same for the column 16 pixels left of the body box.
+C0:C116 head The same for the column right of the body box.
+C0:C164 head World map: is the way up closed for actor X? Tests the cell at (x - 8, y - $20). Out: carry set =
+C0:C164 head closed. Moves copParams to the branch address that fits: + 6 for a landing tile when that word is not 0;
+C0:C164 head for the player + 4 when only the right half of the way is free and + 2 when only the left half is; + 0
+C0:C164 head otherwise. Clobbers A, X, Y, pointX, pointY, $1E, $24, $3E, $40; X is kept except for the player, where
+C0:C164 head it is playerActor anyway.
+C0:C21D head The same downwards, cell (x - 8, y).
+C0:C2CE head The same to the left, cell (x - $18, y - $10); + 4 = lower half free, + 2 = upper half free.
+C0:C387 head The same to the right, cell (x + 8, y - $10).
+C0:C440 head Second look when the way is closed: on foot (no MAPF_WATER_VEHICLE) tests the cell under the actor ($1E,
+C0:C440 head $24 = its x, y) with World_TestVehicleCell, so that a landing tile under the feet also counts. In the
+C0:C440 head vehicle returns at once. Out: Z set = landing tile. Keeps pointX, pointY.
+C0:C469 head In: X = map offset of a world map cell (8D:8D6D). On foot: carry set = tile number $A0 or more (water),
+C0:C469 head Z clear. In the vehicle: World_TestVehicleCell. A = 1 or 0.
+C0:C47F head Tile $A0-$BF (water): carry clear. $88-$8F: carry set and Z set (landing place). All others: carry set,
+C0:C47F head Z clear.
+C0:C4A9 head COP_TEST_CELLS: reads the tile types (6 bits, with the attribute bit 14) of all cells under actor X's
+C0:C4A9 head body box, row by row. Out: carry set and $3E = the first type of 2 or more; carry clear when there is
+C0:C4A9 head none, $3E = the last. Clobbers A, $0E-$14; keeps X. Original fault: after the first row the cell offset
+C0:C4A9 head for the next one is not stored, so every later row is the second one again.
+C0:C50F head Out: $3E = tile number (low byte) of the world map cell at playerX, playerY; carry as World_TestCell.
+C0:C50F head Keeps X.
+C0:C532 head In: X = task, $3E = 0 BG1 or 2 BG2. When TF_WAVE is set: clears it and fills waveRowsX (256 lines,
+C0:C532 head written twice) with scroll position + height * sine; height = 7F:010A of the task, angle step for each
+C0:C532 head line = 7F:010C. In spell frames the position comes from spellScrollX. Keeps X, P.
+C0:C5AD head The same for waveRowsY.
+C0:C628 head COP_WAVE_STEP: fills the two data tables at waveBuffer + $100 (x) and + $300 (y). In: X = task, pointX,
+C0:C628 head pointY = scroll position. step (bytes of one table, two for a line) is exactly one wave, a power of two:
+C0:C628 head each line gets position + height (7F:010A) * sine; the wave starts at (stepTime + pointY) lines. Keeps
+C0:C628 head X, DB.
+C0:C6F0 head Pass over all actors in the normal frame. For each record: events (Actor_RunEvent), then, unless
+C0:C6F0 head AF_FROZEN, the script when wait has run out, called with a far return address on the stack; then
+C0:C6F0 head velocity lists, movement with collisions and the player's terrain state. An AF_HIDDEN actor moves only
+C0:C6F0 head with AF_MOVES_HIDDEN. Keeps P, DB; clobbers A, X, Y. The bytes at C0:C746 (clear xStep and yStep) cannot
+C0:C6F0 head be reached.
+C0:C76E head Pass for the spell frames: while actorsFrozen is set only actors with AF2_SPELL; actors with
+C0:C76E head AF2_SPELL_EFFECT are deleted when spellOver is set. Hidden actors move as well here.
+C0:C7E8 head Pass for the menu frames: only actors with AF_RUN_IN_MENU.
+C0:C85E head Pass for nested frames: only actors with AF_RUN_NESTED.
+C0:C8E1 head Pass for the frames run by the NMI during a song upload: all actors without AF2_NOT_WHILE_LOADING.
+C0:C8E1 head Actors that are not yet due rest completely when they are hidden.
+C0:C94C head Where the script of a hidden actor returns to.
+C0:C967 head Takes the event of the highest bit in events and clears all: jumps through Actor_EventHandlers with X =
+C0:C967 head actor. The handlers point script and scriptBank to the hook that belongs to the event. In: A = events,
+C0:C967 head not 0. With EV_LOCKED nothing happens. Clobbers A, Y.
+C0:C9C1 head Address - 1 for each event from EV_DEATH down to bit 0, and one more for no bit.
+C0:CB91 head What the player stands on; returns at once for every other actor. Moves the two status bits of
+C0:CB91 head playerStatus on, reads the tile types under the four corners of the body box and starts the controller
+C0:CB91 head scripts that follow from them: ledge ($08, $1F), hole ($14), water ($13), landing after a ledge drop,
+C0:CB91 head leaving the water. Saves safeX, safeY and safeFacing unless all corners are over a hole or one touches
+C0:CB91 head water, and sets level. Does nothing more than the status bits while the player is inactive, does not
+C0:CB91 head collide, or is falling, casting or locked. In: X = actor. Clobbers A, Y and $00-$08, $1C-$24.
+C0:CE01 head End of a ledge drop: when the corners are over a hole ($14), clears PS_LEDGE_DROP, lets the player
+C0:CE01 head collide again and returns with Z set; Z clear otherwise. Clobbers A. Original fault: the result of the
+C0:CE01 head compare for the fourth corner (tileBottomRight) is not used, three corners decide.
+C0:CE28 head In: A = tile type. Out: carry set = $14 or $12.
+C0:CE34 head Sets stunTimer to 2 when its amount is below 2. In: X = player. Clobbers A.
+C0:CE4B head Looks for a tile that fixes the height class (TileLevel_Table: 1 or 2) under the four corners, then in
+C0:CE4B head the cells above the upper corners. Out: carry clear, A = level + 1; carry set = none. In: cellTopLeft,
+C0:CE4B head tileTopLeft .., pixelInCellX. Keeps X. A comes back with 16 bits, its high byte is 0.
+C0:CED1 head Out: carry set = both upper corners, or with pixelInCellY > 8 both lower corners, are on tiles of
+C0:CED1 head TileLedge_Table (types 8, $14, $1F) and not both on a hole ($14). Clobbers A; keeps X.
+C0:CF50 head Unless jumping or locked: sets PS_LEDGE_DROP and starts the drop script for the facing: up 84:9ECC, else
+C0:CF50 head 84:9EBC. In: X = player.
+C0:CF79 head Out: carry set and A = 1 (Z clear): all four corners on water ($13). Carry set and A = 0: two
+C0:CF79 head neighbouring corners are; the controller's facing is then set to that side. Carry clear: less. Clobbers
+C0:CF79 head A, Y.
+C0:CFDE head While swimming: looks at the two corners on the side the player faces. Out: carry clear = land there
+C0:CFDE head (both types below 4, or $11 / $16 on the first). Carry set = still water or a wall; then, when both
+C0:CFDE head corners of the left, upper, right or lower side are over land (types below 4), the player is moved off
+C0:CFDE head it to the next cell border. In: X = player. Clobbers A.
+C0:D0CF head Moves actor X by xStep, yStep and clears them. Without AF_COLLIDES: just adds them. AF_MISSILE:
+C0:D0CF head Actor_MoveMissile. Else x first, then y: tests the body box on the side it moves to (Collide_Left /
+C0:D0CF head Right / Up / Down) and takes the corrected coordinate when the way is closed. Also sets the sprite
+C0:D0CF head priority from the tiles (TileRules bit 0; without a step the old priority stays; the player has its own
+C0:D0CF head rule in Player_UpdateTerrain). Clobbers A, Y, pointX, pointY, $00-$0E, tileRules. Original fault: for an
+C0:D0CF head AF_PLAYER_SIDE actor that is not the player $02 holds a coordinate at the end, which is ORed into
+C0:D0CF head oamAttr.
+C0:D1A9 head Moves AF_MISSILE actor X and looks at one cell: the one 8 pixels above its place, 16 above when it flies
+C0:D1A9 head down, 2 below when it flies up. Missile_TileHandlers, index tile type * 2 + level, tells whether the
+C0:D1A9 head tile stops it.
+C0:D27B head The tile lets it pass.
+C0:D27D head The tile stops it: velocity lists end, event EV_MISSILE_WALL.
+C0:D295 head Tests the row of cells at the upper edge of the body box after a step up. In: X = actor, A = pointX =
+C0:D295 head left edge, pointY = upper edge after the step, tileRules. Out: carry clear = free (level taken from the
+C0:D295 head tile), carry set = closed and A = corrected y. Clobbers Y, $00, $02, cellsLeft. For ordinary actors
+C0:D295 head every cell counts by TileRules; a closed one raises the event of Collide_UpEvents. AF_PLAYER_SIDE actors
+C0:D295 head use the finer code from C0:D344 on: at most two cells, sliding along the diagonal walls (types 6 and 7)
+C0:D295 head and round corners.
+C0:D2E4 head Tile types 0 and 1 seen from Collide_UpEvents: free.
+C0:D30C head Closed, event EV_WALL_UP.
+C0:D313 head Closed, event EV_TILE_CD.
+C0:D31A head Closed, event EV_SLOPE.
+C0:D321 head Closed, event EV_LEDGE.
+C0:D336 head New start of the fine test with one cell at pointX, pointY after the actor was moved sideways. In: X =
+C0:D336 head actor.
+C0:D344 head Fine test for AF_PLAYER_SIDE. $02 = pointY before the step. A diagonal wall under one of the corners is
+C0:D344 head handled at once, else Collide_UpFirst decides by the tile type of the left cell and, when the box
+C0:D344 head reaches into a second one ($0E = 1), by that of the right.
+C0:D3AC head Left cell free: free, or Collide_UpAfterFree for the right cell.
+C0:D3B6 head Left cell is a closed tile that does something (types 5, 9, $10, $1A, $1B, $1F): closed, or
+C0:D3B6 head Collide_UpAfterSpecial for the right cell.
+C0:D3C0 head Left cell is a plain wall: closed, or Collide_UpAfterSolid.
+C0:D3CA head Free: carry clear.
+C0:D3CD head One of the two cells is a diagonal wall: closed when both have the same type, else moves the actor
+C0:D3CD head towards the half it stands in.
+C0:D3E6 head Closed, but moves the actor one pixel to the right when its left edge is in the right half of the cell.
+C0:D3F1 head The same to the left when the edge is in the left half.
+C0:D3FD head Closed: player reaction (Player_BlockedUp), y back to the cell border or to the place before the step.
+C0:D422 head Diagonal wall of type 6 (runs from lower left to upper right) met on the way up: the actor slides to the
+C0:D422 head right by the depth it is inside. Entered at D424 for one cell.
+C0:D440 head Left cell of type 6.
+C0:D486 head Diagonal wall of type 7 (upper left to lower right): slides to the left.
+C0:D4A0 head Left cell of type 7: slides when it is the only one. With a wall other than type $1A to the right it
+C0:D4A0 head counts as Collide_UpSpecial, else as Collide_UpNudge.
+C0:D506 head Left cell of type 8: a wall. For a jumping player it is free when the cell above is of another type, and
+C0:D506 head when a right cell is touched it is of type 8 too.
+C0:D682 head Collide_Up for a step down: tests the row under the lower edge (pointY + boxHeight - 1). In: X = actor,
+C0:D682 head A = pointX = left edge, pointY = upper edge after the step.
+C0:D6D3 head Free, level = A.
+C0:D6D9 head Free: carry clear.
+C0:D701 head Closed, event EV_WALL_DOWN.
+C0:D708 head Closed, event EV_TILE_CD.
+C0:D70F head Closed, event EV_SLOPE.
+C0:D716 head Closed, event EV_LEDGE.
+C0:D72C head Collide_UpAgain for a step down.
+C0:D739 head Collide_UpFine for a step down.
+C0:D7A0 head Left cell free.
+C0:D7AA head Left cell a closed tile that does something.
+C0:D7B4 head Left cell a plain wall.
+C0:D7BE head Free: carry clear.
+C0:D7C1 head Moves the actor towards the half it stands in.
+C0:D7C8 head As Collide_UpNudgeRight.
+C0:D7D3 head As Collide_UpNudgeLeft.
+C0:D7DE head Closed: Player_BlockedDown, y back to the cell border or to the place before the step.
+C0:D809 head Diagonal wall of type 7 met on the way down: slides to the right.
+C0:D827 head Left cell of type 7.
+C0:D868 head Diagonal wall of type 6: slides to the left.
+C0:D882 head Left cell of type 6: slides when it is the only one. With a wall other than type 8 to the right it
+C0:D882 head counts as Collide_DownSpecial, else as Collide_DownNudge.
+C0:DA28 head In: X = map offset of a cell (8D:8C7E). Out: A = tile type 0-$1F. Keeps X.
+C0:DA31 head Collide_Up for a step to the left: tests the column of cells at the left edge of the body box. In: X =
+C0:DA31 head actor, A = pointY = upper edge, pointX = left edge after the step. Out: carry clear = free; carry set =
+C0:DA31 head closed, A = corrected x.
+C0:DA80 head Free.
+C0:DAA8 head Closed, event EV_WALL_LEFT.
+C0:DAAF head Closed, event EV_TILE_CD.
+C0:DAB6 head Closed, event EV_SLOPE.
+C0:DABD head Closed, event EV_LEDGE.
+C0:DAD2 head Collide_UpAgain for a step to the left.
+C0:DAE0 head Collide_UpFine for a step to the left: the first cell is the upper one, the second the lower.
+C0:DB48 head Upper cell free.
+C0:DB52 head Upper cell a closed tile that does something.
+C0:DB5C head Upper cell a plain wall.
+C0:DB66 head Free: carry clear.
+C0:DB69 head Moves the actor towards the half it stands in.
+C0:DB70 head Closed, but moves the actor one pixel down when its upper edge is in the lower half of the cell.
+C0:DB7B head The same upwards.
+C0:DB86 head Closed: Player_BlockedLeft, x back to the cell border or to the place before the step.
+C0:DBAB head Diagonal wall of type 6 met on the way to the left: slides down.
+C0:DBC9 head Upper cell of type 6.
+C0:DBF8 head Diagonal wall of type 7: slides up.
+C0:DC12 head Upper cell of type 7: slides when it is the only one. Then it looks at the cell above it
+C0:DC12 head (Collide_RightDiagonal6Upper looks below): with a wall there it counts as Collide_LeftSpecial, else as
+C0:DC12 head Collide_LeftNudge.
+C0:DDA0 head Collide_Left for a step to the right: tests the column at the right edge (pointX + boxWidth - 1).
+C0:DDF7 head Free.
+C0:DE1F head Closed, event EV_WALL_RIGHT.
+C0:DE26 head Closed, event EV_TILE_CD.
+C0:DE2D head Closed, event EV_SLOPE.
+C0:DE34 head Closed, event EV_LEDGE.
+C0:DE4A head Collide_UpAgain for a step to the right.
+C0:DE57 head Collide_LeftFine for a step to the right.
+C0:DEBE head Upper cell free.
+C0:DEC8 head Upper cell a closed tile that does something.
+C0:DED2 head Upper cell a plain wall.
+C0:DEDC head Free: carry clear.
+C0:DEDF head Moves the actor towards the half it stands in.
+C0:DEE6 head As Collide_LeftNudgeDown.
+C0:DEF1 head As Collide_LeftNudgeUp.
+C0:DEFC head Closed: Player_BlockedRight, x back to the cell border or to the place before the step.
+C0:DF27 head Diagonal wall of type 7 met on the way to the right: slides down.
+C0:DF45 head Upper cell of type 7.
+C0:DF74 head Diagonal wall of type 6: slides up.
+C0:DF8E head Upper cell of type 6: slides when it is the only one. With a wall in the cell below it counts as
+C0:DF8E head Collide_RightSpecial, else as Collide_RightNudge.
+C0:E11C head One word for each of the 32 tile types, for actors that are not on the player's side: $FFFF = closed,
+C0:E11C head $8000 = closed only on maps with MAPF_ACTION, else free: bit 0 = sprite priority 3, bits 1.. = level of
+C0:E11C head the actor on it.
+C0:E15C head Raises EV_WALL_UP for actor X when it has the script onWallUp and its events are not locked: sets events
+C0:E15C head (other bits stay) and wait = 0. In any case ends a velocity list: with carry set yVelList, with carry
+C0:E15C head clear xVelList. Clobbers A.
+C0:E16A head The same with onWallDown.
+C0:E178 head The same with onWallLeft.
+C0:E186 head The same with onWallRight.
+C0:E194 head The same with EV_TILE_CD and onTileCd.
+C0:E1A2 head The same with EV_SLOPE and onSlope.
+C0:E1B0 head The same with EV_LEDGE and onLedge.
+C0:E1D2 head Out: A = events of actor X. With EV_LOCKED drops the return address and goes on in the caller's caller
+C0:E1D2 head with only the velocity list ended.
+C0:E1DF head What the player does when the way up is closed ($00 = left cell in front, pointX). Only for an actor
+C0:E1DF head that looks up and while the player is not dropping, falling or locked. Takes the cell under the middle
+C0:E1DF head of the box: its class from TileClass_Table and playerMoveModes choose a script for the controller. Class
+C0:E1DF head 1 with PM_PUSH: 84:8CEF after 30 frames without left or right. Class 9 with PM_TILE_15: 84:8C5F, or
+C0:E1DF head 84:B2D4 while carrying. Class $A with PM_LEDGE: 84:8979. Everything else, with PM_BUMP or PM_LEDGE: the
+C0:E1DF head script onWallUp of the player, or without one the bump sound $4F and the standing script 84:8D9D
+C0:E1DF head (84:AB40 while carrying; not when jumping, swimming or locked); without both bits nothing. Class 9
+C0:E1DF head without PM_TILE_15 and PM_BUMP, and an occupied cell, take the standing script without the sound. In: X
+C0:E1DF head = player; other AF_PLAYER_SIDE actors come here as well. Keeps X, clobbers A, Y.
+C0:E32E head Player_BlockedUp for the way down: 84:8CDE, 8C3A, 8854, 8D22 (AB32), onWallDown.
+C0:E47A head The same to the left ($00 = upper cell, pointY; up or down instead of left or right): 84:8D11, 8CA9,
+C0:E47A head 8B4F, 8E93 (AB5C), onWallLeft.
+C0:E5CC head The same to the right: 84:8D00, 8C84, 8A64, 8E18 (AB4E), onWallRight.
+C0:E71B head In: X = map offset. Out: Z clear = occupied by an actor; A = attribute byte of the cell. Keeps X.
+C0:E723 head In: A = attribute byte of a cell. Out: A = class from TileClass_Table. Clobbers X.
+C0:E730 head Class of the 32 tile types for Player_BlockedUp and its siblings: 1 can be pushed (type 5), 9 type $15,
+C0:E730 head $A types 8-$B, $E and $F. 0, 2, 8 and $12 are treated alike.
+C0:E750 head Out: X = tile type * 2 of the cell to the right of the one at $00, type 3 when it is occupied. Clobbers
+C0:E750 head A.
+C0:E767 head Moves X one cell to the right, then Cell_GetSolid.
+C0:E76F head Moves X one cell to the right, then Cell_GetSolid2.
+C0:E777 head Cell_TypeRight for the cell below.
+C0:E78E head Moves X one cell down, then Cell_GetSolid.
+C0:E796 head Out: X = map offset of the cell at pointX, pointY - 1. In: X = layer (0 = BG1). Keeps pointY.
+C0:E7A4 head Out: X = map offset of the cell at pointX - 1, pointY. Keeps pointX.
+C0:E7B2 head Moves X one cell to the left, then Cell_GetSolid.
+C0:E7BA head Moves X one cell up, then Cell_GetSolid.
+C0:E7C2 head Out: carry set = pointX is in the right half of its cell. Clobbers A.
+C0:E7CB head Out: carry set = pointY is in the lower half of its cell.
+C0:E7D4 head Diagonal walls: A = distance of the point from the right border of its cell plus that from the lower
+C0:E7D4 head border (1-16 each). Carry set = more than 16, the point is behind the diagonal of type 6. Also $1E, $24
+C0:E7D4 head = the two distances.
+C0:E7E1 head The same from the left and the lower border (type 7).
+C0:E7FA head The same from the left and the upper border (type 6 from the other side).
+C0:E808 head The same from the right and the upper border (type 7 from the other side).
+C0:E828 head Out: Z clear = pointX is in another cell column than $02 (the place before the step).
+C0:E830 head The same for pointY and rows.
+C0:E838 head In: X = map offset. Out: A = X = tile type * 2, type 3 when the cell is occupied.
+C0:E849 head In: X = map offset. Out: A = entry of TileSolid_Table: 0 free, 6 and 7 diagonal walls, $F closed. Keeps
+C0:E849 head X; Z fits A.
+C0:E87C head The same with TileSolid2_Table: type $11 closed too, $1E = 1.
+C0:E8AF head Early task pass for frameMode: Task_RunEarlyMenu in menu frames, else Task_RunEarly. In: 8-bit A.
+C0:E8C0 head Runs the tasks without TF_LATE whose wait has run out. In spell frames only those with TF_SPELL, and
+C0:E8C0 head they are deleted when spellOver is set. Keeps P; clobbers A, X, Y.
+C0:E8FE head The same for the tasks with TF_LATE.
+C0:E93C head Task_RunEarly for menu frames: tasks with TF_RUN_IN_MENU, without TF_LATE.
+C0:E96F head The same with TF_LATE.
+C0:E9A2 head Drawing order for the spell frames: as Draw_Collect, without the stun timers; only actors with a flag of
+C0:E9A2 head spellDrawMask (bit 15 = all) or AF2_SPELL are drawn.
+C0:EA4A head The same for menu frames: only actors with AF_RUN_IN_MENU, no stun timers.
+C0:EAE6 head Finds the actors to draw and their order. From the last to the first of the list: counts stunTimer
+C0:EAE6 head (above 0 down, AF_FROZEN is cleared at the end; below 0 up, the actor is left out of every other frame,
+C0:EAE6 head and a frozen player gets 16 more frames), sets or clears AF_OFF_SCREEN by the frame box, and notes a
+C0:EAE6 head sort key for each visible actor that is not hidden: (255 - screen y) * 2, so that lower ones come first;
+C0:EAE6 head AF2_SORT_* change it. Falls into Draw_Sort. Keeps P, D; clobbers A, X, Y.
+C0:EBBB head Second half of the three collect routines. In: drawList with Y bytes of pairs key, record. Sorts by
+C0:EBBB head hanging each record into the list of its key: 256 heads at 7E:0200, list cells of 4 bytes in oamBuffer;
+C0:EBBB head then writes the records in order of the key back to drawList, 0 at the end, and leaves the heads
+C0:EBBB head cleared. S runs through both areas, so no interrupt may come (NMI is off). Restores S, D, P.
+C0:EC1C head Builds oamBuffer and oamHighBuffer from the overlay sprites, the map sprites and the actors of drawList,
+C0:EC1C head first = in front. Stops at 128 sprites. Also closes the lists of VRAM copies for streamed actors. Out:
+C0:EC1C head oamBytes, oamAfterOverlay. Keeps P; clobbers A, X, Y.
+C0:EC8B head Adds the 16x16 (small size bit clear) sprites of mapSprites: places on the map minus scroll position,
+C0:EC8B head left out when off the screen. In: Y = write offset; Out: Y. Clobbers A, X.
+C0:ECEA head Adds overlaySprites: x, y on the screen, large size bit set. Writes the end mark behind the list first.
+C0:ECEA head In and out: Y = write offset.
+C0:ED51 head Animation is over or there is none: animStep = 0; unless AF2_KEEP_LISTS is set, wait, both velocity
+C0:ED51 head lists and the last velocities are cleared. Returns with carry set.
+C0:ED75 head Shows the next step of actor X's animation. The frame set starts with one offset per animation; a step
+C0:ED75 head is four bytes: time, facing, offset of the frame; a negative time ends the list. Sets wait, facing (3
+C0:ED75 head becomes 2 when the picture is flipped), pieces, the four extents (exchanged when flipped) and animStep +
+C0:ED75 head 1; at step 0 also the body box (86:BAEF). Out: carry clear = shown, carry set = Anim_End. Keeps X, DB;
+C0:ED75 head clobbers A, Y.
+C0:EE1A head Adds the sprites of actor X. In: X = record, Y = write offset, $1E, $24 = scroll position - 16. Out: Y.
+C0:EE1A head carriedActor is moved by carriedHeight. Each piece has seven bytes: size bit, x and x when flipped, y
+C0:EE1A head and y when flipped, attribute word; the word is exclusive-ored with oamAttr. Pieces off the screen leave
+C0:EE1A head an unused sprite entry at the write position. A streamed actor (AF2_STREAMED) goes to Oam_DrawStreamed;
+C0:EE1A head one with priority bits in oamAttr or AF2_OWN_PRIORITY to Oam_DrawOwnPriority. Out of space (128
+C0:EE1A head sprites): stops; the carry then ends the loop of Oam_Build.
+C0:EEE5 head Oam_DrawActor with the priority of oamAttr instead of that of the pieces.
+C0:EF70 head Oam_DrawActor for an actor with streamed tiles: Stream_Prepare, then each piece gets the tile number of
+C0:EF70 head its copy (Stream_FindTile).
+C0:EFFD head The same with the priority of oamAttr; reached through the return address that Stream_Prepare exchanges.
+C0:F08A head In: A = attribute word of a piece, streamTileList, streamSlot. Out: streamTile = streamSlot + place of
+C0:F08A head the tile in the list * 2 (second row of tiles from the ninth on: + 16 more). Clobbers A; keeps Y. Never
+C0:F08A head ends when the tile is not in the list.
+C0:F0B1 head For streamed actor X: collects its tiles, chooses the VRAM slot (player 0, with playerHeight added to
+C0:F0B1 head drawY; streamedActor1 $E0; streamedActor2 $E8; all others $6A) and queues the copies when the frame has
+C0:F0B1 head changed. Sets drawAttr; with priority bits in it returns to Oam_DrawStreamedOwnPriority instead of the
+C0:F0B1 head caller. Clobbers A, streamListPtr1, streamListPtr2.
+C0:F136 head Appends a block to both lists of VRAM copies: a head word (low byte = bank of the graphics, high byte =
+C0:F136 head number of tiles), the VRAM address, then one source address per tile; the second list holds the lower
+C0:F136 head halves ($200 behind in the ROM, $100 in VRAM). In: streamTileCount (at most 8), Y = offset in
+C0:F136 head streamTileList, streamTile. Clobbers A; moves Y on.
+C0:F189 head Lists the different tile numbers of actor X's frame (bit 15 set, 0 at the end) in streamTiles. Out:
+C0:F189 head streamTileCount, streamGfx = tile data of its gfxSet, streamTileList. Keeps X, Y, $00; clobbers A,
+C0:F189 head piecesLeft.
+C0:F22E head In: X = actor, Y = place in streamedFrames. Out: carry set = another frame than the last one copied
+C0:F22E head there; notes it. Clobbers A.
+C0:F251 head Advances both velocity lists of actor X and adds their values to xStep and yStep. An entry holds frames
+C0:F251 head and pixels; a negative frame count ends the list: with AF2_LISTS_ONCE the list stops, else the word
+C0:F251 head behind it is the address to go on with. x is negated when the actor is flipped horizontally, y when
+C0:F251 head vertically. Also sets xVel, yVel. With velTableBank != 0 the lists are in that bank and relative to
+C0:F251 head velListBase (from C0:F313 on). Clobbers A, velListPtr; keeps X.
+C0:F3F1 head Creates the actors of the map: clears list and monstersLeft, takes the spawn list of mapIndex from the
+C0:F3F1 head table at 82:8000, or 83:8000 when the first has 0 there, and reads entry after entry until $FF; then
+C0:F3F1 head Map_AddStartActor. An entry $FC puts the one behind it directly behind the player in the list (or behind
+C0:F3F1 head the first actor). An entry with AF_PLAYER_SIDE is the player (Player_Init). Keeps P; clobbers the rest.
+C0:F3F1 head If both tables have an entry the code stops in an endless loop (C0:F40C).
+C0:F4AC head Adds a last, hidden actor that runs 85:8008; the address behind the spawn list is left at 7F:0806 for
+C0:F4AC head it. Out: X = record.
+C0:F4EA head Fills record X from the spawn list entry at spawnListPtr and moves the pointer on. First byte: $FE no
+C0:F4EA head place, $FD place without graphics (both hidden helpers with frame set 9C:D000), $FB a task, $FA a flag
+C0:F4EA head expression as in COP_IF_FLAGS and an address: goes on there when it is true, $F0 settings of the mode 7
+C0:F4EA head map; else priority, flip and tile bit of oamAttr (mask $C1). Then x and y in cells, spawnParam, the far
+C0:F4EA head address of the script header (animation, flags, flags2, code), the far address of the graphics record,
+C0:F4EA head and with both bits $C0 in spawnParam breakScript, clearedFlag and mapChangeNo. Graphics are loaded when
+C0:F4EA head the bank is below $90. Out: carry clear = record in use; carry set = it was given back, X = the one
+C0:F4EA head before. Clobbers A, Y.
+C0:F7F3 head Sets the player up: arrivalX + 8, arrivalY + 16 when one of them is not 0, camera and scroll position on
+C0:F7F3 head the player inside the limits of the map (world map: also the mode 7 centre $5E, $60), playerActor, frame
+C0:F7F3 head set 0, anim = arrivalAnim. mapFlags |= spawnParam. Without MAPF_4000 loads the player's palettes: two
+C0:F7F3 head groups of colours chosen by bit 0 and MAPF_ACTION, and the palette bits of oamAttr. In: X = record.
+C0:F7F3 head Clobbers A.
+C0:F94C head For an actor with stats: spawnParam bit 7 counts it in monstersLeft; hp = full value of statRecord;
+C0:F94C head spawnParam = 0. With spawnParam $FF and its clearedFlag set in clearedFlags the monster does not come
+C0:F94C head back: the record becomes an object that runs breakScript, with frame set A4:C000, animation $13. In: X =
+C0:F94C head record. Clobbers A, Y.
+C0:F9F7 head level of actor X = SpawnLevel_Table entry of the tile type under it. Clobbers A, Y stays.
+C0:FA4E head Loads the graphics record at spawnGfxPtr for actor X: frame set, velocity table, palette, tiles. Without
+C0:FA4E head an address the actor shares the record loaded last. Keeps X.
+C0:FA65 head First part: unpacks the frame set to the heap at 7E:7000 (frameHeapEnd), then wanderStyle (bits 0-3) and
+C0:FA65 head velTable (bits 4-6) of the actor, bit 7 = streamed tiles; then the number of the stats entry (0 = none).
+C0:FA65 head Out: carry set = no new record, values of the last one used. In: X = record, spawnGfxPtr. Y = offset in
+C0:FA65 head gfxRecordPtr. Clobbers A.
+C0:FB20 head Makes actor X streamedActor1, or streamedActor2 when that is taken: AF2_STREAMED, gfxSet 8. With both
+C0:FB20 head taken nothing changes. $08 + 1 = tiles are not copied to VRAM.
+C0:FB5A head Second part, for an actor with an own velocity table: unpacks it to the heap at 7F:4000 (velHeapEnd) and
+C0:FB5A head adds its place to all addresses in it: pairs of list addresses up to a negative word, then lists whose
+C0:FB5A head end mark is followed by one more address.
+C0:FBE4 head Third part: copies colours to paletteBuffer (sprite half). First byte: bit 7 = number of a common
+C0:FBE4 head palette (Gfx_CommonPalettes), else an address follows; bit 6 = the pieces have the palette bits given in
+C0:FBE4 head the record. Sets pieceOldPalette, pieceNewPalette. $FFFF = none.
+C0:FC72 head Far addresses, three bytes each.
+C0:FCD2 head Last part: source tile, target tile, size (three bytes in units of $40), then a far address or, with bit
+C0:FCD2 head 7 of the size, a number in Gfx_CommonTiles. Unpacks the tiles to 7E:5000 unless they are there already
+C0:FCD2 head (86:9145 with the cache at 7E:0433) and copies them to VRAM in blocks that do not cross a row of tiles.
+C0:FCD2 head Sets pieceOldTile, pieceNewTile. $FFFF = none.
+C0:FDA4 head Far addresses, three bytes each.
+C0:FE04 head Out: A = next byte of the graphics record * $40; Y + 1.
+C0:FE0E head Copies $06 bytes and the same amount from the tile row below. In: $00 = source in 7E, $02 = VRAM
+C0:FE0E head address. $08 bit 0 clear: with DMA to VRAM; set: to 7F:E000 + distance from the sprite tiles, for
+C0:FE0E head streamed actors. Clobbers A, X, Y.
+C0:FE8F head Changes palette and tile number in all pieces of the frame set loaded last from the values it was made
+C0:FE8F head with (pieceOldPalette, pieceOldTile) to those in VRAM (pieceNewPalette, pieceNewTile). The frame set's
+C0:FE8F head first word leads to the first step and that to the first frame; frames follow each other up to $FFFF.
+C0:FE8F head Clobbers A, X, Y.
