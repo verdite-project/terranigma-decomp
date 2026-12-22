@@ -44,6 +44,12 @@ TAILS = {
 DEAD_SETS = {0x02F4F3, 0x02F508}
 SET_PALETTE = 0x100             # a palette of a graphics set: 8 rows of 16 colours, of which it takes some
 
+# Space that holds nothing: long stripes of $00 and $FF with single bits astray, as an erased chip reads. No table,
+# record or constant names a place in them. The last one is what the drawing program wrote behind the colours of
+# F1:E971 (its name and version, else zeros).
+UNUSED = ((0x0F1CC9, 0x0F8000), (0x1A5D25, 0x1A8000), (0x2D6B71, 0x2D8000), (0x3491F0, 0x350000),
+          (0x3D4452, 0x3D8000), (0x3E0000, 0x3E8000), (0x3F0000, 0x3F8000), (0x31EA71, 0x31ED71))
+
 
 class Asset:
     """o: file offset; kind; packed; raw: bytes unpacked; size: bytes in the ROM; users: names of

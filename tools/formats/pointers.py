@@ -124,10 +124,9 @@ def text():
     refs = references(rom())
     found = lines(refs, lambda o: o in prog.insn)
     found += ["unit %s-%s" % (snes(o), snes(o + n)) for o, n in UNITS]
-    for start, (_records, end) in scene.areas(rom()).items():
-        found.append("unit %s-%s" % (snes(start), snes(end)))
     for o, end in anims.TILE_BANKS.items():
         found.append("unit %s-%s" % (snes(o), snes(end)))
+    found += ["filler %s-%s" % (snes(o), snes(end)) for o, end in inventory.UNUSED]
     kinds = collections.Counter(line.split()[0] for line in found)
     head = ["# Addresses of assets in tables, records and code. Written by `python tools/formats/pointers.py`;",
             "# run it again when code that was not traced before is now in the code map."]

@@ -205,6 +205,9 @@ def rommap(tree):
             for o in range(it.start, it.start + it.size):
                 owned[o] = 1
     fill = 0
+    unused = bytearray(len(data))
+    for a, b in inventory.UNUSED:
+        unused[a:b] = b"\1" * (b - a)
     for bank in range(64):
         o, end = bank << 16, (bank + 1) << 16
         while o < end:
@@ -213,20 +216,25 @@ def rommap(tree):
                 while e < end and owned[e]:
                     e += 1
                 share[bank]["asset"] += e - o
+            elif unused[o]:
+                while e < end and unused[e]:
+                    e += 1
+                share[bank]["fill"] += e - o
+                fill += e - o
             else:
-                while e < end and not owned[e] and data[e] == data[o]:
+                while e < end and not owned[e] and not unused[e] and data[e] == data[o]:
                     e += 1
                 if e - o >= 32 and data[o] in (0, 0xFF):
                     share[bank]["fill"] += e - o
                     fill += e - o
             o = max(e, o + 1)
-    print("bank  assets  fill    other")
+    print("bank  assets  unused  other")
     for bank, c in enumerate(share):
         print("%02X   %6d  %6d  %6d" % (0xC0 + bank, c["asset"], c["fill"], 65536 - c["asset"] - c["fill"]))
     for c, n in kinds.items():
         print("%-9s %8d  %4.1f %%" % (c, n, 100 * n / len(data)))
     n = sum(kinds.values())
-    print("all codecs %7d  %4.1f %%; runs of 32 and more $00 or $FF %d  %4.1f %%; other %d  %4.1f %%" % (
+    print("all codecs %7d  %4.1f %%; unused or runs of 32 and more $00 or $FF %d  %4.1f %%; other %d  %4.1f %%" % (
         n, 100 * n / len(data), fill, 100 * fill / len(data), len(data) - n - fill,
         100 * (len(data) - n - fill) / len(data)))
 
