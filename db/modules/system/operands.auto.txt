@@ -7,8 +7,8 @@ C0:821D .loword(Main_FrameNormal)  # ptrimm, seeds.txt:380
 C0:90DA .loword(SongChange_Init)  # ptrimm, trace.txt:1822
 C0:910D .loword(SongChangeB_Script)  # ptrimm, trace.txt:1823
 C0:9142 .loword(SongChange_Init)  # ptrimm, trace.txt:1824
-C0:9A17 .loword(sub_C4BEA2)  # ptrimm, trace.txt:1825
-C0:9A44 .loword(sub_C4B7E3)  # ptrimm, trace.txt:1826
+C0:9A17 .loword(PlayerPose_GetItem)  # ptrimm, trace.txt:1825
+C0:9A44 .loword(Player_ControlParked)  # ptrimm, trace.txt:1826
 C0:9C29 .loword(Cop_SetPlayerVelocity-1)  # retaddr pushed for RTS/RTL, $9C66+1 is a labelled instruction
 C0:9C4F .loword(Cop_SetPlayerVelocity-1)  # retaddr pushed for RTS/RTL, $9C66+1 is a labelled instruction
 C0:9CBB .loword(sub_C7A418)  # ptrimm, trace.txt:1827
@@ -27,8 +27,8 @@ C0:B451 .loword(sub_C7A1BB)  # ptrimm, trace.txt:1838
 C0:B51E .loword(data_CDBCC3)  # ptrimm, seeds.txt:401
 C0:B6AE .loword(sub_C7C9A2)  # ptrimm, trace.txt:1839
 C0:B755 .loword(sub_C7C91D)  # ptrimm, trace.txt:1840
-C0:B85B .loword(sub_C4B7E3)  # ptrimm, trace.txt:1841
-C0:B86F .loword(sub_C4C5CB)  # ptrimm, trace.txt:1842
+C0:B85B .loword(Player_ControlParked)  # ptrimm, trace.txt:1841
+C0:B86F .loword(Carried_Drop)  # ptrimm, trace.txt:1842
 C0:C56C .loword(SineBytes)  # ptrimm, seeds.txt:455
 C0:C5E7 .loword(SineBytes)  # ptrimm, seeds.txt:456
 C0:C716 .loword(loc_C0C753-1)  # retaddr pushed for RTS/RTL, $C752+1 is a labelled instruction
@@ -47,32 +47,32 @@ C0:CA66 .loword(sub_C5E191)  # ptrimm, trace.txt:1845
 C0:CA87 .loword(sub_C7CA22)  # ptrimm, trace.txt:1846
 C0:CAC8 .loword(sub_C5E5D7)  # ptrimm, trace.txt:1847
 C0:CB7F .loword(sub_C5E5D7)  # ptrimm, trace.txt:1848
-C0:CCDC .loword(sub_C49C95)  # ptrimm, trace.txt:1849
+C0:CCDC .loword(Player_BalanceOnEdge)  # ptrimm, trace.txt:1849
 C0:D116 .loword(TileRules)  # ptrimm, seeds.txt:441
-C0:E261 .loword(sub_C4B2D4)  # ptrimm, trace.txt:1850
-C0:E272 .loword(sub_C48C5F)  # ptrimm, trace.txt:1851
-C0:E2A9 .loword(sub_C48CEF)  # ptrimm, trace.txt:1852
-C0:E2C2 .loword(sub_C48979)  # ptrimm, trace.txt:1853
-C0:E30F .loword(sub_C4AB40)  # ptrimm, trace.txt:1854
-C0:E320 .loword(sub_C48D9D)  # ptrimm, trace.txt:1855
-C0:E3AD .loword(sub_C4B2D4)  # ptrimm, trace.txt:1856
-C0:E3BE .loword(sub_C48C3A)  # ptrimm, trace.txt:1857
-C0:E3F5 .loword(sub_C48CDE)  # ptrimm, trace.txt:1858
-C0:E40E .loword(sub_C48854)  # ptrimm, trace.txt:1859
-C0:E45B .loword(sub_C4AB32)  # ptrimm, trace.txt:1860
-C0:E46C .loword(sub_C48D22)  # ptrimm, trace.txt:1861
-C0:E4FF .loword(sub_C4B2D4)  # ptrimm, trace.txt:1862
-C0:E510 .loword(sub_C48CA9)  # ptrimm, trace.txt:1863
-C0:E547 .loword(sub_C48D11)  # ptrimm, trace.txt:1864
-C0:E560 .loword(sub_C48B4F)  # ptrimm, trace.txt:1865
-C0:E5AD .loword(sub_C4AB5C)  # ptrimm, trace.txt:1866
-C0:E5BE .loword(sub_C48E93)  # ptrimm, trace.txt:1867
-C0:E64E .loword(sub_C4B2D4)  # ptrimm, trace.txt:1868
-C0:E65F .loword(sub_C48C84)  # ptrimm, trace.txt:1869
-C0:E696 .loword(sub_C48D00)  # ptrimm, trace.txt:1870
-C0:E6AF .loword(sub_C48A64)  # ptrimm, trace.txt:1871
-C0:E6FC .loword(sub_C4AB4E)  # ptrimm, trace.txt:1872
-C0:E70D .loword(sub_C48E18)  # ptrimm, trace.txt:1873
+C0:E261 .loword(Player_DropAtWall)  # ptrimm, trace.txt:1850
+C0:E272 .loword(Player_StrainUp)  # ptrimm, trace.txt:1851
+C0:E2A9 .loword(Player_PushUp)  # ptrimm, trace.txt:1852
+C0:E2C2 .loword(Player_CrashUp)  # ptrimm, trace.txt:1853
+C0:E30F .loword(Player_CarryBlockedUp)  # ptrimm, trace.txt:1854
+C0:E320 .loword(Player_WalkUp)  # ptrimm, trace.txt:1855
+C0:E3AD .loword(Player_DropAtWall)  # ptrimm, trace.txt:1856
+C0:E3BE .loword(Player_StrainDown)  # ptrimm, trace.txt:1857
+C0:E3F5 .loword(Player_PushDown)  # ptrimm, trace.txt:1858
+C0:E40E .loword(Player_CrashDown)  # ptrimm, trace.txt:1859
+C0:E45B .loword(Player_CarryBlockedDown)  # ptrimm, trace.txt:1860
+C0:E46C .loword(Player_WalkDown)  # ptrimm, trace.txt:1861
+C0:E4FF .loword(Player_DropAtWall)  # ptrimm, trace.txt:1862
+C0:E510 .loword(Player_StrainLeft)  # ptrimm, trace.txt:1863
+C0:E547 .loword(Player_PushLeft)  # ptrimm, trace.txt:1864
+C0:E560 .loword(Player_CrashLeft)  # ptrimm, trace.txt:1865
+C0:E5AD .loword(Player_CarryBlockedLeft)  # ptrimm, trace.txt:1866
+C0:E5BE .loword(Player_WalkLeft)  # ptrimm, trace.txt:1867
+C0:E64E .loword(Player_DropAtWall)  # ptrimm, trace.txt:1868
+C0:E65F .loword(Player_StrainRight)  # ptrimm, trace.txt:1869
+C0:E696 .loword(Player_PushRight)  # ptrimm, trace.txt:1870
+C0:E6AF .loword(Player_CrashRight)  # ptrimm, trace.txt:1871
+C0:E6FC .loword(Player_CarryBlockedRight)  # ptrimm, trace.txt:1872
+C0:E70D .loword(Player_WalkRight)  # ptrimm, trace.txt:1873
 C0:E8E4 .loword(loc_C0E8F7-1)  # retaddr pushed for RTS/RTL, $E8F6+1 is a labelled instruction
 C0:E922 .loword(loc_C0E935-1)  # retaddr pushed for RTS/RTL, $E934+1 is a labelled instruction
 C0:E957 .loword(loc_C0E968-1)  # retaddr pushed for RTS/RTL, $E967+1 is a labelled instruction

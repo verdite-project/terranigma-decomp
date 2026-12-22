@@ -10,7 +10,7 @@ C7:C6FA .loword(data_C1F563)  # ptrimm, seeds.txt:461
 C7:CDFE .loword(CosineBytes)  # ptrimm, seeds.txt:462
 CD:875F .loword(data_C18000)  # ptrimm, seeds.txt:463
 CD:87B2 .loword(data_C18000)  # ptrimm, seeds.txt:396
-CD:88C4 .loword(sub_C4C5CB)  # ptrimm, trace.txt:1963
+CD:88C4 .loword(Carried_Drop)  # ptrimm, trace.txt:1963
 CD:8B50 .loword(Main_FrameNormal)  # ptrimm, seeds.txt:397
 CD:8FF4 .loword(data_D9D4EB)  # ptrimm, trace.txt:1020
 CD:8FFE data_D9D4EB,$810000  # mvn bank of CD:8FFE
