@@ -1,0 +1,8 @@
+# <address> <kind> <name>     (docs/database.md of the toolkit)
+C9:E881 data Visions_CallForGeniusesHeader
+C9:E886 routine Visions_CallForGeniusesScript
+C9:E8E4 entry Visions_FadeInTask
+C9:E8FF entry Visions_FadeOutTask
+C9:EF47 data Visions_ElderBetraysArkHeader
+C9:EF4C routine Visions_ElderBetraysArkScript
+C9:F002 entry Visions_ArkLiesScript

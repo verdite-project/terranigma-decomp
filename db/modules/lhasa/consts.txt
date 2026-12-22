@@ -1,0 +1,24 @@
+# Constants of the module; FLAG_*: story flags.
+FLAG_ARK_AWAKE_IN_LHASA     $045 StoryFlag   # Ark has woken in Lhasa for the first time: set by Lhasa_LukiSeesArkAwakeScript, which does not come again
+FLAG_GOBI_STORM_SEEN        $046 StoryFlag   # the text about the sand storm was shown: set by Gobi_MeilinPassesByScript
+FLAG_LUKI_MET               $048 StoryFlag   # Luki has said her name: set by Lhasa_LukiScript
+FLAG_KUMARI_MET             $049 StoryFlag   # Kumari has given the Bone Pin: set by Lhasa_KumariGivesBonePin; Meihou comes home
+FLAG_FINDER_MET             $04A StoryFlag   # the woman who found Ark has told it: set by Lhasa_LukisMotherScript
+FLAG_MEIHOU_BACK            $04B StoryFlag   # Meihou has gone up to the temple: set by Lhasa_MeihouReturnsScript
+FLAG_MEIHOU_OVERHEARD       $04C StoryFlag   # the talk of Meihou and Kumari about Meilin was shown: set by Lhasa_MeihouScript
+FLAG_LOURAN_KNOWN           $04D StoryFlag   # Meihou has asked Ark to look for Meilin and told of Louran: set by Lhasa_MeihouScript
+FLAG_LUKI_WORRIED           $04E StoryFlag   # Luki has warned Ark of Louran: set by Lhasa_LukiScript
+FLAG_MEIHOU_ANNOUNCED       $04F StoryFlag   # the monk has told Kumari that Meihou is there: set by Lhasa_MonkAnnouncesMeihouScript
+FLAG_GOBI_MEILIN_FLED       $055 StoryFlag   # Meilin has run away from Ark in the Gobi: set by Gobi_MeilinPassesByScript
+FLAG_STARSTONES_KNOWN       $0B8 StoryFlag   # Kumari has told of Beruga and the Starstones: set by Lhasa_KumariScript
+FLAG_CHIJA_SPOKE            $0ED StoryFlag   # Chija has the Pretty Flower and speaks: set by Nomads_ChijaGetsFlower
+FLAG_CHIJA_HOME_HEARD       $200 StoryFlag   # Ark has heard that Chija lives in Yunkou: set by Nomads_ChijasNurseScript; condition in the list of map $3D2
+FLAG_DESERT_WAY_TOLD        $237 StoryFlag   # the nomads have described the way through the Lost Desert: set by Nomads_LeaderScript; the camp is friendly
+FLAG_WOKE_AFTER_BERUGA      $23D StoryFlag   # Meihou has told Ark at his bed what happened: set by Lhasa_MeihouAtBedScript
+FLAG_MEILIN_TRAINS          $23E StoryFlag   # Meilin on the hill was visited before Ark's death: set by Lhasa_MeilinInTrainingScript
+FLAG_MEILIN_TOLD_ALL        $23F StoryFlag   # the same after it: set by Lhasa_MeilinInTrainingScript; the praying monks have other texts
+FLAG_BONE_PIN_WAITS         $246 StoryFlag   # Ark had no room for the Bone Pin: set by Lhasa_KumariTalk
+FLAG_STAR_PLACES_TOLD       $257 StoryFlag   # Meihou has named the places of the Starstones: set by Lhasa_MeihouAtBedScript
+FLAG_MIRAGE_LIFTED          $152 StoryFlag   # Meihou has ended Meilin's mirage of Louran: set by the script D3:90EC on map $1A8
+FLAG_BERUGA_MET             $167 StoryFlag   # Beruga has left his laboratory: set by the script D1:CA59 on map $22F
+FLAG_MEIHOU_LETTER_READ     $1B0 StoryFlag   # the bird has brought Meihou's letter: set by the script D1:D84F on map $1F4

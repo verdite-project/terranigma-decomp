@@ -1,0 +1,93 @@
+# Code map written by tools/dis/trace.py -- do not edit by hand.
+# Change the seeds (db/seeds.txt, trace.txt in this directory) and re-run the tracer.
+# code <range> <A width> <index width> <tier>   tier 1 = reached from a vector or a
+#   hand-verified seed, tier 2/3 = heuristic (see docs/database.md)
+# jumptable <range> ...  16-bit code pointers read by the dispatch at site= (minus1: the byte before,
+#   as RTS takes it)
+# immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
+#   (minus1: of the byte before it)
+# copargs <COP or BRK> +<n> ...  n bytes of parameters behind it; addresses among them at these offsets
+code C9:E886-C9:E888 m16 x16 t1
+copargs C9:E886 +2 bank=89
+code C9:E88A-C9:E89E m16 x16 t1
+copargs C9:E89C +1 bank=89
+code C9:E89F-C9:E8A7 m16 x16 t1
+copargs C9:E8A5 +5 bank=89
+code C9:E8AC-C9:E8AE m16 x16 t1
+copargs C9:E8AC +2 bank=89
+code C9:E8B0-C9:E8B2 m16 x16 t1
+copargs C9:E8B0 +2 bank=89 ptr16=0
+code C9:E8B4-C9:E8B8 m16 x16 t1
+copargs C9:E8B6 +2 bank=89
+code C9:E8BA-C9:E8BC m16 x16 t1
+copargs C9:E8BA +3 bank=89 code24=0
+code C9:E8BF-C9:E8C1 m16 x16 t1
+copargs C9:E8BF +2 bank=89
+code C9:E8C3-C9:E8C5 m16 x16 t1
+copargs C9:E8C3 +2 bank=89 ptr16=0
+code C9:E8C7-C9:E8CB m16 x16 t1
+copargs C9:E8C9 +2 bank=89
+code C9:E8CD-C9:E8D5 m16 x16 t1
+copargs C9:E8D3 +2 bank=89
+code C9:E8D7-C9:E8D9 m16 x16 t1
+copargs C9:E8D7 +8 bank=89
+code C9:E8E1-C9:E8F4 m16 x16 t1
+copargs C9:E8F2 +8 bank=89 ptr24=0,3
+code C9:E8FC-C9:E90F m16 x16 t1
+copargs C9:E90D +8 bank=89 ptr24=0,3
+code C9:E917-C9:E91A m16 x16 t1
+code C9:EF4C-C9:EF4E m16 x16 t1
+copargs C9:EF4C +3 bank=89 code24=0
+code C9:EF51-C9:EF53 m16 x16 t1
+copargs C9:EF51 +5 bank=89
+code C9:EF58-C9:EF5A m16 x16 t1
+copargs C9:EF58 +2 bank=89
+code C9:EF5C-C9:EF64 m16 x16 t1
+copargs C9:EF62 +1 bank=89
+code C9:EF65-C9:EF79 m16 x16 t1
+copargs C9:EF77 +3 bank=89 code24=0
+code C9:EF7C-C9:EF7E m16 x16 t1
+copargs C9:EF7C +2 bank=89
+code C9:EF80-C9:EF82 m16 x16 t1
+copargs C9:EF80 +3 bank=89 code24=0
+code C9:EF85-C9:EF87 m16 x16 t1
+copargs C9:EF85 +2 bank=89
+code C9:EF89-C9:EF8B m16 x16 t1
+copargs C9:EF89 +2 bank=89 ptr16=0
+code C9:EF8D-C9:EF91 m16 x16 t1
+copargs C9:EF8F +3 bank=89 code24=0
+code C9:EF94-C9:EF96 m16 x16 t1
+copargs C9:EF94 +2 bank=89
+code C9:EF98-C9:EFA3 m16 x16 t1
+copargs C9:EFA1 +2 bank=89
+code C9:EFA5-C9:EFA7 m16 x16 t1
+copargs C9:EFA5 +2 bank=89 ptr16=0
+code C9:EFA9-C9:EFAD m16 x16 t1
+copargs C9:EFAB +2 bank=89
+code C9:EFAF-C9:EFB1 m16 x16 t1
+copargs C9:EFAF +2 bank=89 ptr16=0
+code C9:EFB3-C9:EFB7 m16 x16 t1
+copargs C9:EFB5 +1 bank=89
+code C9:EFB8-C9:EFBC m16 x16 t1
+copargs C9:EFBA +2 bank=89
+code C9:EFBE-C9:EFC0 m16 x16 t1
+copargs C9:EFBE +1 bank=89
+code C9:EFC1-C9:EFC3 m16 x16 t1
+copargs C9:EFC1 +5 bank=89 code24=0
+code C9:EFC8-C9:EFCA m16 x16 t1
+copargs C9:EFC8 +5 bank=89 code24=0
+code C9:EFCF-C9:EFD1 m16 x16 t1
+copargs C9:EFCF +5 bank=89 code24=0
+code C9:EFD6-C9:EFD8 m16 x16 t1
+copargs C9:EFD6 +5 bank=89 code24=0
+code C9:EFDD-C9:EFDF m16 x16 t1
+copargs C9:EFDD +5 bank=89 code24=0
+code C9:EFE4-C9:EFE6 m16 x16 t1
+copargs C9:EFE4 +5 bank=89 code24=0
+code C9:EFEB-C9:EFF3 m16 x16 t1
+copargs C9:EFF1 +2 bank=89
+code C9:EFF5-C9:EFF7 m16 x16 t1
+copargs C9:EFF5 +8 bank=89
+code C9:EFFF-C9:F004 m16 x16 t1
+copargs C9:F002 +2 bank=89
+code C9:F006-C9:F00A m16 x16 t1

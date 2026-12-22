@@ -1,0 +1,252 @@
+# Code map written by tools/dis/trace.py -- do not edit by hand.
+# Change the seeds (db/seeds.txt, trace.txt in this directory) and re-run the tracer.
+# code <range> <A width> <index width> <tier>   tier 1 = reached from a vector or a
+#   hand-verified seed, tier 2/3 = heuristic (see docs/database.md)
+# jumptable <range> ...  16-bit code pointers read by the dispatch at site= (minus1: the byte before,
+#   as RTS takes it)
+# immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
+#   (minus1: of the byte before it)
+# copargs <COP or BRK> +<n> ...  n bytes of parameters behind it; addresses among them at these offsets
+code C9:EA5B-C9:EA5D m16 x16 t1
+copargs C9:EA5B +1 bank=89
+code C9:EA5E-C9:EA62 m16 x16 t1
+copargs C9:EA60 +2 bank=89 code16=0
+code C9:EA64-C9:EA66 m16 x16 t1
+copargs C9:EA64 +2 bank=89 code16=0
+code C9:EA68-C9:EA6A m16 x16 t1
+copargs C9:EA68 +4 bank=89
+code C9:EA6E-C9:EA76 m16 x16 t1
+copargs C9:EA74 +2 bank=89 ptr16=0
+code C9:EA78-C9:EA7B m16 x16 t1
+code C9:EA93-C9:EA97 m16 x16 t1
+copargs C9:EA95 +2 bank=89 code16=0
+code C9:EA99-C9:EA9B m16 x16 t1
+copargs C9:EA99 +2 bank=89 code16=0
+code C9:EA9D-C9:EAA1 m16 x16 t1
+copargs C9:EA9F +1 bank=89
+code C9:EAA2-C9:EAA6 m16 x16 t1
+copargs C9:EAA4 +4 bank=89 code16=2
+code C9:EAAA-C9:EAB6 m16 x16 t1
+copargs C9:EAB4 +4 bank=89
+code C9:EABA-C9:EABC m16 x16 t1
+copargs C9:EABA +3 bank=89
+code C9:EABF-C9:EAC1 m16 x16 t1
+copargs C9:EABF +2 bank=89
+code C9:EAC3-C9:EAC7 m16 x16 t1
+copargs C9:EAC5 +2 bank=89 ptr16=0
+code C9:EAC9-C9:EACD m16 x16 t1
+copargs C9:EACB +2 bank=89
+code C9:EACF-C9:EAD0 m16 x16 t1
+code C9:EAE8-C9:EAEC m16 x16 t1
+copargs C9:EAEA +2 bank=89 code16=0
+code C9:EAEE-C9:EAF0 m16 x16 t1
+copargs C9:EAEE +4 bank=89 code16=2
+code C9:EAF4-C9:EAF6 m16 x16 t1
+copargs C9:EAF4 +2 bank=89 code16=0
+code C9:EAF8-C9:EAFC m16 x16 t1
+copargs C9:EAFA +1 bank=89
+code C9:EAFD-C9:EB03 m16 x16 t1
+copargs C9:EB01 +2 bank=89
+code C9:EB05-C9:EB07 m16 x16 t1
+copargs C9:EB05 +2 bank=89
+code C9:EB09-C9:EB0D m16 x16 t1
+copargs C9:EB0B +2 bank=89
+code C9:EB0F-C9:EB11 m16 x16 t1
+copargs C9:EB0F +1 bank=89
+code C9:EB12-C9:EB18 m16 x16 t1
+copargs C9:EB16 +2 bank=89 ptr16=0
+code C9:EB1A-C9:EB1D m16 x16 t1
+code C9:EB48-C9:EB4A m16 x16 t1
+copargs C9:EB48 +3 bank=89
+code C9:EB4D-C9:EB4F m16 x16 t1
+copargs C9:EB4D +2 bank=89
+code C9:EB51-C9:EB55 m16 x16 t1
+copargs C9:EB53 +2 bank=89 code16=0
+code C9:EB57-C9:EB59 m16 x16 t1
+copargs C9:EB57 +5 bank=89 code16=3
+code C9:EB5E-C9:EB60 m16 x16 t1
+copargs C9:EB5E +2 bank=89 code16=0
+code C9:EB62-C9:EB66 m16 x16 t1
+copargs C9:EB64 +1 bank=89
+code C9:EB67-C9:EB6B m16 x16 t1
+copargs C9:EB69 +3 bank=89
+code C9:EB6E-C9:EB72 m16 x16 t1
+copargs C9:EB70 +2 bank=89
+code C9:EB74-C9:EB78 m16 x16 t1
+copargs C9:EB76 +3 bank=89
+code C9:EB7B-C9:EB7F m16 x16 t1
+copargs C9:EB7D +2 bank=89 ptr16=0
+code C9:EB81-C9:EB84 m16 x16 t1
+code C9:EB9C-C9:EBA0 m16 x16 t1
+copargs C9:EB9E +2 bank=89 code16=0
+code C9:EBA2-C9:EBA4 m16 x16 t1
+copargs C9:EBA2 +5 bank=89 code16=3
+code C9:EBA9-C9:EBAB m16 x16 t1
+copargs C9:EBA9 +2 bank=89 code16=0
+code C9:EBAD-C9:EBB1 m16 x16 t1
+copargs C9:EBAF +1 bank=89
+code C9:EBB2-C9:EBB8 m16 x16 t1
+copargs C9:EBB6 +2 bank=89
+code C9:EBBA-C9:EBBC m16 x16 t1
+copargs C9:EBBA +2 bank=89
+code C9:EBBE-C9:EBC2 m16 x16 t1
+copargs C9:EBC0 +2 bank=89
+code C9:EBC4-C9:EBCC m16 x16 t1
+copargs C9:EBCA +2 bank=89 ptr16=0
+code C9:EBCE-C9:EBD1 m16 x16 t1
+code C9:EBE9-C9:EBEB m16 x16 t1
+copargs C9:EBE9 +3 bank=89
+code C9:EBEE-C9:EBF9 m16 x16 t1
+copargs C9:EBF7 +3 bank=89
+code C9:EBFC-C9:EC09 m16 x16 t1
+copargs C9:EC07 +3 bank=89
+code C9:EC0C-C9:EC10 m16 x16 t1
+copargs C9:EC0E +2 bank=89
+code C9:EC12-C9:EC1D m16 x16 t1
+copargs C9:EC1B +3 bank=89
+code C9:EC20-C9:EC2D m16 x16 t1
+copargs C9:EC2B +3 bank=89
+code C9:EC30-C9:EC3D m16 x16 t1
+copargs C9:EC3B +3 bank=89
+code C9:EC40-C9:EC4D m16 x16 t1
+copargs C9:EC4B +3 bank=89
+code C9:EC50-C9:EC52 m16 x16 t1
+copargs C9:EC50 +2 bank=89
+code C9:EC54-C9:EC5F m16 x16 t1
+copargs C9:EC5D +3 bank=89
+code C9:EC62-C9:EC70 m16 x16 t1
+code C9:EC75-C9:EC77 m16 x16 t1
+copargs C9:EC75 +3 bank=89
+code C9:EC7A-C9:EC87 m16 x16 t1
+copargs C9:EC85 +3 bank=89
+code C9:EC8A-C9:EC97 m16 x16 t1
+copargs C9:EC95 +3 bank=89
+code C9:EC9A-C9:EC9C m16 x16 t1
+copargs C9:EC9A +2 bank=89
+code C9:EC9E-C9:ECA9 m16 x16 t1
+copargs C9:ECA7 +3 bank=89
+code C9:ECAC-C9:ECB9 m16 x16 t1
+copargs C9:ECB7 +3 bank=89
+code C9:ECBC-C9:ECC0 m16 x16 t1
+copargs C9:ECBE +2 bank=89
+code C9:ECC2-C9:ECCD m16 x16 t1
+copargs C9:ECCB +3 bank=89
+code C9:ECD0-C9:ECDD m16 x16 t1
+copargs C9:ECDB +3 bank=89
+code C9:ECE0-C9:ECEB m16 x16 t1
+copargs C9:ECE9 +3 bank=89
+code C9:ECEE-C9:ECFC m16 x16 t1
+code C9:ED01-C9:ED05 m16 x16 t1
+copargs C9:ED03 +2 bank=89 code16=0
+code C9:ED07-C9:ED0C m16 x16 t1
+copargs C9:ED0A +3 bank=89 code24=0
+code C9:ED0F-C9:ED11 m16 x16 t1
+copargs C9:ED0F +4 bank=89
+code C9:ED15-C9:ED19 m16 x16 t1
+copargs C9:ED17 +2 bank=89
+code C9:ED1B-C9:ED1D m16 x16 t1
+copargs C9:ED1B +1 bank=89
+code C9:ED1E-C9:ED26 m16 x16 t1
+copargs C9:ED24 +2 bank=89
+code C9:ED28-C9:ED2D m16 x16 t1
+copargs C9:ED2B +3 bank=89
+code C9:ED30-C9:ED34 m16 x16 t1
+copargs C9:ED32 +4 bank=89 code24=1
+code C9:ED38-C9:ED3D m16 x16 t1
+copargs C9:ED3B +3 bank=89 code24=0
+code C9:ED40-C9:ED41 m16 x16 t1
+code C9:ED46-C9:ED48 m16 x16 t1
+copargs C9:ED46 +2 bank=89
+code C9:ED4A-C9:ED4C m16 x16 t1
+copargs C9:ED4A +2 bank=89 code16=0
+code C9:ED4E-C9:ED52 m16 x16 t1
+copargs C9:ED50 +2 bank=89
+code C9:ED54-C9:ED56 m16 x16 t1
+copargs C9:ED54 +2 bank=89 code16=0
+code C9:ED58-C9:ED5C m16 x16 t1
+copargs C9:ED5A +1 bank=89
+code C9:ED5D-C9:ED63 m16 x16 t1
+copargs C9:ED61 +3 bank=89
+code C9:ED66-C9:ED6C m16 x16 t1
+copargs C9:ED6A +2 bank=89 code16=0
+code C9:ED6E-C9:ED74 m16 x16 t1
+copargs C9:ED72 +2 bank=89
+code C9:ED76-C9:ED78 m16 x16 t1
+copargs C9:ED76 +2 bank=89 code16=0
+code C9:ED7A-C9:ED7E m16 x16 t1
+copargs C9:ED7C +1 bank=89
+code C9:ED7F-C9:ED85 m16 x16 t1
+copargs C9:ED83 +3 bank=89
+code C9:ED88-C9:ED8E m16 x16 t1
+copargs C9:ED8C +2 bank=89 code16=0
+code C9:ED90-C9:ED96 m16 x16 t1
+copargs C9:ED94 +2 bank=89
+code C9:ED98-C9:EDA0 m16 x16 t1
+copargs C9:ED9E +3 bank=89
+code C9:EDA3-C9:EDA7 m16 x16 t1
+copargs C9:EDA5 +2 bank=89 code16=0
+code C9:EDA9-C9:EDAB m16 x16 t1
+copargs C9:EDA9 +2 bank=89
+code C9:EDAD-C9:EDAF m16 x16 t1
+copargs C9:EDAD +3 bank=89
+code C9:EDB2-C9:EDBA m16 x16 t1
+copargs C9:EDB8 +3 bank=89
+code C9:EDBD-C9:EDD0 m16 x16 t1
+copargs C9:EDCE +2 bank=89
+code C9:EDD2-C9:EDD7 m16 x16 t1
+copargs C9:EDD5 +3 bank=89 code16=1
+code C9:EDDA-C9:EDDC m16 x16 t1
+copargs C9:EDDA +2 bank=89 ptr16=0
+code C9:EDDE-C9:EDE3 m16 x16 t1
+copargs C9:EDE1 +3 bank=89 code16=1
+code C9:EDE6-C9:EDE8 m16 x16 t1
+copargs C9:EDE6 +2 bank=89
+code C9:EDEA-C9:EDF2 m16 x16 t1
+copargs C9:EDF0 +2 bank=89 code16=0
+code C9:EDF4-C9:EDF6 m16 x16 t1
+copargs C9:EDF4 +2 bank=89 ptr16=0
+code C9:EDF8-C9:EDFC m16 x16 t1
+copargs C9:EDFA +1 bank=89
+code C9:EDFD-C9:EDFF m16 x16 t1
+copargs C9:EDFD +4 bank=89
+code C9:EE03-C9:EE05 m16 x16 t1
+copargs C9:EE03 +3 bank=89 code24=0
+code C9:EE08-C9:EE0B m16 x16 t1
+copargs C9:EE09 +2 bank=89 ptr16=0
+code C9:EE0D-C9:EE10 m16 x16 t1
+code C9:EEBA-C9:EEBE m16 x16 t1
+copargs C9:EEBC +4 bank=89 code16=2
+code C9:EEC2-C9:EEC4 m16 x16 t1
+copargs C9:EEC2 +2 bank=89 code16=0
+code C9:EEC6-C9:EEC8 m16 x16 t1
+copargs C9:EEC6 +2 bank=89 code16=0
+code C9:EECA-C9:EECE m16 x16 t1
+copargs C9:EECC +1 bank=89
+code C9:EECF-C9:EED5 m16 x16 t1
+copargs C9:EED3 +2 bank=89 code16=0
+code C9:EED7-C9:EEDB m16 x16 t1
+copargs C9:EED9 +2 bank=89
+code C9:EEDD-C9:EEDF m16 x16 t1
+copargs C9:EEDD +2 bank=89 code16=0
+code C9:EEE1-C9:EEE5 m16 x16 t1
+copargs C9:EEE3 +2 bank=89
+code C9:EEE7-C9:EEE9 m16 x16 t1
+copargs C9:EEE7 +2 bank=89 code16=0
+code C9:EEEB-C9:EEF1 m16 x16 t1
+copargs C9:EEEF +2 bank=89 ptr16=0
+code C9:EEF3-C9:EEF6 m16 x16 t1
+code C9:EF0E-C9:EF10 m16 x16 t1
+copargs C9:EF0E +2 bank=89
+code C9:EF12-C9:EF16 m16 x16 t1
+copargs C9:EF14 +2 bank=89 code16=0
+code C9:EF18-C9:EF1C m16 x16 t1
+copargs C9:EF1A +2 bank=89
+code C9:EF1E-C9:EF20 m16 x16 t1
+copargs C9:EF1E +2 bank=89 code16=0
+code C9:EF22-C9:EF26 m16 x16 t1
+copargs C9:EF24 +2 bank=89
+code C9:EF28-C9:EF2A m16 x16 t1
+copargs C9:EF28 +2 bank=89 code16=0
+code C9:EF2C-C9:EF32 m16 x16 t1
+copargs C9:EF30 +2 bank=89 ptr16=0
+code C9:EF34-C9:EF37 m16 x16 t1

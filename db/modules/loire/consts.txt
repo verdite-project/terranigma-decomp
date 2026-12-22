@@ -1,0 +1,5 @@
+# Constants of the module; FLAG_*: story flags.
+FLAG_TOLL_GATE_OPEN         $072 StoryFlag   # the guard of the toll gate has gone: set by the script CA:C7B0 on map $0C6
+FLAG_MATIS_PAINTING_SOLD    $0DB StoryFlag   # Rich has bought the painting of Matis: set by Rich_BuysPainting
+FLAG_ROYD_LET_PASS          $137 StoryFlag   # Royd has seen the Protect Bell: set by Norfest_RoydAtEntranceScript
+FLAG_RICH_PAYS_NIRLAKE      $210 StoryFlag   # Rich has read the letter of Nirlake: set by Rich_ReadsLetter

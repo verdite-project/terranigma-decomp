@@ -1,0 +1,36 @@
+# <address> head|pre|eol <text>
+C9:D83A head Header of Norfest_SignToStorkolmScript (docs/actors-spawn.md).
+C9:D83F head Sign in the forest: how far to Storkolm.
+C9:D86C head Header of Storkolm_KingSeesTheDeadScript (docs/actors-spawn.md).
+C9:D871 head The King of Loire in the dream of Storkolm (map $204). Looks round, calls Elle (flag $001: her parents come), and when they stand
+C9:D871 head there (flag $002) says what he did to the village (flag $003).
+C9:DAB1 head Header of Storkolm_ElleScript (docs/actors-spawn.md).
+C9:DAB6 head Elle beside him; stands still.
+C9:DAB9 head Header of Storkolm_EllesMotherScript (docs/actors-spawn.md).
+C9:DABE head The mother walks up (flag $002), answers the King after flag $003, speaks to Elle and ends the dream: flag $06D, back to the
+C9:DABE head chamber (map $0A8).
+C9:DB11 head Header of Storkolm_EllesFatherScript (docs/actors-spawn.md).
+C9:DB16 head The father follows her and stands by.
+C9:DB33 head Header of Tollgate_GuardScript (docs/actors-spawn.md).
+C9:DB38 head Soldier who lets nobody through without a permit. When FLAG_TOLL_GATE_OPEN is set he hides and notes that in flag $083.
+C9:DBA3 head Header of Tollgate_SoldierIndoorsScript (docs/actors-spawn.md).
+C9:DBA8 head Soldier in the house at the gate; two texts by FLAG_TOLL_GATE_OPEN. Gone after flags $078 or $082 with $083.
+C9:DCC4 head Header of Forest_MollyScript (docs/actors-spawn.md).
+C9:DCC9 head Molly in the hut in the forest. By the state of the story (flags $061, $064, $06E, $0E9): the two ways, the medicine mushrooms,
+C9:DCC9 head Storkolm in two parts, the spirit of the forest.
+C9:DCFC head First part of the text about Storkolm: flag $064 is set, $06E not.
+C9:DD07 head Second part of the text about Storkolm; next time the first again.
+C9:DD12 head The spirit of the forest: flag $06E is set, $0E9 not.
+C9:DFBD head Header of Norfest_RoydAtEntranceScript (docs/actors-spawn.md).
+C9:DFC2 head Royd at the entrance of Norfest Forest, from flag $061 to flag $299. Speaks to Ark when he goes north: a warning, or respect if he
+C9:DFC2 head has the Protect Bell (FLAG_ROYD_LET_PASS). Not when Ark comes out of the forest (previous map $194).
+C9:E230 head Header of Rich_ServantScript (docs/actors-spawn.md).
+C9:E235 head Servant in the house of Rich, below and above. On map $44B the script also hangs up the later pictures (tiles) once flags $407 and
+C9:E235 head $0DC are set.
+C9:E31A head Header of Rich_RichScript (docs/actors-spawn.md).
+C9:E31F head Rich, the patron. The painting of Matis in hand: he buys it for 1000 gems (FLAG_MATIS_PAINTING_SOLD, picture on the wall, he
+C9:E31F head stands elsewhere). The letter of Nirlake in hand: he pays for the town (FLAG_RICH_PAYS_NIRLAKE, script variable 6 plus 10). Later
+C9:E31F head he speaks of Matis' career by flags $0DC and $407.
+C9:E3AA head Choice: sold. FLAG_MATIS_PAINTING_SOLD, item taken, 1000 gems.
+C9:E3BD head Choice: no.
+C9:E3C4 head The letter: FLAG_RICH_PAYS_NIRLAKE, item taken.

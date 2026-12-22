@@ -6,3 +6,9 @@ C8:E426 head Header of SavePoint_OnGroundScript (docs/actors-spawn.md).
 C8:E42B head Save point in the open: the same with the sparkle at its own place.
 C8:E43D head Talk of both.
 C8:E443 head The sparkle of a save point, animation $42 of the frame set A4:C000, for ever.
+C9:D7C5 head Header of Airport_CounterScript (docs/actors-spawn.md).
+C9:D7CA head Helper of the three airports (Litz, Freedom, Liotto) after flag $0F4: when Ark steps to the counter, FLAG_BY_PLANE is set and he
+C9:D7CA head goes to the world map $002 at the place of the airport.
+C9:D7E3 head Counter of Litz.
+C9:D800 head Counter of Freedom.
+C9:D81D head Counter of Liotto.
