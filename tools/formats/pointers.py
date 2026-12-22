@@ -29,17 +29,20 @@ HERO_TABLE, HERO_ENTRIES = 0x00A24F, 20         # frames and tiles in turn, 3 by
 HEADER_TABLES = {0x028000: 0x82, 0x038000: 0x83}        # a word for each map: its header in that bank, or 0
 MAPS = 1110
 SCREEN_SETTINGS, SETTINGS = 0x19C2AE, 70        # words: where each set of 9 bytes is
+SWAY, SWAY_SIZE = 0x32E26C, 0x288            # two paths for each of 13 kinds, offsets from the start (C5:8DB2)
 # code that takes the start of a table off an address, or adds it: (the instruction, bank of the table, place in it)
 BASES = ((0x068C83, 0x99, SCREEN_SETTINGS), (0x0D9136, 0x99, plans.CHESTS), (0x07C863, 0x99, plans.CHESTS),
          (0x0DB8C0, 0x99, plans.EXTRAS), (0x0DA0DA, 0x99, plans.PLANS), (0x0D8FF4, 0x99, plans.CHANGES + 4),
-         (0x04FC62, 0x99, plans.ROUTES), (0x058DB9, 0xB2, 0x32E26C), (0x058DC7, 0xB2, 0x32E26C))
+         (0x04FC62, 0x99, plans.ROUTES), (0x058DB9, 0xB2, SWAY), (0x058DC7, 0xB2, SWAY), (0x058E56, 0xB2, SWAY),
+         (0x058EAB, 0xB2, SWAY))
 # tables that are read with an index or with offsets from their start: each moves only as one piece
 UNITS = ((0x028000, 2 * MAPS), (0x038000, 2 * MAPS), (scene.MAP_TABLE, 3 * scene.MAPS),
          (scene.SCRIPT_TABLE, 3 * scene.SCRIPTS), (HERO_TABLE, 3 * HERO_ENTRIES),
          (sprites.PALETTE_TABLE, 3 * sprites.PALETTES), (sprites.TILE_TABLE, 3 * sprites.TILE_SETS),
          (inventory.OVERLAY_TABLES, 24 * inventory.OVERLAYS), (0x0D9407, 6), (0x068E5B, 64),
-         (SCREEN_SETTINGS, 2 * SETTINGS), (0x19C57A, 2 * MAPS))
+         (SCREEN_SETTINGS, 2 * SETTINGS), (0x19C57A, 2 * MAPS), (SWAY, SWAY_SIZE))
 LOADS = (0xA9, 0xA2, 0xA0)
+ADC = 0x69
 
 
 def references(data):
@@ -82,7 +85,7 @@ def references(data):
 
 def code_reference(data, at, target):
     """The reference to `target` in the instruction or the service call at `at`."""
-    if data[at] in LOADS and u16(data, at + 1) == target & 0xFFFF:
+    if data[at] in LOADS + (ADC,) and u16(data, at + 1) == target & 0xFFFF:
         for q in range(at + 3, at + 40):                    # the bank follows as a constant of its own
             if data[q] in LOADS and data[q + 1] in (0xC0 | target >> 16, 0x80 | target >> 16):
                 return at, -2, data[q + 1], target

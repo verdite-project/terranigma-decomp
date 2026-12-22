@@ -313,12 +313,13 @@ E7:DCA6  frames    raw=$1D21 by=C0:A26D
 F3:8896  frames    raw=$210 by=C0:A273
 F0:FCA8  frames    raw=$343 by=C0:A279
 EA:8000  frames    raw=$1404 by=C0:A285
+E6:C278  tiles4    raw=$2000 by=C7:970A      # things to lift and throw, 16 x 16 pixels each
 E6:A1E4  frames    raw=$2094 by=C0:A24F
 E9:C2F4  frames    raw=$14BC by=C2:9860,C2:986A,C2:9874,C2:987E,C2:9910,C2:991A,C2:9924,C2:992E,C3:897F,C3:8989,C3:8993,C3:899D
 ED:8000  frames    raw=$14E by=C3:88B5
-F2:87D9  frames    raw=$3E4 seen=form
+F2:87D9  frames    raw=$3E4 by=C7:96CD,C7:96D5,C7:96DD
 D9:0000  worldmap  raw=$8000 by=C3:88C0,C3:893A      # the upper half of a map of 256 x 256 blocks, 16 x 16 screens
-DB:8000  worldmap  raw=$8000 by=-      # its lower half; no pointer names it
+DB:8000  worldmap  raw=$8000 by=-      # its lower half; CD:850A reads both without a pointer
 D8:0000  worldmap  raw=$1000 by=C3:88FF,C3:92D2      # 64 x 64 blocks, 4 x 4 screens
 E7:8000  tiles4    raw=$2000 seen=form
 F1:E9A1  palette   raw=$10 by=C5:A84B,C5:A931,C9:CB63

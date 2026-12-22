@@ -4,7 +4,7 @@ Files are under `assets/gfx`, `assets/palettes`, `assets/sprites` and `assets/an
 
 ## Tiles (`gfx`)
 
-`python tools/formats/cli.py list tiles4` (also `tiles2`, `tiles8`, `mode7`) prints them all: 248 sets of 16-colour tiles, 3 of 4 colours, 15 of 256 colours and 24 of mode 7.
+`python tools/formats/cli.py list tiles4` (also `tiles2`, `tiles8`, `mode7`) prints them all: 249 sets of 16-colour tiles, 3 of 4 colours, 15 of 256 colours and 24 of mode 7.
 
 A set is a PNG sheet, 16 tiles wide, in the layout of the PPU. **The file must stay indexed.** In a 16-colour sheet a pixel is palette * 16 + colour. The colours are the ones the game uses with the tiles:
 for the tiles of a map those of its palettes, and each tile is drawn with the palette of the first block that shows it; for an actor those of its graphics set.
@@ -45,7 +45,7 @@ A word for each path (0 for none) up to a word $FFFF, then the paths: steps of t
 The table names the word in front of the first step. These are addresses in the RAM that the set is unpacked to; a set at 7E:4000 + $1000 * slot, which a load script names, counts from there.
 A path without its last word pair would run on, so the text has the steps only and the codec adds the rest.
 
-Sets that are not packed: E9:C2F4 (named by 12 actor lists), ED:8000 (C3:88B5), F2:87D9 (no use found).
+Sets that are not packed: E9:C2F4 (named by 12 actor lists), ED:8000 (C3:88B5), F2:87D9 (things to lift, C7:96CD; their tiles are at E6:C278, C7:970A).
 
 ## Tiles of the player and of items
 
@@ -74,6 +74,6 @@ A word of DD with bit 15 means the list is in DE. Offsets count from the start o
 
 ## Not decoded
 
-- F2:E26C, a table of two offsets for each entry, read at C5:8DB3.
+- F2:E26C-F2:E4F4: two paths for each of 13 kinds, words counted from the start, read at C5:8DB2; it moves as one piece.
 - F7:8000-F9:0000 has the look of a font with many characters; no reader was found. F6:8000 is the font in use (4 colours, sent by C7:8067).
 - `python tools/formats/cli.py list | grep "no use"`: assets that are in the format of their kind but that nothing found so far names.

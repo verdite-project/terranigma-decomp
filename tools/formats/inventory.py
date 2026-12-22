@@ -185,6 +185,9 @@ def collect():
         user = a.users[0] if a.users else ""                # the one that loads least: the most particular
         group = user if user.startswith(("Map", "Script")) else {"S": "Actor", "T": "Actor", "O": "Overlay", "A": "Anim"}.get(user[:1], "Extra")
         stem = "%s_%s" % (group, KINDS[a.kind][1])
+        if group == "Extra":                                # by address: a new line in code_refs.txt renames nothing
+            a.name = "Extra_%s%06X" % (KINDS[a.kind][1], 0xC00000 | a.o)
+            continue
         number[stem] = number.get(stem, -1) + 1
         a.name = stem + ("%d" % number[stem] if group.startswith(("Map", "Script")) else "%03d" % number[stem])
     last = None

@@ -53,7 +53,8 @@ def longer_script(text):
     head = "map $00F:\n    then $0001\n"
     if text.count(head) != 1:
         raise SystemExit("editproof: the record of map $00F looks different")
-    text = text.replace(head, head + "    palette Extra_Palette049 from=$00 to=$20 at=$90\n" * 3)
+    line = next(x for x in text[text.index(head):].splitlines(True) if x.startswith("    palette "))
+    text = text.replace(head, head + line * 3)
     at = text.index("map $0FD:\n") + len("map $0FD:\n")
     return text[:at] + text[text.index("    end", at):]
 

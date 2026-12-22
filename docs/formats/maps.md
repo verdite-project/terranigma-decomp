@@ -82,7 +82,7 @@ When a script or an asset moves, the number changes: the database knows this for
 `python tools/formats/cli.py list KIND` prints them (`tilemap`, `blocks`, `attributes`, `screen`, `mode7map`).
 
 World map: 256 by 256 blocks, upper half D9:0000-7FFF, lower half DB:8000-FFFF, and a small one of 64 by 64 at D8:0000-0FFF. They are not packed.
-The actor lists at C3:88C0, C3:893A, C3:88FF and C3:92D2 name D9:0000 and D8:0000; nothing found so far names DB:8000.
+The actor lists at C3:88C0, C3:893A, C3:88FF and C3:92D2 name D9:0000 and D8:0000; CD:850A copies rows of both halves by address, without a pointer. Pieces that change with flags are at DA:0000-0BE0 (CD:855D): 190 records with the blocks behind them.
 
 ## Header
 
@@ -105,7 +105,7 @@ A list of 12 bytes for each exit, ended by $FF. CD:8797 compares the player's bl
 
 ## Tables in bank D9
 
-`tools/formats/plans.py` describes each record in its header and proves the lengths: every list starts where another ends, from D9:CE26 to D9:F9EE.
+`tools/formats/plans.py` describes each record in its header and proves the lengths: from D9:CE26 to D9:F9EE every list starts where another ends.
 
 - **Shops:** 61 records, 50 lists, 282 items with price.
 - **Map changes** (D9:D4E7, 110 records): pieces of the tilemap that are copied when a flag is set.

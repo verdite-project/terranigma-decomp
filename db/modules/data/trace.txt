@@ -679,6 +679,8 @@ ptrfield C4:DEB0 ptr16 bank=B3
 ptrfield C4:FC63 ptr16 bank=99
 ptrimm C5:8DB9 bank=B2
 ptrimm C5:8DC7 bank=B2
+ptrimm C5:8E56 bank=B2
+ptrimm C5:8EAB bank=B2
 ptrfield C5:A526 ptr16 bank=AB
 ptrfield C5:A5D2 ptr16 bank=AD
 ptrfield C5:A5FF ptr16 bank=B1
@@ -907,6 +909,10 @@ ptrfield C7:8667 ptr16 bank=AD
 ptrfield C7:8697 ptr16 bank=E9
 ptrfield C7:86AF ptr16 bank=CE
 ptrfield C7:86FC ptr16 bank=CF
+ptrimm C7:96CD bank=B2
+ptrimm C7:96D5 bank=B2
+ptrimm C7:96DD bank=B2
+ptrimm C7:970A bank=A6
 ptrimm C7:97A4 bank=B3
 ptrimm C7:9826 bank=9C
 ptrimm C7:9849 bank=9C
@@ -1180,6 +1186,196 @@ ptrfield D9:F95E ptr24
 ptrfield D9:F969 ptr24 stride=5 count=2
 ptrfield D9:F971 ptr24
 ptrfield D9:FCFA ptr16 bank=99 stride=2 count=3
+ptrfield DA:0206 ptr16 bank=DA
+ptrfield DA:0212 ptr16 bank=DA
+ptrfield DA:021C ptr16 bank=DA
+ptrfield DA:0228 ptr16 bank=DA
+ptrfield DA:0232 ptr16 bank=DA
+ptrfield DA:023E ptr16 bank=DA
+ptrfield DA:0248 ptr16 bank=DA
+ptrfield DA:0254 ptr16 bank=DA
+ptrfield DA:025E ptr16 bank=DA
+ptrfield DA:026A ptr16 bank=DA
+ptrfield DA:0274 ptr16 bank=DA
+ptrfield DA:0280 ptr16 bank=DA
+ptrfield DA:028A ptr16 bank=DA
+ptrfield DA:0296 ptr16 bank=DA
+ptrfield DA:02A0 ptr16 bank=DA
+ptrfield DA:02AA ptr16 bank=DA
+ptrfield DA:02B4 ptr16 bank=DA
+ptrfield DA:02C0 ptr16 bank=DA
+ptrfield DA:02CA ptr16 bank=DA
+ptrfield DA:02D6 ptr16 bank=DA
+ptrfield DA:02E0 ptr16 bank=DA
+ptrfield DA:02EC ptr16 bank=DA
+ptrfield DA:02F6 ptr16 bank=DA
+ptrfield DA:0302 ptr16 bank=DA
+ptrfield DA:030C ptr16 bank=DA
+ptrfield DA:0318 ptr16 bank=DA
+ptrfield DA:0322 ptr16 bank=DA
+ptrfield DA:032E ptr16 bank=DA
+ptrfield DA:0338 ptr16 bank=DA
+ptrfield DA:0344 ptr16 bank=DA
+ptrfield DA:034E ptr16 bank=DA
+ptrfield DA:0358 ptr16 bank=DA
+ptrfield DA:0362 ptr16 bank=DA
+ptrfield DA:036C ptr16 bank=DA
+ptrfield DA:0376 ptr16 bank=DA
+ptrfield DA:0382 ptr16 bank=DA
+ptrfield DA:038C ptr16 bank=DA
+ptrfield DA:0396 ptr16 bank=DA
+ptrfield DA:03A0 ptr16 bank=DA
+ptrfield DA:03AA ptr16 bank=DA
+ptrfield DA:03B4 ptr16 bank=DA
+ptrfield DA:03BE ptr16 bank=DA
+ptrfield DA:03C8 ptr16 bank=DA
+ptrfield DA:03D2 ptr16 bank=DA
+ptrfield DA:03DC ptr16 bank=DA
+ptrfield DA:03E6 ptr16 bank=DA
+ptrfield DA:03F0 ptr16 bank=DA
+ptrfield DA:03FA ptr16 bank=DA
+ptrfield DA:0404 ptr16 bank=DA
+ptrfield DA:0410 ptr16 bank=DA
+ptrfield DA:041A ptr16 bank=DA
+ptrfield DA:0426 ptr16 bank=DA
+ptrfield DA:0430 ptr16 bank=DA
+ptrfield DA:043A ptr16 bank=DA
+ptrfield DA:0444 ptr16 bank=DA
+ptrfield DA:0450 ptr16 bank=DA
+ptrfield DA:045A ptr16 bank=DA
+ptrfield DA:0464 ptr16 bank=DA
+ptrfield DA:046E ptr16 bank=DA
+ptrfield DA:047A ptr16 bank=DA
+ptrfield DA:0484 ptr16 bank=DA
+ptrfield DA:048E ptr16 bank=DA
+ptrfield DA:0498 ptr16 bank=DA
+ptrfield DA:04A2 ptr16 bank=DA
+ptrfield DA:04AC ptr16 bank=DA
+ptrfield DA:04B6 ptr16 bank=DA
+ptrfield DA:04C0 ptr16 bank=DA
+ptrfield DA:04CC ptr16 bank=DA
+ptrfield DA:04D6 ptr16 bank=DA
+ptrfield DA:04E0 ptr16 bank=DA
+ptrfield DA:04EA ptr16 bank=DA
+ptrfield DA:04F4 ptr16 bank=DA
+ptrfield DA:04FE ptr16 bank=DA
+ptrfield DA:050A ptr16 bank=DA
+ptrfield DA:0514 ptr16 bank=DA
+ptrfield DA:051E ptr16 bank=DA
+ptrfield DA:0528 ptr16 bank=DA
+ptrfield DA:0534 ptr16 bank=DA
+ptrfield DA:053E ptr16 bank=DA
+ptrfield DA:0548 ptr16 bank=DA
+ptrfield DA:0552 ptr16 bank=DA
+ptrfield DA:055C ptr16 bank=DA
+ptrfield DA:0566 ptr16 bank=DA
+ptrfield DA:0572 ptr16 bank=DA
+ptrfield DA:057C ptr16 bank=DA
+ptrfield DA:0586 ptr16 bank=DA
+ptrfield DA:0590 ptr16 bank=DA
+ptrfield DA:059A ptr16 bank=DA
+ptrfield DA:05A4 ptr16 bank=DA
+ptrfield DA:05AE ptr16 bank=DA
+ptrfield DA:05B8 ptr16 bank=DA
+ptrfield DA:05C2 ptr16 bank=DA
+ptrfield DA:05CC ptr16 bank=DA
+ptrfield DA:05D6 ptr16 bank=DA
+ptrfield DA:05E0 ptr16 bank=DA
+ptrfield DA:05EC ptr16 bank=DA
+ptrfield DA:05F6 ptr16 bank=DA
+ptrfield DA:0600 ptr16 bank=DA
+ptrfield DA:060A ptr16 bank=DA
+ptrfield DA:0614 ptr16 bank=DA
+ptrfield DA:061E ptr16 bank=DA
+ptrfield DA:0628 ptr16 bank=DA
+ptrfield DA:0632 ptr16 bank=DA
+ptrfield DA:063C ptr16 bank=DA
+ptrfield DA:0648 ptr16 bank=DA
+ptrfield DA:0652 ptr16 bank=DA
+ptrfield DA:065C ptr16 bank=DA
+ptrfield DA:0666 ptr16 bank=DA
+ptrfield DA:0670 ptr16 bank=DA
+ptrfield DA:067A ptr16 bank=DA
+ptrfield DA:0686 ptr16 bank=DA
+ptrfield DA:0690 ptr16 bank=DA
+ptrfield DA:069A ptr16 bank=DA
+ptrfield DA:06A4 ptr16 bank=DA
+ptrfield DA:06AE ptr16 bank=DA
+ptrfield DA:06B8 ptr16 bank=DA
+ptrfield DA:06C4 ptr16 bank=DA
+ptrfield DA:06CE ptr16 bank=DA
+ptrfield DA:06D8 ptr16 bank=DA
+ptrfield DA:06E2 ptr16 bank=DA
+ptrfield DA:06EE ptr16 bank=DA
+ptrfield DA:06F8 ptr16 bank=DA
+ptrfield DA:0702 ptr16 bank=DA
+ptrfield DA:070C ptr16 bank=DA
+ptrfield DA:0718 ptr16 bank=DA
+ptrfield DA:0722 ptr16 bank=DA
+ptrfield DA:072C ptr16 bank=DA
+ptrfield DA:0736 ptr16 bank=DA
+ptrfield DA:0742 ptr16 bank=DA
+ptrfield DA:074C ptr16 bank=DA
+ptrfield DA:0758 ptr16 bank=DA
+ptrfield DA:0762 ptr16 bank=DA
+ptrfield DA:076E ptr16 bank=DA
+ptrfield DA:0778 ptr16 bank=DA
+ptrfield DA:0784 ptr16 bank=DA
+ptrfield DA:078E ptr16 bank=DA
+ptrfield DA:079A ptr16 bank=DA
+ptrfield DA:07A4 ptr16 bank=DA
+ptrfield DA:07B0 ptr16 bank=DA
+ptrfield DA:07BA ptr16 bank=DA
+ptrfield DA:07C6 ptr16 bank=DA
+ptrfield DA:07D0 ptr16 bank=DA
+ptrfield DA:07DC ptr16 bank=DA
+ptrfield DA:07E6 ptr16 bank=DA
+ptrfield DA:07F2 ptr16 bank=DA
+ptrfield DA:07FC ptr16 bank=DA
+ptrfield DA:0808 ptr16 bank=DA
+ptrfield DA:0812 ptr16 bank=DA
+ptrfield DA:081E ptr16 bank=DA
+ptrfield DA:0828 ptr16 bank=DA
+ptrfield DA:0834 ptr16 bank=DA
+ptrfield DA:083E ptr16 bank=DA
+ptrfield DA:084A ptr16 bank=DA
+ptrfield DA:0854 ptr16 bank=DA
+ptrfield DA:0860 ptr16 bank=DA
+ptrfield DA:086A ptr16 bank=DA
+ptrfield DA:0874 ptr16 bank=DA
+ptrfield DA:087E ptr16 bank=DA
+ptrfield DA:088A ptr16 bank=DA
+ptrfield DA:0894 ptr16 bank=DA
+ptrfield DA:08A0 ptr16 bank=DA
+ptrfield DA:08AA ptr16 bank=DA
+ptrfield DA:08B4 ptr16 bank=DA
+ptrfield DA:08BE ptr16 bank=DA
+ptrfield DA:08C8 ptr16 bank=DA
+ptrfield DA:08D2 ptr16 bank=DA
+ptrfield DA:08DE ptr16 bank=DA
+ptrfield DA:08E8 ptr16 bank=DA
+ptrfield DA:08F2 ptr16 bank=DA
+ptrfield DA:08FC ptr16 bank=DA
+ptrfield DA:0908 ptr16 bank=DA
+ptrfield DA:0912 ptr16 bank=DA
+ptrfield DA:091E ptr16 bank=DA
+ptrfield DA:0928 ptr16 bank=DA
+ptrfield DA:0934 ptr16 bank=DA
+ptrfield DA:093E ptr16 bank=DA
+ptrfield DA:094A ptr16 bank=DA
+ptrfield DA:0954 ptr16 bank=DA
+ptrfield DA:0960 ptr16 bank=DA
+ptrfield DA:096A ptr16 bank=DA
+ptrfield DA:0976 ptr16 bank=DA
+ptrfield DA:0980 ptr16 bank=DA
+ptrfield DA:098C ptr16 bank=DA
+ptrfield DA:0996 ptr16 bank=DA
+ptrfield DA:09A2 ptr16 bank=DA
+ptrfield DA:09AC ptr16 bank=DA
+ptrfield DA:09B8 ptr16 bank=DA
+ptrfield DA:09C2 ptr16 bank=DA
+ptrfield DA:09CE ptr16 bank=DA
+ptrfield DA:09D8 ptr16 bank=DA
 unit C2:8000-C2:88AC
 unit C3:8000-C3:88AC
 unit C6:959C-C6:A28C
@@ -1192,6 +1388,7 @@ unit CD:9407-CD:940D
 unit C6:8E5B-C6:8E9B
 unit D9:C2AE-D9:C33A
 unit D9:C57A-D9:CE26
+unit F2:E26C-F2:E4F4
 unit D9:CE26-D9:D04B
 unit D9:D4E7-D9:D859
 unit D9:D859-D9:E105
@@ -1199,6 +1396,7 @@ unit D9:E507-D9:E8E1
 unit D9:EA76-D9:F046
 unit D9:F046-D9:F078
 unit D9:FCFA-D9:FD00
+unit DA:0000-DA:0BE0
 unit DD:8000-DD:FBE0
 unit DE:8000-DE:F6AB
 filler CF:1CC9-CF:8000

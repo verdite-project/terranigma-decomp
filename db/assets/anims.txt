@@ -1,6 +1,6 @@
 # Written by `python tools/formats/cli.py manifest`; docs/formats/README.md describes the codec.
 !build {python} tools/formats/cli.py build anims --build-dir {build}
-DC:8000  +$3607  {build}/assets/anims/Extra_PaletteAnims000.bin  label=Extra_PaletteAnims000
+DC:8000  +$3607  {build}/assets/anims/Extra_PaletteAnimsDC8000.bin  label=Extra_PaletteAnimsDC8000
 DD:8000  +$7E    {build}/assets/anims/Anim_TileAnimTable000.bin  label=Anim_TileAnimTable000
 DD:807E  +$61    {build}/assets/anims/Anim_TileSteps000.bin  label=Anim_TileSteps000
 DD:84DF  +$201   {build}/assets/anims/Anim_TileSteps001.bin  label=Anim_TileSteps001
@@ -66,4 +66,4 @@ DE:E09F  +$21    {build}/assets/anims/Anim_TileSteps059.bin  label=Anim_TileStep
 DE:E240  +$21    {build}/assets/anims/Anim_TileSteps060.bin  label=Anim_TileSteps060
 DE:E2E1  +$C1    {build}/assets/anims/Anim_TileSteps061.bin  label=Anim_TileSteps061
 DE:F422  +$9     {build}/assets/anims/Anim_TileSteps062.bin  label=Anim_TileSteps062
-E0:8000  +$85E   {build}/assets/anims/Extra_PaletteAnims001.bin  label=Extra_PaletteAnims001
+E0:8000  +$85E   {build}/assets/anims/Extra_PaletteAnimsE08000.bin  label=Extra_PaletteAnimsE08000

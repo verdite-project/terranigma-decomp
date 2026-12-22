@@ -21,4 +21,4 @@ C0:E957 .loword(loc_C0E968-1)  # retaddr pushed for RTS/RTL, $E967+1 is a labell
 C0:E98A .loword(loc_C0E99B-1)  # retaddr pushed for RTS/RTL, $E99A+1 is a labelled instruction
 C0:F132 .loword(Oam_DrawStreamedOwnPriority-1)  # retaddr pushed for RTS/RTL, $EFFC+1 is a labelled instruction
 C0:F4D1 .loword(sub_C58008)  # ptrimm, seeds.txt:386
-C0:F66A .loword(Extra_Frames003)  # ptrimm, seeds.txt:262
+C0:F66A .loword(Extra_FramesDCD000)  # ptrimm, seeds.txt:262

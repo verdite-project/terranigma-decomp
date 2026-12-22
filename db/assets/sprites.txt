@@ -4,7 +4,7 @@ C2:7019  +$FDB   {build}/assets/sprites/Actor_Frames000.bin  label=Actor_Frames0
 C4:7FE4  +$E     {build}/assets/sprites/Actor_Paths000.bin  label=Actor_Paths000
 C4:7FF2  +$E     {build}/assets/sprites/Actor_Paths001.bin  label=Actor_Paths001
 C6:4FC9  +$12DD  {build}/assets/sprites/Actor_Frames001.bin  label=Actor_Frames001
-C6:62A6  +$10D2  {build}/assets/sprites/Extra_Frames000.bin  label=Extra_Frames000 note=no_use_is_known
+C6:62A6  +$10D2  {build}/assets/sprites/Extra_FramesC662A6.bin  label=Extra_FramesC662A6 note=no_use_is_known
 C6:7378  +$C30   {build}/assets/sprites/Actor_Frames002.bin  label=Actor_Frames002
 C6:7FA8  +$53    {build}/assets/sprites/Actor_Frames003.bin  label=Actor_Frames003
 C7:1051  +$E0A   {build}/assets/sprites/Actor_Frames004.bin  label=Actor_Frames004
@@ -54,7 +54,7 @@ CD:5693  +$26B   {build}/assets/sprites/Actor_Frames044.bin  label=Actor_Frames0
 CD:627D  +$257   {build}/assets/sprites/Actor_Frames045.bin  label=Actor_Frames045
 CD:696E  +$23B   {build}/assets/sprites/Actor_Frames046.bin  label=Actor_Frames046
 CD:7018  +$236   {build}/assets/sprites/Actor_Frames047.bin  label=Actor_Frames047
-CE:057D  +$1B8   {build}/assets/sprites/Extra_Input000.bin  label=Extra_Input000
+CE:057D  +$1B8   {build}/assets/sprites/Extra_InputCE057D.bin  label=Extra_InputCE057D
 CE:0A9F  +$1AA   {build}/assets/sprites/Actor_Paths005.bin  label=Actor_Paths005
 CE:0F90  +$14D   {build}/assets/sprites/Actor_Frames048.bin  label=Actor_Frames048
 CE:173D  +$13B   {build}/assets/sprites/Actor_Paths006.bin  label=Actor_Paths006
@@ -91,7 +91,7 @@ CF:10E2  +$88    {build}/assets/sprites/Actor_Paths034.bin  label=Actor_Paths034
 CF:116A  +$81    {build}/assets/sprites/Actor_Paths035.bin  label=Actor_Paths035
 CF:136B  +$6C    {build}/assets/sprites/Actor_Frames051.bin  label=Actor_Frames051
 CF:13D7  +$6C    {build}/assets/sprites/Actor_Paths036.bin  label=Actor_Paths036
-CF:1443  +$6C    {build}/assets/sprites/Extra_Paths000.bin  label=Extra_Paths000 note=no_use_is_known
+CF:1443  +$6C    {build}/assets/sprites/Extra_PathsCF1443.bin  label=Extra_PathsCF1443 note=no_use_is_known
 CF:14AF  +$64    {build}/assets/sprites/Actor_Paths037.bin  label=Actor_Paths037
 CF:1513  +$63    {build}/assets/sprites/Actor_Paths038.bin  label=Actor_Paths038
 CF:1576  +$63    {build}/assets/sprites/Actor_Paths039.bin  label=Actor_Paths039
@@ -106,7 +106,7 @@ CF:1A55  +$2A    {build}/assets/sprites/Actor_Paths047.bin  label=Actor_Paths047
 CF:1C9F  +$E     {build}/assets/sprites/Actor_Paths048.bin  label=Actor_Paths048
 CF:1CAD  +$E     {build}/assets/sprites/Actor_Paths049.bin  label=Actor_Paths049
 CF:1CBB  +$E     {build}/assets/sprites/Actor_Paths050.bin  label=Actor_Paths050
-D1:7FE2  +$1A    {build}/assets/sprites/Extra_Paths001.bin  label=Extra_Paths001 note=no_use_is_known
+D1:7FE2  +$1A    {build}/assets/sprites/Extra_PathsD17FE2.bin  label=Extra_PathsD17FE2 note=no_use_is_known
 D4:7FB1  +$4F    {build}/assets/sprites/Actor_Paths051.bin  label=Actor_Paths051
 D5:2396  +$68B   {build}/assets/sprites/Actor_Frames052.bin  label=Actor_Frames052
 D5:36A1  +$62C   {build}/assets/sprites/Actor_Frames053.bin  label=Actor_Frames053
@@ -228,72 +228,72 @@ DA:5B0C  +$4A    {build}/assets/sprites/Actor_Paths055.bin  label=Actor_Paths055
 DA:5B56  +$49    {build}/assets/sprites/Actor_Paths056.bin  label=Actor_Paths056
 DA:5B9F  +$44    {build}/assets/sprites/Actor_Frames165.bin  label=Actor_Frames165
 DA:5BE3  +$3D    {build}/assets/sprites/Actor_Paths057.bin  label=Actor_Paths057
-DA:5C20  +$39    {build}/assets/sprites/Extra_Paths002.bin  label=Extra_Paths002 note=no_use_is_known
+DA:5C20  +$39    {build}/assets/sprites/Extra_PathsDA5C20.bin  label=Extra_PathsDA5C20 note=no_use_is_known
 DA:5C59  +$2F    {build}/assets/sprites/Actor_Paths058.bin  label=Actor_Paths058
 DA:5C88  +$2E    {build}/assets/sprites/Actor_Paths059.bin  label=Actor_Paths059
-DA:5CB6  +$2D    {build}/assets/sprites/Extra_Paths003.bin  label=Extra_Paths003 note=no_use_is_known
-DA:5D06  +$1F    {build}/assets/sprites/Extra_Paths004.bin  label=Extra_Paths004 note=no_use_is_known
-DA:91C8  +$549D  {build}/assets/sprites/Extra_Frames001.bin  label=Extra_Frames001
-DA:FE65  +$192   {build}/assets/sprites/Extra_Frames002.bin  label=Extra_Frames002
-DC:D000  +$64    {build}/assets/sprites/Extra_Frames003.bin  label=Extra_Frames003
-DC:D064  +$2D50  {build}/assets/sprites/Extra_Frames004.bin  label=Extra_Frames004
-E4:C000  +$397C  {build}/assets/sprites/Extra_Frames005.bin  label=Extra_Frames005
-E4:FFC7  +$2C    {build}/assets/sprites/Extra_Paths005.bin  label=Extra_Paths005
-E6:A1E4  +$2094  {build}/assets/sprites/Extra_Frames006.bin  label=Extra_Frames006
-E7:A000  +$1EC7  {build}/assets/sprites/Extra_Frames007.bin  label=Extra_Frames007
-E7:DCA6  +$1D21  {build}/assets/sprites/Extra_Frames008.bin  label=Extra_Frames008
-E8:9C70  +$1C45  {build}/assets/sprites/Extra_Frames009.bin  label=Extra_Frames009
-E8:B8B5  +$1B92  {build}/assets/sprites/Extra_Frames010.bin  label=Extra_Frames010
-E9:972B  +$1617  {build}/assets/sprites/Extra_Frames011.bin  label=Extra_Frames011
-E9:C2F4  +$14BC  {build}/assets/sprites/Extra_Frames012.bin  label=Extra_Frames012
-EA:8000  +$1404  {build}/assets/sprites/Extra_Frames013.bin  label=Extra_Frames013
-EC:E409  +$A1B   {build}/assets/sprites/Extra_Frames014.bin  label=Extra_Frames014
-ED:8000  +$14E   {build}/assets/sprites/Extra_Frames015.bin  label=Extra_Frames015
-ED:E8FA  +$8E8   {build}/assets/sprites/Extra_Frames016.bin  label=Extra_Frames016
+DA:5CB6  +$2D    {build}/assets/sprites/Extra_PathsDA5CB6.bin  label=Extra_PathsDA5CB6 note=no_use_is_known
+DA:5D06  +$1F    {build}/assets/sprites/Extra_PathsDA5D06.bin  label=Extra_PathsDA5D06 note=no_use_is_known
+DA:91C8  +$549D  {build}/assets/sprites/Extra_FramesDA91C8.bin  label=Extra_FramesDA91C8
+DA:FE65  +$192   {build}/assets/sprites/Extra_FramesDAFE65.bin  label=Extra_FramesDAFE65
+DC:D000  +$64    {build}/assets/sprites/Extra_FramesDCD000.bin  label=Extra_FramesDCD000
+DC:D064  +$2D50  {build}/assets/sprites/Extra_FramesDCD064.bin  label=Extra_FramesDCD064
+E4:C000  +$397C  {build}/assets/sprites/Extra_FramesE4C000.bin  label=Extra_FramesE4C000
+E4:FFC7  +$2C    {build}/assets/sprites/Extra_PathsE4FFC7.bin  label=Extra_PathsE4FFC7
+E6:A1E4  +$2094  {build}/assets/sprites/Extra_FramesE6A1E4.bin  label=Extra_FramesE6A1E4
+E7:A000  +$1EC7  {build}/assets/sprites/Extra_FramesE7A000.bin  label=Extra_FramesE7A000
+E7:DCA6  +$1D21  {build}/assets/sprites/Extra_FramesE7DCA6.bin  label=Extra_FramesE7DCA6
+E8:9C70  +$1C45  {build}/assets/sprites/Extra_FramesE89C70.bin  label=Extra_FramesE89C70
+E8:B8B5  +$1B92  {build}/assets/sprites/Extra_FramesE8B8B5.bin  label=Extra_FramesE8B8B5
+E9:972B  +$1617  {build}/assets/sprites/Extra_FramesE9972B.bin  label=Extra_FramesE9972B
+E9:C2F4  +$14BC  {build}/assets/sprites/Extra_FramesE9C2F4.bin  label=Extra_FramesE9C2F4
+EA:8000  +$1404  {build}/assets/sprites/Extra_FramesEA8000.bin  label=Extra_FramesEA8000
+EC:E409  +$A1B   {build}/assets/sprites/Extra_FramesECE409.bin  label=Extra_FramesECE409
+ED:8000  +$14E   {build}/assets/sprites/Extra_FramesED8000.bin  label=Extra_FramesED8000
+ED:E8FA  +$8E8   {build}/assets/sprites/Extra_FramesEDE8FA.bin  label=Extra_FramesEDE8FA
 EE:8000  +$8C0   {build}/assets/sprites/Map006_Paths0.bin  label=Map006_Paths0
-EE:AAC7  +$803   {build}/assets/sprites/Extra_Frames017.bin  label=Extra_Frames017
+EE:AAC7  +$803   {build}/assets/sprites/Extra_FramesEEAAC7.bin  label=Extra_FramesEEAAC7
 EF:6C92  +$10C4  {build}/assets/sprites/Actor_Frames166.bin  label=Actor_Frames166
-F0:996A  +$60D   {build}/assets/sprites/Extra_Frames018.bin  label=Extra_Frames018
+F0:996A  +$60D   {build}/assets/sprites/Extra_FramesF0996A.bin  label=Extra_FramesF0996A
 F0:F741  +$567   {build}/assets/sprites/Actor_Frames167.bin  label=Actor_Frames167
-F0:FCA8  +$343   {build}/assets/sprites/Extra_Frames019.bin  label=Extra_Frames019
-F1:8546  +$524   {build}/assets/sprites/Extra_Frames020.bin  label=Extra_Frames020
-F1:C855  +$459   {build}/assets/sprites/Extra_Frames021.bin  label=Extra_Frames021
-F1:D527  +$42A   {build}/assets/sprites/Extra_Frames022.bin  label=Extra_Frames022
-F1:FD59  +$29C   {build}/assets/sprites/Extra_Frames023.bin  label=Extra_Frames023
+F0:FCA8  +$343   {build}/assets/sprites/Extra_FramesF0FCA8.bin  label=Extra_FramesF0FCA8
+F1:8546  +$524   {build}/assets/sprites/Extra_FramesF18546.bin  label=Extra_FramesF18546
+F1:C855  +$459   {build}/assets/sprites/Extra_FramesF1C855.bin  label=Extra_FramesF1C855
+F1:D527  +$42A   {build}/assets/sprites/Extra_FramesF1D527.bin  label=Extra_FramesF1D527
+F1:FD59  +$29C   {build}/assets/sprites/Extra_FramesF1FD59.bin  label=Extra_FramesF1FD59
 F2:6D8F  +$F4A   {build}/assets/sprites/Actor_Frames168.bin  label=Actor_Frames168
 F2:7FF3  +$C     {build}/assets/sprites/Actor_Paths060.bin  label=Actor_Paths060
-F2:8000  +$3EF   {build}/assets/sprites/Extra_Frames024.bin  label=Extra_Frames024
-F2:87D9  +$3E4   {build}/assets/sprites/Extra_Frames025.bin  label=Extra_Frames025 note=no_use_is_known
-F2:A535  +$360   {build}/assets/sprites/Extra_Frames026.bin  label=Extra_Frames026
+F2:8000  +$3EF   {build}/assets/sprites/Extra_FramesF28000.bin  label=Extra_FramesF28000
+F2:87D9  +$3E4   {build}/assets/sprites/Extra_FramesF287D9.bin  label=Extra_FramesF287D9
+F2:A535  +$360   {build}/assets/sprites/Extra_FramesF2A535.bin  label=Extra_FramesF2A535
 F2:B531  +$318   {build}/assets/sprites/Actor_Frames169.bin  label=Actor_Frames169
-F2:B849  +$30A   {build}/assets/sprites/Extra_Frames027.bin  label=Extra_Frames027
-F2:BB53  +$308   {build}/assets/sprites/Extra_Frames028.bin  label=Extra_Frames028
-F2:C159  +$2FC   {build}/assets/sprites/Extra_Frames029.bin  label=Extra_Frames029
-F2:CD04  +$2DC   {build}/assets/sprites/Extra_Frames030.bin  label=Extra_Frames030
-F2:D564  +$2B5   {build}/assets/sprites/Extra_Frames031.bin  label=Extra_Frames031
-F2:EC53  +$270   {build}/assets/sprites/Extra_Paths006.bin  label=Extra_Paths006
-F2:F83B  +$258   {build}/assets/sprites/Extra_Frames032.bin  label=Extra_Frames032
+F2:B849  +$30A   {build}/assets/sprites/Extra_FramesF2B849.bin  label=Extra_FramesF2B849
+F2:BB53  +$308   {build}/assets/sprites/Extra_FramesF2BB53.bin  label=Extra_FramesF2BB53
+F2:C159  +$2FC   {build}/assets/sprites/Extra_FramesF2C159.bin  label=Extra_FramesF2C159
+F2:CD04  +$2DC   {build}/assets/sprites/Extra_FramesF2CD04.bin  label=Extra_FramesF2CD04
+F2:D564  +$2B5   {build}/assets/sprites/Extra_FramesF2D564.bin  label=Extra_FramesF2D564
+F2:EC53  +$270   {build}/assets/sprites/Extra_PathsF2EC53.bin  label=Extra_PathsF2EC53
+F2:F83B  +$258   {build}/assets/sprites/Extra_FramesF2F83B.bin  label=Extra_FramesF2F83B
 F3:7FD4  +$2A    {build}/assets/sprites/Actor_Paths061.bin  label=Actor_Paths061
 F3:8000  +$231   {build}/assets/sprites/Actor_Frames170.bin  label=Actor_Frames170
-F3:8896  +$210   {build}/assets/sprites/Extra_Frames033.bin  label=Extra_Frames033
-F3:9CC8  +$1EB   {build}/assets/sprites/Extra_Frames034.bin  label=Extra_Frames034
-F3:A287  +$1E9   {build}/assets/sprites/Extra_Frames035.bin  label=Extra_Frames035
-F3:BFDE  +$166   {build}/assets/sprites/Extra_Frames036.bin  label=Extra_Frames036
-F3:C144  +$166   {build}/assets/sprites/Extra_Frames037.bin  label=Extra_Frames037
+F3:8896  +$210   {build}/assets/sprites/Extra_FramesF38896.bin  label=Extra_FramesF38896
+F3:9CC8  +$1EB   {build}/assets/sprites/Extra_FramesF39CC8.bin  label=Extra_FramesF39CC8
+F3:A287  +$1E9   {build}/assets/sprites/Extra_FramesF3A287.bin  label=Extra_FramesF3A287
+F3:BFDE  +$166   {build}/assets/sprites/Extra_FramesF3BFDE.bin  label=Extra_FramesF3BFDE
+F3:C144  +$166   {build}/assets/sprites/Extra_FramesF3C144.bin  label=Extra_FramesF3C144
 F3:C2AA  +$15E   {build}/assets/sprites/Actor_Frames171.bin  label=Actor_Frames171
-F3:C408  +$15C   {build}/assets/sprites/Extra_Paths007.bin  label=Extra_Paths007
-F3:CE5E  +$13C   {build}/assets/sprites/Extra_Paths008.bin  label=Extra_Paths008
-F3:D0D2  +$134   {build}/assets/sprites/Extra_Paths009.bin  label=Extra_Paths009
-F3:DBAF  +$102   {build}/assets/sprites/Extra_Frames038.bin  label=Extra_Frames038
+F3:C408  +$15C   {build}/assets/sprites/Extra_PathsF3C408.bin  label=Extra_PathsF3C408
+F3:CE5E  +$13C   {build}/assets/sprites/Extra_PathsF3CE5E.bin  label=Extra_PathsF3CE5E
+F3:D0D2  +$134   {build}/assets/sprites/Extra_PathsF3D0D2.bin  label=Extra_PathsF3D0D2
+F3:DBAF  +$102   {build}/assets/sprites/Extra_FramesF3DBAF.bin  label=Extra_FramesF3DBAF
 F3:DCB1  +$101   {build}/assets/sprites/Actor_Frames172.bin  label=Actor_Frames172
-F3:EA22  +$C4    {build}/assets/sprites/Extra_Paths010.bin  label=Extra_Paths010
+F3:EA22  +$C4    {build}/assets/sprites/Extra_PathsF3EA22.bin  label=Extra_PathsF3EA22
 F4:7E4A  +$1B6   {build}/assets/sprites/Actor_Frames173.bin  label=Actor_Frames173
 F4:83A8  +$A3    {build}/assets/sprites/Actor_Paths062.bin  label=Actor_Paths062
-F4:890E  +$8C    {build}/assets/sprites/Extra_Paths011.bin  label=Extra_Paths011
-F4:8AB0  +$8A    {build}/assets/sprites/Extra_Frames039.bin  label=Extra_Frames039
-F4:8B3A  +$84    {build}/assets/sprites/Extra_Paths012.bin  label=Extra_Paths012
-F4:8EC1  +$5C    {build}/assets/sprites/Extra_Paths013.bin  label=Extra_Paths013
-F4:915B  +$28    {build}/assets/sprites/Extra_Paths014.bin  label=Extra_Paths014
+F4:890E  +$8C    {build}/assets/sprites/Extra_PathsF4890E.bin  label=Extra_PathsF4890E
+F4:8AB0  +$8A    {build}/assets/sprites/Extra_FramesF48AB0.bin  label=Extra_FramesF48AB0
+F4:8B3A  +$84    {build}/assets/sprites/Extra_PathsF48B3A.bin  label=Extra_PathsF48B3A
+F4:8EC1  +$5C    {build}/assets/sprites/Extra_PathsF48EC1.bin  label=Extra_PathsF48EC1
+F4:915B  +$28    {build}/assets/sprites/Extra_PathsF4915B.bin  label=Extra_PathsF4915B
 F5:FFD4  +$2B    {build}/assets/sprites/Actor_Paths063.bin  label=Actor_Paths063
 F6:F2FA  +$CB7   {build}/assets/sprites/Actor_Frames174.bin  label=Actor_Frames174
 F6:FFB1  +$4F    {build}/assets/sprites/Actor_Paths064.bin  label=Actor_Paths064
@@ -317,9 +317,9 @@ FC:23F4  +$23F   {build}/assets/sprites/Actor_Paths065.bin  label=Actor_Paths065
 FC:2633  +$239   {build}/assets/sprites/Actor_Paths066.bin  label=Actor_Paths066
 FC:3545  +$212   {build}/assets/sprites/Actor_Frames191.bin  label=Actor_Frames191
 FC:4C65  +$1DB   {build}/assets/sprites/Actor_Frames192.bin  label=Actor_Frames192
-FC:6A3A  +$189   {build}/assets/sprites/Extra_Frames040.bin  label=Extra_Frames040 note=no_use_is_known
+FC:6A3A  +$189   {build}/assets/sprites/Extra_FramesFC6A3A.bin  label=Extra_FramesFC6A3A note=no_use_is_known
 FC:71CB  +$162   {build}/assets/sprites/Actor_Paths067.bin  label=Actor_Paths067
-FC:7C4E  +$139   {build}/assets/sprites/Extra_Frames041.bin  label=Extra_Frames041 note=no_use_is_known
+FC:7C4E  +$139   {build}/assets/sprites/Extra_FramesFC7C4E.bin  label=Extra_FramesFC7C4E note=no_use_is_known
 FC:7D87  +$138   {build}/assets/sprites/Actor_Frames193.bin  label=Actor_Frames193
 FC:7EBF  +$135   {build}/assets/sprites/Actor_Paths068.bin  label=Actor_Paths068
 FD:025E  +$124   {build}/assets/sprites/Actor_Frames194.bin  label=Actor_Frames194
@@ -344,10 +344,10 @@ FD:3D39  +$53    {build}/assets/sprites/Actor_Frames203.bin  label=Actor_Frames2
 FD:3D8C  +$4E    {build}/assets/sprites/Actor_Frames204.bin  label=Actor_Frames204
 FD:3DDA  +$4C    {build}/assets/sprites/Actor_Paths078.bin  label=Actor_Paths078
 FD:3E26  +$4B    {build}/assets/sprites/Actor_Paths079.bin  label=Actor_Paths079
-FD:3EB8  +$44    {build}/assets/sprites/Extra_Frames042.bin  label=Extra_Frames042 note=no_use_is_known
+FD:3EB8  +$44    {build}/assets/sprites/Extra_FramesFD3EB8.bin  label=Extra_FramesFD3EB8 note=no_use_is_known
 FD:3EFC  +$42    {build}/assets/sprites/Actor_Frames205.bin  label=Actor_Frames205
 FD:40B2  +$37    {build}/assets/sprites/Actor_Paths080.bin  label=Actor_Paths080
-FD:4152  +$2E    {build}/assets/sprites/Extra_Paths015.bin  label=Extra_Paths015 note=no_use_is_known
+FD:4152  +$2E    {build}/assets/sprites/Extra_PathsFD4152.bin  label=Extra_PathsFD4152 note=no_use_is_known
 FD:4180  +$2E    {build}/assets/sprites/Actor_Paths081.bin  label=Actor_Paths081
 FD:41AE  +$2E    {build}/assets/sprites/Actor_Paths082.bin  label=Actor_Paths082
 FD:41DC  +$2E    {build}/assets/sprites/Actor_Paths083.bin  label=Actor_Paths083
@@ -355,6 +355,6 @@ FD:420A  +$2E    {build}/assets/sprites/Actor_Paths084.bin  label=Actor_Paths084
 FD:4238  +$2D    {build}/assets/sprites/Actor_Paths085.bin  label=Actor_Paths085
 FD:4398  +$1F    {build}/assets/sprites/Actor_Paths086.bin  label=Actor_Paths086
 FD:43ED  +$E     {build}/assets/sprites/Actor_Paths087.bin  label=Actor_Paths087
-FD:43FB  +$E     {build}/assets/sprites/Extra_Paths016.bin  label=Extra_Paths016 note=no_use_is_known
-FD:4444  +$E     {build}/assets/sprites/Extra_Paths017.bin  label=Extra_Paths017 note=no_use_is_known
+FD:43FB  +$E     {build}/assets/sprites/Extra_PathsFD43FB.bin  label=Extra_PathsFD43FB note=no_use_is_known
+FD:4444  +$E     {build}/assets/sprites/Extra_PathsFD4444.bin  label=Extra_PathsFD4444 note=no_use_is_known
 FD:F3A0  +$C45   {build}/assets/sprites/Actor_Frames206.bin  label=Actor_Frames206

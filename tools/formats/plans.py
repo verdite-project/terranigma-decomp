@@ -22,6 +22,10 @@ decimal digits); $FF ends it. They fill D9:D04D up to the next table.
 Map pieces that a flag changes (reader CD:8FB4, `changes`): 8 bytes for each flag at D9:D4E7: map with bit 13 (second
 layer) and bit 14 (goes on with the next entry), from x, y, width, height, to x, y. $FFFF ends them.
 
+Changes of the world map (reader CD:855D, `world_changes`): DA:0000 is a piece of $BE0 bytes with offsets from its start: a
+word for the blocks, then 256 words, one for each part of the map, each a list or 0. An entry has 10 bytes:
+map, flag, address of the blocks to copy, their number less 1, place in the map. $FFFF ends a list.
+
 Fifteen bytes for a map (reader CD:B8A6, `extras`): map and address at D9:E507, $FFFF ends them; the bytes go to $098A.
 """
 import os
@@ -35,6 +39,7 @@ MAPS = 1110
 SHOPS, SHOP_COUNT = 0x19CE26, 61
 CHANGES, CHESTS, EXTRAS, EXTRA_SIZE = 0x19D4E7, 0x19D859, 0x19E507, 15
 PLAN_OF_MAP, PLAN_MAPS, PLANS, PLAN_COUNT = 0x19EA76, 744, 0x19F046, 25
+WORLD, WORLD_SIZE = 0x1A0000, 0xBE0
 ROUTES, ROUTE_COUNT = 0x19FCFA, 3               # C4:FC5D: $048E - 1 -> list of places a vehicle goes to
 
 
@@ -80,6 +85,19 @@ def shops(data):
     return lists, end
 
 
+def world_changes(data):
+    """([offset of an entry], end of the lists, start of the blocks), all counted from the start of the bank."""
+    entries, blocks = [], u16(data, WORLD)
+    p = min(filter(None, (u16(data, WORLD + 2 * i) for i in range(1, 257))))
+    while p < blocks:
+        if u16(data, WORLD + p) == 0xFFFF:
+            p += 2
+        else:
+            entries.append(p)
+            p += 10
+    return entries, p, blocks
+
+
 def pairs(data, start, size):
     """Number of entries of a table that a word with bit 15 ends."""
     n = 0
@@ -98,7 +116,8 @@ def fields(data):
     for i in range(1, PLAN_COUNT):
         start, _rooms, names, _end = plan(data, i)
         out += [(start, 3), (start + 3, 3)] + [(p, 3) for p, _t in names]
-    return [(o, 2, 0x99, BANK | u16(data, o)) if n == 2 else (o, 3, None, to_offset(u24(data, o))) for o, n in out]
+    world = [(WORLD + p + 4, 2, 0xDA, WORLD | u16(data, WORLD + p + 4)) for p in world_changes(data)[0]]
+    return world + [(o, 2, 0x99, BANK | u16(data, o)) if n == 2 else (o, 3, None, to_offset(u24(data, o))) for o, n in out]
 
 
 def to_offset(address):
@@ -108,7 +127,7 @@ def to_offset(address):
 def units(data):
     """[(start, length)] of the tables that are read with an index."""
     return [(SHOPS, 9 * SHOP_COUNT), (CHANGES, 8 * pairs(data, CHANGES, 8) + 2), (CHESTS, 2 * MAPS), (EXTRAS, 4 * pairs(data, EXTRAS, 4) + 2),
-            (PLAN_OF_MAP, 2 * PLAN_MAPS), (PLANS, 2 * PLAN_COUNT), (ROUTES, 2 * ROUTE_COUNT)]
+            (PLAN_OF_MAP, 2 * PLAN_MAPS), (PLANS, 2 * PLAN_COUNT), (ROUTES, 2 * ROUTE_COUNT), (WORLD, WORLD_SIZE)]
 
 
 def main(argv):
@@ -134,6 +153,9 @@ def main(argv):
     print("plan of a map %s  %d words from map $100 on, plans 0-%d" % (snes(PLAN_OF_MAP), PLAN_MAPS, max(used)))
     starts = {BANK | u16(data, PLANS + 2 * i) for i in range(1, PLAN_COUNT)}
     all_plans = [plan(data, i) for i in range(1, PLAN_COUNT)]
+    entries, end, blocks = world_changes(data)
+    print("world changes %s  %d entries, lists up to %s, %s" % (
+        snes(WORLD), len(entries), snes(WORLD | end), "where the blocks start" if end == blocks else "NOT where the blocks start"))
     joined = all(e in starts or e == 0x19F9EE for _s, _r, _n, e in all_plans)
     print("plans         %s  %d, %d rooms, %d names, up to %s, %s" % (
         snes(PLANS), PLAN_COUNT - 1, sum(len(r) for _s, r, _n, _e in all_plans), sum(len(n) for _s, _r, n, _e in all_plans),

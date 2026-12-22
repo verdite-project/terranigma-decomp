@@ -22,7 +22,7 @@ python tools/build.py --build-dir build/x --strict-assets     # the ROM from the
 python tools/build.py --build-dir build/y --mod               # with edited files
 ```
 
-A name is made from the first user of an asset: `Map00E_Tiles0`, `Script06F_Tilemap0`, `Actor_Frames118`, `Overlay_Screen000`, `Anim_TileSteps001`; `Extra_` is for data that code names or that has no known use.
+A name is made from the first user of an asset: `Map00E_Tiles0`, `Script06F_Tilemap0`, `Actor_Frames118`, `Overlay_Screen000`, `Anim_TileSteps001`; `Extra_TilesE6C278`, with the address, is for data that code names or that has no known use.
 `input` is a recording of the pads (CE:057D). `tools/formats/code_refs.txt` lists by hand what only code names.
 
 ## Addresses

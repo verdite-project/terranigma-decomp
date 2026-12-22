@@ -13,8 +13,10 @@ A build takes files that are missing from the ROM first, and packs only what cha
 import argparse
 import bisect
 import collections
+import glob
 import hashlib
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -204,6 +206,15 @@ def rommap(tree):
             kinds[it.codec] += it.size
             for o in range(it.start, it.start + it.size):
                 owned[o] = 1
+    for path in sorted(glob.glob(os.path.join(ROOT, "db", "assets", "*.txt"))):       # codecs with a directory of their own
+        codec = os.path.basename(path)[:-4]
+        if codec in tree.items:
+            continue
+        with open(path, encoding="utf-8") as f:
+            for m in re.finditer(r"^([0-9A-F]{2}):([0-9A-F]{4})\s+\+\$([0-9A-F]+)", f.read(), re.M):
+                start, size = off(int(m[1], 16), int(m[2], 16)), int(m[3], 16)
+                kinds[codec] += size
+                owned[start:start + size] = b"\1" * size
     fill = 0
     unused = bytearray(len(data))
     for a, b in inventory.UNUSED:
