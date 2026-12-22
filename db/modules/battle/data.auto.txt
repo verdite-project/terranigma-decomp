@@ -1,0 +1,138 @@
+# Pointer fields derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
+# Words/longs inside data or codec ranges that the generator writes as label references.
+C5:F436 +$2 ptr16 bank=92  # ptrfield, trace.txt:366
+C5:F436 +$2 ptr16 bank=D2  # text: COP $1C
+C5:F455 +$2 ptr16 bank=92  # ptrfield, trace.txt:367
+C5:F455 +$2 ptr16 bank=D2  # text: COP $1C
+C5:F46B +$2 ptr16 bank=92  # ptrfield, trace.txt:368
+C5:F46B +$2 ptr16 bank=D2  # text: COP $1C
+C5:F481 +$2 ptr16 bank=92  # ptrfield, trace.txt:369
+C5:F481 +$2 ptr16 bank=D2  # text: COP $1C
+C5:F497 +$2 ptr16 bank=92  # ptrfield, trace.txt:370
+C5:F497 +$2 ptr16 bank=D2  # text: COP $1C
+C5:F4A2 +$2 ptr16 bank=92  # ptrfield, trace.txt:371
+C5:F4A2 +$2 ptr16 bank=D2  # text: COP $1C
+CD:C926 +$2 ptr16 bank=CD  # text: text
+CD:C930 +$2 ptr16 bank=CD  # text: COP $1B
+CD:C936 +$2 ptr16 bank=CD  # text: COP $1B
+CD:C9BB +$2 ptr16 bank=CD  # text: text
+CD:C9C5 +$2 ptr16 bank=CD  # text: COP $1B
+CD:C9CB +$2 ptr16 bank=CD  # text: COP $1B
+CD:CA53 +$2 ptr16 bank=CD  # text: text
+CD:CA5D +$2 ptr16 bank=CD  # text: COP $1B
+CD:CA63 +$2 ptr16 bank=CD  # text: COP $1B
+CD:CAA8 +$2 ptr16 bank=CD  # text: COP $1B
+CD:CADB +$2 ptr16 bank=CD  # text: text
+CD:CAE5 +$2 ptr16 bank=CD  # text: COP $1B
+CD:CAEB +$2 ptr16 bank=CD  # text: COP $1B
+CD:CB2A +$2 ptr16 bank=CD  # text: COP $1B
+CD:CB57 +$2 ptr16 bank=CD  # text: text
+CD:CB61 +$2 ptr16 bank=CD  # text: COP $1B
+CD:CB67 +$2 ptr16 bank=CD  # text: COP $1B
+CD:CBAA +$2 ptr16 bank=CD  # text: COP $1B
+CD:CBD7 +$2 ptr16 bank=CD  # text: text
+CD:CBE1 +$2 ptr16 bank=CD  # text: COP $1B
+CD:CBE7 +$2 ptr16 bank=CD  # text: COP $1B
+CD:CC11 +$2 ptr16 bank=CD  # text: COP $1B
+CD:CC47 +$2 ptr16 bank=CD  # text: text
+CD:CC51 +$2 ptr16 bank=CD  # text: COP $1B
+CD:CC57 +$2 ptr16 bank=CD  # text: COP $1B
+CD:CC9D +$2 ptr16 bank=CD  # text: COP $1B
+CD:CCCA +$2 ptr16 bank=CD  # text: text
+CD:CCCE +$2 ptr16 bank=CD  # text: COP $1B
+CD:CCD4 +$2 ptr16 bank=CD  # text: COP $1B
+CD:CD0B +$2 ptr16 bank=CD  # text: text
+CD:CD1A +$2 ptr16 bank=CD  # text: COP $1B
+CD:CD49 +$2 ptr16 bank=CD  # text: text
+CD:CD4D +$2 ptr16 bank=CD  # text: COP $1B
+CD:CD53 +$2 ptr16 bank=CD  # text: COP $1B
+CD:CD90 +$2 ptr16 bank=CD  # text: text
+CD:CD94 +$2 ptr16 bank=CD  # text: COP $1B
+CD:CDC4 +$2 ptr16 bank=CD  # text: text
+CD:CDC8 +$2 ptr16 bank=CD  # text: COP $1B
+CD:CDCE +$2 ptr16 bank=CD  # text: COP $1B
+CD:CE09 +$2 ptr16 bank=CD  # text: text
+CD:CE0D +$2 ptr16 bank=CD  # text: COP $1B
+CD:CE3D +$2 ptr16 bank=CD  # text: text
+CD:CE41 +$2 ptr16 bank=CD  # text: COP $1B
+CD:CE47 +$2 ptr16 bank=CD  # text: COP $1B
+CD:CEA1 +$2 ptr16 bank=CD  # text: COP $1B
+CD:CEB1 +$2 ptr16 bank=CD  # text: COP $1B
+CD:CF2F +$2 ptr16 bank=CD  # text: COP $1B
+CD:CF4F +$2 ptr16 bank=D6  # text: text
+CD:CF95 +$2 ptr16 bank=CD  # text: COP $1B
+CD:CFAF +$2 ptr16 bank=D6  # text: text
+CD:CFE3 +$2 ptr16 bank=CD  # text: COP $1B
+CD:CFF9 +$2 ptr16 bank=CD  # text: COP $1B
+CD:D011 +$2 ptr16 bank=D6  # text: text
+CD:D025 +$2 ptr16 bank=CD  # text: COP $1B
+CD:D07B +$2 ptr16 bank=CD  # text: COP $1B
+CD:D092 +$2 ptr16 bank=D6  # text: text
+CD:D317 +$2 ptr16 bank=CD  # text: COP $1B
+CD:D32F +$2 ptr16 bank=D6  # text: text
+CD:D363 +$2 ptr16 bank=CD  # text: COP $1B
+CD:D36C +$2 ptr16 bank=CD  # text: COP $1B
+CD:D375 +$2 ptr16 bank=CD  # text: COP $1B
+CD:D510 +$2 ptr16 bank=CD  # text: COP $1B
+CD:D519 +$2 ptr16 bank=CD  # text: COP $1B
+CD:D522 +$2 ptr16 bank=CD  # text: COP $1B
+CD:D659 +$2 ptr16 bank=CD  # text: COP $1B
+CD:D66B +$2 ptr16 bank=CD  # text: COP $1B
+CD:D67D +$2 ptr16 bank=CD  # text: COP $1B
+CD:D68F +$2 ptr16 bank=CD  # text: COP $1B
+CD:D6A1 +$2 ptr16 bank=CD  # text: COP $1B
+CD:D6B3 +$2 ptr16 bank=CD  # text: COP $1B
+CD:D6C5 +$2 ptr16 bank=CD  # text: COP $1B
+CD:D6D7 +$2 ptr16 bank=CD  # text: COP $1B
+CD:D6F3 +$2 ptr16 bank=CD  # text: text
+CD:D708 +$2 ptr16 bank=CD  # text: text
+CD:D71B +$2 ptr16 bank=CD  # text: text
+CD:D730 +$2 ptr16 bank=CD  # text: text
+CD:D746 +$2 ptr16 bank=CD  # text: text
+CD:D75A +$2 ptr16 bank=CD  # text: text
+CD:D770 +$2 ptr16 bank=CD  # text: text
+CD:D784 +$2 ptr16 bank=CD  # text: text
+CD:D7A3 +$2 ptr16 bank=CD  # text: COP $1B
+CD:D7B8 +$2 ptr16 bank=CD  # text: COP $1B
+CD:D7CD +$2 ptr16 bank=D6  # text: text
+CD:D800 +$2 ptr16 bank=D6  # text: text
+CD:D88D +$2 ptr16 bank=CD  # text: COP $1B
+CD:D8A3 +$2 ptr16 bank=CD  # text: COP $1B
+CD:D9B6 +$2 ptr16 bank=92  # ptrfield, trace.txt:941
+CD:D9B6 +$2 ptr16 bank=D2  # text: COP $1E
+CD:D9CF +$2 ptr16 bank=92  # ptrfield, trace.txt:942
+CD:D9CF +$2 ptr16 bank=D2  # text: COP $1E
+CD:D9D6 +$2 ptr16 bank=92  # ptrfield, trace.txt:943
+CD:D9D6 +$2 ptr16 bank=D2  # text: COP $1E
+CD:D9F7 +$2 ptr16 bank=92  # ptrfield, trace.txt:944
+CD:D9F7 +$2 ptr16 bank=D2  # text: COP $1E
+CD:D9FE +$2 ptr16 bank=92  # ptrfield, trace.txt:945
+CD:D9FE +$2 ptr16 bank=D2  # text: COP $1E
+CD:DA0F +$2 ptr16 bank=92  # ptrfield, trace.txt:946
+CD:DA0F +$2 ptr16 bank=D2  # text: COP $1E
+CD:DA2A +$2 ptr16 bank=CD  # text: COP $1D
+CD:DA51 +$2 ptr16 bank=92  # ptrfield, trace.txt:947
+CD:DA51 +$2 ptr16 bank=D2  # text: COP $1E
+CD:DA58 +$2 ptr16 bank=92  # ptrfield, trace.txt:948
+CD:DA58 +$2 ptr16 bank=D2  # text: COP $1E
+CD:DA62 +$2 ptr16 bank=92  # ptrfield, trace.txt:949
+CD:DA62 +$2 ptr16 bank=D2  # text: COP $1E
+CD:DA6C +$2 ptr16 bank=8D  # ptrfield, trace.txt:950
+CD:DA6C +$2 ptr16 bank=CD  # text: COP $1E
+CD:DA76 +$2 ptr16 bank=92  # ptrfield, trace.txt:951
+CD:DA76 +$2 ptr16 bank=D2  # text: COP $1E
+CD:DFCD +$3 ptr24  # ptrfield, trace.txt:1039
+CD:E3A3 +$3 ptr24  # ptrfield, trace.txt:1040
+CD:E3A9 +$3 ptr24  # ptrfield, trace.txt:1040
+CD:E440 +$3 ptr24  # ptrfield, trace.txt:1041
+CD:E446 +$3 ptr24  # ptrfield, trace.txt:1041
+CD:E905 +$3 ptr24  # ptrfield, trace.txt:1042
+CD:EC2C +$3 ptr24  # ptrfield, trace.txt:1044
+CD:EEB5 +$3 ptr24  # ptrfield, trace.txt:1045
+CD:F135 +$3 ptr24  # ptrfield, trace.txt:1046
+CD:F706 +$3 ptr24  # ptrfield, trace.txt:1048
+CD:F95F +$3 ptr24  # ptrfield, trace.txt:1049
+CD:FAA2 +$3 ptr24  # ptrfield, trace.txt:1050
+CD:FC30 +$3 ptr24  # ptrfield, trace.txt:1051
+CD:FCF9 +$3 ptr24  # ptrfield, trace.txt:1052
+CD:FF03 +$3 ptr24  # ptrfield, trace.txt:1053

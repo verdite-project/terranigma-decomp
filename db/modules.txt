@@ -16,12 +16,13 @@ C3:0000-C3:8000  unsorted  unsorted/bank_c3.s
 C3:8000-C3:C01D  unsorted  unsorted/bank_c3_8000.s  run=83
 C3:C01D-C4:0000  unsorted  unsorted/bank_c3_end.s  run=83
 C4:0000-C4:8000  unsorted  unsorted/bank_c4_lo.s
-C4:8000-C4:DD38  unsorted  unsorted/bank_c4_hi.s  run=84
-C4:DD38-C5:0000  unsorted  unsorted/bank_c4_end.s  run=84
+C4:8000-C4:DD38  player  player/actor_c4_8000.s  run=84
+C4:DD38-C5:0000  player  player/actor_c4_dd38.s  run=84
 C5:0000-C5:8000  unsorted  unsorted/bank_c5_lo.s
 C5:8000-C5:A188  text  text/engine.s  run=85
-C5:A188-C5:C06C  unsorted  unsorted/bank_c5_hi.s  run=85
-C5:C06C-C5:FA27  unsorted  unsorted/bank_c5_end.s  run=85
+C5:A188-C5:C06C  menu  menu/menu_c5_a188.s  run=85
+C5:C06C-C5:D197  menu  menu/menu_c5_c06c.s  run=85
+C5:D197-C5:FA27  battle  battle/fight_c5_d197.s  run=85
 C5:FA27-C6:0000  screen  screen/nmi.s  run=85
 C6:0000-C6:8000  unsorted  unsorted/bank_c6_lo.s
 C6:8000-C6:82EB  screen  screen/frame.s  run=86
@@ -35,14 +36,14 @@ C6:BB4A-C6:E7EE  unsorted  unsorted/bank_c6_end.s  run=86
 C6:E7EE-C6:E932  screen  screen/dma.s  run=86
 C6:E932-C7:0000  unsorted  unsorted/bank_c6_end_e932.s  run=86
 C7:0000-C7:8000  unsorted  unsorted/bank_c7_lo.s
-C7:8000-C7:C0D6  unsorted  unsorted/bank_c7_hi.s  run=87
+C7:8000-C7:C0D6  player  player/travel_c7_8000.s  run=87
 C7:C0D6-C7:C740  scene  scene/chase_orbit.s  run=87
-C7:C740-C7:CD0E  unsorted  unsorted/bank_c7_hi_c740.s  run=87
+C7:C740-C7:CD0E  player  player/travel_c7_c740.s  run=87
 C7:CD0E-C7:CD62  text  text/run.s  run=87
 C7:CD62-C7:CEB1  scene  scene/arc.s  run=87
-C7:CEB1-C7:EBFD  unsorted  unsorted/bank_c7_end.s  run=87
+C7:CEB1-C7:EBFD  player  player/travel_c7_ceb1.s  run=87
 C7:EBFD-C7:F358  text  text/staff.s  run=87
-C7:F358-C8:0000  unsorted  unsorted/bank_c7_end_f358.s  run=87
+C7:F358-C8:0000  player  player/travel_c7_f358.s  run=87
 C8:0000-C8:8000  unsorted  unsorted/bank_c8_lo.s
 C8:8000-C8:C07D  unsorted  unsorted/bank_c8_hi.s  run=88
 C8:C07D-C9:0000  unsorted  unsorted/bank_c8_end.s  run=88
@@ -70,20 +71,20 @@ CD:94C5-CD:95A8  sound  sound/song_change.s  run=8D
 CD:95A8-CD:979F  scene  scene/items.s  run=8D
 CD:979F-CD:9FB5  screen  screen/spell_screens.s  run=8D
 CD:9FB5-CD:A07F  scene  scene/places.s  run=8D
-CD:A07F-CD:A3EE  unsorted  unsorted/bank_cd_end.s  run=8D
+CD:A07F-CD:A3EE  menu  menu/plan_cd_a07f.s  run=8D
 CD:A3EE-CD:A6FB  screen  screen/menu_switch.s  run=8D
-CD:A6FB-CD:A889  unsorted  unsorted/bank_cd_end_a6fb.s  run=8D
+CD:A6FB-CD:A889  menu  menu/save_cd_a6fb.s  run=8D
 CD:A889-CD:AB5F  screen  screen/palette_fades.s  run=8D
 CD:AB5F-CD:AC3D  scene  scene/map_state.s  run=8D
 CD:AC3D-CD:AFA1  scene  scene/follow.s  run=8D
 CD:AFA1-CD:B841  screen  screen/polygon.s  run=8D
-CD:B841-CE:0000  unsorted  unsorted/bank_cd_end_b841.s  run=8D
+CD:B841-CE:0000  battle  battle/tables_cd_b841.s  run=8D
 CE:0000-CE:8000  data  data/bank_ce_lo.s
-CE:8000-CE:BF9D  unsorted  unsorted/bank_ce_hi.s  run=8E
-CE:BF9D-CF:0000  unsorted  unsorted/bank_ce_end.s  run=8E
+CE:8000-CE:BF9D  enemy  enemy/scripts_ce_8000.s  run=8E
+CE:BF9D-CF:0000  enemy  enemy/scripts_ce_bf9d.s  run=8E
 CF:0000-CF:8000  unsorted  unsorted/bank_cf_lo.s
-CF:8000-CF:B7FE  unsorted  unsorted/bank_cf_hi.s  run=8F
-CF:B7FE-D0:0000  unsorted  unsorted/bank_cf_end.s  run=8F
+CF:8000-CF:B7FE  enemy  enemy/scripts_cf_8000.s  run=8F
+CF:B7FE-D0:0000  enemy  enemy/scripts_cf_b7fe.s  run=8F
 D0:0000-D0:8000  unsorted  unsorted/bank_d0_lo.s
 D0:8000-D0:C13D  unsorted  unsorted/bank_d0_hi.s  run=90
 D0:C13D-D1:0000  unsorted  unsorted/bank_d0_end.s  run=90

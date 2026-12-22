@@ -1,0 +1,1567 @@
+# Code map written by tools/dis/trace.py -- do not edit by hand.
+# Change the seeds (db/seeds.txt, trace.txt in this directory) and re-run the tracer.
+# code <range> <A width> <index width> <tier>   tier 1 = reached from a vector or a
+#   hand-verified seed, tier 2/3 = heuristic (see docs/database.md)
+# jumptable <range> ...  16-bit code pointers read by the dispatch at site= (minus1: the byte before,
+#   as RTS takes it)
+# immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
+#   (minus1: of the byte before it)
+# copargs <COP or BRK> +<n> ...  n bytes of parameters behind it; addresses among them at these offsets
+code C5:D197-C5:D210 m16 x16 t1
+code C5:D211-C5:D26F m8 x16 t1
+code C5:D270-C5:D288 m8 x16 t1
+copargs C5:D286 +1 bank=85
+code C5:D289-C5:D2F6 m16 x16 t1
+code C5:D316-C5:D318 m16 x16 t1
+code C5:D318-C5:D3A3 m8 x16 t1
+code C5:D3A3-C5:D42A m8 x16 t1
+code C5:D42A-C5:D5E2 m8 x16 t1
+copargs C5:D5E0 +2 bank=85
+code C5:D5E4-C5:D5E8 m16 x16 t1
+copargs C5:D5E6 +2 bank=85
+code C5:D5EA-C5:D75B m16 x16 t1
+copargs C5:D759 +2 bank=85
+code C5:D75D-C5:D761 m16 x16 t1
+copargs C5:D75F +2 bank=85
+code C5:D763-C5:D7E9 m16 x16 t1
+copargs C5:D7E7 +4 bank=85 code24=1
+code C5:D7ED-C5:D800 m16 x16 t1
+code C5:D808-C5:D87D m16 x16 t1
+copargs C5:D87B +2 bank=85
+code C5:D87F-C5:D8BC m16 x16 t1
+jumptable C5:D8BC-C5:D8DA site=C5:D7FF bank=85 m16 x16
+code C5:D8DA-C5:D986 m16 x16 t1
+jumptable C5:D986-C5:D9A4 site=C5:D8E8 bank=85 m16 x16
+code C5:D9A4-C5:DBF7 m16 x16 t1
+code C5:DC77-C5:E040 m16 x16 t1
+code C5:E040-C5:E088 m8 x16 t1
+code C5:E088-C5:E107 m16 x16 t1
+copargs C5:E105 +1 bank=85
+code C5:E108-C5:E116 m16 x16 t1
+copargs C5:E114 +1 bank=85
+code C5:E117-C5:E127 m16 x16 t1
+copargs C5:E125 +1 bank=85
+code C5:E128-C5:E1A2 m16 x16 t1
+copargs C5:E1A0 +1 bank=85
+code C5:E1A3-C5:E1AD m16 x16 t1
+copargs C5:E1AB +3 bank=85
+code C5:E1B0-C5:E1B9 m16 x16 t1
+copargs C5:E1B7 +3 bank=85
+code C5:E1BC-C5:E1C9 m16 x16 t1
+copargs C5:E1C7 +3 bank=85
+code C5:E1CC-C5:E2A8 m16 x16 t1
+copargs C5:E2A6 +4 bank=85 code24=1
+code C5:E2AC-C5:E327 m16 x16 t1
+copargs C5:E325 +3 bank=85 ptr24=0
+code C5:E32A-C5:E34C m16 x16 t1
+copargs C5:E34A +1 bank=85
+code C5:E34D-C5:E34F m16 x16 t1
+copargs C5:E34D +1 bank=85
+code C5:E350-C5:E37D m16 x16 t1
+copargs C5:E37B +1 bank=85
+code C5:E37E-C5:E380 m16 x16 t1
+copargs C5:E37E +1 bank=85
+code C5:E381-C5:E3FF m16 x16 t1
+copargs C5:E3FD +3 bank=85 ptr24=0
+code C5:E402-C5:E415 m16 x16 t1
+copargs C5:E413 +1 bank=85
+code C5:E416-C5:E475 m16 x16 t1
+copargs C5:E473 +1 bank=85
+code C5:E476-C5:E4D0 m16 x16 t1
+copargs C5:E4CE +2 bank=85
+code C5:E4D2-C5:E4ED m16 x16 t1
+copargs C5:E4EB +1 bank=85
+code C5:E4EE-C5:E4F5 m16 x16 t1
+copargs C5:E4F3 +2 bank=85
+code C5:E4F7-C5:E5E5 m16 x16 t1
+copargs C5:E5E3 +1 bank=85
+code C5:E5E6-C5:E5E8 m16 x16 t1
+copargs C5:E5E6 +3 bank=85 ptr24=0
+code C5:E5EB-C5:E5ED m16 x16 t1
+copargs C5:E5EB +2 bank=85
+code C5:E5EF-C5:E7AE m16 x16 t1
+code C5:E7AE-C5:E82E m8 x16 t1
+code C5:E82E-C5:E976 m8 x16 t1
+code C5:E9D6-C5:EB11 m16 x16 t1
+code C5:EB31-C5:EB9B m16 x16 t1
+copargs C5:EB99 +4 bank=85 code24=1
+code C5:EB9F-C5:EBFD m16 x16 t1
+code C5:EC05-C5:ECB9 m16 x16 t1
+code C5:ECC5-C5:ECDD m16 x16 t1
+code C5:ECEF-C5:ED18 m16 x16 t1
+code C5:ED19-C5:ED23 m16 x16 t1
+jumptable C5:ED23-C5:ED2D site=C5:ED22 bank=85 m16 x16 minus1
+code C5:ED2D-C5:ED93 m16 x16 t1
+code C5:ED9E-C5:EE48 m16 x16 t1
+code C5:EE4E-C5:EE73 m16 x16 t1
+code C5:EE73-C5:F30A m16 x16 t1
+code C5:F33A-C5:F3E6 m16 x16 t1
+copargs C5:F3E4 +1 bank=85
+code C5:F3E7-C5:F3F5 m16 x16 t1
+copargs C5:F3F3 +4 bank=85 code24=1
+code C5:F3F9-C5:F3FB m16 x16 t1
+copargs C5:F3F9 +2 bank=85
+code C5:F3FD-C5:F407 m16 x16 t1
+copargs C5:F405 +4 bank=85 code24=1
+code C5:F40B-C5:F40D m16 x16 t1
+copargs C5:F40B +2 bank=85
+code C5:F40F-C5:F435 m16 x16 t1
+copargs C5:F433 +3 bank=85
+code C5:F438-C5:F454 m16 x16 t1
+copargs C5:F452 +3 bank=85
+code C5:F457-C5:F46A m16 x16 t1
+copargs C5:F468 +3 bank=85
+code C5:F46D-C5:F480 m16 x16 t1
+copargs C5:F47E +3 bank=85
+code C5:F483-C5:F496 m16 x16 t1
+copargs C5:F494 +3 bank=85
+code C5:F499-C5:F4A1 m16 x16 t1
+copargs C5:F49F +3 bank=85
+code C5:F4A4-C5:F4BC m16 x16 t1
+copargs C5:F4BA +4 bank=85 code24=1
+code C5:F4C0-C5:F4C2 m16 x16 t1
+copargs C5:F4C0 +2 bank=85
+code C5:F4C4-C5:F4FF m16 x16 t1
+copargs C5:F4FD +3 bank=85 code24=0
+code C5:F502-C5:F68A m16 x16 t1
+code C5:F6D6-C5:F94E m16 x16 t1
+code C5:F969-C5:FA27 m16 x16 t1
+code CD:B848-CD:B90A m16 x16 t1
+code CD:C6FD-CD:C71C m16 x16 t1
+jumptable CD:C71C-CD:C732 site=CD:C718 bank=8D m16 x16
+code CD:C732-CD:C734 m16 x16 t1
+copargs CD:C732 +1 bank=8D
+code CD:C735-CD:C752 m16 x16 t1
+copargs CD:C74E +0 bank=8D end
+copargs CD:C750 +4 bank=8D code16=2
+code CD:C756-CD:C795 m16 x16 t1
+copargs CD:C75C +0 bank=8D end
+code CD:C796-CD:C7A1 m16 x16 t1
+jumptable CD:C7A1-CD:C8A1 site=CD:C7A0 bank=8D m16 x16
+code CD:C8A1-CD:C8EE m16 x16 t1
+copargs CD:C8EC +3 bank=8D code24=0
+code CD:C8F1-CD:C8F3 m16 x16 t1
+copargs CD:C8F1 +2 bank=8D
+code CD:C8F5-CD:C901 m16 x16 t1
+copargs CD:C8FF +1 bank=8D
+code CD:C902-CD:C90E m16 x16 t1
+code CD:C928-CD:C930 m16 x16 t1
+copargs CD:C92E +2 bank=8D ptr16=0
+code CD:C932-CD:C936 m16 x16 t1
+copargs CD:C934 +2 bank=8D ptr16=0
+code CD:C938-CD:C93C m16 x16 t1
+copargs CD:C93A +0 bank=8D end
+code CD:C972-CD:C980 m16 x16 t1
+copargs CD:C97E +3 bank=8D code24=0
+code CD:C983-CD:C985 m16 x16 t1
+copargs CD:C983 +2 bank=8D
+code CD:C987-CD:C993 m16 x16 t1
+copargs CD:C991 +1 bank=8D
+code CD:C994-CD:C9A0 m16 x16 t1
+code CD:C9BD-CD:C9C5 m16 x16 t1
+copargs CD:C9C3 +2 bank=8D ptr16=0
+code CD:C9C7-CD:C9CB m16 x16 t1
+copargs CD:C9C9 +2 bank=8D ptr16=0
+code CD:C9CD-CD:C9D1 m16 x16 t1
+copargs CD:C9CF +0 bank=8D end
+code CD:CA07-CD:CA15 m16 x16 t1
+copargs CD:CA13 +3 bank=8D code24=0
+code CD:CA18-CD:CA1A m16 x16 t1
+copargs CD:CA18 +2 bank=8D
+code CD:CA1C-CD:CA28 m16 x16 t1
+copargs CD:CA26 +1 bank=8D
+code CD:CA29-CD:CA35 m16 x16 t1
+code CD:CA55-CD:CA5D m16 x16 t1
+copargs CD:CA5B +2 bank=8D ptr16=0
+code CD:CA5F-CD:CA63 m16 x16 t1
+copargs CD:CA61 +2 bank=8D ptr16=0
+code CD:CA65-CD:CA69 m16 x16 t1
+copargs CD:CA67 +0 bank=8D end
+code CD:CAA0-CD:CAA8 m16 x16 t1
+copargs CD:CAA6 +2 bank=8D ptr16=0
+code CD:CAAA-CD:CAB4 m16 x16 t1
+copargs CD:CAB2 +1 bank=8D
+code CD:CAB5-CD:CAB8 m16 x16 t1
+code CD:CADD-CD:CAE5 m16 x16 t1
+copargs CD:CAE3 +2 bank=8D ptr16=0
+code CD:CAE7-CD:CAEB m16 x16 t1
+copargs CD:CAE9 +2 bank=8D ptr16=0
+code CD:CAED-CD:CAF7 m16 x16 t1
+copargs CD:CAF5 +0 bank=8D end
+code CD:CB22-CD:CB2A m16 x16 t1
+copargs CD:CB28 +2 bank=8D ptr16=0
+code CD:CB2C-CD:CB36 m16 x16 t1
+copargs CD:CB34 +1 bank=8D
+code CD:CB37-CD:CB3A m16 x16 t1
+code CD:CB59-CD:CB61 m16 x16 t1
+copargs CD:CB5F +2 bank=8D ptr16=0
+code CD:CB63-CD:CB67 m16 x16 t1
+copargs CD:CB65 +2 bank=8D ptr16=0
+code CD:CB69-CD:CB73 m16 x16 t1
+copargs CD:CB71 +0 bank=8D end
+code CD:CBA2-CD:CBAA m16 x16 t1
+copargs CD:CBA8 +2 bank=8D ptr16=0
+code CD:CBAC-CD:CBB6 m16 x16 t1
+copargs CD:CBB4 +1 bank=8D
+code CD:CBB7-CD:CBBA m16 x16 t1
+code CD:CBD9-CD:CBE1 m16 x16 t1
+copargs CD:CBDF +2 bank=8D ptr16=0
+code CD:CBE3-CD:CBE7 m16 x16 t1
+copargs CD:CBE5 +2 bank=8D ptr16=0
+code CD:CBE9-CD:CBF3 m16 x16 t1
+copargs CD:CBF1 +0 bank=8D end
+code CD:CC09-CD:CC11 m16 x16 t1
+copargs CD:CC0F +2 bank=8D ptr16=0
+code CD:CC13-CD:CC1D m16 x16 t1
+copargs CD:CC1B +1 bank=8D
+code CD:CC1E-CD:CC21 m16 x16 t1
+code CD:CC49-CD:CC51 m16 x16 t1
+copargs CD:CC4F +2 bank=8D ptr16=0
+code CD:CC53-CD:CC57 m16 x16 t1
+copargs CD:CC55 +2 bank=8D ptr16=0
+code CD:CC59-CD:CC63 m16 x16 t1
+copargs CD:CC61 +0 bank=8D end
+code CD:CC9B-CD:CC9D m16 x16 t1
+copargs CD:CC9B +2 bank=8D ptr16=0
+code CD:CC9F-CD:CCA3 m16 x16 t1
+copargs CD:CCA1 +1 bank=8D
+code CD:CCA4-CD:CCAB m16 x16 t1
+code CD:CCCC-CD:CCCE m16 x16 t1
+copargs CD:CCCC +2 bank=8D ptr16=0
+code CD:CCD0-CD:CCD4 m16 x16 t1
+copargs CD:CCD2 +2 bank=8D ptr16=0
+code CD:CCD6-CD:CCDE m16 x16 t1
+copargs CD:CCDC +0 bank=8D end
+code CD:CD18-CD:CD1A m16 x16 t1
+copargs CD:CD18 +2 bank=8D ptr16=0
+code CD:CD1C-CD:CD20 m16 x16 t1
+copargs CD:CD1E +1 bank=8D
+code CD:CD21-CD:CD28 m16 x16 t1
+code CD:CD4B-CD:CD4D m16 x16 t1
+copargs CD:CD4B +2 bank=8D ptr16=0
+code CD:CD4F-CD:CD53 m16 x16 t1
+copargs CD:CD51 +2 bank=8D ptr16=0
+code CD:CD55-CD:CD5D m16 x16 t1
+copargs CD:CD5B +0 bank=8D end
+code CD:CD92-CD:CD94 m16 x16 t1
+copargs CD:CD92 +2 bank=8D ptr16=0
+code CD:CD96-CD:CD9A m16 x16 t1
+copargs CD:CD98 +1 bank=8D
+code CD:CD9B-CD:CDA2 m16 x16 t1
+code CD:CDC6-CD:CDC8 m16 x16 t1
+copargs CD:CDC6 +2 bank=8D ptr16=0
+code CD:CDCA-CD:CDCE m16 x16 t1
+copargs CD:CDCC +2 bank=8D ptr16=0
+code CD:CDD0-CD:CDD8 m16 x16 t1
+copargs CD:CDD6 +0 bank=8D end
+code CD:CE0B-CD:CE0D m16 x16 t1
+copargs CD:CE0B +2 bank=8D ptr16=0
+code CD:CE0F-CD:CE13 m16 x16 t1
+copargs CD:CE11 +1 bank=8D
+code CD:CE14-CD:CE1B m16 x16 t1
+code CD:CE3F-CD:CE41 m16 x16 t1
+copargs CD:CE3F +2 bank=8D ptr16=0
+code CD:CE43-CD:CE47 m16 x16 t1
+copargs CD:CE45 +2 bank=8D ptr16=0
+code CD:CE49-CD:CE51 m16 x16 t1
+copargs CD:CE4F +0 bank=8D end
+code CD:CE8D-CD:CE92 m16 x16 t1
+copargs CD:CE90 +4 bank=8D code16=2
+code CD:CE96-CD:CE98 m16 x16 t1
+copargs CD:CE96 +7 bank=8D code16=5
+code CD:CE9F-CD:CEA1 m16 x16 t1
+copargs CD:CE9F +2 bank=8D ptr16=0
+code CD:CEA3-CD:CEA7 m16 x16 t1
+copargs CD:CEA5 +1 bank=8D
+code CD:CEA8-CD:CEAA m16 x16 t1
+copargs CD:CEA8 +2 bank=8D
+code CD:CEAC-CD:CEB1 m16 x16 t1
+copargs CD:CEAF +2 bank=8D ptr16=0
+code CD:CEB3-CD:CEB8 m16 x16 t1
+code CD:CF0B-CD:CF10 m16 x16 t1
+copargs CD:CF0E +4 bank=8D code16=2
+code CD:CF14-CD:CF16 m16 x16 t1
+copargs CD:CF14 +7 bank=8D code16=5
+code CD:CF1D-CD:CF22 m16 x16 t1
+copargs CD:CF20 +2 bank=8D
+code CD:CF24-CD:CF26 m16 x16 t1
+copargs CD:CF24 +3 bank=8D code24=0
+code CD:CF29-CD:CF2B m16 x16 t1
+copargs CD:CF29 +2 bank=8D
+code CD:CF2D-CD:CF2F m16 x16 t1
+copargs CD:CF2D +2 bank=8D ptr16=0
+code CD:CF31-CD:CF35 m16 x16 t1
+copargs CD:CF33 +2 bank=8D
+code CD:CF37-CD:CF39 m16 x16 t1
+copargs CD:CF37 +1 bank=8D
+code CD:CF3A-CD:CF40 m16 x16 t1
+code CD:CF6E-CD:CF70 m16 x16 t1
+copargs CD:CF6E +4 bank=8D code16=2
+code CD:CF74-CD:CF76 m16 x16 t1
+copargs CD:CF74 +7 bank=8D code16=5
+code CD:CF7D-CD:CF82 m16 x16 t1
+copargs CD:CF80 +4 bank=8D
+code CD:CF86-CD:CF88 m16 x16 t1
+copargs CD:CF86 +4 bank=8D
+code CD:CF8C-CD:CF8E m16 x16 t1
+copargs CD:CF8C +1 bank=8D
+code CD:CF8F-CD:CF91 m16 x16 t1
+copargs CD:CF8F +2 bank=8D
+code CD:CF93-CD:CF95 m16 x16 t1
+copargs CD:CF93 +2 bank=8D ptr16=0
+code CD:CF97-CD:CF9B m16 x16 t1
+copargs CD:CF99 +1 bank=8D
+code CD:CF9C-CD:CF9E m16 x16 t1
+copargs CD:CF9C +2 bank=8D
+code CD:CFA0-CD:CFA3 m16 x16 t1
+code CD:CFBD-CD:CFBF m16 x16 t1
+copargs CD:CFBD +4 bank=8D code16=2
+code CD:CFC3-CD:CFC5 m16 x16 t1
+copargs CD:CFC3 +7 bank=8D code16=5
+code CD:CFCC-CD:CFCE m16 x16 t1
+copargs CD:CFCC +7 bank=8D code16=5
+code CD:CFD5-CD:CFDA m16 x16 t1
+copargs CD:CFD8 +4 bank=8D code16=2
+code CD:CFDE-CD:CFE0 m16 x16 t1
+copargs CD:CFDE +1 bank=8D
+code CD:CFE1-CD:CFE3 m16 x16 t1
+copargs CD:CFE1 +2 bank=8D ptr16=0
+code CD:CFE5-CD:CFE9 m16 x16 t1
+copargs CD:CFE7 +2 bank=8D
+code CD:CFEB-CD:CFF0 m16 x16 t1
+copargs CD:CFEE +4 bank=8D code16=2
+code CD:CFF4-CD:CFF6 m16 x16 t1
+copargs CD:CFF4 +1 bank=8D
+code CD:CFF7-CD:CFF9 m16 x16 t1
+copargs CD:CFF7 +2 bank=8D ptr16=0
+code CD:CFFB-CD:CFFF m16 x16 t1
+copargs CD:CFFD +2 bank=8D
+code CD:D001-CD:D004 m16 x16 t1
+code CD:D020-CD:D022 m16 x16 t1
+copargs CD:D020 +1 bank=8D
+code CD:D023-CD:D025 m16 x16 t1
+copargs CD:D023 +2 bank=8D ptr16=0
+code CD:D027-CD:D02B m16 x16 t1
+copargs CD:D029 +2 bank=8D
+code CD:D02D-CD:D02F m16 x16 t1
+copargs CD:D02D +1 bank=8D
+code CD:D030-CD:D033 m16 x16 t1
+code CD:D079-CD:D07B m16 x16 t1
+copargs CD:D079 +2 bank=8D ptr16=0
+code CD:D07D-CD:D082 m16 x16 t1
+code CD:D306-CD:D30E m16 x16 t1
+copargs CD:D30C +4 bank=8D code16=2
+code CD:D312-CD:D317 m16 x16 t1
+copargs CD:D315 +2 bank=8D ptr16=0
+code CD:D319-CD:D31D m16 x16 t1
+copargs CD:D31B +2 bank=8D
+code CD:D31F-CD:D322 m16 x16 t1
+code CD:D340-CD:D345 m16 x16 t1
+copargs CD:D343 +4 bank=8D code16=2
+code CD:D349-CD:D34B m16 x16 t1
+copargs CD:D349 +4 bank=8D code16=2
+code CD:D34F-CD:D351 m16 x16 t1
+copargs CD:D34F +4 bank=8D code16=2
+code CD:D355-CD:D357 m16 x16 t1
+copargs CD:D355 +4 bank=8D code16=2
+code CD:D35B-CD:D35D m16 x16 t1
+copargs CD:D35B +4 bank=8D code16=2
+code CD:D361-CD:D363 m16 x16 t1
+copargs CD:D361 +2 bank=8D ptr16=0
+code CD:D365-CD:D36C m16 x16 t1
+copargs CD:D36A +2 bank=8D ptr16=0
+code CD:D36E-CD:D375 m16 x16 t1
+copargs CD:D373 +2 bank=8D ptr16=0
+code CD:D377-CD:D37E m16 x16 t1
+copargs CD:D37C +7 bank=8D code16=5
+code CD:D385-CD:D387 m16 x16 t1
+copargs CD:D385 +4 bank=8D code16=2
+code CD:D38B-CD:D38D m16 x16 t1
+copargs CD:D38B +2 bank=8D
+code CD:D38F-CD:D391 m16 x16 t1
+copargs CD:D38F +1 bank=8D
+code CD:D392-CD:D396 m16 x16 t1
+copargs CD:D394 +7 bank=8D code16=5
+code CD:D39D-CD:D39F m16 x16 t1
+copargs CD:D39D +4 bank=8D code16=2
+code CD:D3A3-CD:D3A5 m16 x16 t1
+copargs CD:D3A3 +2 bank=8D
+code CD:D3A7-CD:D3A9 m16 x16 t1
+copargs CD:D3A7 +1 bank=8D
+code CD:D3AA-CD:D3AE m16 x16 t1
+copargs CD:D3AC +7 bank=8D code16=5
+code CD:D3B5-CD:D3B7 m16 x16 t1
+copargs CD:D3B5 +4 bank=8D code16=2
+code CD:D3BB-CD:D3BD m16 x16 t1
+copargs CD:D3BB +2 bank=8D
+code CD:D3BF-CD:D3C1 m16 x16 t1
+copargs CD:D3BF +1 bank=8D
+code CD:D3C2-CD:D3C6 m16 x16 t1
+copargs CD:D3C4 +7 bank=8D code16=5
+code CD:D3CD-CD:D3CF m16 x16 t1
+copargs CD:D3CD +4 bank=8D code16=2
+code CD:D3D3-CD:D3D5 m16 x16 t1
+copargs CD:D3D3 +2 bank=8D
+code CD:D3D7-CD:D3D9 m16 x16 t1
+copargs CD:D3D7 +1 bank=8D
+code CD:D3DA-CD:D3DE m16 x16 t1
+copargs CD:D3DC +7 bank=8D code16=5
+code CD:D3E5-CD:D3E7 m16 x16 t1
+copargs CD:D3E5 +4 bank=8D code16=2
+code CD:D3EB-CD:D3ED m16 x16 t1
+copargs CD:D3EB +2 bank=8D
+code CD:D3EF-CD:D3F1 m16 x16 t1
+copargs CD:D3EF +1 bank=8D
+code CD:D3F2-CD:D3F7 m16 x16 t1
+copargs CD:D3F5 +7 bank=8D code16=5
+code CD:D3FE-CD:D400 m16 x16 t1
+copargs CD:D3FE +4 bank=8D code16=2
+code CD:D404-CD:D406 m16 x16 t1
+copargs CD:D404 +2 bank=8D
+code CD:D408-CD:D40A m16 x16 t1
+copargs CD:D408 +1 bank=8D
+code CD:D40B-CD:D410 m16 x16 t1
+copargs CD:D40E +7 bank=8D code16=5
+code CD:D417-CD:D419 m16 x16 t1
+copargs CD:D417 +4 bank=8D code16=2
+code CD:D41D-CD:D41F m16 x16 t1
+copargs CD:D41D +2 bank=8D
+code CD:D421-CD:D423 m16 x16 t1
+copargs CD:D421 +1 bank=8D
+code CD:D424-CD:D427 m16 x16 t1
+code CD:D4D8-CD:D4DD m16 x16 t1
+copargs CD:D4DB +4 bank=8D code16=2
+code CD:D4E1-CD:D4E3 m16 x16 t1
+copargs CD:D4E1 +7 bank=8D code16=5
+code CD:D4EA-CD:D4EC m16 x16 t1
+copargs CD:D4EA +7 bank=8D code16=5
+code CD:D4F3-CD:D4F5 m16 x16 t1
+copargs CD:D4F3 +7 bank=8D code16=5
+code CD:D4FC-CD:D4FE m16 x16 t1
+copargs CD:D4FC +7 bank=8D code16=5
+code CD:D505-CD:D507 m16 x16 t1
+copargs CD:D505 +7 bank=8D code16=5
+code CD:D50E-CD:D510 m16 x16 t1
+copargs CD:D50E +2 bank=8D ptr16=0
+code CD:D512-CD:D519 m16 x16 t1
+copargs CD:D517 +2 bank=8D ptr16=0
+code CD:D51B-CD:D522 m16 x16 t1
+copargs CD:D520 +2 bank=8D ptr16=0
+code CD:D524-CD:D528 m16 x16 t1
+copargs CD:D526 +1 bank=8D
+code CD:D529-CD:D52E m16 x16 t1
+copargs CD:D52C +4 bank=8D code16=2
+code CD:D532-CD:D534 m16 x16 t1
+copargs CD:D532 +2 bank=8D
+code CD:D536-CD:D53A m16 x16 t1
+copargs CD:D538 +4 bank=8D code16=2
+code CD:D53E-CD:D540 m16 x16 t1
+copargs CD:D53E +2 bank=8D
+code CD:D542-CD:D546 m16 x16 t1
+copargs CD:D544 +4 bank=8D code16=2
+code CD:D54A-CD:D54C m16 x16 t1
+copargs CD:D54A +2 bank=8D
+code CD:D54E-CD:D552 m16 x16 t1
+copargs CD:D550 +4 bank=8D code16=2
+code CD:D556-CD:D558 m16 x16 t1
+copargs CD:D556 +2 bank=8D
+code CD:D55A-CD:D55E m16 x16 t1
+copargs CD:D55C +4 bank=8D code16=2
+code CD:D562-CD:D564 m16 x16 t1
+copargs CD:D562 +2 bank=8D
+code CD:D566-CD:D568 m16 x16 t1
+code CD:D5D4-CD:D5D9 m16 x16 t1
+copargs CD:D5D7 +4 bank=8D code16=2
+code CD:D5DD-CD:D5DF m16 x16 t1
+copargs CD:D5DD +4 bank=8D code16=2
+code CD:D5E3-CD:D5E5 m16 x16 t1
+copargs CD:D5E3 +4 bank=8D code16=2
+code CD:D5E9-CD:D5EB m16 x16 t1
+copargs CD:D5E9 +4 bank=8D code16=2
+code CD:D5EF-CD:D5F1 m16 x16 t1
+copargs CD:D5EF +4 bank=8D code16=2
+code CD:D5F5-CD:D5F7 m16 x16 t1
+copargs CD:D5F5 +4 bank=8D code16=2
+code CD:D5FB-CD:D5FD m16 x16 t1
+copargs CD:D5FB +4 bank=8D code16=2
+code CD:D601-CD:D603 m16 x16 t1
+copargs CD:D601 +4 bank=8D code16=2
+code CD:D607-CD:D609 m16 x16 t1
+copargs CD:D607 +4 bank=8D code16=2
+code CD:D60D-CD:D60F m16 x16 t1
+copargs CD:D60D +4 bank=8D code16=2
+code CD:D613-CD:D615 m16 x16 t1
+copargs CD:D613 +4 bank=8D code16=2
+code CD:D619-CD:D61B m16 x16 t1
+copargs CD:D619 +4 bank=8D code16=2
+code CD:D61F-CD:D621 m16 x16 t1
+copargs CD:D61F +4 bank=8D code16=2
+code CD:D625-CD:D627 m16 x16 t1
+copargs CD:D625 +4 bank=8D code16=2
+code CD:D62B-CD:D62D m16 x16 t1
+copargs CD:D62B +4 bank=8D code16=2
+code CD:D631-CD:D633 m16 x16 t1
+copargs CD:D631 +4 bank=8D code16=2
+code CD:D637-CD:D639 m16 x16 t1
+copargs CD:D637 +4 bank=8D code16=2
+code CD:D63D-CD:D63F m16 x16 t1
+copargs CD:D63D +4 bank=8D code16=2
+code CD:D643-CD:D645 m16 x16 t1
+copargs CD:D643 +4 bank=8D code16=2
+code CD:D649-CD:D64B m16 x16 t1
+copargs CD:D649 +4 bank=8D code16=2
+code CD:D64F-CD:D654 m16 x16 t1
+copargs CD:D652 +3 bank=8D code24=0
+code CD:D657-CD:D659 m16 x16 t1
+copargs CD:D657 +2 bank=8D ptr16=0
+code CD:D65B-CD:D65F m16 x16 t1
+copargs CD:D65D +2 bank=8D
+code CD:D661-CD:D666 m16 x16 t1
+copargs CD:D664 +3 bank=8D code24=0
+code CD:D669-CD:D66B m16 x16 t1
+copargs CD:D669 +2 bank=8D ptr16=0
+code CD:D66D-CD:D671 m16 x16 t1
+copargs CD:D66F +2 bank=8D
+code CD:D673-CD:D678 m16 x16 t1
+copargs CD:D676 +3 bank=8D code24=0
+code CD:D67B-CD:D67D m16 x16 t1
+copargs CD:D67B +2 bank=8D ptr16=0
+code CD:D67F-CD:D683 m16 x16 t1
+copargs CD:D681 +2 bank=8D
+code CD:D685-CD:D68A m16 x16 t1
+copargs CD:D688 +3 bank=8D code24=0
+code CD:D68D-CD:D68F m16 x16 t1
+copargs CD:D68D +2 bank=8D ptr16=0
+code CD:D691-CD:D695 m16 x16 t1
+copargs CD:D693 +2 bank=8D
+code CD:D697-CD:D69C m16 x16 t1
+copargs CD:D69A +3 bank=8D code24=0
+code CD:D69F-CD:D6A1 m16 x16 t1
+copargs CD:D69F +2 bank=8D ptr16=0
+code CD:D6A3-CD:D6A7 m16 x16 t1
+copargs CD:D6A5 +2 bank=8D
+code CD:D6A9-CD:D6AE m16 x16 t1
+copargs CD:D6AC +3 bank=8D code24=0
+code CD:D6B1-CD:D6B3 m16 x16 t1
+copargs CD:D6B1 +2 bank=8D ptr16=0
+code CD:D6B5-CD:D6B9 m16 x16 t1
+copargs CD:D6B7 +2 bank=8D
+code CD:D6BB-CD:D6C0 m16 x16 t1
+copargs CD:D6BE +3 bank=8D code24=0
+code CD:D6C3-CD:D6C5 m16 x16 t1
+copargs CD:D6C3 +2 bank=8D ptr16=0
+code CD:D6C7-CD:D6CB m16 x16 t1
+copargs CD:D6C9 +2 bank=8D
+code CD:D6CD-CD:D6D2 m16 x16 t1
+copargs CD:D6D0 +3 bank=8D code24=0
+code CD:D6D5-CD:D6D7 m16 x16 t1
+copargs CD:D6D5 +2 bank=8D ptr16=0
+code CD:D6D9-CD:D6DD m16 x16 t1
+copargs CD:D6DB +2 bank=8D
+code CD:D6DF-CD:D6E2 m16 x16 t1
+code CD:D79B-CD:D79D m16 x16 t1
+copargs CD:D79B +4 bank=8D code16=2
+code CD:D7A1-CD:D7A3 m16 x16 t1
+copargs CD:D7A1 +2 bank=8D ptr16=0
+code CD:D7A5-CD:D7AC m16 x16 t1
+copargs CD:D7AA +7 bank=8D code16=5
+code CD:D7B3-CD:D7B5 m16 x16 t1
+copargs CD:D7B3 +1 bank=8D
+code CD:D7B6-CD:D7B8 m16 x16 t1
+copargs CD:D7B6 +2 bank=8D ptr16=0
+code CD:D7BA-CD:D7BE m16 x16 t1
+copargs CD:D7BC +1 bank=8D
+code CD:D7BF-CD:D7C1 m16 x16 t1
+copargs CD:D7BF +2 bank=8D
+code CD:D7C3-CD:D7C6 m16 x16 t1
+code CD:D81E-CD:D88D m16 x16 t1
+copargs CD:D88B +2 bank=8D ptr16=0
+code CD:D88F-CD:D8A3 m16 x16 t1
+copargs CD:D8A1 +2 bank=8D ptr16=0
+code CD:D8A5-CD:D8A9 m16 x16 t1
+copargs CD:D8A7 +0 bank=8D end
+code CD:D8FB-CD:D9B5 m16 x16 t1
+copargs CD:D9B3 +3 bank=8D
+code CD:D9B8-CD:D9CE m16 x16 t1
+copargs CD:D9CC +3 bank=8D
+code CD:D9D1-CD:D9D5 m16 x16 t1
+copargs CD:D9D3 +3 bank=8D
+code CD:D9D8-CD:D9F6 m16 x16 t1
+copargs CD:D9F4 +3 bank=8D
+code CD:D9F9-CD:D9FD m16 x16 t1
+copargs CD:D9FB +3 bank=8D
+code CD:DA00-CD:DA0E m16 x16 t1
+copargs CD:DA0C +3 bank=8D
+code CD:DA11-CD:DA2A m16 x16 t1
+copargs CD:DA28 +2 bank=8D ptr16=0
+code CD:DA2C-CD:DA31 m16 x16 t1
+code CD:DA45-CD:DA50 m16 x16 t1
+copargs CD:DA4E +3 bank=8D
+code CD:DA53-CD:DA57 m16 x16 t1
+copargs CD:DA55 +3 bank=8D
+code CD:DA5A-CD:DA61 m16 x16 t1
+copargs CD:DA5F +3 bank=8D
+code CD:DA64-CD:DA6B m16 x16 t1
+copargs CD:DA69 +3 bank=8D
+code CD:DA6E-CD:DA75 m16 x16 t1
+copargs CD:DA73 +3 bank=8D
+code CD:DA78-CD:DA89 m16 x16 t1
+copargs CD:DA87 +4 bank=8D code16=2
+code CD:DA8D-CD:DABD m16 x16 t1
+jumptable CD:DABD-CD:DADD site=CD:DABC bank=8D m16 x16 minus1
+code CD:DAED-CD:DD12 m16 x16 t1
+copargs CD:DD10 +3 bank=8D
+code CD:DD15-CD:DD19 m16 x16 t1
+copargs CD:DD17 +3 bank=8D
+code CD:DD1C-CD:DD25 m16 x16 t1
+copargs CD:DD23 +3 bank=8D
+code CD:DD28-CD:DD2C m16 x16 t1
+copargs CD:DD2A +3 bank=8D
+code CD:DD2F-CD:DD48 m16 x16 t1
+copargs CD:DD46 +3 bank=8D
+code CD:DD4B-CD:DD7C m16 x16 t1
+copargs CD:DD7A +5 bank=8D
+code CD:DD81-CD:DD85 m16 x16 t1
+copargs CD:DD83 +3 bank=8D
+code CD:DD88-CD:DD91 m16 x16 t1
+copargs CD:DD8F +3 bank=8D
+code CD:DD94-CD:DD98 m16 x16 t1
+copargs CD:DD96 +3 bank=8D
+code CD:DD9B-CD:DD9F m16 x16 t1
+copargs CD:DD9D +2 bank=8D
+code CD:DDA1-CD:DDB3 m16 x16 t1
+copargs CD:DDB1 +5 bank=8D
+code CD:DDB8-CD:DDDA m16 x16 t1
+copargs CD:DDD8 +3 bank=8D
+code CD:DDDD-CD:DE0E m16 x16 t1
+copargs CD:DE0C +5 bank=8D
+code CD:DE13-CD:DE2A m16 x16 t1
+copargs CD:DE28 +5 bank=8D
+code CD:DE2F-CD:DE5C m16 x16 t1
+copargs CD:DE5A +3 bank=8D
+code CD:DE5F-CD:DE67 m16 x16 t1
+copargs CD:DE65 +3 bank=8D
+code CD:DE6A-CD:DE6E m16 x16 t1
+copargs CD:DE6C +3 bank=8D
+code CD:DE71-CD:DE79 m16 x16 t1
+copargs CD:DE77 +3 bank=8D
+code CD:DE7C-CD:DE80 m16 x16 t1
+copargs CD:DE7E +3 bank=8D
+code CD:DE83-CD:DE8B m16 x16 t1
+copargs CD:DE89 +3 bank=8D
+code CD:DE8E-CD:DE92 m16 x16 t1
+copargs CD:DE90 +3 bank=8D
+code CD:DE95-CD:DEA6 m16 x16 t1
+copargs CD:DEA4 +3 bank=8D
+code CD:DEA9-CD:DEAD m16 x16 t1
+copargs CD:DEAB +3 bank=8D
+code CD:DEB0-CD:DEBF m16 x16 t1
+copargs CD:DEBD +1 bank=8D
+code CD:DEC0-CD:DED1 m16 x16 t1
+copargs CD:DECF +3 bank=8D code24=0
+code CD:DED4-CD:DEDA m16 x16 t1
+copargs CD:DED8 +3 bank=8D code24=0
+code CD:DEDD-CD:DEE3 m16 x16 t1
+copargs CD:DEE1 +3 bank=8D code24=0
+code CD:DEE6-CD:DEEC m16 x16 t1
+copargs CD:DEEA +3 bank=8D code24=0
+code CD:DEEF-CD:DEF5 m16 x16 t1
+copargs CD:DEF3 +4 bank=8D code24=1
+code CD:DEF9-CD:DF06 m16 x16 t1
+copargs CD:DF04 +2 bank=8D
+code CD:DF08-CD:DF10 m16 x16 t1
+copargs CD:DF0E +2 bank=8D
+code CD:DF12-CD:DF24 m16 x16 t1
+copargs CD:DF22 +2 bank=8D
+code CD:DF26-CD:DF28 m16 x16 t1
+copargs CD:DF26 +5 bank=8D code24=0
+code CD:DF2D-CD:DF54 m16 x16 t1
+copargs CD:DF52 +2 bank=8D
+code CD:DF56-CD:DF58 m16 x16 t1
+copargs CD:DF56 +5 bank=8D code24=0
+code CD:DF5D-CD:DF84 m16 x16 t1
+copargs CD:DF82 +4 bank=8D code24=1
+code CD:DF88-CD:DF8A m16 x16 t1
+copargs CD:DF88 +2 bank=8D
+code CD:DF8C-CD:DFCD m16 x16 t1
+copargs CD:DFCB +3 bank=8D ptr24=0
+code CD:DFD0-CD:DFDF m16 x16 t1
+copargs CD:DFDD +2 bank=8D code16=0
+code CD:DFE1-CD:DFFF m16 x16 t1
+copargs CD:DFFD +4 bank=8D
+code CD:E003-CD:E007 m16 x16 t1
+copargs CD:E005 +4 bank=8D
+code CD:E00B-CD:E032 m16 x16 t1
+copargs CD:E030 +5 bank=8D
+code CD:E037-CD:E039 m16 x16 t1
+copargs CD:E037 +1 bank=8D
+code CD:E03A-CD:E041 m16 x16 t1
+copargs CD:E03F +3 bank=8D ptr24=0
+code CD:E044-CD:E053 m16 x16 t1
+copargs CD:E051 +2 bank=8D code16=0
+code CD:E055-CD:E073 m16 x16 t1
+copargs CD:E071 +4 bank=8D
+code CD:E077-CD:E07B m16 x16 t1
+copargs CD:E079 +4 bank=8D
+code CD:E07F-CD:E0A6 m16 x16 t1
+copargs CD:E0A4 +5 bank=8D
+code CD:E0AB-CD:E0AD m16 x16 t1
+copargs CD:E0AB +1 bank=8D
+code CD:E0AE-CD:E0C5 m16 x16 t1
+copargs CD:E0C3 +2 bank=8D
+code CD:E0C7-CD:E0C9 m16 x16 t1
+copargs CD:E0C7 +1 bank=8D
+code CD:E0CA-CD:E0D1 m16 x16 t1
+copargs CD:E0CF +4 bank=8D code24=1
+code CD:E0D5-CD:E0FF m16 x16 t1
+copargs CD:E0FD +2 bank=8D
+code CD:E101-CD:E10C m16 x16 t1
+copargs CD:E10A +2 bank=8D
+code CD:E10E-CD:E119 m16 x16 t1
+copargs CD:E117 +2 bank=8D
+code CD:E11B-CD:E123 m16 x16 t1
+copargs CD:E121 +2 bank=8D
+code CD:E125-CD:E13B m16 x16 t1
+copargs CD:E139 +2 bank=8D
+code CD:E13D-CD:E146 m16 x16 t1
+copargs CD:E144 +5 bank=8D code24=0
+code CD:E14B-CD:E14D m16 x16 t1
+copargs CD:E14B +6 bank=8D code24=1
+code CD:E153-CD:E155 m16 x16 t1
+copargs CD:E153 +6 bank=8D code24=1
+code CD:E15B-CD:E188 m16 x16 t1
+copargs CD:E186 +2 bank=8D
+code CD:E18A-CD:E1A8 m16 x16 t1
+copargs CD:E1A6 +2 bank=8D
+code CD:E1AA-CD:E1C8 m16 x16 t1
+copargs CD:E1C6 +2 bank=8D
+code CD:E1CA-CD:E1E8 m16 x16 t1
+copargs CD:E1E6 +2 bank=8D
+code CD:E1EA-CD:E208 m16 x16 t1
+copargs CD:E206 +2 bank=8D
+code CD:E20A-CD:E250 m16 x16 t1
+copargs CD:E24E +3 bank=8D code24=0
+code CD:E253-CD:E25E m16 x16 t1
+copargs CD:E25C +2 bank=8D
+code CD:E260-CD:E262 m16 x16 t1
+copargs CD:E260 +1 bank=8D
+code CD:E263-CD:E265 m16 x16 t1
+copargs CD:E263 +3 bank=8D code24=0
+code CD:E268-CD:E27C m16 x16 t1
+copargs CD:E27A +4 bank=8D code24=1
+code CD:E280-CD:E292 m16 x16 t1
+copargs CD:E290 +2 bank=8D
+code CD:E294-CD:E2AA m16 x16 t1
+copargs CD:E2A8 +2 bank=8D
+code CD:E2AC-CD:E2B8 m16 x16 t1
+copargs CD:E2B6 +4 bank=8D code24=1
+code CD:E2BC-CD:E2BE m16 x16 t1
+copargs CD:E2BC +2 bank=8D
+code CD:E2C0-CD:E2CC m16 x16 t1
+copargs CD:E2CA +2 bank=8D
+code CD:E2CE-CD:E2F3 m16 x16 t1
+copargs CD:E2F1 +2 bank=8D
+code CD:E2F5-CD:E311 m16 x16 t1
+copargs CD:E30F +0 bank=8D end
+code CD:E318-CD:E362 m16 x16 t1
+copargs CD:E360 +5 bank=8D code24=0
+code CD:E367-CD:E372 m16 x16 t1
+copargs CD:E370 +3 bank=8D code24=0
+code CD:E375-CD:E37F m16 x16 t1
+code CD:E3A1-CD:E3A3 m16 x16 t1
+copargs CD:E3A1 +3 bank=8D ptr24=0
+code CD:E3A6-CD:E3A8 m16 x16 t1
+copargs CD:E3A6 +4 bank=8D ptr24=1
+code CD:E3AC-CD:E3B4 m16 x16 t1
+copargs CD:E3B2 +1 bank=8D
+code CD:E3B5-CD:E3CB m16 x16 t1
+copargs CD:E3C9 +1 bank=8D
+code CD:E3CC-CD:E3D3 m16 x16 t1
+copargs CD:E3D1 +4 bank=8D code24=1
+code CD:E3D7-CD:E3E4 m16 x16 t1
+copargs CD:E3E2 +2 bank=8D
+code CD:E3E6-CD:E3EE m16 x16 t1
+copargs CD:E3EC +2 bank=8D
+code CD:E3F0-CD:E3FD m16 x16 t1
+copargs CD:E3FB +5 bank=8D code24=0
+code CD:E402-CD:E40F m16 x16 t1
+copargs CD:E40D +5 bank=8D code24=0
+code CD:E414-CD:E41F m16 x16 t1
+copargs CD:E41D +2 bank=8D
+code CD:E421-CD:E423 m16 x16 t1
+copargs CD:E421 +4 bank=8D code24=1
+code CD:E427-CD:E429 m16 x16 t1
+copargs CD:E427 +2 bank=8D
+code CD:E42B-CD:E440 m16 x16 t1
+copargs CD:E43E +3 bank=8D ptr24=0
+code CD:E443-CD:E445 m16 x16 t1
+copargs CD:E443 +4 bank=8D ptr24=1
+code CD:E449-CD:E458 m16 x16 t1
+copargs CD:E456 +2 bank=8D code16=0
+code CD:E45A-CD:E478 m16 x16 t1
+copargs CD:E476 +4 bank=8D
+code CD:E47C-CD:E482 m16 x16 t1
+copargs CD:E480 +4 bank=8D
+code CD:E486-CD:E491 m16 x16 t1
+copargs CD:E48F +1 bank=8D
+code CD:E492-CD:E494 m16 x16 t1
+copargs CD:E492 +1 bank=8D
+code CD:E495-CD:E499 m16 x16 t1
+copargs CD:E497 +3 bank=8D code24=0
+code CD:E49C-CD:E4A5 m16 x16 t1
+copargs CD:E4A3 +1 bank=8D
+code CD:E4A6-CD:E4A8 m16 x16 t1
+copargs CD:E4A6 +1 bank=8D
+code CD:E4A9-CD:E4AD m16 x16 t1
+copargs CD:E4AB +3 bank=8D code24=0
+code CD:E4B0-CD:E4B9 m16 x16 t1
+copargs CD:E4B7 +1 bank=8D
+code CD:E4BA-CD:E4BC m16 x16 t1
+copargs CD:E4BA +1 bank=8D
+code CD:E4BD-CD:E4C1 m16 x16 t1
+copargs CD:E4BF +3 bank=8D code24=0
+code CD:E4C4-CD:E4CD m16 x16 t1
+copargs CD:E4CB +1 bank=8D
+code CD:E4CE-CD:E4D0 m16 x16 t1
+copargs CD:E4CE +1 bank=8D
+code CD:E4D1-CD:E4D5 m16 x16 t1
+copargs CD:E4D3 +3 bank=8D code24=0
+code CD:E4D8-CD:E4DC m16 x16 t1
+copargs CD:E4DA +3 bank=8D ptr24=0
+code CD:E4DF-CD:E4E1 m16 x16 t1
+copargs CD:E4DF +4 bank=8D ptr24=1
+code CD:E4E5-CD:E4F4 m16 x16 t1
+copargs CD:E4F2 +2 bank=8D code16=0
+code CD:E4F6-CD:E514 m16 x16 t1
+copargs CD:E512 +4 bank=8D
+code CD:E518-CD:E523 m16 x16 t1
+copargs CD:E521 +1 bank=8D
+code CD:E524-CD:E526 m16 x16 t1
+copargs CD:E524 +1 bank=8D
+code CD:E527-CD:E52B m16 x16 t1
+copargs CD:E529 +3 bank=8D code24=0
+code CD:E52E-CD:E537 m16 x16 t1
+copargs CD:E535 +1 bank=8D
+code CD:E538-CD:E53A m16 x16 t1
+copargs CD:E538 +1 bank=8D
+code CD:E53B-CD:E53F m16 x16 t1
+copargs CD:E53D +3 bank=8D code24=0
+code CD:E542-CD:E54B m16 x16 t1
+copargs CD:E549 +1 bank=8D
+code CD:E54C-CD:E54E m16 x16 t1
+copargs CD:E54C +1 bank=8D
+code CD:E54F-CD:E553 m16 x16 t1
+copargs CD:E551 +3 bank=8D code24=0
+code CD:E556-CD:E55F m16 x16 t1
+copargs CD:E55D +1 bank=8D
+code CD:E560-CD:E562 m16 x16 t1
+copargs CD:E560 +1 bank=8D
+code CD:E563-CD:E567 m16 x16 t1
+copargs CD:E565 +3 bank=8D code24=0
+code CD:E56A-CD:E56E m16 x16 t1
+copargs CD:E56C +4 bank=8D
+code CD:E572-CD:E57D m16 x16 t1
+copargs CD:E57B +1 bank=8D
+code CD:E57E-CD:E580 m16 x16 t1
+copargs CD:E57E +1 bank=8D
+code CD:E581-CD:E585 m16 x16 t1
+copargs CD:E583 +3 bank=8D code24=0
+code CD:E588-CD:E591 m16 x16 t1
+copargs CD:E58F +1 bank=8D
+code CD:E592-CD:E594 m16 x16 t1
+copargs CD:E592 +1 bank=8D
+code CD:E595-CD:E599 m16 x16 t1
+copargs CD:E597 +3 bank=8D code24=0
+code CD:E59C-CD:E5A5 m16 x16 t1
+copargs CD:E5A3 +1 bank=8D
+code CD:E5A6-CD:E5A8 m16 x16 t1
+copargs CD:E5A6 +1 bank=8D
+code CD:E5A9-CD:E5AD m16 x16 t1
+copargs CD:E5AB +3 bank=8D code24=0
+code CD:E5B0-CD:E5B9 m16 x16 t1
+copargs CD:E5B7 +1 bank=8D
+code CD:E5BA-CD:E5BC m16 x16 t1
+copargs CD:E5BA +1 bank=8D
+code CD:E5BD-CD:E5C1 m16 x16 t1
+copargs CD:E5BF +3 bank=8D code24=0
+code CD:E5C4-CD:E5D6 m16 x16 t1
+copargs CD:E5D4 +2 bank=8D
+code CD:E5D8-CD:E5E6 m16 x16 t1
+copargs CD:E5E4 +2 bank=8D
+code CD:E5E8-CD:E5F1 m16 x16 t1
+copargs CD:E5EF +1 bank=8D
+code CD:E5F2-CD:E5F4 m16 x16 t1
+copargs CD:E5F2 +1 bank=8D
+code CD:E5F5-CD:E5FE m16 x16 t1
+copargs CD:E5FC +2 bank=8D
+code CD:E600-CD:E60E m16 x16 t1
+copargs CD:E60C +2 bank=8D
+code CD:E610-CD:E619 m16 x16 t1
+copargs CD:E617 +1 bank=8D
+code CD:E61A-CD:E61C m16 x16 t1
+copargs CD:E61A +1 bank=8D
+code CD:E61D-CD:E632 m16 x16 t1
+copargs CD:E630 +2 bank=8D
+code CD:E634-CD:E63D m16 x16 t1
+copargs CD:E63B +1 bank=8D
+code CD:E63E-CD:E640 m16 x16 t1
+copargs CD:E63E +1 bank=8D
+code CD:E641-CD:E656 m16 x16 t1
+copargs CD:E654 +2 bank=8D
+code CD:E658-CD:E661 m16 x16 t1
+copargs CD:E65F +1 bank=8D
+code CD:E662-CD:E664 m16 x16 t1
+copargs CD:E662 +1 bank=8D
+code CD:E665-CD:E67C m16 x16 t1
+copargs CD:E67A +2 bank=8D
+code CD:E67E-CD:E687 m16 x16 t1
+copargs CD:E685 +1 bank=8D
+code CD:E688-CD:E68A m16 x16 t1
+copargs CD:E688 +1 bank=8D
+code CD:E68B-CD:E6A2 m16 x16 t1
+copargs CD:E6A0 +2 bank=8D
+code CD:E6A4-CD:E6AD m16 x16 t1
+copargs CD:E6AB +1 bank=8D
+code CD:E6AE-CD:E6B0 m16 x16 t1
+copargs CD:E6AE +1 bank=8D
+code CD:E6B1-CD:E6B8 m16 x16 t1
+copargs CD:E6B6 +4 bank=8D code24=1
+code CD:E6BC-CD:E6E6 m16 x16 t1
+copargs CD:E6E4 +2 bank=8D
+code CD:E6E8-CD:E6F3 m16 x16 t1
+copargs CD:E6F1 +2 bank=8D
+code CD:E6F5-CD:E700 m16 x16 t1
+copargs CD:E6FE +2 bank=8D
+code CD:E702-CD:E70A m16 x16 t1
+copargs CD:E708 +2 bank=8D
+code CD:E70C-CD:E722 m16 x16 t1
+copargs CD:E720 +2 bank=8D
+code CD:E724-CD:E76C m16 x16 t1
+copargs CD:E76A +5 bank=8D code24=0
+code CD:E771-CD:E782 m16 x16 t1
+copargs CD:E780 +1 bank=8D
+code CD:E783-CD:E785 m16 x16 t1
+copargs CD:E783 +2 bank=8D
+code CD:E787-CD:E7A5 m16 x16 t1
+copargs CD:E7A3 +2 bank=8D
+code CD:E7A7-CD:E7E1 m16 x16 t1
+copargs CD:E7DF +2 bank=8D
+code CD:E7E3-CD:E801 m16 x16 t1
+copargs CD:E7FF +2 bank=8D
+code CD:E803-CD:E83D m16 x16 t1
+copargs CD:E83B +2 bank=8D
+code CD:E83F-CD:E851 m16 x16 t1
+copargs CD:E84F +4 bank=8D code24=1
+code CD:E855-CD:E86B m16 x16 t1
+copargs CD:E869 +2 bank=8D
+code CD:E86D-CD:E883 m16 x16 t1
+copargs CD:E881 +2 bank=8D
+code CD:E885-CD:E891 m16 x16 t1
+copargs CD:E88F +4 bank=8D code24=1
+code CD:E895-CD:E897 m16 x16 t1
+copargs CD:E895 +2 bank=8D
+code CD:E899-CD:E8A2 m16 x16 t1
+copargs CD:E8A0 +4 bank=8D code24=1
+code CD:E8A6-CD:E8B3 m16 x16 t1
+copargs CD:E8B1 +2 bank=8D
+code CD:E8B5-CD:E8BD m16 x16 t1
+copargs CD:E8BB +2 bank=8D
+code CD:E8BF-CD:E8CD m16 x16 t1
+copargs CD:E8CB +2 bank=8D
+code CD:E8CF-CD:E8D1 m16 x16 t1
+copargs CD:E8CF +4 bank=8D code24=1
+code CD:E8D5-CD:E8D7 m16 x16 t1
+copargs CD:E8D5 +2 bank=8D
+code CD:E8D9-CD:E905 m16 x16 t1
+copargs CD:E903 +3 bank=8D ptr24=0
+code CD:E908-CD:E917 m16 x16 t1
+copargs CD:E915 +2 bank=8D code16=0
+code CD:E919-CD:E937 m16 x16 t1
+copargs CD:E935 +4 bank=8D
+code CD:E93B-CD:E941 m16 x16 t1
+copargs CD:E93F +4 bank=8D
+code CD:E945-CD:E950 m16 x16 t1
+copargs CD:E94E +2 bank=8D
+code CD:E952-CD:E954 m16 x16 t1
+copargs CD:E952 +1 bank=8D
+code CD:E955-CD:E95B m16 x16 t1
+copargs CD:E959 +3 bank=8D ptr24=0
+code CD:E95E-CD:E96D m16 x16 t1
+copargs CD:E96B +2 bank=8D code16=0
+code CD:E96F-CD:E98D m16 x16 t1
+copargs CD:E98B +4 bank=8D
+code CD:E991-CD:E99C m16 x16 t1
+copargs CD:E99A +2 bank=8D
+code CD:E99E-CD:E9A0 m16 x16 t1
+copargs CD:E99E +1 bank=8D
+code CD:E9A1-CD:E9A7 m16 x16 t1
+copargs CD:E9A5 +4 bank=8D
+code CD:E9AB-CD:E9B6 m16 x16 t1
+copargs CD:E9B4 +2 bank=8D
+code CD:E9B8-CD:E9BA m16 x16 t1
+copargs CD:E9B8 +1 bank=8D
+code CD:E9BB-CD:E9CD m16 x16 t1
+copargs CD:E9CB +4 bank=8D code24=1
+code CD:E9D1-CD:E9FB m16 x16 t1
+copargs CD:E9F9 +2 bank=8D
+code CD:E9FD-CD:EA08 m16 x16 t1
+copargs CD:EA06 +2 bank=8D
+code CD:EA0A-CD:EA15 m16 x16 t1
+copargs CD:EA13 +2 bank=8D
+code CD:EA17-CD:EA1F m16 x16 t1
+copargs CD:EA1D +2 bank=8D
+code CD:EA21-CD:EA37 m16 x16 t1
+copargs CD:EA35 +2 bank=8D
+code CD:EA39-CD:EA42 m16 x16 t1
+copargs CD:EA40 +5 bank=8D code24=0
+code CD:EA47-CD:EA49 m16 x16 t1
+copargs CD:EA47 +6 bank=8D code24=1
+code CD:EA4F-CD:EA51 m16 x16 t1
+copargs CD:EA4F +2 bank=8D
+code CD:EA53-CD:EA5F m16 x16 t1
+copargs CD:EA5D +3 bank=8D code24=0
+code CD:EA62-CD:EA67 m16 x16 t1
+copargs CD:EA65 +3 bank=8D code24=0
+code CD:EA6A-CD:EA6F m16 x16 t1
+copargs CD:EA6D +3 bank=8D code24=0
+code CD:EA72-CD:EA77 m16 x16 t1
+copargs CD:EA75 +3 bank=8D code24=0
+code CD:EA7A-CD:EA7F m16 x16 t1
+copargs CD:EA7D +3 bank=8D code24=0
+code CD:EA82-CD:EA87 m16 x16 t1
+copargs CD:EA85 +3 bank=8D code24=0
+code CD:EA8A-CD:EA8F m16 x16 t1
+copargs CD:EA8D +3 bank=8D code24=0
+code CD:EA92-CD:EA97 m16 x16 t1
+copargs CD:EA95 +3 bank=8D code24=0
+code CD:EA9A-CD:EA9F m16 x16 t1
+copargs CD:EA9D +3 bank=8D code24=0
+code CD:EAA2-CD:EAAA m16 x16 t1
+copargs CD:EAA8 +2 bank=8D
+code CD:EAAC-CD:EABE m16 x16 t1
+copargs CD:EABC +4 bank=8D code24=1
+code CD:EAC2-CD:EAD4 m16 x16 t1
+copargs CD:EAD2 +2 bank=8D
+code CD:EAD6-CD:EAEC m16 x16 t1
+copargs CD:EAEA +2 bank=8D
+code CD:EAEE-CD:EAFA m16 x16 t1
+copargs CD:EAF8 +4 bank=8D code24=1
+code CD:EAFE-CD:EB00 m16 x16 t1
+copargs CD:EAFE +2 bank=8D
+code CD:EB02-CD:EB17 m16 x16 t1
+copargs CD:EB15 +1 bank=8D
+code CD:EB18-CD:EB40 m16 x16 t1
+copargs CD:EB3E +2 bank=8D
+code CD:EB42-CD:EB44 m16 x16 t1
+copargs CD:EB42 +5 bank=8D code24=0
+code CD:EB49-CD:EB54 m16 x16 t1
+copargs CD:EB52 +5 bank=8D code24=0
+code CD:EB59-CD:EB5B m16 x16 t1
+copargs CD:EB59 +2 bank=8D
+code CD:EB5D-CD:EB6B m16 x16 t1
+copargs CD:EB69 +2 bank=8D
+code CD:EB6D-CD:EB77 m16 x16 t1
+copargs CD:EB75 +0 bank=8D end
+code CD:EB83-CD:EC01 m16 x16 t1
+copargs CD:EBFF +1 bank=8D
+code CD:EC02-CD:EC29 m16 x16 t1
+copargs CD:EC27 +1 bank=8D
+code CD:EC2A-CD:EC2C m16 x16 t1
+copargs CD:EC2A +3 bank=8D ptr24=0
+code CD:EC2F-CD:EC37 m16 x16 t1
+copargs CD:EC35 +1 bank=8D
+code CD:EC38-CD:EC3D m16 x16 t1
+code CD:EC49-CD:EC4B m16 x16 t1
+copargs CD:EC49 +4 bank=8D code24=1
+code CD:EC4F-CD:EC6D m16 x16 t1
+copargs CD:EC6B +2 bank=8D
+code CD:EC6F-CD:EC78 m16 x16 t1
+copargs CD:EC76 +1 bank=8D
+code CD:EC79-CD:ECAA m16 x16 t1
+copargs CD:ECA8 +4 bank=8D code24=1
+code CD:ECAE-CD:ECB4 m16 x16 t1
+copargs CD:ECB2 +2 bank=8D
+code CD:ECB6-CD:ECBC m16 x16 t1
+copargs CD:ECBA +4 bank=8D code24=1
+code CD:ECC0-CD:ECC2 m16 x16 t1
+copargs CD:ECC0 +2 bank=8D
+code CD:ECC4-CD:ECCB m16 x16 t1
+code CD:ECD7-CD:ECD9 m16 x16 t1
+copargs CD:ECD7 +4 bank=8D code24=1
+code CD:ECDD-CD:ED07 m16 x16 t1
+copargs CD:ED05 +2 bank=8D
+code CD:ED09-CD:ED14 m16 x16 t1
+copargs CD:ED12 +2 bank=8D
+code CD:ED16-CD:ED21 m16 x16 t1
+copargs CD:ED1F +2 bank=8D
+code CD:ED23-CD:ED2B m16 x16 t1
+copargs CD:ED29 +2 bank=8D
+code CD:ED2D-CD:ED43 m16 x16 t1
+copargs CD:ED41 +2 bank=8D
+code CD:ED45-CD:ED80 m16 x16 t1
+copargs CD:ED7E +5 bank=8D code24=0
+code CD:ED85-CD:ED87 m16 x16 t1
+copargs CD:ED85 +5 bank=8D code24=0
+code CD:ED8C-CD:ED8E m16 x16 t1
+copargs CD:ED8C +5 bank=8D code24=0
+code CD:ED93-CD:ED95 m16 x16 t1
+copargs CD:ED93 +5 bank=8D code24=0
+code CD:ED9A-CD:EDB4 m16 x16 t1
+copargs CD:EDB2 +1 bank=8D
+code CD:EDB5-CD:EDD3 m16 x16 t1
+copargs CD:EDD1 +2 bank=8D
+code CD:EDD5-CD:EDF7 m16 x16 t1
+copargs CD:EDF5 +4 bank=8D code24=1
+code CD:EDFB-CD:EE11 m16 x16 t1
+copargs CD:EE0F +2 bank=8D
+code CD:EE13-CD:EE29 m16 x16 t1
+copargs CD:EE27 +2 bank=8D
+code CD:EE2B-CD:EE37 m16 x16 t1
+copargs CD:EE35 +4 bank=8D code24=1
+code CD:EE3B-CD:EE3D m16 x16 t1
+copargs CD:EE3B +2 bank=8D
+code CD:EE3F-CD:EE48 m16 x16 t1
+copargs CD:EE46 +4 bank=8D code24=1
+code CD:EE4C-CD:EE59 m16 x16 t1
+copargs CD:EE57 +2 bank=8D
+code CD:EE5B-CD:EE63 m16 x16 t1
+copargs CD:EE61 +2 bank=8D
+code CD:EE65-CD:EE72 m16 x16 t1
+copargs CD:EE70 +5 bank=8D code24=0
+code CD:EE77-CD:EE84 m16 x16 t1
+copargs CD:EE82 +5 bank=8D code24=0
+code CD:EE89-CD:EE94 m16 x16 t1
+copargs CD:EE92 +2 bank=8D
+code CD:EE96-CD:EE98 m16 x16 t1
+copargs CD:EE96 +4 bank=8D code24=1
+code CD:EE9C-CD:EE9E m16 x16 t1
+copargs CD:EE9C +2 bank=8D
+code CD:EEA0-CD:EEB5 m16 x16 t1
+copargs CD:EEB3 +3 bank=8D ptr24=0
+code CD:EEB8-CD:EEBA m16 x16 t1
+copargs CD:EEB8 +1 bank=8D
+code CD:EEBB-CD:EEEF m16 x16 t1
+copargs CD:EEED +4 bank=8D
+code CD:EEF3-CD:EEF9 m16 x16 t1
+copargs CD:EEF7 +4 bank=8D
+code CD:EEFD-CD:EF01 m16 x16 t1
+copargs CD:EEFF +1 bank=8D
+code CD:EF02-CD:EF16 m16 x16 t1
+copargs CD:EF14 +2 bank=8D
+code CD:EF18-CD:EF1A m16 x16 t1
+copargs CD:EF18 +1 bank=8D
+code CD:EF1B-CD:EF21 m16 x16 t1
+copargs CD:EF1F +3 bank=8D ptr24=0
+code CD:EF24-CD:EF26 m16 x16 t1
+copargs CD:EF24 +1 bank=8D
+code CD:EF27-CD:EF5B m16 x16 t1
+copargs CD:EF59 +4 bank=8D
+code CD:EF5F-CD:EF63 m16 x16 t1
+copargs CD:EF61 +1 bank=8D
+code CD:EF64-CD:EF68 m16 x16 t1
+copargs CD:EF66 +2 bank=8D
+code CD:EF6A-CD:EF7E m16 x16 t1
+copargs CD:EF7C +2 bank=8D
+code CD:EF80-CD:EF82 m16 x16 t1
+copargs CD:EF80 +1 bank=8D
+code CD:EF83-CD:EF89 m16 x16 t1
+copargs CD:EF87 +4 bank=8D
+code CD:EF8D-CD:EF91 m16 x16 t1
+copargs CD:EF8F +1 bank=8D
+code CD:EF92-CD:EFA6 m16 x16 t1
+copargs CD:EFA4 +2 bank=8D
+code CD:EFA8-CD:EFAA m16 x16 t1
+copargs CD:EFA8 +1 bank=8D
+code CD:EFAB-CD:EFB1 m16 x16 t1
+copargs CD:EFAF +4 bank=8D code24=1
+code CD:EFB5-CD:EFDF m16 x16 t1
+copargs CD:EFDD +2 bank=8D
+code CD:EFE1-CD:EFEC m16 x16 t1
+copargs CD:EFEA +2 bank=8D
+code CD:EFEE-CD:EFF9 m16 x16 t1
+copargs CD:EFF7 +2 bank=8D
+code CD:EFFB-CD:F003 m16 x16 t1
+copargs CD:F001 +2 bank=8D
+code CD:F005-CD:F01B m16 x16 t1
+copargs CD:F019 +2 bank=8D
+code CD:F01D-CD:F043 m16 x16 t1
+copargs CD:F041 +5 bank=8D code24=0
+code CD:F048-CD:F04A m16 x16 t1
+copargs CD:F048 +5 bank=8D code24=0
+code CD:F04F-CD:F063 m16 x16 t1
+copargs CD:F061 +5 bank=8D code24=0
+code CD:F068-CD:F073 m16 x16 t1
+copargs CD:F071 +2 bank=8D
+code CD:F075-CD:F07A m16 x16 t1
+copargs CD:F078 +2 bank=8D
+code CD:F07C-CD:F07E m16 x16 t1
+copargs CD:F07C +1 bank=8D
+code CD:F07F-CD:F08D m16 x16 t1
+copargs CD:F08B +2 bank=8D
+code CD:F08F-CD:F09A m16 x16 t1
+copargs CD:F098 +2 bank=8D
+code CD:F09C-CD:F0BC m16 x16 t1
+copargs CD:F0BA +4 bank=8D code24=1
+code CD:F0C0-CD:F0D2 m16 x16 t1
+copargs CD:F0D0 +2 bank=8D
+code CD:F0D4-CD:F0EA m16 x16 t1
+copargs CD:F0E8 +2 bank=8D
+code CD:F0EC-CD:F0F8 m16 x16 t1
+copargs CD:F0F6 +4 bank=8D code24=1
+code CD:F0FC-CD:F0FE m16 x16 t1
+copargs CD:F0FC +2 bank=8D
+code CD:F100-CD:F11B m16 x16 t1
+code CD:F133-CD:F135 m16 x16 t1
+copargs CD:F133 +3 bank=8D ptr24=0
+code CD:F138-CD:F13A m16 x16 t1
+copargs CD:F138 +1 bank=8D
+code CD:F13B-CD:F143 m16 x16 t1
+copargs CD:F141 +2 bank=8D
+code CD:F145-CD:F14A m16 x16 t1
+copargs CD:F148 +1 bank=8D
+code CD:F14B-CD:F14D m16 x16 t1
+copargs CD:F14B +5 bank=8D code24=0
+code CD:F152-CD:F1BD m16 x16 t1
+copargs CD:F1BB +2 bank=8D
+code CD:F1BF-CD:F1C6 m16 x16 t1
+copargs CD:F1C4 +2 bank=8D
+code CD:F1C8-CD:F1D3 m16 x16 t1
+copargs CD:F1D1 +1 bank=8D
+code CD:F1D4-CD:F213 m16 x16 t1
+copargs CD:F211 +1 bank=8D
+code CD:F214-CD:F216 m16 x16 t1
+copargs CD:F214 +5 bank=8D code24=0
+code CD:F21B-CD:F243 m16 x16 t1
+copargs CD:F241 +1 bank=8D
+code CD:F244-CD:F24B m16 x16 t1
+copargs CD:F249 +1 bank=8D
+code CD:F24C-CD:F251 m16 x16 t1
+code CD:F3A3-CD:F3B3 m16 x16 t1
+copargs CD:F3B1 +1 bank=8D
+code CD:F3B4-CD:F3C0 m16 x16 t1
+copargs CD:F3BE +2 bank=8D
+code CD:F3C2-CD:F3C4 m16 x16 t1
+copargs CD:F3C2 +2 bank=8D
+code CD:F3C6-CD:F3F3 m16 x16 t1
+copargs CD:F3F1 +2 bank=8D
+code CD:F3F5-CD:F3FF m16 x16 t1
+copargs CD:F3FD +4 bank=8D code24=1
+code CD:F403-CD:F42D m16 x16 t1
+copargs CD:F42B +2 bank=8D
+code CD:F42F-CD:F43A m16 x16 t1
+copargs CD:F438 +2 bank=8D
+code CD:F43C-CD:F447 m16 x16 t1
+copargs CD:F445 +2 bank=8D
+code CD:F449-CD:F451 m16 x16 t1
+copargs CD:F44F +2 bank=8D
+code CD:F453-CD:F469 m16 x16 t1
+copargs CD:F467 +2 bank=8D
+code CD:F46B-CD:F474 m16 x16 t1
+copargs CD:F472 +5 bank=8D code24=0
+code CD:F479-CD:F47B m16 x16 t1
+copargs CD:F479 +5 bank=8D code24=0
+code CD:F480-CD:F491 m16 x16 t1
+copargs CD:F48F +2 bank=8D
+code CD:F493-CD:F495 m16 x16 t1
+copargs CD:F493 +5 bank=8D code24=0
+code CD:F49A-CD:F4A5 m16 x16 t1
+copargs CD:F4A3 +2 bank=8D
+code CD:F4A7-CD:F4B9 m16 x16 t1
+copargs CD:F4B7 +4 bank=8D code24=1
+code CD:F4BD-CD:F4CF m16 x16 t1
+copargs CD:F4CD +2 bank=8D
+code CD:F4D1-CD:F4ED m16 x16 t1
+copargs CD:F4EB +2 bank=8D
+code CD:F4EF-CD:F4FB m16 x16 t1
+copargs CD:F4F9 +4 bank=8D code24=1
+code CD:F4FF-CD:F501 m16 x16 t1
+copargs CD:F4FF +2 bank=8D
+code CD:F503-CD:F50C m16 x16 t1
+copargs CD:F50A +3 bank=8D ptr24=0
+code CD:F50F-CD:F528 m16 x16 t1
+copargs CD:F526 +1 bank=8D
+code CD:F529-CD:F530 m16 x16 t1
+copargs CD:F52E +4 bank=8D code24=1
+code CD:F534-CD:F55E m16 x16 t1
+copargs CD:F55C +2 bank=8D
+code CD:F560-CD:F56B m16 x16 t1
+copargs CD:F569 +2 bank=8D
+code CD:F56D-CD:F578 m16 x16 t1
+copargs CD:F576 +2 bank=8D
+code CD:F57A-CD:F582 m16 x16 t1
+copargs CD:F580 +2 bank=8D
+code CD:F584-CD:F59A m16 x16 t1
+copargs CD:F598 +2 bank=8D
+code CD:F59C-CD:F5A5 m16 x16 t1
+copargs CD:F5A3 +5 bank=8D code24=0
+code CD:F5AA-CD:F5AC m16 x16 t1
+copargs CD:F5AA +5 bank=8D code24=0
+code CD:F5B1-CD:F5B3 m16 x16 t1
+copargs CD:F5B1 +5 bank=8D code24=0
+code CD:F5B8-CD:F5BA m16 x16 t1
+copargs CD:F5B8 +6 bank=8D code24=1
+code CD:F5C0-CD:F5C2 m16 x16 t1
+copargs CD:F5C0 +6 bank=8D code24=1
+code CD:F5C8-CD:F5D9 m16 x16 t1
+copargs CD:F5D7 +5 bank=8D code24=0
+code CD:F5DE-CD:F5E9 m16 x16 t1
+copargs CD:F5E7 +2 bank=8D
+code CD:F5EB-CD:F5ED m16 x16 t1
+copargs CD:F5EB +5 bank=8D code24=0
+code CD:F5F2-CD:F5FD m16 x16 t1
+copargs CD:F5FB +2 bank=8D
+code CD:F5FF-CD:F601 m16 x16 t1
+copargs CD:F5FF +5 bank=8D code24=0
+code CD:F606-CD:F611 m16 x16 t1
+copargs CD:F60F +2 bank=8D
+code CD:F613-CD:F615 m16 x16 t1
+copargs CD:F613 +5 bank=8D code24=0
+code CD:F61A-CD:F625 m16 x16 t1
+copargs CD:F623 +2 bank=8D
+code CD:F627-CD:F629 m16 x16 t1
+copargs CD:F627 +5 bank=8D code24=0
+code CD:F62E-CD:F639 m16 x16 t1
+copargs CD:F637 +2 bank=8D
+code CD:F63B-CD:F63D m16 x16 t1
+copargs CD:F63B +5 bank=8D code24=0
+code CD:F642-CD:F64D m16 x16 t1
+copargs CD:F64B +2 bank=8D
+code CD:F64F-CD:F653 m16 x16 t1
+copargs CD:F651 +2 bank=8D
+code CD:F655-CD:F667 m16 x16 t1
+copargs CD:F665 +4 bank=8D code24=1
+code CD:F66B-CD:F67D m16 x16 t1
+copargs CD:F67B +2 bank=8D
+code CD:F67F-CD:F69B m16 x16 t1
+copargs CD:F699 +2 bank=8D
+code CD:F69D-CD:F6A9 m16 x16 t1
+copargs CD:F6A7 +4 bank=8D code24=1
+code CD:F6AD-CD:F6AF m16 x16 t1
+copargs CD:F6AD +2 bank=8D
+code CD:F6B1-CD:F706 m16 x16 t1
+copargs CD:F704 +3 bank=8D ptr24=0
+code CD:F709-CD:F70B m16 x16 t1
+copargs CD:F709 +1 bank=8D
+code CD:F70C-CD:F716 m16 x16 t1
+copargs CD:F714 +3 bank=8D
+code CD:F719-CD:F725 m16 x16 t1
+copargs CD:F723 +2 bank=8D
+code CD:F727-CD:F730 m16 x16 t1
+copargs CD:F72E +3 bank=8D ptr24=0
+code CD:F733-CD:F735 m16 x16 t1
+copargs CD:F733 +1 bank=8D
+code CD:F736-CD:F760 m16 x16 t1
+copargs CD:F75E +3 bank=8D
+code CD:F763-CD:F76F m16 x16 t1
+copargs CD:F76D +2 bank=8D
+code CD:F771-CD:F77A m16 x16 t1
+copargs CD:F778 +2 bank=8D
+code CD:F77C-CD:F787 m16 x16 t1
+copargs CD:F785 +3 bank=8D ptr24=0
+code CD:F78A-CD:F7A3 m16 x16 t1
+copargs CD:F7A1 +1 bank=8D
+code CD:F7A4-CD:F7AB m16 x16 t1
+copargs CD:F7A9 +4 bank=8D code24=1
+code CD:F7AF-CD:F7D9 m16 x16 t1
+copargs CD:F7D7 +2 bank=8D
+code CD:F7DB-CD:F7E6 m16 x16 t1
+copargs CD:F7E4 +2 bank=8D
+code CD:F7E8-CD:F7F3 m16 x16 t1
+copargs CD:F7F1 +2 bank=8D
+code CD:F7F5-CD:F7FD m16 x16 t1
+copargs CD:F7FB +2 bank=8D
+code CD:F7FF-CD:F815 m16 x16 t1
+copargs CD:F813 +2 bank=8D
+code CD:F817-CD:F843 m16 x16 t1
+copargs CD:F841 +2 bank=8D
+code CD:F845-CD:F847 m16 x16 t1
+copargs CD:F845 +5 bank=8D code24=0
+code CD:F84C-CD:F857 m16 x16 t1
+copargs CD:F855 +2 bank=8D
+code CD:F859-CD:F85B m16 x16 t1
+copargs CD:F859 +5 bank=8D code24=0
+code CD:F860-CD:F86B m16 x16 t1
+copargs CD:F869 +2 bank=8D
+code CD:F86D-CD:F86F m16 x16 t1
+copargs CD:F86D +5 bank=8D code24=0
+code CD:F874-CD:F87F m16 x16 t1
+copargs CD:F87D +2 bank=8D
+code CD:F881-CD:F883 m16 x16 t1
+copargs CD:F881 +5 bank=8D code24=0
+code CD:F888-CD:F893 m16 x16 t1
+copargs CD:F891 +2 bank=8D
+code CD:F895-CD:F897 m16 x16 t1
+copargs CD:F895 +5 bank=8D code24=0
+code CD:F89C-CD:F8A7 m16 x16 t1
+copargs CD:F8A5 +2 bank=8D
+code CD:F8A9-CD:F8B3 m16 x16 t1
+copargs CD:F8B1 +2 bank=8D
+code CD:F8B5-CD:F900 m16 x16 t1
+code CD:F95D-CD:F95F m16 x16 t1
+copargs CD:F95D +3 bank=8D ptr24=0
+code CD:F962-CD:F96A m16 x16 t1
+copargs CD:F968 +16 bank=8D
+code CD:F97A-CD:F981 m16 x16 t1
+copargs CD:F97F +3 bank=8D ptr24=0
+code CD:F984-CD:F98C m16 x16 t1
+copargs CD:F98A +16 bank=8D
+code CD:F99C-CD:F9A3 m16 x16 t1
+copargs CD:F9A1 +3 bank=8D ptr24=0
+code CD:F9A6-CD:F9AE m16 x16 t1
+copargs CD:F9AC +16 bank=8D
+code CD:F9BE-CD:F9C5 m16 x16 t1
+copargs CD:F9C3 +3 bank=8D ptr24=0
+code CD:F9C8-CD:F9D0 m16 x16 t1
+copargs CD:F9CE +16 bank=8D
+code CD:F9E0-CD:F9E7 m16 x16 t1
+copargs CD:F9E5 +3 bank=8D ptr24=0
+code CD:F9EA-CD:F9F2 m16 x16 t1
+copargs CD:F9F0 +16 bank=8D
+code CD:FA02-CD:FA09 m16 x16 t1
+copargs CD:FA07 +4 bank=8D code24=1
+code CD:FA0D-CD:FA37 m16 x16 t1
+copargs CD:FA35 +2 bank=8D
+code CD:FA39-CD:FA44 m16 x16 t1
+copargs CD:FA42 +2 bank=8D
+code CD:FA46-CD:FA51 m16 x16 t1
+copargs CD:FA4F +2 bank=8D
+code CD:FA53-CD:FA5B m16 x16 t1
+copargs CD:FA59 +2 bank=8D
+code CD:FA5D-CD:FA73 m16 x16 t1
+copargs CD:FA71 +2 bank=8D
+code CD:FA75-CD:FA7E m16 x16 t1
+copargs CD:FA7C +5 bank=8D code24=0
+code CD:FA83-CD:FA85 m16 x16 t1
+copargs CD:FA83 +5 bank=8D code24=0
+code CD:FA8A-CD:FA9E m16 x16 t1
+copargs CD:FA9C +2 bank=8D
+code CD:FAA0-CD:FAA2 m16 x16 t1
+copargs CD:FAA0 +8 bank=8D ptr24=0
+code CD:FAAA-CD:FAAE m16 x16 t1
+copargs CD:FAAC +5 bank=8D code24=0
+code CD:FAB3-CD:FABE m16 x16 t1
+copargs CD:FABC +5 bank=8D code24=0
+code CD:FAC3-CD:FACE m16 x16 t1
+copargs CD:FACC +2 bank=8D
+code CD:FAD0-CD:FAD2 m16 x16 t1
+copargs CD:FAD0 +5 bank=8D code24=0
+code CD:FAD7-CD:FAE2 m16 x16 t1
+copargs CD:FAE0 +2 bank=8D
+code CD:FAE4-CD:FAE9 m16 x16 t1
+copargs CD:FAE7 +2 bank=8D
+code CD:FAEB-CD:FAED m16 x16 t1
+copargs CD:FAEB +5 bank=8D code24=0
+code CD:FAF2-CD:FB06 m16 x16 t1
+copargs CD:FB04 +2 bank=8D
+code CD:FB08-CD:FB0E m16 x16 t1
+copargs CD:FB0C +2 bank=8D
+code CD:FB10-CD:FB12 m16 x16 t1
+copargs CD:FB10 +5 bank=8D code24=0
+code CD:FB17-CD:FB2B m16 x16 t1
+copargs CD:FB29 +2 bank=8D
+code CD:FB2D-CD:FB33 m16 x16 t1
+copargs CD:FB31 +2 bank=8D
+code CD:FB35-CD:FB37 m16 x16 t1
+copargs CD:FB35 +5 bank=8D code24=0
+code CD:FB3C-CD:FB50 m16 x16 t1
+copargs CD:FB4E +2 bank=8D
+code CD:FB52-CD:FB5B m16 x16 t1
+copargs CD:FB59 +2 bank=8D
+code CD:FB5D-CD:FB5F m16 x16 t1
+copargs CD:FB5D +5 bank=8D code24=0
+code CD:FB64-CD:FB78 m16 x16 t1
+copargs CD:FB76 +2 bank=8D
+code CD:FB7A-CD:FB89 m16 x16 t1
+copargs CD:FB87 +2 bank=8D
+code CD:FB8B-CD:FB8D m16 x16 t1
+copargs CD:FB8B +10 bank=8D
+code CD:FB97-CD:FB9D m16 x16 t1
+copargs CD:FB9B +4 bank=8D code24=1
+code CD:FBA1-CD:FBB3 m16 x16 t1
+copargs CD:FBB1 +2 bank=8D
+code CD:FBB5-CD:FBD7 m16 x16 t1
+copargs CD:FBD5 +2 bank=8D
+code CD:FBD9-CD:FBE5 m16 x16 t1
+copargs CD:FBE3 +4 bank=8D code24=1
+code CD:FBE9-CD:FBEB m16 x16 t1
+copargs CD:FBE9 +2 bank=8D
+code CD:FBED-CD:FC30 m16 x16 t1
+copargs CD:FC2E +3 bank=8D ptr24=0
+code CD:FC33-CD:FC35 m16 x16 t1
+copargs CD:FC33 +1 bank=8D
+code CD:FC36-CD:FC3A m16 x16 t1
+copargs CD:FC38 +2 bank=8D
+code CD:FC3C-CD:FC40 m16 x16 t1
+copargs CD:FC3E +1 bank=8D
+code CD:FC41-CD:FC48 m16 x16 t1
+copargs CD:FC46 +3 bank=8D ptr24=0
+code CD:FC4B-CD:FC67 m16 x16 t1
+copargs CD:FC65 +1 bank=8D
+code CD:FC68-CD:FC7A m16 x16 t1
+copargs CD:FC78 +2 bank=8D
+code CD:FC7C-CD:FC87 m16 x16 t1
+copargs CD:FC85 +5 bank=8D code24=0
+code CD:FC8C-CD:FCA8 m16 x16 t1
+copargs CD:FCA6 +2 bank=8D
+code CD:FCAA-CD:FCC7 m16 x16 t1
+copargs CD:FCC5 +2 bank=8D
+code CD:FCC9-CD:FCEF m16 x16 t1
+copargs CD:FCED +1 bank=8D
+code CD:FCF0-CD:FCF3 m16 x16 t1
+copargs CD:FCF1 +3 bank=8D ptr24=0
+code CD:FCF6-CD:FCF8 m16 x16 t1
+copargs CD:FCF6 +4 bank=8D ptr24=1
+code CD:FCFC-CD:FD6C m16 x16 t1
+code CD:FD9C-CD:FD9E m16 x16 t1
+copargs CD:FD9C +4 bank=8D code24=1
+code CD:FDA2-CD:FDCC m16 x16 t1
+copargs CD:FDCA +2 bank=8D
+code CD:FDCE-CD:FDD9 m16 x16 t1
+copargs CD:FDD7 +2 bank=8D
+code CD:FDDB-CD:FDE6 m16 x16 t1
+copargs CD:FDE4 +2 bank=8D
+code CD:FDE8-CD:FDF0 m16 x16 t1
+copargs CD:FDEE +2 bank=8D
+code CD:FDF2-CD:FE08 m16 x16 t1
+copargs CD:FE06 +2 bank=8D
+code CD:FE0A-CD:FE30 m16 x16 t1
+copargs CD:FE2E +5 bank=8D code24=0
+code CD:FE35-CD:FE37 m16 x16 t1
+copargs CD:FE35 +5 bank=8D code24=0
+code CD:FE3C-CD:FE3E m16 x16 t1
+copargs CD:FE3C +5 bank=8D code24=0
+code CD:FE43-CD:FE45 m16 x16 t1
+copargs CD:FE43 +5 bank=8D code24=0
+code CD:FE4A-CD:FE7C m16 x16 t1
+copargs CD:FE7A +2 bank=8D
+code CD:FE7E-CD:FE80 m16 x16 t1
+copargs CD:FE7E +5 bank=8D code24=0
+code CD:FE85-CD:FE90 m16 x16 t1
+copargs CD:FE8E +2 bank=8D
+code CD:FE92-CD:FE96 m16 x16 t1
+copargs CD:FE94 +2 bank=8D
+code CD:FE98-CD:FEAA m16 x16 t1
+copargs CD:FEA8 +4 bank=8D code24=1
+code CD:FEAE-CD:FEC0 m16 x16 t1
+copargs CD:FEBE +2 bank=8D
+code CD:FEC2-CD:FEE4 m16 x16 t1
+copargs CD:FEE2 +2 bank=8D
+code CD:FEE6-CD:FEF2 m16 x16 t1
+copargs CD:FEF0 +4 bank=8D code24=1
+code CD:FEF6-CD:FEF8 m16 x16 t1
+copargs CD:FEF6 +2 bank=8D
+code CD:FEFA-CD:FF03 m16 x16 t1
+copargs CD:FF01 +3 bank=8D ptr24=0
+code CD:FF06-CD:FF36 m16 x16 t1
+copargs CD:FF34 +1 bank=8D
+code CD:FF37-CD:FF3E m16 x16 t1
+copargs CD:FF3C +3 bank=8D
+code CD:FF41-CD:FF48 m16 x16 t1
+copargs CD:FF46 +3 bank=8D
+code CD:FF4B-CD:FF4F m16 x16 t1
+copargs CD:FF4D +2 bank=8D
+code CD:FF51-CD:FF53 m16 x16 t1
+copargs CD:FF51 +3 bank=8D
+code CD:FF56-CD:FF5C m16 x16 t1
+copargs CD:FF5A +3 bank=8D
+code CD:FF5F-CD:FF64 m16 x16 t1
