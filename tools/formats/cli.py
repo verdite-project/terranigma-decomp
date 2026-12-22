@@ -1,6 +1,6 @@
 """The codecs of graphics, maps, palettes, sprites and load scripts: from the ROM to files and back.
 
-    python tools/formats/cli.py extract CODEC [--missing]     write assets/CODEC/ (gfx maps palettes scenes sprites)
+    python tools/formats/cli.py extract CODEC [--missing]     write assets/CODEC/ (anims gfx maps palettes scenes sprites)
     python tools/formats/cli.py build CODEC --build-dir DIR   write DIR/assets/CODEC/*.bin from those files
     python tools/formats/cli.py verify                        decode and encode everything, compare with the ROM
     python tools/formats/cli.py list [NAME ...]               all assets: address, sizes, kind, users
@@ -22,14 +22,15 @@ for p in (os.path.dirname(HERE), HERE):
     if p not in sys.path:
         sys.path.insert(0, p)
 
+import anims                        # noqa: E402
 import inventory                    # noqa: E402
 import maps                         # noqa: E402
 import scene                        # noqa: E402
 import sprites                      # noqa: E402
 from rom import ROOT, asset_dir, off, rom, snes, write_file      # noqa: E402
 
-CODECS = ("gfx", "maps", "palettes", "scenes", "sprites")
-SOURCES = ("lz.py", "rom.py", "inventory.py", "code_refs.txt", "maps.py", "gfx.py", "sprites.py", "scene.py", "cli.py")
+CODECS = ("anims", "gfx", "maps", "palettes", "scenes", "sprites")
+SOURCES = ("anims.py", "lz.py", "rom.py", "inventory.py", "code_refs.txt", "maps.py", "gfx.py", "sprites.py", "scene.py", "cli.py")
 
 
 class Item:
@@ -51,7 +52,7 @@ class Tree:
         self.items = collections.OrderedDict((c, []) for c in CODECS)
         for a in self.assets.values():
             self.items[a.codec].append(self.asset_item(a))
-        for i, (start, (records, end)) in enumerate(scene.areas(rom()).items()):
+        for i, (start, records, end) in enumerate(scene.ranges(rom())):
             self.items["scenes"].append(self.scene_item("LoadScripts%d" % i, start, records, end))
 
     def painter(self):
@@ -70,6 +71,13 @@ class Tree:
         if a.codec == "palettes":
             import gfx
             to_text, from_text = gfx.palette_text, gfx.palette_data
+        elif a.kind == "palanims":
+            to_text = lambda d: anims.palette_text(d, a.o & 0xFFFF)         # noqa: E731
+            from_text = lambda t: anims.palette_data(t, a.o & 0xFFFF)       # noqa: E731
+        elif a.kind == "steps":
+            to_text, from_text = anims.steps_text, anims.steps_data
+        elif a.kind == "animtable":
+            to_text, from_text = anims.table_text, anims.table_data
         elif a.kind == "frames":
             to_text, from_text = sprites.frames_to_text, sprites.frames_from_text
         elif a.kind == "paths":

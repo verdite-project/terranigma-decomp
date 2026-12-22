@@ -8,6 +8,8 @@ A sheet is 16 tiles wide. In a sheet of 16-colour tiles the pixel value is palet
 palette the first block that uses the tile gives it; only the colour counts on the way back, so a tile can
 be painted with any row. PNG files must stay indexed.
 """
+import bisect
+
 import inventory
 import scene
 from rom import rom
@@ -105,6 +107,7 @@ class Colourist:
         self.scripts = scene.everything(self.data)
         self.table = scene.tables(self.data)
         self.maps = {}
+        self.starts = sorted(o for o, a in assets.items() if a.kind == "palette")
 
     def load(self, name):
         if name not in self.maps:
@@ -121,15 +124,33 @@ class Colourist:
                 return name
         return None
 
+    def colours_from(self, o):
+        """Number of colours from offset o to the end of the palette it lies in."""
+        i = bisect.bisect_right(self.starts, o) - 1
+        return (self.assets[self.starts[i]].end - o) // 2 if i >= 0 else 0
+
+    def overlay_rows(self, a, count):
+        """The palette rows the screens of an overlay give its tiles, which start at tile $300."""
+        user = a.users[0]
+        if not user.startswith("Overlay") or a.colours[0][1] == 240:
+            return None
+        rows = [a.colours[0][1] >> 4] * count
+        for s in self.assets.values():
+            if s.kind == "screen" and user in s.users:
+                raw = inventory.content(s, self.data)
+                for i in range(len(raw) - 2, -2, -2):
+                    w = raw[i] | raw[i + 1] << 8
+                    if 0x300 <= w & 0x3FF < 0x300 + count:
+                        rows[(w & 0x3FF) - 0x300] = w >> 10 & 7
+        return rows
+
     def of(self, a, count):
         """(256 colour words, [palette row of each tile])."""
         rows = [0] * count
         if a.colours:
-            parts = [(o, first, 256 - first) for o, first in a.colours]
-            sizes = {o: self.assets[o].raw // 2 for o, _f in a.colours if o in self.assets}
-            parts = [(o, first, sizes.get(o, 16)) for o, first, _n in parts]
+            parts = [(o, first, self.colours_from(o)) for o, first in a.colours]
             row = 0 if a.kind != "tiles4" else a.colours[0][1] >> 4
-            return cgram(reversed(parts), self.data), [row] * count
+            return cgram(reversed(parts), self.data), self.overlay_rows(a, count) or [row] * count
         name = self.user_map(a)
         if name is None:
             return cgram([], self.data), rows

@@ -216,6 +216,9 @@ class Record:
     frame_flags = palette_args = tile_args = None
     end = 0
 
+    def __init__(self):
+        self.fields = []        # [(file offset of the three bytes, file offset they name)]
+
 
 def record(rom, o):
     """Parse the record at o as 80:FA65, FB5A, FBE4 and FCD2 read it."""
@@ -225,7 +228,8 @@ def record(rom, o):
         v = u24(rom, p)
         if v >> 16 < 0x80:
             raise SpriteError("no address at %06X" % p)
-        return off(v >> 16, v & 0xFFFF)
+        r.fields.append((p, off(v >> 16, v & 0xFFFF)))
+        return r.fields[-1][1]
 
     if u16(rom, o) == END:
         o += 2

@@ -1,0 +1,1098 @@
+# Addresses of assets in tables, records and code. Written by `python tools/formats/pointers.py`;
+# run it again when code that was not traced before is now in the code map.
+ptrfield C0:A24F ptr24 stride=3 count=16
+ptrfield C0:A285 ptr24 stride=3 count=2
+ptrfield C0:F8FC ptr16 bank=B3
+ptrfield C0:F90C ptr16 bank=B3
+ptrfield C0:F915 ptr16 bank=B3
+ptrfield C0:F92C ptr16 bank=B3
+ptrfield C0:F938 ptr16 bank=B3
+ptrfield C0:F944 ptr16 bank=B3
+ptrfield C0:FC72 ptr24 stride=3 count=32
+ptrfield C0:FDA4 ptr24 stride=3 count=32
+ptrfield C2:800C ptr16 bank=82
+ptrfield C2:8200 ptr16 bank=82 stride=2 count=13
+ptrfield C2:821C ptr16 bank=82 stride=2 count=22
+ptrfield C2:824A ptr16 bank=82 stride=4 count=2
+ptrfield C2:8250 ptr16 bank=82 stride=2 count=25
+ptrfield C2:828A ptr16 bank=82 stride=2 count=23
+ptrfield C2:82BC ptr16 bank=82 stride=2 count=67
+ptrfield C2:8344 ptr16 bank=82 stride=4 count=2
+ptrfield C2:834A ptr16 bank=82 stride=2 count=106
+ptrfield C2:8424 ptr16 bank=82 stride=2 count=15
+ptrfield C2:844C ptr16 bank=82 stride=2 count=12
+ptrfield C2:8474 ptr16 bank=82 stride=2 count=19
+ptrfield C2:849C ptr16 bank=82 stride=2 count=9
+ptrfield C2:84B0 ptr16 bank=82 stride=2 count=25
+ptrfield C2:84EC ptr16 bank=82 stride=2 count=2
+ptrfield C2:84F4 ptr16 bank=82 stride=2 count=4
+ptrfield C2:8500 ptr16 bank=82 stride=2 count=3
+ptrfield C2:8514 ptr16 bank=82 stride=2 count=13
+ptrfield C2:8578 ptr16 bank=82 stride=2 count=4
+ptrfield C2:8586 ptr16 bank=82 stride=2 count=3
+ptrfield C2:858E ptr16 bank=82 stride=2 count=26
+ptrfield C2:9860 ptr24
+ptrfield C2:986A ptr24
+ptrfield C2:9874 ptr24
+ptrfield C2:987E ptr24
+ptrfield C2:9910 ptr24
+ptrfield C2:991A ptr24
+ptrfield C2:9924 ptr24
+ptrfield C2:992E ptr24
+ptrfield C2:E96D ptr24
+ptrfield C2:E97A ptr24
+ptrfield C2:E985 ptr24
+ptrfield C2:E990 ptr24 stride=5 count=2
+ptrfield C2:E9A0 ptr24 stride=5 count=2
+ptrfield C2:E9AE ptr24 stride=5 count=2
+ptrfield C2:E9BE ptr24 stride=5 count=2
+ptrfield C2:E9CE ptr24 stride=5 count=2
+ptrfield C2:E9DC ptr24 stride=5 count=2
+ptrfield C2:E9EC ptr24 stride=5 count=2
+ptrfield C2:E9FC ptr24 stride=5 count=2
+ptrfield C2:EA0C ptr24 stride=5 count=2
+ptrfield C2:EA1C ptr24 stride=5 count=2
+ptrfield C2:EA2C ptr24 stride=5 count=2
+ptrfield C2:EA3C ptr24 stride=5 count=2
+ptrfield C2:EA4A ptr24 stride=5 count=2
+ptrfield C2:EA5A ptr24 stride=5 count=2
+ptrfield C2:EA6A ptr24 stride=5 count=2
+ptrfield C2:EA7A ptr24 stride=5 count=2
+ptrfield C2:EA88 ptr24 stride=5 count=2
+ptrfield C2:EA98 ptr24 stride=5 count=2
+ptrfield C2:EAA8 ptr24 stride=5 count=2
+ptrfield C2:EAB8 ptr24 stride=5 count=2
+ptrfield C2:EAC6 ptr24 stride=5 count=2
+ptrfield C2:EAD4 ptr24 stride=5 count=2
+ptrfield C2:EAE4 ptr24 stride=5 count=2
+ptrfield C2:EAF4 ptr24 stride=5 count=2
+ptrfield C2:EB04 ptr24 stride=5 count=2
+ptrfield C2:EB14 ptr24 stride=5 count=2
+ptrfield C2:EB22 ptr24 stride=5 count=2
+ptrfield C2:EB32 ptr24 stride=5 count=2
+ptrfield C2:EB40 ptr24 stride=5 count=2
+ptrfield C2:EB4E ptr24 stride=5 count=2
+ptrfield C2:EB5E ptr24 stride=5 count=2
+ptrfield C2:EB6C ptr24 stride=5 count=2
+ptrfield C2:EB7C ptr24 stride=5 count=2
+ptrfield C2:EB8C ptr24 stride=5 count=2
+ptrfield C2:EB9A ptr24 stride=5 count=2
+ptrfield C2:EBAA ptr24 stride=5 count=2
+ptrfield C2:EBBA ptr24 stride=5 count=2
+ptrfield C2:EBCA ptr24 stride=5 count=2
+ptrfield C2:EBD8 ptr24 stride=5 count=2
+ptrfield C2:EBE8 ptr24 stride=5 count=2
+ptrfield C2:EBF8 ptr24 stride=5 count=2
+ptrfield C2:EC08 ptr24 stride=5 count=2
+ptrfield C2:EC16 ptr24 stride=5 count=2
+ptrfield C2:EC26 ptr24 stride=5 count=2
+ptrfield C2:EC36 ptr24 stride=5 count=2
+ptrfield C2:EC46 ptr24 stride=5 count=2
+ptrfield C2:EC56 ptr24 stride=5 count=2
+ptrfield C2:EC66 ptr24 stride=5 count=2
+ptrfield C2:EC76 ptr24 stride=5 count=2
+ptrfield C2:EC86 ptr24 stride=5 count=2
+ptrfield C2:EC94 ptr24 stride=5 count=2
+ptrfield C2:ECA4 ptr24 stride=5 count=2
+ptrfield C2:ECB4 ptr24 stride=5 count=2
+ptrfield C2:ECC4 ptr24 stride=5 count=2
+ptrfield C2:ECD4 ptr24 stride=5 count=2
+ptrfield C2:ECE2 ptr24 stride=5 count=2
+ptrfield C2:ECF2 ptr24 stride=5 count=2
+ptrfield C2:ED02 ptr24 stride=5 count=2
+ptrfield C2:ED12 ptr24 stride=5 count=2
+ptrfield C2:ED22 ptr24 stride=5 count=2
+ptrfield C2:ED32 ptr24 stride=5 count=2
+ptrfield C2:ED42 ptr24 stride=5 count=2
+ptrfield C2:ED4B ptr24
+ptrfield C2:ED55 ptr24 stride=5 count=2
+ptrfield C2:ED5E ptr24 stride=8 count=2
+ptrfield C2:ED6B ptr24 stride=4 count=2
+ptrfield C2:ED79 ptr24 stride=5 count=2
+ptrfield C2:ED82 ptr24
+ptrfield C2:ED8C ptr24 stride=5 count=2
+ptrfield C2:ED95 ptr24
+ptrfield C2:ED9F ptr24 stride=5 count=2
+ptrfield C2:EDAF ptr24 stride=5 count=2
+ptrfield C2:EDBF ptr24 stride=5 count=2
+ptrfield C2:EDCF ptr24 stride=5 count=2
+ptrfield C2:EDDF ptr24 stride=5 count=2
+ptrfield C2:EDEF ptr24 stride=5 count=2
+ptrfield C2:EDFF ptr24 stride=5 count=2
+ptrfield C2:EE0F ptr24 stride=5 count=2
+ptrfield C2:EE1F ptr24 stride=5 count=2
+ptrfield C2:EE2F ptr24 stride=5 count=2
+ptrfield C2:EE3F ptr24 stride=5 count=2
+ptrfield C2:EE4D ptr24 stride=5 count=2
+ptrfield C2:EE5B ptr24 stride=5 count=2
+ptrfield C2:EE69 ptr24 stride=5 count=2
+ptrfield C2:EE77 ptr24 stride=5 count=2
+ptrfield C2:EE85 ptr24 stride=5 count=2
+ptrfield C2:EE95 ptr24 stride=5 count=2
+ptrfield C2:EEA5 ptr24 stride=5 count=2
+ptrfield C2:EEB5 ptr24 stride=5 count=2
+ptrfield C2:EEC5 ptr24 stride=5 count=2
+ptrfield C2:EED5 ptr24 stride=5 count=2
+ptrfield C2:EEE5 ptr24 stride=5 count=2
+ptrfield C2:EEF5 ptr24 stride=5 count=2
+ptrfield C2:EF05 ptr24 stride=5 count=2
+ptrfield C2:EF15 ptr24 stride=5 count=2
+ptrfield C2:EF25 ptr24 stride=5 count=2
+ptrfield C2:EF35 ptr24 stride=5 count=2
+ptrfield C2:EF45 ptr24 stride=5 count=2
+ptrfield C2:EF53 ptr24 stride=5 count=2
+ptrfield C2:EF63 ptr24 stride=5 count=2
+ptrfield C2:EF73 ptr24 stride=5 count=2
+ptrfield C2:EF83 ptr24 stride=5 count=2
+ptrfield C2:EF91 ptr24 stride=5 count=2
+ptrfield C2:EFA1 ptr24 stride=5 count=2
+ptrfield C2:EFB1 ptr24 stride=5 count=2
+ptrfield C2:EFBF ptr24 stride=5 count=2
+ptrfield C2:EFCF ptr24 stride=5 count=2
+ptrfield C2:EFDF ptr24 stride=5 count=2
+ptrfield C2:EFEF ptr24 stride=5 count=2
+ptrfield C2:EFFF ptr24 stride=5 count=2
+ptrfield C2:F00F ptr24 stride=5 count=2
+ptrfield C2:F01F ptr24 stride=5 count=2
+ptrfield C2:F02F ptr24 stride=5 count=2
+ptrfield C2:F03F ptr24 stride=5 count=2
+ptrfield C2:F04F ptr24 stride=5 count=2
+ptrfield C2:F05F ptr24 stride=5 count=2
+ptrfield C2:F06F ptr24 stride=5 count=2
+ptrfield C2:F07F ptr24 stride=5 count=2
+ptrfield C2:F08F ptr24 stride=5 count=2
+ptrfield C2:F09F ptr24 stride=5 count=2
+ptrfield C2:F0AF ptr24 stride=5 count=2
+ptrfield C2:F0BD ptr24 stride=5 count=2
+ptrfield C2:F0CD ptr24 stride=5 count=2
+ptrfield C2:F0DD ptr24 stride=5 count=2
+ptrfield C2:F0ED ptr24 stride=5 count=2
+ptrfield C2:F0FD ptr24 stride=5 count=2
+ptrfield C2:F10D ptr24 stride=5 count=2
+ptrfield C2:F11D ptr24 stride=5 count=2
+ptrfield C2:F12D ptr24 stride=5 count=2
+ptrfield C2:F13B ptr24 stride=5 count=2
+ptrfield C2:F14B ptr24 stride=5 count=2
+ptrfield C2:F154 ptr24
+ptrfield C2:F15D ptr24 stride=3 count=2
+ptrfield C2:F166 ptr24
+ptrfield C2:F16F ptr24 stride=3 count=2
+ptrfield C2:F177 ptr24 stride=4 count=2
+ptrfield C2:F184 ptr24 stride=3 count=2
+ptrfield C2:F18C ptr24 stride=4 count=2
+ptrfield C2:F199 ptr24 stride=3 count=2
+ptrfield C2:F1A1 ptr24 stride=4 count=2
+ptrfield C2:F1AE ptr24 stride=3 count=2
+ptrfield C2:F1B6 ptr24 stride=4 count=2
+ptrfield C2:F1C3 ptr24 stride=3 count=2
+ptrfield C2:F1CB ptr24 stride=4 count=2
+ptrfield C2:F1D8 ptr24 stride=3 count=2
+ptrfield C2:F1E0 ptr24 stride=4 count=2
+ptrfield C2:F1ED ptr24 stride=3 count=2
+ptrfield C2:F1F5 ptr24 stride=4 count=2
+ptrfield C2:F202 ptr24 stride=3 count=2
+ptrfield C2:F20A ptr24 stride=4 count=2
+ptrfield C2:F217 ptr24 stride=3 count=2
+ptrfield C2:F21F ptr24 stride=4 count=2
+ptrfield C2:F22C ptr24 stride=3 count=2
+ptrfield C2:F234 ptr24 stride=4 count=2
+ptrfield C2:F241 ptr24 stride=3 count=2
+ptrfield C2:F249 ptr24 stride=4 count=2
+ptrfield C2:F256 ptr24 stride=3 count=2
+ptrfield C2:F25E ptr24 stride=4 count=2
+ptrfield C2:F26B ptr24 stride=3 count=2
+ptrfield C2:F273 ptr24 stride=4 count=2
+ptrfield C2:F280 ptr24 stride=3 count=2
+ptrfield C2:F288 ptr24 stride=4 count=2
+ptrfield C2:F295 ptr24 stride=3 count=2
+ptrfield C2:F29D ptr24 stride=4 count=2
+ptrfield C2:F2A9 ptr24 stride=5 count=2
+ptrfield C2:F2B2 ptr24
+ptrfield C2:F2BB ptr24 stride=3 count=2
+ptrfield C2:F2C3 ptr24 stride=4 count=2
+ptrfield C2:F2D0 ptr24 stride=3 count=2
+ptrfield C2:F2D8 ptr24 stride=4 count=2
+ptrfield C2:F2E5 ptr24 stride=3 count=2
+ptrfield C2:F2ED ptr24 stride=4 count=2
+ptrfield C2:F2FA ptr24 stride=3 count=2
+ptrfield C2:F302 ptr24 stride=4 count=2
+ptrfield C2:F30F ptr24 stride=3 count=2
+ptrfield C2:F317 ptr24 stride=4 count=2
+ptrfield C2:F324 ptr24 stride=5 count=3
+ptrfield C2:F332 ptr24
+ptrfield C2:F33B ptr24 stride=3 count=2
+ptrfield C2:F343 ptr24 stride=4 count=2
+ptrfield C2:F350 ptr24 stride=3 count=2
+ptrfield C2:F358 ptr24 stride=4 count=2
+ptrfield C2:F365 ptr24 stride=3 count=2
+ptrfield C2:F36D ptr24 stride=4 count=2
+ptrfield C2:F37A ptr24 stride=3 count=2
+ptrfield C2:F382 ptr24 stride=4 count=2
+ptrfield C2:F38F ptr24 stride=3 count=2
+ptrfield C2:F397 ptr24 stride=4 count=2
+ptrfield C2:F3A4 ptr24 stride=3 count=2
+ptrfield C2:F3AC ptr24 stride=4 count=2
+ptrfield C2:F3B9 ptr24 stride=3 count=2
+ptrfield C2:F3C1 ptr24 stride=4 count=2
+ptrfield C2:F3CE ptr24 stride=3 count=2
+ptrfield C2:F3D6 ptr24 stride=4 count=2
+ptrfield C2:F3E3 ptr24 stride=3 count=2
+ptrfield C2:F3EB ptr24 stride=4 count=2
+ptrfield C2:F3F7 ptr24 stride=5 count=2
+ptrfield C2:F400 ptr24
+ptrfield C2:F409 ptr24 stride=3 count=2
+ptrfield C2:F411 ptr24 stride=4 count=2
+ptrfield C2:F41E ptr24 stride=3 count=2
+ptrfield C2:F426 ptr24 stride=4 count=2
+ptrfield C2:F433 ptr24 stride=3 count=2
+ptrfield C2:F43B ptr24 stride=4 count=2
+ptrfield C2:F448 ptr24 stride=3 count=2
+ptrfield C2:F450 ptr24 stride=4 count=2
+ptrfield C2:F45D ptr24 stride=3 count=2
+ptrfield C2:F465 ptr24 stride=4 count=2
+ptrfield C2:F472 ptr24 stride=3 count=2
+ptrfield C2:F47A ptr24 stride=4 count=2
+ptrfield C2:F487 ptr24 stride=3 count=2
+ptrfield C2:F48F ptr24 stride=4 count=2
+ptrfield C2:F49C ptr24 stride=3 count=2
+ptrfield C2:F4A4 ptr24 stride=4 count=2
+ptrfield C2:F4B1 ptr24 stride=3 count=2
+ptrfield C2:F4B9 ptr24 stride=4 count=2
+ptrfield C2:F4C6 ptr24 stride=3 count=2
+ptrfield C2:F4CE ptr24 stride=4 count=2
+ptrfield C2:F4DB ptr24 stride=3 count=2
+ptrfield C2:F4E3 ptr24 stride=4 count=2
+ptrfield C2:F4F0 ptr24 stride=3 count=2
+ptrfield C2:F4F8 ptr24 stride=4 count=2
+ptrfield C2:F505 ptr24 stride=3 count=2
+ptrfield C2:F50D ptr24 stride=4 count=2
+ptrfield C2:F519 ptr24 stride=5 count=2
+ptrfield C2:F522 ptr24
+ptrfield C2:F52B ptr24 stride=3 count=2
+ptrfield C2:F533 ptr24 stride=4 count=2
+ptrfield C2:F53F ptr24 stride=5 count=2
+ptrfield C2:F548 ptr24
+ptrfield C2:F551 ptr24 stride=3 count=2
+ptrfield C2:F559 ptr24 stride=4 count=2
+ptrfield C2:F566 ptr24 stride=3 count=2
+ptrfield C2:F56E ptr24 stride=4 count=2
+ptrfield C2:F57B ptr24 stride=3 count=2
+ptrfield C2:F583 ptr24 stride=4 count=2
+ptrfield C2:F590 ptr24 stride=3 count=2
+ptrfield C2:F598 ptr24 stride=4 count=2
+ptrfield C2:F5A5 ptr24 stride=3 count=2
+ptrfield C2:F5AD ptr24 stride=4 count=2
+ptrfield C2:F5BA ptr24 stride=3 count=2
+ptrfield C2:F5C2 ptr24 stride=4 count=2
+ptrfield C2:F5CF ptr24 stride=3 count=2
+ptrfield C2:F5D7 ptr24 stride=4 count=2
+ptrfield C2:F5E4 ptr24 stride=3 count=2
+ptrfield C2:F5EC ptr24 stride=4 count=2
+ptrfield C2:F5F9 ptr24 stride=3 count=2
+ptrfield C2:F601 ptr24 stride=4 count=2
+ptrfield C2:F60E ptr24 stride=3 count=2
+ptrfield C2:F616 ptr24 stride=4 count=2
+ptrfield C2:F623 ptr24 stride=3 count=2
+ptrfield C2:F62B ptr24 stride=4 count=2
+ptrfield C2:F638 ptr24 stride=3 count=2
+ptrfield C2:F640 ptr24 stride=4 count=2
+ptrfield C2:F64D ptr24 stride=3 count=2
+ptrfield C2:F655 ptr24 stride=4 count=2
+ptrfield C2:F662 ptr24 stride=3 count=2
+ptrfield C2:F66A ptr24 stride=4 count=2
+ptrfield C2:F677 ptr24 stride=3 count=2
+ptrfield C2:F67F ptr24 stride=4 count=2
+ptrfield C2:F68C ptr24 stride=3 count=2
+ptrfield C2:F694 ptr24 stride=4 count=2
+ptrfield C2:F6A1 ptr24 stride=3 count=2
+ptrfield C2:F6A9 ptr24 stride=4 count=2
+ptrfield C2:F6B6 ptr24 stride=3 count=2
+ptrfield C2:F6BE ptr24 stride=4 count=2
+ptrfield C2:F6CB ptr24 stride=3 count=2
+ptrfield C2:F6D3 ptr24 stride=4 count=2
+ptrfield C2:F6E0 ptr24 stride=3 count=2
+ptrfield C2:F6E8 ptr24 stride=4 count=2
+ptrfield C2:F6F5 ptr24 stride=3 count=2
+ptrfield C2:F6FD ptr24 stride=4 count=2
+ptrfield C2:F70A ptr24 stride=3 count=2
+ptrfield C2:F712 ptr24 stride=4 count=2
+ptrfield C2:F71F ptr24 stride=3 count=2
+ptrfield C2:F727 ptr24 stride=4 count=2
+ptrfield C2:F734 ptr24 stride=3 count=2
+ptrfield C2:F73C ptr24 stride=4 count=2
+ptrfield C2:F749 ptr24 stride=3 count=2
+ptrfield C2:F751 ptr24 stride=4 count=2
+ptrfield C2:F75E ptr24 stride=3 count=2
+ptrfield C2:F767 ptr24
+ptrfield C2:F770 ptr24 stride=3 count=2
+ptrfield C2:F779 ptr24
+ptrfield C2:F782 ptr24 stride=3 count=2
+ptrfield C2:F78B ptr24
+ptrfield C2:F794 ptr24 stride=3 count=2
+ptrfield C2:F79D ptr24
+ptrfield C2:F7A6 ptr24 stride=3 count=2
+ptrfield C2:F7AF ptr24
+ptrfield C2:F7B8 ptr24 stride=3 count=2
+ptrfield C2:F7C1 ptr24
+ptrfield C2:F7CA ptr24 stride=3 count=2
+ptrfield C2:F7DA ptr24
+ptrfield C2:F7E7 ptr24
+ptrfield C2:F7F4 ptr24
+ptrfield C2:F801 ptr24
+ptrfield C2:F80E ptr24
+ptrfield C2:F81B ptr24
+ptrfield C2:F828 ptr24
+ptrfield C2:F835 ptr24
+ptrfield C2:F842 ptr24
+ptrfield C2:F84D ptr24
+ptrfield C2:F85A ptr24
+ptrfield C2:F867 ptr24
+ptrfield C2:F874 ptr24
+ptrfield C2:F881 ptr24
+ptrfield C2:F88E ptr24 stride=5 count=2
+ptrfield C2:F89E ptr24
+ptrfield C2:F8A9 ptr24
+ptrfield C2:F8B6 ptr24
+ptrfield C2:F8C3 ptr24
+ptrfield C2:F8CE ptr24
+ptrfield C2:F8D9 ptr24
+ptrfield C2:F8E6 ptr24
+ptrfield C2:F8F3 ptr24
+ptrfield C2:F900 ptr24
+ptrfield C2:F90B ptr24
+ptrfield C2:F918 ptr24
+ptrfield C2:F923 ptr24
+ptrfield C2:F92E ptr24
+ptrfield C2:F939 ptr24
+ptrfield C2:F946 ptr24
+ptrfield C2:F953 ptr24
+ptrfield C2:F960 ptr24
+ptrfield C2:F96D ptr24
+ptrfield C3:8002 ptr16 bank=83 stride=2 count=5
+ptrfield C3:800E ptr16 bank=83 stride=6 count=2
+ptrfield C3:8016 ptr16 bank=83 stride=2 count=28
+ptrfield C3:8078 ptr16 bank=83 stride=2 count=9
+ptrfield C3:808C ptr16 bank=83 stride=2 count=4
+ptrfield C3:8098 ptr16 bank=83 stride=2 count=3
+ptrfield C3:80A0 ptr16 bank=83 stride=2 count=8
+ptrfield C3:80C0 ptr16 bank=83 stride=2 count=114
+ptrfield C3:81A6 ptr16 bank=83 stride=2 count=42
+ptrfield C3:8640 ptr16 bank=83 stride=2 count=203
+ptrfield C3:87D8 ptr16 bank=83 stride=2 count=29
+ptrfield C3:8818 ptr16 bank=83 stride=2 count=68
+ptrfield C3:88B5 ptr24
+ptrfield C3:88C0 ptr24
+ptrfield C3:88FF ptr24
+ptrfield C3:893A ptr24
+ptrfield C3:897F ptr24
+ptrfield C3:8989 ptr24
+ptrfield C3:8993 ptr24
+ptrfield C3:899D ptr24
+ptrfield C3:92D2 ptr24
+ptrfield C3:EB8C ptr24 stride=5 count=2
+ptrfield C3:EB9C ptr24
+ptrfield C3:EBA7 ptr24
+ptrfield C3:EBB2 ptr24
+ptrfield C3:EBBF ptr24
+ptrfield C3:EBCC ptr24
+ptrfield C3:EBD9 ptr24
+ptrfield C3:EBE6 ptr24 stride=5 count=2
+ptrfield C3:EBF4 ptr24
+ptrfield C3:EBFF ptr24
+ptrfield C3:EC0C ptr24
+ptrfield C3:EC19 ptr24
+ptrfield C3:EC26 ptr24
+ptrfield C3:EC31 ptr24
+ptrfield C3:EC3E ptr24
+ptrfield C3:EC49 ptr24
+ptrfield C3:EC56 ptr24
+ptrfield C3:EC63 ptr24
+ptrfield C3:EC6E ptr24
+ptrfield C3:EC7B ptr24
+ptrfield C3:EC88 ptr24
+ptrfield C3:EC95 ptr24
+ptrfield C3:ECA2 ptr24
+ptrfield C3:ECAF ptr24
+ptrfield C3:ECBA ptr24
+ptrfield C3:ECC5 ptr24
+ptrfield C3:ECD2 ptr24
+ptrfield C3:ECDF ptr24
+ptrfield C3:ECEA ptr24
+ptrfield C3:ECF7 ptr24
+ptrfield C3:ED02 ptr24
+ptrfield C3:ED0F ptr24
+ptrfield C3:ED1C ptr24
+ptrfield C3:ED27 ptr24 stride=5 count=2
+ptrfield C3:ED37 ptr24
+ptrfield C3:ED44 ptr24 stride=5 count=2
+ptrfield C3:ED52 ptr24
+ptrfield C3:ED5F ptr24
+ptrfield C3:ED6C ptr24
+ptrfield C3:ED79 ptr24
+ptrfield C3:ED86 ptr24
+ptrfield C3:ED93 ptr24
+ptrfield C3:EDA0 ptr24
+ptrfield C3:EDAB ptr24
+ptrfield C3:EDB8 ptr24
+ptrfield C3:EDC5 ptr24
+ptrfield C3:EDD2 ptr24
+ptrfield C3:EDDF ptr24
+ptrfield C3:EDEC ptr24
+ptrfield C3:EDF7 ptr24
+ptrfield C3:EE04 ptr24
+ptrfield C3:EE0F ptr24
+ptrfield C3:EE1C ptr24
+ptrfield C3:EE27 ptr24
+ptrfield C3:EE34 ptr24
+ptrfield C3:EE3F ptr24
+ptrfield C3:EE4A ptr24
+ptrfield C3:EE57 ptr24
+ptrfield C3:EE62 ptr24
+ptrfield C3:EE6F ptr24
+ptrfield C3:EE7A ptr24
+ptrfield C3:EE87 ptr24
+ptrfield C3:EE92 ptr24
+ptrfield C3:EE9F ptr24
+ptrfield C3:EEAC ptr24
+ptrfield C3:EEB9 ptr24
+ptrfield C3:EEC6 ptr24 stride=5 count=2
+ptrfield C3:EED4 ptr24 stride=5 count=2
+ptrfield C3:EEE4 ptr24
+ptrfield C3:EEF1 ptr24
+ptrfield C3:EEFE ptr24
+ptrfield C3:EF09 ptr24
+ptrfield C3:EF16 ptr24
+ptrfield C3:EF21 ptr24
+ptrfield C3:EF2E ptr24
+ptrfield C3:EF39 ptr24
+ptrfield C3:EF44 ptr24 stride=5 count=2
+ptrfield C3:EF52 ptr24
+ptrfield C3:EF5F ptr24
+ptrfield C3:EF6C ptr24
+ptrfield C3:EF77 ptr24
+ptrfield C3:EF82 ptr24
+ptrfield C3:EF8D ptr24
+ptrfield C3:EF9A ptr24
+ptrfield C3:EFA5 ptr24
+ptrfield C3:EFB2 ptr24
+ptrfield C3:EFBD ptr24
+ptrfield C3:EFC8 ptr24
+ptrfield C3:EFD5 ptr24
+ptrfield C3:EFE0 ptr24
+ptrfield C3:EFEB ptr24
+ptrfield C3:EFF8 ptr24
+ptrfield C3:F003 ptr24
+ptrfield C3:F00E ptr24 stride=5 count=2
+ptrfield C3:F01E ptr24
+ptrfield C3:F02B ptr24
+ptrfield C3:F036 ptr24
+ptrfield C3:F043 ptr24
+ptrfield C3:F050 ptr24
+ptrfield C3:F05D ptr24
+ptrfield C3:F06A ptr24
+ptrfield C3:F077 ptr24
+ptrfield C3:F084 ptr24
+ptrfield C3:F08F ptr24
+ptrfield C3:F09C ptr24
+ptrfield C3:F0A7 ptr24
+ptrfield C3:F0B4 ptr24
+ptrfield C3:F0C1 ptr24
+ptrfield C3:F0CC ptr24
+ptrfield C3:F0D9 ptr24
+ptrfield C3:F0E6 ptr24
+ptrfield C3:F0F3 ptr24
+ptrfield C3:F100 ptr24
+ptrfield C3:F10D ptr24
+ptrfield C3:F11A ptr24
+ptrfield C3:F125 ptr24
+ptrfield C3:F132 ptr24
+ptrfield C3:F13F ptr24
+ptrfield C3:F14A ptr24
+ptrfield C3:F157 ptr24
+ptrfield C3:F164 ptr24
+ptrfield C3:F16F ptr24
+ptrfield C3:F17C ptr24
+ptrfield C3:F189 ptr24
+ptrfield C3:F194 ptr24
+ptrfield C3:F1A1 ptr24
+ptrfield C3:F1AC ptr24
+ptrfield C3:F1B7 ptr24
+ptrfield C3:F1C4 ptr24
+ptrfield C3:F1D1 ptr24
+ptrfield C3:F1DC ptr24
+ptrfield C3:F1E9 ptr24
+ptrfield C3:F1F4 ptr24
+ptrfield C3:F201 ptr24
+ptrfield C3:F20E ptr24
+ptrfield C3:F21B ptr24
+ptrfield C3:F226 ptr24
+ptrfield C3:F233 ptr24
+ptrfield C3:F23E ptr24
+ptrfield C3:F24B ptr24
+ptrfield C3:F258 ptr24
+ptrfield C3:F265 ptr24
+ptrfield C3:F272 ptr24
+ptrfield C3:F27F ptr24
+ptrfield C3:F28C ptr24
+ptrfield C3:F297 ptr24
+ptrfield C3:F2A4 ptr24
+ptrfield C3:F2AF ptr24
+ptrfield C3:F2BC ptr24
+ptrfield C3:F2C9 ptr24
+ptrfield C3:F2D6 ptr24
+ptrfield C3:F2E3 ptr24
+ptrfield C3:F2F0 ptr24
+ptrfield C3:F2FB ptr24
+ptrfield C3:F308 ptr24
+ptrfield C3:F313 ptr24
+ptrfield C3:F320 ptr24
+ptrfield C3:F32B ptr24
+ptrfield C3:F336 ptr24
+ptrfield C3:F343 ptr24
+ptrfield C3:F34E ptr24
+ptrfield C3:F359 ptr24
+ptrfield C3:F366 ptr24
+ptrfield C3:F373 ptr24
+ptrfield C3:F380 ptr24
+ptrfield C3:F38B ptr24
+ptrfield C3:F398 ptr24
+ptrfield C3:F3A3 ptr24
+ptrfield C3:F3B0 ptr24
+ptrfield C3:F3BD ptr24
+ptrfield C3:F3C8 ptr24
+ptrfield C3:F3D5 ptr24
+ptrfield C3:F3E2 ptr24
+ptrfield C3:F3ED ptr24
+ptrfield C3:F3F8 ptr24
+ptrfield C3:F405 ptr24
+ptrfield C3:F412 ptr24
+ptrfield C3:F41D ptr24
+ptrfield C3:F428 ptr24
+ptrfield C3:F433 ptr24
+ptrfield C3:F440 ptr24
+ptrfield C3:F44B ptr24
+ptrfield C3:F456 ptr24
+ptrfield C3:F463 ptr24
+ptrfield C3:F46E ptr24
+ptrfield C3:F47B ptr24
+ptrfield C3:F486 ptr24 stride=5 count=2
+ptrfield C3:F496 ptr24
+ptrfield C3:F4A3 ptr24
+ptrfield C3:F4B0 ptr24
+ptrfield C3:F4BD ptr24
+ptrfield C3:F4CA ptr24
+ptrfield C3:F4D7 ptr24
+ptrfield C3:F4E4 ptr24
+ptrfield C3:F4EF ptr24
+ptrfield C3:F4FC ptr24
+ptrfield C3:F507 ptr24
+ptrfield C3:F512 ptr24
+ptrfield C3:F51D ptr24
+ptrfield C3:F52A ptr24
+ptrfield C3:F537 ptr24
+ptrfield C3:F542 ptr24
+ptrfield C3:F54D ptr24
+ptrfield C3:F55A ptr24
+ptrfield C3:F567 ptr24
+ptrfield C3:F574 ptr24
+ptrfield C3:F581 ptr24
+ptrfield C3:F58E ptr24
+ptrfield C3:F599 ptr24
+ptrfield C3:F5A6 ptr24
+ptrfield C3:F5B1 ptr24
+ptrfield C3:F5BE ptr24
+ptrfield C3:F5CB ptr24
+ptrfield C3:F5D8 ptr24
+ptrfield C3:F5E3 ptr24
+ptrfield C3:F5EE ptr24 stride=5 count=2
+ptrfield C3:F5FC ptr24
+ptrfield C3:F609 ptr24
+ptrfield C3:F616 ptr24
+ptrfield C3:F623 ptr24
+ptrfield C3:F630 ptr24
+ptrfield C3:F63D ptr24
+ptrfield C3:F64A ptr24
+ptrfield C3:F657 ptr24
+ptrfield C3:F664 ptr24
+ptrfield C3:F671 ptr24
+ptrfield C3:F67E ptr24
+ptrfield C3:F68B ptr24
+ptrfield C3:F698 ptr24
+ptrfield C3:F6A5 ptr24
+ptrfield C3:F6B2 ptr24
+ptrfield C3:F6BF ptr24
+ptrfield C3:F6CC ptr24
+ptrfield C3:F6D9 ptr24
+ptrfield C3:F6E6 ptr24
+ptrfield C3:F6F3 ptr24
+ptrfield C3:F700 ptr24
+ptrfield C3:F70D ptr24
+ptrfield C3:F71A ptr24
+ptrfield C3:F725 ptr24
+ptrfield C3:F732 ptr24
+ptrfield C3:F73F ptr24
+ptrfield C3:F74C ptr24
+ptrfield C3:F759 ptr24
+ptrfield C3:F766 ptr24
+ptrfield C3:F773 ptr24
+ptrfield C3:F77E ptr24 stride=5 count=2
+ptrfield C3:F78E ptr24 stride=5 count=2
+ptrfield C3:F79E ptr24
+ptrfield C3:F7AB ptr24
+ptrfield C3:F7B8 ptr24
+ptrfield C3:F7C5 ptr24
+ptrfield C3:F7D2 ptr24
+ptrfield C3:F7DD ptr24
+ptrfield C3:F7EA ptr24
+ptrfield C3:F7F7 ptr24
+ptrfield C3:F804 ptr24
+ptrfield C3:F811 ptr24
+ptrfield C3:F81E ptr24
+ptrfield C3:F829 ptr24
+ptrfield C3:F836 ptr24
+ptrfield C3:F843 ptr24
+ptrfield C3:F850 ptr24
+ptrfield C3:F85D ptr24
+ptrfield C3:F868 ptr24
+ptrfield C3:F875 ptr24
+ptrfield C3:F882 ptr24
+ptrfield C3:F88F ptr24
+ptrfield C3:F89C ptr24 stride=5 count=2
+ptrfield C3:F8A5 ptr24
+ptrfield C3:F8AE ptr24 stride=3 count=2
+ptrfield C3:F8B6 ptr24 stride=4 count=2
+ptrfield C3:F8C3 ptr24 stride=3 count=2
+ptrfield C3:F8CB ptr24
+ptrfield C3:F8D6 ptr24 stride=6 count=2
+ptrfield C3:F8E5 ptr24 stride=3 count=2
+ptrfield C3:F8EE ptr24
+ptrfield C3:F8F7 ptr24 stride=3 count=2
+ptrfield C3:F900 ptr24
+ptrfield C3:F909 ptr24 stride=3 count=2
+ptrfield C3:F912 ptr24
+ptrfield C3:F91B ptr24 stride=3 count=2
+ptrfield C3:F924 ptr24 stride=8 count=2
+ptrfield C3:F931 ptr24 stride=4 count=2
+ptrfield C3:F93E ptr24
+ptrfield C4:A90D ptr24
+ptrfield C4:DEB0 ptr16 bank=B3
+ptrfield C5:A526 ptr16 bank=AB
+ptrfield C5:A5D2 ptr16 bank=AD
+ptrfield C5:A5FF ptr16 bank=B1
+ptrfield C5:A6DC ptr16 bank=B1
+ptrfield C5:A776 ptr16 bank=B1
+ptrfield C5:A818 ptr16 bank=E5
+ptrfield C5:A832 ptr16 bank=B3
+ptrfield C5:A84E ptr16 bank=B1 stride=7 count=6
+ptrfield C5:A878 ptr16 bank=B4
+ptrfield C5:A8AA ptr16 bank=B3
+ptrfield C5:A8FE ptr16 bank=E3
+ptrfield C5:A918 ptr16 bank=B2
+ptrfield C5:A934 ptr16 bank=B1 stride=7 count=6
+ptrfield C5:A95E ptr16 bank=B4
+ptrfield C5:A96C ptr16 bank=B4
+ptrfield C5:A97F ptr16 bank=AB
+ptrfield C5:AA22 ptr24
+ptrfield C5:C677 ptr24
+ptrimm C6:8C83 bank=99
+ptrfield C6:959C ptr24 stride=3 count=8
+ptrfield C6:95BA ptr24 stride=3 count=29
+ptrfield C6:9650 ptr24 stride=3 count=9
+ptrfield C6:966E ptr24 stride=3 count=4
+ptrfield C6:9680 ptr24 stride=3 count=3
+ptrfield C6:968C ptr24 stride=3 count=8
+ptrfield C6:96B3 ptr24 stride=3 count=2
+ptrfield C6:96BC ptr24 stride=3 count=114
+ptrfield C6:9815 ptr24 stride=3 count=81
+ptrfield C6:990B ptr24 stride=6 count=2
+ptrfield C6:9914 ptr24 stride=3 count=25
+ptrfield C6:996B ptr24 stride=3 count=23
+ptrfield C6:99B6 ptr24 stride=3 count=46
+ptrfield C6:9A4C ptr24 stride=3 count=17
+ptrfield C6:9A82 ptr24 stride=6 count=2
+ptrfield C6:9A8B ptr24 stride=3 count=101
+ptrfield C6:9BD2 ptr24 stride=3 count=15
+ptrfield C6:9C0E ptr24 stride=3 count=12
+ptrfield C6:9C4A ptr24 stride=3 count=19
+ptrfield C6:9C86 ptr24 stride=3 count=9
+ptrfield C6:9CA4 ptr24 stride=3 count=25
+ptrfield C6:9CFE ptr24 stride=3 count=2
+ptrfield C6:9D0A ptr24 stride=3 count=4
+ptrfield C6:9D1C ptr24 stride=3 count=3
+ptrfield C6:9D3A ptr24 stride=3 count=13
+ptrfield C6:9DD0 ptr24 stride=3 count=12
+ptrfield C6:9DF7 ptr24 stride=3 count=2
+ptrfield C6:9E00 ptr24 stride=3 count=2
+ptrfield C6:9E09 ptr24 stride=3 count=2
+ptrfield C6:9E12 ptr24 stride=3 count=2
+ptrfield C6:9E1B ptr24 stride=3 count=3
+ptrfield C6:9E2A ptr24 stride=3 count=3
+ptrfield C6:9E3C ptr24
+ptrfield C6:9EFC ptr24 stride=3 count=203
+ptrfield C6:A160 ptr24 stride=3 count=29
+ptrfield C6:A1C0 ptr24 stride=3 count=68
+ptrfield C6:A28F ptr24 stride=3 count=14
+ptrfield C6:A2BC ptr24
+ptrfield C6:A2C5 ptr24 stride=3 count=10
+ptrfield C6:A2E6 ptr24 stride=3 count=35
+ptrfield C6:A352 ptr24 stride=3 count=72
+ptrfield C6:A42D ptr24 stride=3 count=72
+ptrfield C6:BBF1 ptr16 bank=E3
+ptrfield C6:BC16 ptr16 bank=E4
+ptrfield C6:BC3A ptr16 bank=DC
+ptrfield C6:BC5E ptr16 bank=E6
+ptrfield C6:BC82 ptr16 bank=E5
+ptrfield C6:BCC4 ptr16 bank=DB
+ptrfield C6:BCF4 ptr16 bank=ED
+ptrfield C6:BD58 ptr16 bank=E0
+ptrfield C6:BDAF ptr16 bank=ED
+ptrfield C6:BE47 ptr16 bank=E3
+ptrfield C6:BEB6 ptr16 bank=ED
+ptrfield C6:BEDA ptr16 bank=E7
+ptrimm C6:C01A bank=E6
+ptrimm C6:C04A bank=ED
+ptrimm C6:C0BA bank=ED
+ptrimm C6:C10D bank=E7
+ptrimm C6:C13E bank=E8
+ptrimm C6:C16F bank=E8
+ptrimm C6:C19F bank=E8
+ptrimm C6:C1CF bank=EA
+ptrimm C6:C29E bank=B4
+ptrimm C6:C388 bank=AB
+ptrimm C6:C3B8 bank=B4
+ptrimm C6:C421 bank=DC
+ptrimm C6:C438 bank=EB
+ptrimm C6:C468 bank=ED
+ptrimm C6:C498 bank=ED
+ptrimm C6:C4B5 bank=ED
+ptrimm C6:C4E5 bank=ED
+ptrimm C6:C515 bank=ED
+ptrimm C6:C554 bank=ED
+ptrimm C6:C59A bank=A0
+ptrfield C6:C5D5 ptr24 stride=6 count=2
+ptrfield C6:C67D ptr16 bank=DD
+ptrfield C6:C694 ptr16 bank=EB
+ptrfield C6:C6C4 ptr16 bank=E7
+ptrfield C6:C6F4 ptr16 bank=EB
+ptrfield C6:C7F1 ptr16 bank=ED
+ptrfield C6:C882 ptr16 bank=EC
+ptrfield C6:C8B2 ptr16 bank=ED
+ptrfield C6:C8CF ptr16 bank=ED
+ptrfield C6:C919 ptr16 bank=ED
+ptrfield C6:C966 ptr16 bank=A0
+ptrfield C6:C97C ptr16 bank=A0
+ptrfield C6:C992 ptr16 bank=A0
+ptrfield C6:C9A8 ptr16 bank=A0
+ptrfield C6:CA05 ptr16 bank=E2
+ptrfield C6:CA35 ptr16 bank=ED
+ptrfield C6:CA52 ptr16 bank=EC
+ptrfield C6:CA82 ptr16 bank=E7
+ptrfield C6:CAB2 ptr16 bank=ED
+ptrfield C6:CACF ptr16 bank=EC
+ptrfield C6:CC04 ptr16 bank=ED
+ptrfield C6:CC34 ptr16 bank=ED
+ptrfield C6:CC51 ptr16 bank=ED
+ptrfield C6:CC88 ptr16 bank=E0
+ptrfield C6:CCB8 ptr16 bank=ED
+ptrfield C6:CD09 ptr24
+ptrfield C6:CDC5 ptr16 bank=E5
+ptrfield C6:CDF5 ptr16 bank=ED
+ptrfield C6:CE12 ptr16 bank=DF
+ptrfield C6:CE49 ptr16 bank=DB
+ptrfield C6:CE60 ptr16 bank=ED
+ptrfield C6:CE7D ptr16 bank=EC
+ptrfield C6:CF95 ptr16 bank=A0
+ptrfield C6:CFEF ptr16 bank=E9
+ptrfield C6:D01F ptr16 bank=ED
+ptrfield C6:D03C ptr16 bank=ED
+ptrfield C6:D06C ptr16 bank=EC
+ptrfield C6:D09C ptr16 bank=ED
+ptrfield C6:D0CC ptr16 bank=ED
+ptrfield C6:D0FC ptr16 bank=ED
+ptrfield C6:D12C ptr16 bank=EC
+ptrfield C6:D15C ptr16 bank=ED
+ptrfield C6:D179 ptr16 bank=ED
+ptrfield C6:D191 ptr16 bank=ED
+ptrfield C6:D310 ptr16 bank=E1
+ptrfield C6:D340 ptr16 bank=ED
+ptrfield C6:D35D ptr16 bank=EB
+ptrfield C6:D394 ptr16 bank=E7
+ptrfield C6:D3C4 ptr16 bank=ED
+ptrfield C6:D3E1 ptr16 bank=ED
+ptrfield C6:D411 ptr16 bank=ED
+ptrfield C6:D59B ptr24
+ptrfield C6:D6ED ptr24
+ptrfield C6:D83B ptr16 bank=A0
+ptrfield C6:D854 ptr16 bank=A0
+ptrfield C6:D8B2 ptr16 bank=DE
+ptrfield C6:D8C9 ptr16 bank=ED
+ptrfield C6:D8E6 ptr16 bank=EB
+ptrfield C6:DA85 ptr16 bank=EB
+ptrfield C6:DAB5 ptr16 bank=ED
+ptrfield C6:DADC ptr16 bank=E7
+ptrfield C6:DB0C ptr16 bank=ED
+ptrfield C6:DBD0 ptr16 bank=E3
+ptrfield C6:DC00 ptr16 bank=ED
+ptrfield C6:DC1D ptr16 bank=ED
+ptrfield C6:DCBC ptr24
+ptrfield C6:DD37 ptr24
+ptrfield C6:DDD0 ptr16 bank=E1
+ptrfield C6:DE00 ptr16 bank=ED
+ptrfield C6:DE1D ptr16 bank=ED
+ptrfield C6:DF07 ptr16 bank=DF
+ptrfield C6:DF1E ptr16 bank=E2
+ptrfield C6:DF4E ptr16 bank=ED
+ptrfield C6:DF6B ptr16 bank=E9
+ptrfield C6:DF9B ptr16 bank=ED
+ptrfield C6:DFCB ptr16 bank=ED
+ptrfield C6:E085 ptr24 stride=6 count=2
+ptrfield C6:E2EE ptr24
+ptrimm C6:E9E7 bank=EF
+ptrimm C6:E9FE bank=F7
+ptrimm C6:EA2E bank=FC
+ptrimm C6:EA4B bank=F9
+ptrimm C6:EA62 bank=FC
+ptrimm C6:EB35 bank=F0
+ptrimm C6:EB4C bank=FA
+ptrimm C6:EB7C bank=FC
+ptrimm C6:EBB0 bank=FC
+ptrimm C6:EC46 bank=F1
+ptrimm C6:EC5D bank=FA
+ptrimm C6:EC8D bank=FC
+ptrimm C6:ECAA bank=F8
+ptrimm C6:ECC1 bank=FD
+ptrimm C6:ED33 bank=F2
+ptrimm C6:ED4A bank=FA
+ptrimm C6:ED7A bank=FC
+ptrimm C6:EDD6 bank=F3
+ptrimm C6:EDED bank=FA
+ptrimm C6:EE1D bank=FC
+ptrimm C6:EE7B bank=FD
+ptrimm C6:EEBC bank=F4
+ptrimm C6:EED3 bank=FA
+ptrimm C6:EF03 bank=FC
+ptrimm C6:EF20 bank=FD
+ptrimm C6:EF37 bank=FD
+ptrimm C6:EFF1 bank=FD
+ptrimm C6:F00E bank=FD
+ptrimm C6:F09C bank=E0
+ptrfield C6:F0EC ptr24
+ptrfield C6:F0F6 ptr24
+ptrimm C6:F178 bank=F5
+ptrimm C6:F190 bank=F4
+ptrimm C6:F1A7 bank=FA
+ptrfield C6:F1D8 ptr16 bank=F8
+ptrfield C6:F1EF ptr16 bank=FD
+ptrfield C6:F22C ptr16 bank=FC
+ptrfield C6:F2E5 ptr16 bank=EE
+ptrfield C6:F354 ptr16 bank=FD
+ptrfield C6:F371 ptr16 bank=AB
+ptrfield C6:F3D6 ptr24
+ptrfield C6:F580 ptr24 stride=6 count=2
+ptrfield C6:F6A0 ptr16 bank=A0
+ptrimm C6:F6B5 bank=A0
+ptrfield C6:F6F0 ptr24
+ptrfield C6:F73B ptr24
+ptrfield C6:F74B ptr24
+ptrfield C6:F7D0 ptr24
+ptrfield C6:F892 ptr16 bank=B4
+ptrfield C6:FAAC ptr24
+ptrfield C6:FC44 ptr16 bank=9C
+ptrimm C7:8037 bank=AD
+ptrimm C7:8108 bank=E0
+ptrfield C7:8667 ptr16 bank=AD
+ptrfield C7:8697 ptr16 bank=E9
+ptrfield C7:86AF ptr16 bank=CE
+ptrfield C7:86FC ptr16 bank=CF
+ptrimm C7:97A4 bank=B3
+ptrimm C7:9826 bank=9C
+ptrimm C7:9849 bank=9C
+ptrimm C7:987F bank=9C
+ptrfield C7:CF2F ptr16 bank=E1
+ptrfield C7:CF5F ptr16 bank=EB
+ptrfield C7:CF96 ptr16 bank=FC
+ptrfield C7:CFC6 ptr16 bank=F9
+ptrfield C7:D026 ptr16 bank=F8
+ptrfield C7:D056 ptr16 bank=F6
+ptrfield C7:D06E ptr16 bank=FA
+ptrfield C7:D0A2 ptr24
+ptrfield C7:D0B6 ptr24
+ptrfield C7:D145 ptr16 bank=FD
+ptrfield C7:D162 ptr16 bank=EE
+ptrfield C7:D1B8 ptr24
+ptrfield C7:D1C4 ptr24
+ptrfield C7:D1D0 ptr24
+ptrfield C7:D1DC ptr24
+ptrfield C7:D1E8 ptr24
+ptrfield C7:D1F4 ptr24
+ptrfield C7:D200 ptr24
+ptrfield C7:D20C ptr24
+ptrfield C7:D218 ptr24
+ptrfield C7:D224 ptr24
+ptrfield C7:D238 ptr24
+ptrfield C7:D244 ptr24
+ptrfield C7:D250 ptr24
+ptrfield C7:D25C ptr24
+ptrfield C7:D268 ptr24
+ptrfield C7:D274 ptr24
+ptrfield C7:D280 ptr24
+ptrfield C7:D28C ptr24
+ptrfield C7:D298 ptr24
+ptrfield C7:D2A4 ptr24
+ptrfield C7:D2B8 ptr24
+ptrfield C7:D2C4 ptr24
+ptrfield C7:D2D0 ptr24
+ptrfield C7:D2DC ptr24
+ptrfield C7:D2E8 ptr24
+ptrfield C7:D2F4 ptr24
+ptrfield C7:D300 ptr24
+ptrfield C7:D30C ptr24
+ptrfield C7:D318 ptr24
+ptrfield C7:D324 ptr24
+ptrfield C7:D3AA ptr16 bank=F4
+ptrfield C7:D3E0 ptr16 bank=FB
+ptrfield C7:D41D ptr16 bank=F8
+ptrfield C7:D464 ptr24
+ptrfield C7:D46E ptr24
+ptrfield C7:D478 ptr24
+ptrfield C7:D482 ptr24
+ptrfield C7:D4C2 ptr24
+ptrfield C7:D4CC ptr24
+ptrfield C7:D4E0 ptr24
+ptrfield C7:D4EA ptr24
+ptrfield C7:D54C ptr16 bank=F6
+ptrfield C7:D57C ptr16 bank=F8
+ptrfield C7:D5AC ptr16 bank=FD
+ptrfield C7:D5D0 ptr16 bank=FB
+ptrfield C7:D600 ptr16 bank=FD
+ptrfield C7:D630 ptr16 bank=FD
+ptrfield C7:D64D ptr16 bank=EF
+ptrfield C7:D79E ptr16 bank=FD
+ptrfield C7:D8CA ptr16 bank=E1
+ptrfield C7:D8FA ptr16 bank=EB
+ptrfield C7:D92A ptr16 bank=FD
+ptrfield C7:D94E ptr16 bank=AB
+ptrfield C7:D97E ptr16 bank=FC
+ptrfield C7:D9DC ptr24
+ptrfield C7:D9E8 ptr24
+ptrfield C7:D9F4 ptr24
+ptrfield C7:DA00 ptr24
+ptrfield C7:DA0C ptr24
+ptrfield C7:DA18 ptr24
+ptrfield C7:DA24 ptr24
+ptrfield C7:DA30 ptr24
+ptrfield C7:DA3C ptr24
+ptrfield C7:DA50 ptr24
+ptrfield C7:DA5C ptr24
+ptrfield C7:DA68 ptr24
+ptrfield C7:DA74 ptr24
+ptrfield C7:DA80 ptr24
+ptrfield C7:DA8C ptr24
+ptrfield C7:DA98 ptr24
+ptrfield C7:DAA4 ptr24
+ptrfield C7:DAB0 ptr24
+ptrfield C7:DB01 ptr24
+ptrfield C7:DEB6 ptr24
+ptrfield C7:E03C ptr24 stride=6 count=2
+ptrfield C7:F360 ptr16 bank=CE
+ptrfield C7:F666 ptr16 bank=CE
+ptrfield C7:F683 ptr16 bank=CE
+ptrfield C7:F6A0 ptr16 bank=CE
+ptrfield C8:D5D6 ptr16 bank=9C
+ptrfield C9:CB45 ptr16 bank=E3
+ptrfield C9:CB5F ptr16 bank=B2
+ptrfield C9:CB66 ptr16 bank=B1 stride=7 count=4
+ptrfield C9:CB89 ptr16 bank=B1
+ptrfield CC:84C8 ptr16 bank=9C
+ptrfield CC:84EA ptr16 bank=9C
+ptrfield CC:8510 ptr16 bank=9C
+ptrfield CC:97A3 ptr16 bank=9C
+ptrfield CD:9407 ptr24 stride=3 count=2
+ptrfield CD:9A65 ptr24 stride=8 count=5
+ptrfield CD:9A89 ptr24 stride=4 count=5
+ptrfield CD:9AA1 ptr24 stride=8 count=5
+ptrfield CD:9AC5 ptr24 stride=4 count=5
+ptrfield CD:9ADD ptr24 stride=8 count=4
+ptrfield CD:9B01 ptr24 stride=4 count=8
+ptrfield CD:9B25 ptr24 stride=4 count=2
+ptrfield CD:9B31 ptr24 stride=4 count=3
+ptrfield CD:9B41 ptr24 stride=4 count=4
+ptrfield CD:9B55 ptr24 stride=8 count=5
+ptrfield CD:9B79 ptr24 stride=4 count=8
+ptrfield CD:9B9D ptr24 stride=4 count=2
+ptrfield CD:9BA9 ptr24 stride=4 count=3
+ptrfield CD:9BB9 ptr24 stride=4 count=4
+ptrfield CD:DFCD ptr24
+ptrfield CD:E3A3 ptr24 stride=6 count=2
+ptrfield CD:E440 ptr24 stride=6 count=2
+ptrfield CD:E905 ptr24
+ptrfield CD:EBF2 ptr16 bank=9C
+ptrfield CD:EC2C ptr24
+ptrfield CD:EEB5 ptr24
+ptrfield CD:F135 ptr24
+ptrfield CD:F3A4 ptr16 bank=9C
+ptrfield CD:F706 ptr24
+ptrfield CD:F95F ptr24
+ptrfield CD:FAA2 ptr24
+ptrfield CD:FC30 ptr24
+ptrfield CD:FCF9 ptr24
+ptrfield CD:FF03 ptr24
+ptrfield CF:816E ptr16 bank=9C
+ptrfield CF:82AF ptr16 bank=CE
+ptrfield CF:D37A ptr16 bank=CF
+ptrfield CF:D3B3 ptr16 bank=CF
+ptrfield CF:D44B ptr16 bank=CF
+ptrfield D0:8587 ptr16 bank=EE
+ptrfield D0:85F6 ptr16 bank=FD
+ptrfield D1:936F ptr16 bank=CE
+ptrfield D1:ADE1 ptr16 bank=CE
+ptrfield D1:C909 ptr16 bank=CE
+ptrfield D7:BDE9 ptr16 bank=E6
+ptrfield D7:BE19 ptr16 bank=ED
+ptrfield D8:9E17 ptr24
+ptrfield D9:95CE ptr16 bank=CE
+ptrfield D9:9B79 ptr16 bank=CE stride=7 count=2
+ptrfield D9:C2B0 ptr16 bank=99 stride=2 count=63
+ptrfield D9:F085 ptr24
+ptrfield D9:F0D5 ptr24
+ptrfield D9:F125 ptr24
+ptrfield D9:F17F ptr24
+ptrfield D9:F1DA ptr24
+ptrfield D9:F23E ptr24
+ptrfield D9:F2E9 ptr24
+ptrfield D9:F38A ptr24
+ptrfield D9:F3E3 ptr24
+ptrfield D9:F431 ptr24
+ptrfield D9:F475 ptr24
+ptrfield D9:F4C3 ptr24
+ptrfield D9:F507 ptr24
+ptrfield D9:F541 ptr24
+ptrfield D9:F63B ptr24
+ptrfield D9:F66B ptr24
+ptrfield D9:F691 ptr24
+ptrfield D9:F76E ptr24
+ptrfield D9:F7D0 ptr24
+ptrfield D9:F868 ptr24
+ptrfield D9:F88E ptr24
+ptrfield D9:F8FA ptr24
+ptrfield D9:F92B ptr24
+ptrfield D9:F971 ptr24
+unit C2:8000-C2:88AC
+unit C3:8000-C3:88AC
+unit C6:959C-C6:A28C
+unit C6:A28C-C6:A505
+unit C0:A24F-C0:A28B
+unit C0:FC72-C0:FCD2
+unit C0:FDA4-C0:FE04
+unit CD:9A61-CD:9BC9
+unit CD:9407-CD:940D
+unit C6:8E5B-C6:8E9B
+unit D9:C2AE-D9:C57A
+unit D9:C57A-D9:CE1A
+unit D0:0000-D0:0AFE
+unit DA:8000-DA:91C5
+unit DB:0000-DB:13C9
+unit EE:0000-EE:0C44
+unit F5:8000-F5:8FFE
+unit DD:8000-DD:FBE0
+unit DE:8000-DE:F6AB

@@ -16,60 +16,113 @@ C7:0000-C7:8000  unsorted  unsorted/bank_c7_lo.s
 C7:8000-C8:0000  unsorted  unsorted/bank_c7_hi.s  run=87
 C8:0000-C8:8000  unsorted  unsorted/bank_c8_lo.s
 C8:8000-C9:0000  unsorted  unsorted/bank_c8_hi.s  run=88
-C9:0000-CA:0000  unsorted  unsorted/bank_c9.s
-CA:0000-CB:0000  unsorted  unsorted/bank_ca.s
-CB:0000-CC:0000  unsorted  unsorted/bank_cb.s
-CC:0000-CD:0000  unsorted  unsorted/bank_cc.s
+C9:0000-C9:8000  data  data/bank_c9_lo.s
+C9:8000-CA:0000  unsorted  unsorted/bank_c9_hi.s  run=89
+CA:0000-CA:8000  data  data/bank_ca_lo.s
+CA:8000-CB:0000  unsorted  unsorted/bank_ca_hi.s  run=8A
+CB:0000-CB:8000  data  data/bank_cb_lo.s
+CB:8000-CC:0000  unsorted  unsorted/bank_cb_hi.s  run=8B
+CC:0000-CC:8000  data  data/bank_cc_lo.s
+CC:8000-CD:0000  unsorted  unsorted/bank_cc_hi.s  run=8C
 CD:0000-CD:8000  unsorted  unsorted/bank_cd_lo.s
 CD:8000-CE:0000  unsorted  unsorted/bank_cd_hi.s  run=8D
-CE:0000-CF:0000  unsorted  unsorted/bank_ce.s
-CF:0000-D0:0000  unsorted  unsorted/bank_cf.s
+CE:0000-CE:8000  data  data/bank_ce_lo.s
+CE:8000-CF:0000  unsorted  unsorted/bank_ce_hi.s  run=8E
+CF:0000-CF:8000  unsorted  unsorted/bank_cf_lo.s
+CF:8000-D0:0000  unsorted  unsorted/bank_cf_hi.s  run=8F
 D0:0000-D0:8000  unsorted  unsorted/bank_d0_lo.s
 D0:8000-D1:0000  unsorted  unsorted/bank_d0_hi.s  run=90
-D1:0000-D2:0000  unsorted  unsorted/bank_d1.s
-D2:0000-D3:0000  unsorted  unsorted/bank_d2.s
-D3:0000-D4:0000  unsorted  unsorted/bank_d3.s
-D4:0000-D5:0000  unsorted  unsorted/bank_d4.s
-D5:0000-D6:0000  unsorted  unsorted/bank_d5.s
-D6:0000-D7:0000  unsorted  unsorted/bank_d6.s
-D7:0000-D8:0000  unsorted  unsorted/bank_d7.s
-D8:0000-D9:0000  unsorted  unsorted/bank_d8.s
-D9:0000-DA:0000  unsorted  unsorted/bank_d9.s
-DA:0000-DB:0000  unsorted  unsorted/bank_da.s
-DB:0000-DC:0000  unsorted  unsorted/bank_db.s
-DC:0000-DD:0000  unsorted  unsorted/bank_dc.s
-DD:0000-DE:0000  unsorted  unsorted/bank_dd.s
-DE:0000-DF:0000  unsorted  unsorted/bank_de.s
-DF:0000-E0:0000  unsorted  unsorted/bank_df.s
-E0:0000-E1:0000  unsorted  unsorted/bank_e0.s
-E1:0000-E2:0000  unsorted  unsorted/bank_e1.s
-E2:0000-E3:0000  unsorted  unsorted/bank_e2.s
-E3:0000-E4:0000  unsorted  unsorted/bank_e3.s
-E4:0000-E5:0000  unsorted  unsorted/bank_e4.s
-E5:0000-E6:0000  unsorted  unsorted/bank_e5.s
-E6:0000-E7:0000  unsorted  unsorted/bank_e6.s
-E7:0000-E8:0000  unsorted  unsorted/bank_e7.s
-E8:0000-E9:0000  unsorted  unsorted/bank_e8.s
-E9:0000-EA:0000  unsorted  unsorted/bank_e9.s
-EA:0000-EB:0000  unsorted  unsorted/bank_ea.s
-EB:0000-EC:0000  unsorted  unsorted/bank_eb.s
-EC:0000-ED:0000  unsorted  unsorted/bank_ec.s
-ED:0000-EE:0000  unsorted  unsorted/bank_ed.s
-EE:0000-EF:0000  unsorted  unsorted/bank_ee.s
-EF:0000-F0:0000  unsorted  unsorted/bank_ef.s
-F0:0000-F1:0000  unsorted  unsorted/bank_f0.s
-F1:0000-F2:0000  unsorted  unsorted/bank_f1.s
-F2:0000-F3:0000  unsorted  unsorted/bank_f2.s
-F3:0000-F4:0000  unsorted  unsorted/bank_f3.s
-F4:0000-F5:0000  unsorted  unsorted/bank_f4.s
-F5:0000-F6:0000  unsorted  unsorted/bank_f5.s
-F6:0000-F7:0000  unsorted  unsorted/bank_f6.s
-F7:0000-F8:0000  unsorted  unsorted/bank_f7.s
-F8:0000-F9:0000  unsorted  unsorted/bank_f8.s
-F9:0000-FA:0000  unsorted  unsorted/bank_f9.s
-FA:0000-FB:0000  unsorted  unsorted/bank_fa.s
-FB:0000-FC:0000  unsorted  unsorted/bank_fb.s
-FC:0000-FD:0000  unsorted  unsorted/bank_fc.s
-FD:0000-FE:0000  unsorted  unsorted/bank_fd.s
-FE:0000-FF:0000  unsorted  unsorted/bank_fe.s
-FF:0000-100:0000  unsorted  unsorted/bank_ff.s
+D1:0000-D1:8000  data  data/bank_d1_lo.s
+D1:8000-D2:0000  unsorted  unsorted/bank_d1_hi.s  run=91
+D2:0000-D2:8000  data  data/bank_d2_lo.s
+D2:8000-D3:0000  unsorted  unsorted/bank_d2_hi.s  run=92
+D3:0000-D3:8000  data  data/bank_d3_lo.s
+D3:8000-D4:0000  unsorted  unsorted/bank_d3_hi.s  run=93
+D4:0000-D4:8000  data  data/bank_d4_lo.s
+D4:8000-D5:0000  unsorted  unsorted/bank_d4_hi.s  run=94
+D5:0000-D5:8000  data  data/bank_d5_lo.s
+D5:8000-D6:0000  unsorted  unsorted/bank_d5_hi.s  run=95
+D6:0000-D6:8000  data  data/bank_d6_lo.s
+D6:8000-D7:0000  unsorted  unsorted/bank_d6_hi.s  run=96
+D7:0000-D7:8000  data  data/bank_d7_lo.s
+D7:8000-D8:0000  unsorted  unsorted/bank_d7_hi.s  run=97
+D8:0000-D8:8000  data  data/bank_d8_lo.s
+D8:8000-D9:0000  unsorted  unsorted/bank_d8_hi.s  run=98
+D9:0000-D9:8000  data  data/bank_d9_lo.s
+D9:8000-DA:0000  unsorted  unsorted/bank_d9_hi.s  run=99
+DA:0000-DA:8000  data  data/bank_da_lo.s
+DA:8000-DB:0000  data  data/bank_da_hi.s  run=9A
+DB:0000-DB:8000  data  data/bank_db_lo.s
+DB:8000-DC:0000  data  data/bank_db_hi.s  run=9B
+DC:0000-DC:8000  data  data/bank_dc_lo.s
+DC:8000-DD:0000  data  data/bank_dc_hi.s  run=9C
+DD:0000-DD:8000  data  data/bank_dd_lo.s
+DD:8000-DE:0000  data  data/bank_dd_hi.s  run=9D
+DE:0000-DE:8000  data  data/bank_de_lo.s
+DE:8000-DF:0000  data  data/bank_de_hi.s  run=9E
+DF:0000-DF:8000  data  data/bank_df_lo.s
+DF:8000-E0:0000  data  data/bank_df_hi.s  run=9F
+E0:0000-E0:8000  data  data/bank_e0_lo.s
+E0:8000-E1:0000  data  data/bank_e0_hi.s  run=A0
+E1:0000-E1:8000  data  data/bank_e1_lo.s
+E1:8000-E2:0000  data  data/bank_e1_hi.s  run=A1
+E2:0000-E2:8000  data  data/bank_e2_lo.s
+E2:8000-E3:0000  data  data/bank_e2_hi.s  run=A2
+E3:0000-E3:8000  data  data/bank_e3_lo.s
+E3:8000-E4:0000  data  data/bank_e3_hi.s  run=A3
+E4:0000-E4:8000  data  data/bank_e4_lo.s
+E4:8000-E5:0000  data  data/bank_e4_hi.s  run=A4
+E5:0000-E5:8000  data  data/bank_e5_lo.s
+E5:8000-E6:0000  data  data/bank_e5_hi.s  run=A5
+E6:0000-E6:8000  data  data/bank_e6_lo.s
+E6:8000-E7:0000  unsorted  unsorted/bank_e6_hi.s  run=A6
+E7:0000-E7:8000  data  data/bank_e7_lo.s
+E7:8000-E8:0000  data  data/bank_e7_hi.s  run=A7
+E8:0000-E8:8000  data  data/bank_e8_lo.s
+E8:8000-E9:0000  data  data/bank_e8_hi.s  run=A8
+E9:0000-E9:8000  data  data/bank_e9_lo.s
+E9:8000-EA:0000  unsorted  unsorted/bank_e9_hi.s  run=A9
+EA:0000-EA:8000  data  data/bank_ea_lo.s
+EA:8000-EB:0000  data  data/bank_ea_hi.s  run=AA
+EB:0000-EB:8000  data  data/bank_eb_lo.s
+EB:8000-EC:0000  unsorted  unsorted/bank_eb_hi.s  run=AB
+EC:0000-EC:8000  data  data/bank_ec_lo.s
+EC:8000-ED:0000  data  data/bank_ec_hi.s  run=AC
+ED:0000-ED:8000  data  data/bank_ed_lo.s
+ED:8000-EE:0000  unsorted  unsorted/bank_ed_hi.s  run=AD
+EE:0000-EE:8000  data  data/bank_ee_lo.s
+EE:8000-EF:0000  data  data/bank_ee_hi.s  run=AE
+EF:0000-EF:8000  data  data/bank_ef_lo.s
+EF:8000-F0:0000  data  data/bank_ef_hi.s  run=AF
+F0:0000-F0:8000  data  data/bank_f0_lo.s
+F0:8000-F1:0000  data  data/bank_f0_hi.s  run=B0
+F1:0000-F1:8000  data  data/bank_f1_lo.s
+F1:8000-F2:0000  data  data/bank_f1_hi.s  run=B1
+F2:0000-F2:8000  data  data/bank_f2_lo.s
+F2:8000-F3:0000  data  data/bank_f2_hi.s  run=B2
+F3:0000-F3:8000  data  data/bank_f3_lo.s
+F3:8000-F4:0000  data  data/bank_f3_hi.s  run=B3
+F4:0000-F4:8000  data  data/bank_f4_lo.s
+F4:8000-F5:0000  unsorted  unsorted/bank_f4_hi.s  run=B4
+F5:0000-F5:8000  data  data/bank_f5_lo.s
+F5:8000-F6:0000  data  data/bank_f5_hi.s  run=B5
+F6:0000-F6:8000  data  data/bank_f6_lo.s
+F6:8000-F7:0000  unsorted  unsorted/bank_f6_hi.s  run=B6
+F7:0000-F7:8000  data  data/bank_f7_lo.s
+F7:8000-F8:0000  unsorted  unsorted/bank_f7_hi.s  run=B7
+F8:0000-F8:8000  data  data/bank_f8_lo.s
+F8:8000-F9:0000  unsorted  unsorted/bank_f8_hi.s  run=B8
+F9:0000-F9:8000  data  data/bank_f9_lo.s
+F9:8000-FA:0000  data  data/bank_f9_hi.s  run=B9
+FA:0000-FA:8000  data  data/bank_fa_lo.s
+FA:8000-FB:0000  unsorted  unsorted/bank_fa_hi.s  run=BA
+FB:0000-FB:8000  data  data/bank_fb_lo.s
+FB:8000-FC:0000  unsorted  unsorted/bank_fb_hi.s  run=BB
+FC:0000-FC:8000  data  data/bank_fc_lo.s
+FC:8000-FD:0000  unsorted  unsorted/bank_fc_hi.s  run=BC
+FD:0000-FD:8000  unsorted  unsorted/bank_fd_lo.s
+FD:8000-FE:0000  data  data/bank_fd_hi.s  run=BD
+FE:0000-FE:8000  unsorted  unsorted/bank_fe_lo.s
+FE:8000-FF:0000  data  data/bank_fe_hi.s  run=BE
+FF:0000-FF:8000  unsorted  unsorted/bank_ff_lo.s
+FF:8000-100:0000  data  data/bank_ff_hi.s  run=BF

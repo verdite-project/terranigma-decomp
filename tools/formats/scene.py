@@ -17,6 +17,7 @@ MAPS = 1104
 SCRIPT_TABLE = 0x06A28C         # 3 bytes for each numbered script
 SCRIPTS = 211
 AREAS = (0x100000, 0x1A8000, 0x1B0000, 0x2E0000, 0x358000)      # where the scripts lie
+SONG_RECORD = 0x1A8000
 
 
 class SceneError(ValueError):
@@ -138,6 +139,17 @@ def areas(rom):
             records.append(Record(o, u16(rom, o), commands, end))
             o = end
         out[start] = (records, o + 2)
+    return out
+
+
+def ranges(rom):
+    """[(start, [Record], end)] of what the codec rewrites: the areas, without the first record of DA:8000.
+    That one belongs to map 0 and only lists the songs; it is a range of the sound codec."""
+    out = []
+    for start, (records, end) in areas(rom).items():
+        if start == SONG_RECORD:
+            records = records[1:]
+        out.append((records[0].at, records, end))
     return out
 
 

@@ -10,6 +10,8 @@ import re
 TILE = re.compile(r"([0-9A-F]{1,3})\.([0-7])(!?)(h?)(v?)$")
 SCREEN = 16                     # blocks across and down one screen of a tilemap
 
+WORLD_WIDTH = {0x1000: 64, 0x8000: 256}         # size of a world map (or its half) -> blocks per row
+
 
 class MapError(ValueError):
     pass
@@ -71,6 +73,10 @@ def to_text(kind, data):
     elif kind == "mode7map":
         out = ["# tile numbers, 128 per line"]
         out += [" ".join("%02X" % v for v in data[i:i + 128]) for i in range(0, len(data), 128)]
+    elif kind == "worldmap":
+        w = WORLD_WIDTH.get(len(data), 256)
+        out = ["# block numbers, %d per line" % w]
+        out += [" ".join("%02X" % v for v in data[i:i + w]) for i in range(0, len(data), w)]
     elif kind == "picture":
         ws = words(data)
         out = ["picture %d %d    # the first two words; then tiles" % tuple(ws[:2])]
@@ -100,7 +106,7 @@ def from_text(kind, text):
         if kind == "blocks" and any(len(r) != 4 for r in rows):
             raise MapError("a block has 4 tiles")
         return pack_words(tile_word(t) for r in rows for t in r)
-    if kind in ("attributes", "mode7map"):
+    if kind in ("attributes", "mode7map", "worldmap"):
         return bytes(int(v, 16) for r in rows for v in r)
     if kind == "picture":
         return pack_words([int(rows[0][1]), int(rows[0][2])] + [tile_word(t) for r in rows[1:] for t in r])

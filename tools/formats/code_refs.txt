@@ -276,12 +276,12 @@ FD:4358  palette   raw=$20 by=C7:D62F
 FD:4378  palette   raw=$20 by=C7:D0B4,C7:D480
 C6:62A6  frames    seen=form
 CB:67CC  tiles4    seen=form
-CD:0000  tilemap   seen=form
-CD:352D  tilemap   by=D9:F124
-CD:37E3  tilemap   by=D9:F17E
-CD:4CB1  tilemap   by=D9:F084
-CD:724E  tilemap   by=D9:F0D4
-CE:15FD  tilemap   by=D9:F1D9
+CD:0000  tilemap   by=D9:F23E
+CD:352D  tilemap   by=D9:F125
+CD:37E3  tilemap   by=D9:F17F
+CD:4CB1  tilemap   by=D9:F085
+CD:724E  tilemap   by=D9:F0D5
+CE:15FD  tilemap   by=D9:F1DA
 CF:1443  paths     seen=form
 D1:7FE2  paths     seen=form
 DA:5C20  paths     seen=form
@@ -301,8 +301,9 @@ E1:C000  tiles4    raw=$4000 by=C0:A25E
 E2:8000  tiles4    raw=$4000 by=C0:A264
 E2:C000  tiles4    raw=$4000 by=C0:A26A
 E3:8000  tiles4    raw=$4000 by=C0:A270
-F1:E571  tiles4    raw=$1000 by=C0:A276,C5:A84B,C5:A5FC      # six palettes of 8 colours lie in it, F1:E9A1-EA51
-E3:C000  tiles4    raw=$4000 by=C0:A27C
+F1:E571  tiles4    raw=$400 by=C0:A276
+F1:E971  palette   raw=$100      # 8 rows of colours, of which code takes single ones:
+E3:C000  tiles4    raw=$1000 by=C0:A27C
 E4:8000  tiles4    raw=$4000 by=C0:A288
 DC:D064  frames    raw=$2D50 by=C0:A255
 E8:B8B5  frames    raw=$1B92 by=C0:A25B
@@ -312,3 +313,19 @@ E7:DCA6  frames    raw=$1D21 by=C0:A26D
 F3:8896  frames    raw=$210 by=C0:A273
 F0:FCA8  frames    raw=$343 by=C0:A279
 EA:8000  frames    raw=$1404 by=C0:A285
+E6:A1E4  frames    raw=$2094 by=C0:A24F
+E9:C2F4  frames    raw=$14BC by=C2:9860,C2:986A,C2:9874,C2:987E,C2:9910,C2:991A,C2:9924,C2:992E,C3:897F,C3:8989,C3:8993,C3:899D
+ED:8000  frames    raw=$14E by=C3:88B5
+F2:87D9  frames    raw=$3E4 seen=form
+D9:0000  worldmap  raw=$8000 by=C3:88C0,C3:893A      # the upper half of a map of 256 x 256 blocks, 16 x 16 screens
+DB:8000  worldmap  raw=$8000 by=-      # its lower half; no pointer names it
+D8:0000  worldmap  raw=$1000 by=C3:88FF,C3:92D2      # 64 x 64 blocks, 4 x 4 screens
+E7:8000  tiles4    raw=$2000 seen=form
+F1:E9A1  palette   raw=$10 by=C5:A84B,C5:A931,C9:CB63
+F1:E9C1  palette   raw=$10 by=C5:A852,C5:A938,C9:CB6A
+F1:E9E1  palette   raw=$10 by=C5:A859,C5:A93F,C5:A954,C9:CB71
+F1:EA01  palette   raw=$10 by=C5:A860,C5:A946,C9:CB78
+F1:EA21  palette   raw=$10 by=C5:A5FC,C5:A6D9,C5:A773,C5:A867
+F1:EA41  palette   raw=$10 by=C5:A86E,C5:A94D,C9:CB86
+DC:8000  palanims  raw=$3607 by=C6:FC43,C7:9826,C7:9849,C7:987F,C8:D5D5,CC:84C7,CC:84E9,CC:850F,CC:97A2,CD:EBF1,CD:F3A3,CF:816D
+E0:8000  palanims  raw=$85E by=C6:C59A,C6:C965,C6:C97B,C6:C991,C6:C9A7,C6:CF94,C6:D83A,C6:D853,C6:F69F,C6:F6B5

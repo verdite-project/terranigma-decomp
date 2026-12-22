@@ -8,6 +8,7 @@ first user, so they do not change when something is edited. docs/formats/README.
 """
 import os
 
+import anims
 import lz
 import scene
 import sprites
@@ -22,8 +23,13 @@ KINDS = {
     "screen": ("maps", "Screen"), "mode7map": ("maps", "Mode7Map"), "picture": ("maps", "Picture"),
     "frames": ("sprites", "Frames"), "paths": ("sprites", "Paths"),
     "input": ("sprites", "Input"),
+    "worldmap": ("maps", "WorldMap"),
+    "palanims": ("anims", "PaletteAnims"), "animtable": ("anims", "TileAnimTable"), "steps": ("anims", "TileSteps"),
 }
-CODECS = ("gfx", "maps", "palettes", "sprites")
+CODECS = ("anims", "gfx", "maps", "palettes", "sprites")
+
+OVERLAY_TABLES = 0x0D9A61       # six tables of 15 entries of 4 bytes, for the full-screen scenes $0918 counts
+OVERLAYS = 15
 
 # What followed the data in the buffer of the original packer, where that was not zeros: these streams were
 # cut out of longer data. Without it the last copy of the stream would come out different (docs/formats/packing.md).
@@ -138,6 +144,13 @@ def collect():
             a.users, a.note = [], "no use is known"
         if "colours" in args and not a.colours:
             a.colours = [(parse_address(x.split("@")[0]), int(x.split("@")[1])) for x in args["colours"].split(",")]
+    for o, kind, raw, user, palettes in overlays(data):
+        a = add(o, kind, user, False, raw)
+        if palettes and not a.colours:
+            a.colours = palettes
+    for o, end in anims.TILE_BANKS.items():
+        for at, size, kind in anims.tile_parts(data, o, end):
+            add(at, kind, "Animation", False, size)
     for i in range(sprites.PALETTES):
         p = sprites.PALETTE_TABLE + 3 * i
         o = off(data[p + 2], u16(data, p))
@@ -147,7 +160,7 @@ def collect():
     for a, after in zip([found[o] for o in places], places[1:]):
         if a.note == "rows":
             a.note = ""
-            if a.o + SET_PALETTE <= after:
+            if a.o + SET_PALETTE <= min(after, (a.o | 0x7FFF) + 1):
                 a.raw = max(a.raw, SET_PALETTE)
     number, loads = {}, {}
     for a in found.values():
@@ -164,7 +177,7 @@ def collect():
             a.base = sprites.PACKED_PATHS
         a.users.sort(key=lambda u: (u.startswith("Script"), loads[u], u))
         user = a.users[0] if a.users else ""                # the one that loads least: the most particular
-        group = user if user.startswith(("Map", "Script")) else {"S": "Actor", "T": "Actor"}.get(user[:1], "Extra")
+        group = user if user.startswith(("Map", "Script")) else {"S": "Actor", "T": "Actor", "O": "Overlay", "A": "Anim"}.get(user[:1], "Extra")
         stem = "%s_%s" % (group, KINDS[a.kind][1])
         number[stem] = number.get(stem, -1) + 1
         a.name = stem + ("%d" % number[stem] if group.startswith(("Map", "Script")) else "%03d" % number[stem])
@@ -174,6 +187,30 @@ def collect():
             raise ValueError("%s %s overlaps %s %s" % (snes(last.o), last.kind, snes(a.o), a.kind))
         last = a
     return found
+
+
+def overlays(data):
+    """[(offset, kind, bytes, user, colours)] of the scenes in the tables at CD:9A61 (read by CD:983A-CD:9A5B):
+    tiles for VRAM $3000, screens for $6000 and $6400, sprite tiles for $4B00, colours 32 on and 240 on."""
+    out = []
+    for i in range(OVERLAYS):
+        rows = []
+        for t in range(6):
+            p = OVERLAY_TABLES + 4 * (t * OVERLAYS + i)
+            rows.append((off(data[p + 2], u16(data, p)), data[p + 3]) if data[p + 2] else None)
+        tiles, screen1, screen2, sprite_tiles, colours1, colours2 = rows
+        user = "Overlay %d" % (i + 1)
+        if tiles:
+            out.append((tiles[0], "tiles4", tiles[1] << 8, user, [(colours1[0], 32)] if colours1 else []))
+        for s in (screen1, screen2):
+            if s:
+                out.append((s[0], "screen", 0x800 * (s[1] & 15), user, []))
+        if sprite_tiles:
+            out.append((sprite_tiles[0], "tiles4", sprite_tiles[1] << 8, user, [(colours2[0], 240)] if colours2 else []))
+        for c in (colours1, colours2):
+            if c:
+                out.append((c[0], "palette", c[1] + 1, user, []))
+    return out
 
 
 def merge_palettes(found):
