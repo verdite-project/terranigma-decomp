@@ -1,0 +1,111 @@
+# Code of the enemy module that nothing starts, and its fillers. Format: docs/database.md of the toolkit.
+# --- whole scripts with a header, in no list of a map and with no other reference
+unit CE:8ACD +6
+seed 8E:8AD2 m16 x16 t2
+unit CE:8F8F +6
+seed 8E:8F94 m16 x16 t2
+unit CE:96C9 +6
+seed 8E:96CE m16 x16 t2
+unit CE:9DEF +6
+seed 8E:9DF4 m16 x16 t2
+unit CE:9DF6 +6
+seed 8E:9DFB m16 x16 t2
+unit CE:9DFD +6
+seed 8E:9E02 m16 x16 t2
+unit CE:9E06 +6
+seed 8E:9E0B m16 x16 t2
+seed 8E:9E1B m16 x16 t2       # onHitScript of the statues
+unit CE:9E31 +6
+seed 8E:9E36 m16 x16 t2
+unit CE:9E38 +6
+seed 8E:9E3D m16 x16 t2
+unit CE:9E3F +6
+seed 8E:9E44 m16 x16 t2
+unit CE:9E48 +6
+seed 8E:9E4D m16 x16 t2
+unit CE:A2ED +6
+seed 8E:A2F2 m16 x16 t2
+unit CE:A2F4 +6
+seed 8E:A2F9 m16 x16 t2
+unit CE:A2FB +6
+seed 8E:A300 m16 x16 t2
+unit CE:A304 +6
+seed 8E:A309 m16 x16 t2
+seed 8E:A319 m16 x16 t2       # onHitScript of the statues
+unit CE:A32F +6
+seed 8E:A334 m16 x16 t2
+unit CE:A336 +6
+seed 8E:A33B m16 x16 t2
+unit CE:A33D +6
+seed 8E:A342 m16 x16 t2
+unit CE:A346 +6
+seed 8E:A34B m16 x16 t2
+unit CE:A79F +6
+seed 8E:A7A4 m16 x16 t2
+unit CE:D294 +6
+seed 8E:D299 m16 x16 t2
+unit CE:D36D +6
+seed 8E:D372 m16 x16 t2
+unit CE:FA70 +6
+seed 8E:FA75 m16 x16 t2
+seed 8E:FA90 m16 x16 t2       # deathScript of CE:FA75
+unit CE:FC74 +6
+seed 8E:FC79 m16 x16 t2
+unit CE:FC8C +6
+seed 8E:FC91 m16 x16 t2
+unit CE:FC9D +6
+seed 8E:FCA2 m16 x16 t2
+unit CE:FCB0 +6
+seed 8E:FCB5 m16 x16 t2
+unit CE:FCC3 +6
+seed 8E:FCC8 m16 x16 t2
+unit CE:FCE0 +6
+seed 8E:FCE5 m16 x16 t2
+# --- pieces behind a jump or an end
+seed 8E:8589 m16 x16 t2 entry
+seed 8E:8731 m16 x16 t2 entry
+seed 8E:873D m16 x16 t2 entry
+seed 8E:8749 m16 x16 t2 entry
+seed 8E:8755 m16 x16 t2 entry
+seed 8E:8B5F m16 x16 t2 entry
+seed 8E:933D m16 x16 t2 entry
+seed 8E:96C6 m16 x16 t2 entry
+seed 8E:9D9D m16 x16 t2 entry
+seed 8E:9A9B m16 x16 t2 entry
+seed 8E:A1A6 m16 x16 t2 entry
+seed 8E:A6B0 m16 x16 t2 entry
+seed 8E:B703 m16 x16 t2 entry
+seed 8E:BDD5 m16 x16 t2 entry
+seed 8E:BDF7 m16 x16 t2 entry
+seed 8E:C000 m16 x16 t2 entry
+seed 8E:C022 m16 x16 t2 entry
+seed 8E:D807 m16 x16 t2 entry
+seed 8E:DD0F m16 x16 t2 entry
+seed 8E:E05A m16 x16 t2 entry
+seed 8F:933D m16 x16 t2 entry
+seed 8F:9D9D m16 x16 t2 entry
+seed 8F:9DA1 m16 x16 t2 entry
+seed 8F:ABDC m16 x16 t2 entry
+seed 8F:B167 m16 x16 t2 entry
+seed 8F:C036 m16 x16 t2 entry
+seed 8F:C1A8 m16 x16 t2 entry
+seed 8F:C1E3 m16 x16 t2 entry
+seed 8F:C21E m16 x16 t2 entry
+seed 8F:C259 m16 x16 t2 entry
+seed 8F:C380 m16 x16 t2 entry
+seed 8F:C3BB m16 x16 t2 entry
+seed 8F:C4E2 m16 x16 t2 entry
+seed 8F:C51D m16 x16 t2 entry
+seed 8F:CAE3 m16 x16 t2 entry
+seed 8F:CB0B m16 x16 t2 entry
+seed 8F:CCC0 m16 x16 t2 entry
+seed 8F:CCF1 m16 x16 t2 entry
+seed 8F:CD11 m16 x16 t2 entry
+seed 8F:CEDD m16 x16 t2 entry
+seed 8F:D0C2 m16 x16 t2 entry
+seed 8F:D895 m16 x16 t2 entry
+seed 8F:DA96 m16 x16 t2 entry
+seed 8F:DAB3 m16 x16 t2 entry
+# --- the ends of both banks: rests of an earlier state of the same scripts, then zeros with single bits set
+filler CE:FE5F-CF:0000
+filler CF:EAE4-D0:0000
