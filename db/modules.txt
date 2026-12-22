@@ -2,7 +2,7 @@
 # A first cut: split and name the files as the subsystems become known.
 C0:0000-C0:8000  unsorted  unsorted/bank_c0_lo.s
 C0:8000-C0:FFB0  system  system/bank_c0_hi.s  run=80
-C0:FFB0-C1:0000  system  system/header.s  run=00  fixed
+C0:FFB0-C1:0000  system  system/header.s  fixed  run=00
 C1:0000-C1:8000  unsorted  unsorted/bank_c1_lo.s
 C1:8000-C2:0000  unsorted  unsorted/bank_c1_hi.s  run=81
 C2:0000-C2:8000  unsorted  unsorted/bank_c2_lo.s
@@ -12,13 +12,18 @@ C3:8000-C4:0000  unsorted  unsorted/bank_c3_hi.s  run=83
 C4:0000-C4:8000  unsorted  unsorted/bank_c4_lo.s
 C4:8000-C5:0000  unsorted  unsorted/bank_c4_hi.s  run=84
 C5:0000-C5:8000  unsorted  unsorted/bank_c5_lo.s
-C5:8000-C6:0000  unsorted  unsorted/bank_c5_hi.s  run=85
+C5:8000-C5:A188  text  text/engine.s  run=85
+C5:A188-C6:0000  unsorted  unsorted/bank_c5_hi.s  run=85
 C6:0000-C6:8000  unsorted  unsorted/bank_c6_lo.s
 C6:8000-C6:AA9C  unsorted  unsorted/bank_c6_hi.s  run=86
 C6:AA9C-C6:B8D6  sound  sound/upload.s  run=86
 C6:B8D6-C7:0000  unsorted  unsorted/bank_c6_end.s  run=86
 C7:0000-C7:8000  unsorted  unsorted/bank_c7_lo.s
-C7:8000-C8:0000  unsorted  unsorted/bank_c7_hi.s  run=87
+C7:8000-C7:CD0E  unsorted  unsorted/bank_c7_hi.s  run=87
+C7:CD0E-C7:CD62  text  text/run.s  run=87
+C7:CD62-C7:EBFD  unsorted  unsorted/bank_c7_hi_cd62.s  run=87
+C7:EBFD-C7:F358  text  text/staff.s  run=87
+C7:F358-C8:0000  unsorted  unsorted/bank_c7_hi_f358.s  run=87
 C8:0000-C8:8000  unsorted  unsorted/bank_c8_lo.s
 C8:8000-C9:0000  unsorted  unsorted/bank_c8_hi.s  run=88
 C9:0000-C9:8000  data  data/bank_c9_lo.s
@@ -29,7 +34,9 @@ CB:0000-CB:8000  data  data/bank_cb_lo.s
 CB:8000-CC:0000  unsorted  unsorted/bank_cb_hi.s  run=8B
 CC:0000-CC:8000  data  data/bank_cc_lo.s
 CC:8000-CD:0000  unsorted  unsorted/bank_cc_hi.s  run=8C
-CD:0000-CD:8000  unsorted  unsorted/bank_cd_lo.s
+CD:0000-CD:7A98  unsorted  unsorted/bank_cd_lo.s
+CD:7A98-CD:7B98  text  text/cursor.s
+CD:7B98-CD:8000  unsorted  unsorted/bank_cd_lo_7b98.s
 CD:8000-CD:950A  unsorted  unsorted/bank_cd_hi.s  run=8D
 CD:950A-CD:95A8  sound  sound/song_change.s  run=8D
 CD:95A8-CE:0000  unsorted  unsorted/bank_cd_end.s  run=8D
@@ -42,7 +49,10 @@ D0:8000-D1:0000  unsorted  unsorted/bank_d0_hi.s  run=90
 D1:0000-D1:8000  data  data/bank_d1_lo.s
 D1:8000-D2:0000  unsorted  unsorted/bank_d1_hi.s  run=91
 D2:0000-D2:8000  data  data/bank_d2_lo.s
-D2:8000-D3:0000  unsorted  unsorted/bank_d2_hi.s  run=92
+D2:8000-D2:BE51  text  text/menus.s  run=92
+D2:BE51-D2:C407  unsorted  unsorted/bank_d2_hi.s  run=92
+D2:C407-D2:E2F3  text  text/words.s  run=92
+D2:E2F3-D3:0000  unsorted  unsorted/bank_d2_hi_e2f3.s  run=92
 D3:0000-D3:8000  data  data/bank_d3_lo.s
 D3:8000-D4:0000  unsorted  unsorted/bank_d3_hi.s  run=93
 D4:0000-D4:8000  data  data/bank_d4_lo.s
@@ -114,7 +124,8 @@ F4:8000-F5:0000  unsorted  unsorted/bank_f4_hi.s  run=B4
 F5:0000-F5:8000  data  data/bank_f5_lo.s
 F5:8000-F6:0000  data  data/bank_f5_hi.s  run=B5
 F6:0000-F6:8000  data  data/bank_f6_lo.s
-F6:8000-F7:0000  unsorted  unsorted/bank_f6_hi.s  run=B6
+F6:8000-F6:C000  text  text/font.s  run=B6
+F6:C000-F7:0000  unsorted  unsorted/bank_f6_hi.s  run=B6
 F7:0000-F7:8000  data  data/bank_f7_lo.s
 F7:8000-F8:0000  unsorted  unsorted/bank_f7_hi.s  run=B7
 F8:0000-F8:8000  data  data/bank_f8_lo.s

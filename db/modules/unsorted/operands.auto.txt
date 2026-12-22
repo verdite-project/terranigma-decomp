@@ -4,17 +4,6 @@ C4:D55C .loword(data_C4D5B1)  # mvn source of C4:D566
 C4:D566 data_C4D5B1,$7F0000  # mvn bank of C4:D566
 C4:D629 .loword(Extra_FramesEA8000)  # xptr adc base, then the index of C4:D62D
 C4:D631 .loword(Extra_FramesEA8000)  # xptr adc base, then the index of C4:D635
-C5:80FA .loword(data_C58160)  # ptrimm, seeds.txt:387
-C5:810A .loword(data_C58176)  # ptrimm, seeds.txt:388
-C5:850A .loword(data_D2BC4B)  # xptr Y holds the address, used as the index of C5:8518
-C5:8515 .loword(data_D2BE4F)  # xptr Y holds the address, used as the index of C5:8518
-C5:872F .loword(data_F68000)  # ptrimm, seeds.txt:389
-C5:8DB9 .loword(data_F2E26C)  # ptrimm, trace.txt:680
-C5:8DC7 .loword(data_F2E26C)  # ptrimm, trace.txt:681
-C5:8E56 .loword(data_F2E26C)  # ptrimm, trace.txt:682
-C5:8EAB .loword(data_F2E26C)  # ptrimm, trace.txt:683
-C5:93B2 .loword(data_F68000)  # ptrimm, seeds.txt:390
-C5:9EF3 .loword(data_CD7A98)  # ptrimm, seeds.txt:391
 C5:D2BF .loword(Extra_PaletteF3DDB2)  # ptrimm, seeds.txt:392
 C5:E849 .loword(data_C5E996)  # mvn source of C5:E852
 C5:E852 data_C5E996,$7F0000  # mvn bank of C5:E852
@@ -92,10 +81,10 @@ C6:F190 .loword(Extra_Tiles8bppF44BD6)  # ptrimm, trace.txt:887
 C6:F1A7 .loword(Extra_ScreenFA1E9C)  # ptrimm, trace.txt:888
 C6:F6B5 .loword(Extra_PaletteAnimsE08000)  # ptrimm, trace.txt:898
 C7:8037 .loword(Extra_TilesED9543)  # ptrimm, seeds.txt:401
-C7:8067 .loword(data_F68000)  # ptrimm, seeds.txt:402
-C7:80AB .loword(data_D2E1BE)  # ptrimm, seeds.txt:403
+C7:8067 .loword(Font)  # ptrimm, seeds.txt:402
+C7:80AB .loword(SaveMenuTexts)  # ptrimm, seeds.txt:403
 C7:8108 .loword(Extra_ScreenE06DBF)  # ptrimm, seeds.txt:404
-C7:8239 .loword(data_D2E241)  # ptrimm, seeds.txt:405
+C7:8239 .loword(SaveMenuTexts+131)  # ptrimm, seeds.txt:405
 C7:8FB5 .loword(data_C78FD0)  # ptrimm, seeds.txt:406
 C7:8FC6 .loword(data_C78FD7)  # ptrimm, seeds.txt:407
 C7:96CD .loword(Extra_FramesF287D9)  # ptrimm, trace.txt:912
@@ -107,7 +96,7 @@ C7:9826 .loword(Extra_PaletteAnimsDC8000)  # ptrimm, seeds.txt:409
 C7:9849 .loword(Extra_PaletteAnimsDC8000)  # ptrimm, seeds.txt:410
 C7:987F .loword(Extra_PaletteAnimsDC8000)  # ptrimm, trace.txt:919
 C7:C863 .loword(data_D9D859)  # ptrimm, trace.txt:920
-C7:CB5E .loword(data_D2E268)  # ptrimm, seeds.txt:411
+C7:CB5E .loword(SaveMenuTexts+170)  # ptrimm, seeds.txt:411
 CD:87B2 .loword(data_C18000)  # ptrimm, seeds.txt:412
 CD:8B50 .loword(Main_FrameNormal)  # ptrimm, seeds.txt:259
 CD:8FF4 .loword(data_D9D4EB)  # ptrimm, trace.txt:1020

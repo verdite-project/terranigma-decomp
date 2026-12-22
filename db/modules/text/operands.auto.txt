@@ -1,0 +1,21 @@
+# Operand expressions derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
+# A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
+C5:80FA .loword(WindowColors1)  # ptrimm, seeds.txt:387
+C5:810A .loword(WindowColors1b)  # ptrimm, seeds.txt:388
+C5:811E .loword(WindowColors2)  # ptrimm, trace.txt:10
+C5:812E .loword(WindowColors2b)  # ptrimm, trace.txt:11
+C5:813F .loword(WindowColors3)  # ptrimm, trace.txt:12
+C5:814F .loword(WindowColors3b)  # ptrimm, trace.txt:13
+C5:850A .loword(PlaceRecords)  # xptr Y holds the address, used as the index of C5:8518
+C5:8515 .loword(PlaceRecordsMap3)  # xptr Y holds the address, used as the index of C5:8518
+C5:85B0 .loword(TextCodeLengths)  # ptr24 low word to C5:85B0, used by [$006A]
+C5:85B5 ^TextCodeLengths  # ptr24 bank byte of the pointer at C5:85B0
+C5:86DD .loword(Font)  # ptr24 table base added to an offset, stored to [$00D3] (bank $B6)
+C5:872F .loword(Font)  # ptrimm, seeds.txt:389
+C5:8A58 .loword(TextCursor)  # ptr24 table base added to an offset, stored to [$00D3] (bank $CD)
+C5:8DB9 .loword(data_F2E26C)  # ptrimm, trace.txt:680
+C5:8DC7 .loword(data_F2E26C)  # ptrimm, trace.txt:681
+C5:8E56 .loword(data_F2E26C)  # ptrimm, trace.txt:682
+C5:8EAB .loword(data_F2E26C)  # ptrimm, trace.txt:683
+C5:93B2 .loword(Font)  # ptrimm, seeds.txt:390
+C5:9EF3 .loword(TextCursor)  # ptrimm, seeds.txt:391

@@ -19,13 +19,16 @@ OWN = tuple(sorted(d for d in os.listdir(HERE) if os.path.isfile(os.path.join(HE
 
 
 def hooks(codec):
+    """The hooks.py of a codec as a module, or None."""
     path = os.path.join(HERE, codec, "hooks.py")
     if not os.path.isfile(path):
         return None
-    spec = importlib.util.spec_from_file_location("hooks_" + codec, path)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
+    name = "hooks_" + codec
+    if name not in sys.modules:
+        spec = importlib.util.spec_from_file_location(name, path)
+        sys.modules[name] = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(sys.modules[name])
+    return sys.modules[name]
 
 
 class GameCodecs(registry.Codecs):
@@ -50,13 +53,14 @@ class GameCodecs(registry.Codecs):
                 out += [(0xC00000 | o, 0xC00000 | t, "palette animation: steps and colours")
                         for o, t in anims.palette_pointers(rom, a.o, a.end)]
         for codec in OWN:
-            mod = hooks(codec)
-            if mod is not None:
-                out += mod.pointer_fields(rom)
+            if hasattr(hooks(codec), "pointer_fields"):
+                out += hooks(codec).pointer_fields(rom)
         return out
 
     def text_labels(self, codec, rom, tree=None):
-        """Where the maps and the numbered scripts start in the load scripts: they move when one is edited."""
+        """A codec with a hooks.py answers itself. Load scripts: where the maps and the numbered scripts start in the load scripts: they move when one is edited."""
+        if hasattr(hooks(codec), "text_labels"):
+            return hooks(codec).text_labels(rom, tree)
         if codec != "scenes":
             return {}
         import cli
@@ -74,3 +78,7 @@ CODECS = GameCodecs()
 import editscenes                                   # noqa: E402
 
 editscenes.install()
+
+for _codec in OWN:
+    if hasattr(hooks(_codec), "install"):
+        hooks(_codec).install()

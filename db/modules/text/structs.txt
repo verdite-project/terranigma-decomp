@@ -1,0 +1,30 @@
+# Records of the text module. Format: docs/database.md of the toolkit.
+
+# PlaceName: an area of a town or of the world map with the name that the banner shows. The list ends with text = 0.
+# An area with `inside` goes on there: its record is a smaller area, whose name wins when the player is in it too.
+struct PlaceName size=$0E
+  $00 2 text           # address in bank $92 of the sprite text, 0 = end of the list
+  $02 2 left           # area in pixels of the world map: left <= x < right, top <= y < bottom
+  $04 2 top
+  $06 2 right
+  $08 2 bottom
+  $0A 2 flag           # script flag that must be set, 0 = always
+  $0C 2 inside         # address of the records inside this one, 0 = none
+end
+
+# TextMotion: way of one glyph sprite of stream 2 while an effect runs; one record for each entry of overlaySprites.
+# A list is made of pairs (frames, speed in pixels a frame), and ends with a negative word and the offset to repeat from.
+struct TextMotion size=$0C
+  $00 2 xTimer         # frames until the next entry of the x list
+  $02 2 xSpeed
+  $04 2 xList          # address of the next entry in bank $B2, 0 = stands still
+  $06 2 yTimer
+  $08 2 ySpeed
+  $0A 2 yList
+end
+
+# TextReturn: where a text goes on after TEXT_END of a called text.
+struct TextReturn size=3
+  $00 2 address
+  $02 1 bank
+end
