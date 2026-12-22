@@ -1,11 +1,11 @@
 # The copy of the toolkit in tools/snesdis/ (`python tools/kit.py verify`). Do not edit either.
-commit 6ebb3496dae9e5819bec6e4af2027da272e6b969
-tree 47c445f3693ea01c948a8cb0601b98e3d4812939
+commit 0b4cdc17d6fd84646de44a65299f2d1c43feffb6
+tree 65123d6e08e46bb98d107b27b66b7d2a69d65b6e
 file ace0a2f1deb77c55c79d65692cbf0abe79bd1405 __init__.py
 file af6380379faf1341dd959f638b72d42745b6e7ff __main__.py
 file da39a3ee5e6b4b0d3255bfef95601890afd80709 build/__init__.py
 file d715eb9cf43709e06771ccf3f42cf3c95b40a6c5 build/assettree.py
-file 32c88292ac334afd0c31ac6b77b2cb6dd125a8e8 build/build.py
+file e36c9d4cc5c22f43593ea267734398a94454f351 build/build.py
 file 52a3b4baf7bea29f39685608da13d5eae6ed8313 build/modbuild.py
 file 015b0a5c38c072710006c5f2824c4e905a74b4f9 build/overlays.py
 file 132ffacd9ea9dd406ecb91638320c078a5030643 build/shiftcheck.py
@@ -63,16 +63,16 @@ file d93e870ac9c12af373d97100df395a147b5ce9be kit/vendor.py
 file badb5cecce52567c9c06a8392dfb31269a25d1fe lint.py
 file f62eb4eb785ca03b05a010c931ec28df45c44ba6 mapping.py
 file da39a3ee5e6b4b0d3255bfef95601890afd80709 model/__init__.py
-file d9c123e884fb122906c61383168eab7a8b6af21d model/analysis.py
+file c7f7025d7b847c3bf7cdb61c6a6284a3bd2b954a model/analysis.py
 file 4f20b9848a4a159794d60109713ecf392dbe6551 model/frames.py
 file 36be92cdf50ae57e8858aec02a4496693d5d30f1 model/packed.py
 file e0db21e0aea91b80213098fe944c62cb941a0bda model/ptrs.py
 file f15f73638452c33bfa82f01dab69a6d2bfff9bf9 model/regs.py
-file 8d7042b6f789ff0eccb595bdc261824801aa5533 model/reloc.py
+file 3c1784ff75211a95c41ee8a9f00ed16582fcc14a model/reloc.py
 file 57faeb9304663c737c60a10c33a9c8a4d3c50c78 profile.py
 file df20ee26edeb84bba0718ca24d2b0e0752887df2 show.py
 file da39a3ee5e6b4b0d3255bfef95601890afd80709 source/__init__.py
-file cb4402c6752eb88a4e4e57ffd0dddceee27fb7ca source/gen.py
+file 6ac791cfac8cbbe216919a261d928e332cf54f5f source/gen.py
 file aeaa373514f6ae37f34ba02e6bd2f1102138bebb source/layoutdoc.py
 file bace1b73d7e26729a1552daa65b3ee5a562317d8 source/relayout.py
 file 0156d277c3ed09fda6b31599c31dfc575fdf0df7 source/relayout_text.py
@@ -97,6 +97,7 @@ file 23f902999cca038702c6f906b87dc48fee36e3fc tests/test_modbuild.py
 file aed41f022132d301909938f7acf82c2acdcaa50c tests/test_names.py
 file 222e17ecead7d5c62fb856dbb1f5f0fa718fce41 tests/test_open.py
 file 726e06f1879dbaa63ddac5ce5ce5da2a00a4e009 tests/test_packed.py
+file fe0b4ec3d1c6d5a64aa40675517b07eaedad2fcb tests/test_pointers.py
 file ce631c86340552e93c80f2bd726e04ec36f1af88 tests/test_selftests.py
 file a58c851e793491342e1bebeb49b4a275dfba3d1e tests/test_spc700.py
 file 5164c9716ce13931c94a4c74d624c4c075c2289c tests/test_top_bank.py
