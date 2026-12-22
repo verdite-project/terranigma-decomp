@@ -343,7 +343,7 @@ label 0595 Song_Run
 label 05A0 Order_Next
 cmt 05A0 Reads the order list up to the next pattern and starts its eight tracks.
 local 05B0 repeat
-eol 05B0 0 before: count starts; $80 and more never gets there
+eol 05B0 0 before: the count starts; from $81 on it starts again each time
 local 05B9 target
 label 05C3 Order_Pattern
 imm 05C7 15

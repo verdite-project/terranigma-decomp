@@ -5,7 +5,8 @@
 Prints one line for each command written to port 0 (frame, address of the instruction, command,
 parameter), one for each effect number written to ports 2 and 3, and one for each upload: which
 blocks went to which address of sound memory and, when the bytes are those of a song or effect set of
-the ROM, which one. The bytes of an upload are not printed.
+the ROM, which one. The bytes of an upload are not printed. `driver:` lines come from the driver's own
+variables: the pattern of the order list it has come to, and the end of a song.
 
 At the end sound memory is compared with everything the uploads put there, and the current song is named:
 bytes that differ are ones the driver itself has changed.
@@ -23,6 +24,8 @@ import driver                    # noqa: E402
 import layout as L               # noqa: E402
 import pack                      # noqa: E402
 import samples as smp            # noqa: E402
+
+SONG_STATE, PATTERN_COUNT = 0x06, 0x22       # variables of the driver (driver.map)
 
 LUA = """
 local out = assert(io.open("%s", "w"))
@@ -51,12 +54,16 @@ def record(rom, inputs, frames, log, home):
     def on_frame(m_, f):
         mask, _events = src.next(None)
         m_.set_input(inp.mask_to_names(mask or 0))
+        state = m_.read_range(SONG_STATE, 1, mesen.MEM_SPC)[0], m_.read_range(PATTERN_COUNT, 1, mesen.MEM_SPC)[0]
+        if not seen or seen[-1][1] != state:
+            seen.append((f, state))
         return False
+    seen = []
     m.set_input(inp.mask_to_names(src.next(None)[0] or 0))
     m.run(on_frame, n, timeout=1200)
     spc = m.read_range(0, 0x10000, mesen.MEM_SPC)
     m.close()
-    return spc
+    return spc, seen
 
 
 COMMANDS = {0xF0: "stop", 0xF1: "fade out", 0xF2: "mute all", 0xF3: "mute", 0xF4: "play", 0xF5: "volume",
@@ -79,11 +86,34 @@ def known_blocks(rom):
     return out, {b: n for n, b in enumerate(smp.split_stream(stream, L.SAMPLE_COUNT)[0])}
 
 
-def events(path):
-    """The log -> [(frame, address, what, ...)]."""
-    ports, block, dest, counted = [0] * 4, None, 0, False
+def original_address(rom):
+    """Function: address of an instruction in this ROM -> its address in the original (shift-map.tsv of a moved ROM)."""
+    path = os.path.join(os.path.dirname(os.path.abspath(rom)), "shift-map.tsv")
+    if not os.path.isfile(path):
+        return lambda pc: pc
+    pieces = []
+    with open(path, encoding="utf-8") as f:
+        for line in f:
+            if not line.startswith("#"):
+                a, b, new = line.split()[:3]
+                a, b = int(a.replace(":", ""), 16), int(b.replace(":", ""), 16)
+                pieces.append((int(new, 16) & 0x3FFFFF, b - a, a & 0x3FFFFF))
+
+    def back(pc):
+        v = int(pc, 16)
+        for new, n, old in pieces:
+            if new <= v & 0x3FFFFF < new + n:
+                return "%06X" % (v & 0xC00000 | (v & 0x3FFFFF) - new + old)
+        return pc
+    return back
+
+
+def events(path, back):
+    """The log -> [(frame, address in the original, what, ...)]."""
+    ports, block, dest, counted, known = [0] * 4, None, 0, False, {}
     for line in open(path, encoding="utf-8"):
         frame, pc, port, value = line.split()
+        pc = known.get(pc) or known.setdefault(pc, back(pc))
         frame, port, value = int(frame), int(port), int(value, 16)
         ports[port] = value
         if port == 2 and block is not None:           # the next block is announced
@@ -120,12 +150,15 @@ def main():
         ap.error("give an input script or --frames")
     os.makedirs(a.out, exist_ok=True)
     log = os.path.join(a.out, "ports.txt")
-    spc = record(a.rom, a.inputs, a.frames, log, os.path.join(a.out, "home"))
+    spc, seen = record(a.rom, a.inputs, a.frames, log, os.path.join(a.out, "home"))
     with open(a.names, "rb") as f:
         names, numbers = known_blocks(f.read())
     memory, current, samples = {}, "none", []
-    for frame, pc, what, x, y in events(log):
-        if what == "command":
+    played = [(f, "", "driver", *state) for f, state in seen]
+    for frame, pc, what, x, y in sorted(list(events(log, original_address(a.rom))) + played, key=lambda e: e[0]):
+        if what == "driver":
+            print("%6d  driver: %s" % (frame, "pattern %d" % y if x and y else "song starts" if x else "no song"))
+        elif what == "command":
             print("%6d  %s  command $%02X %-9s parameter $%02X" % (frame, pc, x, COMMANDS.get(x, "?"), y))
         elif what == "effect":
             print("%6d  %s  effect %d on channel $%02X" % (frame, pc, y, 0x10 + 2 * (x - 2)))

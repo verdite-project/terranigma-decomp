@@ -6,3 +6,6 @@ CD:957B $800000 | ($3FFFFF & (Sound_SongTable-4))
 CD:9586 $800000 | ($3FFFFF & (Sound_SongTable-2))
 C6:AAE6 ^Sound_Samples & $BF
 C6:AAA1 ^Sound_Driver & $BF
+# The number here is 0. A mod build writes Sound_Spare into the song table, but the generator exports a label only when
+# the unmodified source names it in another file; the low byte of its address is 0 and keeps that value (trace.txt).
+C6:AB3C <Sound_Spare

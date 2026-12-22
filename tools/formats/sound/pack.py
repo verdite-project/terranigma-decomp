@@ -189,6 +189,11 @@ class Pack:
                            adsr_bytes(kv["adsr"], self.fail), self._num(kv["gain"], 255),
                            self._num(kv["tuning"], 0xFFFF)))
 
+    def echo_delays(self):
+        """The first parameter of every echo_setup."""
+        rows = [raw.split(";")[0].split() for _n, raw in self.body]
+        return [self._num(t[1], 15) for t in rows if len(t) > 1 and t[0] == "echo_setup"]
+
     def build(self, sizes):
         """-> the bytes of the pack. sizes: length of every sample in the tree."""
         first, base = places(self.shared, self.effects)
@@ -203,8 +208,10 @@ class Pack:
             inst += bytes([first + i]) + adsr + bytes([gain, tuning >> 8, tuning & 0xFF])
             directory += le16(at) + le16(at + 9 * loop)
             at += sizes[n]
-        if at > 0xFF00:
-            self.fail("sequence and samples end at $%05X: they must end below $FF00, and the echo buffer lies there too" % at)
+        delay = max([self.table_byte or 0] + self.echo_delays())
+        if at > L.ARAM_ECHO_END - L.ECHO_STEP * delay:
+            self.fail("sequence and samples end at $%05X, and the echo buffer (delay %d) starts at $%04X" % (
+                at, delay, L.ARAM_ECHO_END - L.ECHO_STEP * delay))
         if first + len(self.slots) > 40:
             self.fail("more than 40 instrument slots")
         blocks = [(L.ARAM_INSTRUMENTS + 6 * first, bytes(inst)),

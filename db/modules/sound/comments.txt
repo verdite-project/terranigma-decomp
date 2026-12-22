@@ -25,3 +25,4 @@ CD:953B eol host command $FF: the loader waits
 CD:9553 eol host command $F4: start
 CD:956E head Called in each frame: if songRequest is positive, sends that song and sets songRequest to $FFFF.
 CD:956E head In: 8-bit A, 16-bit X. Clobbers A, X, Y.
+C6:AB3C eol 0: counter of the first byte (why the label: db/modules/sound/operands.txt)
