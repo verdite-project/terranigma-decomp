@@ -3,12 +3,19 @@
 C5:A1E6 .loword(sub_C487C1)  # ptrimm, trace.txt:1942
 C5:A3D6 .loword(sub_C5D28D)  # ptrimm, trace.txt:1943
 C5:A525 .loword(Extra_TilesEBF02F)  # ptrimm, trace.txt:684
+C5:A52A ^Extra_TilesEBF02F  # ptr24 bank byte of the pointer at C5:A525
 C5:A5AF .loword(Map004_Tiles0)  # ptrimm, seeds.txt:448
+C5:A5B4 ^Map004_Tiles0  # ptr24 bank byte of the pointer at C5:A5AF
 C5:A5D1 .loword(Extra_TilesED9543)  # ptrimm, trace.txt:685
+C5:A5D6 ^Extra_TilesED9543  # ptr24 bank byte of the pointer at C5:A5D1
 C5:A817 .loword(Extra_TilesE52DC4)  # ptrimm, trace.txt:689
+C5:A81C ^Extra_TilesE52DC4  # ptr24 bank byte of the pointer at C5:A817
 C5:A8A9 .loword(Extra_TilesF3D8A3)  # ptrimm, trace.txt:693
+C5:A8AE ^Extra_TilesF3D8A3  # ptr24 bank byte of the pointer at C5:A8A9
 C5:A8FD .loword(Extra_TilesE35DD5)  # ptrimm, trace.txt:694
+C5:A902 ^Extra_TilesE35DD5  # ptr24 bank byte of the pointer at C5:A8FD
 C5:A97E .loword(Extra_TilesEBF02F)  # ptrimm, trace.txt:699
+C5:A983 ^Extra_TilesEBF02F  # ptr24 bank byte of the pointer at C5:A97E
 C5:B847 .loword(Cursor_RestScript)  # ptrimm, trace.txt:1944
 C5:BB9E .loword(Cursor_RestScript)  # ptrimm, trace.txt:1945
 C5:BBF7 .loword(Cursor_GoHomeScript)  # ptrimm, trace.txt:1946
@@ -38,5 +45,3 @@ C5:D04D .loword(Extra_FramesEA8000)  # xptr adc base, then the index of C5:D051
 C5:D055 .loword(Extra_FramesEA8000)  # xptr adc base, then the index of C5:D059
 C5:D05D .loword(Extra_FramesEA8000)  # ptrimm, seeds.txt:411
 C5:D073 .loword(Extra_TilesE48000)  # ptr24 table base added to an offset, stored to [$4302] (bank $A4)
-C5:D193 .loword(data_D2BE51)  # ptrimm, seeds.txt:404
-CD:A0DA .loword(data_D9F046)  # ptrimm, trace.txt:1037

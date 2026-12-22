@@ -183,7 +183,7 @@ D0:FBAA .loword(sub_C48D00)  # ptrimm, trace.txt:2169
 D1:875E .loword(sub_D18773)  # ptrimm, trace.txt:2170
 D1:8798 .loword(sub_D187AD)  # ptrimm, trace.txt:2171
 D1:87D2 .loword(sub_D187E7)  # ptrimm, trace.txt:2172
-D2:E352 .loword(data_D9CE26)  # ptrimm, seeds.txt:406
+D2:E352 .loword(Shop_Records)  # ptrimm, seeds.txt:406
 D2:E40D .loword(sub_C4C3B7)  # ptrimm, trace.txt:2173
 D2:E53F .loword(sub_D2E874)  # ptrimm, trace.txt:2174
 D2:E54B .loword(sub_C4BFDF)  # ptrimm, trace.txt:2175
