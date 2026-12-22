@@ -199,14 +199,14 @@ CD:979F head Start of a spell with its own screen: saves paletteBuffer (Palette_
 CD:979F head $08-$7F and the sprite colours $91 and $98-$9F black, the backdrop too. In: 16-bit index, D = 0,
 CD:979F head DB = $81; any width of A. Keeps X, P; clobbers A.
 CD:983A head Loads the background tiles of the spell activeSpell (Spell_BgTiles) to VRAM $3000, $200 bytes a
-CD:983A head call; spellLoadStep counts the calls. Does nothing when the spell has none or all are sent, so a
-CD:983A head script waits until spellLoadStep stands still. In: 16-bit A and index, D = 0, DB = $81. Keeps X;
-CD:983A head clobbers A, Y, $00, $02.
+CD:983A head call; spellLoadStep counts the calls. Does nothing when the spell has none or all are sent; the
+CD:983A head scripts set spellLoadStep to 0 and call it eight times. In: 16-bit A and index, D = 0, DB = $81.
+CD:983A head Keeps X; clobbers A, Y, $00, $02.
 CD:9897 head The same for the sprite tiles (Spell_SpriteTiles) to VRAM $4B00.
 CD:98F4 head Loads the first $800 bytes of the two maps of the spell (Spell_Map1 to VRAM $6000, Spell_Map2 to
 CD:98F4 head $6400), $200 bytes a call; steps 0-3 the first, from 4 on the second. At steps 0 and 4 the cells
-CD:98F4 head for scrolling are set: address, bank, size in pixels and VRAM address of the map. The same
-CD:98F4 head registers.
+CD:98F4 head for scrolling are set: address, bank, size in pixels and VRAM address of the map. The scripts call
+CD:98F4 head it eight times; it has no end of its own. The same registers.
 CD:9A0E head Copies the colours of the spell to paletteBuffer: Spell_BgColors from colour $20 on,
 CD:9A0E head Spell_SpriteColors to $F0-$F7. A bank word of 0 = none. In: 16-bit A and index, DB = $81. Keeps X;
 CD:9A0E head clobbers A, Y.
