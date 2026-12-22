@@ -76,8 +76,8 @@ C5:D8DA head carry set = the spell is done with, no collision test. Keeps Y, DB;
 C5:D8E9 head No such effect: carry clear.
 C5:D8ED head Spell 7: freezes for 480 frames ($FE20) every AF_ENEMY of the actor list that has a record, does not resist
 C5:D8ED head the element of the spell, and walks on the ground (AF_COLLIDES); with a weakness of degree 0 also one that
-C5:D8ED head does not. Not those that are missiles, frozen, hidden, dying, or without AF2_NO_DAMAGE clear. Nothing else
-C5:D8ED head of the spell harms. Out: carry set.
+C5:D8ED head does not. Not those that are missiles, frozen, hidden, dying, or marked with AF2_NO_DAMAGE. Nothing else of
+C5:D8ED head the spell harms. Out: carry set.
 C5:D986 head Effect on the whole screen: spells 1-15.
 C5:D9A4 head Notes in ActorWork::ignoresHit whether this blow may start the onHitScript of X: not when X has
 C5:D9A4 head AF2_SPELL_NO_SCRIPT and the attacker is part of a spell. In: 16-bit A and index, attacker. Clobbers A, Y.
@@ -302,8 +302,9 @@ CD:BC9B head Power and elements of the spells 1-10, which can do harm.
 CD:BCC3 head Values of the monsters: a table of addresses, then the records (Monster and as many further attacks of 5
 CD:BCC3 head bytes as it has). Entry 0 is the player's record in RAM. COP_SET_STATS takes the number and copies the life
 CD:BCC3 head to the actor. Some entries share a record; one is 0.
-CD:C6FD head Script for an item that the menu uses at once: chosenItem $10-$1A goes through ItemUse_AtOnceCode, for every
-CD:C6FD head other item the script only ends. In: 16-bit A and index, X = actor.
+CD:C6FD head Script for an item that the menu uses at once: chosenItem $10-$2F goes through ItemUse_AtOnceCode, which has
+CD:C6FD head rows for $10-$1A only ($1B-$2F, items without a use, would jump to a wrong address); for every other item
+CD:C6FD head the script only ends. In: 16-bit A and index, X = actor.
 CD:C71C head Code for the items $10-$1A used from the menu.
 CD:C732 head Item 0: only sound $1B.
 CD:C735 head End of every item: takes PS_SPELL and PS_MENU off, lets the actors run again and gives controllerActor back
@@ -375,7 +376,8 @@ CD:D95A head Script of controllerActor that casts activeSpell at once (as from t
 CD:D95D head Script of the jewel box, item $7A: nothing when there is a text on the screen, a text when there are no
 CD:D95D head spells. Else the ring of spells: arrows choose, A casts, B leaves, L shows a text while it is held. The
 CD:D95D head sprite of the choice is the actor Y at the place of the player. 16-bit A and index, X = controllerActor.
-CD:D9BA head One frame of the choice.
+CD:D9BA head One frame of the choice: B cancels, A chooses, L shows the help text as long as it is held, else
+CD:D9BA head SpellMenu_MoveCursor. 16-bit A and index.
 CD:D9F4 head Shows the name of the spell.
 CD:DA02 head Runs a frame of the game with the menu open.
 CD:DA0C head B: closes the text; spellMenuPlace goes to 0 unless the setting says to keep it.
@@ -425,7 +427,7 @@ CD:E391 head Places on the spell's layer, x and y.
 CD:E3A1 head One part: two animations, the second above the layer.
 CD:E3D1 head Ice ring: one missile that leaves sparks at its sides, two on each side in turn, until it meets a wall or
 CD:E3D1 head leaves the screen.
-CD:E6B6 head Snow ring: a storm of ice needles on both layers, faster in five steps, 480 frames in all.
+CD:E6B6 head Snow ring: a storm of ice needles on both layers, faster in five steps, 440 frames at full brightness.
 CD:E8A0 head Zap ring: AIL_SHIELD for 900 frames.
 CD:E8EC head The shield that a blow of the weapon throws (from C4:942A): a missile in the player's direction, on which
 CD:E8EC head AF_MISSILE and AF_COLLIDES are set, but not AF_HIDDEN. 16-bit A and index, X = actor.

@@ -164,6 +164,14 @@ controller of the player. What it shows was seen in runs: `python tools/game/hit
 `Status_DrawFrame` puts the frame into `windowMap` in one of four layouts (`statusLayout`, buttons L and R); `Status_Update` compares the values with those shown and draws only what changed. Rows of the money and of a new layout go to VRAM one
 per frame. The coin turns while money is counted. The icon of the strongest lasting ailment takes the place of the level, with the seconds of the timer below. `MAPF_NO_STATUS` leaves the display out, `MAPF_NO_ICONS` the icons, and `MAPF_0400` takes the icons from other tiles.
 
+## On moved ROMs
+
+`python tools/emu/movedcheck.py build/battle-moved --list tools/emu/joblists/spells.jsonl` plays the 15 spells, cast with the button (`inputs/cast.inp`), on both moved ROMs. The items, fights, strong enemies and the defeat are in `extra.jsonl`.
+With the bytes moved apart (pad) every channel of every spell, item and fight is the same. With the pieces in another order (rot) there are differences in video RAM that come from reading over an end, and are not on the screen:
+
+- Spell 2: the row behind the map (see the defects).
+- Items and fights: the sheet `Extra_TilesE2C000`, streamed from bank $A2, reaches to the end of the bank. The lower half of a picture at A2:FE00-FFFF is read from A2:0000 on, which is work RAM; in the moved ROM the sheet lies elsewhere.
+
 ## Defects of the original
 
 - **Spell 14 has no effect.** Its description promises a shield against special attacks, but `AIL_SPELL14` stands in no `not-with` of `Ailment_Rows` that a monster uses, and the only code that tests it is `Spell_IsUseless`, which refuses a second one.
@@ -174,6 +182,8 @@ per frame. The coin turns while money is counted. The icon of the strongest last
 - A monster that hits a companion which has a record takes the word of its money for the armour (C5:DFA3 reads offset $0D).
 - `Hurt_PlayerSideScript` (C5:E191) returns to the saved script without the DEC that `Hurt_EnemyScript` has.
 - `SpellHit_UnlessResisted` works out the weakness and does not use it; spell 8 ignores that an enemy takes no harm; for spell 7 a weakness of degree 0 also stops enemies that are not on the ground.
+- `ItemUse_AtOnceScript` (CD:C6FD) lets the items $10-$2F through, as the menu does (C5:AF34), but `ItemUse_AtOnceCode` ends with $1A: an item $1B-$2F, none of which has a use, would jump to an address made of code.
+- The row of tiles that `Spell_BuildRow` (module `screen`) fetches ahead is not brought back into the map: at the end of the way of spell 2 it is row 64 of 64, the 64 bytes behind the map. It is never on the screen.
 - Never reached: C5:D800-D807, ECB9-ECC4, ECDD-ECEE, ED8F-ED9D, CD:F900-F95C, and the items without a use (`ItemUse_Unused..`).
 - `mapExtraValues` (7E:098A) and `mapExtraPictures` are filled and not read; `spellLuck` and the count of the family neither.
 
