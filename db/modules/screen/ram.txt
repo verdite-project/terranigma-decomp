@@ -40,7 +40,7 @@
 7E:4526 4 spellMapSource       in=CD:979F-CD:9FB5 note=address of the map words
 7E:452A 4 spellMapBank         in=CD:979F-CD:9FB5
 7E:4534 2 prioritySwap         in=CD:979F-CD:9FB5 note=bits 12-15 old, 4-7 new
-7E:4538 $80 priorityActors     in=CD:979F-CD:9FB5 note=actors with changed priority, 0 ends the list
+7E:4538 $80 priorityActors     in=CD:979F-CD:9FB5 note=actors with changed priority, $FFFF ends the list
 7E:4502 2 menuSavedMapSource   in=CD:A41A-CD:A6FB note=loadedStoredMap, bank in 7E:4504
 7E:4504 2 menuSavedMapBank     in=CD:A41A-CD:A6FB
 7E:4506 2 menuSavedBlocks2     in=CD:A41A-CD:A6FB note=loadedBlocks2, bank in 7E:4508

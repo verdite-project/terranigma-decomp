@@ -32,8 +32,8 @@ C6:84DC local toRam
 C6:84E1 routine Unpack_ToVram
 C6:850E local sizeDone
 C6:852A entry Unpack_NextPart
-C6:853D local literal
-C6:854F local nextToken
+C6:853D entry Unpack_RingLiteral
+C6:854F entry Unpack_RingToken
 C6:855C local tokenBit
 C6:856D local copyKind
 C6:8580 local lengthBit1
@@ -44,8 +44,8 @@ C6:85AD local sourceInRing
 C6:85D8 local copied
 C6:85DB local longCopy
 C6:8617 local lastBytes
-C6:861A local done
-C6:8625 local copyInTwoParts
+C6:861A entry Unpack_VramDone
+C6:8625 entry Unpack_RingCopyInTwoParts
 C6:863A local ringFull
 C6:8643 local secondPart
 C6:864B local copyRest
