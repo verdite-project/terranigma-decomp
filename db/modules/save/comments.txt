@@ -1,0 +1,60 @@
+# Header and line comments. Format: docs/database.md of the toolkit.
+C7:8000 head Actor header (docs/actors-spawn.md) of SaveSelect_Main.
+C7:8005 head Script of map 004, the list of the saved games: loads the letters, shows the list
+C7:8005 head (SaveSlots_ShowAll), the cursor and the scroll, and lets the player choose (local label choose):
+C7:8005 head entries 0 to 2 = saved games, 3 = new game, 4 = copy, 5 = erase. menuRow is the entry; it begins
+C7:8005 head with the game used last (30:7FFE).
+C7:8005 head Behind that: a game without a name (playerName) goes through NameEntry_Main and NewGame_InitRam;
+C7:8005 head then sound mode, clock and place are taken from the game data and the map changes to returnMap, or
+C7:8005 head to map $129 while flag $020 is clear. Seen in a run: list, copy, erase, name, new game.
+C7:842D head Actor script: the hand beside entry menuRow (SaveCursor_Place). While flag $0FC is set (an entry to
+C7:842D head copy or to erase is taken) it blinks. Deleted by flag $0FB.
+C7:8489 head Actor script: a second hand that stays at the game to copy until flag $0FC is clear.
+C7:84BD head In: X = actor; its place from SaveCursor_Places by menuRow. Clobbers A, Y.
+C7:84D4 head Two words x, y for each of the six entries.
+C7:84D6 head Second word of the first entry.
+C7:84EC head Actor script: the upper roll of the scroll at 128, 80 of the picture, in the record screen (scrollX,
+C7:84EC head scrollY).
+C7:853E head The same for the lower one, at 128, 228.
+C7:8590 head Script part for a save point (called by COP_CALL_SCRIPT from maps, returns to the caller): keeps the
+C7:8590 head picture (menu tiles, palettes, scroll values, sprites off), builds the list "record", and runs in
+C7:8590 head nested menu frames until B is pressed or a game is written. A writes the game to slot menuRow
+C7:8590 head (CD:A6FB) with the clock limited to 99:59, plays song $35 as jingle, then the song of the map again;
+C7:8590 head then the picture is restored. Clobbers A, Y; the world stands still. Seen in a run.
+C7:89EF head Script part: the name of the player, up to five letters, into playerName. Keys: pad = next key (the
+C7:89EF head hand glides by 4 pixels a frame), A = letter, B = delete, START = end. The key table NameEntry_Keys
+C7:89EF head gives the letter; $78 deletes, $40 ends. nameLength = letters, namePtr = bytes in playerName.
+C7:89EF head Without a letter the name is the default one, which shows again when the last letter is deleted.
+C7:89EF head Letters from $80 on would switch to another alphabet (codes $D0 and $D1 in the name, nameKana); the
+C7:89EF head table has none. Seen in a run.
+C7:8D2F head In every menu of this file: a held button counts once (padIgnore), only the directions repeat
+C7:8D2F head (padRepeat). 16-bit A. Clobbers A.
+C7:8D3F head Out: A = letter at menuRow, menuColumn (NameEntry_Keys, 10 for each row). Keeps X. 16-bit A.
+C7:8D5C head Letters by row and column.
+C7:8D98 head Draws letter A (Font, 64 bytes) into place nameLength of the name: the tiles are built at textTiles
+C7:8D98 head + $F00 and queued for VRAM $5800 and $5900 (two transfers). 16-bit A and index. Keeps X, DB;
+C7:8D98 head clobbers A, Y, $66, $68.
+C7:8E8E head Actor script: the hand of the name entry; playerActor = this record, NameEntry_Main moves it. The
+C7:8E8E head picture scrolls with it (cameraY, textScrollY).
+C7:8EDC head Actor script: a part of the scroll (animation 7) at 128, 48 of the picture.
+C7:8F20 head Actor script: the upper roll of the scroll at 128, 80 of the picture.
+C7:8F64 head The same for the lower one, at 128, 228.
+C7:8FA8 head Task: which layers are on in which lines (HDMA to TM and TS by one of two tables, by flag $0FB =
+C7:8FA8 head name entry).
+C7:8FD0 head HDMA tables of lines, main screen, sub screen.
+C7:8FD7 head The table for the name entry.
+C7:CA62 head Writes the list of the three games into the text map (the text in Y, then SaveSlots_CheckAndShow
+C7:CA62 head with DB = bank 92). In: Y = text of the frame of the list, 16-bit A and index. Keeps X, DB.
+C7:CA76 head Name of the present game, level (playerLevel) and play time (playSeconds) into line $15 of the text
+C7:CA76 head map. In: Y = text. Keeps X; clobbers A, Y, $00, $08, $12, $66, $68.
+C7:CB08 head For each of the three games of $500 bytes at 30:6100: if its sum is right (CD:A82E) it is copied
+C7:CB08 head over its second copy at +$1000, else the copy is taken when that is right. A bad game: text "empty".
+C7:CB08 head A good one: name, level, hours and minutes in its line. lastSaveSlot at 30:7FFE becomes 0 when no
+C7:CB08 head game is there, else keeps 0 to 3. DB = bank 92. Clobbers A, X, Y, $00 to $12, $46, $66.
+C7:CC64 head Everything that is saved to 0: $200 bytes from returnMap and $300 from inventory, then
+C7:CC64 head Memory_ResetFirstValues. Keeps X.
+C7:CC8B head First values of a new game from NewGame_Values (pairs address, value; a negative address ends) and,
+C7:CC8B head with DB = $7E, from NewGame_ValuesHigh, which is empty. Keeps X, DB.
+C7:CCC6 head Pairs of words: address in bank 0, value.
+C7:CCC8 head Second word of the first pair.
+C7:CD0C head The same for bank $7E: only the end mark.

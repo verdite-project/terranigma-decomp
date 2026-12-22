@@ -1,0 +1,129 @@
+# Header and line comments. Format: docs/database.md of the toolkit.
+C7:CEB1 head Actor header of Ending_Main.
+C7:CEB6 head Main script of map 026, the pictures behind the names at the end: loads tiles, floor and colours of
+C7:CEB6 head each picture and says by endingStep what the others may do: 0 forest, scrolls in; 1 names 1; 2 done;
+C7:CEB6 head 3 railway, scrolls in; 4 names 2; 5 the train; 6 the train may go; 7, 8 it goes; 9 above the clouds
+C7:CEB6 head with the airship, names 3; $A the ship leaves; $B dark; $C city at night, names 4; $D, $E upwards;
+C7:CEB6 head $F, $10 turned away from the ground, white; $11 forest again; $12 names 5; $13 the end: map $1F7.
+C7:CEB6 head The bird is EndBird_Main, the flight of each picture has a script of its own (EndFlight_..). Times
+C7:CEB6 head of day are COP_FADE_TO_PALETTE. Seen in a run up to $D.
+C7:DAEB head Actor header of EndBird_Main.
+C7:DAF0 head The bird of map 026. Two records, as for the player: this one (playerActor, cameraActor) flies and
+C7:DAF0 head is not seen, its velocity is the heading (EndBird_Heading00 to 31, set from outside); the second
+C7:DAF0 head (EndBird_Pose, controllerActor) is the picture. Spawns EndBird_Steer and EndBird_Camera.
+C7:DB32 head Body scripts of the bird, one for each 32nd of a circle: a velocity list ($80 to $88) with the
+C7:DB32 head flips, then rest. 0 = straight up on the map (into the picture), 8 and 24 = to the sides, 16 =
+C7:DB32 head straight down.
+C7:DB3D head Body script: the bird flies at 11.25 degrees clockwise from up.
+C7:DB4A head Body script: the bird flies at 22.5 degrees clockwise from up.
+C7:DB57 head Body script: the bird flies at 33.75 degrees clockwise from up.
+C7:DB64 head Body script: the bird flies at 45 degrees clockwise from up.
+C7:DB71 head Body script: the bird flies at 56.25 degrees clockwise from up.
+C7:DB7E head Body script: the bird flies at 67.5 degrees clockwise from up.
+C7:DB8B head Body script: the bird flies at 78.75 degrees clockwise from up.
+C7:DB98 head Body script: the bird flies at 90 degrees clockwise from up.
+C7:DBA3 head Body script: the bird flies at 101.25 degrees clockwise from up.
+C7:DBB0 head Body script: the bird flies at 112.5 degrees clockwise from up.
+C7:DBBD head Body script: the bird flies at 123.75 degrees clockwise from up.
+C7:DBCA head Body script: the bird flies at 135 degrees clockwise from up.
+C7:DBD7 head Body script: the bird flies at 146.25 degrees clockwise from up.
+C7:DBE4 head Body script: the bird flies at 157.5 degrees clockwise from up.
+C7:DBF1 head Body script: the bird flies at 168.75 degrees clockwise from up.
+C7:DBFE head Body script: the bird flies at 180 degrees clockwise from up.
+C7:DC09 head Body script: the bird flies at 191.25 degrees clockwise from up.
+C7:DC16 head Body script: the bird flies at 202.5 degrees clockwise from up.
+C7:DC23 head Body script: the bird flies at 213.75 degrees clockwise from up.
+C7:DC30 head Body script: the bird flies at 225 degrees clockwise from up.
+C7:DC3D head Body script: the bird flies at 236.25 degrees clockwise from up.
+C7:DC4A head Body script: the bird flies at 247.5 degrees clockwise from up.
+C7:DC57 head Body script: the bird flies at 258.75 degrees clockwise from up.
+C7:DC64 head Body script: the bird flies at 270 degrees clockwise from up.
+C7:DC6F head Body script: the bird flies at 281.25 degrees clockwise from up.
+C7:DC7C head Body script: the bird flies at 292.5 degrees clockwise from up.
+C7:DC89 head Body script: the bird flies at 303.75 degrees clockwise from up.
+C7:DC96 head Body script: the bird flies at 315 degrees clockwise from up.
+C7:DCA3 head Body script: the bird flies at 326.25 degrees clockwise from up.
+C7:DCB0 head Body script: the bird flies at 337.5 degrees clockwise from up.
+C7:DCBD head Body script: the bird flies at 348.75 degrees clockwise from up.
+C7:DCCA head Single velocities out of other tables, for the flights of the pictures: into the picture, slow ($78)
+C7:DCCA head and fast ($98).
+C7:DCD5 head Into the picture, fast.
+C7:DCE0 head The turn to the side over the railway, from $97 to $90, one after the other.
+C7:DCED head One step further to the side: velocity number $96.
+C7:DCFA head One step further to the side: velocity number $95.
+C7:DD07 head One step further to the side: velocity number $94.
+C7:DD14 head One step further to the side: velocity number $93.
+C7:DD21 head One step further to the side: velocity number $92.
+C7:DD2E head One step further to the side: velocity number $91.
+C7:DD3B head One step further to the side: velocity number $90.
+C7:DD46 head Straight to the side with the speed of the train, and faster ($A0).
+C7:DD51 head To the side, faster than the train.
+C7:DD5C head 16 frames of $78, then EndBird_Still.
+C7:DD63 head Stands still over the ground.
+C7:DD69 head Turns the bird to endHeading, one 32nd in 8 frames: the script of the body from EndBird_Headings,
+C7:DD69 head worldFloorAngle with it (16 steps of 512), picture EndBird_PoseLeft or EndBird_PoseRight. When it is
+C7:DD69 head there: EndBird_PoseSoar for 60 frames, then EndBird_Pose. endHeading negative = nothing; bit 14 =
+C7:DD69 head only EndBird_PoseSoar. helperPhase = present heading, level = 1 after a turn.
+C7:DE1F head The scripts of the 32 headings.
+C7:DE5F head The second record: controllerActor, seen in the nested frames.
+C7:DE6E head Pictures of the bird, repeated: flight with beats of the wings (animation 1).
+C7:DE78 head Animation 2.
+C7:DE82 head Animation 4: on its side in a turn.
+C7:DE8C head The same mirrored.
+C7:DE96 head Animation 3: with still wings.
+C7:DEA0 head Not referenced: animation 6.
+C7:DEAA head Animation 7: seen from the side, over the railway.
+C7:DEB4 head The train of the second picture: waits for endingStep 5, then comes to the bird from behind and
+C7:DEB4 head shakes a little (EndTrain_Wait and EndTrain_Place place it at helperPhase pixels beside the bird,
+C7:DEB4 head frames without a step in uneven patterns). While endingStep is 5 it goes back and forth; with 6 it
+C7:DEB4 head falls back and sets 7 and 8.
+C7:DF33 head The way back and forth beside the bird while endingStep is 5.
+C7:DFD0 head End of a stretch without a step, then again from EndTrain_Loop.
+C7:DFD9 head endingStep 6: falls back, slowly and then faster, sets 7 and 8, and is deleted.
+C7:E015 head In: called with JSR in a script. Places the train and ends the frame; the script goes on behind the
+C7:E015 head call in the next one. Clobbers A, Y.
+C7:E01A head In: X = train. xPos = that of the bird - helperPhase.
+C7:E028 head The airship of the third picture (frame set B0:996A): at a distance of endShipX, endShipY from the
+C7:E028 head bird; with endingStep $A it slowly goes left and up out of the picture and ends 192 pixels later.
+C7:E0B9 head Tasks of the floor of each picture: Mode7Floor_Script with its first values (worldFloorStep,
+C7:E0B9 head worldFloorDistance, worldFloorAngle) and the HDMA tables for BGMODE and TM above and below the
+C7:E0B9 head horizon and for the haze (COLDATA). This one: the haze EndFloor_HazeA.
+C7:E11D head Each frame: horizon worldFloorTop = $158 - scrollY2, at most 224 (then the fixed tables
+C7:E11D head EndFloor_AllSky ..). The haze begins 21 lines higher.
+C7:E1E8 head The last picture: as the first with EndFloor_HazeB.
+C7:E1FB head The third.
+C7:E211 head The second.
+C7:E222 head Common part of the three.
+C7:E278 head The fourth: seen from straight above at first (worldFloorStep 0), without haze.
+C7:E329 head One entry for the whole screen: BGMODE, TM, COLDATA.
+C7:E32C head TM for the whole screen.
+C7:E32F head COLDATA for the whole screen.
+C7:E332 head COLDATA by line for the first picture.
+C7:E37C head COLDATA by line for the other pictures.
+C7:E3C6 head Camera and place of the picture of the bird. endCameraOff not 0: the camera rests. Else scrollX,
+C7:E3C6 head scrollY and the centre of the floor follow the bird. endPoseMode: negative = the picture is placed
+C7:E3C6 head by others, 0 = at the bird, beamSize pixels lower than 32 above it, 1 = beside the airship
+C7:E3C6 head (endShipX, endShipY). beamSize is only a number here.
+C7:E450 head The flight of the first picture, a list of times: comes in, soars, turns right and back, sinks and
+C7:E450 head rises (worldFloorStep, worldFloorDistance, scrollY2, beamSize), turns left and right; sets
+C7:E450 head endingStep 2.
+C7:E57A head The second: the bird turns to the side over the railway (EndBird_Turn97 ..), the train comes
+C7:E57A head (endingStep 5), and it flies on when the train has gone. Spawns local place for the picture of the
+C7:E57A head bird.
+C7:E724 head The end of the third: endingStep $A, the horizon rises 88 lines, then the floor turns and the
+C7:E724 head picture of the bird moves away to the right and down (local place); endingStep $B.
+C7:E7EA head The fourth: the ground is seen from above, the view rises to the horizon, the bird comes from below
+C7:E7EA head to its place (endingStep $D), flies on for 1125 frames, endingStep $E.
+C7:E8EE head The fifth: the picture of the bird goes away to the right and up, faster and faster.
+C7:E91D head The last: soars for 2760 frames, then endingStep $13 while the ground comes nearer.
+C7:E993 head Actor script: the sky scrolls 1 pixel for 4 steps of worldFloorAngle.
+C7:E9D3 head The same by scrollX, for the railway.
+C7:EA14 head COLDATA from 31 down to 0 in 62 frames.
+C7:EA36 head All 256 colours of paletteBuffer white. Keeps X; 16-bit A.
+C7:EA6A head Script part, end of a picture: scrollY2 falls by 256 in six stages, from 1 to 8 pixels a frame, so
+C7:EA6A head the floor goes away downwards.
+C7:EAD8 head Begin of a picture: scrollY2 rises by 256, from 8 to 1 pixels a frame.
+C7:EB46 head Actor header of EndNames_Main.
+C7:EB4B head The names: five times it waits for its endingStep (1, 4, 9, $C, $12) and shows pages until
+C7:EB4B head StaffRoll_DrawPage reports the end of a part: 100 frames the lines come together from both sides,
+C7:EB4B head 240 frames they stand, 100 frames they go apart. Seen in a run.

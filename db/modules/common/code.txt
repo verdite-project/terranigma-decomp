@@ -1,0 +1,101 @@
+# Code map written by tools/dis/trace.py -- do not edit by hand.
+# Change the seeds (db/seeds.txt, trace.txt in this directory) and re-run the tracer.
+# code <range> <A width> <index width> <tier>   tier 1 = reached from a vector or a
+#   hand-verified seed, tier 2/3 = heuristic (see docs/database.md)
+# jumptable <range> ...  16-bit code pointers read by the dispatch at site= (minus1: the byte before,
+#   as RTS takes it)
+# immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
+#   (minus1: of the byte before it)
+# copargs <COP or BRK> +<n> ...  n bytes of parameters behind it; addresses among them at these offsets
+code C7:8FDE-C7:8FE6 m16 x16 t1
+copargs C7:8FE4 +5 bank=87 code24=0
+code C7:8FEB-C7:8FF5 m16 x16 t1
+copargs C7:8FF3 +4 bank=87 code24=1
+code C7:8FF9-C7:9087 m16 x16 t1
+copargs C7:9085 +4 bank=87 code16=2
+code C7:908B-C7:908D m16 x16 t1
+copargs C7:908B +4 bank=87 code16=2
+code C7:9091-C7:9160 m16 x16 t1
+code C7:987F-C7:98A5 m16 x16 t1
+code C7:98A8-C7:98C4 m16 x16 t1
+code C7:C91D-C7:CA24 m16 x16 t1
+copargs C7:CA22 +2 bank=87
+code C7:CA26-C7:CA28 m16 x16 t1
+copargs C7:CA26 +2 bank=87
+code C7:CA2A-C7:CA2E m16 x16 t1
+copargs C7:CA2C +2 bank=87
+code C7:CA30-C7:CA34 m16 x16 t1
+copargs C7:CA32 +2 bank=87
+code C7:CA36-C7:CA3C m16 x16 t1
+copargs C7:CA3A +2 bank=87
+code C7:CA3E-C7:CA44 m16 x16 t1
+copargs C7:CA42 +2 bank=87
+code C7:CA46-C7:CA4A m16 x16 t1
+copargs C7:CA48 +3 bank=87
+code C7:CA4D-C7:CA5F m16 x16 t1
+copargs C7:CA5D +2 bank=87
+code C7:CA61-C7:CA62 m16 x16 t1
+code C7:F653-C7:F6BE m16 x16 t1
+copargs C7:F6BC +2 bank=87
+code C7:F6C0-C7:F6C5 m16 x16 t1
+copargs C7:F6C3 +2 bank=87
+code C7:F6C7-C7:F6C9 m16 x16 t1
+copargs C7:F6C7 +2 bank=87
+code C7:F6CB-C7:F6CD m16 x16 t1
+copargs C7:F6CB +8 bank=87 ptr24=0
+code C7:F6D5-C7:F6D9 m16 x16 t1
+copargs C7:F6D7 +4 bank=87 code16=2
+code C7:F6DD-C7:F6DF m16 x16 t1
+copargs C7:F6DD +4 bank=87 code16=2
+code C7:F6E3-C7:F6E5 m16 x16 t1
+copargs C7:F6E3 +4 bank=87 code16=2
+code C7:F6E9-C7:F6EB m16 x16 t1
+copargs C7:F6E9 +4 bank=87 code16=2
+code C7:F6EF-C7:F6F1 m16 x16 t1
+copargs C7:F6EF +4 bank=87 code16=2
+code C7:F6F5-C7:F6FA m16 x16 t1
+copargs C7:F6F8 +2 bank=87
+code C7:F6FC-C7:F6FE m16 x16 t1
+copargs C7:F6FC +8 bank=87
+code C7:F706-C7:F70B m16 x16 t1
+copargs C7:F709 +2 bank=87
+code C7:F70D-C7:F70F m16 x16 t1
+copargs C7:F70D +8 bank=87
+code C7:F717-C7:F71C m16 x16 t1
+copargs C7:F71A +2 bank=87
+code C7:F71E-C7:F720 m16 x16 t1
+copargs C7:F71E +8 bank=87
+code C7:F728-C7:F72D m16 x16 t1
+copargs C7:F72B +2 bank=87
+code C7:F72F-C7:F731 m16 x16 t1
+copargs C7:F72F +8 bank=87
+code C7:F739-C7:F73E m16 x16 t1
+copargs C7:F73C +2 bank=87
+code C7:F740-C7:F742 m16 x16 t1
+copargs C7:F740 +8 bank=87
+code C7:F74A-C7:F74D m16 x16 t1
+code C7:F752-C7:F754 m16 x16 t1
+copargs C7:F752 +7 bank=87 code24=0
+code C7:F75B-C7:F75D m16 x16 t1
+copargs C7:F75B +3 bank=87 code24=0 end
+code C7:F765-C7:F767 m16 x16 t1
+copargs C7:F765 +7 bank=87 code24=0
+code C7:F76E-C7:F770 m16 x16 t1
+copargs C7:F76E +3 bank=87 code24=0 end
+code C7:F778-C7:F77A m16 x16 t1
+copargs C7:F778 +7 bank=87 code24=0
+code C7:F781-C7:F783 m16 x16 t1
+copargs C7:F781 +3 bank=87 code24=0 end
+code C7:F786-C7:F788 m16 x16 t1
+copargs C7:F786 +2 bank=87
+code C7:F78A-C7:F7AB m16 x16 t1
+copargs C7:F7A9 +3 bank=87 ptr24=0
+code C7:F7AE-C7:F7B0 m16 x16 t1
+copargs C7:F7AE +5 bank=87
+code C7:F7B5-C7:F7B7 m16 x16 t1
+copargs C7:F7B5 +1 bank=87
+code C7:F7B8-C7:F7C1 m16 x16 t1
+copargs C7:F7BF +1 bank=87
+code C7:F7C2-C7:F7CD m16 x16 t1
+copargs C7:F7CB +1 bank=87
+code C7:F7CE-C7:F7D3 m16 x16 t1
