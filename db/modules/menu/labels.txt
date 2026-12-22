@@ -88,15 +88,15 @@ C5:AB2C entry Plan_MoveLeftFast
 C5:AB33 local free
 C5:AB37 entry Plan_MoveRightFast
 C5:AB3E local free
-C5:AB42 routine Plan_WindowTask
-C5:AB68 data Plan_FixedColorLines
-C5:AB81 data Plan_WindowLeftLines
-C5:AB9E data Plan_WindowRightLines
+C5:AB42 routine Plan_TextBoxTask
+C5:AB68 data Plan_TextBoxShades
+C5:AB81 data Plan_TextBoxLeft
+C5:AB9E data Plan_TextBoxRight
 C5:ABBB routine Plan_HereMarkScript
 C5:ABDA local blink
-C5:ABF6 routine Plan_TopArrowScript
-C5:AC3A routine Plan_BottomArrowScript
-C5:AC7E routine Plan_PlayerPictureScript
+C5:ABF6 routine Plan_TopRollScript
+C5:AC3A routine Plan_BottomRollScript
+C5:AC7E routine Plan_CompassScript
 # --- menu script and main room
 C5:ACC7 routine Menu_Script
 C5:ACD4 entry Menu_GoToScreen
@@ -459,10 +459,10 @@ C5:C711 routine ItemRoom_ReadPlace
 C5:C72D routine ArmorRoom_ReadPlace
 C5:C749 routine WeaponRoom_ReadPlace
 C5:C765 routine SpellPage_ReadPlace
-# --- lids and zoom
-C5:C784 routine Lid_OpenRightScript
-C5:C797 routine Lid_OpenMiddleScript
-C5:C7AA routine Lid_OpenLeftScript
+# --- doors and zoom
+C5:C784 routine DoorLeaf_OpenRightScript
+C5:C797 routine DoorLeaf_OpenMiddleScript
+C5:C7AA routine DoorLeaf_OpenLeftScript
 C5:C7BD routine ZoomIn_Script
 C5:C817 local over
 C5:C81A routine ZoomIn_Corner0Script
@@ -481,16 +481,16 @@ C5:C92E routine ZoomOut_Corner3Script
 C5:C937 entry ZoomOut_CornerScript
 C5:C992 local over
 C5:C99C routine Zoom_ReadCorner
-C5:C9EC data Zoom_LidPlaces
+C5:C9EC data Zoom_DoorPlaces
 C5:C9F2 data Zoom_CornerWays
 C5:CA12 routine WeaponRoom_EraseIcon
 C5:CA17 routine ArmorRoom_EraseIcon
 C5:CA1C routine ItemRoom_EraseIcon
 C5:CA1F entry Icons_EraseIfLast
 C5:CA28 local erase
-C5:CA60 routine Lid_Draw
-C5:CA7F data Lid_States
-C5:CA81 entry Lid_FirstDrawer
+C5:CA60 routine DoorLeaf_Draw
+C5:CA7F data DoorLeaf_States
+C5:CA81 entry DoorLeaf_FirstDrawer
 C5:CA85 local middleHalfOpen
 C5:CA89 local rightHalfOpen
 C5:CA8D local leftOpen
@@ -499,10 +499,10 @@ C5:CA95 local rightOpen
 C5:CA99 local leftShut
 C5:CA9D local middleShut
 C5:CAA1 local rightShut
-C5:CAA3 routine Lid_DrawHalfOpen
-C5:CAB8 routine Lid_DrawOpen
-C5:CACD routine Lid_DrawShut
-C5:CAE2 routine Lid_QueueBlock
+C5:CAA3 routine DoorLeaf_DrawHalfOpen
+C5:CAB8 routine DoorLeaf_DrawOpen
+C5:CACD routine DoorLeaf_DrawShut
+C5:CAE2 routine DoorLeaf_QueueBlock
 # --- moving the cursor
 C5:CB47 routine Cursor_StepArc
 C5:CB62 local step
@@ -550,7 +550,7 @@ C5:CDB2 entry Door_WeaponsToMain
 C5:CDBD entry Door_ArmorToItems
 C5:CDC6 entry Door_OpenLeft
 C5:CDDB entry Door_GoThrough
-C5:CE0A local lidMoves
+C5:CE0A local leafMoves
 C5:CE52 local turned
 C5:CEB6 local turnedBack
 C5:CED4 local mainRoom

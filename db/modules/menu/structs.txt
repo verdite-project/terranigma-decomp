@@ -11,14 +11,14 @@ struct MenuPlace size=$0C
   $0A 2 right
 end
 
-# Lid_States: what Lid_Draw does for its parameter
-struct LidState size=4
+# DoorLeaf_States: what DoorLeaf_Draw does for its parameter
+struct DoorLeaf size=4
   $00 1 xPos            # pixels on the map: left edge of the block
   $01 1 yPos            # top of the lower block
   $02 2 drawer          # address - 1 of the routine that puts two blocks there
 end
 
-# Zoom_LidPlaces: middle of a lid on the screen
+# Zoom_DoorPlaces: middle of a door on the screen
 struct ScreenPoint size=2
   $00 1 xPos
   $01 1 yPos
@@ -26,7 +26,7 @@ end
 
 # Zoom_CornerWays: way of a corner of the turning square
 struct ZoomWay size=8
-  $00 2 startX          # beside the middle of the lid
+  $00 2 startX          # beside the middle of the door
   $02 2 startY
   $04 2 goalX           # corner of the screen
   $06 2 goalY

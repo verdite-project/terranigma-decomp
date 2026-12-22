@@ -1,7 +1,7 @@
 # <range> <type>
-C5:AB68-C5:AB81 bytes cols=2       # Plan_FixedColorLines: lines, COLDATA
-C5:AB81-C5:AB9E bytes cols=2       # Plan_WindowLeftLines: lines, WH2
-C5:AB9E-C5:ABBB bytes cols=2       # Plan_WindowRightLines: lines, WH3
+C5:AB68-C5:AB81 bytes cols=2       # Plan_TextBoxShades: lines, COLDATA
+C5:AB81-C5:AB9E bytes cols=2       # Plan_TextBoxLeft: lines, WH2
+C5:AB9E-C5:ABBB bytes cols=2       # Plan_TextBoxRight: lines, WH3
 C5:BE99-C5:BEE1 struct of=OptionPlace
 C5:BFBE-C5:BFC8 words cols=5       # ButtonSetup_Actions
 C5:C26E-C5:C273 bytes cols=5       # OptionsMark_LetterOffsets

@@ -11,6 +11,7 @@ if HERE not in sys.path:
     sys.path.append(HERE)
 
 import menufiles as M               # noqa: E402
+from rom import rom as original     # noqa: E402
 
 BASE = 0xC00000
 WHY = {"Menu_PlaceLists": "menu: places of the cursor", "Shop_Records": "shop: list of goods", "Plan_Records": "plan of a dungeon"}
@@ -35,6 +36,17 @@ def edited_fields(start, tree):
     return None
 
 
+def only_told(prog, asset, rom):
+    """In an edited range of this codec only its own pointers count. The generic tools also have there: a field that they
+    guess from the song table (its index begins with 1, so the code names the four bytes in front of it), and units, which
+    say that a table cannot grow. A table here can: its reader goes to the end mark, and all pointers into it are known."""
+    own = {at & 0x3FFFFF for at, *_rest in pointer_fields(rom)}
+    for x in [x for x in prog.ptr_fields if asset.o <= x < asset.e and x not in own]:
+        del prog.ptr_fields[x]
+    prog.ptr_field_offs = sorted(prog.ptr_fields)
+    prog.db.units = [u for u in prog.db.units if not asset.o <= u[0] & 0x3FFFFF < asset.e]
+
+
 def install():
     from snesdis.build import modbuild
     old = modbuild.ModPlan.ask_codecs
@@ -46,5 +58,6 @@ def install():
         for a in self.changed.values():
             if a.man.codec == "menus":
                 a.told = edited_fields(a.o, assets_dir)
+                only_told(self.p, a, original())
     ask_codecs.menus = True
     modbuild.ModPlan.ask_codecs = ask_codecs

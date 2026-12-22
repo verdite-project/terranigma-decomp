@@ -52,10 +52,10 @@ ITEM_FIRST_HELD        $30 ItemKind      # equipped only
 ITEM_FIRST_PASSIVE     $7C ItemKind      # work without being equipped
 ITEM_FIRST_WEAPON      $80 ItemKind
 ITEM_FIRST_ARMOR       $A0 ItemKind
-# parameter of Lid_Draw: one of these + 0 left, 1 middle, 2 right
-LID_HALF_OPEN          0 Lid
-LID_OPEN               3 Lid
-LID_SHUT               6 Lid
+# parameter of DoorLeaf_Draw: one of these + 0 left, 1 middle, 2 right
+LEAF_HALF_OPEN          0 DoorLeaf
+LEAF_OPEN               3 DoorLeaf
+LEAF_SHUT               6 DoorLeaf
 # mapFlags
 MAPF_NO_STATUS         $0200 MapFlag     # the status display is not shown
 MAPF_IN_MENU           $0400 MapFlag     # the box is open: status display and text windows in their form for the menu
