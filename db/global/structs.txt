@@ -91,8 +91,8 @@ end
 # Third extension plane, 7F:2000 + X: events, and working space that several services share. Only one of them can be active.
 struct ActorWork size=$40
   $00 2 work0
-  $00 2 travelled      view=move     # COP_MOVE_TO: frames done
-  $00 2 halfWidth      view=arc      # COP_ARC: half the way in x
+  $00 2 travelled      view=move     # COP_MOVE_TO_STEP: frames done
+  $00 2 halfWidth      view=arc      # COP_ARC_STEP: half the way in x
   $00 2 angle          view=orbit
   $00 2 cameraHelper   view=camera   # record of the helper actor
   $02 2 work2
@@ -129,7 +129,7 @@ struct ActorWork size=$40
   $12 2 work12
   $12 2 chaseTime      view=chase    # frames left, negative = no end
   $12 2 orbitAnimTimer view=orbit
-  $14 2 velNumber      # player: velocity number set by COP_IF_PAD_DIR_MOVE_PLAYER; COP_PLAY_SONG child: the song; COP_MOVE_TO: rounds left; saved returnBank while a talk script runs
+  $14 2 velNumber      # player: velocity number set by COP_IF_PAD_DIR_MOVE_PLAYER; COP_PLAY_SONG child: the song; COP_MOVE_TO_STEP: rounds left; saved returnBank while a talk script runs
   $16 2 gfxSet         # graphics set of an actor with streamed tiles
   $18 2 wanderStyle    # COP_SET_WANDER_STYLE
   $1A 2 counter        # number to show in BCD, frames to shake, metatile or row of the map services

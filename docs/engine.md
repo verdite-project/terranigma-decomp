@@ -149,7 +149,7 @@ tiles; `Gfx_LoadRecord` unpacks them. An actor without a graphics address shares
 - **Script flags:** `scriptFlags`, bit n & 7 of byte n / 8; `Flag_Write`, `Flag_Test`. `clearedFlags` with the same numbering for monsters that do not return.
 - **Pads:** 86:8000 with `padIgnore` (button counts as up until released), `padDisabled` and `padRepeat`.
 - **PPU registers:** queue `ppuQueue`, written in the vertical blank. Queues for tiles and map cells at 7E:0920 and 7E:088E.
-- **Palettes:** `paletteBuffer` goes to the CGRAM in every NMI; fades are tasks (`COP_FADE_..`, `COP_CROSS_FADE`).
+- **Palettes:** `paletteBuffer` goes to the CGRAM in every NMI; a fade is a script that calls `COP_FADE_TO_PALETTE` or `COP_CROSS_FADE`, one step at a time.
 
 ## Not understood
 

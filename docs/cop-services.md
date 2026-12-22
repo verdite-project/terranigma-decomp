@@ -29,7 +29,7 @@ Scripts of actors and tasks are 65816 code that calls the engine with `COP #n`. 
 - $12 `COP_IF_ACTOR_NEAR` compares the other actor with a rectangle around itself instead of around the caller.
 - $A9 `COP_TASK_FIRST` does not skip its parameters when no task is free: the three bytes run as code.
 - $C2-$C5 on the world map: when the tile in front of the actor is a landing tile, the handler reads a word six bytes behind the first parameter as an address, as for $C7-$CA, although
-  these services have one word only (`WorldCells_TestUp` and its three siblings).
+  these services have one word only (`World_TestUp` and its three siblings).
 - $28 with bits 2-3 = 3 makes `Wander_StartWalk` read behind its table.
 - $DB writes 2 into `facing` when an actor that looks to the right stops in front of the player.
 
@@ -62,7 +62,7 @@ Parameters: `b` byte, `w` word, `l` three bytes; `[...]` only in some cases, `..
 | $14 | `COP_CHANGE_MAP` | w map, b kind, b arrival, w x, w y | 8 | no | Requests a map change: nextMap, mapChangeKind, arrivalAnim, arrivalX, arrivalY. The main loop carries it out. |
 | $15 | `COP_CHANGE_MAP_BY_TABLE` | - | 0 | no | The same from record number 7F:101E (low byte) of the table at 8D:B90A (8 bytes: map, kind, arrival, x, y); number 0 does nothing. |
 | $16 | `COP_SET_RETURN_PLACE2` | w map, b facing, w x, w y | 7 | no | Stores a place in the second return record (7E:0608). |
-| $17 | `COP_ENTER_WORLD_MAP5` | b place, w x, w y | 5 | no | worldPlace = place, sets flag $0F3 and requests map 5 with kind 1, arrival 0. |
+| $17 | `COP_ENTER_WORLD_MAP5` | b place, w x, w y | 5 | no | worldPlace5 = place, sets flag $0F3 and requests map 5 with kind 1, arrival 0. |
 | $18 | `COP_ENTER_WORLD_MAP2` | b place, b arrival, w x, w y | 6 | no | worldPlace2 = place, sets flag $0F2 and requests map 2 with kind 1. |
 | $19 | `COP_SET_RETURN_PLACES` | w map, b facing, w x, w y, w map, b facing, w x, w y | 14 | no | Fills both return records (7E:0600 and 7E:0608). |
 | $1A | `COP_CHOICE` | b menu, w table | 3 end | never continues | Lets the player choose in the open text window; the game stands still meanwhile (nested frames). Goes on at table[choice]; choice 0 = cancelled. table is in the script's bank. |
@@ -70,13 +70,13 @@ Parameters: `b` byte, `w` word, `l` three bytes; `[...]` only in some cases, `..
 | $1C | `COP_SHOW_TEXT_FAR` | b bank, w text | 3 | repeats | COP_SHOW_TEXT with a bank. |
 | $1D | `COP_START_TEXT` | w text | 2 | no | COP_SHOW_TEXT without waiting. |
 | $1E | `COP_START_TEXT_FAR` | b bank, w text | 3 | no | COP_SHOW_TEXT_FAR without waiting. |
-| $1F | `COP_RUN_TEXT` | - | 0 | no | Runs text stream 1 to its end inside this call: the world stands still, only nested frames run. All buttons are enabled for that time. |
+| $1F | `COP_RUN_TEXT` | - | 0 | no | Runs text stream 1 to its end inside this call: the world stands still, only nested frames run (Frame_RunNestedMenu), this actor not even in those. All buttons are enabled for that time. |
 | $20 | `COP_WAIT_TEXT` | - | 0 | repeats | Runs text stream 1 to its end, one step a frame, while the world goes on. |
 | $21 | `COP_SET_TALK_SCRIPT` | w code | 2 | no | talkRoutine = code: routine in the actor's bank called (it ends with RTL) when the player talks to the actor; 0 = none. |
 | $22 | `COP_SWITCH_PARAM` | b first, b last, w table... | 2+2*(last-first+1) | no | Jumps to table[spawnParam - first]; a value above last continues behind the table. A value below first reads in front of the table. |
 | $23 | `COP_FACE_TALKING_PLAYER` | w target | 2 | no / yes | If the actor is on screen and the player stands within a tile of it and looks at it, and 7E:0999 is 0: turns to the player, starts the standing animation of that side (0 down, 1 up, 2 side; left = flipped), sets AF2_TURNED, makes target the resume address and ends the frame. Otherwise clears AF2_TURNED and continues. |
 | $24 | `COP_FACE_TALKING_PLAYER_ANIM` | b anim, w target | 3 | no / yes | The same with the animations anim + 0, 1, 2; bit 7 = never touch the flip bit. |
-| $25 | `COP_RANDOM` | - | 0 | no | Advances the random generator; the result is in randomValue (7E:0408). |
+| $25 | `COP_RANDOM` | - | 0 | no | Advances the random generator; the result is in the low byte of randomState (7E:0408). |
 | $26 | `COP_WANDER` | b xmin, b xmax, b ymin, b ymax | 4 | no | Takes a random decision: one step in a random direction (animations 3, 4, 5, 5) or a pause (0, 1, 2, 2), inside the tile rectangle and only onto free cells. Speed and length of the pause come from wanderStyle. Sets animation, velocity and loopCount for COP_ANIM_LOOP_WAIT; frees the cells the actor stood on when it walks. |
 | $27 | `COP_WANDER_ANIM` | b walk, b idle, b xmin, b xmax, b ymin, b ymax | 6 | no | COP_WANDER with the walk animations at walk + 0, 1, 2 and the pause animations at idle + 0, 1, 2. |
 | $28 | `COP_SET_WANDER_STYLE` | b style | 1 | no | wanderStyle = style: bits 0-1 the pause (0: 16 rounds of the idle animation, 1: 8, 2: 1, 3: one round of the walk animation on the spot), bits 2-3 the walking speed (0-2; the table has no row 3). |
@@ -113,8 +113,8 @@ Parameters: `b` byte, `w` word, `l` three bytes; `[...]` only in some cases, `..
 | $47 | `COP_DELETE_IF_FLAGS` | w flag.. | list | no | COP_IF_FLAGS that deletes the actor when the expression is true. |
 | $48 | `COP_DELETE_IF_FLAG` | w flag | 2 | no | Deletes the actor when the flag is set (bit 15 = 1) or clear (bit 15 = 0). |
 | $49 | `COP_DELETE_IF_MAP` | w map | 2 | no | Deletes the actor when currentMap is map; with bit 15 when it is not. |
-| $4A | `COP_IF_VAR` | b var, w bcd, w target | 5 | no | Compares the BCD word at gameVars + (var & $3F): jumps when equal; with $40 when the variable is less, with $80 when it is greater. |
-| $4B | `COP_CHANGE_VAR` | b var, w bcd | 3 | no | gameVars word: 0 = set, $80 = add (at most 9999), $40 = subtract (at least 0). Decimal. |
+| $4A | `COP_IF_VAR` | b var, w bcd, w target | 5 | no | Compares the BCD word at gameVars + (var & $3F), a byte offset: jumps when equal; with $40 when the variable is less, with $80 when it is greater. |
+| $4B | `COP_CHANGE_VAR` | b var, w bcd | 3 | no | Changes the BCD word at gameVars + (var & $3F), a byte offset. Bits of var: none = set to bcd, $80 = add (at most 9999), $40 = subtract (at least 0). |
 | $4C | `COP_IF_VAR2` | b var, w bcd, w target | 5 | no | COP_IF_VAR for the words at 7F:8160. |
 | $4D | `COP_CHANGE_VAR2` | b var, w bcd | 3 | no | COP_CHANGE_VAR for the words at 7F:8160. |
 | $4E | `COP_ADD_HDMA` | w table, b bank, b register | 4 | no | Adds an HDMA channel (direct table) for this frame. |
@@ -140,7 +140,7 @@ Parameters: `b` byte, `w` word, `l` three bytes; `[...]` only in some cases, `..
 | $62 | `COP_SET_STUN_TIMER` | b frames | 1 | no | stunTimer = frames (positive: AF_FROZEN is cleared at its end). |
 | $63 | `COP_WINDOW_EFFECT_ACTOR` | b kind, b size | 2 | no | Starts one of four window effect tasks (87:A418, A43A, A614, A636) for this actor; windowEffectSize = size, windowEffectActor = the actor. Y = task. |
 | $64 | `COP_WINDOW_EFFECT` | b kind, b size | 2 | no | The same with 87:A206 (0) or A228 (else). |
-| $65 | `COP_SET_HIT_SCRIPTS` | w onHit, l onBreak | 5 | no | Makes the actor an object without stats that can be hit: AF_TARGET, statRecord = 0, onHitScript (hit without effect) and breakScript (EV_BREAK, COP_RUN_BREAK_SCRIPT). |
+| $65 | `COP_SET_HIT_SCRIPTS` | w onHit, l onBreak | 5 | no | Makes the actor an object without stats that can be hit: AF_ENEMY, statRecord = 0, onHitScript (hit without effect) and breakScript (EV_BREAK, COP_RUN_BREAK_SCRIPT). |
 | $66 | `COP_RUN_BREAK_SCRIPT` | - | 0 | never continues | Goes on at breakScript in the same frame. |
 | $67 | `COP_LOAD_CIRCLE` | b shape | 1 | no | Loads the shape of the round window (8D:B038, 4 bytes each). |
 | $68 | `COP_CIRCLE_AT_ACTOR_LOOP` | - | 0 | repeats | Draws the round window around the actor every frame; never goes on by itself. |

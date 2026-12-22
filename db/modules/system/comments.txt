@@ -106,7 +106,7 @@ C0:8A58 head y); number 0 does nothing.
 C0:8A95 head COP #$16 w map, b facing, w x, w y (7 bytes)
 C0:8A95 head Stores a place in the second return record (7E:0608).
 C0:8AC0 head COP #$17 b place, w x, w y (5 bytes)
-C0:8AC0 head worldPlace = place, sets flag $0F3 and requests map 5 with kind 1, arrival 0.
+C0:8AC0 head worldPlace5 = place, sets flag $0F3 and requests map 5 with kind 1, arrival 0.
 C0:8AF7 head COP #$18 b place, b arrival, w x, w y (6 bytes)
 C0:8AF7 head worldPlace2 = place, sets flag $0F2 and requests map 2 with kind 1.
 C0:8B35 head COP #$19 w map, b facing, w x, w y, w map, b facing, w x, w y (14 bytes)
@@ -130,8 +130,8 @@ C0:8C28 head COP_SHOW_TEXT with a bank. Repeats itself, one try a frame, until d
 C0:8C3D head COP #$1E b bank, w text (3 bytes)
 C0:8C3D head COP_SHOW_TEXT_FAR without waiting.
 C0:8C4A head COP #$1F (0 bytes)
-C0:8C4A head Runs text stream 1 to its end inside this call: the world stands still, only nested frames run. All
-C0:8C4A head buttons are enabled for that time.
+C0:8C4A head Runs text stream 1 to its end inside this call: the world stands still, only nested frames run
+C0:8C4A head (Frame_RunNestedMenu), this actor not even in those. All buttons are enabled for that time.
 C0:8C9A head COP #$20 (0 bytes)
 C0:8C9A head Runs text stream 1 to its end, one step a frame, while the world goes on. Repeats itself, one try a
 C0:8C9A head frame, until done; then goes on in the same frame.
@@ -149,7 +149,7 @@ C0:8D1E head turns to the player, starts the standing animation of that side (0 
 C0:8D1E head sets AF2_TURNED, makes target the resume address and ends the frame. Otherwise clears AF2_TURNED and
 C0:8D1E head continues.
 C0:8E33 head COP #$25 (0 bytes)
-C0:8E33 head Advances the random generator; the result is in randomValue (7E:0408).
+C0:8E33 head Advances the random generator; the result is in the low byte of randomState (7E:0408).
 C0:8E3D head COP #$27 b walk, b idle, b xmin, b xmax, b ymin, b ymax (6 bytes)
 C0:8E3D head COP_WANDER with the walk animations at walk + 0, 1, 2 and the pause animations at idle + 0, 1, 2.
 C0:8E56 head COP #$26 b xmin, b xmax, b ymin, b ymax (4 bytes)
@@ -250,10 +250,11 @@ C0:96CB head Deletes the actor when the flag is set (bit 15 = 1) or clear (bit 1
 C0:96E6 head COP #$49 w map (2 bytes)
 C0:96E6 head Deletes the actor when currentMap is map; with bit 15 when it is not.
 C0:9713 head COP #$4A b var, w bcd, w target (5 bytes)
-C0:9713 head Compares the BCD word at gameVars + (var & $3F): jumps when equal; with $40 when the variable is less,
-C0:9713 head with $80 when it is greater.
+C0:9713 head Compares the BCD word at gameVars + (var & $3F), a byte offset: jumps when equal; with $40 when the
+C0:9713 head variable is less, with $80 when it is greater.
 C0:975B head COP #$4B b var, w bcd (3 bytes)
-C0:975B head gameVars word: 0 = set, $80 = add (at most 9999), $40 = subtract (at least 0). Decimal.
+C0:975B head Changes the BCD word at gameVars + (var & $3F), a byte offset. Bits of var: none = set to bcd, $80 = add
+C0:975B head (at most 9999), $40 = subtract (at least 0).
 C0:97B9 head COP #$4C b var, w bcd, w target (5 bytes)
 C0:97B9 head COP_IF_VAR for the words at 7F:8160.
 C0:9801 head COP #$4D b var, w bcd (3 bytes)
@@ -317,7 +318,7 @@ C0:9CA5 head size, windowEffectActor = the actor. Y = task.
 C0:9CE6 head COP #$64 b kind, b size (2 bytes)
 C0:9CE6 head The same with 87:A206 (0) or A228 (else).
 C0:9D25 head COP #$65 w onHit, l onBreak (5 bytes)
-C0:9D25 head Makes the actor an object without stats that can be hit: AF_TARGET, statRecord = 0, onHitScript (hit
+C0:9D25 head Makes the actor an object without stats that can be hit: AF_ENEMY, statRecord = 0, onHitScript (hit
 C0:9D25 head without effect) and breakScript (EV_BREAK, COP_RUN_BREAK_SCRIPT).
 C0:9D5A head COP #$66 (0 bytes)
 C0:9D5A head Goes on at breakScript in the same frame. Never goes on behind the parameters.
@@ -389,7 +390,7 @@ C0:A200 head COP #$88 b loops, b anim, b set (3 bytes)
 C0:A200 head loopCount, then COP_ANIM_GFX.
 C0:A20A head COP #$83 b anim, b set (2 bytes)
 C0:A20A head COP_ANIM and graphics set number set (table 80:A24F: frame set for frameSet / frameSetBank).
-C0:A24F head Graphics sets for COP_ANIM_GFX: three bytes each, address and bank of a frame set. Sprite_CollectTiles
+C0:A24F head Graphics sets for COP_ANIM_GFX: three bytes each, address and bank of a frame set. Stream_CollectTiles
 C0:A24F head reads the entry behind it as the tile data (gfxSet * 6 + 3).
 C0:A28B head COP #$89 b loops, b anim, b vel, b set (4 bytes)
 C0:A28B head loopCount, then COP_ANIM_VEL_GFX.
