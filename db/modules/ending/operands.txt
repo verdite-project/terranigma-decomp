@@ -1,0 +1,6 @@
+# Names for the operands that are flags. Format: docs/database.md of the toolkit.
+C7:CF02 SCROLL_OFF
+C7:DAF9 AF_PLAYER_SIDE
+C7:E808 AF_HIDDEN
+C7:E84C .loword(~AF_HIDDEN)
+C7:E977 AF_RUN_NESTED

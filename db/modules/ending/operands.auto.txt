@@ -1,0 +1,40 @@
+# Operand expressions derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
+# A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
+C7:CF0E .loword(StaffRoll)  # ptrimm, seeds.txt:501
+C7:CF2E .loword(Extra_Mode7TilesE155D7)  # ptrimm, trace.txt:921
+C7:CF5E .loword(Extra_Mode7MapEB1BEE)  # ptrimm, trace.txt:922
+C7:CF95 .loword(Extra_ScreenFC671C)  # ptrimm, trace.txt:923
+C7:CFC5 .loword(Extra_TilesF96E10)  # ptrimm, trace.txt:924
+C7:CFF5 .loword(Actor_Tiles021)  # ptrimm, seeds.txt:451
+C7:D025 .loword(Extra_TilesF84249)  # ptrimm, trace.txt:925
+C7:D055 .loword(Extra_Mode7TilesF60000)  # ptrimm, trace.txt:926
+C7:D06D .loword(Extra_Mode7MapFA4C0B)  # ptrimm, trace.txt:927
+C7:D144 .loword(Extra_PaletteFD06E2)  # ptrimm, trace.txt:930
+C7:D161 .loword(Extra_PaletteEE7F75)  # ptrimm, trace.txt:931
+C7:D3A9 .loword(Extra_Mode7TilesF4711B)  # ptrimm, trace.txt:962
+C7:D3DF .loword(Extra_Mode7MapFB3CD3)  # ptrimm, trace.txt:963
+C7:D41C .loword(Extra_TilesF837F4)  # ptrimm, trace.txt:964
+C7:D54B .loword(Extra_Mode7TilesF663F1)  # ptrimm, trace.txt:973
+C7:D57B .loword(Extra_Mode7MapF82D90)  # ptrimm, trace.txt:974
+C7:D5AB .loword(Extra_PaletteFD0F85)  # ptrimm, trace.txt:975
+C7:D5CF .loword(Extra_TilesFB7ABD)  # ptrimm, trace.txt:976
+C7:D5FF .loword(Extra_ScreenFD36D4)  # ptrimm, trace.txt:977
+C7:D62F .loword(Extra_PaletteFD4358)  # ptrimm, trace.txt:978
+C7:D64C .loword(Extra_Mode7TilesEF46C0)  # ptrimm, trace.txt:979
+C7:D79D .loword(Extra_PaletteFD1085)  # ptrimm, trace.txt:980
+C7:D8C9 .loword(Extra_Mode7TilesE155D7)  # ptrimm, trace.txt:981
+C7:D8F9 .loword(Extra_Mode7MapEB1BEE)  # ptrimm, trace.txt:982
+C7:D929 .loword(Extra_PaletteFD04A2)  # ptrimm, trace.txt:983
+C7:D94D .loword(Extra_Tiles2bppEBD625)  # ptrimm, trace.txt:984
+C7:D97D .loword(Extra_ScreenFC671C)  # ptrimm, trace.txt:985
+C7:DFC9 .loword(EndTrain_Rest)  # ptrimm, trace.txt:1959
+C7:E1B3 ^EndFloor_AllSky  # ptrarg bank of the call at C7:E1B8
+C7:E1B5 .loword(EndFloor_AllSky)  # ptrarg Y of the call at C7:E1B8
+C7:E1BF ^EndFloor_AllSkyLayers  # ptrarg bank of the call at C7:E1C4
+C7:E1C1 .loword(EndFloor_AllSkyLayers)  # ptrarg Y of the call at C7:E1C4
+C7:E1DC ^EndFloor_AllSkyHaze  # ptrarg bank of the call at C7:E1E1
+C7:E1DE .loword(EndFloor_AllSkyHaze)  # ptrarg Y of the call at C7:E1E1
+C7:E311 ^EndFloor_AllSky  # ptrarg bank of the call at C7:E316
+C7:E313 .loword(EndFloor_AllSky)  # ptrarg Y of the call at C7:E316
+C7:E31D ^EndFloor_AllSkyLayers  # ptrarg bank of the call at C7:E322
+C7:E31F .loword(EndFloor_AllSkyLayers)  # ptrarg Y of the call at C7:E322

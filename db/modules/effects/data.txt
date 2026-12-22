@@ -1,0 +1,13 @@
+# Types of the tables of the effects module. Format: docs/database.md of the toolkit.
+C7:9968-C7:9B28 words cols=8       # WorldView_Rows
+C7:9BEB-C7:9DEB words cols=8       # WorldView_RowsUnder
+C7:A003-C7:A083 words cols=8       # MapWave_RowsSlow
+C7:A0FC-C7:A17C words cols=8       # MapWave_Rows
+C7:B0B6-C7:B136 words cols=8       # SpellFx_WaveSmall
+C7:B1CC-C7:B38C words cols=8       # SpellFx_BendRows
+C7:B4BF-C7:B53F words cols=8       # SpellFx_WaveLarge
+C7:B5B3-C7:B697 words cols=8       # SpellFx_TearSpeeds
+C7:B824-C7:B8C0 bytes cols=4       # SpellFx_StretchSteps: rows, stride, flatten, frames
+C7:B8C0-C7:B940 bytes cols=16      # SpellFx_StretchCurve
+C7:BE6E-C7:BEEE words cols=8       # SpellFx_WaveMiddle
+C7:BF53-C7:BFD3 words cols=8       # SpellFx_ShakeX, SpellFx_ShakeY

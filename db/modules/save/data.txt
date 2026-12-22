@@ -1,0 +1,4 @@
+# Types of the tables of the save module. Format: docs/database.md of the toolkit.
+C7:84D4-C7:84EC words cols=2       # SaveCursor_Places
+C7:8D5C-C7:8D98 bytes cols=10      # NameEntry_Keys
+C7:CCC6-C7:CD0C words cols=2       # NewGame_Values: address, value

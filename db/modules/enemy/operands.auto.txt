@@ -150,7 +150,7 @@ CE:F975 .loword(sub_CEF97F)  # ptrimm, trace.txt:2114
 CE:F9C5 .loword(sub_CEFA11)  # ptrimm, trace.txt:2115
 CE:FBAA .loword(sub_CEFBF2)  # ptrimm, trace.txt:2116
 CE:FBB1 .loword(sub_CEFBF2)  # ptrimm, trace.txt:2117
-CE:FE42 .loword(sub_C4B7E3)  # ptrimm, seeds.txt:409
+CE:FE42 .loword(Player_ControlParked)  # ptrimm, seeds.txt:409
 CF:816D .loword(Extra_PaletteAnimsDC8000)  # ptrimm, trace.txt:1054
 CF:82B5 .loword(data_CF8DD5)  # mvn source of CF:82BE
 CF:82BE data_CF8DD5,$7F0000  # mvn bank of CF:82BE
