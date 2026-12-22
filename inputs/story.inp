@@ -3610,8 +3610,9 @@ wait 9
 hold Right 8
 hold Left 21
 hold Up 46
-wait 170
+wait 171
 save fight
+wait 4
 hold Down 13
 hold Right 177
 hold Down 54
@@ -3626,52 +3627,8 @@ hold A 3
 wait 9
 hold Up 8
 hold Down 19
-hold Up 13
-hold Right 61
-hold Left 2
-hold Right 8
-hold Down 13
-hold Right 17
-hold Left 2
-wait 20
-hold Right 23
-hold Left 2
-wait 20
-hold Right 21
-hold Left 2
-hold Up 3
-hold A 3
-wait 9
-hold Up 3
-hold A 3
-wait 9
-hold Right 3
-hold A 3
-wait 9
-hold Right 9
-hold Up 11
-hold Right 58
-hold Down 75
-hold Up 2
-hold Down 14
-hold Left 27
-hold Right 2
-hold Down 10
-hold Right 31
-hold Left 2
-hold Down 3
-hold A 3
-wait 9
-hold Down 3
-hold A 3
-wait 9
-hold Down 14
-hold Left 18
-hold Down 61
-hold Up 2
-hold Down 6
-hold Right 13
-hold Down 67
+hold Right 111
+hold Down 141
 hold Left 14
 hold Up 4
 hold Left 3
@@ -3702,5 +3659,6 @@ hold Left 84
 hold A 6
 wait 40
 hold A 3
-wait 122
+wait 123
 save stone
+wait 24
