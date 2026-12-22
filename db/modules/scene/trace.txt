@@ -1,0 +1,28 @@
+# Code and pointers of the scene module that no traced call shows. Format: docs/database.md of the toolkit.
+seed 86:9217 m16 x16 t1       # Tiles_FindSource: JSL from CD:A604, A622, A642
+seed 86:9305 m16 x16 t1       # Blocks_CopySecondSet: JSL from CD:A662
+seed 86:834B m16 x16 t2       # Actor_ReleaseX: no caller
+seed 8D:8756 m8 x16 t2        # MapExit_Test: no caller
+seed 8D:8DA6 m16 x16 t2       # neighbour cells in a layout of 256 bytes a row: no caller
+seed 8D:8DC0 m16 x16 t2       # the same
+seed 8D:8DDA m16 x16 t2       # the same
+seed 8D:8DE9 m16 x16 t2       # the same
+seed 8D:91EB m8 x16 t2        # MapCell_SetAtActor: no caller, runs into 8D:9202
+seed 8D:95A8 m16 x16 t2       # no caller
+seed 8D:95C0 m16 x16 t1       # JSL from D2:E4D4
+seed 8D:A051 m16 x16 t1       # Places_TestVisited: JSR from CD:A2E5
+seed 87:CD72 m16 x16 t1       # Arc_InitOnce: JSL from C5:CC61, D9:B03F
+# The pursuit: ActorWork::chaseCode is the address of its next part, entered by RTS (C7:C0FE, C45D).
+seed 87:C0FF m16 x16 t1       # Chase_Aim: chaseCode set at C0:B0CB and C7:C272
+seed 87:C16C m16 x16 t1 entry # Chase_Directions
+seed 87:C187 m16 x16 t1 entry # Chase_Directions
+seed 87:C19E m16 x16 t1 entry # Chase_Directions
+seed 87:C1AD m16 x16 t1 entry # Chase_Directions
+seed 87:C1C4 m16 x16 t1 entry # Chase_Directions
+seed 87:C1DF m16 x16 t1 entry # Chase_Directions
+seed 87:C1F6 m16 x16 t1 entry # Chase_Directions
+seed 87:C215 m16 x16 t1 entry # Chase_Directions
+ptrfield C7:C45E ptr16 bank=87 stride=4 count=16
+ptrimm C0:B0CB bank=87
+ptrimm C7:C272 bank=87
+ptrimm C7:C28F bank=87

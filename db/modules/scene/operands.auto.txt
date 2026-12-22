@@ -1,0 +1,12 @@
+# Operand expressions derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
+# A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
+C6:86A4 .loword(loc_C6861A-1)  # retaddr pushed for RTS/RTL, $8619+1 is a labelled instruction
+C6:8700 .loword(loc_C686F9-1)  # retaddr pushed for RTS/RTL, $86F8+1 is a labelled instruction
+C6:8C83 .loword(data_D9C2AE)  # ptrimm, trace.txt:702
+C7:C272 .loword(sub_C7C0FF)  # ptrimm, trace.txt:27
+C7:C28F .loword(loc_C7C296)  # ptrimm, trace.txt:28
+CD:87B2 .loword(data_C18000)  # ptrimm, seeds.txt:412
+CD:8B50 .loword(Main_FrameNormal)  # ptrimm, seeds.txt:259
+CD:8FF4 .loword(data_D9D4EB)  # ptrimm, trace.txt:1020
+CD:8FFE data_D9D4EB,$810000  # mvn bank of CD:8FFE
+CD:9136 .loword(data_D9D859)  # ptrimm, trace.txt:1021

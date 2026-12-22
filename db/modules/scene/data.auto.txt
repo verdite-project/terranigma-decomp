@@ -1,0 +1,73 @@
+# Pointer fields derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
+# Words/longs inside data or codec ranges that the generator writes as label references.
+C6:959C +$18 ptr24  # ptrfield, trace.txt:703
+C6:959C +$3 ptr24  # ptrfield, seeds.txt:322
+C6:959F +$3 ptr24  # ptrfield, seeds.txt:319
+C6:95A8 +$3 ptr24  # ptrfield, seeds.txt:339
+C6:95BA +$57 ptr24  # ptrfield, trace.txt:704
+C6:95C9 +$3 ptr24  # ptrfield, seeds.txt:320
+C6:9602 +$3 ptr24  # ptrfield, seeds.txt:321
+C6:9650 +$1B ptr24  # ptrfield, trace.txt:705
+C6:966E +$C ptr24  # ptrfield, trace.txt:706
+C6:9680 +$9 ptr24  # ptrfield, trace.txt:707
+C6:968C +$18 ptr24  # ptrfield, trace.txt:708
+C6:96B3 +$6 ptr24  # ptrfield, trace.txt:709
+C6:96BC +$156 ptr24  # ptrfield, trace.txt:710
+C6:9815 +$F3 ptr24  # ptrfield, trace.txt:711
+C6:990B +$3 ptr24  # ptrfield, trace.txt:712
+C6:9911 +$3 ptr24  # ptrfield, trace.txt:712
+C6:9914 +$4B ptr24  # ptrfield, trace.txt:713
+C6:9917 +$3 ptr24  # ptrfield, seeds.txt:340
+C6:996B +$45 ptr24  # ptrfield, trace.txt:714
+C6:99B6 +$8A ptr24  # ptrfield, trace.txt:715
+C6:9A4C +$33 ptr24  # ptrfield, trace.txt:716
+C6:9A82 +$3 ptr24  # ptrfield, trace.txt:717
+C6:9A88 +$3 ptr24  # ptrfield, trace.txt:717
+C6:9A8B +$12F ptr24  # ptrfield, trace.txt:718
+C6:9BD2 +$2D ptr24  # ptrfield, trace.txt:719
+C6:9C0E +$24 ptr24  # ptrfield, trace.txt:720
+C6:9C4A +$39 ptr24  # ptrfield, trace.txt:721
+C6:9C86 +$1B ptr24  # ptrfield, trace.txt:722
+C6:9CA4 +$4B ptr24  # ptrfield, trace.txt:723
+C6:9CFE +$6 ptr24  # ptrfield, trace.txt:724
+C6:9D0A +$C ptr24  # ptrfield, trace.txt:725
+C6:9D1C +$9 ptr24  # ptrfield, trace.txt:726
+C6:9D3A +$27 ptr24  # ptrfield, trace.txt:727
+C6:9DD0 +$24 ptr24  # ptrfield, trace.txt:728
+C6:9DF7 +$6 ptr24  # ptrfield, trace.txt:729
+C6:9E00 +$6 ptr24  # ptrfield, trace.txt:730
+C6:9E09 +$6 ptr24  # ptrfield, trace.txt:731
+C6:9E12 +$6 ptr24  # ptrfield, trace.txt:732
+C6:9E1B +$9 ptr24  # ptrfield, trace.txt:733
+C6:9E2A +$9 ptr24  # ptrfield, trace.txt:734
+C6:9E3C +$3 ptr24  # ptrfield, trace.txt:735
+C6:9EFC +$261 ptr24  # ptrfield, trace.txt:736
+C6:A160 +$57 ptr24  # ptrfield, trace.txt:737
+C6:A1C0 +$CC ptr24  # ptrfield, trace.txt:738
+C6:A28F +$2A ptr24  # ptrfield, trace.txt:739
+C6:A28F +$3 ptr24  # ptrfield, seeds.txt:341
+C6:A29E +$3 ptr24  # ptrfield, seeds.txt:342
+C6:A2A1 +$3 ptr24  # ptrfield, seeds.txt:343
+C6:A2BC +$3 ptr24  # ptrfield, seeds.txt:344
+C6:A2BC +$3 ptr24  # ptrfield, trace.txt:740
+C6:A2C5 +$1E ptr24  # ptrfield, trace.txt:741
+C6:A2E6 +$69 ptr24  # ptrfield, trace.txt:742
+C6:A307 +$3 ptr24  # ptrfield, seeds.txt:345
+C6:A352 +$D8 ptr24  # ptrfield, trace.txt:743
+C6:A42D +$D8 ptr24  # ptrfield, trace.txt:744
+C7:C45E +$2 ptr16 bank=87  # ptrfield, trace.txt:25
+C7:C462 +$2 ptr16 bank=87  # ptrfield, trace.txt:25
+C7:C466 +$2 ptr16 bank=87  # ptrfield, trace.txt:25
+C7:C46A +$2 ptr16 bank=87  # ptrfield, trace.txt:25
+C7:C46E +$2 ptr16 bank=87  # ptrfield, trace.txt:25
+C7:C472 +$2 ptr16 bank=87  # ptrfield, trace.txt:25
+C7:C476 +$2 ptr16 bank=87  # ptrfield, trace.txt:25
+C7:C47A +$2 ptr16 bank=87  # ptrfield, trace.txt:25
+C7:C47E +$2 ptr16 bank=87  # ptrfield, trace.txt:25
+C7:C482 +$2 ptr16 bank=87  # ptrfield, trace.txt:25
+C7:C486 +$2 ptr16 bank=87  # ptrfield, trace.txt:25
+C7:C48A +$2 ptr16 bank=87  # ptrfield, trace.txt:25
+C7:C48E +$2 ptr16 bank=87  # ptrfield, trace.txt:25
+C7:C492 +$2 ptr16 bank=87  # ptrfield, trace.txt:25
+C7:C496 +$2 ptr16 bank=87  # ptrfield, trace.txt:25
+C7:C49A +$2 ptr16 bank=87  # ptrfield, trace.txt:25

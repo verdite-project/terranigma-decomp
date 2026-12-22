@@ -23,10 +23,6 @@ C5:E8D4 .loword(data_CD2CF5)  # mvn source of C5:E8DB
 C5:E8DB data_CD2CF5,$7F0000  # mvn bank of C5:E8DB
 C5:F3A3 .loword(Extra_PaletteF1E971+16)  # mvn source of C5:F3AB
 C5:F3AB Extra_PaletteF1E971+16,$7F0000  # mvn bank of C5:F3AB
-C5:FAA2 .loword(data_C1E080)  # ptr16 stored to $0000, used as ($0000) at a known data bank
-C6:86A4 .loword(loc_C6861A-1)  # retaddr pushed for RTS/RTL, $8619+1 is a labelled instruction
-C6:8700 .loword(loc_C686F9-1)  # retaddr pushed for RTS/RTL, $86F8+1 is a labelled instruction
-C6:8C83 .loword(data_D9C2AE)  # ptrimm, trace.txt:702
 C6:C01A .loword(Extra_TilesE6413F)  # ptrimm, trace.txt:757
 C6:C04A .loword(Extra_PaletteED3C92)  # ptrimm, trace.txt:758
 C6:C0BA .loword(Extra_PaletteED3D92)  # ptrimm, trace.txt:759
@@ -97,11 +93,4 @@ C7:9849 .loword(Extra_PaletteAnimsDC8000)  # ptrimm, seeds.txt:410
 C7:987F .loword(Extra_PaletteAnimsDC8000)  # ptrimm, trace.txt:919
 C7:C863 .loword(data_D9D859)  # ptrimm, trace.txt:920
 C7:CB5E .loword(SaveMenuTexts+170)  # ptrimm, seeds.txt:411
-CD:87B2 .loword(data_C18000)  # ptrimm, seeds.txt:412
-CD:8B50 .loword(Main_FrameNormal)  # ptrimm, seeds.txt:259
-CD:8FF4 .loword(data_D9D4EB)  # ptrimm, trace.txt:1020
-CD:8FFE data_D9D4EB,$810000  # mvn bank of CD:8FFE
-CD:9136 .loword(data_D9D859)  # ptrimm, trace.txt:1021
-CD:A8AC ^data_C1F422  # ptr24 bank byte of the pointer at CD:A8B1
-CD:A8B1 .loword(data_C1F422)  # ptr24 low word to CD:A8B1, used by [$4302]
 CD:B8C0 .loword(data_D9E507)  # ptrimm, trace.txt:1038
