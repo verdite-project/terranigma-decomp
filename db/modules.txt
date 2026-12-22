@@ -4,7 +4,9 @@ C0:0000-C0:8000  unsorted  unsorted/bank_c0_lo.s
 C0:8000-C0:FFB0  system  system/bank_c0_hi.s  run=80
 C0:FFB0-C1:0000  system  system/header.s  fixed  run=00
 C1:0000-C1:8000  unsorted  unsorted/bank_c1_lo.s
-C1:8000-C2:0000  unsorted  unsorted/bank_c1_hi.s  run=81
+C1:8000-C1:F422  unsorted  unsorted/bank_c1_hi.s  run=81
+C1:F422-C1:FA62  screen  screen/sine_tables.s  run=81
+C1:FA62-C2:0000  unsorted  unsorted/bank_c1_hi_fa62.s  run=81
 C2:0000-C2:8000  unsorted  unsorted/bank_c2_lo.s
 C2:8000-C3:0000  unsorted  unsorted/bank_c2_hi.s  run=82
 C3:0000-C3:8000  unsorted  unsorted/bank_c3_lo.s
@@ -60,9 +62,10 @@ CD:9FB5-CD:A07F  scene  scene/places.s  run=8D
 CD:A07F-CD:A3EE  unsorted  unsorted/bank_cd_a07f.s  run=8D
 CD:A3EE-CD:A6FB  screen  screen/menu_switch.s  run=8D
 CD:A6FB-CD:A889  unsorted  unsorted/bank_cd_a6fb.s  run=8D
-CD:A889-CD:AC3D  screen  screen/palette_fades.s  run=8D
-CD:AC3D-CD:AFE2  scene  scene/follow.s  run=8D
-CD:AFE2-CD:B841  screen  screen/circle.s  run=8D
+CD:A889-CD:AB5F  screen  screen/palette_fades.s  run=8D
+CD:AB5F-CD:AC3D  scene  scene/map_state.s  run=8D
+CD:AC3D-CD:AFA1  scene  scene/follow.s  run=8D
+CD:AFA1-CD:B841  screen  screen/polygon.s  run=8D
 CD:B841-CE:0000  unsorted  unsorted/bank_cd_end.s  run=8D
 CE:0000-CE:8000  data  data/bank_ce_lo.s
 CE:8000-CF:0000  unsorted  unsorted/bank_ce_hi.s  run=8E

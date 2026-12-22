@@ -102,3 +102,11 @@ SCROLL_WORLD           $0080 ScrollMode  # mode 7 world map
 FM_SPELL_SCROLL        $0001 FrameMode   # the layers scroll as usual in spell frames
 FM_MENU                $4040 FrameMode   # menu frames; set in both bytes, tested in 8 bits ($40)
 FM_SPELL               $8080 FrameMode   # spell frames; set in both bytes, tested as the sign in 8 and 16 bits
+# layerMoveMode: bits 5-7 of the layer byte in the screen settings
+LAYER_LIST             $0020 LayerMove   # BG2 moves by a list of steps
+LAYER_DRIFT            $0040 LayerMove   # BG2 moves by itself, and with BG1
+LAYER_SWAPPED          $0080 LayerMove   # layer 1 of the map is shown by BG2, layer 2 by BG1
+# DMAP and BBAD in one word (VramTransfer::mode, dmaMode)
+DMA_VRAM_WORDS         $1801 DmaMode
+DMA_VRAM_LOW           $1800 DmaMode     # low bytes of VRAM: map of mode 7
+DMA_VRAM_HIGH          $1900 DmaMode     # high bytes: tiles of mode 7

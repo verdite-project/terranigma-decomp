@@ -1,0 +1,14 @@
+# Register contexts. Format: docs/database.md of the toolkit.
+CD:81CA-CD:837A D=$0800
+CD:9331-CD:935A X=Task Y=ptr scope=+task
+CD:935A-CD:93B2 X=Task Y=PalStep scope=+task
+CD:93B2-CD:940D X=Task scope=+task
+CD:940D-CD:9434 X=Task Y=ptr scope=+task
+CD:9434-CD:9470 X=Task Y=TileStep scope=+task
+CD:9470-CD:94C5 X=Task Y=VramTransfer scope=+task
+CD:983A-CD:9A0E Y=VramTransfer
+CD:9C4C-CD:9CD3 D=$0800
+CD:9CE6-CD:9DEF X=Actor
+CD:9F04-CD:9FB5 X=Actor
+CD:AFA1-CD:AFE2 X=Task Y=Actor scope=+task
+C6:E8F0-C6:E932 X=VramTransfer Y=VramTransfer

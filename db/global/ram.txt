@@ -76,12 +76,30 @@
 7E:04D2 2 ppuQueueLost        note=writes that found the queue full
 7E:04D4 2 ppuQueueCount       note=entries waiting in ppuQueue, at most 16
 7E:04D6 $20 ppuQueue          note=pairs of PPU register number and value, written by 86:8260 in the vertical blank
+7E:0464 1 screenWh0            note=copies of the PPU registers of the map, put back after a spell or a menu
+7E:0465 1 screenWh1
+7E:0466 1 screenWh2
+7E:0467 1 screenWh3
+7E:0468 1 screenTm
+7E:0469 1 screenTs
+7E:046A 1 screenCgwsel
+7E:046B 1 screenCgadsub
+7E:046C 1 screenBg12Nba
+7E:046D 1 screenBg1Sc
+7E:046E 1 screenBg2Sc
+7E:046F 1 screenW12Sel
+7E:0470 1 screenWObjSel
+7E:0471 3 screenColData        note=three writes to COLDATA
+7E:091C 2 screenSwitch         note=for the NMI: 0 nothing, n = record n - 1 of SpellScreens, negative = back to the screen of the map
+7F:0400 $200 savedPalette      note=copy of paletteBuffer during a spell, a menu, a fade
 7E:0082 2 vramQueueEnd        note=end of the VRAM transfer queue at 7E:0920
 7E:0084 2 vramQueueBytes      note=bytes in it, limit $281
 7E:0086 1 hdmaChannels        note=HDMAEN of this frame
 7E:0088 1 hdmaNextBit         note=bit of the next free channel
 7E:008A 2 hdmaNextEntry       note=offset of the next free channel record at $8C
 7E:0910 2 tileQueueEnd        note=bytes in the metatile queue at 7E:088E, limit $80
+7E:088E $82 tileQueue        of=TileWrite note=pairs of words, VRAM address and map word; address 0 ends it
+7E:0920 $2A vramQueue       of=VramTransfer note=transfers for the next NMI, 10 bytes each: bytes, VRAM address, source, bank, DMAP and BBAD; 0 ends it
 7E:0A00 $200 oamBuffer        note=sprite list for the DMA of the NMI
 7E:0C00 $20 oamHighBuffer
 7E:0C20 2 oamBytes            note=used bytes of oamBuffer
@@ -99,6 +117,37 @@
 7E:0824 2 scrollY2
 7E:0868 2 scrollMode          note=SCROLL_*
 7E:0866 2 screenHeight
+7E:0816 4 scrollStepX         note=way of this frame, BG1 and BG2
+7E:081A 4 scrollStepY
+7E:0826 4 mapWidth            note=in pixels, layers 1 and 2; the high byte is the number of screens
+7E:082A 4 mapHeight
+7E:082E 4 mapCells            note=number of cells (16 x 16 pixels); the high byte is the number of screens
+7E:0832 4 mapWords            note=address of the map words in bank $7E: 7E:A000, 7E:E000 or 7E:C000
+7E:0836 4 mapVram             note=VRAM address of the BG map
+7E:083A 4 blockTable          note=address of the block definitions in bank $7E: 7E:2000, 7E:3000
+7E:0852 4 newColumnVram       note=VRAM address + 1 of a column that the next NMI copies, 0 = none; BG1 and BG2
+7E:0856 4 newRowVram          note=the same for a row
+7E:085A 4 mapMaskX            note=mask that takes a pixel place into the map
+7E:085E 4 mapMaskY
+7E:0862 4 mapOffsetMask       note=mask for the number of a cell
+7E:086A 2 layerMoveMode       note=LAYER_*
+7E:086C 2 layer2MoveX         note=how BG2 moves with BG1: ratio, drift or list, see Scroll_MoveSecondLayer
+7E:086E 2 layer2MoveY
+7E:0870 2 layer2TimerX
+7E:0872 2 layer2TimerY
+7E:087C 2 cameraCells         note=number of cells inside the camera limits
+7E:087E 2 mapRowBytes         note=bytes of a row of map words of layer 1
+7E:0880 2 mapRowMask          note=mask for an offset inside a row; bit 15 = the map joins at its sides
+7E:0886 2 textScrollX         note=scroll position of BG3
+7E:0888 2 textScrollY
+7E:2000 $1000 blockTable1     note=512 blocks of four map words, layer 1
+7E:3000 $1000 blockTable2     note=the same for layer 2
+7E:2800 $400 worldBlocks      in=C6:8A0A-C6:8A32,CD:84F4-CD:86F8 note=world map: 256 blocks of four tile numbers
+7E:A000 $4000 mapWords1       note=map of layer 1: block number, from bit 9 on its attribute; world map: 64 rows of 256 bytes
+7E:C000 $2000 storedMap       note=map from which pieces are copied into mapWords1
+7E:E000 $2000 mapWords2       note=map of layer 2
+7F:0000 $200 blockAttributes1 in=CD:8DF8-CD:8ED6,CD:8FB4-CD:9223 note=attribute of each block of layer 1
+7F:0200 $200 blockAttributes2 note=of layer 2
 7E:0874 2 cameraMinX          note=limits of the camera in pixels
 7E:0876 2 cameraMinY
 7E:0878 2 cameraMaxX
@@ -112,6 +161,8 @@
 7E:095C 2 safeFacing
 7E:0962 2 playerTileX
 7E:0964 2 playerTileY
+7E:095E 2 playerMapX          note=playerLeft, taken into the map with mapMaskX
+7E:0960 2 playerMapY
 7E:0966 2 playerX             note=copy of the player's x
 7E:0968 2 playerY             note=player's y - 8
 7E:096E 2 pushTimer           note=frames the player has walked against a tile of type 5

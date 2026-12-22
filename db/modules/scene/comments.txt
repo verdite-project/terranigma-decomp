@@ -1,0 +1,364 @@
+# Header and line comments. Format: docs/database.md of the toolkit.
+C6:82EB head Clears all 63 actor records and their planes, and fills freeActorStack with the addresses of the
+C6:82EB head records, the first one on top; both ends of the actor list are empty. Any widths; keeps D, P.
+C6:82EB head Clobbers A, X.
+C6:832E head Takes a free actor record. In: 16-bit A and index, DB = $81. Out: carry clear, Y = record; carry
+C6:832E head set: none is free, Y = $1FC0 (behind the last one). D = 0 afterwards. Clobbers A.
+C6:834B head Gives the record X back to freeActorStack. Nothing calls it: the engine does the same in place.
+C6:8357 head Clears all 16 task records with their planes; taskBitmap and the list are empty. Any widths; keeps
+C6:8357 head D, P. Clobbers A, X.
+C6:8380 head Takes a free task record, from the last one down: record n belongs to bit 15 - n of taskBitmap.
+C6:8380 head In: 16-bit A and index, D = 0. Out: carry clear, Y = record; carry set: none is free. Clobbers A.
+C6:83A0 head Frees the record X in taskBitmap. In: 16-bit A and index, D = 0. Out: carry set = X was no record.
+C6:83A0 head Clobbers A, Y.
+C6:83BE head Unpacks the data at [packedSource] to unpackTo in unpackToBank ($7E or $7F). Packed data: number
+C6:83BE head of parts (byte; 0 and 1 both mean one), then for each part its unpacked size (word) and the packed
+C6:83BE head bytes. The bits in front of the bytes, eight at a time, say: 1 = one byte follows; 00 and two bits
+C6:83BE head = copy 2-5 bytes from 1-256 bytes back; 01 = copy with a distance of 13 bits and a length of 3
+C6:83BE head bits (3-9 bytes), or, when these are 0, a length byte (0 = end of the part). Every part starts at
+C6:83BE head unpackTo again. Any widths; D = 0. Out: packedSize. Keeps X, Y, DB, P; clobbers A, packedSource.
+C6:83D4 head One part and those behind it: unpackPartsLeft and packedSize are set, the caller has pushed P, DB,
+C6:83D4 head X, Y.
+C6:84AD head For Unpack_ToVram, four bytes for each mode: VMAIN, unused, DMAP, BBAD. 0 = tile data (words), 1 =
+C6:84AD head the high bytes only (tiles of mode 7), 2 = the low bytes only (map of mode 7).
+C6:84B9 head As Unpack_ToRam; but with unpackTo = 0 it unpacks the first $2000 bytes to unpackRing (7E:5000)
+C6:84B9 head and stops. The same registers. unpackTo is 1 afterwards in that case.
+C6:84E1 head Unpacks data straight into VRAM: A = mode (Unpack_VramModes), VMADD set by the caller. The bytes
+C6:84E1 head go through unpackRing, and each full ring is sent with DMA channel 0. When loadTo is not 0, loadTo
+C6:84E1 head - loadFrom is the number of bytes to send, rounded up to 256, whatever the size in the data says.
+C6:84E1 head For forced blank. Any width of A, 16-bit index, D = 0, DB = $81. Keeps X, Y, DB, P; clobbers A,
+C6:84E1 head packedSource; VMAIN = $80 afterwards.
+C6:865D head Sends the ring, $2000 bytes or what is left of packedSize (its high byte counts, so whole pages).
+C6:865D head When that was all, or when the ring is a buffer (unpackTo not 0), it leaves Unpack_ToVram at once.
+C6:865D head 8-bit A, 16-bit index, D = 0. Clobbers A, X.
+C6:86A8 head The same in the middle of a copy that crosses the end of the ring. Out: carry set = that was all.
+C6:86ED head Loads the map mapIndex: its header (Scene_ReadHeader) and then what its load script names. Runs in
+C6:86ED head forced blank. The first byte of a command has one bit for its kind (LOAD_*), $00 ends the script;
+C6:86ED head then the script nextScript runs, if a command has set one, else the camera limits and the measures
+C6:86ED head of both layers are worked out. In: 16-bit index, D = 0, DB = $81. Keeps P; clobbers A, X, Y and
+C6:86ED head the loader's cells $0800-$0809, $62-$6C. In the script reader scriptPtr is [$62] and Y the offset.
+C6:876E head Command $80 `tiles`: from, to (512 bytes each), layer, address, vram, one unused. Unpacks a part
+C6:876E head of a tile set into VRAM. Reached by JMP; returns to Scene_NextCommand. For layer 1 or 2 it also
+C6:876E head notes the upper bits of the tile numbers (layerTileBits). The AND with the cell $2000 at C6:87B9
+C6:876E head and C6:87DD is meant to be an AND with the number: it reads open bus, which gives $2020.
+C6:8903 head Command $40 `palette`: from, to, at (colours), address. Copies colours to paletteBuffer.
+C6:8930 head Command $20 `blocks`: from, to, at (64 bytes each, bit 7 of from: not packed), layer, address.
+C6:8930 head Block definitions to blockTable1 and blockTable2 (layer 1, 2 or both), the blocks of the world map
+C6:8930 head (layer 0). With bit 7 of layer: attributes of the blocks, bit 0 = for layer 1 (blockAttributes1),
+C6:8930 head bit 1 = for layer 2. Layer 3 with block definitions means one set for both layers (BLOCKS_SHARED).
+C6:8930 head Reached by JMP.
+C6:8A7D head Command $10 `tilemap`: layer, address; the data starts with its size in screens. Layer bit 0 = to
+C6:8A7D head mapWords1, bit 1 = to mapWords2, bit 7 = not packed; 0 = the map of the world (Load_WorldTilemap),
+C6:8A7D head 4 = the stored map from which scripts copy pieces.
+C6:8B58 head Unpacks a map of $01 by $03 screens for layer X (0 or 2) from [packedSource] to its map words.
+C6:8B58 head 8-bit A, 16-bit index, D = 0, DB = $81. Clobbers A.
+C6:8B6D head The same for a map that is not packed (loadLayers bit 7), for one or both layers. Reached by a
+C6:8B6D head branch from Load_Tilemap.
+C6:8BC6 head Notes the size of the map for layer X and copies it ($68:$66 to $6C:$6A). 8-bit A, 16-bit index.
+C6:8BD1 head A map for layer 1 whose place in the cache is not looked at (layer 0 in the command). Forgets the
+C6:8BD1 head tilemap of layer 1. Reached by JMP.
+C6:8C17 head Commands with first byte $08: display, goto, song, if, then, call, return; all others are labels
+C6:8C17 head and do nothing. A label or a goto ends a call whose number had bit 15 set. Reached by JMP.
+C6:8C61 head Sets the PPU for a map: A = settings byte. Bits 6-7 = layout (Screen_SetLayout), bits 0-5 = number
+C6:8C61 head of the record in the table D9:C2AE: main and sub screen, colour math, a flag byte, sizes of the BG
+C6:8C61 head maps, BG mode, movement of the second layer. All registers with a screen* copy go there too. Flag
+C6:8C61 head byte: bit 0, 1 = the tiles of BG1, BG2 have priority (layerTileBits); bits 4-5 = kept in
+C6:8C61 head screenFlagBits; bit 6 = screenHeight $100 instead of $E0; bit 7 clear = these priority bits are
+C6:8C61 head put into the blocks (blockFlags). In: 8-bit A, 16-bit index, D = 0, DB = $81. Keeps Y; clobbers A,
+C6:8C61 head X, $00.
+C6:8DB9 head Y = the two halves of A, the upper one in the low byte: a ratio for Math_Ratio. 8-bit A, 16-bit
+C6:8DB9 head index. Clobbers A.
+C6:8DC7 head Y = speed for LAYER_DRIFT from the signed byte A: of its amount the upper half are the pixels (low
+C6:8DC7 head byte of Y, with the sign), the lower half the frames (high byte, one less). The same registers.
+C6:8DE9 head Sets one of the four layouts (Screen_Layouts): places of tiles and maps in VRAM and the windows.
+C6:8DE9 head In: A = settings byte, 8-bit A, 16-bit index, DB = $81. Clobbers A, X.
+C6:8E5B head Four records of 16 bytes: OBSEL, BG12NBA, BG34NBA, W12SEL, W34SEL, WOBJSEL, WH2, WH3, then four
+C6:8E5B head words: address of the blocks of layer 2, of the map words of layer 2, VRAM address of the map of
+C6:8E5B head BG1, of BG2. Bits 6-7 of the settings byte are the number of the record.
+C6:8E9B head Command $04 `picture`: address, two bytes. The first 0 = nothing. The second: 0 = map of mode 7
+C6:8E9B head (low bytes from VRAM 0); 1, 2, 3 = map of BG1, BG2, BG3; bit 7 would give an address, but the AND
+C6:8E9B head with 0 makes it always 0. Reached by JMP.
+C6:8EFC head DMA of the picture unpacked at 7E:5000 to VRAM word X: its header holds width and height in bytes
+C6:8EFC head 1 and 3, the words start at byte 4. 8-bit A, 16-bit index, DB = $81. Clobbers A, X.
+C6:8F37 head Command $02 `sound`: kind, song, address. Loads the song into the sound CPU when it is songWanted
+C6:8F37 head and not there yet; kind not 0 also starts it. Waits until the sound CPU is ready. Out: carry set =
+C6:8F37 head it was another song, look at the next command. 8-bit A, 16-bit index, D = 0, DB = $81. Clobbers A,
+C6:8F37 head X, $66-$74.
+C6:8FAA head Command $01 `sprites`: slot, two bytes, address. Slot 0 unpacks a frame set to 7E:7000, any other
+C6:8FAA head a path set to 7F:4000 + $1000 * (first of the two bytes). Reached by JMP.
+C6:9005 head A = next byte of the load script, with 0 in its high byte. In: [$62] script, Y = offset, 16-bit
+C6:9005 head index, D = 0; any width of A. Moves Y on.
+C6:9010 head [$62] = load script of the map mapIndex (Scene_ScriptOfMap), Y = 0. 16-bit index, DB = $81.
+C6:9010 head Clobbers A, X; 8-bit A afterwards.
+C6:902C head Goes on in the script whose number is the next word. The same registers.
+C6:9035 head [$62] = script with the number X / 3 (Scene_ScriptByNumber), Y = 0. In: 16-bit A and index. 8-bit
+C6:9035 head A afterwards. Clobbers A.
+C6:9047 head `song`: reads the number of the song and one unused byte, and looks for the song in the script of
+C6:9047 head map 0, which is a list of `sound` commands. 8-bit A, 16-bit index. Clobbers A, X.
+C6:907D head `if`: flag and script number, two words. Goes to the script when the flag is not set, with bit 15
+C6:907D head when it is set. The same registers.
+C6:90A6 head `call`: runs a script and comes back. Pushes scriptCall, the script pointer and offset; bit 14 of
+C6:90A6 head scriptCall marks the call, bit 15 of the number a call that ends at the next label. Never returns
+C6:90A6 head by RTS: it goes on in Scene_NextCommand.
+C6:90CB head At the end of a script or at `return`: goes back to the caller if there is one (then the return
+C6:90CB head address of this routine is dropped).
+C6:90D1 head Takes the state of the calling script from the stack, below one return address. Clobbers X, Y.
+C6:90DE head At a label or goto: ends a call of the kind that has bit 15 in scriptCall.
+C6:90E7 head Reads the three bytes of an asset address from the script into the cell X (address, bank). Bits
+C6:90E7 head 15-22 of the three bytes are the distance in half banks from the bank of the script; upper halves
+C6:90E7 head are read through banks $80-$BF, lower halves through $C0-$FF. In: Y = offset, 16-bit index, D = 0,
+C6:90E7 head DB = $81; any width of A. Moves Y on; keeps P, clobbers A.
+C6:9145 head Compares the address [$66] with the one kept at X (three bytes), and keeps the new one. Out: carry
+C6:9145 head clear = the same, it is loaded already. In: 16-bit index, D = 0, DB = $81; any width of A. Keeps
+C6:9145 head X, Y; clobbers A.
+C6:916E head The same for a tile set, which takes several of the eight places in tileSlots (each for $800 words
+C6:916E head of VRAM): X = the first. The number comes from loadFrom and loadTo. When it differs, the places of
+C6:916E head the new set get its address, and further ones that still hold the rest of the overwritten set are
+C6:916E head cleared. In: 16-bit index, D = 0, DB = $81. Keeps X only when it is the same; clobbers A, $0E-$12,
+C6:916E head $6A-$6C.
+C6:9217 head Which tile set is in the tile slot X? Out: carry clear, [$66] = its address, loadFrom = 0, loadTo
+C6:9217 head = its bytes ($1000 for each slot), X = the slot behind it; carry set = the slot is empty. In:
+C6:9217 head 16-bit index, DB = $81. Clobbers A, $0E.
+C6:925C head Marks the eight tile slots as empty. Any width of A, 16-bit index, DB = $81. Keeps X, P; A is not
+C6:925C head touched.
+C6:927E head Copies the bytes loadFrom to loadTo of the block [$66] to [$6A] + loadAt with MVN (copyRoutine).
+C6:927E head Any width of A, 16-bit index, D = 0, DB = $81. Keeps X, Y, P; clobbers A.
+C6:92AC head Puts layerTileBits (priority and upper tile number bits; bit 9 is cleared before) into all 512
+C6:92AC head blocks of layer X (0 or 2), unless blockFlags bit 0 is clear. In: 16-bit A and index, DB = $81, D
+C6:92AC head = 0. Keeps X, Y, DB; clobbers A, $0E, $10.
+C6:9305 head Copies the blocks of layer 1 to layer 2 when one set serves both (BLOCKS_SHARED). Out: A = $FFFF
+C6:9305 head when copied, else blockFlags. The same registers; clobbers X, $66-$6C.
+C6:9332 head Makes the map words of layer X complete: a word is the block number (9 bits) and above it the 7
+C6:9332 head bits of the block's attribute. In: 16-bit index, D = 0, DB = $81. 8-bit A afterwards. Keeps Y, DB;
+C6:9332 head clobbers A, X, $0E, $10, $66, $68.
+C6:9371 head Camera limits of the map from the table D9:C57A (left, width, top, height in screens; $FF = the
+C6:9371 head whole map), and the camera at their upper left corner. In: 8-bit A, 16-bit index, DB = $81.
+C6:9371 head Clobbers A, X, Y.
+C6:93F8 head Works out what the other routines need from the size of layer X (0 or 2) in screens: masks for x,
+C6:93F8 head y and the offset (mapMaskX, mapMaskY, mapOffsetMask), for layer 1 also mapRowBytes and mapRowMask.
+C6:93F8 head In: 16-bit index, DB = $81; any width of A. Keeps X, Y, P; clobbers A.
+C6:942D head A = mask for a width or height of A screens (1-16), by Map_PixelMasks. A size that is not 1, 2, 4
+C6:942D head or 8 gets the mask of 16. 16-bit A and index. Keeps X.
+C6:945A head A = mask for the offset of a cell in a map of A screens: Map_OffsetMasks, more than 16 screens
+C6:945A head $1FFF, layer 1 in SCROLL_WORLD Map_OffsetMasksWorld. 16-bit A and index. Keeps X.
+C6:94CD head A = mask for the offset in a row of a map of A screens in width (Map_RowMasks, for SCROLL_WORLD
+C6:94CD head Map_RowMasksWorld); bit 15 = the width is a power of two, and the map joins at its sides. The same
+C6:94CD head registers.
+C6:9536 head Notes the size of the map for layer X: $01 screens wide, $03 high. A map of more than 16 screens
+C6:9536 head in layer 1 also covers the place of the stored map, which is forgotten then; in layer 2 the game
+C6:9536 head stops here in an endless loop. 8-bit A, 16-bit index, D = 0, DB = $81. Clobbers A.
+C6:955C head Reads the two bytes in front of the actor list of the map mapIndex (list tables C2:8000 and
+C6:955C head C3:8000): the first goes to the upper half of mapFlags, the second is the settings byte for
+C6:955C head Screen_ApplySettings. gameVars+6 is cleared, but on maps with MAPF_4000. A map without a list or
+C6:955C head with $FF keeps all. In: 16-bit index, D = 0, DB = $81. 8-bit A afterwards. Clobbers A, X, $6E,
+C6:955C head $70.
+C6:959C head Load script for each map: three bytes, bank 0 = none.
+C6:A28C head Load script for each number that goto, call, then and if use.
+C6:B8D6 head Clears the work RAM at start, both banks but the stack page $0100-$01FF, and gives some cells
+C6:B8D6 head their first values. Any widths, D = 0. Keeps P; clobbers A, X, Y.
+C6:B900 head Common part: the cells in Memory_FirstValues (bank DB) and Memory_FirstValues7E (bank $7E). The
+C6:B900 head caller has pushed P.
+C6:B93A head Only the first values, for a new start from the menu. The same registers.
+C6:B93F head Pairs of words, address and value; a negative word ends the list.
+C6:B9C9 head The same for bank $7E; it is empty.
+C6:B9CB head Sets the PPU and CPU registers at start from Hardware_FirstValues. In: 16-bit index, DB = $81 or
+C6:B9CB head another bank with the registers. Keeps P; clobbers A, X, Y.
+C6:B9E8 head Entries of three bytes, register and value; a negative word ends the list.
+C6:BACE head Empties the list of the drawn actors (7E:0200-03FF, see Draw_Sort) and puts the end mark $FFFF
+C6:BACE head behind it, at 7E:0400. Any widths; keeps D, P. Clobbers A, X.
+C6:BAEF head Body box of the actor X (boxX, boxWidth, boxY, boxHeight) from the first four bytes of its frame,
+C6:BAEF head which are signed. The frame is ActorMotion::pieces in the bank of byte $12 of the record. In:
+C6:BAEF head 16-bit index; any width of A. Keeps X, DB, P; clobbers A, Y.
+C7:C0D6 head One step of COP_CHASE_STEP for the actor X: the current movement goes on at ActorWork::chaseCode
+C7:C0D6 head (jump by RTS), unless a pause runs (upper byte of animTimer). Out: xStep, yStep, animation; carry
+C7:C0D6 head set = the time is over. In: 16-bit A and index, D = 0, DB = $81. Clobbers A, Y, $00-$06, $1C, $22.
+C7:C0FF head Takes aim at the actor in ActorWork::workC, 8 pixels above its place: by the signs and the larger
+C7:C0FF head of both distances it picks one of eight parts, takes the slope (0-16) and turns the actor by at
+C7:C0FF head most one of 16 directions. Each part computes a step along the slope and swaps or negates it for
+C7:C0FF head its octant; directions count from up (0) clockwise. The same registers.
+C7:C16C head Directions 0 and 1.
+C7:C187 head Directions 2 and 3.
+C7:C19E head Directions 4 and 5.
+C7:C1AD head Directions 6 and 7.
+C7:C1C4 head Directions 8 and 9.
+C7:C1DF head Directions 10 and 11.
+C7:C1F6 head Directions 12 and 13.
+C7:C215 head Directions 14 and 15.
+C7:C229 head Common end: counts the time (work12, negative = no end), plays the animation, stores the step $00,
+C7:C229 head $02; after turnTime frames the next step takes aim again.
+C7:C296 head Goes on straight with the last step, always with carry set.
+C7:C2C7 head Slope for the parts whose larger distance is y: number into ActorWork::work2 from $1C (x) and $22
+C7:C2C7 head (y); 0 = diagonal, 16 = straight. It divides x by y / 16 and takes 16 minus the result, but reads
+C7:C2C7 head the remainder ($4216), not the quotient ($4214): so the aim is right only by chance. Also clears
+C7:C2C7 head the phase work0. 16-bit A and index, DB = $81. Clobbers A, Y.
+C7:C2DC head The same for a larger distance in x.
+C7:C32C head Movement of this frame along the slope work2: adds as many entries of Chase_Steps as the speed
+C7:C32C head (low byte of work8) says, from the phase work0 on, 16 entries for one round. Out: $00 = pixels
+C7:C32C head along the larger distance, $02 = along the other. 16-bit A and index, D = 0. Keeps X; clobbers A,
+C7:C32C head $04, $06.
+C7:C381 head New direction from the slope for the parts that start at a straight direction, A = 0, 4, 8, 12:
+C7:C381 head slope 0-4 adds 1, 5-12 adds 2, 13-16 nothing. Then Chase_SetDirection. In Chase_Directions the
+C7:C381 head first two are the other way round.
+C7:C395 head The same for the parts that lead to a straight one, A = 2, 6, 10, 14: slope 0-4 adds nothing, 5-12
+C7:C395 head adds 2, 13-16 adds 1.
+C7:C3A9 head Turns the actor to direction (A on the stack + Y) & 15. When it is more than one away from the
+C7:C3A9 head present one (ActorMotion::talkRoutine, negative = none yet), the actor turns only by one, and the
+C7:C3A9 head slope, facing and movement come from Chase_Directions; that part drops the return address and
+C7:C3A9 head jumps to the movement. Sets the animation velNumber + direction, or velNumber alone when it has
+C7:C3A9 head bit 15.
+C7:C45E head For each of the 16 directions: address of the movement, slope, facing.
+C7:C49E head Steps for the slopes 0-16: 16 words each, the pixels in the smaller direction for one pixel in the
+C7:C49E head larger one.
+C7:C6BE head x of an actor on a circle for COP_ORBIT_STEP: $1C + radius (low byte of animTimer) * SineWords at
+C7:C6BE head work0 (byte offset of a word, 512 steps). In: X = actor, 16-bit A and index, DB = $81. Keeps X;
+C7:C6BE head clobbers A, Y.
+C7:C6EC head y = $22 + radius * SineWords in the same way, a quarter turn behind.
+C7:C71A head A = the upper byte of 2 * (WRMPYA * A): a radius times an amount of sine. With an odd factor and a
+C7:C71A head carry out of the doubling it makes $100 of it. In: 8-bit A. 16-bit A afterwards.
+C7:CD62 head Asks for the sound effect A on port 3 (soundPort3) at the next NMI. DB = $81; any widths. Keeps
+C7:CD62 head all.
+C7:CD6A head The same for port 2.
+C7:CD72 head As Arc_Init, but does nothing and returns with carry clear when workX is 0. Nothing calls it.
+C7:CD7A head Prepares the flight of the actor X from its place to the point in ActorWork::workX, workY
+C7:CD7A head (COP_ARC_INIT): work0, work2 = half the distance in x and y, workC = signs (bit 1 x, bit 0 y),
+C7:CD7A head work8 = 0 (angle), and workX, workY become the middle. 16-bit A and index, DB = $81. Out: carry
+C7:CD7A head set. Clobbers A, $00, $1C, $22.
+C7:CDF3 head Place of the actor at angle work8 (0 = start, 128 = goal): middle + half the distance * cosine,
+C7:CDF3 head the same cosine for x and y. So the way is a straight line, slow at both ends. 16-bit A and index,
+C7:CDF3 head D = 0, DB = $81. Keeps X, P; clobbers A, Y, $1C, $22.
+CD:86F8 head Changes the map when nextMap is not 0 and no song waits (songRequest): fade-out (unless mapLoading
+CD:86F8 head says it is done), NMI off, map numbers, mark for the visited places, Map_Build, NMI on, fade-in
+CD:86F8 head (unless mapLoading+1 is set). In: 8-bit A, 16-bit index, D = 0, DB = $81. Clobbers all.
+CD:8756 head Is the player's tile in one of the exits of the map? Carry clear = yes. Nothing calls it, and it
+CD:8756 head expects DB = $C1.
+CD:8797 head Looks whether the player stands on an exit of the map and takes it then (Map_TakeExit). The list
+CD:8797 head Map_Exits has 12 bytes for each exit, $FF ends it; the player must be in the area by tiles and
+CD:8797 head also with playerMapX, playerMapY not more than its size - 15 pixels from its corner. Not while a
+CD:8797 head spell is cast. In: 16-bit index, D = 0, DB = $81; 8-bit A afterwards. Clobbers all.
+CD:883E head Takes the exit X: sets nextMap, mapChangeKind, arrivalX, arrivalY, arrivalAnim, plays a sound and
+CD:883E head stops the player's control (bit 15 of playerState). When the low half of byte 7 is not 0, the
+CD:883E head player walks out by a script (Map_LeaveScripts) for mapLeaveDelay frames, and mapIndex = 0 stops
+CD:883E head further tests. The upper half of byte 7 then moves the arrival place by Map_ArrivalShifts. Out:
+CD:883E head carry set = the flags allow no exit. In: 8-bit A, 16-bit index, D = 0, DB = $81. Clobbers all.
+CD:8911 head Exit with several goals: Y = address of a list in bank $81 (seen through DB) with entries of 10
+CD:8911 head bytes: flag, map, and bytes 6-11 of an exit. Takes the first entry whose flag is set, or with bit
+CD:8911 head 7 in byte 6 of the exit the first whose flag is not set; flag 0 always, $FFFF = no exit. Out: Y =
+CD:8911 head map, X = entry - 2, so that the bytes 6-11 are where they are in an exit; carry set = none. 16-bit
+CD:8911 head index; keeps P but carry. Clobbers A.
+CD:895B head Scripts with which the player leaves the map, three bytes each, for the numbers 1-14.
+CD:8985 head Shift in x and y for the numbers 0-14.
+CD:89C1 head Frames for the player's script before the screen gets dark, for each mapChangeKind.
+CD:89C9 head Makes the screen dark in the way of mapChangeKind (MAPCHANGE_*), after mapLeaveDelay frames; each
+CD:89C9 head frame runs in Frame_RunNested. In: 8-bit A, 16-bit index, DB = $81. Clobbers A.
+CD:8A01 head Kind 1: five frames for each step of brightness.
+CD:8A15 head Kinds 2 and 3.
+CD:8A1D head Kinds 4 and 5: two frames for each step, with a growing mosaic of BG1 and BG2.
+CD:8A3B head Kinds 6 and 7: all colours go up to white in 37 steps, then the screen gets dark slowly, and the
+CD:8A3B head colours come back from the copy.
+CD:8A64 head The way back to full brightness, by mapChangeKind: 0 and 2 plain, one frame for each step. The
+CD:8A64 head same registers.
+CD:8A90 head Kinds 1 and 6: five frames for each step.
+CD:8AA6 head Kinds 3 and 5.
+CD:8AB0 head Kind 4.
+CD:8AD0 head Kind 7: starts with all colours white, and lets them go down to their own in 33 steps.
+CD:8AED head Builds the map mapIndex in forced blank: clears the cells of the last one, loads the assets
+CD:8AED head (Scene_Load), empties the pools, makes the actors, applies the pieces of the map that flags change
+CD:8AED head and the opened chests, runs the actors twice and the tasks once, fills both layers and copies the
+CD:8AED head sprite list. In: 8-bit A, 16-bit index, D = 0, DB = $81. Clobbers all.
+CD:8C63 head A = VRAM address of the map word at pixel $1C, $22 of layer X. For layers of one screen in VRAM.
+CD:8C63 head 16-bit A and index, D = 0, DB = $81. Keeps X, Y.
+CD:8C7E head X = byte offset of the map word for the map point $1C, $22 (pixels, taken modulo the size of the
+CD:8C7E head map) in the map words of layer X (0 or 2); X from $80 on = in the stored map. In: 16-bit A and
+CD:8C7E head index, D = 0, DB = $81. Keeps Y; clobbers A.
+CD:8CE1 head X = offset of the cell on the right. Out: carry set = it went round the edge of the map (only when
+CD:8CE1 head the width is a power of two, mapRowMask). Any widths with 16-bit index; DB = $81. Keeps Y, P but
+CD:8CE1 head carry; clobbers A.
+CD:8D10 head The same for the cell on the left.
+CD:8D3D head The same for the cell below; carry set = it went from the last row to the first.
+CD:8D55 head The same for the cell above. The offset wraps with the area in cells of layer 1.
+CD:8D6D head X = offset of the byte cell for the point $1C, $22 in the 64 rows of the world map at 7E:A000. An
+CD:8D6D head offset of $4000 or more gives 0. 16-bit A and index, D = 0, DB = $81. Keeps Y; clobbers A.
+CD:8DA6 head Older forms of the four neighbours for rows of 256 bytes, which nothing calls: right.
+CD:8DC0 head Left.
+CD:8DDA head Below.
+CD:8DE9 head Above.
+CD:8DF8 head Puts block A (its number, 9 bits) into the map of layer 1 at the point $1C, $22, with its
+CD:8DF8 head attribute; when that place is on the screen, its four map words go to tileQueue, at offset Y, half
+CD:8DF8 head by half. Out: Y and tileQueueEnd behind them. In: 16-bit index, D = 0, DB = $81; any width of A.
+CD:8DF8 head Keeps X, P; clobbers A, $00.
+CD:8ED6 head The same for layer 2.
+CD:8FB4 head Applies the changes of the map for which a flag is set. The list D9:D4E7 has 8 bytes for each
+CD:8FB4 head piece: map number (bit 13 = in layer 2, bit 14 = belongs to the flag of the piece before, bit 15 =
+CD:8FB4 head end), then either x, y of the source, width, height, x, y of the target (blocks, one byte each),
+CD:8FB4 head or $FFFF, a block number and x, y for one block. The first group belongs to flag $280, each next
+CD:8FB4 head one to the flag behind. In: 16-bit index, D = 0, DB = $81. 8-bit A afterwards. Clobbers all,
+CD:8FB4 head $00-$12, $1C, $22 and the four cells from 7E:0912.
+CD:908D head $02 = 0 or 2, the layer of the piece X. 16-bit A.
+CD:90A1 head Copies a rectangle of map words inside layer $02: from the point $1C, $22 to the target in
+CD:90A1 head 7E:0914, size in 7E:0912, 0913 (blocks). 16-bit index, D = 0, DB = $81; keeps P. Clobbers A, X,
+CD:90A1 head $04-$12, $1C, $22.
+CD:9105 head Copies one map word of layer $02 from offset $04 to $08. 8-bit A before and after.
+CD:912B head Shows the chests of the map as open whose flag ($500 + number) is set. The list from the table
+CD:912B head D9:D859 has entries of 7, 9 or 11 bytes, by bits 7 and 6 of the third byte. In: 16-bit index, D =
+CD:912B head 0, DB = $81. Keeps P; clobbers A, X, $00, $1C, $22.
+CD:91A2 head Puts the picture of the opened chest at the place of entry X: block $F1 for $F0, else $F9; nothing
+CD:91A2 head when it is $F1 already. 16-bit A and index. Keeps X.
+CD:91E4 head Puts block A with its attribute into the map of layer 1 at the point $1C, $22, without the screen.
+CD:91E4 head 16-bit index, D = 0, DB = $81; any width of A. Keeps X, P; clobbers A, $00.
+CD:91EB head The same at the place of the actor X. Nothing calls it.
+CD:95A8 head Adds 7E:09CF to the counter 7E:07ED, both in BCD, up to a limit: 999 is meant, but the comparison
+CD:95A8 head is with the binary number 1000 ($03E8) and the value stored $03E7. Nothing calls it. 16-bit A, DB
+CD:95A8 head = $81.
+CD:95C0 head Takes 7E:09CF from the counter 7E:07ED (BCD). Out: carry clear = not enough, the counter stays.
+CD:95C0 head 16-bit A, DB = $81. Clobbers A.
+CD:95DB head Adds moneyAmount to money (BCD), up to 99999. 16-bit A, DB = $81. Clobbers A.
+CD:95FF head Takes moneyAmount from money. Out: carry clear = not enough, money stays. 16-bit A, DB = $81.
+CD:95FF head Clobbers A.
+CD:9628 head A = how many of item A the player has, 0 = none. In: 16-bit A and index, D = 0. Keeps X; clobbers
+CD:9628 head $00, $04.
+CD:9653 head Puts one of itemNumber into inventory. Out: carry set = no free place, or there are nine already.
+CD:9653 head In: 16-bit index, D = 0, DB = $81; any width of A. Keeps X, P but carry; clobbers A, $00, $04.
+CD:96A0 head Takes one of itemNumber out of inventory; when it was the last one and it is activeItem, that is
+CD:96A0 head put away too (84:D606). Item 0 does nothing. Out: carry set = the player has none. The same
+CD:96A0 head registers.
+CD:96ED head Is there room for item A? Out: carry clear = yes; carry set = no, and itemFull = the item when
+CD:96ED head there are nine already, else 0. In: 16-bit A and index, D = 0, DB = $81. Keeps X, P but carry;
+CD:96ED head clobbers A, Y, $04.
+CD:9732 head Part of inventory in which item A can lie: X = first offset, $04 = end. The items $01-$0F,
+CD:9732 head $7A-$7F, $9C-$9F and from $BC on have a place of their own each (one entry), the others share a
+CD:9732 head range: $10-$79 offsets 0-$35, $80-$9B $48-$5F, $A0-$BB $68-$7F. In: 8-bit A, 16-bit index, D = 0.
+CD:9732 head Clobbers A.
+CD:9790 head Offset in inventory for the items $01-$0F.
+CD:9FB5 head On maps with MAPF_4000: keeps the place where the player leaves the map in returnMap2, returnX2,
+CD:9FB5 head returnY2, returnFacing2, one block in front of the exit. 8-bit A before and after, DB = $81. Keeps
+CD:9FB5 head X, Y. Clobbers A.
+CD:A022 head Sets the bit of the map in placesVisited, for maps from $100 on. In: 16-bit index, DB = $81; any
+CD:A022 head width of A. Keeps DB, P; clobbers A, X, Y.
+CD:A051 head Carry set = map A has been visited (0: never). 16-bit A and index. Keeps X; clobbers A.
+CD:AB5F head Older form of reading the velocity lists of an actor, with far pointers; nothing calls it.
+CD:ABDA head Marks the room for frame sets, tiles and streamed graphics of the actors as empty, at a map
+CD:ABDA head change. Any width of A, DB = $81, D = 0. Keeps all.
+CD:AC01 head A = (low byte of A) * 16. 16-bit A.
+CD:AC09 head Colours of the text layer for this map: status display colours but on MAPF_4000 maps, two of them
+CD:AC09 head only on maps without fights. 8-bit A before and after, DB = $81. Clobbers A.
+CD:AC3D head One step of COP_FOLLOW_ACTOR: moves the actor X behind the actor Y at a distance of 16 pixels, on
+CD:AC3D head its trail. ActorWork::workX, workY hold the last place of the leader; the axis in which it moved
+CD:AC3D head gets the distance, in the other one the actor closes up by at most 2 pixels a frame. Then the
+CD:AC3D head animation: table [$66] of bytes, by direction (0 down, 1 up, 2 sideways, bit 14 of oamAttr turns
+CD:AC3D head it to the left) + 0, 4 or 8 for standing, walking, running, as the leader does. In: 16-bit A and
+CD:AC3D head index, D = 0, DB = $81. Keeps X; clobbers A, Y, $00, $02, $1C-$24.
+CD:AD72 head yStep = up to 2 pixels towards the leader's y. 16-bit A and index. Clobbers A.
+CD:AD9E head xStep = way that leaves 16 pixels to the leader. Out: carry set = it is farther than that; clear =
+CD:AD9E head no step. Clobbers A.
+CD:ADCA head As Follow_AlignY for x.
+CD:ADF6 head As Follow_KeepX for y.
+CD:AE22 head Sprite priority 3 for the follower while its body box touches a cell of type $16, else 0. Not
+CD:AE22 head while the player leaves the map or in some other states of playerState. In: X = actor, 16-bit A
+CD:AE22 head and index. Keeps X; clobbers A, Y, $00, $02, $1C-$24.
+CD:AEA3 head Carry set = the cell X of layer 1 has type $16. 16-bit A. Clobbers A.
+CD:AEB3 head Adds to A the offset 0, 4 or 8 for standing, walking and running of the leader Y: from its
+CD:AEB3 head animation number by Follow_AnimKinds, for the player by the lists of its graphics set. 16-bit A
+CD:AEB3 head and index. Keeps X, Y; clobbers $02.
+CD:AED2 head Offset for the animation numbers 0-15 of a leader who is not the player.
+CD:AF26 head Six words: offset of the lists for a graphics set of the player. Then the lists: animation numbers
+CD:AF26 head for walking, $FF, for running, $FF.

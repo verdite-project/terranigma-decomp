@@ -1,0 +1,16 @@
+# <range> <type>
+C6:84AD-C6:84B9 bytes cols=4       # Unpack_VramModes
+C6:8E5B-C6:8E9B bytes cols=16      # Screen_Layouts
+C6:943A-C6:945A words cols=8       # Map_PixelMasks
+C6:948D-C6:94AD words cols=8       # Map_OffsetMasks
+C6:94AD-C6:94CD words cols=8       # Map_OffsetMasksWorld
+C6:94F6-C6:9516 words cols=8       # Map_RowMasks
+C6:9516-C6:9536 words cols=8       # Map_RowMasksWorld
+C6:B93F-C6:B9C9 words cols=2       # Memory_FirstValues
+C6:B9E8-C6:BACE bytes cols=3       # Hardware_FirstValues
+CD:895B-CD:8985 ptr24 to=code      # Map_LeaveScripts
+CD:8985-CD:89C1 words cols=2       # Map_ArrivalShifts
+CD:89C1-CD:89C9 bytes cols=8       # Map_LeaveDelays
+CD:9790-CD:979F bytes cols=15      # Item_PlacesOfFirst
+CD:A078-CD:A07F bytes cols=8       # Map_BitMasks
+CD:AED2-CD:AEE2 bytes cols=16      # Follow_AnimKinds

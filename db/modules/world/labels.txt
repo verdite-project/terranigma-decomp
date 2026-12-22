@@ -1,0 +1,23 @@
+# World map. <address> <kind> <name>
+CD:84F4 routine World_LoadRows
+CD:84FD local nextRow
+CD:850A routine World_LoadRow
+CD:8524 local haveOffset
+CD:8548 local lowerHalf
+CD:855D routine World_ApplyPieces
+CD:856C local haveList
+CD:856D local nextPiece
+CD:8574 local testPiece
+CD:8598 local skipPiece
+CD:85A3 local copyPiece
+CD:85C7 routine World_BuildColumn
+CD:85FC local blockHalf
+CD:8606 local nextCell
+CD:862F routine World_BuildRow
+CD:8683 local blockHalf
+CD:8693 local nextCell
+CD:86BE local bufferStart
+CD:86C3 local lastTile
+CD:86D5 local bufferStart2
+CD:86D8 local lastTile2
+CD:86F5 local done

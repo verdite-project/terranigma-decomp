@@ -26,3 +26,4 @@ ptrfield C7:C45E ptr16 bank=87 stride=4 count=16
 ptrimm C0:B0CB bank=87
 ptrimm C7:C272 bank=87
 ptrimm C7:C28F bank=87
+seed 8D:AB5F m16 x16 t2       # VelList_ReadLong: no caller
