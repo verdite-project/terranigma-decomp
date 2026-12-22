@@ -75,8 +75,8 @@ F3:0000-F4:0000  unsorted  unsorted/bank_f3.s
 F4:0000-F5:0000  unsorted  unsorted/bank_f4.s
 F5:0000-F6:0000  unsorted  unsorted/bank_f5.s
 F6:0000-F6:8000  unsorted  unsorted/bank_f6_lo.s
-F6:8000-F6:C000  text  text/font.s
-F6:C000-F7:0000  unsorted  unsorted/bank_f6_hi.s
+F6:8000-F6:C000  text  text/font.s  run=B6
+F6:C000-F7:0000  unsorted  unsorted/bank_f6_hi.s  run=B6
 F7:0000-F8:0000  unsorted  unsorted/bank_f7.s
 F8:0000-F9:0000  unsorted  unsorted/bank_f8.s
 F9:0000-FA:0000  unsorted  unsorted/bank_f9.s
