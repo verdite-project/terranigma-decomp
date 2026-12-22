@@ -105,7 +105,8 @@ The part of the frame at `JMP ($049E)` (80:805A) has three targets, 80:805D, 808
 ## Numbers that are addresses
 
 Records name other records by address, and the reader subtracts the base of the table to get an index: `SBC #$C2AE / TAX / LDA $99C2AE,x`. Offsets count from a base that the reader adds. In both cases the base is a plain number in the code.
-Each such place has a `ptrimm` line, here or in `tools/formats/pointers.py` (`BASES`); a new reader of a table needs one too, because no tool finds it.
+Each such place has a `ptrimm` line, here or in `tools/formats/pointers.py` (`BASES`); a new reader of a table needs one too. `python tools/emu/joblists/auditjobs.py LIST` finds it when a job of the list runs it.
+The index has 16 bits, so a record that lies below its table would be looked for in the next bank: a `unit` keeps table and records in one piece (`db/seeds.txt`).
 
 Scripts run with DB = $81. Where the trace does not know that, a `ptrimm` line gives the bank of `LDA $F422,y` and its like.
 
@@ -118,11 +119,38 @@ An address can also be the argument of a routine, with its bank as a constant of
 | 87:CD0E, 87:CD38 | Y: text of a menu | 92 (`ptrimm` at each call) |
 | 87:9313 | Y: where the caller goes on, less one | 87 (`ptrimm ... minus1`) |
 
-The reverse case: `LDX #$E080` at C5:FAA2 is the Y of a sprite out of sight, not an address in bank 81, though it is stored in a cell that is used as a pointer elsewhere. A line in `db/modules/unsorted/operands.txt` says so.
+The reverse case: `LDX #$E080` at C5:FAA2 is the Y of a sprite out of sight, not an address in bank 81, though it is stored in a cell that is used as a pointer elsewhere. A line in `db/modules/screen/operands.txt` says so.
 
 COP $65 with $FFFF as its first parameter has no address there. A `COP $01` at the end of a script can stand in front of a table (CD:E311, CD:EB77) or a text; `cops.py` takes the bytes behind it as code only when no reader of a table names them.
 Six `BRK` are in the map. The vector C0:8013 leads to 85:FB99, which writes A to FF:8000 (ROM) and returns with `RTI`, so the code goes on two bytes behind the `BRK`.
 Five are the last case of comparisons (C5:CED2, C5:D20F, C5:D26E, C5:ED17, CD:C794); C0:9E12 is where COP $6A goes when no task is free.
+
+## What keeps its place
+
+A `unit` holds things together that the game reaches from one address; `python tools/build.py --shift ...` never parts one. The larger ones:
+
+| Unit | Why |
+|---|---|
+| header of a script and the code behind it (`db/actors/trace.txt`) | a list names the header, the task starts behind it |
+| E1:8000-E1:FFFF, E2:8000-E2:FFFF | four sets of tiles of the player, $4000 bytes each. C0:F136 copies the second row of a picture from $200 behind the first, so the last pictures of a set need what follows |
+| F1:E571-F1:EA71 | tiles of the items and the colours behind them, for the same reason |
+| DD:8000-DD:FBE0, DE:8000-DE:F6AB | tile animations: the tables hold offsets from the start of the bank |
+| tables of records in banks 8D, 92 and 99 | the reader takes the base of the table off an address (above) |
+
+The second row of the last pictures of E2 is read over the end of the bank, from A2:0000 on, which is work RAM. Among those bytes are $D3-$D5, the address of the glyph drawn last.
+So a ROM in which the font (F6:8000) has moved writes another byte to VRAM $82D4 or $8254. This is what the original does with its own address; the picture is the same.
+
+`fixed` in `db/modules.txt` are the header, D8:0000-D8:0FFF, D9:0000 and DB:8000: 8D:850A computes the address of a row of the world map from a bank and an offset. FD:8000-FD:8D37 is the end of the sample stream (below).
+
+These half banks move in none of the builds `rotate`, `rotate=256` and `pad=16,data=16`:
+
+| Half bank | Why |
+|---|---|
+| D9:0000, DB:8000 | world map, `fixed` |
+| DD:8000, DE:8000, E1:8000, E2:8000, F5:0000 | one unit or one object fills the half bank |
+| FA:8000, FB:8000, FC:8000, FD:8000-FD:8D37 | the stream of samples starts in FA and goes on at $8000 of each bank (C6:AB1E); a file of its own holds the end of it, so that the rest of FD moves |
+| F7:8000, F8:8000 | no reader is known, so nothing can go wrong there |
+| FE:0000, FF:0000 | filler |
 
 ## Code that nothing reaches
 

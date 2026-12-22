@@ -225,7 +225,8 @@ FB:8000-FC:0000  unsorted  unsorted/bank_fb.s  run=BB
 FC:0000-FC:8000  data  data/bank_fc_lo.s
 FC:8000-FD:0000  unsorted  unsorted/bank_fc.s  run=BC
 FD:0000-FD:8000  unsorted  unsorted/bank_fd.s
-FD:8000-FD:B0B6  data  data/bank_fd_hi.s  run=BD
+FD:8000-FD:8D38  data  data/samples_fd.s  fixed  run=BD
+FD:8D38-FD:B0B6  data  data/bank_fd_hi.s  run=BD
 FD:B0B6-FE:0000  data  data/bank_fd_end.s  run=BD
 FE:0000-FE:8000  unsorted  unsorted/bank_fe.s
 FE:8000-FF:0000  data  data/bank_fe_hi.s  run=BE

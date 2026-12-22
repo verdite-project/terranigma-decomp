@@ -49,7 +49,7 @@ The two coverage sets are kept in separate files, `merged.cov.tsv` and `merged_f
 
 Every job with an action has a requirement that proves it: the map ran with the change to it finished, the thing is
 in the bag, the menu's own loop ran, experience was won, the enemy with that number was there,
-the list of saved games and then the saved room ran. A job whose requirement is not met has failed, whatever else it did.
+the list of saved games and then the saved room ran. Three maps (15F, 1EB, 3FB) ask for the next one before the change to them is over; there the next one has to run (`PASSES_ON`). A job whose requirement is not met has failed, whatever else it did.
 
 ### Maps
 
@@ -84,42 +84,50 @@ the code map says. The report lists both.
 ## The same jobs on moved ROMs
 
 ```
-make moved BUILD=build/play
-for r in base rot pad; do python tools/emu/mkstate.py --rom ROM --states build/cmp/states/$r; done
+make moved BUILD=build/play                     # build/play-rot and build/play-pad
+python tools/build.py --build-dir build/play-r256 --shift rotate=256
+python tools/emu/mkstate.py --rom baserom.sfc --states build/cmp/states/base
+for r in rot pad r256; do python tools/emu/mkstate.py --rom build/play-$r/terranigma.sfc --states build/cmp/states/$r; done
 python tools/emu/jobcmp.py run tools/emu/joblists/maps.jsonl build/cmp/maps --states build/cmp/states \
-    --b rot=build/play-rot/terranigma.sfc --b pad=build/play-pad/terranigma.sfc --workers 4
-python tools/emu/firstdiff.py build/cmp/maps --states build/cmp/states --b pad=build/play-pad/terranigma.sfc
+    --b rot=build/play-rot/terranigma.sfc --b pad=build/play-pad/terranigma.sfc --b r256=build/play-r256/terranigma.sfc --workers 4
+python tools/emu/jobcmp.py summary build/cmp/maps
+python tools/emu/firstdiff.py build/cmp/maps --states build/cmp/states --b r256=build/play-r256/terranigma.sfc
 ```
 
-ROM is `baserom.sfc`, `build/play-rot/terranigma.sfc` and `build/play-pad/terranigma.sfc`. At present `mkstate.py` ends with an
-error on both moved ROMs, because they do not get to the state `saved`; `control` is made before that, and it is the
-only one that `maps.jsonl` and `flags.jsonl` need.
+Four tools say why a job differs:
 
-`firstdiff.py` plays every differing job again on both ROMs, logs the instructions around the first differing
-frame, and puts the jobs into groups by the first instruction that is not the same place in both.
+| Tool | Says |
+|---|---|
+| `tools/emu/firstdiff.py` | the first instruction that is not the same place in both, jobs in groups |
+| `tools/emu/joblists/auditjobs.py LIST` | addresses that the jobs use on the original and the database does not know, without a moved ROM. Finds a missing table in one run, with the line for `db/` |
+| `tools/emu/joblists/ppubytes.py OUT --b NAME=ROM --known tools/emu/joblists/stray_bytes.txt` | every byte of VRAM, CGRAM and OAM that ever differs in the jobs whose `ppu` differs, and which jobs have others than the known ones |
+| `tools/emu/diverge.py` | one job or script in detail |
 
-### State of the moved ROMs built from 5481e7f
+On `rotate=256` every address keeps its low byte. What differs on `rotate` and not on `rotate=256` depends on that byte only: it is timing, not a wrong address.
 
-The scripts, with `python tools/emu/compare.py --a baserom.sfc --b ROM --inputs inputs/NAME.inp --channels video,apu,spc,ppu,wram_safe`:
-`walk.inp` is identical on both (9,788 frames); `start.inp` differs from frame 3,656 on rot and from 3,700 on pad.
+### State
 
-The jobs: the first 181 of `maps.jsonl` on rot, of which 2 are identical, and the first 252 on pad, of which 180 are identical
-(`jobcmp.py summary OUT` prints them). The causes that `firstdiff.py` led to, each an address that the database
-does not know as one:
+Every eighth job of `maps.jsonl` and the maps 101, 106 and 170 (117 jobs, 600 frames each), `extra.jsonl` and `legit.jsonl`: jobs identical in `video`, `apu`, `spc`, `map`, `ppu` and `spcio`.
 
-| ROM | jobs | where | what does not move |
-|---|---:|---|---|
-| rot | nearly all | the lists of actors, 82:8000 and 83:8000 | the lists move; the far addresses in their entries (script header, graphics, task) do not |
-| rot | 1, `start.inp` | C4:87FE | entries of the jump table behind the first ones |
-| rot | `start.inp` | C8:E43F | far address behind a COP command in a script |
-| rot | 1 | C7:8DA1, C7:8DA6 | an address in two halves: `adc #$8000`, and the bank `lda #$B6` |
-| pad | 40 | C4:DD47, D2:E5A4, C7:F4BA, D0:919A and others | calls in code that is not in the code map |
-| pad | 5 | C0:D116, C0:D11B | `lda #$E11C` and its bank `$80` |
-| pad | 3 | C4:C287 | `adc #$E981`: palettes in bank B1 |
-| pad | 2 | F1:E971 | the bytes put in front of it cut a set of tiles that is addressed as one |
+| ROM | maps, 117 | extra, 86 | legit, 7 | in the others |
+|---|---:|---:|---:|---|
+| pad | 117 | 86 | 7 | |
+| rotate=256 | 75 | 53 | 7 | `ppu` at the two known bytes (all others, `ppubytes.py`), and `spc` for one or two frames in two of them |
+| rot | 29 | 51 | 7 | the differences below; `video` in two of them |
 
-The asset cache at `$041E` keeps the low byte of an address when an entry is dropped, so its loops may run another
-number of times on a moved ROM. This changes nothing that is seen; `firstdiff.py` passes over it.
+`start.inp`, `scout.inp` and `walk.inp` with `python tools/emu/compare.py --a baserom.sfc --b ROM --inputs inputs/NAME.inp --channels video,apu,spc,ppu,wram_safe`: no difference on the three ROMs.
+The complete lists `maps.jsonl` and `flags.jsonl` have been played on the original, by `auditjobs.py`, which found no address that the database does not know; on the moved ROMs not yet.
+
+### Differences that remain, and why
+
+- **`apu`, `spc`, `spcio` on rot, and `ppu` in single frames there.** Of the 86 jobs of the sample that differ on rot, `firstdiff.py` finds in 81 the same instructions in both ROMs, or detours after which both go on alike,
+  in four the loop at 86:9207 (`Cache_TestTiles`) and in one another place of an interrupt (map_181). The loop looks in the asset cache at `$041E` for free slots, and a dropped slot keeps the low byte of an old address, so it runs
+  another number of rounds. The sound CPU is spoken to some cycles earlier or later, and a transfer that is under way at the end of a frame has got to another byte.
+- **`video` on rot in map_38D and map_2C5.** In map_38D the paths part in the loop that waits for the sound CPU (86:AB4F), and what follows comes two frames apart; in map_2C5 the same pictures come one frame apart.
+  Both jobs have the same picture on r256 in every frame.
+- **`ppu` on r256 and rot, VRAM $82D4 and $8254 only.** One byte of the address of the last glyph, read from work RAM by a copy that runs over the end of bank A2 ([survey.md](survey.md#what-keeps-its-place)).
+- **`spc` for one or two frames on r256** (map_181, map_2C5) with the same `spcio` and `apu`: the sound CPU got the same bytes in the same order and stands at another instruction when the frame ends.
+- **`wram_safe` in the job lists** is shown by `jobcmp.py` and not judged: `inputs/wram_exclude.txt` was learned from the scripts, and the jobs use more cells for addresses.
 
 ## Cells and tables that the plug-in relies on
 
