@@ -16,8 +16,27 @@ C3:0000-C3:8000  unsorted  unsorted/bank_c3.s
 C3:8000-C3:C01D  unsorted  unsorted/bank_c3_8000.s  run=83
 C3:C01D-C4:0000  unsorted  unsorted/bank_c3_end.s  run=83
 C4:0000-C4:8000  unsorted  unsorted/bank_c4_lo.s
-C4:8000-C4:DD38  player  player/actor_c4_8000.s  run=84
-C4:DD38-C5:0000  player  player/actor_c4_dd38.s  run=84
+C4:8000-C4:87C1  player  player/climb.s  run=84
+C4:87C1-C4:9BC6  player  player/moves.s  run=84
+C4:9BC6-C4:A223  player  player/edges.s  run=84
+C4:A223-C4:A8FF  player  player/poses.s  run=84
+C4:A8FF-C4:AB32  player  player/shadow.s  run=84
+C4:AB32-C4:B66C  player  player/carry.s  run=84
+C4:B66C-C4:B94D  player  player/crawl.s  run=84
+C4:B94D-C4:C2B8  player  player/doors.s  run=84
+C4:C2B8-C4:C7F3  player  player/carried.s  run=84
+C4:C7F3-C4:CFAB  player  player/swim.s  run=84
+C4:CFAB-C4:D5F6  player  player/ailments.s  run=84
+C4:D5F6-C4:D6D0  player  player/icons.s  run=84
+C4:D6D0-C4:D935  player  player/swim_move.s  run=84
+C4:D935-C4:DD38  player  player/ailment_poses.s  run=84
+C4:DD38-C4:DEA5  player  player/magirock.s  run=84
+C4:DEA5-C4:E895  travel  travel/walk_ship.s  run=84
+C4:E895-C4:F214  travel  travel/plane.s  run=84
+C4:F214-C4:F91D  travel  travel/bird.s  run=84
+C4:F91D-C4:FA52  travel  travel/plane_landing.s  run=84
+C4:FA52-C4:FD10  travel  travel/ports.s  run=84
+C4:FD10-C5:0000  travel  travel/bird_steer.s  run=84
 C5:0000-C5:8000  unsorted  unsorted/bank_c5_lo.s
 C5:8000-C5:A188  text  text/engine.s  run=85
 C5:A188-C5:C06C  menu  menu/menu_c5_a188.s  run=85

@@ -1,0 +1,19 @@
+# RAM of the player module. Format: docs/database.md of the toolkit.
+7E:096A 2 doubleTapTimer      note=frames in which a second tap of the same direction starts running
+7E:096C 2 lastTapPad          note=direction bits of the first tap (PAD_*)
+7E:0972 2 jumpList            note=place in the velocity list of a jump or fall, 0 = none
+7E:0974 2 jumpListTimer       note=frames left of its entry
+7E:0976 2 fallRounds          note=rounds of the fall so far
+7E:0988 2 liftedKind          note=address of the 5-byte record of the lifted map object ($098A, $098F, $0994), 0 = none
+7E:04F6 2 carriedInUse        note=1 = the hands hold something
+7E:0DF6 2 doorCoverActor      note=actor that covers the player in doors and on stairs
+7F:0CD8 8 confusedPad         note=exchanged directions of AIL_CONFUSED, one word each
+7E:001C 2 testX               in=C4:8000-C4:87C1,C4:9BC6-C4:DEA5 note=map point in pixels for the tile tests
+7E:0022 2 testY               in=C4:8000-C4:87C1,C4:9BC6-C4:DEA5
+7E:003A 3 jumpListPtr         in=C4:B94D-C4:C2B8 note=velocity list being read
+7E:006A 3 swimListPtr         in=C4:D6D0-C4:D935 note=velocity list being read, bank from SwimControl::listBank
+7E:003E 2 tileUnder           in=C4:9BC6-C4:DEA5 note=answer of COP $C6: tile type below the actor
+7E:0670 $1C ailmentTimers    in=C4:CFAB-C4:D5F6 note=in gameVars; one word for each bit of playerAilments from bit 15 down, the first at +2
+7F:0CA2 2 ailmentIconMask      in=C4:CFAB-C4:D5F6 note=bit of the ailment whose picture is shown; gone = load again (C5:F062)
+7F:0CA4 2 ailmentIconLimit     in=C4:CFAB-C4:D5F6 note=playerAilments at or above it as a number = a higher ailment came, load again (C5:F06D)
+7F:0CA6 2 shownHp              in=C4:D935-C4:DD38 note=hit points in the status display

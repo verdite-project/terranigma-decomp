@@ -1,0 +1,26 @@
+# Constants of the player module. Format: docs/database.md of the toolkit.
+# playerState, beside those in db/global/consts.txt
+PS_CRASHED             $0400 PlayerState # ran against a wall, until the crash pose is over
+PS_HOLDS               $0100 PlayerState # holds something over the head: the half of PS_CARRYING that the game sets
+PS_CARRYING_2          $0200 PlayerState # the other half: tested, never set
+PS_CRAWLING            $4000 PlayerState # in a low passage (tile type $1B)
+# playerAilments
+AIL_DEATH_CURSE        $8000 PlayerAilment # death when the time is over
+AIL_GRAVE_POISON       $4000 PlayerAilment # damage all the time
+AIL_POISON             $2000 PlayerAilment # damage while walking
+AIL_CONFUSED           $1000 PlayerAilment # directions exchanged
+AIL_CURSED             $0800 PlayerAilment # a fit every 128 frames
+AIL_DEFENCE_DOWN       $0400 PlayerAilment # defence halved, 85:DCB1
+AIL_ATTACK_DOWN        $0200 PlayerAilment # attack halved, 85:DFBD
+AIL_FROZEN             $0100 PlayerAilment
+AIL_IMMOBILE           $0080 PlayerAilment
+AIL_ASLEEP             $0040 PlayerAilment
+AIL_TOASTED            $0020 PlayerAilment
+AIL_BEAM               $0010 PlayerAilment # gift of a spell: the weapon shoots a beam
+# states of SwimControl
+SWIM_START             0     SwimState
+SWIM_ON                1     SwimState
+SWIM_REST              2     SwimState
+SWIM_DIAGONAL          3     SwimState
+SWIM_GLIDE             4     SwimState   # released, slows down
+SWIM_STROKE            5     SwimState   # with B

@@ -1,0 +1,14 @@
+# Register contexts. Format: docs/database.md of the toolkit.
+# Scripts run with X = record of the actor; Y is the record of another actor (the player, a new actor) wherever it is used as an index.
+C4:8000-C4:DEA5 D=$0000 DB=$81 X=Actor Y=Actor
+# the controller's record while the player swims
+C4:C85E-C4:C8C1 X=SwimControl
+C4:CA93-C4:CC53 X=SwimControl
+C4:CD4C-C4:CFAB X=SwimControl
+C4:D6D0-C4:D869 X=SwimControl
+# two records of the list of VRAM copies
+C4:CFB7-C4:D018 Y=?
+C7:8000-C7:C0D6 D=$0000 X=Actor Y=Actor
+C7:C740-C7:CD0E D=$0000 X=Actor Y=Actor
+C7:CEB1-C7:EBFD D=$0000 X=Actor Y=Actor
+C7:F358-C8:0000 D=$0000 X=Actor Y=Actor

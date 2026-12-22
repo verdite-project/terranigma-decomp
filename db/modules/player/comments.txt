@@ -1,0 +1,885 @@
+# Header and line comments. Format: docs/database.md of the toolkit.
+C4:8000 head Control script after a hit: the fight code writes its address into the controller (C5:D7EA) with the
+C4:8000 head direction of the push in anim (0 = down, 1 = up, 2 = right, 3 = left). While on a ladder, a cliff or
+C4:8000 head a ledge (playerState $0061) the player lets go and falls (Player_LetGoDown, facing up
+C4:8000 head Player_DropUp); in a crawl passage or in the water only stunTimer = -48 is set and that control goes
+C4:8000 head on. Otherwise the body gets a knock-back pose, a carried thing is dropped, and after 26 frames the
+C4:8000 head player stands, looking at what hit them.
+C4:809B head Drops the carried thing in front of the player: Carried_DropForward becomes the script of
+C4:809B head carriedActor, both carry bits of playerState go. In: 16-bit A. Clobbers A, Y.
+C4:80B2 head Body script: knock-back downwards (set 0, animation $0D), then frozen until the control script goes
+C4:80B2 head on.
+C4:80BD head Body script: knock-back upwards; ends as PlayerPose_HurtDown.
+C4:80C8 head Body script: knock-back to the left, the mirrored animation of the right.
+C4:80CC head Body script: knock-back to the right.
+C4:80CE head Common end for left and right: animation $0E with velocity $38, once.
+C4:80D5 head stunTimer = -1 and AF_FROZEN: the body stays as it is until the next script.
+C4:80E8 head Script of a helper actor that Player_Start spawns; runs every frame of the map. Mixes the pad when
+C4:80E8 head the player is confused (Player_ConfusePad), counts doubleTapTimer down, and starts climbing,
+C4:80E8 head whatever the control script does: UP before a ladder tile ($1A) or, with item $7D, before a cliff
+C4:80E8 head tile ($1F), 17 pixels above the feet, and DOWN at the top of a ladder. Not on a ledge, wall or edge,
+C4:80E8 head not while carrying, falling, casting or locked (playerState $837B), and only while the player
+C4:80E8 head collides; DOWN not in a jump. The way: AF_COLLIDES off, playerState PS_CLIMBING or PS_CLIMBING_1F,
+C4:80E8 head and the climbing script for the controller. A jump ends here: playerHeight is added to yPos. The
+C4:80E8 head compares of playerFacing with 8 never hold.
+C4:82AE head Control script on a ladder (tile type $1A, PS_CLIMBING). Waits until the camera has come
+C4:82AE head (Player_BringCamera), locked and safe from hits, then takes the pad: UP and DOWN climb while held, B
+C4:82AE head lets go (Player_LetGoDown), left and right step off where Player_IsSideOpen allows it. The end of
+C4:82AE head the ladder tiles upwards leads to Player_ClimbOffTop, downwards to the ground (Player_WalkDown),
+C4:82AE head when ClimbExit_Table allows the tile there.
+C4:83B9 head Climbs over the upper end of a ladder or cliff: 15 frames with a pose, locked, then Player_EndClimb.
+C4:83D9 head Climbing ends: PS_CLIMBING and PS_CLIMBING_1F off, AF_COLLIDES on, and the player walks upwards
+C4:83D9 head (Player_WalkUp).
+C4:83EE head Steps down on a ladder from its upper end (PlayerWatch_Main): 15 frames, then Player_ClimbLadder.
+C4:840C head Body script: holds on to the ladder (set 2, animation $0C), until the control script changes it.
+C4:8417 head Body script: climbs the ladder up, repeated.
+C4:8422 head Body script: climbs the ladder down, repeated.
+C4:842D head Body script: over the upper end of the ladder, once; then stands still.
+C4:843C head Body script: from the ground on the upper end of the ladder, once; then stands still.
+C4:844B head Control script on a cliff (tile type $1F, item $7D, PS_CLIMBING_1F), hanging still. The d-pad climbs
+C4:844B head in four directions, B lets go (Player_LetGoDown). Left and right first ask Player_TestCliffSide for
+C4:844B head the tile there.
+C4:8497 head First step on a cliff (PlayerWatch_Main): waits locked and safe from hits until the camera is there,
+C4:8497 head then as Player_CliffUp.
+C4:84CB head Climbs up while UP is held. Does not start when ClimbExit_Table forbids the tile above.
+C4:84DC head Loop of the way up: at the end of the cliff tiles over the edge (Player_ClimbOffTop) or back to
+C4:84DC head Player_ClimbCliff; other directions and B change the script.
+C4:850F head Climbs down while DOWN is held; on the ground tile Player_EndClimb.
+C4:8553 head Climbs to the right while RIGHT is held; lets go where the wall ends in a tile that is no cliff.
+C4:858C head As Player_CliffRight to the left.
+C4:85C5 head In: A = tile type. Out: A = entry of ClimbExit_Table, 0 with Z set = the player may leave the wall
+C4:85C5 head to such a tile. 16-bit A and index; keeps X.
+C4:85D0 head One byte for each of the 32 tile types: 0 = a climbing player may go there.
+C4:85F0 head Tile test 18 pixels above the feet: as Player_TestCliffAt.
+C4:8601 head Tile test 14 pixels above the feet: as Player_TestCliffAt.
+C4:8612 head Tile test 16 pixels above the feet: as Player_TestCliffAt.
+C4:8621 head In: A = y, testX = x. Out: A = tile type there, Z set = a cliff ($1F); $00 = map offset. 16-bit A
+C4:8621 head and index; keeps X, clobbers Y.
+C4:863A head Out: A = tile type 16 pixels above the feet, Z set = a ladder ($1A). In: 16-bit A and index.
+C4:863A head Clobbers Y; the x of the test is the xPos of the controller, not of the player.
+C4:8648 head As Player_TestLadderAbove, 15 pixels above the feet.
+C4:8654 head Common end: y is in testY.
+C4:866E head The tile beside the player, 16 pixels above the feet. In: A = distance in x. Out: Z set = cliff
+C4:866E head ($1F), go on; Z clear and carry set = type 8, let go; Z clear and carry clear = any other tile,
+C4:866E head stop. On types 0-3 drops the return address and goes to Player_EndClimb. Clobbers A, Y, $00, $0E,
+C4:866E head testX, testY.
+C4:86B1 head Body script: hangs still on the cliff (set 2, animation 6); AF_COLLIDES off.
+C4:86C5 head Body script: climbs up the cliff, sound $49 at counts 7 and 24 of each round. helperPhase counts.
+C4:86F3 head Body script: climbs down the cliff, sound $49 at the start and at count 10 of each round.
+C4:8719 head Body script: climbs to the right, sound $49 at counts 6 and 25 of each round.
+C4:8747 head Body script: PlayerPose_CliffRight mirrored.
+C4:8775 head Can the player step off a ladder to the side? In: A = distance in x. Out: carry clear = the cell
+C4:8775 head there, 16 pixels above the feet, and the next one below when the player is between two cells, are of
+C4:8775 head types 0-3. Clobbers A, Y, $00, $0E, testX, testY.
+C4:87C1 head Standing in the present direction: goes to Player_StandDown, StandUp, StandLeft or StandRight. The
+C4:87C1 head script most others give the controller to end what they did with the player.
+C4:87CE head First control script on a map (Player_Start). anim of the player, set by the map change from the way
+C4:87CE head of arrival, picks the script through PlayerArrival_Table; from $0F on the player just stands,
+C4:87CE head looking down. Clears PS_LOCKED for standing, sets it for the scripts of the table.
+C4:87FE head Script by way of arrival: 0-4 standing (down, down, up, left, right), 5-14 walking in and coming
+C4:87FE head from stairs (PlayerArrive_...).
+C4:881C head After a ledge drop, facing down (C0: end of the drop): AF_COLLIDES on, PS_LEDGE_DROP and PS_JUMPING
+C4:881C head off, landing pose for 12 frames, 30 after a fall of four or more rounds (fallRounds), then stands.
+C4:881C head While carrying Player_CarryLandDown.
+C4:8854 head Ran into a wall facing down (Player_BlockedDown): pose PlayerPose_CrashDown for 36 frames with bit
+C4:8854 head $0400 of playerState (PS_CRASHED) and AF_NO_ATTACK, then stands.
+C4:8878 head Stops after running down: 4 frames fixed, then 12 in which the pad may walk or guard, with dust.
+C4:8878 head Then stands.
+C4:88AC head Control script, standing and facing down; ends whatever was: clears playerState, playerRequest, the
+C4:88AC head ailments $01E0 (they last only while their scripts run), playerStatus $0200 and pushTimer, makes the
+C4:88AC head player attackable (AF_PARRIES and AF_NO_HIT off, AF_NO_ATTACK on). Then each frame the first that
+C4:88AC head holds: R on an action map = guard; SELECT = 85:A211; A = 87:9199 (use, lift, talk); L = the same; X
+C4:88AC head = menu; B = jump; d-pad = walk; A with a weapon on an action map = attack.
+C4:893F head After a ledge drop, facing up: as Player_LandDown, but the landing pose only after a fall of four or
+C4:893F head more rounds, and 21 frames in any case. While carrying Player_CarryLandUp.
+C4:8979 head As Player_CrashDown, facing up (Player_BlockedUp).
+C4:899D head As Player_SkidDown, facing up.
+C4:89D1 head As Player_StandDown, facing up.
+C4:8A64 head As Player_CrashDown, facing right (Player_BlockedRight).
+C4:8A88 head As Player_SkidDown, facing right.
+C4:8ABC head As Player_StandDown, facing right.
+C4:8B4F head As Player_CrashDown, facing left (Player_BlockedLeft).
+C4:8B73 head As Player_SkidDown, facing left.
+C4:8BA7 head As Player_StandDown, facing left.
+C4:8C3A head Against tile type $15, facing down (Player_BlockedDown with PM_TILE_15): a pose of 22 frames,
+C4:8C3A head repeated while the direction is held; then walks another way or stands.
+C4:8C5F head As Player_StrainDown, facing up.
+C4:8C84 head As Player_StrainDown, facing right.
+C4:8CA9 head As Player_StrainDown, facing left.
+C4:8CCE head Every eighth frame Player_SpawnDust. Clobbers A.
+C4:8CD6 head Spawns the dust at the player's feet (DustPuff_Main) as last actor.
+C4:8CDE head Pushes downwards (Player_BlockedDown: 30 frames against tile type 5, or scripts of maps) while the
+C4:8CDE head direction is held; then stands.
+C4:8CEF head As Player_PushDown, upwards.
+C4:8D00 head As Player_PushDown, to the right.
+C4:8D11 head As Player_PushDown, to the left.
+C4:8D22 head Control script: walks down while DOWN is held; body script PlayerPose_WalkDown with move modes
+C4:8D22 head PM_PUSH and PM_TILE_15. A second tap of the direction within 11 frames (Player_IsDoubleTap), or Y
+C4:8D22 head held with it, runs (Player_RunDown). Each frame: A = 87:9199 or, with a weapon on an action map,
+C4:8D22 head attack; L = 87:9199; X = menu; B = jump; when the way is free the speed follows the pad with one of
+C4:8D22 head three velocities (straight, with left, with right). Another direction walks there, none stands.
+C4:8D48 head Loop of Player_WalkDown.
+C4:8D78 head Parameter of the service call before it: where to go on when the way is blocked.
+C4:8D7A head The way is free: with Y held Player_RunDown.
+C4:8D80 head Sets the velocity by the pad and goes round again; without DOWN another direction, or stands.
+C4:8D9D head As Player_WalkDown, upwards.
+C4:8DC3 head Loop of Player_WalkUp.
+C4:8DF3 head As PlayerWalkDown_BlockedTarget.
+C4:8DF5 head As Player_WalkDownTryRun.
+C4:8DFB head As Player_WalkDownSteer.
+C4:8E18 head As Player_WalkDown, to the right.
+C4:8E3E head Loop of Player_WalkRight.
+C4:8E6E head As PlayerWalkDown_BlockedTarget.
+C4:8E70 head As Player_WalkDownTryRun.
+C4:8E76 head As Player_WalkDownSteer.
+C4:8E93 head As Player_WalkDown, to the left.
+C4:8EB9 head Loop of Player_WalkLeft.
+C4:8EE9 head As PlayerWalkDown_BlockedTarget.
+C4:8EEB head As Player_WalkDownTryRun.
+C4:8EF1 head As Player_WalkDownSteer.
+C4:8F0E head Lands from a run jump, by playerFacing: 8 frames on the ground with the speed of running, in which B
+C4:8F0E head with the direction jumps again, and the opposite direction or no direction at the end skids. Then
+C4:8F0E head runs on (Player_RunDown ..).
+C4:9051 head Control script: runs down; body script PlayerPose_RunDown with move mode PM_BUMP. While DOWN is held
+C4:9051 head the speed follows the pad as in walking. Without a direction it runs on for 8 frames, then
+C4:9051 head Player_SkidDown; UP skids at once, left and right turn the run. B = Player_RunJumpDown, A with a
+C4:9051 head weapon on an action map = Player_LungeDown, A and L else = 87:9199. The menu and SELECT are not
+C4:9051 head asked.
+C4:90A2 head As Player_RunDown, upwards.
+C4:90F3 head As Player_RunDown, to the right.
+C4:9144 head As Player_RunDown, to the left.
+C4:9195 head Control script, started by a script of a place (table at CD:B841): the player slides in the
+C4:9195 head direction of playerFacing with a body script that never ends; one of the other three directions
+C4:9195 head makes it skid and stand.
+C4:9252 head Control script of the attack from standing or walking, facing down: body script
+C4:9252 head PlayerPose_ThrustDown, AF_NO_ATTACK off, 16 frames. spawnParam counts the presses of A
+C4:9252 head (Player_CountAttackPress): one press in time starts the thrust again, two or more go to the rapid
+C4:9252 head thrusts (Player_CheckCombo, Player_RapidDown). In the last ten frames another direction ends the
+C4:9252 head attack and walks. The beam of ailment $0010: Player_TryBeam.
+C4:92BE head As Player_ThrustDown, facing up.
+C4:932A head As Player_ThrustDown, facing right.
+C4:9396 head As Player_ThrustDown, facing left.
+C4:9402 head What a press of A during a thrust does. In: X = controller: loopsLeft (16 at the start) and
+C4:9402 head spawnParam = presses. Out: carry set = thrust again; carry clear and Z set = rapid thrusts (two
+C4:9402 head presses or more with 12 to 8 frames left); carry clear and Z clear = nothing (the first three
+C4:9402 head frames; the count starts again). In the last seven frames the count starts again too. Clobbers A.
+C4:942A head With 8 frames of a thrust left and bit $0010 of playerAilments set spawns 8D:E8EC (a shot of the
+C4:942A head weapon). In: X = controller. Clobbers A, Y.
+C4:9443 head Out: carry set = A pressed; then counted in spawnParam and taken out of the pad until released. In:
+C4:9443 head X = controller. Clobbers A.
+C4:9458 head Control script: rapid thrusts facing down, 24 frames a round; goes on while A is pressed two times
+C4:9458 head or more in a round. UP breaks it off. Ends with a pose of 3 frames, then stands.
+C4:9491 head As Player_RapidDown, facing up, 18 frames a round.
+C4:94CA head As Player_RapidDown, facing right, 18 frames a round.
+C4:9503 head As Player_RapidDown, facing left, 18 frames a round.
+C4:953C head The attack of the run by playerFacing, after a run-jump attack has landed: clears the player's event
+C4:953C head scripts first.
+C4:9549 head Control script: attack out of the run, facing down (Player_RunDown with A): 18 frames with the
+C4:9549 head attack on, 5 without, then stands. The body cannot be hit meanwhile (PlayerPose_LungeDown).
+C4:9578 head As Player_LungeDown, facing up.
+C4:95A7 head As Player_LungeDown, facing right.
+C4:95D6 head As Player_LungeDown, facing left.
+C4:9605 head Control script: guards while R is held, facing down: AF_PARRIES on, so the parry box is tested
+C4:9605 head before the hit box. After 12 frames the player stops moving. Ends in Player_StandDown, which takes
+C4:9605 head the flag away.
+C4:9633 head As Player_GuardDown, facing up.
+C4:9661 head As Player_GuardDown, facing right.
+C4:968F head As Player_GuardDown, facing left.
+C4:96BD head Velocity 0 for the player's record. Keeps X.
+C4:96C6 head Jumps again after landing with B held (Player_CanJumpAgain), in the present direction. PS_JUMPING
+C4:96C6 head off first; B is ignored until released.
+C4:96DE head Jump out of standing or walking to the left or right: the direction held on the pad wins (left,
+C4:96DE head right, up, down in this order), else the present one.
+C4:9710 head The same out of facing up or down: up, down, left, right in this order, else the present direction.
+C4:9739 head Control script: two frames of PlayerPose_CrouchUp, then the jump: Player_JumpLoop.
+C4:974B head The same facing down.
+C4:975D head The same facing right.
+C4:976D head The jump: Player_BeginJump, then 25 frames in which the pad steers (Player_SteerJump, else
+C4:976D head Player_CopyJumpVelocity) and A may attack (Player_TryJumpAttack). Then jumps again or lands with
+C4:976D head sound $0F and stands. The height comes from the velocity list of Player_BeginJump, which the engine
+C4:976D head steps.
+C4:978F head Jump to the left, with a loop of its own like Player_JumpLoop. The crouch and the jump:
+C4:978F head PlayerPose_CrouchLeft, PlayerPose_JumpSide.
+C4:97C1 head Subroutine of the jump loops: counts the frames in spawnParam; from the 8th to the 18th A, with a
+C4:97C1 head weapon and on an action map, starts the jump attack: drops the return address and goes on as control
+C4:97C1 head script. The direction on the pad turns the player; turning to a side sets velocity $0A. AF_NO_ATTACK
+C4:97C1 head off, and when playerHeight is within 2 of the ground PlayerPose_JumpAttackLand for 3 frames, then
+C4:97C1 head stands.
+C4:98AB head At the end of a jump with the pad held. A direction and B: drops the return address and jumps again
+C4:98AB head by the direction (Player_JumpVertical, Player_JumpSide). Out: carry set = B alone, jump again as
+C4:98AB head before; carry clear = B is not held. Clobbers A.
+C4:98D2 head Every second frame: gives the controller the velocity that belongs to the direction on the pad,
+C4:98D2 head eight ways, none = standing. The numbers for left and right change places when the player looks left
+C4:98D2 head (the mirrored record moves mirrored). Out: carry clear = set, for Player_CopyJumpVelocity; carry set
+C4:98D2 head = not this frame. In: X = controller. Clobbers A.
+C4:9972 head Gives the player's record the velocity lists of the controller, from their start. In: X =
+C4:9972 head controller. Keeps X; clobbers A, Y.
+C4:9990 head Start of the height of a jump: PS_JUMPING; the y list of velocity $39 becomes jumpList,
+C4:9990 head jumpListTimer and playerHeight = 0; counter and spawnParam of the controller = 0. In: X =
+C4:9990 head controller. Clobbers A.
+C4:99B1 head Control script: jump out of the run (B), facing down: body script PlayerPose_RunJumpDown, speed by
+C4:99B1 head the pad once at the start, then Player_RunJumpLoop.
+C4:99C5 head As Player_RunJumpDown, upwards.
+C4:99D9 head As Player_RunJumpDown, to the right.
+C4:99ED head As Player_RunJumpDown, to the left.
+C4:99FE head The jump out of the run: Player_BeginRunJump, then 24 frames without steering; A with a weapon on an
+C4:99FE head action map in the 8th to 20th frame = Player_RunJumpAttack. Then Player_LandRunning.
+C4:9A39 head As the end of Player_BeginJump, with the y list of velocity $3A; B is ignored until released. The
+C4:9A39 head caller sets PS_JUMPING.
+C4:9A53 head Not referenced: an earlier jump out of the run, facing down: AF_COLLIDES off for the 24 frames, so
+C4:9A53 head it goes over walls, no attack, and then Player_RunDown.
+C4:9A8B head Not referenced: the same upwards.
+C4:9AC3 head Not referenced: the same to the right.
+C4:9AFB head Not referenced: the same to the left.
+C4:9B33 head Control script: attack in a jump out of the run, by playerFacing: body script
+C4:9B33 head PlayerPose_RunJumpAttack.., AF_NO_ATTACK off. Waits until playerHeight is back to 0, then stunTimer
+C4:9B33 head = 30 (no hits), PlayerPose_LandingSlide from the 6th frame, and in the last 8 of 16 frames A strikes
+C4:9B33 head once more (Player_LungeFacing). Else Player_LandRunning. The test of playerMoveModes before the last
+C4:9B33 head loop has no effect.
+C4:9BC6 head Falls off an edge at once (AF_NO_ATTACK off = in an attack): up or down by the parity of
+C4:9BC6 head frameCounter.
+C4:9BCC head Falls into the hole above: 4 frames of a step, then Player_FallIntoHole.
+C4:9BD9 head The same below.
+C4:9BE6 head Body script: small movement up into the hole (set 1, animation 7), repeated.
+C4:9BEF head Body script: the same down (animation 6).
+C4:9BF8 head On an edge with bits $3C00 of playerStatus set: looks up or down by the parity of frameCounter and
+C4:9BF8 head teeters.
+C4:9BFE head Control script on the edge of a hole, looking down: 16 frames of balance, then a carried thing falls
+C4:9BFE head into the hole and the player teeters 60 frames. DOWN or the end of the time falls
+C4:9BFE head (Player_StepIntoHoleDown), UP saves (Player_TeeterEnd). spawnParam keeps playerFacing.
+C4:9C44 head The same looking up; UP falls, DOWN saves.
+C4:9C8A head Back to the balance to the side the player looked to before (spawnParam).
+C4:9C95 head Control script on the edge of a hole (PS_ON_EDGE; Player_UpdateTerrain). Without the bit just
+C4:9C95 head stands. A carried thing is dropped when only PS bit $0100 is set for it. During an attack
+C4:9C95 head Player_SlipOffEdge, with bits $3C00 of playerStatus Player_TeeterAny, else balances sideways.
+C4:9CCE head Balance on an edge, looking left (A = 2) or right (3 or, from other directions, still left). Left
+C4:9CCE head and right walk along the edge, UP and DOWN teeter, B jumps. Every loop leaves for Player_Stand when
+C4:9CCE head PS_ON_EDGE is gone. The jump (PlayerPose_CrouchLeft or Right, or with a thing the carrying jump)
+C4:9CCE head lasts 25 frames, 24 or 26 with a thing, and comes back to Player_BalanceOnEdge.
+C4:9EBC head Control script: falls down, looking down: from a ladder, cliff or ledge (Player_UpdateTerrain, B
+C4:9EBC head while climbing, a hit). Climbing, swimming and jumping bits go, PS_LEDGE_DROP is set; the body falls
+C4:9EBC head with PlayerPose_DropDown until the ground (Player_UpdateTerrain) starts Player_LandDown. With a
+C4:9EBC head carried thing PlayerPose_CarryDropDown.
+C4:9ECC head The same looking up: PlayerPose_DropUp.
+C4:9EDA head Common end of the two: sets the state and waits.
+C4:9EE9 head Player_LetGoDown while carrying.
+C4:9EFE head Player_LetGoUp while carrying.
+C4:9F13 head Body script: falls with a thing over the head: AF_COLLIDES off, velocity $27, sound $10; the thing
+C4:9F13 head gets Carried_JumpDown each round.
+C4:9F33 head The same looking up, with Carried_JumpUp.
+C4:9F53 head Control script: falls into a hole (all corners over tile type $14; Player_UpdateTerrain): a carried
+C4:9F53 head thing falls with it, PS_FALLING, sounds $12 and $10, 47 frames. Over an exit of the map
+C4:9F53 head (Map_IsOnExit) sets flag $01F and waits for the map change. Else on an action map takes the damage
+C4:9F53 head of Player_FallDamage and shows it, and goes to Player_ReturnToSafe.
+C4:9FCE head The way back after a fall or from water without the swimming item: Actor_PlaceAtSafe puts the
+C4:9FCE head controller at the last safe place, the player, hidden, glides there with the camera
+C4:9FCE head (Player_GlideToController), then stands by safeFacing, safe from hits for 60 frames.
+C4:A01E head Moves the player's record one pixel in x and y towards the controller. In: X = controller. Out:
+C4:A01E head carry clear = there. Clobbers A, Y.
+C4:A064 head In: X = map offset. Out: A = entry of PlayerBlocked_Table for the tile type, Z set = free. 16-bit A
+C4:A064 head and index; keeps X.
+C4:A077 head One byte for each tile type: 0 = the player can stand there. Read for the short thrust and for the
+C4:A077 head safe place.
+C4:A097 head Not referenced: Player_ProtectShort with 15 frames.
+C4:A09C head Not referenced: Player_ProtectShort with 30 frames.
+C4:A0A1 head stunTimer = -60: no hits for 60 frames after a fall. Clobbers A.
+C4:A0A6 head In: A = value for stunTimer of the player. Keeps X.
+C4:A0B0 head Before climbing: makes the controller the camera and moves it, at most 4 pixels a frame, until the
+C4:A0B0 head player is in the middle of the screen's height (or the camera at the edge of the map); then the
+C4:A0B0 head player is the camera again. Only y. In: X = controller. Out: carry clear = done, carry set = call
+C4:A0B0 head again next frame. Clobbers A, Y.
+C4:A129 head Spawn header of the player, named by the actor list of every map with a player; the code follows.
+C4:A12E head First script of the player's record: statRecord $064E, the safe place, the helper actors:
+C4:A12E head PlayerWatch_Main, the controller (Player_BeginOnMap; its record goes to controllerActor),
+C4:A12E head Carried_Main, 8D:B907, 8D:B848, DoorCover_Main, Shadow_Main and 87:8FDE. Then by the tile below the
+C4:A12E head player: water ($13) = Swim_Start, cliff ($1F) and ladder ($1A) = climbing, or falling on when the
+C4:A12E head last map was left in a ledge drop. Else locked until Player_BeginOnMap.
+C4:A223 head Body script: stops after running, facing down, with sound $0D.
+C4:A231 head The same facing up.
+C4:A23F head The same facing right.
+C4:A246 head The same facing left.
+C4:A24B head Loop of the two.
+C4:A254 head Tail of the standing poses: after 480 frames without another body script (longer while the four
+C4:A254 head directions are disabled in padDisabled) looks around: one of four gestures, two with the weapon in
+C4:A254 head the hand on action maps (activeWeapon) and two without, a random wait of about four seconds, and so
+C4:A254 head on.
+C4:A2E9 head Body script: stands in the present direction (PlayerPose_StandDown ..).
+C4:A2F3 head Body script: stands facing down (set 0, animation 0), velocity 0, AF_RUN_NESTED off; then
+C4:A2F3 head PlayerPose_Idle.
+C4:A308 head The same facing up (animation 1).
+C4:A31D head The same facing right (animation 2).
+C4:A32A head The same facing left, mirrored.
+C4:A335 head Common end of left and right.
+C4:A33F head Body script: walks down (set 1, animation 0), repeated, AF_PARRYABLE set. The velocity comes from
+C4:A33F head the control script.
+C4:A355 head The same upwards (animation 1).
+C4:A36B head The same to the right (animation 2).
+C4:A372 head The same to the left, mirrored.
+C4:A377 head Loop of left and right.
+C4:A389 head Body script: pushes downwards (set 1, animation 3, velocity 8), repeated.
+C4:A394 head The same upwards.
+C4:A39F head The same to the right.
+C4:A3A3 head The same to the left.
+C4:A3A5 head Loop of left and right.
+C4:A3AE head Body script: leans down without moving (set 1, animation 6), repeated: against tile type $15 and,
+C4:A3AE head from PlayerPose_StrainDownLoop on, over the edge of a hole.
+C4:A3B0 head Loop of PlayerPose_StrainDown.
+C4:A3B9 head The same upwards (animation 7).
+C4:A3BB head Loop of PlayerPose_StrainUp.
+C4:A3C4 head The same to the right (animation 8).
+C4:A3C8 head The same to the left.
+C4:A3CA head Loop of left and right.
+C4:A3D3 head Body script: thrown back from a wall into which the player ran, facing down: sound $4F, one
+C4:A3D3 head animation moving, one lying still.
+C4:A3E9 head The same facing up.
+C4:A3FF head The same facing right.
+C4:A403 head The same facing left.
+C4:A405 head Common end of left and right.
+C4:A419 head Body script: touches the ground after a run jump, facing down (set 1, animation $26), once.
+C4:A424 head The same facing up.
+C4:A42F head The same facing right.
+C4:A433 head The same facing left.
+C4:A435 head Common end of left and right.
+C4:A43E head Body script: runs down (set 1, animation $17), repeated; velNumber = 0 lets the control script set
+C4:A43E head the velocity anew.
+C4:A44F head The same upwards.
+C4:A460 head The same to the right.
+C4:A464 head The same to the left.
+C4:A466 head Common end of left and right.
+C4:A475 head Body script: thrust facing down (set 4, animation 0, sound 1), once; attack kind 0, attackPower 0.
+C4:A475 head Moves forward with velocity $54 only while DOWN is held.
+C4:A49C head The same facing up.
+C4:A4C3 head The same facing right.
+C4:A4C7 head The same facing left.
+C4:A4C9 head Common end of left and right: moves while either of LEFT and RIGHT is held. When the cell in front
+C4:A4C9 head is closed for the player (Player_IsPointBlocked) a short thrust without moving (animation $1B).
+C4:A52D head In: testX, testY. Out: carry set = that cell is closed for the player (PlayerBlocked_Table). Keeps
+C4:A52D head X.
+C4:A540 head Body script: rapid thrusts facing down (set 5, animation 0, sound 4), repeated; attack kind 1,
+C4:A540 head attackPower $8400.
+C4:A55B head The same facing up.
+C4:A576 head The same facing right.
+C4:A587 head The same facing left.
+C4:A596 head Loop of left and right.
+C4:A5A2 head Body script: end of the rapid thrusts, facing down; attack kind 0.
+C4:A5B8 head The same facing up.
+C4:A5CE head The same to the sides; keeps the mirroring as it is.
+C4:A5E4 head Body script: holds the weapon as a guard, facing down (set 4, animation $15), repeated.
+C4:A5EE head The same facing up.
+C4:A5F8 head The same facing right.
+C4:A5FC head The same facing left.
+C4:A5FE head Loop of left and right.
+C4:A606 head Body script: bends before a jump, facing down (set 3, animation 0), once.
+C4:A612 head Body script: jump facing down: sound $0E, one animation up, one down.
+C4:A624 head PlayerPose_CrouchDown facing up.
+C4:A630 head PlayerPose_JumpDown facing up.
+C4:A642 head PlayerPose_CrouchDown facing right.
+C4:A646 head PlayerPose_CrouchDown facing left.
+C4:A648 head Common end of left and right.
+C4:A652 head PlayerPose_JumpDown for left and right; the mirroring comes from the crouch.
+C4:A664 head Body script: attack in a jump, facing down (set 4, animation 6, sound 5), once; attack kind 2,
+C4:A664 head attackPower $4400.
+C4:A67F head The same facing up.
+C4:A69A head The same facing left.
+C4:A69E head The same facing right.
+C4:A6A0 head Common end of left and right.
+C4:A6B9 head Body script: lands from the jump attack, by playerFacing: sound $0F, attack kind 0.
+C4:A6F1 head Body script: attack out of the run, facing down (set 4, animation $0C, velocity $27, sound 6), then
+C4:A6F1 head slower with set 3; attack kind 3, attackPower $1400, no hits for 38 frames.
+C4:A717 head The same facing up.
+C4:A73D head The same facing right.
+C4:A741 head The same facing left.
+C4:A743 head Common end of left and right.
+C4:A767 head Body script: jump out of the run, facing down (set 3, animations 9 and $0A, sound $0E).
+C4:A77B head The same facing up.
+C4:A78F head The same facing right.
+C4:A7A3 head The same facing left.
+C4:A7B7 head Body script: attack in a run jump, facing down: sound $0E, a start animation (set 4, $18), then
+C4:A7B7 head sound 3 and the spin repeated; attack kind 4, attackPower $2400.
+C4:A7DB head The same facing up.
+C4:A7FF head The same facing right.
+C4:A803 head The same facing left.
+C4:A805 head Common end of left and right.
+C4:A827 head Body script: slides on after the run-jump attack, by playerFacing, repeated; attack kind 4 stays,
+C4:A827 head attackPower $1400.
+C4:A859 head Body script: falls down a ledge, facing down: AF_COLLIDES off, AF_NO_HIT on, sound $10; fallRounds
+C4:A859 head counts the rounds of the animation.
+C4:A87F head The same facing up.
+C4:A8A5 head Body script: landing pose after a drop (set 0, animation $14), once.
+C4:A8B0 head The same script for the drop facing up; same animation.
+C4:A8B9 head Holds the last picture.
+C4:A8BC head Body script: falls into a hole (set 0, animation $18), once.
+C4:A8C8 head Body script: collapses with sound $4E when the hit points are 0 (C5:F3F3), once.
+C4:A8D7 head Body script: gets up again when an item brings the player back (C5:F4BC), once.
+C4:A8E1 head Body script: walks along the edge of a hole to the right (set 1, animation $0F, velocity $0A).
+C4:A8E5 head The same to the left.
+C4:A8E7 head Loop of left and right.
+C4:A8F0 head Body script: balances on the edge of a hole, facing right (set 1, animation $10), repeated.
+C4:A8F4 head The same facing left.
+C4:A8F6 head Loop of the two; also the start of teetering.
+C4:A8FF head Script of the player's shadow, an actor of its own spawned by Player_InitControl. Every frame:
+C4:A8FF head hidden while the player is hidden, climbs, swims, casts, falls or is at an edge or... (playerState
+C4:A8FF head $00EA) and over a wall without ground (Shadow_FindGround). Else below the player; over a ledge up to
+C4:A8FF head nine cells further down, on the first cell that is no ledge, ladder or cliff. Size by the height
+C4:A8FF head (Shadow_SetSize).
+C4:A9A8 head In: X = shadow. Out: carry set = one of the cells it touches is a ledge (8), ladder ($1A) or cliff
+C4:A9A8 head ($1F). Keeps X; clobbers A, $0E, testX, testY.
+C4:A9F1 head Animation by the distance to the player's body: 0 from 48 pixels on, 1 from 24, else 2 (the
+C4:A9F1 head largest). In: X = shadow. Clobbers A, Y.
+C4:AA22 head What is below the player, from three cells upwards and ShadowTile_Table. Out: carry set = no place
+C4:AA22 head for a shadow (hide); carry clear and Z set = plain ground; Z clear = the ground lies below a ledge.
+C4:AA22 head In: 16-bit A and index. Keeps X. Original fault: the class of the cell above the plain ground is
+C4:AA22 head tested with 16 bits, so the next entry of the table counts too.
+C4:AAC9 head One byte for each of the 32 tile types: not 0 = a wall over which the player can stand higher than
+C4:AAC9 head the ground.
+C4:AAE9 head Not referenced: a tool of the developers on the second pad, for a script of an actor: B = full hit
+C4:AAE9 head points, A = text without delay, X = switches AF_COLLIDES of the player, so it walks through walls;
+C4:AAE9 head ActorWork::counter of the actor waits for the release of X.
+C4:AB32 head Control while carrying when the way down is closed (C0: Player_BlockedDown): stands
+C4:AB32 head (Player_CarryStandDown), or with PS bit $0200 Player_CarryPressDown.
+C4:AB40 head The same upwards.
+C4:AB4E head The same to the right.
+C4:AB5C head The same to the left.
+C4:AB6A head After a jump with a carried thing: attack, guard and no-hit flags to normal, jumping, edge, drop and
+C4:AB6A head swimming bits off, and walks on by the pad (the axis of playerFacing first), or stands.
+C4:ABCB head Standing while carrying in the present direction, PS bit $0100 set: from 87:967A after the lift, and
+C4:ABCB head when Player_CarryLand finds no direction.
+C4:AC02 head Player_LandDown while carrying: 10 frames, 34 after a fall of five or more rounds.
+C4:AC1D head Control script: stands with a carried thing over the head, facing down: B = jump, A = throw, d-pad =
+C4:AC1D head walk. No menu, weapon or guard.
+C4:AC4A head Player_LandUp while carrying: 8 frames.
+C4:AC57 head As Player_CarryStandDown, facing up.
+C4:AC84 head As Player_CarryStandDown, facing right.
+C4:ACB1 head As Player_CarryStandDown, facing left.
+C4:ACDE head Control script: walks down with a carried thing: as Player_WalkDown, without menu and weapon; A
+C4:ACDE head throws. A double tap or Y runs.
+C4:AD29 head As Player_CarryWalkDown, upwards.
+C4:AD74 head As Player_CarryWalkDown, to the right.
+C4:ADBF head As Player_CarryWalkDown, to the left.
+C4:AE0A head velNumber of the controller = 0: the next velocity by the pad is loaded even when it is the old one.
+C4:AE0A head Clobbers A.
+C4:AE12 head In: A = pad bit of the direction. Out: carry set = the direction was started twice within 11 frames
+C4:AE12 head (doubleTapTimer, lastTapPad); carry clear = noted as the first tap. 16-bit A. Clobbers A.
+C4:AE30 head Control script: throws the carried thing down, standing or walking: PlayerPose_ThrowDown, 30 frames,
+C4:AE30 head both carry bits off, stands.
+C4:AE49 head The same upwards.
+C4:AE62 head The same to the right.
+C4:AE7B head The same to the left.
+C4:AE94 head Control script: jump with a carried thing, facing down: Player_CarryJumpLoop.
+C4:AE9C head The same facing up.
+C4:AEA4 head The same facing right.
+C4:AEAA head 24 frames of the jump (Player_BeginJump), the d-pad steers with the velocities of walking, A throws
+C4:AEAA head in the air (Player_TryAirThrow; helperPhase counts). Then Player_CarryLand.
+C4:AF14 head Jump facing left with a loop of its own: the velocities of the mirrored record, 26 frames.
+C4:AF84 head Subroutine of the carrying jumps: from frame 8 to 21 A drops the return address and throws in the
+C4:AF84 head present direction (Carried_ThrowInJump); back on the ground both carry bits go and the player
+C4:AF84 head stands.
+C4:B010 head Lands from a carrying run jump upwards: as Player_LandRunning, 8 frames. Original fault: with UP
+C4:B010 head still held it goes on with Player_CarryRunDown, which turns to Player_CarryRunUp a frame later.
+C4:B04E head The same downwards, with the same fault the other way round.
+C4:B08C head The same to the right, without the fault. Its velocities are those of Player_CarryRunUp and RunDown
+C4:B08C head mixed ($12, $11, $14), unlike running to the right ($16, $11, $17).
+C4:B0CA head The same to the left.
+C4:B108 head Control script: runs down with a carried thing while DOWN is held: B = Player_CarryRunJumpDown, A =
+C4:B108 head Player_RunThrowDown. No skidding: another direction runs there, none walks (which stands).
+C4:B13C head The same upwards.
+C4:B170 head The same to the right.
+C4:B1A4 head The same to the left.
+C4:B1D8 head Control script: run jump with a carried thing, facing down: Player_BeginRunJump, 22 frames; A throws
+C4:B1D8 head from frame 8 to 17 (Player_RunJumpThrowDown). Then Player_CarryLandRunDown.
+C4:B217 head The same upwards.
+C4:B256 head The same to the right.
+C4:B295 head The same to the left.
+C4:B2D4 head While carrying against tile type $15 with PM_TILE_15 (Player_Blocked..): drops the thing
+C4:B2D4 head (Carried_DropForward) and goes to Player_StrainDown .. by playerFacing. Both ways of the test of PS
+C4:B2D4 head bit $0100 are alike.
+C4:B330 head Control script: throws while running down: 16 frames, then Player_RunDown.
+C4:B349 head The same upwards.
+C4:B362 head The same to the left.
+C4:B37B head The same to the right.
+C4:B394 head Control script: throws in a run jump, facing down; Player_RunJumpThrowWait.
+C4:B39C head The same facing up.
+C4:B3A4 head The same facing right.
+C4:B3AC head The same facing left.
+C4:B3B2 head Until the player is on the ground (playerHeight not negative): then jump and carry bits off, and
+C4:B3B2 head runs on.
+C4:B3D3 head Body script: throws in a run jump, facing down (set 3, animation $2D); the thing gets
+C4:B3D3 head Carried_ThrowInRunJump.
+C4:B3E5 head The same facing up.
+C4:B3F7 head The same facing right.
+C4:B409 head The same facing left.
+C4:B41B head Body script: throws while running, facing down (set 3, animation $12); the thing gets
+C4:B41B head Carried_ThrowRunning.
+C4:B42E head The same facing up.
+C4:B441 head The same facing right.
+C4:B445 head The same facing left.
+C4:B447 head Common end of left and right.
+C4:B458 head Body script: run jump with a carried thing, facing down (set 3, animations $24 and $25). The thing
+C4:B458 head keeps the script it had from running.
+C4:B469 head The same facing up.
+C4:B47A head The same facing right.
+C4:B47E head The same facing left.
+C4:B480 head Common end of left and right.
+C4:B48F head Body script: lands from a carrying run jump, facing down (set 1, animation $23); the thing gets
+C4:B48F head Carried_RunDown.
+C4:B49F head The same facing up; Carried_RunUp.
+C4:B4AF head The same for left and right; Carried_RunSide; the mirroring stays.
+C4:B4BF head Body script: stands with a carried thing over the head, facing down (set 0, animation 3), repeated;
+C4:B4BF head Carried_HoldDown.
+C4:B4D1 head The same facing up; Carried_HoldUp.
+C4:B4E3 head The same facing right; Carried_HoldUp once.
+C4:B4EE head The same facing left; Carried_HoldLeft once.
+C4:B4F7 head Loop of left and right.
+C4:B500 head Body script: walks down with a carried thing (set 1, animation 9), repeated; Carried_Walk each
+C4:B500 head round.
+C4:B511 head The same upwards.
+C4:B522 head The same to the right; Carried_WalkSide.
+C4:B526 head The same to the left.
+C4:B528 head Loop of left and right.
+C4:B537 head Body script: throws, standing, facing down (set 3, animation $0F), once; the thing gets
+C4:B537 head Carried_Throw.
+C4:B54A head The same facing up.
+C4:B55D head The same facing right.
+C4:B561 head The same facing left.
+C4:B563 head Common end of left and right.
+C4:B574 head Body script: runs down with a carried thing (set 1, animation $1A), repeated; Carried_RunDown.
+C4:B585 head The same upwards; Carried_RunUp.
+C4:B596 head The same to the right; Carried_RunSide.
+C4:B59A head The same to the left.
+C4:B59C head Loop of left and right.
+C4:B5AB head Body script: jump with a carried thing, facing down: bend, up, down (set 3, animations $1B to $1D);
+C4:B5AB head Carried_JumpDown.
+C4:B5C9 head The same facing up; Carried_JumpUp.
+C4:B5E7 head The same facing right; Carried_JumpRight.
+C4:B605 head The same facing left; Carried_JumpLeft.
+C4:B623 head Control script of one frame: Player_CarryBlockedDown with PS bit $0200: body script
+C4:B623 head PlayerPose_CarryPressDown. While the way stays closed the collision code starts it again.
+C4:B62C head The same upwards.
+C4:B635 head The same to the right.
+C4:B63E head The same to the left.
+C4:B647 head Body script: set 0, animation 6, velocity 0, repeated.
+C4:B652 head The same upwards (animation 7).
+C4:B65D head The same to the right (animation 8).
+C4:B661 head The same to the left.
+C4:B663 head Loop of left and right.
+C4:B66C head Control script: into a low passage (tile type $1B; 87:C8B4 tests it above and below the player):
+C4:B66C head body script Player_CrawlDown or, not facing down, Player_CrawlUp; then Player_CrawlParked.
+C4:B67F head Control script while crawling: does nothing; the body script reads the pad itself.
+C4:B682 head Body script: goes on crawling after a hit (Player_HurtControl, fight code), by facing.
+C4:B68A head Body script: crawls through a passage downwards: priority $20, bit $4000 of playerState
+C4:B68A head (PS_CRAWLING), AF_COLLIDES off, stunTimer 33 for each step (no hits). Player_CrawlDownStep, then
+C4:B68A head Player_CrawlDownWait.
+C4:B69E head Not reached: Player_CrawlDownStep with a test whether the next cell belongs to the passage
+C4:B69E head (Cell_IsPassageBelow). The game jumps behind the test, so on the way down a step is never refused;
+C4:B69E head Player_CrawlUp does test.
+C4:B6A3 head One step downwards (set 2, animation $1A, velocity $68).
+C4:B6B3 head Not reached: the same test for the step back, Cell_IsPassageAbove.
+C4:B6B8 head One step back upwards (velocity $69).
+C4:B6C6 head Between the steps: on a tile with 0 in PassageTile_Table the passage ends: Player_StandDown for the
+C4:B6C6 head controller, AF_COLLIDES on. Else DOWN and UP held go one step on.
+C4:B6E8 head Nothing held: Player_CrawlDownWait again in the next frame.
+C4:B6ED head The passage is over: Player_StandDown for the controller, AF_COLLIDES on.
+C4:B6FF head Body script: as Player_CrawlDown, upwards.
+C4:B713 head A step upwards if Cell_IsPassageAbove allows it.
+C4:B718 head One step upwards (animation $1B, velocity $69).
+C4:B728 head One step back downwards, if Cell_IsPassageBelow allows it (velocity $68).
+C4:B73B head Between the steps, as Player_CrawlDownWait; stunTimer stays at 2.
+C4:B764 head Once more in the next frame.
+C4:B769 head The passage ends: Player_StandUp for the controller, AF_COLLIDES on.
+C4:B77B head Is the cell above the one tested last (COP_TEST_CELLS, $14) of tile type $1B or one with 0 in
+C4:B77B head PassageTile_Table? Out: carry clear = yes. Keeps X; clobbers A, Y.
+C4:B79F head The same for the cell below.
+C4:B7C3 head One byte for each of the 32 tile types: 0 = open ground, where a crawl ends.
+C4:B7E3 head Control script that does nothing: while a script of the map moves the player
+C4:B7E3 head (COP_START_PLAYER_SCRIPT and others).
+C4:B7E6 head onParried, onHitTarget, onHitScript and deathScript of the player = 0. Keeps X; clobbers A.
+C4:B803 head Puts actor X on the place safeX, safeY, moved to whole cells by safeFacing so that the player stands
+C4:B803 head clear of the edge, if one of the cells there is free (Cell_IsBlockedForPlayer); else, and for a
+C4:B803 head player in the water, on the safe place itself. In: X = actor, 16-bit A and index. Keeps X; clobbers
+C4:B803 head A, Y, $14.., $1E, $24, testX, testY.
+C4:B8E4 head Actor script: a puff of dust at the feet of the skidding player, on the side it slides to (one
+C4:B8E4 head animation of frame set A4:C000), then deleted.
+C4:B94D head Control script, number 4 of Map_LeaveScripts: walks out of the map downwards. First lets a jump end
+C4:B94D head (playerHeight not negative); then the player walks through walls (Player_BeginPassage), also in the
+C4:B94D head nested frames of the fade; mapLeaveDelay = 0 lets the picture go dark at once. Never ends by itself.
+C4:B979 head The same upwards, through a door (number 5): DoorCover_ShowUp in front of the player, who is hidden
+C4:B979 head after 16 frames.
+C4:B9B2 head As Player_LeaveDown, to the left (number 6).
+C4:B9DE head As Player_LeaveDown, to the right (number 7).
+C4:BA0A head Climbs stairs away from the viewer (number 8): sound $17, set 1 animation $12, slowly up;
+C4:BA0A head DoorCover_ShowUp.
+C4:BA37 head Goes down stairs away from the viewer (number 9): sound $17, up three pixels, then down; after 16
+C4:BA37 head frames DoorCover_ShowStairs.
+C4:BA6E head Goes down towards the viewer (number 10): sound $17, set 1 animation $11.
+C4:BA9E head The same script once more (number 11).
+C4:BACE head Climbs stairs to the left (number 12): sound $17, animation $14, DoorCover_ShowSide.
+C4:BAFB head Goes down stairs to the right (number 13, and a script of a map): sound $17, animation $16,
+C4:BAFB head DoorCover_ShowRight, after 17 frames DoorCover_ShowRight2.
+C4:BB3B head Control script, number 5 of PlayerArrival_Table: walks into the map downwards, 16 frames through
+C4:BB3B head walls (Player_BeginPassage, Player_EndPassage) and without hits, then Player_StandDown. PS_LOCKED is
+C4:BB3B head on (Player_BeginOnMap).
+C4:BB74 head The same upwards (number 6).
+C4:BBAD head The same to the left (number 7).
+C4:BBE6 head The same to the right (number 8).
+C4:BC1F head As Player_ArriveUp with the sounds $17 and, after 8 frames, $4C (number 9).
+C4:BC62 head As Player_ArriveUp with the sound $4C (number 10).
+C4:BC9F head Comes down stairs towards the viewer, sound $17, slower at the start (number 11). The body script
+C4:BC9F head ends it: mapIndex is 0 meanwhile, so that no exit takes the player, then Player_StandDown.
+C4:BCE1 head The same with DoorCover_ShowStairs, 16 frames, mapIndex as it is (number 12).
+C4:BD06 head Comes up from stairs to the left: 64 frames, sound $17, animation $15, DoorCover_ShowUpLeft (number
+C4:BD06 head 13).
+C4:BD46 head Comes down stairs to the right: 64 frames, sound $17, animation $13, DoorCover_ShowDownRight (number
+C4:BD46 head 14).
+C4:BD83 head The player goes through walls from now on: AF_COLLIDES off, AF_RUN_NESTED on. In: A = script for the
+C4:BD83 head cover actor (doorCoverActor), which is put at the player's place and started, 0 = none; Z set as A =
+C4:BD83 head 0 (the flags of the load are tested). Keeps X; clobbers A, Y.
+C4:BDBB head AF_RUN_NESTED off, AF_COLLIDES on. Keeps X; clobbers A, Y.
+C4:BDD4 head Script of an actor of Player_InitControl (doorCoverActor): a piece of frame set A4:C000 that covers
+C4:BDD4 head the player in doors and on stairs. Waits hidden until a leave or arrival script gives it one of the
+C4:BDD4 head scripts DoorCover_Show...
+C4:BDE8 head Hidden until the next script.
+C4:BDF7 head Cover for a way up (animation $37): DoorCover_Show.
+C4:BDFC head Animation $38.
+C4:BE01 head Animation $39.
+C4:BE06 head Animation $3A.
+C4:BE0B head Animation $3B.
+C4:BE10 head Animation $39, 14 pixels right of and 7 below the player.
+C4:BE33 head Animation $39, 6 pixels left of and 8 above the player.
+C4:BE56 head In: A = animation. Shows it once from the start, then DoorCover_Hide.
+C4:BE5D head The same, anim and animStep already set.
+C4:BE6D head Body script (87:963B): takes a thing off the ground with sound $11, by playerFacing (set 3,
+C4:BE6D head animations $18 to $1A), once.
+C4:BEA2 head Body script of COP_GIVE_ITEM_POSE: item itemNumber comes out of the ground or chest: its picture is
+C4:BEA2 head loaded (Item_LoadIcon4), Carried_LiftItem rises, then the player holds it over the head
+C4:BEA2 head (Carried_HoldItem) until stunTimer is 0. Then itemNumber = 0, the song of the map again, the thing
+C4:BEA2 head goes (Carried_Idle), and the controller returns to Player_Stand.
+C4:BF3E head Body script (87:9442): Carried_LiftItem, and the player lifts it facing down, whatever playerFacing
+C4:BF3E head is.
+C4:BF45 head The same without the thing (87:945F): set 3, animations $39 and $3A.
+C4:BF56 head Body script (87:9478, 87:9498): Carried_LiftItem and the lift by playerFacing.
+C4:BF67 head The lift facing down (set 3, animation $18), once.
+C4:BF73 head The same facing up.
+C4:BF7F head The same facing left.
+C4:BF83 head The same facing right.
+C4:BF85 head Common end of left and right.
+C4:BF8F head Body script (87:9455, 9488, 94A8): Carried_HoldItem and the pose with the thing over the head by
+C4:BF8F head playerFacing.
+C4:BF96 head The pose alone (set 0, animations 3 to 5).
+C4:BFC2 head Script of an actor of Player_InitControl (carriedActor): what the player holds, lifts and throws.
+C4:BFC2 head Spawns 85:EF9C and Carried_UpdateHeights, then Carried_Idle.
+C4:BFDF head Nothing in the hands: hidden, no attack, no collision, heights 0, liftedKind and carriedInUse 0. The
+C4:BFDF head scripts that end a throw come back here.
+C4:C020 head The item itemNumber rises from the ground (animations $2B to $2D of frame set A4:C000 by
+C4:C020 head playerFacing), at the place of Carried_PlaceForLift; its palette by Item_LoadPalette. itemNumber
+C4:C020 head with bit 15 (money) shows nothing: Carried_Idle.
+C4:C0B2 head The item over the player's head: frame set Extra_FramesEA8000 with the number of the item as
+C4:C0B2 head animation, 10 pixels above the box of the player. The three branches for items, weapons and armour
+C4:C0B2 head are alike. Bit 15 = money: pictures $0E, $0F or $10 of A4:C000 for less than $10, less than $100,
+C4:C0B2 head and more.
+C4:C199 head Script of a helper of Carried_Main, every frame: while spawnParam of the player is set the thing
+C4:C199 head moves with the player (place, priority bits). Steps the jump of the player (Player_StepHeight to
+C4:C199 head playerHeight) and gives the level of the player to the thing. carriedHeight is the height of the
+C4:C199 head player, or, for a thrown thing (spawnParam of the thing), its own list (Carried_StepHeight).
+C4:C205 head Next value of jumpList, the velocity list of the jump: pairs of frames and pixels. Out: A = change
+C4:C205 head of the height, 0 when there is no list; at the end of the list playerHeight = 0 and jumpList = 0.
+C4:C205 head Clobbers $3A.
+C4:C224 pre Not reached: goes on at the address in the list behind its end mark, as the velocity lists of actors do.
+C4:C23D head The same for the thing: yVelList and yVelTimer of its record. In: X = thing, though it is called
+C4:C23D head with the helper's X and Y = thing; see the code. Out: A = change; at the end carriedHeight = 0.
+C4:C25E pre Not reached, as above.
+C4:C278 head In: A = item number. Copies 16 bytes of colours, chosen by the table F3:DFB2, to colours $F8 to $FF
+C4:C278 head of paletteBuffer; colour $F1 = 0. Keeps X; clobbers A, Y.
+C4:C29F head Halves the colours $F8 to $FF. Keeps X; clobbers A.
+C4:C2B8 head A pot, stone or the like comes up over the player's head: script of the carried thing from 87:9646.
+C4:C2B8 head liftedKind is the address of its record of five bytes (7E:098A, 098F or 0994 for the tiles $FA to
+C4:C2B8 head $FC of the map); the byte at +3 is the number of its statistics in the table CD:BCC3. Frame set
+C4:C2B8 head A4:C000, animations $2B to $2D by playerFacing. spawnParam of the player goes up by one, so the
+C4:C2B8 head thing moves with the player from then on; then it is held (Carried_HoldDown ..).
+C4:C38F head Used by a script of a spell scene: keeps the thing 8 pixels above the player's feet, animation $19,
+C4:C38F head repeated.
+C4:C3B7 head The frame set and the priority first, then Carried_HoldDown. Started by the script of a map.
+C4:C3BF head The thing over the head of the standing player who looks down (animation $19), repeated.
+C4:C3C9 head The same looking left (animation $1A, mirrored).
+C4:C3CD head The same looking up or right (animation $1A).
+C4:C3CF head Loop of the two.
+C4:C3D7 head Not referenced: an earlier Carried_RunDown that does not look at playerFacing again.
+C4:C3E0 head Not referenced: the same for Carried_RunUp.
+C4:C3E9 head Not referenced: the same for running to the left.
+C4:C3ED head Not referenced: the same for running to the right.
+C4:C3EF head Loop of the two.
+C4:C3F6 head The thing in a jump or fall of the player who looks down (animation $25), repeated.
+C4:C3FF head The same looking up (animation $26).
+C4:C408 head The same looking right (animation $27).
+C4:C411 head The same looking left.
+C4:C41A head The thing while the player walks up or down (animation $1D), repeated.
+C4:C423 head The same to the left and right by playerFacing (animation $1E).
+C4:C43D head The thing while the player runs up (animation $23), repeated.
+C4:C446 head The same down (animation $22).
+C4:C44F head The same to the left and right by playerFacing (animation $24).
+C4:C469 head Not referenced: animation $1B, repeated.
+C4:C472 head Not referenced: animation $1C mirrored, repeated.
+C4:C476 head Not referenced: animation $1C, repeated.
+C4:C478 head Loop of the two.
+C4:C47F head Thrown by the standing or walking player, by playerFacing: leaves the hands with an animation, then
+C4:C47F head Carried_FlyShort.
+C4:C48B head Down; also when the player is beaten with a thing in the hands (Player_Defeat).
+C4:C4A0 head Up.
+C4:C4B5 head To the left.
+C4:C4CC head To the right.
+C4:C4E1 head Thrown in a jump, by playerFacing, from 16 pixels before the player: Carried_FlyLong.
+C4:C52F head Thrown while running: faster (velocities $8B to $8D), Carried_FlyRunning.
+C4:C57D head Thrown in a run jump: fastest (velocities $9B to $9D), Carried_FlyDrop.
+C4:C5CB head Falls down where it is (velocity $6A, Carried_FlyDrop): ailments, hits, an edge.
+C4:C5D3 head Falls into the water with the player who looks up (Player_WaterSplash).
+C4:C5E5 head The same looking left.
+C4:C5E9 head The same looking right.
+C4:C5EB head Common end of the two.
+C4:C5FB head Falls 16 pixels before the player, by playerFacing, with the velocities of Carried_ThrowRunning:
+C4:C5FB head after a hit and at tile type $15.
+C4:C649 head The same with the velocities of Carried_Throw: when the player teeters or falls into a hole.
+C4:C697 head Height list of the flight for the helper Carried_UpdateHeights (the record behind this one):
+C4:C697 head velocity $2A, 19 frames; AF_COLLIDES on. Then Carried_Fly.
+C4:C6AB head The same with velocity $2C, 24 frames.
+C4:C6BF head The same with velocity $2D, 20 frames.
+C4:C6D3 head The same with velocity $2E, 14 frames, straight down.
+C4:C6E5 head The flight: sound $12, spawnParam of the player off and of the thing on, height 32 pixels up,
+C4:C6E5 head animation $3C, attack on, broken by a wall. When carriedHeight is back at 0 looks at the ground:
+C4:C6E5 head water ($13) or type $19 = Object_Splash, hole ($14) = Object_FallIntoHole, else Object_Shatter; each
+C4:C6E5 head is a new actor and the thing itself goes to Carried_Idle.
+C4:C78B head spawnParam of the thing and of its helper 0, the height is taken into yPos. In: X = thing. Clobbers
+C4:C78B head A, Y.
+C4:C7A9 head Actor script: breaks with sound $13 (A4:C000, animation $36), then deleted.
+C4:C7BD head Actor script: falls into the water with sound $15 (animation $12), then deleted.
+C4:C7D9 head Actor script: gets smaller in a hole (animation 9), then deleted; sound $13 only over an exit of the
+C4:C7D9 head map (Map_IsOnExit).
+C4:C7F3 head Script of an actor spawned when the player gets into the water: sound $15, a carried thing falls in
+C4:C7F3 head (Carried_DropWaterUp ..), then the splash 8 pixels below the player, 16 when facing down.
+C4:C84C head The splash (A4:C000, animations $12 and $3D), then deleted.
+C4:C85E head Makes the controller's record the store of the four swimming axes (SwimControl): lists and timers 0,
+C4:C85E head listBank = $84, all states SWIM_REST but the present direction, which is SWIM_ON; PS_SWIMMING. In: A
+C4:C85E head = facing, X = controller. Clobbers A.
+C4:C8C1 head Control script: a jump or drop ends in water (Player_UpdateTerrain): Player_WaterSplash,
+C4:C8C1 head PlayerPose_Dive, hidden for 8 frames. With item $7C Swim_Start, without it Player_ReturnToSafe.
+C4:C916 head Starts swimming in the present direction: PS_LOCKED off, Swim_Init, Player_Swim. Also when a map
+C4:C916 head begins in water (Player_InitControl).
+C4:C92E head Control script: walks from the shore into the water (Player_UpdateTerrain), by facing: moves on
+C4:C92E head until the player is wholly over the water cell (wait = half the pixels), then as
+C4:C92E head Player_FallIntoWater.
+C4:CA5A head Body script: disappears in the water, by playerFacing (set 0, animations $1A to $1C), once.
+C4:CA93 head Control script in water (PS_SWIMMING). Swim_ReadPad every frame moves the player; this script only
+C4:CA93 head chooses the picture: rest by direction, swimming in the direction held, and the stroke while the
+C4:CA93 head state of that direction is SWIM_STROKE (B). Leaving the water is Player_UpdateTerrain's work
+C4:CA93 head (Player_ClimbFromWater).
+C4:CC53 head Control script: climbs on the shore, by playerFacing: 17 frames, AF_COLLIDES off, no hits for 25,
+C4:CC53 head then stands.
+C4:CCCE head Body script: rests in the water, facing up (set 2, animation $11), repeated.
+C4:CCD9 head The same facing down.
+C4:CCE4 head The same facing right.
+C4:CCE8 head The same facing left.
+C4:CCEA head Loop of the two.
+C4:CCF3 head Body script: swims up (set 2, animation $14), repeated.
+C4:CCFD head The same down.
+C4:CD07 head The same to the right.
+C4:CD0B head The same to the left.
+C4:CD0D head Loop of the two.
+C4:CD15 head Body script: one strong stroke up (animation 1), then the swimming picture once.
+C4:CD26 head The same down.
+C4:CD37 head The same to the right.
+C4:CD3B head The same to the left.
+C4:CD3D head Common end of the two.
+C4:CD4C head For each of up, down, left and right by itself: the next state (SWIM_*) from the old one, the pad
+C4:CD4C head and whether its velocity list has ended; a new state loads its list (Swim_SetUp ..). Held: REST ->
+C4:CD4C head START -> ON, with an axis of the other direction DIAGONAL, B = STROKE with sound $22; not held:
+C4:CD4C head GLIDE -> REST. Then Swim_Move, and the steps go from the controller's record to the player's. In: X
+C4:CD4C head = controller. Clobbers A, Y.
+C4:CFAB head Queues the picture of the present ailment (16 x 16 pixels, Extra_TilesE78000) for VRAM $4260:
+C4:CFAB head Ailment_LoadIcon.
+C4:CFB2 head The same for VRAM $46C0, the display of the fights.
+C4:CFB7 head Takes the highest of the bits 15 to 9 of playerAilments, none of them = picture 7, and queues two
+C4:CFB7 head transfers of two tiles each (streamListStart). ailmentIconMask and ailmentIconLimit get the words of
+C4:CFB7 head AilmentIcon_Masks and AilmentIcon_Limits; the fight display (C5:F062) loads again when the bit of
+C4:CFB7 head the mask is gone from playerAilments or playerAilments as a number is not below the limit. Keeps X,
+C4:CFB7 head Y, DB.
+C4:D026 head One word for each picture: bits of playerAilments.
+C4:D038 head One word for each picture: the bit of the next higher ailment. The word of AIL_CURSED does not fit
+C4:D038 head into the row (two bits, not AIL_CONFUSED alone): while its picture is shown, AIL_CONFUSED,
+C4:D038 head AIL_POISON or AIL_GRAVE_POISON alone do not change the picture.
+C4:D04A head Every frame of a fight map (C5:F053): the thirteen ailments of playerAilments from bit 15 down, each
+C4:D04A head with its timer in ailmentTimers. Not while the player is inactive, the actors are frozen, a map
+C4:D04A head loads, a spell runs or PS_LOCKED is set. The hit writes a positive time; the first frame here turns
+C4:D04A head it negative, starts what belongs to it (text, pose) and counts it up to 0.
+C4:D04A head AIL_DEATH_CURSE: at 0 the player dies (Player_Defeat). AIL_GRAVE_POISON: damage every 64 frames
+C4:D04A head (Player_FallDamage). AIL_POISON: the same while a direction is held. AIL_CONFUSED: only counts
+C4:D04A head (Player_ConfusePad). AIL_CURSED: every 128 frames a fit (PlayerPose_CurseFit). AIL_ATTACK_DOWN,
+C4:D04A head AIL_DEFENCE_DOWN: end with a text. AIL_FROZEN, AIL_IMMOBILE, AIL_ASLEEP (A shortens it by 8 frames a
+C4:D04A head press), AIL_TOASTED: a pose; end at once in water, on ladders or in the air. AIL_BEAM (a spell's
+C4:D04A head gift) and $0008: only end. Clobbers A, X, Y, $00.
+C4:D3AC head A thing in use (carriedInUse) falls down: Carried_Drop. Keeps Y; clobbers A.
+C4:D3BB head One frame more, then AilmentText_AttackBack.
+C4:D3BD head Actor script: waits until no other text is shown (textBank), shows that AIL_ATTACK_DOWN has ended,
+C4:D3BD head then is deleted.
+C4:D3E6 head One frame more, then AilmentText_DefenceBack.
+C4:D3E8 head The same for AIL_DEFENCE_DOWN.
+C4:D411 head Actor script: the text for AIL_POISON, when no other text is shown; then deleted.
+C4:D436 head The same for AIL_GRAVE_POISON.
+C4:D463 head The same for AIL_DEATH_CURSE.
+C4:D491 head The same for AIL_ATTACK_DOWN.
+C4:D4B6 head The same for AIL_DEFENCE_DOWN.
+C4:D4DB head Damage without an attacker: a sixteenth of the greater of maxHp / 2 and playerHp, at least 4. Takes
+C4:D4DB head it from playerHp (not below 0) and sets stunTimer = -16. Out: carry clear, A = damage; carry set =
+C4:D4DB head nothing done, because the player is frozen or inactive. 16-bit A and index; keeps X, Y.
+C4:D527 head While AIL_CONFUSED is set: exchanges the four directions in padHeld by confusedPad, four words for
+C4:D527 head right, left, down and up. A new one of the four orders in ConfusedPad_Table is drawn, with the text
+C4:D527 head of the ailment, at the start and whenever the low nine bits of the timer are all set. The test of
+C4:D527 head playerState has the mask 0 and never holds. In: 16-bit A and index. Keeps X; clobbers A, Y.
+C4:D5B1 head Four orders of four pad bits each.
+C4:D5D1 head As AilmentText_Poison for AIL_CONFUSED.
+C4:D5F6 head Queues the picture of item itemNumber (16 x 16) for VRAM $4280: Item_LoadIcon.
+C4:D5FE head The same for VRAM $4240.
+C4:D606 head The same for VRAM $46E0.
+C4:D60E head The same for VRAM $46A0: the thing that the player holds over the head.
+C4:D614 head In: the VRAM address, DB and X on the stack (pushed by the entries). Takes the first piece of the
+C4:D614 head first frame of the item's animation in Extra_FramesEA8000, and queues two transfers of two tiles
+C4:D614 head from Extra_TilesE48000 (streamListStart). Nothing with bit 15 of itemNumber (money). Keeps X, DB;
+C4:D614 head clobbers A, Y.
+C4:D68A head Puts actor X where the thing to lift comes from: the player's place, moved to the middle of the cell
+C4:D68A head across the direction the player looks. In: X = actor. Clobbers A, Y.
+C4:D6C1 head In: A = script in bank $84 for carriedActor; it starts at once. 16-bit A and index. Keeps X;
+C4:D6C1 head clobbers A, Y (= carriedActor).
+C4:D6D0 head Steps the four velocity lists of the controller: xStep gets right minus left, yStep down minus up.
+C4:D6D0 head At the end of a list the list is 0 (Swim_Init sets the bit of flags2 for it; without the bit it
+C4:D6D0 head would go on at the link). In: X = controller. Clobbers A, $6A-$6C.
+C4:D7F9 head In: A = SWIM_* state, X = controller. upList = its list in SwimSpeed_Table, upTimer = 0. Clobbers A,
+C4:D7F9 head $6A-$6C.
+C4:D814 head The same for downList.
+C4:D82F head The same for leftList.
+C4:D84E head The same for rightList.
+C4:D869 head Two words for each SWIM_* state: a number the code does not read, and the address of its list. A
+C4:D869 head list is a velocity list as in the actors' tables: the first word is the link of the list before it,
+C4:D869 head then pairs of frames - 1 and pixels, then $FFFF.
+C4:D881 head The lists of the states, and the places where a repeated one would go on.
+C4:D935 head Body script for AIL_IMMOBILE (COP_START_PLAYER_SCRIPT, controller parked): stands still by
+C4:D935 head playerFacing for 180 frames or until the bit is gone, no hits for 60 frames; its text by an actor of
+C4:D935 head its own. Then Player_Stand for the controller.
+C4:DA03 head The same for AIL_ASLEEP: sleeps four rounds of an animation (set 5, animation 7), then wakes up (8).
+C4:DA6B head A fit of AIL_CURSED: eight rounds of an animation by playerFacing (set 5, $1E to $20) with bit 9 of
+C4:DA6B head playerStatus, and its text. Then stands.
+C4:DAF0 head The same for AIL_FROZEN: eight rounds (set 1, $29, $2B, $2D), then the ice picture for 100 frames,
+C4:DAF0 head or until the bit is gone.
+C4:DBBE head The same for AIL_TOASTED: burned (set 5, animations 4 and 5), 62 frames.
+C4:DC20 head Control script, also from the fight code: the player is beaten. playerHp = 0; the body falls (or
+C4:DC20 head sinks, falls into the hole, throws a carried thing away), song $3B, a text, then flag $0FF, full hit
+C4:DC20 head points, no ailments, and back to the return place (returnMap, returnX, returnY, returnFacing).
+C4:DCD9 head Actor script: the text for the end of AIL_DEATH_CURSE.
+C4:DD38 head Actor header (docs/actors-spawn.md) of Magirock_Main.
+C4:DD3D head Actor script: a magirock that lies in a map. Deleted when flag $900 + number (low byte of
+C4:DD3D head spawnParam) is set already; else shown (A4:C000, animation $11), solid, and lifted with the A button
+C4:DD3D head (Magirock_PickUp).
+C4:DD50 head Not referenced: sets level 0, flags2 bit 9 and flags bit 8, then goes on at Magirock_Show.
+C4:DD62 head The picture, and the wait for the player.
+C4:DD7B head Turns its picture and waits.
+C4:DD82 head Talk script of the magirock: not with a busy or carrying player. Parks the controller in
+C4:DD82 head Magirock_HoldControl, plays the lifting pose by playerFacing, sets the thing over the head, shows
+C4:DD82 head Status_Text15, adds one to counterTotal (decimal) and sets the flag; then the player stands and this
+C4:DD82 head actor is deleted.
+C4:DE80 head Control script without an exit: nothing until the text is over.
