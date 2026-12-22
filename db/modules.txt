@@ -5,11 +5,14 @@ C0:8000-C0:8017  system  system/entry.s  run=00
 C0:8017-C0:FFB0  system  system/bank_c0_hi.s  run=80
 C0:FFB0-C1:0000  system  system/header.s  fixed  run=00
 C1:0000-C1:8000  unsorted  unsorted/bank_c1.s
-C1:8000-C2:0000  unsorted  unsorted/bank_c1_8000.s  run=81
+C1:8000-C1:BFF0  unsorted  unsorted/bank_c1_8000.s  run=81
+C1:BFF0-C2:0000  unsorted  unsorted/bank_c1_end.s  run=81
 C2:0000-C2:8000  unsorted  unsorted/bank_c2.s
-C2:8000-C3:0000  unsorted  unsorted/bank_c2_8000.s  run=82
+C2:8000-C2:C02B  unsorted  unsorted/bank_c2_8000.s  run=82
+C2:C02B-C3:0000  unsorted  unsorted/bank_c2_end.s  run=82
 C3:0000-C3:8000  unsorted  unsorted/bank_c3.s
-C3:8000-C4:0000  unsorted  unsorted/bank_c3_8000.s  run=83
+C3:8000-C3:C01D  unsorted  unsorted/bank_c3_8000.s  run=83
+C3:C01D-C4:0000  unsorted  unsorted/bank_c3_end.s  run=83
 C4:0000-C4:8000  unsorted  unsorted/bank_c4_lo.s
 C4:8000-C4:DD38  unsorted  unsorted/bank_c4_hi.s  run=84
 C4:DD38-C5:0000  unsorted  unsorted/bank_c4_end.s  run=84

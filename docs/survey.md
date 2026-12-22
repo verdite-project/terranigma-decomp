@@ -24,7 +24,7 @@ The addresses of pictures, maps and load scripts are lines of `db/modules/data/t
 
 `cops.py all` runs the tools in turn with `trace.py` until nothing changes. After it: `python tools/dis/reloc.py`.
 
-The upper half of each script bank is two files, `bank_xx_hi.s` and `bank_xx_end.s`, cut in front of a script: a bank of one file does not move in a ROM built with `--shift rotate`, and nothing in it would be tested.
+The upper half of each script bank is two files, `bank_xx_hi.s` and `bank_xx_end.s`, cut in front of a script: a bank of one file does not move in a ROM built with `--shift rotate`, and nothing in it would be tested. The lists of exits and actors (C1:8000, C2:8000, C3:8000) are cut in the same way in front of a list.
 
 No branch, `JMP`, `JSR` or `JSL` of the map leads outside it: what is not in the map is reached by none of the known code.
 
@@ -38,25 +38,25 @@ All of it is tier 1: `trace.py` reports 0 bytes of tier 2 and 3 and 0 operand-wi
 | C5:8000 | 28645 | 950 | - |
 | C6:8000 | 22085 | 845 | 10 |
 | C7:8000 | 22757 | 1355 | 24 |
-| C8:8000 | 4683 | 1886 | 64 |
+| C8:8000 | 4682 | 1886 | 64 |
 | C9:8000 | 4052 | 1493 | 85 |
 | CA:8000 | 4727 | 1921 | 66 |
 | CB:8000 | 4434 | 1839 | 82 |
 | CC:8000 | 4247 | 1716 | 96 |
-| CD:8000 | 22338 | 1055 | - |
+| CD:8000 | 22323 | 1055 | - |
 | CE:8000 | 20416 | 3558 | 54 |
 | CF:8000 | 19366 | 2665 | 17 |
 | D0:8000 | 12532 | 3246 | 143 |
 | D1:8000 | 7674 | 2213 | 109 |
 | D2:8000 | 2175 | 72 | 1 |
-| D3:8000 | 5816 | 1843 | 97 |
+| D3:8000 | 5815 | 1843 | 97 |
 | D4:8000 | 5936 | 2271 | 92 |
 | D5:8000 | 6196 | 2053 | 85 |
 | D6:8000 | 4420 | 1713 | 101 |
 | D7:8000 | 5619 | 1688 | 107 |
 | D8:8000 | 10854 | 2332 | 69 |
 | D9:8000 | 13000 | 1704 | 14 |
-| all | 286169 | 41675 | 1324 |
+| all | 286152 | 41675 | 1324 |
 
 ## Bank by bank
 
@@ -117,6 +117,8 @@ An address can also be the argument of a routine, with its bank as a constant of
 | 8D:92C3 | Y: the same | high half of A, loaded apart (`ptrimm` at each call) |
 | 87:CD0E, 87:CD38 | Y: text of a menu | 92 (`ptrimm` at each call) |
 | 87:9313 | Y: where the caller goes on, less one | 87 (`ptrimm ... minus1`) |
+
+The reverse case: `LDX #$E080` at C5:FAA2 is the Y of a sprite out of sight, not an address in bank 81, though it is stored in a cell that is used as a pointer elsewhere. A line in `db/modules/unsorted/operands.txt` says so.
 
 COP $65 with $FFFF as its first parameter has no address there. A `COP $01` at the end of a script can stand in front of a table (CD:E311, CD:EB77) or a text; `cops.py` takes the bytes behind it as code only when no reader of a table names them.
 Six `BRK` are in the map. The vector C0:8013 leads to 85:FB99, which writes A to FF:8000 (ROM) and returns with `RTI`, so the code goes on two bytes behind the `BRK`.

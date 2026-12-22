@@ -147,7 +147,6 @@ C5:E8DB data_CD2CF5,$7F0000  # mvn bank of C5:E8DB
 C5:EB89 .loword(sub_C4C5CB)  # ptrimm, trace.txt:1954
 C5:F3A3 .loword(Extra_PaletteF1E971+16)  # mvn source of C5:F3AB
 C5:F3AB Extra_PaletteF1E971+16,$7F0000  # mvn bank of C5:F3AB
-C5:FAA2 .loword(data_C1E080)  # ptr16 stored to $0000, used as ($0000) at a known data bank
 C6:86A4 .loword(loc_C6861A-1)  # retaddr pushed for RTS/RTL, $8619+1 is a labelled instruction
 C6:8700 .loword(loc_C686F9-1)  # retaddr pushed for RTS/RTL, $86F8+1 is a labelled instruction
 C6:8C83 .loword(data_D9C2AE)  # ptrimm, trace.txt:702
