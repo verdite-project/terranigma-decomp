@@ -1,69 +1,9 @@
 # The song table: 24-bit address and echo delay of each song (Sound_GetEchoDelay, SongChange_Upload).
 ptrfield D9:F9EE ptr24 stride=4 count=59
 
-# The scene loader finds the same songs through packed pointers (Sound_SongScript, C6:90E7), and the effect pack
-# through one at F5:8009. No line of the database can say what they point at, so these ranges keep their places.
-align C8:2191-C8:2C72 $10000
-align DC:FDB4-DC:FFFE $10000
-align DE:F6AB-DE:FFFC $10000
-align DF:FDE7-E0:0000 $10000
-align E0:FA38-E0:FFE1 $10000
-align E3:D000-E4:0000 $10000
-align E5:FF83-E6:0000 $10000
-align E6:8000-E6:A1E4 $10000
-align E7:F9C7-E7:FFE3 $10000
-align E8:D447-E8:EF9B $10000
-align E9:AD42-E9:C2F4 $10000
-align E9:D7B0-E9:EC66 $10000
-align E9:EC66-E9:FF86 $10000
-align EA:9404-EA:A7E1 $10000
-align EB:9E9D-EB:AD39 $10000
-align EB:AD39-EB:BAF5 $10000
-align EB:C8A1-EB:D625 $10000
-align EB:E34E-EB:F02F $10000
-align EC:8000-EC:8C82 $10000
-align EC:8C82-EC:9891 $10000
-align EC:9891-EC:A41C $10000
-align EC:D9D8-EC:E409 $10000
-align ED:9EE4-ED:A866 $10000
-align ED:A866-ED:B1DC $10000
-align ED:CDBD-ED:D6DF $10000
-align ED:D6DF-ED:DFF2 $10000
-align ED:DFF2-ED:E8FA $10000
-align ED:F1E2-ED:FAC0 $10000
-align EE:9173-EE:9A02 $10000
-align EE:9A02-EE:A281 $10000
-align EF:C7E4-EF:CF64 $10000
-align EF:CF64-EF:D689 $10000
-align EF:D689-EF:DD89 $10000
-align EF:DD89-EF:E467 $10000
-align EF:E467-EF:EB41 $10000
-align EF:EB41-EF:F21A $10000
-align EF:F8D1-EF:FF82 $10000
-align F0:A583-F0:AB8E $10000
-align F0:EC6E-F0:F1D9 $10000
-align F0:F1D9-F0:F741 $10000
-align F1:9496-F1:999D $10000
-align F1:999D-F1:9EA1 $10000
-align F1:9EA1-F1:A39D $10000
-align F1:A39D-F1:A864 $10000
-align F1:A864-F1:AD1A $10000
-align F1:C3E7-F1:C855 $10000
-align F1:DD66-F1:E16D $10000
-align F2:9703-F2:9AA0 $10000
-align F2:BE5B-F2:C159 $10000
-align F2:C455-F2:C742 $10000
-align F2:DD51-F2:DFE0 $10000
-align F2:F12A-F2:F386 $10000
-align F3:8AA6-F3:8CB6 $10000
-align F3:8CB6-F3:8EC5 $10000
-align F3:AA15-F3:ABEB $10000
-align F3:B68C-F3:B846 $10000
-align F3:C804-F3:C952 $10000
-align F3:C952-F3:CA9A $10000
-align F3:CA9A-F3:CBDF $10000
-align F3:D206-F3:D33A $10000
-align F4:899A-F4:8A26 $10000
+# The scene loader finds the same songs through packed pointers that count from bank $9A (Sound_SongScript, C6:90E7).
+# The one to the effect pack at F5:8009 is reported by the codec of the load scripts (tools/formats/pointers.py).
+ptrfield DA:8005 ptr24 lin=9A stride=6 count=59
 
 # Sound_UploadPack walks through the samples by the end of each bank: they start at an upper half and fill it.
 align FA:8000-FB:0000 $10000

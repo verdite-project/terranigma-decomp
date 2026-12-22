@@ -113,5 +113,6 @@ CD:8B50 .loword(Main_FrameNormal)  # ptrimm, seeds.txt:259
 CD:8FF4 .loword(data_D9D4EB)  # ptrimm, trace.txt:1020
 CD:8FFE data_D9D4EB,$810000  # mvn bank of CD:8FFE
 CD:9136 .loword(data_D9D859)  # ptrimm, trace.txt:1021
+CD:A8AC ^data_C1F422  # ptr24 bank byte of the pointer at CD:A8B1
 CD:A8B1 .loword(data_C1F422)  # ptr24 low word to CD:A8B1, used by [$4302]
 CD:B8C0 .loword(data_D9E507)  # ptrimm, trace.txt:1038

@@ -262,11 +262,8 @@ repeat. The `driver:` lines are read once in a frame, so one of them can differ 
 
 ## Moving the data
 
-The song table is a table of pointer fields, and the driver, the song table and the effect copy move in
-`make moved`. These ranges keep their places (`align` lines in `db/modules/sound/trace.txt`):
+The songs, the effect pack, the driver, the song table, the effect copy and `Sound_Spare` move in `make moved`. The song table
+holds 24-bit addresses; the song script (DA:8005 + 6 * N) and the load script with the effect pack (F5:8009) hold packed pointers
+(`ptrfield ... ptr24 lin=BB`). One range keeps its place (`align` lines in `db/modules/sound/trace.txt`):
 
-* The 59 songs, because of the packed pointers at DA:8005 + 6 * N, and the effect pack, because of the one at F5:8009.
-  The database has no pointer field for a packed pointer. Both tables are written by the codec when a song goes to
-  `Sound_Spare`.
-* `Sound_Spare`, whose address the codec writes into both tables.
 * The samples, because the walk over the stream needs the upper halves of four banks in a row.
