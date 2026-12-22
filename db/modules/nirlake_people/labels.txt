@@ -1,0 +1,27 @@
+# <address> <kind> <name>     (docs/database.md of the toolkit)
+D6:9BD8 data NirlakePeople_AfterFireHeader
+D6:9BDD routine NirlakePeople_AfterFireScript
+D6:9BE3 local stand
+D6:9BF0 local talk
+D6:9BF4 local byParam
+D6:9BF6 local otherParam
+D6:9BFD local param1
+D6:9CA9 data NirlakePeople_WalkersHeader
+D6:9CAE routine NirlakePeople_WalkersScript
+D6:9CB4 local wander
+D6:9CC6 local talk
+D6:9CCA local byParam
+D6:9CD4 local otherParam
+D6:9D14 routine NirlakePeople_Walker5Talk
+D6:9D97 routine NirlakePeople_Walker4Talk
+D6:9DDA routine NirlakePeople_Walker3Talk
+D6:9E1F routine NirlakePeople_Walker2Talk
+D6:9E9D routine NirlakePeople_Walker1Talk
+D6:9EE6 data NirlakePeople_FiremenHeader
+D6:9EEB routine NirlakePeople_FiremenScript
+D6:9EF1 local stand
+D6:9EFE local talk
+D6:9F02 local byParam
+D6:9F06 local otherParam
+D6:9F0D local param2
+D6:9F14 local param1

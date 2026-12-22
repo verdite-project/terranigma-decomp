@@ -3,6 +3,8 @@ D5:A57A data Food_RiceBrothSellerHeader
 D5:A57F routine Food_RiceBrothSellerScript
 D5:A589 entry Food_RiceBrothSellerIdle
 D5:A590 entry Food_ArkEatsRiceBroth
+D5:A5C1 local arkActs
+D5:A5DF local tell
 D5:A5F1 entry Food_RiceBrothSellerTalk
 D5:A604 entry Food_RiceBrothRefused
 D5:A60F entry Food_RiceBrothRefusedAgain
@@ -97,7 +99,8 @@ D5:B62F data Food_SapSellerHeader
 D5:B634 routine Food_SapSellerScript
 D5:B63A entry Food_SapSellerIdle
 D5:B647 entry Food_SapSellerDrink
-D5:B681 local flag262Set
+D5:B681 local cousinTalk
+D5:B687 local skip
 D5:B693 entry Food_SapSellerTalk
 D5:B69F local choices
 D5:B6A5 local choice2
@@ -149,6 +152,7 @@ D5:BC54 entry Food_MickBurgerClerkTalk
 D5:BC60 routine Food_ClerkNoOrder
 D5:BC67 routine Food_ClerkSmileOrdered
 D5:BC73 entry Food_ClerkNoMoney
+D5:BC7E local tell
 D5:BC85 routine Food_OrderBurger
 D5:BC98 routine Food_OfferFries
 D5:BCAF routine Food_OrderFries

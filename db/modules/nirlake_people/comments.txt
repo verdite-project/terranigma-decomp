@@ -1,0 +1,12 @@
+# <address> head|pre|eol <text>
+D6:9BD8 head Header of NirlakePeople_AfterFireScript (docs/actors-spawn.md).
+D6:9BDD head Two people of Nirlake after the fire (map $3BA): one stays, one tells who has left.
+D6:9CA9 head Header of NirlakePeople_WalkersScript (docs/actors-spawn.md).
+D6:9CAE head People in the streets of the grown Nirlake (map $435), text by the parameter 1-6.
+D6:9D14 head Text of the walker with parameter 5.
+D6:9D97 head Parameter 4.
+D6:9DDA head Parameter 3.
+D6:9E1F head Parameter 2.
+D6:9E9D head Parameter 1.
+D6:9EE6 head Header of NirlakePeople_FiremenScript (docs/actors-spawn.md).
+D6:9EEB head Firemen (map $437) and people of the city hall (map $438), text by the parameter.

@@ -1,0 +1,20 @@
+# <address> <kind> <name>     (docs/database.md of the toolkit)
+D6:9208 data LoirePeople_BusinessmanHeader
+D6:920D routine LoirePeople_BusinessmanScript
+D6:9213 local stand
+D6:9220 local talk
+D6:927E data LoirePeople_FurnitureDreamerHeader
+D6:9283 routine LoirePeople_FurnitureDreamerScript
+D6:9289 local stand
+D6:9296 local talk
+D6:92D3 data LoirePeople_HouseManHeader
+D6:92D8 routine LoirePeople_HouseManScript
+D6:92DE local stand
+D6:92EB local talk
+D6:933C entry LoirePeople_HouseManOnMap322
+D6:9362 data LoirePeople_HouseWomanHeader
+D6:9367 routine LoirePeople_HouseWomanScript
+D6:936D local stand
+D6:937A local talk
+D6:938D local map342
+D6:9394 local map338
