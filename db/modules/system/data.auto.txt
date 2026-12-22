@@ -1,2 +1,8 @@
 # Pointer fields derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
 # Words/longs inside data or codec ranges that the generator writes as label references.
+C0:F8FC +$2 ptr16 bank=B3  # ptrfield, trace.txt:136
+C0:F90C +$2 ptr16 bank=B3  # ptrfield, trace.txt:137
+C0:F915 +$2 ptr16 bank=B3  # ptrfield, trace.txt:138
+C0:F92C +$2 ptr16 bank=B3  # ptrfield, trace.txt:139
+C0:F938 +$2 ptr16 bank=B3  # ptrfield, trace.txt:140
+C0:F944 +$2 ptr16 bank=B3  # ptrfield, trace.txt:141

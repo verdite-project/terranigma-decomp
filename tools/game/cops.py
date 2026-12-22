@@ -17,11 +17,11 @@ are read by hand. `sites` does the rest, for every call the code map has (so it 
              choice. The menus are at 92:C407; how many choices one has is the number of its 10-byte records
   $22        branch on the parameter of the actor (+$26): first value, last value, one word of code for each
   $5A        bank, address, colour, count: a palette; $1C, $1E, $6C: bank, address of a text. The bank comes first
-  $B0        number of a path, or $FF and the address of a set of paths (3 bytes)
+  $39, $3A   walk to a column, a row: "already there" skips 6 bytes behind the parameters, 10 with bit 7 of the first:
+             the wait and the way back to the call. The code behind them is reached only so
+  $74        spell and what it does: a script flag, or a script when the word is $8000 or more
   $C7-$CA    is the way free: one word of code, or in the open world ($0868 bit 7) four words, the first three for
              "blocked", "slip to one side", "slip to the other", and 0 or one for a kind of ground
-  $CE        6 bytes when the first word is 0, else 9
-  $DD        7 bytes when the first byte is 0, else 5
 """
 import argparse
 import glob
@@ -126,14 +126,26 @@ def walk(h):
 
 
 def cop_lines():
-    """{number: (bytes, [offsets of code addresses], returns)} of db/seeds.txt"""
+    """{number: [(condition or None, bytes, [offsets of code addresses], returns)]} of db/seeds.txt; a condition is
+    (bytes compared, value)"""
     out = {}
     for l in open(os.path.join(ROOT, "db", "seeds.txt"), encoding="utf-8"):
         t = l.split("#")[0].split()
         if t and t[0] == "cop":
-            code = [int(x) for p in t[3:] if p.startswith("code") for x in p.split("=")[1].split(",")]
-            out[int(t[1][1:], 16)] = (int(t[2]), code, "end" not in t[3:])
+            kv = dict(p.split("=") for p in t[3:] if "=" in p)
+            code = [int(x) for k in ("code16", "code24") if k in kv for x in kv[k].split(",")]
+            when = next(((s, int(kv[k].lstrip("$"), 16 if "$" in kv[k] else 10)) for k, s in (("when8", 1), ("when16", 2)) if k in kv), None)
+            out.setdefault(int(t[1][1:], 16), []).append((when, int(t[2]), code, "end" not in t[3:]))
     return out
+
+
+def behind(L, o, n):
+    """Where the call of COP n at o goes on, by its line in L = cop_lines(); None when it does not"""
+    best = None
+    for when, size, _code, returns in L.get(n, ()):
+        if when is None and best is None or when and int.from_bytes(R[o + 2:o + 2 + when[0]], "little") == when[1]:
+            best = o + 2 + size if returns else -1
+    return best if best and best > 0 else None
 
 
 def code_ranges():
@@ -174,6 +186,7 @@ CODE_FIELDS.update({f: None for f in (0x7F1000, 0x7F1002, 0x7F1004, 0x7F1006, 0x
 STORES = {0x9D, 0x99, 0x9F}         # sta a,x / a,y / al,x
 KEEP_A = {0x8D, 0x8F, 0x85, 0xAE, 0xAC, 0xA6, 0xA4, 0xDA, 0x5A, 0xFA, 0x7A, 0xBC, 0xBE}  # between LDA and STA: A stays
 SLOT_ACTORS = {0x0DF4: 0x84, 0x0DF6: 0x84}      # cells with the address of an actor whose scripts all are in one bank
+PLAYER = {0x0DEE: 0x84}              # the same when no bank is stored with the address
 HELPERS = {0x04D6C1: 0x84, 0x04BD83: 0x84, 0x19A9EB: 0x99}      # routines that store A in +$0A, and the bank of it
 
 
@@ -181,34 +194,45 @@ def stored_code(ranges):
     """Constants stored to CODE_FIELDS: [(offset of the LDA, bank, address)]"""
     out = []
     I = list(instructions(ranges))
+    where = {i[0]: k for k, i in enumerate(I)}
+
+    def bank_near(j, want):
+        """The constant that goes to the field `want` near the store I[j]: LDA #bank, STA want,x"""
+        for k in sorted(range(max(1, j - 7), min(j + 8, len(I))), key=lambda k: abs(k - j)):
+            if I[k][1] in STORES and I[k][2] == want:
+                q = k - 1
+                while I[q][1] in STORES:
+                    q -= 1
+                if I[q][1] == 0xA9:
+                    return I[q][2] & 0xFF
+        return None
+
     for i, (o, op, v, n) in enumerate(I):
         if op != 0xA9 or n != 3 or v < 0x8000 or v == 0xFFFF:
             continue
-        for j in range(i + 1, min(i + 12, len(I))):
-            if I[j][0] == I[j - 1][0] + I[j - 1][3] and I[j][1] in (0x20, 0x22):
-                to = I[j][2] & 0x3FFFFF if I[j][1] == 0x22 else o & 0x3F0000 | I[j][2]
+        j = i
+        for _step in range(11):
+            j, last = j + 1, I[j]
+            if last[1] == 0x80:                     # BRA: one of several constants for one store
+                j = where[last[0] & 0x3F0000 | last[0] + 2 + (last[2] ^ 0x80) - 0x80 & 0xFFFF]
+            elif j >= len(I) or I[j][0] != last[0] + last[3]:
+                break
+            at, sop, field, _n = I[j]
+            if sop in (0x20, 0x22):
+                to = field & 0x3FFFFF if sop == 0x22 else o & 0x3F0000 | field
                 if to in HELPERS:
                     out.append((o, HELPERS[to], v))
                 break
-            if I[j][0] != I[j - 1][0] + I[j - 1][3] or I[j][1] not in STORES | KEEP_A:
+            if sop not in STORES | KEEP_A | {0x80}:
                 break
-            if I[j][1] in STORES and I[j][2] in CODE_FIELDS:
-                want = CODE_FIELDS[I[j][2]]
-                bank = 0x80 | o >> 16
-                back = next((I[k] for k in range(j - 1, max(0, j - 6), -1)
-                             if I[k][1] in ((0xAC,) if I[j][1] == 0x99 else (0xAE,))), None)
-                if want == 0x0C and back and back[2] in SLOT_ACTORS:
-                    bank = SLOT_ACTORS[back[2]]
-                elif want is not None:            # lda #bank, sta near it
-                    for k in sorted(range(max(1, i - 6), min(i + 8, len(I))), key=lambda k: abs(k - j)):
-                        if I[k][1] in STORES and I[k][2] == want:
-                            q = k - 1
-                            while I[q][1] in STORES:
-                                q -= 1
-                            if I[q][1] == 0xA9:
-                                bank = I[q][2] & 0xFF
-                                break
-                out.append((o, bank, v))
+            if sop in STORES and field in CODE_FIELDS:
+                cell = next((I[k][2] for k in range(j - 1, max(0, j - 7), -1)
+                             if I[k][1] == (0xAC if sop == 0x99 else 0xAE)), None)
+                want = CODE_FIELDS[field]
+                bank = bank_near(j, want) if want is not None and cell not in SLOT_ACTORS else None
+                if bank is None and want is not None:
+                    bank = SLOT_ACTORS.get(cell, PLAYER.get(cell))
+                out.append((o, bank or 0x80 | o >> 16, v))
                 break
     return out
 
@@ -255,7 +279,7 @@ def sites():
     ranges = code_ranges()
     found = calls(ranges)
     tables = {o & 0x3F0000 | w16(o + 3): (M[R[o + 2]][1] + 1, name(o)) for o, n in found if n == 0x1A}
-    known, size = {o for o, _op, _v, _n in instructions(ranges)}, cop_lines()
+    known, L = {o for o, _op, _v, _n in instructions(ranges)}, cop_lines()
 
     def follow(o):
         """The calls of a place the map does not have yet, up to the next jump: saves a round of the trace for each"""
@@ -266,9 +290,9 @@ def sites():
                 return
             if op == 0x02:
                 found.append((o, R[o + 1]))
-                if R[o + 1] not in size or not size[R[o + 1]][2]:
+                o = behind(L, o, R[o + 1])
+                if o is None:
                     return
-                o += 2 + size[R[o + 1]][0]
             else:
                 o += oplen(op, 0, 0)
 
@@ -288,12 +312,7 @@ def sites():
             if k == want:                       # else the last value never comes: D9:A79D has one word too few
                 go = p + 2 + 2 * k
         elif n in (0x5A, 0x1C, 0x1E, 0x6C):
-            lines.append("ptrfield %s ptr16 bankat=-1   # COP $%02X at %s" % (name(p + 1), n, at))
-        elif n == 0xB0:
-            go = p + 1
-            if R[p] == 0xFF:
-                lines.append("ptrfield %s ptr24   # COP $B0 at %s" % (name(p + 1), at))
-                go = p + 4
+            lines.append("ptrfield %s ptr16 bank=%02X   # COP $%02X at %s" % (name(p + 1), R[p], n, at))
         elif 0xC7 <= n <= 0xCA:
             k = 1 if R[p + 2] == 0x02 else 4        # one word: the next COP follows at once
             for i in range(k):
@@ -304,10 +323,6 @@ def sites():
             lines.append("codetable %s +2 m16 x16 bank=%02X   # COP $74 at %s" % (name(p + 1), bank, at))
         elif n in (0x39, 0x3A):                     # already there: the wait and the way back behind the call are skipped
             go = p + 3 + (10 if R[p] & 0x80 else 6)
-        elif n == 0xCE:
-            go = p + (9 if w16(p) else 6)
-        elif n == 0xDD:
-            go = p + (5 if R[p] else 7)
         if go is not None:
             follow(go)
             lines.append("seed %02X:%04X m16 x16 t1 entry   # goes on behind COP $%02X at %s" % (bank, go & 0xFFFF, n, at))
@@ -320,7 +335,7 @@ def sites():
         lines.append("ptrimm %s bank=%02X" % (name(o), bank))
         targets.setdefault(bank << 16 | a, o)
     for a, o in sorted(targets.items()):
-        lines.append("seed %02X:%04X m16 x16 t1   # stored by %s" % (a >> 16, a & 0xFFFF, name(o)))
+        lines.append("seed %02X:%04X m16 x16 t1 entry   # stored by %s" % (a >> 16, a & 0xFFFF, name(o)))
     return "\n".join(lines) + "\n"
 
 
@@ -363,9 +378,9 @@ def do_lengths(_a):
             print("%02X  %04X  no `cop` line" % (n, h))
             bad += 1
             continue
-        size, given, _ret = L[n]
-        if found != [size] or sorted(given) != code:
-            print("%02X  %04X  line: %d, code at %s;  handler goes on at %s, code at %s%s" % (
+        size, given = sorted(s for _w, s, _c, _r in L[n]), L[n][0][2]
+        if found != size or sorted(given) != code:
+            print("%02X  %04X  line: %s, code at %s;  handler goes on at %s, code at %s%s" % (
                 n, h, size, given, found, code, "  (%s)" % ", ".join(sorted(problems)[:2]) if problems else ""))
     return bad
 
@@ -378,12 +393,13 @@ def do_ran(_a):
                 ran.add(actors.off(int(l.split("\t")[0], 16)))
     L, good, n_all = cop_lines(), 0, 0
     for o, n in calls(code_ranges()):
-        if o in ran and n in L and L[n][2]:
+        go = behind(L, o, n)
+        if o in ran and go is not None:
             n_all += 1
-            if o + 2 + L[n][0] in ran:
+            if go in ran:
                 good += 1
             else:
-                print("%s COP $%02X: the place behind %d bytes did not run" % (name(o), n, L[n][0]))
+                print("%s COP $%02X: the place behind %d bytes did not run" % (name(o), n, go - o - 2))
     print("%d of the %d calls that ran went on behind the parameters of their line" % (good, n_all))
     return 0
 

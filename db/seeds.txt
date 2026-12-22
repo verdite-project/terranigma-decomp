@@ -240,13 +240,16 @@ cop $EF 1
 # and `python tools/game/cops.py sites` writes the seed of the instruction behind each one, with its table.
 cop $1A 3 ptr16=1 end
 cop $22 2 end
-cop $B0 0 end
-cop $CE 0 end
+cop $B0 1                      # number of a table
+cop $B0 4 when8=$FF ptr24=1    # or a far address
+cop $CE 9
+cop $CE 6 when16=0
 cop $C7 0 end
 cop $C8 0 end
 cop $C9 0 end
 cop $CA 0 end
-cop $DD 0 end
+cop $DD 5
+cop $DD 7 when8=0
 
 # Tables of code addresses behind a pushed address and RTS. The length is the limit of the test in front of the jump,
 # and each table ends where the code of its first target starts.
@@ -302,9 +305,6 @@ codetable 85:BCFF +12 m16 x16 minus1 site=85:BCFE     # $06B2; up to its first t
 codetable 85:BDEF +12 m16 x16 minus1 site=85:BDEE     # $06B2; up to its first target
 # routines that end in a COP with places of its own to go on at, all of which end in RTS: the trace sees no return
 seed 99:9FF1 m16 x16 t1 entry        # behind JSR $A823 (COP $22 with a table)
-seed 86:E059 m16 x16 t1 entry        # behind JSR $E077 (COP $B0)
-seed 86:E064 m16 x16 t1 entry
-seed 86:E06F m16 x16 t1 entry
 seed 87:C0FF m16 x16 t1
 seed 87:C296 m16 x16 t1
 ijump 87:C0FE 87:C0FF 87:C296      # +$7F200E, set at C0:B0CE, C7:C275 and C7:C292

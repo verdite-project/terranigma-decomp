@@ -133,12 +133,12 @@ ptrfield D2:C5C5 ptr16 bank=92
 ptrfield D2:C5C7 ptr16 bank=92
 ptrfield D2:C5C9 ptr16 bank=92
 ptrfield D2:C5CB ptr16 bank=92
-ptrfield C0:F8FC ptr16 bankat=-1   # COP $5A at C0:F8F9
-ptrfield C0:F90C ptr16 bankat=-1   # COP $5A at C0:F909
-ptrfield C0:F915 ptr16 bankat=-1   # COP $5A at C0:F912
-ptrfield C0:F92C ptr16 bankat=-1   # COP $5A at C0:F929
-ptrfield C0:F938 ptr16 bankat=-1   # COP $5A at C0:F935
-ptrfield C0:F944 ptr16 bankat=-1   # COP $5A at C0:F941
+ptrfield C0:F8FC ptr16 bank=B3   # COP $5A at C0:F8F9
+ptrfield C0:F90C ptr16 bank=B3   # COP $5A at C0:F909
+ptrfield C0:F915 ptr16 bank=B3   # COP $5A at C0:F912
+ptrfield C0:F92C ptr16 bank=B3   # COP $5A at C0:F929
+ptrfield C0:F938 ptr16 bank=B3   # COP $5A at C0:F935
+ptrfield C0:F944 ptr16 bank=B3   # COP $5A at C0:F941
 codetable C4:8D78 +2 m16 x16 bank=84   # COP $C8 at C4:8D76
 seed 84:8D7A m16 x16 t1 entry   # goes on behind COP $C8 at C4:8D76
 unit C4:8D76-C4:8D7B
@@ -151,14 +151,8 @@ unit C4:8E6C-C4:8E71
 codetable C4:8EE9 +2 m16 x16 bank=84   # COP $C9 at C4:8EE7
 seed 84:8EEB m16 x16 t1 entry   # goes on behind COP $C9 at C4:8EE7
 unit C4:8EE7-C4:8EEC
-seed 84:A16A m16 x16 t1 entry   # goes on behind COP $B0 at C4:A167
-unit C4:A167-C4:A16B
-seed 84:A1A1 m16 x16 t1 entry   # goes on behind COP $B0 at C4:A19E
-unit C4:A19E-C4:A1A2
-ptrfield C4:DE47 ptr16 bankat=-1   # COP $1C at C4:DE44
-ptrfield C4:DEB0 ptr16 bankat=-1   # COP $5A at C4:DEAD
-seed 84:DEB7 m16 x16 t1 entry   # goes on behind COP $B0 at C4:DEB4
-unit C4:DEB4-C4:DEB8
+ptrfield C4:DE47 ptr16 bank=84   # COP $1C at C4:DE44
+ptrfield C4:DEB0 ptr16 bank=B3   # COP $5A at C4:DEAD
 codetable C4:E0D5 +2 m16 x16 bank=84   # COP $C8 at C4:E0D3
 codetable C4:E0D7 +2 m16 x16 bank=84   # COP $C8 at C4:E0D3
 codetable C4:E0D9 +2 m16 x16 bank=84   # COP $C8 at C4:E0D3
@@ -183,8 +177,6 @@ codetable C4:E226 +2 m16 x16 bank=84   # COP $C9 at C4:E220
 codetable C4:E228 +2 m16 x16 bank=84   # COP $C9 at C4:E220
 seed 84:E22A m16 x16 t1 entry   # goes on behind COP $C9 at C4:E220
 unit C4:E220-C4:E22B
-seed 84:E401 m16 x16 t1 entry   # goes on behind COP $B0 at C4:E3FE
-unit C4:E3FE-C4:E402
 codetable C4:E5A4 +2 m16 x16 bank=84   # COP $C8 at C4:E5A2
 codetable C4:E5A6 +2 m16 x16 bank=84   # COP $C8 at C4:E5A2
 codetable C4:E5A8 +2 m16 x16 bank=84   # COP $C8 at C4:E5A2
@@ -209,8 +201,6 @@ codetable C4:E725 +2 m16 x16 bank=84   # COP $C9 at C4:E71F
 codetable C4:E727 +2 m16 x16 bank=84   # COP $C9 at C4:E71F
 seed 84:E729 m16 x16 t1 entry   # goes on behind COP $C9 at C4:E71F
 unit C4:E71F-C4:E72A
-seed 84:E8B5 m16 x16 t1 entry   # goes on behind COP $B0 at C4:E8B2
-unit C4:E8B2-C4:E8B6
 seed 84:F071 m16 x16 t1 entry   # goes on behind COP $01 at C4:F06F
 unit C4:F06F-C4:F072
 seed 84:F090 m16 x16 t1 entry   # goes on behind COP $01 at C4:F08E
@@ -219,249 +209,206 @@ seed 84:F0A5 m16 x16 t1 entry   # goes on behind COP $01 at C4:F0A3
 unit C4:F0A3-C4:F0A6
 seed 85:A226 m16 x16 t1 entry   # goes on behind COP $01 at C5:A224
 unit C5:A224-C5:A227
-ptrfield C5:A5EC ptr16 bankat=-1   # COP $5A at C5:A5E9
-ptrfield C5:A5F3 ptr16 bankat=-1   # COP $5A at C5:A5F0
-ptrfield C5:A5FF ptr16 bankat=-1   # COP $5A at C5:A5FC
-ptrfield C5:A6DC ptr16 bankat=-1   # COP $5A at C5:A6D9
-ptrfield C5:A776 ptr16 bankat=-1   # COP $5A at C5:A773
-ptrfield C5:A832 ptr16 bankat=-1   # COP $5A at C5:A82F
-ptrfield C5:A84E ptr16 bankat=-1   # COP $5A at C5:A84B
-ptrfield C5:A855 ptr16 bankat=-1   # COP $5A at C5:A852
-ptrfield C5:A85C ptr16 bankat=-1   # COP $5A at C5:A859
-ptrfield C5:A863 ptr16 bankat=-1   # COP $5A at C5:A860
-ptrfield C5:A86A ptr16 bankat=-1   # COP $5A at C5:A867
-ptrfield C5:A871 ptr16 bankat=-1   # COP $5A at C5:A86E
-ptrfield C5:A878 ptr16 bankat=-1   # COP $5A at C5:A875
-ptrfield C5:A918 ptr16 bankat=-1   # COP $5A at C5:A915
-ptrfield C5:A934 ptr16 bankat=-1   # COP $5A at C5:A931
-ptrfield C5:A93B ptr16 bankat=-1   # COP $5A at C5:A938
-ptrfield C5:A942 ptr16 bankat=-1   # COP $5A at C5:A93F
-ptrfield C5:A949 ptr16 bankat=-1   # COP $5A at C5:A946
-ptrfield C5:A950 ptr16 bankat=-1   # COP $5A at C5:A94D
-ptrfield C5:A957 ptr16 bankat=-1   # COP $5A at C5:A954
-ptrfield C5:A95E ptr16 bankat=-1   # COP $5A at C5:A95B
-ptrfield C5:A965 ptr16 bankat=-1   # COP $5A at C5:A962
-ptrfield C5:A96C ptr16 bankat=-1   # COP $5A at C5:A969
-seed 85:AA28 m16 x16 t1 entry   # goes on behind COP $B0 at C5:AA25
-unit C5:AA25-C5:AA29
-ptrfield C5:ACFC ptr16 bankat=-1   # COP $1C at C5:ACF9
-ptrfield C5:AD14 ptr16 bankat=-1   # COP $1C at C5:AD11
-ptrfield C5:AD3B ptr16 bankat=-1   # COP $1C at C5:AD38
-ptrfield C5:AD63 ptr16 bankat=-1   # COP $1C at C5:AD60
-ptrfield C5:ADCF ptr16 bankat=-1   # COP $1C at C5:ADCC
-ptrfield C5:ADE1 ptr16 bankat=-1   # COP $1C at C5:ADDE
-ptrfield C5:ADEA ptr16 bankat=-1   # COP $1C at C5:ADE7
-ptrfield C5:AE7F ptr16 bankat=-1   # COP $1C at C5:AE7C
-ptrfield C5:AE8B ptr16 bankat=-1   # COP $1C at C5:AE88
-ptrfield C5:AEC4 ptr16 bankat=-1   # COP $1C at C5:AEC1
-ptrfield C5:AED6 ptr16 bankat=-1   # COP $1C at C5:AED3
-ptrfield C5:AF0B ptr16 bankat=-1   # COP $1C at C5:AF08
-ptrfield C5:AF2E ptr16 bankat=-1   # COP $1C at C5:AF2B
+ptrfield C5:A5EC ptr16 bank=CE   # COP $5A at C5:A5E9
+ptrfield C5:A5F3 ptr16 bank=CF   # COP $5A at C5:A5F0
+ptrfield C5:A5FF ptr16 bank=B1   # COP $5A at C5:A5FC
+ptrfield C5:A6DC ptr16 bank=B1   # COP $5A at C5:A6D9
+ptrfield C5:A776 ptr16 bank=B1   # COP $5A at C5:A773
+ptrfield C5:A832 ptr16 bank=B3   # COP $5A at C5:A82F
+ptrfield C5:A84E ptr16 bank=B1   # COP $5A at C5:A84B
+ptrfield C5:A855 ptr16 bank=B1   # COP $5A at C5:A852
+ptrfield C5:A85C ptr16 bank=B1   # COP $5A at C5:A859
+ptrfield C5:A863 ptr16 bank=B1   # COP $5A at C5:A860
+ptrfield C5:A86A ptr16 bank=B1   # COP $5A at C5:A867
+ptrfield C5:A871 ptr16 bank=B1   # COP $5A at C5:A86E
+ptrfield C5:A878 ptr16 bank=B4   # COP $5A at C5:A875
+ptrfield C5:A918 ptr16 bank=B2   # COP $5A at C5:A915
+ptrfield C5:A934 ptr16 bank=B1   # COP $5A at C5:A931
+ptrfield C5:A93B ptr16 bank=B1   # COP $5A at C5:A938
+ptrfield C5:A942 ptr16 bank=B1   # COP $5A at C5:A93F
+ptrfield C5:A949 ptr16 bank=B1   # COP $5A at C5:A946
+ptrfield C5:A950 ptr16 bank=B1   # COP $5A at C5:A94D
+ptrfield C5:A957 ptr16 bank=B1   # COP $5A at C5:A954
+ptrfield C5:A95E ptr16 bank=B4   # COP $5A at C5:A95B
+ptrfield C5:A965 ptr16 bank=B3   # COP $5A at C5:A962
+ptrfield C5:A96C ptr16 bank=B4   # COP $5A at C5:A969
+ptrfield C5:ACFC ptr16 bank=92   # COP $1C at C5:ACF9
+ptrfield C5:AD14 ptr16 bank=92   # COP $1C at C5:AD11
+ptrfield C5:AD3B ptr16 bank=92   # COP $1C at C5:AD38
+ptrfield C5:AD63 ptr16 bank=92   # COP $1C at C5:AD60
+ptrfield C5:ADCF ptr16 bank=92   # COP $1C at C5:ADCC
+ptrfield C5:ADE1 ptr16 bank=92   # COP $1C at C5:ADDE
+ptrfield C5:ADEA ptr16 bank=92   # COP $1C at C5:ADE7
+ptrfield C5:AE7F ptr16 bank=92   # COP $1C at C5:AE7C
+ptrfield C5:AE8B ptr16 bank=92   # COP $1C at C5:AE88
+ptrfield C5:AEC4 ptr16 bank=92   # COP $1C at C5:AEC1
+ptrfield C5:AED6 ptr16 bank=92   # COP $1C at C5:AED3
+ptrfield C5:AF0B ptr16 bank=92   # COP $1C at C5:AF08
+ptrfield C5:AF2E ptr16 bank=92   # COP $1C at C5:AF2B
 seed 85:AF34 m16 x16 t1 entry   # goes on behind COP $01 at C5:AF32
 unit C5:AF32-C5:AF35
 seed 85:AF40 m16 x16 t1 entry   # goes on behind COP $01 at C5:AF3E
 unit C5:AF3E-C5:AF41
-ptrfield C5:AF50 ptr16 bankat=-1   # COP $1C at C5:AF4D
-ptrfield C5:AF5C ptr16 bankat=-1   # COP $1C at C5:AF59
+ptrfield C5:AF50 ptr16 bank=92   # COP $1C at C5:AF4D
+ptrfield C5:AF5C ptr16 bank=92   # COP $1C at C5:AF59
 seed 85:AF62 m16 x16 t1 entry   # goes on behind COP $01 at C5:AF60
 unit C5:AF60-C5:AF63
-ptrfield C5:AF65 ptr16 bankat=-1   # COP $1C at C5:AF62
-ptrfield C5:AF71 ptr16 bankat=-1   # COP $1C at C5:AF6E
+ptrfield C5:AF65 ptr16 bank=92   # COP $1C at C5:AF62
+ptrfield C5:AF71 ptr16 bank=92   # COP $1C at C5:AF6E
 seed 85:AF77 m16 x16 t1 entry   # goes on behind COP $01 at C5:AF75
 unit C5:AF75-C5:AF78
-ptrfield C5:AF87 ptr16 bankat=-1   # COP $1C at C5:AF84
-ptrfield C5:AF93 ptr16 bankat=-1   # COP $1C at C5:AF90
+ptrfield C5:AF87 ptr16 bank=92   # COP $1C at C5:AF84
+ptrfield C5:AF93 ptr16 bank=92   # COP $1C at C5:AF90
 seed 85:AF99 m16 x16 t1 entry   # goes on behind COP $01 at C5:AF97
 unit C5:AF97-C5:AF9A
-ptrfield C5:AF9C ptr16 bankat=-1   # COP $1C at C5:AF99
-ptrfield C5:AFA8 ptr16 bankat=-1   # COP $1C at C5:AFA5
+ptrfield C5:AF9C ptr16 bank=92   # COP $1C at C5:AF99
+ptrfield C5:AFA8 ptr16 bank=92   # COP $1C at C5:AFA5
 seed 85:AFAE m16 x16 t1 entry   # goes on behind COP $01 at C5:AFAC
 unit C5:AFAC-C5:AFAF
-ptrfield C5:AFB1 ptr16 bankat=-1   # COP $1C at C5:AFAE
+ptrfield C5:AFB1 ptr16 bank=92   # COP $1C at C5:AFAE
 seed 85:AFB7 m16 x16 t1 entry   # goes on behind COP $01 at C5:AFB5
 unit C5:AFB5-C5:AFB8
-ptrfield C5:AFC7 ptr16 bankat=-1   # COP $1C at C5:AFC4
-ptrfield C5:AFD3 ptr16 bankat=-1   # COP $1C at C5:AFD0
+ptrfield C5:AFC7 ptr16 bank=92   # COP $1C at C5:AFC4
+ptrfield C5:AFD3 ptr16 bank=92   # COP $1C at C5:AFD0
 seed 85:AFD9 m16 x16 t1 entry   # goes on behind COP $01 at C5:AFD7
 unit C5:AFD7-C5:AFDA
-ptrfield C5:AFDC ptr16 bankat=-1   # COP $1C at C5:AFD9
-ptrfield C5:AFE8 ptr16 bankat=-1   # COP $1C at C5:AFE5
+ptrfield C5:AFDC ptr16 bank=92   # COP $1C at C5:AFD9
+ptrfield C5:AFE8 ptr16 bank=92   # COP $1C at C5:AFE5
 seed 85:AFEE m16 x16 t1 entry   # goes on behind COP $01 at C5:AFEC
 unit C5:AFEC-C5:AFEF
-ptrfield C5:AFF9 ptr16 bankat=-1   # COP $1C at C5:AFF6
-ptrfield C5:B005 ptr16 bankat=-1   # COP $1C at C5:B002
+ptrfield C5:AFF9 ptr16 bank=92   # COP $1C at C5:AFF6
+ptrfield C5:B005 ptr16 bank=92   # COP $1C at C5:B002
 seed 85:B00B m16 x16 t1 entry   # goes on behind COP $01 at C5:B009
 unit C5:B009-C5:B00C
-ptrfield C5:B00E ptr16 bankat=-1   # COP $1C at C5:B00B
-ptrfield C5:B01A ptr16 bankat=-1   # COP $1C at C5:B017
-ptrfield C5:B083 ptr16 bankat=-1   # COP $1C at C5:B080
+ptrfield C5:B00E ptr16 bank=92   # COP $1C at C5:B00B
+ptrfield C5:B01A ptr16 bank=92   # COP $1C at C5:B017
+ptrfield C5:B083 ptr16 bank=92   # COP $1C at C5:B080
 seed 85:B08F m16 x16 t1 entry   # goes on behind COP $01 at C5:B08D
 unit C5:B08D-C5:B090
-ptrfield C5:B092 ptr16 bankat=-1   # COP $1C at C5:B08F
+ptrfield C5:B092 ptr16 bank=92   # COP $1C at C5:B08F
 seed 85:B09E m16 x16 t1 entry   # goes on behind COP $01 at C5:B09C
 unit C5:B09C-C5:B09F
-ptrfield C5:B0A7 ptr16 bankat=-1   # COP $1C at C5:B0A4
+ptrfield C5:B0A7 ptr16 bank=92   # COP $1C at C5:B0A4
 seed 85:B0AD m16 x16 t1 entry   # goes on behind COP $01 at C5:B0AB
 unit C5:B0AB-C5:B0AE
-ptrfield C5:B0B6 ptr16 bankat=-1   # COP $1C at C5:B0B3
+ptrfield C5:B0B6 ptr16 bank=92   # COP $1C at C5:B0B3
 seed 85:B0BC m16 x16 t1 entry   # goes on behind COP $01 at C5:B0BA
 unit C5:B0BA-C5:B0BD
-ptrfield C5:B0C5 ptr16 bankat=-1   # COP $1C at C5:B0C2
+ptrfield C5:B0C5 ptr16 bank=92   # COP $1C at C5:B0C2
 seed 85:B0CB m16 x16 t1 entry   # goes on behind COP $01 at C5:B0C9
 unit C5:B0C9-C5:B0CC
-ptrfield C5:B0D4 ptr16 bankat=-1   # COP $1C at C5:B0D1
+ptrfield C5:B0D4 ptr16 bank=92   # COP $1C at C5:B0D1
 seed 85:B0DA m16 x16 t1 entry   # goes on behind COP $01 at C5:B0D8
 unit C5:B0D8-C5:B0DB
-ptrfield C5:B0DD ptr16 bankat=-1   # COP $1C at C5:B0DA
-ptrfield C5:B0EF ptr16 bankat=-1   # COP $1C at C5:B0EC
-ptrfield C5:B0F8 ptr16 bankat=-1   # COP $1C at C5:B0F5
-ptrfield C5:B177 ptr16 bankat=-1   # COP $1C at C5:B174
-ptrfield C5:B183 ptr16 bankat=-1   # COP $1C at C5:B180
-ptrfield C5:B1C4 ptr16 bankat=-1   # COP $1C at C5:B1C1
-ptrfield C5:B1D6 ptr16 bankat=-1   # COP $1C at C5:B1D3
-ptrfield C5:B205 ptr16 bankat=-1   # COP $1C at C5:B202
-ptrfield C5:B219 ptr16 bankat=-1   # COP $1C at C5:B216
-ptrfield C5:B22F ptr16 bankat=-1   # COP $1C at C5:B22C
-ptrfield C5:B241 ptr16 bankat=-1   # COP $1C at C5:B23E
-ptrfield C5:B24A ptr16 bankat=-1   # COP $1C at C5:B247
-ptrfield C5:B2C9 ptr16 bankat=-1   # COP $1C at C5:B2C6
-ptrfield C5:B2D5 ptr16 bankat=-1   # COP $1C at C5:B2D2
-ptrfield C5:B316 ptr16 bankat=-1   # COP $1C at C5:B313
-ptrfield C5:B328 ptr16 bankat=-1   # COP $1C at C5:B325
-ptrfield C5:B357 ptr16 bankat=-1   # COP $1C at C5:B354
-ptrfield C5:B36B ptr16 bankat=-1   # COP $1C at C5:B368
-ptrfield C5:B397 ptr16 bankat=-1   # COP $1C at C5:B394
-ptrfield C5:B3A6 ptr16 bankat=-1   # COP $1C at C5:B3A3
-ptrfield C5:B3B2 ptr16 bankat=-1   # COP $1C at C5:B3AF
-ptrfield C5:B3EC ptr16 bankat=-1   # COP $1C at C5:B3E9
-ptrfield C5:B437 ptr16 bankat=-1   # COP $1C at C5:B434
-ptrfield C5:B44F ptr16 bankat=-1   # COP $1C at C5:B44C
-ptrfield C5:B465 ptr16 bankat=-1   # COP $1C at C5:B462
-ptrfield C5:B46F ptr16 bankat=-1   # COP $1C at C5:B46C
-ptrfield C5:B479 ptr16 bankat=-1   # COP $1C at C5:B476
-ptrfield C5:B488 ptr16 bankat=-1   # COP $1C at C5:B485
-ptrfield C5:B492 ptr16 bankat=-1   # COP $1C at C5:B48F
-ptrfield C5:B49C ptr16 bankat=-1   # COP $1C at C5:B499
-ptrfield C5:B4AE ptr16 bankat=-1   # COP $1C at C5:B4AB
-ptrfield C5:B4BF ptr16 bankat=-1   # COP $1C at C5:B4BC
-ptrfield C5:B4D0 ptr16 bankat=-1   # COP $1C at C5:B4CD
-ptrfield C5:B4D9 ptr16 bankat=-1   # COP $1C at C5:B4D6
+ptrfield C5:B0DD ptr16 bank=92   # COP $1C at C5:B0DA
+ptrfield C5:B0EF ptr16 bank=92   # COP $1C at C5:B0EC
+ptrfield C5:B0F8 ptr16 bank=92   # COP $1C at C5:B0F5
+ptrfield C5:B177 ptr16 bank=92   # COP $1C at C5:B174
+ptrfield C5:B183 ptr16 bank=92   # COP $1C at C5:B180
+ptrfield C5:B1C4 ptr16 bank=92   # COP $1C at C5:B1C1
+ptrfield C5:B1D6 ptr16 bank=92   # COP $1C at C5:B1D3
+ptrfield C5:B205 ptr16 bank=92   # COP $1C at C5:B202
+ptrfield C5:B219 ptr16 bank=92   # COP $1C at C5:B216
+ptrfield C5:B22F ptr16 bank=92   # COP $1C at C5:B22C
+ptrfield C5:B241 ptr16 bank=92   # COP $1C at C5:B23E
+ptrfield C5:B24A ptr16 bank=92   # COP $1C at C5:B247
+ptrfield C5:B2C9 ptr16 bank=92   # COP $1C at C5:B2C6
+ptrfield C5:B2D5 ptr16 bank=92   # COP $1C at C5:B2D2
+ptrfield C5:B316 ptr16 bank=92   # COP $1C at C5:B313
+ptrfield C5:B328 ptr16 bank=92   # COP $1C at C5:B325
+ptrfield C5:B357 ptr16 bank=92   # COP $1C at C5:B354
+ptrfield C5:B36B ptr16 bank=92   # COP $1C at C5:B368
+ptrfield C5:B397 ptr16 bank=92   # COP $1C at C5:B394
+ptrfield C5:B3A6 ptr16 bank=92   # COP $1C at C5:B3A3
+ptrfield C5:B3B2 ptr16 bank=92   # COP $1C at C5:B3AF
+ptrfield C5:B3EC ptr16 bank=92   # COP $1C at C5:B3E9
+ptrfield C5:B437 ptr16 bank=92   # COP $1C at C5:B434
+ptrfield C5:B44F ptr16 bank=92   # COP $1C at C5:B44C
+ptrfield C5:B465 ptr16 bank=92   # COP $1C at C5:B462
+ptrfield C5:B46F ptr16 bank=92   # COP $1C at C5:B46C
+ptrfield C5:B479 ptr16 bank=8D   # COP $1C at C5:B476
+ptrfield C5:B488 ptr16 bank=92   # COP $1C at C5:B485
+ptrfield C5:B492 ptr16 bank=92   # COP $1C at C5:B48F
+ptrfield C5:B49C ptr16 bank=92   # COP $1C at C5:B499
+ptrfield C5:B4AE ptr16 bank=92   # COP $1C at C5:B4AB
+ptrfield C5:B4BF ptr16 bank=92   # COP $1C at C5:B4BC
+ptrfield C5:B4D0 ptr16 bank=92   # COP $1C at C5:B4CD
+ptrfield C5:B4D9 ptr16 bank=92   # COP $1C at C5:B4D6
 seed 85:B4EA m16 x16 t1 entry   # goes on behind COP $01 at C5:B4E8
 unit C5:B4E8-C5:B4EB
-ptrfield C5:B4F5 ptr16 bankat=-1   # COP $1C at C5:B4F2
-ptrfield C5:B506 ptr16 bankat=-1   # COP $1C at C5:B503
-ptrfield C5:B517 ptr16 bankat=-1   # COP $1C at C5:B514
-ptrfield C5:B520 ptr16 bankat=-1   # COP $1C at C5:B51D
+ptrfield C5:B4F5 ptr16 bank=92   # COP $1C at C5:B4F2
+ptrfield C5:B506 ptr16 bank=92   # COP $1C at C5:B503
+ptrfield C5:B517 ptr16 bank=92   # COP $1C at C5:B514
+ptrfield C5:B520 ptr16 bank=92   # COP $1C at C5:B51D
 seed 85:B531 m16 x16 t1 entry   # goes on behind COP $01 at C5:B52F
 unit C5:B52F-C5:B532
-ptrfield C5:B550 ptr16 bankat=-1   # COP $1C at C5:B54D
-ptrfield C5:B584 ptr16 bankat=-1   # COP $1C at C5:B581
-ptrfield C5:B597 ptr16 bankat=-1   # COP $6C at C5:B594
-ptrfield C5:B5B9 ptr16 bankat=-1   # COP $6C at C5:B5B6
-ptrfield C5:B872 ptr16 bankat=-1   # COP $1C at C5:B86F
-ptrfield C5:B8A6 ptr16 bankat=-1   # COP $1C at C5:B8A3
-ptrfield C5:B8B9 ptr16 bankat=-1   # COP $6C at C5:B8B6
-ptrfield C5:B8DB ptr16 bankat=-1   # COP $6C at C5:B8D8
-ptrfield C5:BC56 ptr16 bankat=-1   # COP $1C at C5:BC53
-ptrfield C5:BC85 ptr16 bankat=-1   # COP $6C at C5:BC82
-ptrfield C5:BCA9 ptr16 bankat=-1   # COP $1C at C5:BCA6
-ptrfield C5:BEE4 ptr16 bankat=-1   # COP $1C at C5:BEE1
-ptrfield C5:BEFA ptr16 bankat=-1   # COP $1C at C5:BEF7
-ptrfield C5:BF01 ptr16 bankat=-1   # COP $6C at C5:BEFE
-ptrfield C5:BF1F ptr16 bankat=-1   # COP $1C at C5:BF1C
-ptrfield C5:C2D7 ptr16 bankat=-1   # COP $1C at C5:C2D4
-ptrfield C5:C2E7 ptr16 bankat=-1   # COP $1C at C5:C2E4
-ptrfield C5:C2F9 ptr16 bankat=-1   # COP $1C at C5:C2F6
-ptrfield C5:CCC8 ptr16 bankat=-1   # COP $1C at C5:CCC5
-ptrfield C5:CCE4 ptr16 bankat=-1   # COP $1C at C5:CCE1
-ptrfield C5:CD00 ptr16 bankat=-1   # COP $1C at C5:CCFD
-seed 85:E1A3 m16 x16 t1 entry   # goes on behind COP $B0 at C5:E1A0
-unit C5:E1A0-C5:E1A4
-seed 85:E5E6 m16 x16 t1 entry   # goes on behind COP $B0 at C5:E5E3
-unit C5:E5E3-C5:E5E7
-ptrfield C5:F436 ptr16 bankat=-1   # COP $1C at C5:F433
-ptrfield C5:F455 ptr16 bankat=-1   # COP $1C at C5:F452
-ptrfield C5:F46B ptr16 bankat=-1   # COP $1C at C5:F468
-ptrfield C5:F481 ptr16 bankat=-1   # COP $1C at C5:F47E
-ptrfield C5:F497 ptr16 bankat=-1   # COP $1C at C5:F494
-ptrfield C5:F4A2 ptr16 bankat=-1   # COP $1C at C5:F49F
-ptrfield C6:C2E3 ptr16 bankat=-1   # COP $1C at C6:C2E0
-ptrfield C6:C2FD ptr16 bankat=-1   # COP $1C at C6:C2FA
-ptrfield C6:C317 ptr16 bankat=-1   # COP $1C at C6:C314
-ptrfield C6:C331 ptr16 bankat=-1   # COP $1C at C6:C32E
-ptrfield C6:C34B ptr16 bankat=-1   # COP $1C at C6:C348
+ptrfield C5:B550 ptr16 bank=92   # COP $1C at C5:B54D
+ptrfield C5:B584 ptr16 bank=92   # COP $1C at C5:B581
+ptrfield C5:B597 ptr16 bank=92   # COP $6C at C5:B594
+ptrfield C5:B5B9 ptr16 bank=92   # COP $6C at C5:B5B6
+ptrfield C5:B872 ptr16 bank=92   # COP $1C at C5:B86F
+ptrfield C5:B8A6 ptr16 bank=92   # COP $1C at C5:B8A3
+ptrfield C5:B8B9 ptr16 bank=92   # COP $6C at C5:B8B6
+ptrfield C5:B8DB ptr16 bank=92   # COP $6C at C5:B8D8
+ptrfield C5:BC56 ptr16 bank=92   # COP $1C at C5:BC53
+ptrfield C5:BC85 ptr16 bank=92   # COP $6C at C5:BC82
+ptrfield C5:BCA9 ptr16 bank=92   # COP $1C at C5:BCA6
+ptrfield C5:BEE4 ptr16 bank=92   # COP $1C at C5:BEE1
+ptrfield C5:BEFA ptr16 bank=92   # COP $1C at C5:BEF7
+ptrfield C5:BF01 ptr16 bank=92   # COP $6C at C5:BEFE
+ptrfield C5:BF1F ptr16 bank=92   # COP $1C at C5:BF1C
+ptrfield C5:C2D7 ptr16 bank=92   # COP $1C at C5:C2D4
+ptrfield C5:C2E7 ptr16 bank=92   # COP $1C at C5:C2E4
+ptrfield C5:C2F9 ptr16 bank=92   # COP $1C at C5:C2F6
+ptrfield C5:CCC8 ptr16 bank=92   # COP $1C at C5:CCC5
+ptrfield C5:CCE4 ptr16 bank=92   # COP $1C at C5:CCE1
+ptrfield C5:CD00 ptr16 bank=92   # COP $1C at C5:CCFD
+ptrfield C5:F436 ptr16 bank=92   # COP $1C at C5:F433
+ptrfield C5:F455 ptr16 bank=92   # COP $1C at C5:F452
+ptrfield C5:F46B ptr16 bank=92   # COP $1C at C5:F468
+ptrfield C5:F481 ptr16 bank=92   # COP $1C at C5:F47E
+ptrfield C5:F497 ptr16 bank=92   # COP $1C at C5:F494
+ptrfield C5:F4A2 ptr16 bank=92   # COP $1C at C5:F49F
+ptrfield C6:C2E3 ptr16 bank=92   # COP $1C at C6:C2E0
+ptrfield C6:C2FD ptr16 bank=92   # COP $1C at C6:C2FA
+ptrfield C6:C317 ptr16 bank=92   # COP $1C at C6:C314
+ptrfield C6:C331 ptr16 bank=92   # COP $1C at C6:C32E
+ptrfield C6:C34B ptr16 bank=92   # COP $1C at C6:C348
 seed 86:C3DD m16 x16 t1 entry   # goes on behind COP $01 at C6:C3DB
 unit C6:C3DB-C6:C3DE
-ptrfield C6:C5DB ptr24   # COP $B0 at C6:C5D8
-seed 86:C5DE m16 x16 t1 entry   # goes on behind COP $B0 at C6:C5D8
-unit C6:C5D8-C6:C5DF
-ptrfield C6:D6ED ptr24   # COP $B0 at C6:D6EA
-seed 86:D6F0 m16 x16 t1 entry   # goes on behind COP $B0 at C6:D6EA
-unit C6:D6EA-C6:D6F1
-ptrfield C6:D752 ptr24   # COP $B0 at C6:D74F
-seed 86:D755 m16 x16 t1 entry   # goes on behind COP $B0 at C6:D74F
-unit C6:D74F-C6:D756
-ptrfield C6:DD37 ptr24   # COP $B0 at C6:DD34
-seed 86:DD3A m16 x16 t1 entry   # goes on behind COP $B0 at C6:DD34
-unit C6:DD34-C6:DD3B
-ptrfield C6:E08B ptr24   # COP $B0 at C6:E088
-seed 86:E08E m16 x16 t1 entry   # goes on behind COP $B0 at C6:E088
-unit C6:E088-C6:E08F
 seed 86:E488 m16 x16 t1 entry   # goes on behind COP $01 at C6:E486
 unit C6:E486-C6:E489
 seed 86:E4A7 m16 x16 t1 entry   # goes on behind COP $01 at C6:E4A5
 unit C6:E4A5-C6:E4A8
 seed 86:E4FE m16 x16 t1 entry   # goes on behind COP $01 at C6:E4FC
 unit C6:E4FC-C6:E4FF
-ptrfield C6:EAD7 ptr16 bankat=-1   # COP $6C at C6:EAD4
-ptrfield C6:EAE2 ptr16 bankat=-1   # COP $6C at C6:EADF
-ptrfield C6:EAED ptr16 bankat=-1   # COP $6C at C6:EAEA
-ptrfield C6:EAF8 ptr16 bankat=-1   # COP $6C at C6:EAF5
-ptrfield C6:EBED ptr16 bankat=-1   # COP $6C at C6:EBEA
-ptrfield C6:EBF8 ptr16 bankat=-1   # COP $6C at C6:EBF5
-ptrfield C6:EC03 ptr16 bankat=-1   # COP $6C at C6:EC00
-ptrfield C6:ECFB ptr16 bankat=-1   # COP $6C at C6:ECF8
-ptrfield C6:ED06 ptr16 bankat=-1   # COP $6C at C6:ED03
-ptrfield C6:ED11 ptr16 bankat=-1   # COP $6C at C6:ED0E
-ptrfield C6:EDA9 ptr16 bankat=-1   # COP $6C at C6:EDA6
-ptrfield C6:EDB4 ptr16 bankat=-1   # COP $6C at C6:EDB1
-ptrfield C6:EE4C ptr16 bankat=-1   # COP $6C at C6:EE49
-ptrfield C6:EE57 ptr16 bankat=-1   # COP $6C at C6:EE54
-ptrfield C6:EF8B ptr16 bankat=-1   # COP $6C at C6:EF88
-ptrfield C6:EF96 ptr16 bankat=-1   # COP $6C at C6:EF93
-ptrfield C6:EFA8 ptr16 bankat=-1   # COP $6C at C6:EFA5
-ptrfield C6:EFB3 ptr16 bankat=-1   # COP $6C at C6:EFB0
-ptrfield C6:F586 ptr24   # COP $B0 at C6:F583
-seed 86:F589 m16 x16 t1 entry   # goes on behind COP $B0 at C6:F583
-unit C6:F583-C6:F58A
+ptrfield C6:EAD7 ptr16 bank=92   # COP $6C at C6:EAD4
+ptrfield C6:EAE2 ptr16 bank=92   # COP $6C at C6:EADF
+ptrfield C6:EAED ptr16 bank=92   # COP $6C at C6:EAEA
+ptrfield C6:EAF8 ptr16 bank=92   # COP $6C at C6:EAF5
+ptrfield C6:EBED ptr16 bank=92   # COP $6C at C6:EBEA
+ptrfield C6:EBF8 ptr16 bank=92   # COP $6C at C6:EBF5
+ptrfield C6:EC03 ptr16 bank=92   # COP $6C at C6:EC00
+ptrfield C6:ECFB ptr16 bank=92   # COP $6C at C6:ECF8
+ptrfield C6:ED06 ptr16 bank=92   # COP $6C at C6:ED03
+ptrfield C6:ED11 ptr16 bank=92   # COP $6C at C6:ED0E
+ptrfield C6:EDA9 ptr16 bank=92   # COP $6C at C6:EDA6
+ptrfield C6:EDB4 ptr16 bank=92   # COP $6C at C6:EDB1
+ptrfield C6:EE4C ptr16 bank=92   # COP $6C at C6:EE49
+ptrfield C6:EE57 ptr16 bank=92   # COP $6C at C6:EE54
+ptrfield C6:EF8B ptr16 bank=92   # COP $6C at C6:EF88
+ptrfield C6:EF96 ptr16 bank=92   # COP $6C at C6:EF93
+ptrfield C6:EFA8 ptr16 bank=92   # COP $6C at C6:EFA5
+ptrfield C6:EFB3 ptr16 bank=92   # COP $6C at C6:EFB0
 seed 86:F891 m16 x16 t1 entry   # goes on behind COP $01 at C6:F88F
 unit C6:F88F-C6:F892
-ptrfield C6:FAAC ptr24   # COP $B0 at C6:FAA9
-seed 86:FAAF m16 x16 t1 entry   # goes on behind COP $B0 at C6:FAA9
-unit C6:FAA9-C6:FAB0
-ptrfield C6:FB7B ptr24   # COP $B0 at C6:FB78
-seed 86:FB7E m16 x16 t1 entry   # goes on behind COP $B0 at C6:FB78
-unit C6:FB78-C6:FB7F
-ptrfield C6:FC80 ptr24   # COP $B0 at C6:FC7D
-seed 86:FC83 m16 x16 t1 entry   # goes on behind COP $B0 at C6:FC7D
-unit C6:FC7D-C6:FC84
 seed 86:FD4B m16 x16 t1 entry   # goes on behind COP $01 at C6:FD49
 unit C6:FD49-C6:FD4C
-seed 87:809E m16 x16 t1 entry   # goes on behind COP $B0 at C7:809B
-unit C7:809B-C7:809F
-ptrfield C7:80A7 ptr16 bankat=-1   # COP $6C at C7:80A4
-ptrfield C7:8131 ptr16 bankat=-1   # COP $6C at C7:812E
-ptrfield C7:8138 ptr16 bankat=-1   # COP $6C at C7:8135
+ptrfield C7:80A7 ptr16 bank=92   # COP $6C at C7:80A4
+ptrfield C7:8131 ptr16 bank=92   # COP $6C at C7:812E
+ptrfield C7:8138 ptr16 bank=92   # COP $6C at C7:8135
 seed 87:8242 m16 x16 t1 entry   # goes on behind COP $01 at C7:8240
 unit C7:8240-C7:8243
-seed 87:8435 m16 x16 t1 entry   # goes on behind COP $B0 at C7:8432
-unit C7:8432-C7:8436
-seed 87:8491 m16 x16 t1 entry   # goes on behind COP $B0 at C7:848E
-unit C7:848E-C7:8492
-seed 87:84F4 m16 x16 t1 entry   # goes on behind COP $B0 at C7:84F1
-unit C7:84F1-C7:84F5
-seed 87:8546 m16 x16 t1 entry   # goes on behind COP $B0 at C7:8543
-unit C7:8543-C7:8547
 seed 87:89EF m16 x16 t1 entry   # goes on behind COP $01 at C7:89ED
 unit C7:89ED-C7:89F0
 seed 87:8C8C m16 x16 t1 entry   # goes on behind COP $01 at C7:8C8A
@@ -480,79 +427,56 @@ seed 87:9313 m16 x16 t1 entry   # goes on behind COP $01 at C7:9311
 unit C7:9311-C7:9314
 seed 87:9353 m16 x16 t1 entry   # goes on behind COP $01 at C7:9351
 unit C7:9351-C7:9354
-ptrfield C7:9379 ptr16 bankat=-1   # COP $1C at C7:9376
+ptrfield C7:9379 ptr16 bank=92   # COP $1C at C7:9376
 seed 87:937F m16 x16 t1 entry   # goes on behind COP $01 at C7:937D
 unit C7:937D-C7:9380
-ptrfield C7:9382 ptr16 bankat=-1   # COP $1C at C7:937F
+ptrfield C7:9382 ptr16 bank=92   # COP $1C at C7:937F
 seed 87:9388 m16 x16 t1 entry   # goes on behind COP $01 at C7:9386
 unit C7:9386-C7:9389
-ptrfield C7:938B ptr16 bankat=-1   # COP $1C at C7:9388
+ptrfield C7:938B ptr16 bank=92   # COP $1C at C7:9388
 seed 87:9391 m16 x16 t1 entry   # goes on behind COP $01 at C7:938F
 unit C7:938F-C7:9392
-ptrfield C7:9394 ptr16 bankat=-1   # COP $1C at C7:9391
+ptrfield C7:9394 ptr16 bank=92   # COP $1C at C7:9391
 seed 87:939A m16 x16 t1 entry   # goes on behind COP $01 at C7:9398
 unit C7:9398-C7:939B
-ptrfield C7:94C3 ptr16 bankat=-1   # COP $1C at C7:94C0
-ptrfield C7:94D3 ptr16 bankat=-1   # COP $1C at C7:94D0
-ptrfield C7:94E2 ptr16 bankat=-1   # COP $1C at C7:94DF
-ptrfield C7:94FD ptr16 bankat=-1   # COP $1C at C7:94FA
-ptrfield C7:950C ptr16 bankat=-1   # COP $1C at C7:9509
-ptrfield C7:9562 ptr16 bankat=-1   # COP $1C at C7:955F
-ptrfield C7:956B ptr16 bankat=-1   # COP $1C at C7:9568
-ptrfield C7:9594 ptr16 bankat=-1   # COP $1C at C7:9591
-ptrfield C7:959D ptr16 bankat=-1   # COP $1C at C7:959A
-ptrfield C7:95C0 ptr16 bankat=-1   # COP $1C at C7:95BD
-ptrfield C7:95C9 ptr16 bankat=-1   # COP $1C at C7:95C6
-ptrfield C7:9875 ptr16 bankat=-1   # COP $1C at C7:9872
-seed 87:A191 m16 x16 t1 entry   # goes on behind COP $B0 at C7:A18E
-unit C7:A18E-C7:A192
-seed 87:A1D0 m16 x16 t1 entry   # goes on behind COP $B0 at C7:A1CD
-unit C7:A1CD-C7:A1D1
-ptrfield C7:CA4B ptr16 bankat=-1   # COP $1C at C7:CA48
-ptrfield C7:E042 ptr24   # COP $B0 at C7:E03F
-seed 87:E045 m16 x16 t1 entry   # goes on behind COP $B0 at C7:E03F
-unit C7:E03F-C7:E046
+ptrfield C7:94C3 ptr16 bank=92   # COP $1C at C7:94C0
+ptrfield C7:94D3 ptr16 bank=92   # COP $1C at C7:94D0
+ptrfield C7:94E2 ptr16 bank=92   # COP $1C at C7:94DF
+ptrfield C7:94FD ptr16 bank=92   # COP $1C at C7:94FA
+ptrfield C7:950C ptr16 bank=92   # COP $1C at C7:9509
+ptrfield C7:9562 ptr16 bank=92   # COP $1C at C7:955F
+ptrfield C7:956B ptr16 bank=92   # COP $1C at C7:9568
+ptrfield C7:9594 ptr16 bank=92   # COP $1C at C7:9591
+ptrfield C7:959D ptr16 bank=92   # COP $1C at C7:959A
+ptrfield C7:95C0 ptr16 bank=92   # COP $1C at C7:95BD
+ptrfield C7:95C9 ptr16 bank=92   # COP $1C at C7:95C6
+ptrfield C7:9875 ptr16 bank=92   # COP $1C at C7:9872
+ptrfield C7:CA4B ptr16 bank=88   # COP $1C at C7:CA48
 seed 87:EAD8 m16 x16 t1 entry   # goes on behind COP $01 at C7:EAD6
 unit C7:EAD6-C7:EAD9
 seed 87:EBFD m16 x16 t1 entry   # goes on behind COP $01 at C7:EBFB
 unit C7:EBFB-C7:EBFE
-ptrfield C7:F395 ptr16 bankat=-1   # COP $6C at C7:F392
-ptrfield C7:F39C ptr16 bankat=-1   # COP $6C at C7:F399
-ptrfield C7:F3A7 ptr16 bankat=-1   # COP $6C at C7:F3A4
-ptrfield C7:F3AE ptr16 bankat=-1   # COP $6C at C7:F3AB
-ptrfield C7:F3B9 ptr16 bankat=-1   # COP $6C at C7:F3B6
-ptrfield C7:F3C0 ptr16 bankat=-1   # COP $6C at C7:F3BD
-ptrfield C7:F3CB ptr16 bankat=-1   # COP $6C at C7:F3C8
-ptrfield C7:F3D2 ptr16 bankat=-1   # COP $6C at C7:F3CF
-ptrfield C7:F3DD ptr16 bankat=-1   # COP $6C at C7:F3DA
+ptrfield C7:F395 ptr16 bank=92   # COP $6C at C7:F392
+ptrfield C7:F39C ptr16 bank=92   # COP $6C at C7:F399
+ptrfield C7:F3A7 ptr16 bank=92   # COP $6C at C7:F3A4
+ptrfield C7:F3AE ptr16 bank=92   # COP $6C at C7:F3AB
+ptrfield C7:F3B9 ptr16 bank=92   # COP $6C at C7:F3B6
+ptrfield C7:F3C0 ptr16 bank=92   # COP $6C at C7:F3BD
+ptrfield C7:F3CB ptr16 bank=92   # COP $6C at C7:F3C8
+ptrfield C7:F3D2 ptr16 bank=92   # COP $6C at C7:F3CF
+ptrfield C7:F3DD ptr16 bank=92   # COP $6C at C7:F3DA
 codetable C7:F43F +8 m16 x16 bank=87   # COP $22 at C7:F43B
 seed 87:F447 m16 x16 t1 entry   # goes on behind COP $22 at C7:F43B
 unit C7:F43B-C7:F448
 codetable C7:F47A +16 m16 x16 bank=87   # COP $22 at C7:F476
 seed 87:F48A m16 x16 t1 entry   # goes on behind COP $22 at C7:F476
 unit C7:F476-C7:F48B
-seed 87:F62C m16 x16 t1 entry   # goes on behind COP $B0 at C7:F629
-unit C7:F629-C7:F62D
-seed 87:F636 m16 x16 t1 entry   # goes on behind COP $B0 at C7:F633
-unit C7:F633-C7:F637
 codetable C8:8248 +4 m16 x16 bank=88   # COP $22 at C8:8244
 seed 88:824C m16 x16 t1 entry   # goes on behind COP $22 at C8:8244
 unit C8:8244-C8:824D
 codetable C8:834A +2 m16 x16 bank=88   # COP $22 at C8:8346
 seed 88:834C m16 x16 t1 entry   # goes on behind COP $22 at C8:8346
 unit C8:8346-C8:834D
-seed 88:838B m16 x16 t1 entry   # goes on behind COP $B0 at C8:8388
-unit C8:8388-C8:838C
-seed 88:83A9 m16 x16 t1 entry   # goes on behind COP $B0 at C8:83A6
-unit C8:83A6-C8:83AA
-seed 88:86CE m16 x16 t1 entry   # goes on behind COP $B0 at C8:86CB
-unit C8:86CB-C8:86CF
-seed 88:88D0 m16 x16 t1 entry   # goes on behind COP $B0 at C8:88CD
-unit C8:88CD-C8:88D1
-seed 88:89DA m16 x16 t1 entry   # goes on behind COP $B0 at C8:89D7
-unit C8:89D7-C8:89DB
-seed 88:8AF3 m16 x16 t1 entry   # goes on behind COP $B0 at C8:8AF0
-unit C8:8AF0-C8:8AF4
 seed 88:9BCA m16 x16 t1 entry   # goes on behind COP $3A at C8:9BBF
 unit C8:9BBF-C8:9BCB
 seed 88:9BD5 m16 x16 t1 entry   # goes on behind COP $39 at C8:9BCA
@@ -597,7 +521,7 @@ seed 88:AC51 m16 x16 t1 entry   # goes on behind COP $39 at C8:AC46
 unit C8:AC46-C8:AC52
 seed 88:AC5C m16 x16 t1 entry   # goes on behind COP $3A at C8:AC51
 unit C8:AC51-C8:AC5D
-ptrfield C8:B20A ptr16 bankat=-1   # COP $1C at C8:B207
+ptrfield C8:B20A ptr16 bank=88   # COP $1C at C8:B207
 seed 88:BD32 m16 x16 t1 entry   # goes on behind COP $3A at C8:BD27
 unit C8:BD27-C8:BD33
 seed 88:BD50 m16 x16 t1 entry   # goes on behind COP $3A at C8:BD45
@@ -616,8 +540,8 @@ seed 89:8021 m16 x16 t1 entry   # goes on behind COP $22 at C9:801B
 unit C9:801B-C9:8022
 seed 89:8359 m16 x16 t1 entry   # goes on behind COP $3A at C9:834E
 unit C9:834E-C9:835A
-ptrfield C9:8436 ptr16 bankat=-1   # COP $1C at C9:8433
-ptrfield C9:8479 ptr16 bankat=-1   # COP $1C at C9:8476
+ptrfield C9:8436 ptr16 bank=88   # COP $1C at C9:8433
+ptrfield C9:8479 ptr16 bank=88   # COP $1C at C9:8476
 seed 89:847F m16 x16 t1 entry   # goes on behind COP $01 at C9:847D
 unit C9:847D-C9:8480
 codetable C9:8D58 +6 m16 x16 bank=89   # COP $22 at C9:8D54
@@ -655,29 +579,29 @@ unit C9:C080-C9:C089
 codetable C9:C898 +2 m16 x16 bank=89   # COP $22 at C9:C894
 seed 89:C89A m16 x16 t1 entry   # goes on behind COP $22 at C9:C894
 unit C9:C894-C9:C89B
-ptrfield C9:CB5F ptr16 bankat=-1   # COP $5A at C9:CB5C
-ptrfield C9:CB66 ptr16 bankat=-1   # COP $5A at C9:CB63
-ptrfield C9:CB6D ptr16 bankat=-1   # COP $5A at C9:CB6A
-ptrfield C9:CB74 ptr16 bankat=-1   # COP $5A at C9:CB71
-ptrfield C9:CB7B ptr16 bankat=-1   # COP $5A at C9:CB78
-ptrfield C9:CB82 ptr16 bankat=-1   # COP $5A at C9:CB7F
-ptrfield C9:CB89 ptr16 bankat=-1   # COP $5A at C9:CB86
-ptrfield C9:D430 ptr16 bankat=-1   # COP $1C at C9:D42D
+ptrfield C9:CB5F ptr16 bank=B2   # COP $5A at C9:CB5C
+ptrfield C9:CB66 ptr16 bank=B1   # COP $5A at C9:CB63
+ptrfield C9:CB6D ptr16 bank=B1   # COP $5A at C9:CB6A
+ptrfield C9:CB74 ptr16 bank=B1   # COP $5A at C9:CB71
+ptrfield C9:CB7B ptr16 bank=B1   # COP $5A at C9:CB78
+ptrfield C9:CB82 ptr16 bank=B1   # COP $5A at C9:CB7F
+ptrfield C9:CB89 ptr16 bank=B1   # COP $5A at C9:CB86
+ptrfield C9:D430 ptr16 bank=88   # COP $1C at C9:D42D
 seed 89:DACD m16 x16 t1 entry   # goes on behind COP $3A at C9:DAC2
 unit C9:DAC2-C9:DACE
 seed 89:DB29 m16 x16 t1 entry   # goes on behind COP $3A at C9:DB1E
 unit C9:DB1E-C9:DB2A
-ptrfield C9:E8A8 ptr16 bankat=-1   # COP $5A at C9:E8A5
+ptrfield C9:E8A8 ptr16 bank=91   # COP $5A at C9:E8A5
 seed 89:ED70 m16 x16 t1 entry   # goes on behind COP $39 at C9:ED61
 unit C9:ED61-C9:ED71
 seed 89:ED92 m16 x16 t1 entry   # goes on behind COP $39 at C9:ED83
 unit C9:ED83-C9:ED93
-ptrfield C9:EDA1 ptr16 bankat=-1   # COP $1C at C9:ED9E
+ptrfield C9:EDA1 ptr16 bank=88   # COP $1C at C9:ED9E
 seed 89:EDB8 m16 x16 t1 entry   # goes on behind COP $39 at C9:EDAD
 unit C9:EDAD-C9:EDB9
 seed 89:EDC3 m16 x16 t1 entry   # goes on behind COP $3A at C9:EDB8
 unit C9:EDB8-C9:EDC4
-ptrfield C9:EF54 ptr16 bankat=-1   # COP $5A at C9:EF51
+ptrfield C9:EF54 ptr16 bank=91   # COP $5A at C9:EF51
 seed 8A:8226 m16 x16 t1 entry   # goes on behind COP $3A at CA:821B
 unit CA:821B-CA:8227
 seed 8A:823B m16 x16 t1 entry   # goes on behind COP $3A at CA:8230
@@ -770,7 +694,7 @@ seed 8A:B32A m16 x16 t1 entry   # goes on behind COP $3A at CA:B31F
 unit CA:B31F-CA:B32B
 seed 8A:B335 m16 x16 t1 entry   # goes on behind COP $39 at CA:B32A
 unit CA:B32A-CA:B336
-ptrfield CA:B638 ptr16 bankat=-1   # COP $1C at CA:B635
+ptrfield CA:B638 ptr16 bank=88   # COP $1C at CA:B635
 seed 8A:B712 m16 x16 t1 entry   # goes on behind COP $3A at CA:B707
 unit CA:B707-CA:B713
 seed 8A:B736 m16 x16 t1 entry   # goes on behind COP $39 at CA:B72B
@@ -779,18 +703,12 @@ seed 8A:B74C m16 x16 t1 entry   # goes on behind COP $39 at CA:B741
 unit CA:B741-CA:B74D
 seed 8A:B770 m16 x16 t1 entry   # goes on behind COP $3A at CA:B765
 unit CA:B765-CA:B771
-seed 8A:BA29 m16 x16 t1 entry   # goes on behind COP $B0 at CA:BA26
-unit CA:BA26-CA:BA2A
-seed 8A:BA77 m16 x16 t1 entry   # goes on behind COP $B0 at CA:BA74
-unit CA:BA74-CA:BA78
 seed 8A:BA82 m16 x16 t1 entry   # goes on behind COP $3A at CA:BA77
 unit CA:BA77-CA:BA83
 seed 8A:BA8D m16 x16 t1 entry   # goes on behind COP $39 at CA:BA82
 unit CA:BA82-CA:BA8E
 seed 8A:BAB3 m16 x16 t1 entry   # goes on behind COP $3A at CA:BAA8
 unit CA:BAA8-CA:BAB4
-seed 8A:BAC2 m16 x16 t1 entry   # goes on behind COP $B0 at CA:BABF
-unit CA:BABF-CA:BAC3
 seed 8A:BD3D m16 x16 t1 entry   # goes on behind COP $39 at CA:BD32
 unit CA:BD32-CA:BD3E
 seed 8A:BD48 m16 x16 t1 entry   # goes on behind COP $3A at CA:BD3D
@@ -807,26 +725,24 @@ seed 8A:BE23 m16 x16 t1 entry   # goes on behind COP $3A at CA:BE18
 unit CA:BE18-CA:BE24
 seed 8A:C8A8 m16 x16 t1 entry   # goes on behind COP $39 at CA:C89D
 unit CA:C89D-CA:C8A9
-ptrfield CA:C905 ptr16 bankat=-1   # COP $1C at CA:C902
-ptrfield CA:D4C0 ptr16 bankat=-1   # COP $1C at CA:D4BD
-ptrfield CA:DE28 ptr16 bankat=-1   # COP $1C at CA:DE25
-ptrfield CA:E890 ptr16 bankat=-1   # COP $1C at CA:E88D
+ptrfield CA:C905 ptr16 bank=88   # COP $1C at CA:C902
+ptrfield CA:D4C0 ptr16 bank=88   # COP $1C at CA:D4BD
+ptrfield CA:DE28 ptr16 bank=88   # COP $1C at CA:DE25
+ptrfield CA:E890 ptr16 bank=88   # COP $1C at CA:E88D
 codetable CA:F0CA +2 m16 x16 bank=8A   # COP $22 at CA:F0C6
 seed 8A:F0CC m16 x16 t1 entry   # goes on behind COP $22 at CA:F0C6
 unit CA:F0C6-CA:F0CD
-ptrfield CA:F3E7 ptr16 bankat=-1   # COP $1C at CA:F3E4
+ptrfield CA:F3E7 ptr16 bank=88   # COP $1C at CA:F3E4
 codetable CA:F9EC +2 m16 x16 bank=8A   # COP $22 at CA:F9E8
 seed 8A:F9EE m16 x16 t1 entry   # goes on behind COP $22 at CA:F9E8
 unit CA:F9E8-CA:F9EF
 codetable CA:FE24 +6 m16 x16 bank=8A   # COP $22 at CA:FE20
 seed 8A:FE2A m16 x16 t1 entry   # goes on behind COP $22 at CA:FE20
 unit CA:FE20-CA:FE2B
-ptrfield CB:8070 ptr16 bankat=-1   # COP $1C at CB:806D
+ptrfield CB:8070 ptr16 bank=88   # COP $1C at CB:806D
 seed 8B:8274 m16 x16 t1 entry   # goes on behind COP $01 at CB:8272
 unit CB:8272-CB:8275
-ptrfield CB:87F4 ptr16 bankat=-1   # COP $1C at CB:87F1
-seed 8B:92AF m16 x16 t1 entry   # goes on behind COP $B0 at CB:92AC
-unit CB:92AC-CB:92B0
+ptrfield CB:87F4 ptr16 bank=88   # COP $1C at CB:87F1
 seed 8B:92C2 m16 x16 t1 entry   # goes on behind COP $39 at CB:92B3
 unit CB:92B3-CB:92C3
 seed 8B:92D1 m16 x16 t1 entry   # goes on behind COP $3A at CB:92C2
@@ -854,12 +770,10 @@ unit CB:9812-CB:981B
 codetable CB:99A4 +2 m16 x16 bank=8B   # COP $22 at CB:99A0
 seed 8B:99A6 m16 x16 t1 entry   # goes on behind COP $22 at CB:99A0
 unit CB:99A0-CB:99A7
-ptrfield CB:9A9C ptr16 bankat=-1   # COP $1C at CB:9A99
+ptrfield CB:9A9C ptr16 bank=88   # COP $1C at CB:9A99
 codetable CB:9BC0 +2 m16 x16 bank=8B   # COP $22 at CB:9BBC
 seed 8B:9BC2 m16 x16 t1 entry   # goes on behind COP $22 at CB:9BBC
 unit CB:9BBC-CB:9BC3
-seed 8B:9C79 m16 x16 t1 entry   # goes on behind COP $B0 at CB:9C76
-unit CB:9C76-CB:9C7A
 seed 8B:9C84 m16 x16 t1 entry   # goes on behind COP $3A at CB:9C79
 unit CB:9C79-CB:9C85
 seed 8B:9ED4 m16 x16 t1 entry   # goes on behind COP $3A at CB:9EC9
@@ -902,7 +816,7 @@ unit CB:BD52-CB:BD5E
 codetable CB:C4AD +4 m16 x16 bank=8B   # COP $22 at CB:C4A9
 seed 8B:C4B1 m16 x16 t1 entry   # goes on behind COP $22 at CB:C4A9
 unit CB:C4A9-CB:C4B2
-ptrfield CB:D05A ptr16 bankat=-1   # COP $1C at CB:D057
+ptrfield CB:D05A ptr16 bank=88   # COP $1C at CB:D057
 seed 8B:D2EF m16 x16 t1 entry   # goes on behind COP $39 at CB:D2E4
 unit CB:D2E4-CB:D2F0
 seed 8B:D943 m16 x16 t1 entry   # goes on behind COP $3A at CB:D938
@@ -912,7 +826,7 @@ unit CB:D9B4-CB:D9C0
 codetable CB:E15C +2 m16 x16 bank=8B   # COP $22 at CB:E158
 seed 8B:E15E m16 x16 t1 entry   # goes on behind COP $22 at CB:E158
 unit CB:E158-CB:E15F
-ptrfield CB:E288 ptr16 bankat=-1   # COP $1C at CB:E285
+ptrfield CB:E288 ptr16 bank=88   # COP $1C at CB:E285
 seed 8B:ED56 m16 x16 t1 entry   # goes on behind COP $3A at CB:ED4B
 unit CB:ED4B-CB:ED57
 seed 8B:ED61 m16 x16 t1 entry   # goes on behind COP $39 at CB:ED56
@@ -925,7 +839,7 @@ unit CB:F9A0-CB:F9A7
 codetable CC:802E +2 m16 x16 bank=8C   # COP $22 at CC:802A
 seed 8C:8030 m16 x16 t1 entry   # goes on behind COP $22 at CC:802A
 unit CC:802A-CC:8031
-ptrfield CC:807C ptr16 bankat=-1   # COP $1C at CC:8079
+ptrfield CC:807C ptr16 bank=88   # COP $1C at CC:8079
 codetable CC:82DF +14 m16 x16 bank=8C   # COP $22 at CC:82DB
 seed 8C:82ED m16 x16 t1 entry   # goes on behind COP $22 at CC:82DB
 unit CC:82DB-CC:82EE
@@ -941,15 +855,15 @@ unit CC:887F-CC:8886
 codetable CC:8C0E +6 m16 x16 bank=8C   # COP $22 at CC:8C0A
 seed 8C:8C14 m16 x16 t1 entry   # goes on behind COP $22 at CC:8C0A
 unit CC:8C0A-CC:8C15
-ptrfield CC:9043 ptr16 bankat=-1   # COP $1C at CC:9040
-ptrfield CC:9077 ptr16 bankat=-1   # COP $1C at CC:9074
+ptrfield CC:9043 ptr16 bank=88   # COP $1C at CC:9040
+ptrfield CC:9077 ptr16 bank=88   # COP $1C at CC:9074
 codetable CC:91B4 +2 m16 x16 bank=8C   # COP $22 at CC:91B0
 seed 8C:91B6 m16 x16 t1 entry   # goes on behind COP $22 at CC:91B0
 unit CC:91B0-CC:91B7
 codetable CC:91CB +2 m16 x16 bank=8C   # COP $22 at CC:91C7
 seed 8C:91CD m16 x16 t1 entry   # goes on behind COP $22 at CC:91C7
 unit CC:91C7-CC:91CE
-ptrfield CC:A31A ptr16 bankat=-1   # COP $1C at CC:A317
+ptrfield CC:A31A ptr16 bank=88   # COP $1C at CC:A317
 seed 8C:AA77 m16 x16 t1 entry   # goes on behind COP $39 at CC:AA6C
 unit CC:AA6C-CC:AA78
 seed 8C:AA82 m16 x16 t1 entry   # goes on behind COP $3A at CC:AA77
@@ -990,8 +904,8 @@ unit CC:BC64-CC:BC6B
 codetable CC:BD32 +2 m16 x16 bank=8C   # COP $22 at CC:BD2E
 seed 8C:BD34 m16 x16 t1 entry   # goes on behind COP $22 at CC:BD2E
 unit CC:BD2E-CC:BD35
-ptrfield CC:CB08 ptr16 bankat=-1   # COP $1C at CC:CB05
-ptrfield CC:E03D ptr16 bankat=-1   # COP $1C at CC:E03A
+ptrfield CC:CB08 ptr16 bank=88   # COP $1C at CC:CB05
+ptrfield CC:E03D ptr16 bank=88   # COP $1C at CC:E03A
 codetable CC:E070 +2 m16 x16 bank=8C   # COP $22 at CC:E06C
 seed 8C:E072 m16 x16 t1 entry   # goes on behind COP $22 at CC:E06C
 unit CC:E06C-CC:E073
@@ -1016,7 +930,7 @@ unit CC:F002-CC:F00B
 codetable CC:F557 +4 m16 x16 bank=8C   # COP $22 at CC:F553
 seed 8C:F55B m16 x16 t1 entry   # goes on behind COP $22 at CC:F553
 unit CC:F553-CC:F55C
-ptrfield CC:F8C3 ptr16 bankat=-1   # COP $1C at CC:F8C0
+ptrfield CC:F8C3 ptr16 bank=88   # COP $1C at CC:F8C0
 codetable CC:FD32 +6 m16 x16 bank=8C   # COP $22 at CC:FD2E
 seed 8C:FD38 m16 x16 t1 entry   # goes on behind COP $22 at CC:FD2E
 unit CC:FD2E-CC:FD39
@@ -1024,131 +938,27 @@ seed 8D:C750 m16 x16 t1 entry   # goes on behind COP $01 at CD:C74E
 unit CD:C74E-CD:C751
 seed 8D:C75E m16 x16 t1 entry   # goes on behind COP $01 at CD:C75C
 unit CD:C75C-CD:C75F
-ptrfield CD:D9B6 ptr16 bankat=-1   # COP $1E at CD:D9B3
-ptrfield CD:D9CF ptr16 bankat=-1   # COP $1E at CD:D9CC
-ptrfield CD:D9D6 ptr16 bankat=-1   # COP $1E at CD:D9D3
-ptrfield CD:D9F7 ptr16 bankat=-1   # COP $1E at CD:D9F4
-ptrfield CD:D9FE ptr16 bankat=-1   # COP $1E at CD:D9FB
-ptrfield CD:DA0F ptr16 bankat=-1   # COP $1E at CD:DA0C
-ptrfield CD:DA51 ptr16 bankat=-1   # COP $1E at CD:DA4E
-ptrfield CD:DA58 ptr16 bankat=-1   # COP $1E at CD:DA55
-ptrfield CD:DA62 ptr16 bankat=-1   # COP $1E at CD:DA5F
-ptrfield CD:DA6C ptr16 bankat=-1   # COP $1E at CD:DA69
-ptrfield CD:DA76 ptr16 bankat=-1   # COP $1E at CD:DA73
+ptrfield CD:D9B6 ptr16 bank=92   # COP $1E at CD:D9B3
+ptrfield CD:D9CF ptr16 bank=92   # COP $1E at CD:D9CC
+ptrfield CD:D9D6 ptr16 bank=92   # COP $1E at CD:D9D3
+ptrfield CD:D9F7 ptr16 bank=92   # COP $1E at CD:D9F4
+ptrfield CD:D9FE ptr16 bank=92   # COP $1E at CD:D9FB
+ptrfield CD:DA0F ptr16 bank=92   # COP $1E at CD:DA0C
+ptrfield CD:DA51 ptr16 bank=92   # COP $1E at CD:DA4E
+ptrfield CD:DA58 ptr16 bank=92   # COP $1E at CD:DA55
+ptrfield CD:DA62 ptr16 bank=92   # COP $1E at CD:DA5F
+ptrfield CD:DA6C ptr16 bank=8D   # COP $1E at CD:DA69
+ptrfield CD:DA76 ptr16 bank=92   # COP $1E at CD:DA73
 seed 8D:E311 m16 x16 t1 entry   # goes on behind COP $01 at CD:E30F
 unit CD:E30F-CD:E312
-ptrfield CD:E3A9 ptr24   # COP $B0 at CD:E3A6
-seed 8D:E3AC m16 x16 t1 entry   # goes on behind COP $B0 at CD:E3A6
-unit CD:E3A6-CD:E3AD
-ptrfield CD:E446 ptr24   # COP $B0 at CD:E443
-seed 8D:E449 m16 x16 t1 entry   # goes on behind COP $B0 at CD:E443
-unit CD:E443-CD:E44A
-ptrfield CD:E4E2 ptr24   # COP $B0 at CD:E4DF
-seed 8D:E4E5 m16 x16 t1 entry   # goes on behind COP $B0 at CD:E4DF
-unit CD:E4DF-CD:E4E6
 seed 8D:EB77 m16 x16 t1 entry   # goes on behind COP $01 at CD:EB75
 unit CD:EB75-CD:EB78
-seed 8D:EEBB m16 x16 t1 entry   # goes on behind COP $B0 at CD:EEB8
-unit CD:EEB8-CD:EEBC
-seed 8D:EF27 m16 x16 t1 entry   # goes on behind COP $B0 at CD:EF24
-unit CD:EF24-CD:EF28
-seed 8D:F13B m16 x16 t1 entry   # goes on behind COP $B0 at CD:F138
-unit CD:F138-CD:F13C
-seed 8D:F70C m16 x16 t1 entry   # goes on behind COP $B0 at CD:F709
-unit CD:F709-CD:F70D
-seed 8D:F736 m16 x16 t1 entry   # goes on behind COP $B0 at CD:F733
-unit CD:F733-CD:F737
-ptrfield CD:FCF9 ptr24   # COP $B0 at CD:FCF6
-seed 8D:FCFC m16 x16 t1 entry   # goes on behind COP $B0 at CD:FCF6
-unit CD:FCF6-CD:FCFD
-seed 8E:821C m16 x16 t1 entry   # goes on behind COP $B0 at CE:8219
-unit CE:8219-CE:821D
-seed 8E:823D m16 x16 t1 entry   # goes on behind COP $B0 at CE:823A
-unit CE:823A-CE:823E
-seed 8E:8253 m16 x16 t1 entry   # goes on behind COP $B0 at CE:8250
-unit CE:8250-CE:8254
-seed 8E:8269 m16 x16 t1 entry   # goes on behind COP $B0 at CE:8266
-unit CE:8266-CE:826A
-seed 8E:8353 m16 x16 t1 entry   # goes on behind COP $B0 at CE:8350
-unit CE:8350-CE:8354
-seed 8E:8573 m16 x16 t1 entry   # goes on behind COP $B0 at CE:8570
-unit CE:8570-CE:8574
-seed 8E:876A m16 x16 t1 entry   # goes on behind COP $B0 at CE:8767
-unit CE:8767-CE:876B
-seed 8E:8ABC m16 x16 t1 entry   # goes on behind COP $CE at CE:8AB1
-unit CE:8AB1-CE:8ABD
-seed 8E:8D7A m16 x16 t1 entry   # goes on behind COP $B0 at CE:8D77
-unit CE:8D77-CE:8D7B
-seed 8E:8DA4 m16 x16 t1 entry   # goes on behind COP $B0 at CE:8DA1
-unit CE:8DA1-CE:8DA5
-seed 8E:8DD1 m16 x16 t1 entry   # goes on behind COP $B0 at CE:8DCE
-unit CE:8DCE-CE:8DD2
-seed 8E:8E12 m16 x16 t1 entry   # goes on behind COP $B0 at CE:8E0F
-unit CE:8E0F-CE:8E13
-seed 8E:8E3D m16 x16 t1 entry   # goes on behind COP $B0 at CE:8E3A
-unit CE:8E3A-CE:8E3E
-seed 8E:8E6C m16 x16 t1 entry   # goes on behind COP $B0 at CE:8E69
-unit CE:8E69-CE:8E6D
-seed 8E:99AC m16 x16 t1 entry   # goes on behind COP $B0 at CE:99A9
-unit CE:99A9-CE:99AD
-seed 8E:99DB m16 x16 t1 entry   # goes on behind COP $B0 at CE:99D8
-unit CE:99D8-CE:99DC
-seed 8E:9A0A m16 x16 t1 entry   # goes on behind COP $B0 at CE:9A07
-unit CE:9A07-CE:9A0B
-seed 8E:A1B1 m16 x16 t1 entry   # goes on behind COP $B0 at CE:A1AE
-unit CE:A1AE-CE:A1B2
-seed 8E:B92C m16 x16 t1 entry   # goes on behind COP $B0 at CE:B929
-unit CE:B929-CE:B92D
-seed 8E:B946 m16 x16 t1 entry   # goes on behind COP $B0 at CE:B943
-unit CE:B943-CE:B947
-seed 8E:B960 m16 x16 t1 entry   # goes on behind COP $B0 at CE:B95D
-unit CE:B95D-CE:B961
-seed 8E:B97A m16 x16 t1 entry   # goes on behind COP $B0 at CE:B977
-unit CE:B977-CE:B97B
-seed 8E:B994 m16 x16 t1 entry   # goes on behind COP $B0 at CE:B991
-unit CE:B991-CE:B995
-seed 8E:BBE3 m16 x16 t1 entry   # goes on behind COP $B0 at CE:BBE0
-unit CE:BBE0-CE:BBE4
-seed 8E:BC04 m16 x16 t1 entry   # goes on behind COP $B0 at CE:BC01
-unit CE:BC01-CE:BC05
-seed 8E:BC25 m16 x16 t1 entry   # goes on behind COP $B0 at CE:BC22
-unit CE:BC22-CE:BC26
-seed 8E:BD40 m16 x16 t1 entry   # goes on behind COP $CE at CE:BD35
-unit CE:BD35-CE:BD41
 seed 8E:CC3B m16 x16 t1 entry   # goes on behind COP $01 at CE:CC39
 unit CE:CC39-CE:CC3C
-seed 8E:D057 m16 x16 t1 entry   # goes on behind COP $B0 at CE:D054
-unit CE:D054-CE:D058
-seed 8E:D652 m16 x16 t1 entry   # goes on behind COP $B0 at CE:D64F
-unit CE:D64F-CE:D653
-seed 8E:D66E m16 x16 t1 entry   # goes on behind COP $B0 at CE:D66B
-unit CE:D66B-CE:D66F
-seed 8E:D68A m16 x16 t1 entry   # goes on behind COP $B0 at CE:D687
-unit CE:D687-CE:D68B
-seed 8E:DE6E m16 x16 t1 entry   # goes on behind COP $B0 at CE:DE6B
-unit CE:DE6B-CE:DE6F
-seed 8E:DEC8 m16 x16 t1 entry   # goes on behind COP $B0 at CE:DEC5
-unit CE:DEC5-CE:DEC9
-seed 8E:E1D3 m16 x16 t1 entry   # goes on behind COP $CE at CE:E1C8
-unit CE:E1C8-CE:E1D4
-seed 8E:E633 m16 x16 t1 entry   # goes on behind COP $CE at CE:E628
-unit CE:E628-CE:E634
-seed 8E:E86F m16 x16 t1 entry   # goes on behind COP $CE at CE:E864
-unit CE:E864-CE:E870
-seed 8E:ED20 m16 x16 t1 entry   # goes on behind COP $B0 at CE:ED1D
-unit CE:ED1D-CE:ED21
-seed 8E:EEA6 m16 x16 t1 entry   # goes on behind COP $B0 at CE:EEA3
-unit CE:EEA3-CE:EEA7
 seed 8E:F430 m16 x16 t1 entry   # goes on behind COP $01 at CE:F42E
 unit CE:F42E-CE:F431
-ptrfield CF:82AF ptr16 bankat=-1   # COP $5A at CF:82AC
-seed 8F:8839 m16 x16 t1 entry   # goes on behind COP $B0 at CF:8836
-unit CF:8836-CF:883A
-seed 8F:9D21 m16 x16 t1 entry   # goes on behind COP $B0 at CF:9D1E
-unit CF:9D1E-CF:9D22
-seed 8F:9D65 m16 x16 t1 entry   # goes on behind COP $B0 at CF:9D62
-unit CF:9D62-CF:9D66
-ptrfield CF:ADBF ptr16 bankat=-1   # COP $5A at CF:ADBC
+ptrfield CF:82AF ptr16 bank=CE   # COP $5A at CF:82AC
+ptrfield CF:ADBF ptr16 bank=91   # COP $5A at CF:ADBC
 seed 8F:C58E m16 x16 t1 entry   # goes on behind COP $01 at CF:C58C
 unit CF:C58C-CF:C58F
 seed 8F:C5C4 m16 x16 t1 entry   # goes on behind COP $01 at CF:C5C2
@@ -1157,36 +967,16 @@ seed 8F:C5FA m16 x16 t1 entry   # goes on behind COP $01 at CF:C5F8
 unit CF:C5F8-CF:C5FB
 seed 8F:C60D m16 x16 t1 entry   # goes on behind COP $01 at CF:C60B
 unit CF:C60B-CF:C60E
-seed 8F:D332 m16 x16 t1 entry   # goes on behind COP $B0 at CF:D32F
-unit CF:D32F-CF:D333
-seed 8F:D35A m16 x16 t1 entry   # goes on behind COP $B0 at CF:D357
-unit CF:D357-CF:D35B
-ptrfield CF:D37A ptr16 bankat=-1   # COP $5A at CF:D377
-seed 8F:D393 m16 x16 t1 entry   # goes on behind COP $B0 at CF:D390
-unit CF:D390-CF:D394
-ptrfield CF:D3B3 ptr16 bankat=-1   # COP $5A at CF:D3B0
-seed 8F:D3CC m16 x16 t1 entry   # goes on behind COP $B0 at CF:D3C9
-unit CF:D3C9-CF:D3CD
-seed 8F:D420 m16 x16 t1 entry   # goes on behind COP $B0 at CF:D41D
-unit CF:D41D-CF:D421
-ptrfield CF:D44B ptr16 bankat=-1   # COP $5A at CF:D448
-seed 8F:D490 m16 x16 t1 entry   # goes on behind COP $B0 at CF:D48D
-unit CF:D48D-CF:D491
+ptrfield CF:D37A ptr16 bank=CF   # COP $5A at CF:D377
+ptrfield CF:D3B3 ptr16 bank=CF   # COP $5A at CF:D3B0
+ptrfield CF:D44B ptr16 bank=CF   # COP $5A at CF:D448
 seed 8F:D985 m16 x16 t1 entry   # goes on behind COP $01 at CF:D983
 unit CF:D983-CF:D986
 seed 8F:D9FE m16 x16 t1 entry   # goes on behind COP $01 at CF:D9FC
 unit CF:D9FC-CF:D9FF
-ptrfield CF:DB1C ptr16 bankat=-1   # COP $5A at CF:DB19
+ptrfield CF:DB1C ptr16 bank=91   # COP $5A at CF:DB19
 seed 8F:DC74 m16 x16 t1 entry   # goes on behind COP $01 at CF:DC72
 unit CF:DC72-CF:DC75
-seed 8F:E3FC m16 x16 t1 entry   # goes on behind COP $B0 at CF:E3F9
-unit CF:E3F9-CF:E3FD
-seed 90:8C8D m16 x16 t1 entry   # goes on behind COP $B0 at D0:8C8A
-unit D0:8C8A-D0:8C8E
-seed 90:9119 m16 x16 t1 entry   # goes on behind COP $DD at D0:9110
-unit D0:9110-D0:911A
-seed 90:B3DF m16 x16 t1 entry   # goes on behind COP $B0 at D0:B3DC
-unit D0:B3DC-D0:B3E0
 seed 90:BD99 m16 x16 t1 entry   # goes on behind COP $3A at D0:BD8E
 unit D0:BD8E-D0:BD9A
 seed 90:BDA4 m16 x16 t1 entry   # goes on behind COP $39 at D0:BD99
@@ -1395,10 +1185,6 @@ seed 90:CECB m16 x16 t1 entry   # goes on behind COP $39 at D0:CEC0
 unit D0:CEC0-D0:CECC
 seed 90:CEEB m16 x16 t1 entry   # goes on behind COP $39 at D0:CEE0
 unit D0:CEE0-D0:CEEC
-seed 90:D0CC m16 x16 t1 entry   # goes on behind COP $B0 at D0:D0C9
-unit D0:D0C9-D0:D0CD
-seed 90:E5C2 m16 x16 t1 entry   # goes on behind COP $B0 at D0:E5BF
-unit D0:E5BF-D0:E5C3
 seed 90:E69D m16 x16 t1 entry   # goes on behind COP $3A at D0:E692
 unit D0:E692-D0:E69E
 seed 90:E6A8 m16 x16 t1 entry   # goes on behind COP $39 at D0:E69D
@@ -1421,26 +1207,22 @@ seed 90:ECB4 m16 x16 t1 entry   # goes on behind COP $3A at D0:ECA9
 unit D0:ECA9-D0:ECB5
 seed 90:EEFE m16 x16 t1 entry   # goes on behind COP $3A at D0:EEF3
 unit D0:EEF3-D0:EEFF
-ptrfield D0:F2A4 ptr16 bankat=-1   # COP $5A at D0:F2A1
-ptrfield D0:F2AB ptr16 bankat=-1   # COP $5A at D0:F2A8
-ptrfield D0:F59A ptr16 bankat=-1   # COP $5A at D0:F597
-ptrfield D1:80F9 ptr16 bankat=-1   # COP $5A at D1:80F6
-ptrfield D1:936F ptr16 bankat=-1   # COP $5A at D1:936C
+ptrfield D0:F2A4 ptr16 bank=91   # COP $5A at D0:F2A1
+ptrfield D0:F2AB ptr16 bank=91   # COP $5A at D0:F2A8
+ptrfield D0:F59A ptr16 bank=91   # COP $5A at D0:F597
+ptrfield D1:80F9 ptr16 bank=91   # COP $5A at D1:80F6
+ptrfield D1:936F ptr16 bank=CE   # COP $5A at D1:936C
 codetable D1:94B0 +18 m16 x16 bank=91   # COP $22 at D1:94AC
 seed 91:94C2 m16 x16 t1 entry   # goes on behind COP $22 at D1:94AC
 unit D1:94AC-D1:94C3
-ptrfield D1:9DD5 ptr16 bankat=-1   # COP $5A at D1:9DD2
-ptrfield D1:A678 ptr16 bankat=-1   # COP $1C at D1:A675
+ptrfield D1:9DD5 ptr16 bank=91   # COP $5A at D1:9DD2
+ptrfield D1:A678 ptr16 bank=88   # COP $1C at D1:A675
 codetable D1:A75C +2 m16 x16 bank=91   # COP $22 at D1:A758
 seed 91:A75E m16 x16 t1 entry   # goes on behind COP $22 at D1:A758
 unit D1:A758-D1:A75F
-ptrfield D1:ADB9 ptr16 bankat=-1   # COP $5A at D1:ADB6
-ptrfield D1:ADE1 ptr16 bankat=-1   # COP $5A at D1:ADDE
-seed 91:B190 m16 x16 t1 entry   # goes on behind COP $B0 at D1:B18D
-unit D1:B18D-D1:B191
-seed 91:BC47 m16 x16 t1 entry   # goes on behind COP $B0 at D1:BC44
-unit D1:BC44-D1:BC48
-ptrfield D1:C909 ptr16 bankat=-1   # COP $5A at D1:C906
+ptrfield D1:ADB9 ptr16 bank=91   # COP $5A at D1:ADB6
+ptrfield D1:ADE1 ptr16 bank=CE   # COP $5A at D1:ADDE
+ptrfield D1:C909 ptr16 bank=CE   # COP $5A at D1:C906
 seed 91:C94B m16 x16 t1 entry   # goes on behind COP $3A at D1:C940
 unit D1:C940-D1:C94C
 seed 91:C95B m16 x16 t1 entry   # goes on behind COP $3A at D1:C950
@@ -1481,24 +1263,24 @@ seed 91:E163 m16 x16 t1 entry   # goes on behind COP $3A at D1:E158
 unit D1:E158-D1:E164
 seed 91:E7DE m16 x16 t1 entry   # goes on behind COP $3A at D1:E7D3
 unit D1:E7D3-D1:E7DF
-ptrfield D1:F0FC ptr16 bankat=-1   # COP $5A at D1:F0F9
-ptrfield D2:E3D7 ptr16 bankat=-1   # COP $1C at D2:E3D4
-ptrfield D2:E3F6 ptr16 bankat=-1   # COP $1C at D2:E3F3
-ptrfield D2:E3FD ptr16 bankat=-1   # COP $1C at D2:E3FA
-ptrfield D2:E440 ptr16 bankat=-1   # COP $1C at D2:E43D
-ptrfield D2:E477 ptr16 bankat=-1   # COP $1C at D2:E474
-ptrfield D2:E489 ptr16 bankat=-1   # COP $1C at D2:E486
-ptrfield D2:E4A0 ptr16 bankat=-1   # COP $1C at D2:E49D
-ptrfield D2:E4B2 ptr16 bankat=-1   # COP $1C at D2:E4AF
-ptrfield D2:E536 ptr16 bankat=-1   # COP $1C at D2:E533
-ptrfield D2:E563 ptr16 bankat=-1   # COP $1C at D2:E560
-ptrfield D2:E573 ptr16 bankat=-1   # COP $1C at D2:E570
-ptrfield D2:E57F ptr16 bankat=-1   # COP $1C at D2:E57C
-ptrfield D2:E586 ptr16 bankat=-1   # COP $1C at D2:E583
-ptrfield D2:E593 ptr16 bankat=-1   # COP $1C at D2:E590
-ptrfield D2:E59C ptr16 bankat=-1   # COP $1C at D2:E599
-ptrfield D2:E838 ptr16 bankat=-1   # COP $6C at D2:E835
-ptrfield D2:E86E ptr16 bankat=-1   # COP $6C at D2:E86B
+ptrfield D1:F0FC ptr16 bank=91   # COP $5A at D1:F0F9
+ptrfield D2:E3D7 ptr16 bank=92   # COP $1C at D2:E3D4
+ptrfield D2:E3F6 ptr16 bank=92   # COP $1C at D2:E3F3
+ptrfield D2:E3FD ptr16 bank=92   # COP $1C at D2:E3FA
+ptrfield D2:E440 ptr16 bank=92   # COP $1C at D2:E43D
+ptrfield D2:E477 ptr16 bank=92   # COP $1C at D2:E474
+ptrfield D2:E489 ptr16 bank=92   # COP $1C at D2:E486
+ptrfield D2:E4A0 ptr16 bank=92   # COP $1C at D2:E49D
+ptrfield D2:E4B2 ptr16 bank=92   # COP $1C at D2:E4AF
+ptrfield D2:E536 ptr16 bank=92   # COP $1C at D2:E533
+ptrfield D2:E563 ptr16 bank=92   # COP $1C at D2:E560
+ptrfield D2:E573 ptr16 bank=92   # COP $1C at D2:E570
+ptrfield D2:E57F ptr16 bank=92   # COP $1C at D2:E57C
+ptrfield D2:E586 ptr16 bank=92   # COP $1C at D2:E583
+ptrfield D2:E593 ptr16 bank=92   # COP $1C at D2:E590
+ptrfield D2:E59C ptr16 bank=92   # COP $1C at D2:E599
+ptrfield D2:E838 ptr16 bank=92   # COP $6C at D2:E835
+ptrfield D2:E86E ptr16 bank=92   # COP $6C at D2:E86B
 seed 93:8AB5 m16 x16 t1 entry   # goes on behind COP $39 at D3:8AA6
 unit D3:8AA6-D3:8AB6
 seed 93:8AC4 m16 x16 t1 entry   # goes on behind COP $3A at D3:8AB5
@@ -1553,9 +1335,6 @@ seed 93:BAAE m16 x16 t1 entry   # goes on behind COP $3A at D3:BAA3
 unit D3:BAA3-D3:BAAF
 seed 93:C9FE m16 x16 t1 entry   # goes on behind COP $01 at D3:C9FC
 unit D3:C9FC-D3:C9FF
-ptrfield D3:DF1D ptr24   # COP $B0 at D3:DF1A
-seed 93:DF20 m16 x16 t1 entry   # goes on behind COP $B0 at D3:DF1A
-unit D3:DF1A-D3:DF21
 codetable D3:DF35 +16 m16 x16 bank=93   # COP $22 at D3:DF31
 seed 93:DF45 m16 x16 t1 entry   # goes on behind COP $22 at D3:DF31
 unit D3:DF31-D3:DF46
@@ -1601,7 +1380,7 @@ seed 94:A9C0 m16 x16 t1 entry   # goes on behind COP $39 at D4:A9B5
 unit D4:A9B5-D4:A9C1
 seed 94:AC08 m16 x16 t1 entry   # goes on behind COP $3A at D4:ABFD
 unit D4:ABFD-D4:AC09
-ptrfield D4:AF3A ptr16 bankat=-1   # COP $1C at D4:AF37
+ptrfield D4:AF3A ptr16 bank=88   # COP $1C at D4:AF37
 codetable D4:B0A9 +2 m16 x16 bank=94   # COP $22 at D4:B0A5
 seed 94:B0AB m16 x16 t1 entry   # goes on behind COP $22 at D4:B0A5
 unit D4:B0A5-D4:B0AC
@@ -1630,12 +1409,8 @@ seed 94:CD66 m16 x16 t1 entry   # goes on behind COP $22 at D4:CD60
 unit D4:CD60-D4:CD67
 seed 94:CF1D m16 x16 t1 entry   # goes on behind COP $3A at D4:CF12
 unit D4:CF12-D4:CF1E
-seed 94:D801 m16 x16 t1 entry   # goes on behind COP $B0 at D4:D7FE
-unit D4:D7FE-D4:D802
 seed 94:DB88 m16 x16 t1 entry   # goes on behind COP $3A at D4:DB7D
 unit D4:DB7D-D4:DB89
-seed 94:DBFD m16 x16 t1 entry   # goes on behind COP $B0 at D4:DBFA
-unit D4:DBFA-D4:DBFE
 seed 94:EC71 m16 x16 t1 entry   # goes on behind COP $01 at D4:EC6F
 unit D4:EC6F-D4:EC72
 seed 94:EC96 m16 x16 t1 entry   # goes on behind COP $01 at D4:EC94
@@ -1646,17 +1421,13 @@ unit D4:ECAE-D4:ECB5
 codetable D4:F208 +2 m16 x16 bank=94   # COP $22 at D4:F204
 seed 94:F20A m16 x16 t1 entry   # goes on behind COP $22 at D4:F204
 unit D4:F204-D4:F20B
-seed 95:8887 m16 x16 t1 entry   # goes on behind COP $B0 at D5:8884
-unit D5:8884-D5:8888
-seed 95:BEDD m16 x16 t1 entry   # goes on behind COP $B0 at D5:BEDA
-unit D5:BEDA-D5:BEDE
 codetable D5:BFD7 +4 m16 x16 bank=95   # COP $22 at D5:BFD3
 seed 95:BFDB m16 x16 t1 entry   # goes on behind COP $22 at D5:BFD3
 unit D5:BFD3-D5:BFDC
 codetable D5:C0A0 +4 m16 x16 bank=95   # COP $22 at D5:C09C
 seed 95:C0A4 m16 x16 t1 entry   # goes on behind COP $22 at D5:C09C
 unit D5:C09C-D5:C0A5
-ptrfield D6:8333 ptr16 bankat=-1   # COP $1C at D6:8330
+ptrfield D6:8333 ptr16 bank=88   # COP $1C at D6:8330
 codetable D6:8745 +4 m16 x16 bank=96   # COP $22 at D6:8741
 seed 96:8749 m16 x16 t1 entry   # goes on behind COP $22 at D6:8741
 unit D6:8741-D6:874A
@@ -1740,29 +1511,16 @@ seed 96:E4FB m16 x16 t1 entry   # goes on behind COP $39 at D6:E4F0
 unit D6:E4F0-D6:E4FC
 seed 96:E52A m16 x16 t1 entry   # goes on behind COP $3A at D6:E51F
 unit D6:E51F-D6:E52B
-ptrfield D6:EA37 ptr16 bankat=-1   # COP $1C at D6:EA34
-ptrfield D7:851D ptr24   # COP $B0 at D7:851A
-seed 97:8520 m16 x16 t1 entry   # goes on behind COP $B0 at D7:851A
-unit D7:851A-D7:8521
-ptrfield D7:8549 ptr16 bankat=-1   # COP $5A at D7:8546
-ptrfield D7:85C7 ptr16 bankat=-1   # COP $5A at D7:85C4
+ptrfield D6:EA37 ptr16 bank=88   # COP $1C at D6:EA34
+ptrfield D7:8549 ptr16 bank=91   # COP $5A at D7:8546
+ptrfield D7:85C7 ptr16 bank=B3   # COP $5A at D7:85C4
 codetable D7:9550 +12 m16 x16 bank=97   # COP $22 at D7:954C
 seed 97:955C m16 x16 t1 entry   # goes on behind COP $22 at D7:954C
 unit D7:954C-D7:955D
-seed 97:97AB m16 x16 t1 entry   # goes on behind COP $CE at D7:97A0
-unit D7:97A0-D7:97AC
 codetable D7:97BE +10 m16 x16 bank=97   # COP $22 at D7:97BA
 seed 97:97C8 m16 x16 t1 entry   # goes on behind COP $22 at D7:97BA
 unit D7:97BA-D7:97C9
-seed 97:99BD m16 x16 t1 entry   # goes on behind COP $B0 at D7:99BA
-unit D7:99BA-D7:99BE
-seed 97:9DEF m16 x16 t1 entry   # goes on behind COP $DD at D7:9DE6
-unit D7:9DE6-D7:9DF0
-seed 97:A9B2 m16 x16 t1 entry   # goes on behind COP $B0 at D7:A9AF
-unit D7:A9AF-D7:A9B3
-seed 97:A9BE m16 x16 t1 entry   # goes on behind COP $B0 at D7:A9BB
-unit D7:A9BB-D7:A9BF
-ptrfield D7:B089 ptr16 bankat=-1   # COP $5A at D7:B086
+ptrfield D7:B089 ptr16 bank=91   # COP $5A at D7:B086
 seed 97:B735 m16 x16 t1 entry   # goes on behind COP $39 at D7:B726
 unit D7:B726-D7:B736
 seed 97:B755 m16 x16 t1 entry   # goes on behind COP $39 at D7:B746
@@ -1772,12 +1530,9 @@ seed 97:B87F m16 x16 t1 entry   # goes on behind COP $22 at D7:B879
 unit D7:B879-D7:B880
 seed 97:BA0A m16 x16 t1 entry   # goes on behind COP $39 at D7:B9FF
 unit D7:B9FF-D7:BA0B
-ptrfield D7:BE62 ptr16 bankat=-1   # COP $5A at D7:BE5F
-ptrfield D7:CA9C ptr24   # COP $B0 at D7:CA99
-seed 97:CA9F m16 x16 t1 entry   # goes on behind COP $B0 at D7:CA99
-unit D7:CA99-D7:CAA0
-ptrfield D7:CB77 ptr16 bankat=-1   # COP $5A at D7:CB74
-ptrfield D7:CCEE ptr16 bankat=-1   # COP $5A at D7:CCEB
+ptrfield D7:BE62 ptr16 bank=ED   # COP $5A at D7:BE5F
+ptrfield D7:CB77 ptr16 bank=91   # COP $5A at D7:CB74
+ptrfield D7:CCEE ptr16 bank=91   # COP $5A at D7:CCEB
 codetable D8:820A +4 m16 x16 bank=98   # COP $22 at D8:8206
 seed 98:820E m16 x16 t1 entry   # goes on behind COP $22 at D8:8206
 unit D8:8206-D8:820F
@@ -1794,16 +1549,12 @@ seed 98:873F m16 x16 t1 entry   # goes on behind COP $39 at D8:8730
 unit D8:8730-D8:8740
 seed 98:874E m16 x16 t1 entry   # goes on behind COP $3A at D8:873F
 unit D8:873F-D8:874F
-seed 98:881D m16 x16 t1 entry   # goes on behind COP $B0 at D8:881A
-unit D8:881A-D8:881E
 codetable D8:8C57 +4 m16 x16 bank=98   # COP $22 at D8:8C53
 seed 98:8C5B m16 x16 t1 entry   # goes on behind COP $22 at D8:8C53
 unit D8:8C53-D8:8C5C
 codetable D8:8FAB +4 m16 x16 bank=98   # COP $22 at D8:8FA7
 seed 98:8FAF m16 x16 t1 entry   # goes on behind COP $22 at D8:8FA7
 unit D8:8FA7-D8:8FB0
-seed 98:9EBC m16 x16 t1 entry   # goes on behind COP $B0 at D8:9EB9
-unit D8:9EB9-D8:9EBD
 codetable D8:A497 +4 m16 x16 bank=98   # COP $22 at D8:A493
 seed 98:A49B m16 x16 t1 entry   # goes on behind COP $22 at D8:A493
 unit D8:A493-D8:A49C
@@ -1835,91 +1586,13 @@ unit D8:A99E-D8:A9A5
 codetable D8:AAC7 +6 m16 x16 bank=98   # COP $22 at D8:AAC3
 seed 98:AACD m16 x16 t1 entry   # goes on behind COP $22 at D8:AAC3
 unit D8:AAC3-D8:AACE
-seed 98:B5E9 m16 x16 t1 entry   # goes on behind COP $B0 at D8:B5E6
-unit D8:B5E6-D8:B5EA
-seed 98:B6C0 m16 x16 t1 entry   # goes on behind COP $B0 at D8:B6BD
-unit D8:B6BD-D8:B6C1
-seed 98:B78A m16 x16 t1 entry   # goes on behind COP $B0 at D8:B787
-unit D8:B787-D8:B78B
-seed 98:B8C5 m16 x16 t1 entry   # goes on behind COP $B0 at D8:B8C2
-unit D8:B8C2-D8:B8C6
-seed 98:BED1 m16 x16 t1 entry   # goes on behind COP $B0 at D8:BECE
-unit D8:BECE-D8:BED2
-seed 98:BF21 m16 x16 t1 entry   # goes on behind COP $B0 at D8:BF1E
-unit D8:BF1E-D8:BF22
-seed 98:C0B4 m16 x16 t1 entry   # goes on behind COP $B0 at D8:C0B1
-unit D8:C0B1-D8:C0B5
-seed 98:C104 m16 x16 t1 entry   # goes on behind COP $B0 at D8:C101
-unit D8:C101-D8:C105
-seed 98:C24B m16 x16 t1 entry   # goes on behind COP $B0 at D8:C248
-unit D8:C248-D8:C24C
 seed 98:CA5F m16 x16 t1 entry   # goes on behind COP $01 at D8:CA5D
 unit D8:CA5D-D8:CA60
 seed 98:CA6A m16 x16 t1 entry   # goes on behind COP $01 at D8:CA68
 unit D8:CA68-D8:CA6B
-seed 98:CB17 m16 x16 t1 entry   # goes on behind COP $B0 at D8:CB14
-unit D8:CB14-D8:CB18
-seed 98:CD55 m16 x16 t1 entry   # goes on behind COP $B0 at D8:CD52
-unit D8:CD52-D8:CD56
-seed 98:CFDA m16 x16 t1 entry   # goes on behind COP $CE at D8:CFCF
-unit D8:CFCF-D8:CFDB
-seed 98:D258 m16 x16 t1 entry   # goes on behind COP $B0 at D8:D255
-unit D8:D255-D8:D259
-seed 98:D3AC m16 x16 t1 entry   # goes on behind COP $B0 at D8:D3A9
-unit D8:D3A9-D8:D3AD
-seed 98:D3B7 m16 x16 t1 entry   # goes on behind COP $B0 at D8:D3B4
-unit D8:D3B4-D8:D3B8
-seed 98:D3C2 m16 x16 t1 entry   # goes on behind COP $B0 at D8:D3BF
-unit D8:D3BF-D8:D3C3
-seed 98:DD1E m16 x16 t1 entry   # goes on behind COP $B0 at D8:DD1B
-unit D8:DD1B-D8:DD1F
-seed 98:DD42 m16 x16 t1 entry   # goes on behind COP $B0 at D8:DD3F
-unit D8:DD3F-D8:DD43
-seed 98:DD66 m16 x16 t1 entry   # goes on behind COP $B0 at D8:DD63
-unit D8:DD63-D8:DD67
-seed 98:DE55 m16 x16 t1 entry   # goes on behind COP $B0 at D8:DE52
-unit D8:DE52-D8:DE56
-seed 98:DE97 m16 x16 t1 entry   # goes on behind COP $B0 at D8:DE94
-unit D8:DE94-D8:DE98
-seed 98:DED9 m16 x16 t1 entry   # goes on behind COP $B0 at D8:DED6
-unit D8:DED6-D8:DEDA
-seed 98:DEF8 m16 x16 t1 entry   # goes on behind COP $B0 at D8:DEF5
-unit D8:DEF5-D8:DEF9
-seed 98:E12C m16 x16 t1 entry   # goes on behind COP $B0 at D8:E129
-unit D8:E129-D8:E12D
-seed 98:E232 m16 x16 t1 entry   # goes on behind COP $B0 at D8:E22F
-unit D8:E22F-D8:E233
-seed 98:E258 m16 x16 t1 entry   # goes on behind COP $B0 at D8:E255
-unit D8:E255-D8:E259
-seed 98:E27E m16 x16 t1 entry   # goes on behind COP $B0 at D8:E27B
-unit D8:E27B-D8:E27F
-seed 98:E2A4 m16 x16 t1 entry   # goes on behind COP $B0 at D8:E2A1
-unit D8:E2A1-D8:E2A5
-seed 99:8300 m16 x16 t1 entry   # goes on behind COP $B0 at D9:82FD
-unit D9:82FD-D9:8301
-seed 99:8440 m16 x16 t1 entry   # goes on behind COP $B0 at D9:843D
-unit D9:843D-D9:8441
-seed 99:8608 m16 x16 t1 entry   # goes on behind COP $B0 at D9:8605
-unit D9:8605-D9:8609
-seed 99:864F m16 x16 t1 entry   # goes on behind COP $CE at D9:8644
-unit D9:8644-D9:8650
-seed 99:8675 m16 x16 t1 entry   # goes on behind COP $B0 at D9:8672
-unit D9:8672-D9:8676
-seed 99:8FCF m16 x16 t1 entry   # goes on behind COP $B0 at D9:8FCC
-unit D9:8FCC-D9:8FD0
-ptrfield D9:95CE ptr16 bankat=-1   # COP $5A at D9:95CB
-seed 99:9808 m16 x16 t1 entry   # goes on behind COP $B0 at D9:9805
-unit D9:9805-D9:9809
-seed 99:985D m16 x16 t1 entry   # goes on behind COP $B0 at D9:985A
-unit D9:985A-D9:985E
-seed 99:98D2 m16 x16 t1 entry   # goes on behind COP $B0 at D9:98CF
-unit D9:98CF-D9:98D3
-seed 99:993D m16 x16 t1 entry   # goes on behind COP $B0 at D9:993A
-unit D9:993A-D9:993E
-seed 99:99A2 m16 x16 t1 entry   # goes on behind COP $B0 at D9:999F
-unit D9:999F-D9:99A3
-ptrfield D9:9B79 ptr16 bankat=-1   # COP $5A at D9:9B76
-ptrfield D9:9B80 ptr16 bankat=-1   # COP $5A at D9:9B7D
+ptrfield D9:95CE ptr16 bank=CE   # COP $5A at D9:95CB
+ptrfield D9:9B79 ptr16 bank=CE   # COP $5A at D9:9B76
+ptrfield D9:9B80 ptr16 bank=CE   # COP $5A at D9:9B7D
 seed 99:9E88 m16 x16 t1 entry   # goes on behind COP $01 at D9:9E86
 unit D9:9E86-D9:9E89
 seed 99:9F1B m16 x16 t1 entry   # goes on behind COP $01 at D9:9F19
@@ -1930,13 +1603,9 @@ unit D9:9F29-D9:9F50
 codetable D9:9FFE +34 m16 x16 bank=99   # COP $22 at D9:9FFA
 seed 99:A020 m16 x16 t1 entry   # goes on behind COP $22 at D9:9FFA
 unit D9:9FFA-D9:A021
-seed 99:A300 m16 x16 t1 entry   # goes on behind COP $B0 at D9:A2FD
-unit D9:A2FD-D9:A301
 codetable D9:A34C +34 m16 x16 bank=99   # COP $22 at D9:A348
 seed 99:A36E m16 x16 t1 entry   # goes on behind COP $22 at D9:A348
 unit D9:A348-D9:A36F
-seed 99:A702 m16 x16 t1 entry   # goes on behind COP $B0 at D9:A6FF
-unit D9:A6FF-D9:A703
 codetable D9:A7A1 +14 m16 x16 bank=99   # COP $22 at D9:A79D
 codetable D9:A843 +12 m16 x16 bank=99   # COP $22 at D9:A83F
 seed 99:A84F m16 x16 t1 entry   # goes on behind COP $22 at D9:A83F
@@ -1951,8 +1620,6 @@ seed 99:B546 m16 x16 t1 entry   # goes on behind COP $01 at D9:B544
 unit D9:B544-D9:B547
 seed 99:B56A m16 x16 t1 entry   # goes on behind COP $01 at D9:B568
 unit D9:B568-D9:B56B
-seed 99:BB79 m16 x16 t1 entry   # goes on behind COP $B0 at D9:BB76
-unit D9:BB76-D9:BB7A
 seed 99:BD6E m16 x16 t1 entry   # goes on behind COP $01 at D9:BD6C
 unit D9:BD6C-D9:BD6F
 seed 99:BDA0 m16 x16 t1 entry   # goes on behind COP $01 at D9:BD9E
@@ -2163,10 +1830,15 @@ ptrimm C0:910D bank=8D
 ptrimm C0:9142 bank=8D
 ptrimm C0:9A17 bank=84
 ptrimm C0:9A44 bank=84
+ptrimm C0:9CBB bank=87
 ptrimm C0:9CC0 bank=87
+ptrimm C0:9CD3 bank=87
 ptrimm C0:9CD8 bank=87
+ptrimm C0:9CF4 bank=87
 ptrimm C0:9CF9 bank=87
 ptrimm C0:9DF3 bank=8D
+ptrimm C0:A079 bank=87
+ptrimm C0:A07E bank=87
 ptrimm C0:A083 bank=87
 ptrimm C0:B3E1 bank=87
 ptrimm C0:B451 bank=87
@@ -2289,7 +1961,7 @@ ptrimm C5:EB89 bank=84
 ptrimm C7:9520 bank=84
 ptrimm C7:9646 bank=84
 ptrimm C7:B79A bank=87
-ptrimm C7:C915 bank=87
+ptrimm C7:C915 bank=84
 ptrimm C7:DFC9 bank=87
 ptrimm C8:86FC bank=88
 ptrimm C8:B55B bank=88
@@ -2705,340 +2377,345 @@ ptrimm D9:B709 bank=99
 ptrimm D9:B773 bank=99
 ptrimm D9:B791 bank=99
 ptrimm D9:BEA2 bank=99
-seed 84:87C1 m16 x16 t1   # stored by C4:BF2C
-seed 84:8854 m16 x16 t1   # stored by C0:E40E
-seed 84:8979 m16 x16 t1   # stored by C0:E2C2
-seed 84:8A64 m16 x16 t1   # stored by C0:E6AF
-seed 84:8B4F m16 x16 t1   # stored by C0:E560
-seed 84:8C3A m16 x16 t1   # stored by C0:E3BE
-seed 84:8C5F m16 x16 t1   # stored by C0:E272
-seed 84:8C84 m16 x16 t1   # stored by C0:E65F
-seed 84:8CA9 m16 x16 t1   # stored by C0:E510
-seed 84:8CDE m16 x16 t1   # stored by C0:E3F5
-seed 84:8CEF m16 x16 t1   # stored by C0:E2A9
-seed 84:8D00 m16 x16 t1   # stored by C0:E696
-seed 84:8D11 m16 x16 t1   # stored by C0:E547
-seed 84:8D22 m16 x16 t1   # stored by C0:E46C
-seed 84:8D9D m16 x16 t1   # stored by C0:E320
-seed 84:8E18 m16 x16 t1   # stored by C0:E70D
-seed 84:8E93 m16 x16 t1   # stored by C0:E5BE
-seed 84:9195 m16 x16 t1   # stored by CD:D827
-seed 84:9C95 m16 x16 t1   # stored by C0:CCDC
-seed 84:AB32 m16 x16 t1   # stored by C0:E45B
-seed 84:AB40 m16 x16 t1   # stored by C0:E30F
-seed 84:AB4E m16 x16 t1   # stored by C0:E6FC
-seed 84:AB5C m16 x16 t1   # stored by C0:E5AD
-seed 84:B2D4 m16 x16 t1   # stored by C0:E261
-seed 84:B7E3 m16 x16 t1   # stored by C0:9A44
-seed 84:BDF7 m16 x16 t1   # stored by C4:B98E
-seed 84:BDFC m16 x16 t1   # stored by C4:BA59
-seed 84:BE01 m16 x16 t1   # stored by C4:BAE6
-seed 84:BE06 m16 x16 t1   # stored by C4:BB1D
-seed 84:BE0B m16 x16 t1   # stored by C4:BB13
-seed 84:BE10 m16 x16 t1   # stored by C4:BD58
-seed 84:BE33 m16 x16 t1   # stored by C4:BD18
-seed 84:BEA2 m16 x16 t1   # stored by C0:9A17
-seed 84:BFDF m16 x16 t1   # stored by C4:BF0D
-seed 84:C020 m16 x16 t1   # stored by C4:BEA6
-seed 84:C0B2 m16 x16 t1   # stored by C4:BED4
-seed 84:C2B8 m16 x16 t1   # stored by C7:9646
-seed 84:C38F m16 x16 t1   # stored by CD:D97F
-seed 84:C3B7 m16 x16 t1   # stored by D2:E40D
-seed 84:C3BF m16 x16 t1   # stored by C4:B4C1
-seed 84:C3C9 m16 x16 t1   # stored by C4:B4F0
-seed 84:C3CD m16 x16 t1   # stored by C4:B4D3
-seed 84:C3F6 m16 x16 t1   # stored by C4:9F24
-seed 84:C3FF m16 x16 t1   # stored by C4:9F44
-seed 84:C408 m16 x16 t1   # stored by C4:B5E7
-seed 84:C411 m16 x16 t1   # stored by C4:B605
-seed 84:C41A m16 x16 t1   # stored by C4:B502
-seed 84:C423 m16 x16 t1   # stored by C4:B528
-seed 84:C43D m16 x16 t1   # stored by C4:B49F
-seed 84:C446 m16 x16 t1   # stored by C4:B48F
-seed 84:C44F m16 x16 t1   # stored by C4:B4AF
-seed 84:C47F m16 x16 t1   # stored by C4:B537
-seed 84:C48B m16 x16 t1   # stored by C4:DC83
-seed 84:C4E1 m16 x16 t1   # stored by C4:AFD6
-seed 84:C52F m16 x16 t1   # stored by C4:B41B
-seed 84:C57D m16 x16 t1   # stored by C4:B3D3
-seed 84:C5CB m16 x16 t1   # stored by C0:B86F
-seed 84:C5D3 m16 x16 t1   # stored by C4:C80E
-seed 84:C5E5 m16 x16 t1   # stored by C4:C820
-seed 84:C5E9 m16 x16 t1   # stored by C4:C829
-seed 84:C5FB m16 x16 t1   # stored by C4:80A4
-seed 84:C649 m16 x16 t1   # stored by C4:9C22
-seed 84:DE80 m16 x16 t1   # stored by C4:DD9E
-seed 84:DED4 m16 x16 t1   # stored by C4:FB63
-seed 84:F6E6 m16 x16 t1   # stored by C4:FEFE
-seed 85:8008 m16 x16 t1   # stored by C0:F4D1
-seed 85:C5FD m16 x16 t1   # stored by C5:C482
-seed 85:C6AE m16 x16 t1   # stored by C5:BBF7
-seed 85:C6EB m16 x16 t1   # stored by C5:B847
-seed 85:C6FA m16 x16 t1   # stored by C5:CCB4
-seed 85:D28D m16 x16 t1   # stored by C5:A3D6
-seed 85:E0D5 m16 x16 t1   # stored by C0:CA4B
-seed 85:E191 m16 x16 t1   # stored by C0:CA66
-seed 85:E313 m16 x16 t1   # stored by C0:C9FA
-seed 85:E3EB m16 x16 t1   # stored by C5:E44A
-seed 85:E467 m16 x16 t1   # stored by C5:E3DA
-seed 85:E5D7 m16 x16 t1   # stored by C0:CAC8
-seed 87:A17C m16 x16 t1   # stored by C0:B3E1
-seed 87:A1BB m16 x16 t1   # stored by C0:B451
-seed 87:A228 m16 x16 t1   # stored by C0:9CF9
-seed 87:A43A m16 x16 t1   # stored by C0:9CC0
-seed 87:A636 m16 x16 t1   # stored by C0:9CD8
-seed 87:A94C m16 x16 t1   # stored by C0:A083
-seed 87:B66C m16 x16 t1   # stored by C7:C915
-seed 87:B7A1 m16 x16 t1   # stored by C7:B79A
-seed 87:C91D m16 x16 t1   # stored by C0:B755
-seed 87:C9A2 m16 x16 t1   # stored by C0:B6AE
-seed 87:CA22 m16 x16 t1   # stored by C0:CA87
-seed 87:DFD0 m16 x16 t1   # stored by C7:DFC9
-seed 88:86EB m16 x16 t1   # stored by C8:86FC
-seed 88:B5C4 m16 x16 t1   # stored by C8:B55B
-seed 89:B821 m16 x16 t1   # stored by C9:B835
-seed 8D:94C5 m16 x16 t1   # stored by C0:910D
-seed 8D:950A m16 x16 t1   # stored by C0:90DA
-seed 8D:AFA1 m16 x16 t1   # stored by C0:9DF3
-seed 8E:8272 m16 x16 t1   # stored by CE:8019
-seed 8E:83AC m16 x16 t1   # stored by CE:835F
-seed 8E:83AF m16 x16 t1   # stored by CE:8358
-seed 8E:8450 m16 x16 t1   # stored by CE:83CD
-seed 8E:84E0 m16 x16 t1   # stored by CE:8469
-seed 8E:850E m16 x16 t1   # stored by CE:8496
-seed 8E:86EA m16 x16 t1   # stored by CE:8633
-seed 8E:8A8B m16 x16 t1   # stored by CE:8A3D
-seed 8E:8E93 m16 x16 t1   # stored by CE:8CC6
-seed 8E:8F62 m16 x16 t1   # stored by CE:8F4D
-seed 8E:90E7 m16 x16 t1   # stored by CE:9047
-seed 8E:9104 m16 x16 t1   # stored by CE:90E7
-seed 8E:9A5F m16 x16 t1   # stored by CE:98EA
-seed 8E:9BA9 m16 x16 t1   # stored by CE:9B89
-seed 8E:9EE4 m16 x16 t1   # stored by CE:9E6D
-seed 8E:A573 m16 x16 t1   # stored by CE:A36B
-seed 8E:ABA1 m16 x16 t1   # stored by CE:A930
-seed 8E:AC71 m16 x16 t1   # stored by CE:B0BA
-seed 8E:B0BA m16 x16 t1   # stored by CE:AC5A
-seed 8E:B502 m16 x16 t1   # stored by CE:B3E9
-seed 8E:B78C m16 x16 t1   # stored by CE:B778
-seed 8E:B9A4 m16 x16 t1   # stored by CE:B922
-seed 8E:B9A7 m16 x16 t1   # stored by CE:B76A
-seed 8E:BC35 m16 x16 t1   # stored by CE:BBD9
-seed 8E:BC38 m16 x16 t1   # stored by CE:BA53
-seed 8E:BC7D m16 x16 t1   # stored by CE:BA5A
-seed 8E:BD42 m16 x16 t1   # stored by CE:BCCD
-seed 8E:BE3C m16 x16 t1   # stored by CE:BE35
-seed 8E:BE81 m16 x16 t1   # stored by CE:BE75
-seed 8E:BEE5 m16 x16 t1   # stored by CE:BEC4
-seed 8E:BEF6 m16 x16 t1   # stored by CE:BEBD
-seed 8E:C067 m16 x16 t1   # stored by CE:C060
-seed 8E:C0AC m16 x16 t1   # stored by CE:C0A0
-seed 8E:C109 m16 x16 t1   # stored by CE:C0E8
-seed 8E:C1C5 m16 x16 t1   # stored by CE:C13E
-seed 8E:C250 m16 x16 t1   # stored by CE:C130
-seed 8E:C351 m16 x16 t1   # stored by CE:C2E0
-seed 8E:C3AB m16 x16 t1   # stored by CE:C2D2
-seed 8E:C4CD m16 x16 t1   # stored by CE:C430
-seed 8E:C62A m16 x16 t1   # stored by CE:C58D
-seed 8E:C7EC m16 x16 t1   # stored by CE:C8A4
-seed 8E:C8F2 m16 x16 t1   # stored by CE:C803
-seed 8E:C91E m16 x16 t1   # stored by CE:C904
-seed 8E:CDC4 m16 x16 t1   # stored by CE:CDB2
-seed 8E:CDDD m16 x16 t1   # stored by CE:CDCB
-seed 8E:CDF6 m16 x16 t1   # stored by CE:CDE4
-seed 8E:CF07 m16 x16 t1   # stored by CE:CD47
-seed 8E:CFCB m16 x16 t1   # stored by CE:CF7D
-seed 8E:D69C m16 x16 t1   # stored by CE:D648
-seed 8E:D7D2 m16 x16 t1   # stored by CE:D752
-seed 8E:D89B m16 x16 t1   # stored by CE:D844
-seed 8E:D966 m16 x16 t1   # stored by CE:D948
-seed 8E:D9E1 m16 x16 t1   # stored by CE:D836
-seed 8E:DAA3 m16 x16 t1   # stored by CE:DA7C
-seed 8E:DC55 m16 x16 t1   # stored by CE:DA83
-seed 8E:DE77 m16 x16 t1   # stored by CE:DE9C
-seed 8E:DE98 m16 x16 t1   # stored by CE:DE7B
-seed 8E:DED1 m16 x16 t1   # stored by CE:DEF6
-seed 8E:DEF2 m16 x16 t1   # stored by CE:DED5
-seed 8E:DF13 m16 x16 t1   # stored by CE:DE64
-seed 8E:DFB6 m16 x16 t1   # stored by CE:DF3D
-seed 8E:E15E m16 x16 t1   # stored by CE:E08F
-seed 8E:E799 m16 x16 t1   # stored by CE:E6BA
-seed 8E:E7E6 m16 x16 t1   # stored by CE:E6D1
-seed 8E:EA0A m16 x16 t1   # stored by CE:E8A9
-seed 8E:EBBA m16 x16 t1   # stored by CE:EBC0
-seed 8E:EC17 m16 x16 t1   # stored by CE:EBE6
-seed 8E:EDBF m16 x16 t1   # stored by CE:ED98
-seed 8E:EE2C m16 x16 t1   # stored by CE:ED20
-seed 8E:EF44 m16 x16 t1   # stored by CE:EF23
-seed 8E:EFCF m16 x16 t1   # stored by CE:EFB7
-seed 8E:F114 m16 x16 t1   # stored by CE:F0D1
-seed 8E:F137 m16 x16 t1   # stored by CE:F0E8
-seed 8E:F1F8 m16 x16 t1   # stored by CE:F1CC
-seed 8E:F2B9 m16 x16 t1   # stored by CE:F28D
-seed 8E:F37A m16 x16 t1   # stored by CE:F34E
-seed 8E:F7F5 m16 x16 t1   # stored by CE:F596
-seed 8E:F97F m16 x16 t1   # stored by CE:F975
-seed 8E:FA11 m16 x16 t1   # stored by CE:F9C5
-seed 8E:FBF2 m16 x16 t1   # stored by CE:FBAA
-seed 8F:84A7 m16 x16 t1   # stored by CF:83DF
-seed 8F:8822 m16 x16 t1   # stored by CF:8779
-seed 8F:8B21 m16 x16 t1   # stored by CF:8618
-seed 8F:9132 m16 x16 t1   # stored by CF:8EE8
-seed 8F:9250 m16 x16 t1   # stored by CF:9204
-seed 8F:9257 m16 x16 t1   # stored by CF:8EC6
-seed 8F:935E m16 x16 t1   # stored by CF:931D
-seed 8F:9686 m16 x16 t1   # stored by CF:92EE
-seed 8F:9B87 m16 x16 t1   # stored by CF:9849
-seed 8F:A22C m16 x16 t1   # stored by CF:9ED2
-seed 8F:A638 m16 x16 t1   # stored by CF:A5FE
-seed 8F:AA76 m16 x16 t1   # stored by CF:AA12
-seed 8F:ABE3 m16 x16 t1   # stored by CF:AB41
-seed 8F:ABF4 m16 x16 t1   # stored by CF:AB2A
-seed 8F:AC48 m16 x16 t1   # stored by CF:AAF4
-seed 8F:AC58 m16 x16 t1   # stored by CF:A960
-seed 8F:B156 m16 x16 t1   # stored by CF:B139
-seed 8F:B2E6 m16 x16 t1   # stored by CF:B2AF
-seed 8F:B357 m16 x16 t1   # stored by CF:B320
-seed 8F:B3CA m16 x16 t1   # stored by CF:B391
-seed 8F:B42D m16 x16 t1   # stored by CF:B404
-seed 8F:B461 m16 x16 t1   # stored by CF:B18D
-seed 8F:B590 m16 x16 t1   # stored by CF:B4C3
-seed 8F:B6CE m16 x16 t1   # stored by CF:B495
-seed 8F:C60D m16 x16 t1   # stored by CF:B815
-seed 8F:E04E m16 x16 t1   # stored by CF:E411
-seed 8F:E31C m16 x16 t1   # stored by CF:E08B
-seed 8F:E5C0 m16 x16 t1   # stored by CF:E53A
-seed 8F:E9BD m16 x16 t1   # stored by CF:DB85
-seed 90:A5D5 m16 x16 t1   # stored by D0:A529
-seed 90:BF3E m16 x16 t1   # stored by D0:BD80
-seed 90:C279 m16 x16 t1   # stored by D0:C1A3
-seed 90:C840 m16 x16 t1   # stored by D0:C35E
-seed 90:D25F m16 x16 t1   # stored by D0:D1BC
-seed 90:D3A5 m16 x16 t1   # stored by D0:D37E
-seed 90:E616 m16 x16 t1   # stored by D0:E600
-seed 90:FA74 m16 x16 t1   # stored by D0:FA09
-seed 90:FB39 m16 x16 t1   # stored by D0:FB2C
-seed 91:8773 m16 x16 t1   # stored by D1:875E
-seed 91:87AD m16 x16 t1   # stored by D1:8798
-seed 91:87E7 m16 x16 t1   # stored by D1:87D2
-seed 92:E874 m16 x16 t1   # stored by D2:E53F
-seed 92:EA57 m16 x16 t1   # stored by D2:E878
-seed 93:80BD m16 x16 t1   # stored by D3:804F
-seed 93:B2F6 m16 x16 t1   # stored by D3:B2FC
-seed 94:C847 m16 x16 t1   # stored by D4:C820
-seed 95:8206 m16 x16 t1   # stored by D5:81C3
-seed 95:8213 m16 x16 t1   # stored by D5:818D
-seed 97:97B5 m16 x16 t1   # stored by D7:9799
-seed 98:B601 m16 x16 t1   # stored by D8:B610
-seed 98:BF1E m16 x16 t1   # stored by D8:BEDA
-seed 98:BF53 m16 x16 t1   # stored by D8:BEF3
-seed 98:BF71 m16 x16 t1   # stored by D8:BF64
-seed 98:C101 m16 x16 t1   # stored by D8:C0BD
-seed 98:C136 m16 x16 t1   # stored by D8:C0D6
-seed 98:C154 m16 x16 t1   # stored by D8:C147
-seed 98:C253 m16 x16 t1   # stored by D8:C259
-seed 98:C5F0 m16 x16 t1   # stored by D8:C835
-seed 98:C666 m16 x16 t1   # stored by D8:C5F4
-seed 98:C752 m16 x16 t1   # stored by D8:C826
-seed 98:C8A0 m16 x16 t1   # stored by D8:C991
-seed 98:C912 m16 x16 t1   # stored by D8:C880
-seed 98:CA6A m16 x16 t1   # stored by D8:CA02
-seed 98:CA6C m16 x16 t1   # stored by D8:C96E
-seed 98:CABB m16 x16 t1   # stored by D8:C97C
-seed 98:CABD m16 x16 t1   # stored by D8:C960
-seed 98:CDFC m16 x16 t1   # stored by D8:CDF0
-seed 98:CE41 m16 x16 t1   # stored by D8:CE2C
-seed 98:CE88 m16 x16 t1   # stored by D8:CE73
-seed 98:CF4F m16 x16 t1   # stored by D8:CF4F
-seed 98:CFE5 m16 x16 t1   # stored by D8:D046
-seed 98:D03B m16 x16 t1   # stored by D8:CFF7
-seed 98:D069 m16 x16 t1   # stored by D8:D03B
-seed 98:D2A5 m16 x16 t1   # stored by D8:D24E
-seed 98:D303 m16 x16 t1   # stored by D8:D330
-seed 98:D324 m16 x16 t1   # stored by D8:D30F
-seed 98:D345 m16 x16 t1   # stored by D8:D308
-seed 98:D366 m16 x16 t1   # stored by D8:D316
-seed 98:D3C5 m16 x16 t1   # stored by D8:D230
-seed 98:D4FE m16 x16 t1   # stored by D8:D504
-seed 98:D525 m16 x16 t1   # stored by D8:D54E
-seed 98:D54A m16 x16 t1   # stored by D8:D529
-seed 98:D589 m16 x16 t1   # stored by D8:D4C9
-seed 98:D5F1 m16 x16 t1   # stored by D8:D5F5
-seed 98:D772 m16 x16 t1   # stored by D8:D621
-seed 98:DDC0 m16 x16 t1   # stored by D8:DD7F
-seed 98:DE91 m16 x16 t1   # stored by D8:DE5C
-seed 98:E06F m16 x16 t1   # stored by D8:E0DE
-seed 98:E1BF m16 x16 t1   # stored by D8:E153
-seed 98:E1E8 m16 x16 t1   # stored by D8:E11B
-seed 99:8156 m16 x16 t1   # stored by D9:82CE
-seed 99:8300 m16 x16 t1   # stored by D9:8306
-seed 99:863D m16 x16 t1   # stored by D9:863D
-seed 99:86B5 m16 x16 t1   # stored by D9:86B5
-seed 99:87EC m16 x16 t1   # stored by D9:87F7
-seed 99:8DE7 m16 x16 t1   # stored by D9:87EC
-seed 99:8E83 m16 x16 t1   # stored by D9:8E09
-seed 99:9015 m16 x16 t1   # stored by D9:8FD6
-seed 99:9017 m16 x16 t1   # stored by D9:8FCF
-seed 99:9471 m16 x16 t1   # stored by D9:91CC
-seed 99:95FA m16 x16 t1   # stored by D9:95F3
-seed 99:964D m16 x16 t1   # stored by D9:9646
-seed 99:96A0 m16 x16 t1   # stored by D9:9699
-seed 99:96F3 m16 x16 t1   # stored by D9:96EC
-seed 99:99D7 m16 x16 t1   # stored by D9:97E7
-seed 99:9DF1 m16 x16 t1   # stored by D9:9D38
-seed 99:9E1F m16 x16 t1   # stored by D9:9E0E
-seed 99:9F8C m16 x16 t1   # stored by D9:9F7E
-seed 99:A0FA m16 x16 t1   # stored by D9:A0D7
-seed 99:A172 m16 x16 t1   # stored by D9:A03C
-seed 99:A197 m16 x16 t1   # stored by D9:A0AC
-seed 99:A236 m16 x16 t1   # stored by D9:A0B9
-seed 99:A448 m16 x16 t1   # stored by D9:9F53
-seed 99:A450 m16 x16 t1   # stored by D9:9F60
-seed 99:A458 m16 x16 t1   # stored by D9:9F6D
-seed 99:A460 m16 x16 t1   # stored by D9:A52D
-seed 99:A47B m16 x16 t1   # stored by D9:A560
-seed 99:A595 m16 x16 t1   # stored by D9:A391
-seed 99:A599 m16 x16 t1   # stored by D9:A387
-seed 99:A5A0 m16 x16 t1   # stored by D9:A3A8
-seed 99:A5A4 m16 x16 t1   # stored by D9:A39E
-seed 99:A5B3 m16 x16 t1   # stored by D9:A3BF
-seed 99:A5C2 m16 x16 t1   # stored by D9:A401
-seed 99:AC45 m16 x16 t1   # stored by D9:B388
-seed 99:B153 m16 x16 t1   # stored by D9:B078
-seed 99:B214 m16 x16 t1   # stored by D9:AD41
-seed 99:B225 m16 x16 t1   # stored by D9:ADDD
-seed 99:B287 m16 x16 t1   # stored by D9:AC98
-seed 99:B2B7 m16 x16 t1   # stored by D9:B175
-seed 99:B2C4 m16 x16 t1   # stored by D9:B194
-seed 99:B2D1 m16 x16 t1   # stored by D9:B1B3
-seed 99:B2DE m16 x16 t1   # stored by D9:B1CC
-seed 99:B2EB m16 x16 t1   # stored by D9:AED0
-seed 99:B3BD m16 x16 t1   # stored by D9:ADE6
-seed 99:B3C8 m16 x16 t1   # stored by D9:AD26
-seed 99:B3D0 m16 x16 t1   # stored by D9:ADB9
-seed 99:B3D8 m16 x16 t1   # stored by D9:AE97
-seed 99:B402 m16 x16 t1   # stored by D9:AC8F
-seed 99:B659 m16 x16 t1   # stored by D9:B19E
-seed 99:B666 m16 x16 t1   # stored by D9:B17F
-seed 99:B673 m16 x16 t1   # stored by D9:AEC4
-seed 99:B72C m16 x16 t1   # stored by D9:BEA2
-seed 99:B763 m16 x16 t1   # stored by D9:B43D
-seed 99:B76A m16 x16 t1   # stored by D9:B469
-seed 99:B788 m16 x16 t1   # stored by D9:B41D
-seed 99:B7A1 m16 x16 t1   # stored by D9:B4F4
-seed 99:B7AC m16 x16 t1   # stored by D9:B709
-seed 99:B7CF m16 x16 t1   # stored by D9:B3DD
-seed 99:B7E9 m16 x16 t1   # stored by D9:B3E8
-seed 99:B803 m16 x16 t1   # stored by D9:B3F3
-seed 99:B8B3 m16 x16 t1   # stored by D9:B28C
-seed 99:B8BF m16 x16 t1   # stored by D9:B2BC
-seed 99:B8D4 m16 x16 t1   # stored by D9:B2C9
-seed 99:B8FB m16 x16 t1   # stored by D9:B297
-seed 99:B907 m16 x16 t1   # stored by D9:B2D6
-seed 99:B91C m16 x16 t1   # stored by D9:B2E3
-seed 99:BBD6 m16 x16 t1   # stored by D9:B2F0
-seed 99:BC24 m16 x16 t1   # stored by D9:B2FB
-seed 99:BCD1 m16 x16 t1   # stored by D9:B65E
-seed 99:BCD9 m16 x16 t1   # stored by D9:B66B
-seed 99:BCE1 m16 x16 t1   # stored by D9:B683
-seed 99:BCF3 m16 x16 t1   # stored by D9:B678
+seed 84:87C1 m16 x16 t1 entry   # stored by C4:BF2C
+seed 84:8854 m16 x16 t1 entry   # stored by C0:E40E
+seed 84:8979 m16 x16 t1 entry   # stored by C0:E2C2
+seed 84:8A64 m16 x16 t1 entry   # stored by C0:E6AF
+seed 84:8B4F m16 x16 t1 entry   # stored by C0:E560
+seed 84:8C3A m16 x16 t1 entry   # stored by C0:E3BE
+seed 84:8C5F m16 x16 t1 entry   # stored by C0:E272
+seed 84:8C84 m16 x16 t1 entry   # stored by C0:E65F
+seed 84:8CA9 m16 x16 t1 entry   # stored by C0:E510
+seed 84:8CDE m16 x16 t1 entry   # stored by C0:E3F5
+seed 84:8CEF m16 x16 t1 entry   # stored by C0:E2A9
+seed 84:8D00 m16 x16 t1 entry   # stored by C0:E696
+seed 84:8D11 m16 x16 t1 entry   # stored by C0:E547
+seed 84:8D22 m16 x16 t1 entry   # stored by C0:E46C
+seed 84:8D9D m16 x16 t1 entry   # stored by C0:E320
+seed 84:8E18 m16 x16 t1 entry   # stored by C0:E70D
+seed 84:8E93 m16 x16 t1 entry   # stored by C0:E5BE
+seed 84:9195 m16 x16 t1 entry   # stored by CD:D827
+seed 84:9C95 m16 x16 t1 entry   # stored by C0:CCDC
+seed 84:AB32 m16 x16 t1 entry   # stored by C0:E45B
+seed 84:AB40 m16 x16 t1 entry   # stored by C0:E30F
+seed 84:AB4E m16 x16 t1 entry   # stored by C0:E6FC
+seed 84:AB5C m16 x16 t1 entry   # stored by C0:E5AD
+seed 84:B2D4 m16 x16 t1 entry   # stored by C0:E261
+seed 84:B66C m16 x16 t1 entry   # stored by C7:C915
+seed 84:B7E3 m16 x16 t1 entry   # stored by C0:9A44
+seed 84:BDF7 m16 x16 t1 entry   # stored by C4:B98E
+seed 84:BDFC m16 x16 t1 entry   # stored by C4:BA59
+seed 84:BE01 m16 x16 t1 entry   # stored by C4:BAE6
+seed 84:BE06 m16 x16 t1 entry   # stored by C4:BB1D
+seed 84:BE0B m16 x16 t1 entry   # stored by C4:BB13
+seed 84:BE10 m16 x16 t1 entry   # stored by C4:BD58
+seed 84:BE33 m16 x16 t1 entry   # stored by C4:BD18
+seed 84:BEA2 m16 x16 t1 entry   # stored by C0:9A17
+seed 84:BFDF m16 x16 t1 entry   # stored by C4:BF0D
+seed 84:C020 m16 x16 t1 entry   # stored by C4:BEA6
+seed 84:C0B2 m16 x16 t1 entry   # stored by C4:BED4
+seed 84:C2B8 m16 x16 t1 entry   # stored by C7:9646
+seed 84:C38F m16 x16 t1 entry   # stored by CD:D97F
+seed 84:C3B7 m16 x16 t1 entry   # stored by D2:E40D
+seed 84:C3BF m16 x16 t1 entry   # stored by C4:B4C1
+seed 84:C3C9 m16 x16 t1 entry   # stored by C4:B4F0
+seed 84:C3CD m16 x16 t1 entry   # stored by C4:B4D3
+seed 84:C3F6 m16 x16 t1 entry   # stored by C4:9F24
+seed 84:C3FF m16 x16 t1 entry   # stored by C4:9F44
+seed 84:C408 m16 x16 t1 entry   # stored by C4:B5E7
+seed 84:C411 m16 x16 t1 entry   # stored by C4:B605
+seed 84:C41A m16 x16 t1 entry   # stored by C4:B502
+seed 84:C423 m16 x16 t1 entry   # stored by C4:B528
+seed 84:C43D m16 x16 t1 entry   # stored by C4:B49F
+seed 84:C446 m16 x16 t1 entry   # stored by C4:B48F
+seed 84:C44F m16 x16 t1 entry   # stored by C4:B4AF
+seed 84:C47F m16 x16 t1 entry   # stored by C4:B537
+seed 84:C48B m16 x16 t1 entry   # stored by C4:DC83
+seed 84:C4E1 m16 x16 t1 entry   # stored by C4:AFD6
+seed 84:C52F m16 x16 t1 entry   # stored by C4:B41B
+seed 84:C57D m16 x16 t1 entry   # stored by C4:B3D3
+seed 84:C5CB m16 x16 t1 entry   # stored by C0:B86F
+seed 84:C5D3 m16 x16 t1 entry   # stored by C4:C80E
+seed 84:C5E5 m16 x16 t1 entry   # stored by C4:C820
+seed 84:C5E9 m16 x16 t1 entry   # stored by C4:C829
+seed 84:C5FB m16 x16 t1 entry   # stored by C4:80A4
+seed 84:C649 m16 x16 t1 entry   # stored by C4:9C22
+seed 84:DE80 m16 x16 t1 entry   # stored by C4:DD9E
+seed 84:DED4 m16 x16 t1 entry   # stored by C4:FB63
+seed 84:F6E6 m16 x16 t1 entry   # stored by C4:FEFE
+seed 85:8008 m16 x16 t1 entry   # stored by C0:F4D1
+seed 85:C5FD m16 x16 t1 entry   # stored by C5:C482
+seed 85:C6AE m16 x16 t1 entry   # stored by C5:BBF7
+seed 85:C6EB m16 x16 t1 entry   # stored by C5:B847
+seed 85:C6FA m16 x16 t1 entry   # stored by C5:CCB4
+seed 85:D28D m16 x16 t1 entry   # stored by C5:A3D6
+seed 85:E0D5 m16 x16 t1 entry   # stored by C0:CA4B
+seed 85:E191 m16 x16 t1 entry   # stored by C0:CA66
+seed 85:E313 m16 x16 t1 entry   # stored by C0:C9FA
+seed 85:E3EB m16 x16 t1 entry   # stored by C5:E44A
+seed 85:E467 m16 x16 t1 entry   # stored by C5:E3DA
+seed 85:E5D7 m16 x16 t1 entry   # stored by C0:CAC8
+seed 87:A17C m16 x16 t1 entry   # stored by C0:B3E1
+seed 87:A1BB m16 x16 t1 entry   # stored by C0:B451
+seed 87:A206 m16 x16 t1 entry   # stored by C0:9CF4
+seed 87:A228 m16 x16 t1 entry   # stored by C0:9CF9
+seed 87:A418 m16 x16 t1 entry   # stored by C0:9CBB
+seed 87:A43A m16 x16 t1 entry   # stored by C0:9CC0
+seed 87:A614 m16 x16 t1 entry   # stored by C0:9CD3
+seed 87:A636 m16 x16 t1 entry   # stored by C0:9CD8
+seed 87:A916 m16 x16 t1 entry   # stored by C0:A079
+seed 87:A922 m16 x16 t1 entry   # stored by C0:A07E
+seed 87:A94C m16 x16 t1 entry   # stored by C0:A083
+seed 87:B7A1 m16 x16 t1 entry   # stored by C7:B79A
+seed 87:C91D m16 x16 t1 entry   # stored by C0:B755
+seed 87:C9A2 m16 x16 t1 entry   # stored by C0:B6AE
+seed 87:CA22 m16 x16 t1 entry   # stored by C0:CA87
+seed 87:DFD0 m16 x16 t1 entry   # stored by C7:DFC9
+seed 88:86EB m16 x16 t1 entry   # stored by C8:86FC
+seed 88:B5C4 m16 x16 t1 entry   # stored by C8:B55B
+seed 89:B821 m16 x16 t1 entry   # stored by C9:B835
+seed 8D:94C5 m16 x16 t1 entry   # stored by C0:910D
+seed 8D:950A m16 x16 t1 entry   # stored by C0:90DA
+seed 8D:AFA1 m16 x16 t1 entry   # stored by C0:9DF3
+seed 8E:8272 m16 x16 t1 entry   # stored by CE:8019
+seed 8E:83AC m16 x16 t1 entry   # stored by CE:835F
+seed 8E:83AF m16 x16 t1 entry   # stored by CE:8358
+seed 8E:8450 m16 x16 t1 entry   # stored by CE:83CD
+seed 8E:84E0 m16 x16 t1 entry   # stored by CE:8469
+seed 8E:850E m16 x16 t1 entry   # stored by CE:8496
+seed 8E:86EA m16 x16 t1 entry   # stored by CE:8633
+seed 8E:8A8B m16 x16 t1 entry   # stored by CE:8A3D
+seed 8E:8E93 m16 x16 t1 entry   # stored by CE:8CC6
+seed 8E:8F62 m16 x16 t1 entry   # stored by CE:8F4D
+seed 8E:90E7 m16 x16 t1 entry   # stored by CE:9047
+seed 8E:9104 m16 x16 t1 entry   # stored by CE:90E7
+seed 8E:9A5F m16 x16 t1 entry   # stored by CE:98EA
+seed 8E:9BA9 m16 x16 t1 entry   # stored by CE:9B89
+seed 8E:9EE4 m16 x16 t1 entry   # stored by CE:9E6D
+seed 8E:A573 m16 x16 t1 entry   # stored by CE:A36B
+seed 8E:ABA1 m16 x16 t1 entry   # stored by CE:A930
+seed 8E:AC71 m16 x16 t1 entry   # stored by CE:B0BA
+seed 8E:B0BA m16 x16 t1 entry   # stored by CE:AC5A
+seed 8E:B502 m16 x16 t1 entry   # stored by CE:B3E9
+seed 8E:B78C m16 x16 t1 entry   # stored by CE:B778
+seed 8E:B9A4 m16 x16 t1 entry   # stored by CE:B922
+seed 8E:B9A7 m16 x16 t1 entry   # stored by CE:B76A
+seed 8E:BC35 m16 x16 t1 entry   # stored by CE:BBD9
+seed 8E:BC38 m16 x16 t1 entry   # stored by CE:BA53
+seed 8E:BC7D m16 x16 t1 entry   # stored by CE:BA5A
+seed 8E:BD42 m16 x16 t1 entry   # stored by CE:BCCD
+seed 8E:BE3C m16 x16 t1 entry   # stored by CE:BE35
+seed 8E:BE81 m16 x16 t1 entry   # stored by CE:BE75
+seed 8E:BEE5 m16 x16 t1 entry   # stored by CE:BEC4
+seed 8E:BEF6 m16 x16 t1 entry   # stored by CE:BEBD
+seed 8E:C067 m16 x16 t1 entry   # stored by CE:C060
+seed 8E:C0AC m16 x16 t1 entry   # stored by CE:C0A0
+seed 8E:C109 m16 x16 t1 entry   # stored by CE:C0E8
+seed 8E:C1C5 m16 x16 t1 entry   # stored by CE:C13E
+seed 8E:C250 m16 x16 t1 entry   # stored by CE:C130
+seed 8E:C351 m16 x16 t1 entry   # stored by CE:C2E0
+seed 8E:C3AB m16 x16 t1 entry   # stored by CE:C2D2
+seed 8E:C4CD m16 x16 t1 entry   # stored by CE:C430
+seed 8E:C62A m16 x16 t1 entry   # stored by CE:C58D
+seed 8E:C7EC m16 x16 t1 entry   # stored by CE:C8A4
+seed 8E:C8F2 m16 x16 t1 entry   # stored by CE:C803
+seed 8E:C91E m16 x16 t1 entry   # stored by CE:C904
+seed 8E:CDC4 m16 x16 t1 entry   # stored by CE:CDB2
+seed 8E:CDDD m16 x16 t1 entry   # stored by CE:CDCB
+seed 8E:CDF6 m16 x16 t1 entry   # stored by CE:CDE4
+seed 8E:CF07 m16 x16 t1 entry   # stored by CE:CD47
+seed 8E:CFCB m16 x16 t1 entry   # stored by CE:CF7D
+seed 8E:D69C m16 x16 t1 entry   # stored by CE:D648
+seed 8E:D7D2 m16 x16 t1 entry   # stored by CE:D752
+seed 8E:D89B m16 x16 t1 entry   # stored by CE:D844
+seed 8E:D966 m16 x16 t1 entry   # stored by CE:D948
+seed 8E:D9E1 m16 x16 t1 entry   # stored by CE:D836
+seed 8E:DAA3 m16 x16 t1 entry   # stored by CE:DA7C
+seed 8E:DC55 m16 x16 t1 entry   # stored by CE:DA83
+seed 8E:DE77 m16 x16 t1 entry   # stored by CE:DE9C
+seed 8E:DE98 m16 x16 t1 entry   # stored by CE:DE7B
+seed 8E:DED1 m16 x16 t1 entry   # stored by CE:DEF6
+seed 8E:DEF2 m16 x16 t1 entry   # stored by CE:DED5
+seed 8E:DF13 m16 x16 t1 entry   # stored by CE:DE64
+seed 8E:DFB6 m16 x16 t1 entry   # stored by CE:DF3D
+seed 8E:E15E m16 x16 t1 entry   # stored by CE:E08F
+seed 8E:E799 m16 x16 t1 entry   # stored by CE:E6BA
+seed 8E:E7E6 m16 x16 t1 entry   # stored by CE:E6D1
+seed 8E:EA0A m16 x16 t1 entry   # stored by CE:E8A9
+seed 8E:EBBA m16 x16 t1 entry   # stored by CE:EBC0
+seed 8E:EC17 m16 x16 t1 entry   # stored by CE:EBE6
+seed 8E:EDBF m16 x16 t1 entry   # stored by CE:ED98
+seed 8E:EE2C m16 x16 t1 entry   # stored by CE:ED20
+seed 8E:EF44 m16 x16 t1 entry   # stored by CE:EF23
+seed 8E:EFCF m16 x16 t1 entry   # stored by CE:EFB7
+seed 8E:F114 m16 x16 t1 entry   # stored by CE:F0D1
+seed 8E:F137 m16 x16 t1 entry   # stored by CE:F0E8
+seed 8E:F1F8 m16 x16 t1 entry   # stored by CE:F1CC
+seed 8E:F2B9 m16 x16 t1 entry   # stored by CE:F28D
+seed 8E:F37A m16 x16 t1 entry   # stored by CE:F34E
+seed 8E:F7F5 m16 x16 t1 entry   # stored by CE:F596
+seed 8E:F97F m16 x16 t1 entry   # stored by CE:F975
+seed 8E:FA11 m16 x16 t1 entry   # stored by CE:F9C5
+seed 8E:FBF2 m16 x16 t1 entry   # stored by CE:FBAA
+seed 8F:84A7 m16 x16 t1 entry   # stored by CF:83DF
+seed 8F:8822 m16 x16 t1 entry   # stored by CF:8779
+seed 8F:8B21 m16 x16 t1 entry   # stored by CF:8618
+seed 8F:9132 m16 x16 t1 entry   # stored by CF:8EE8
+seed 8F:9250 m16 x16 t1 entry   # stored by CF:9204
+seed 8F:9257 m16 x16 t1 entry   # stored by CF:8EC6
+seed 8F:935E m16 x16 t1 entry   # stored by CF:931D
+seed 8F:9686 m16 x16 t1 entry   # stored by CF:92EE
+seed 8F:9B87 m16 x16 t1 entry   # stored by CF:9849
+seed 8F:A22C m16 x16 t1 entry   # stored by CF:9ED2
+seed 8F:A638 m16 x16 t1 entry   # stored by CF:A5FE
+seed 8F:AA76 m16 x16 t1 entry   # stored by CF:AA12
+seed 8F:ABE3 m16 x16 t1 entry   # stored by CF:AB41
+seed 8F:ABF4 m16 x16 t1 entry   # stored by CF:AB2A
+seed 8F:AC48 m16 x16 t1 entry   # stored by CF:AAF4
+seed 8F:AC58 m16 x16 t1 entry   # stored by CF:A960
+seed 8F:B156 m16 x16 t1 entry   # stored by CF:B139
+seed 8F:B2E6 m16 x16 t1 entry   # stored by CF:B2AF
+seed 8F:B357 m16 x16 t1 entry   # stored by CF:B320
+seed 8F:B3CA m16 x16 t1 entry   # stored by CF:B391
+seed 8F:B42D m16 x16 t1 entry   # stored by CF:B404
+seed 8F:B461 m16 x16 t1 entry   # stored by CF:B18D
+seed 8F:B590 m16 x16 t1 entry   # stored by CF:B4C3
+seed 8F:B6CE m16 x16 t1 entry   # stored by CF:B495
+seed 8F:C60D m16 x16 t1 entry   # stored by CF:B815
+seed 8F:E04E m16 x16 t1 entry   # stored by CF:E411
+seed 8F:E31C m16 x16 t1 entry   # stored by CF:E08B
+seed 8F:E5C0 m16 x16 t1 entry   # stored by CF:E53A
+seed 8F:E9BD m16 x16 t1 entry   # stored by CF:DB85
+seed 90:A5D5 m16 x16 t1 entry   # stored by D0:A529
+seed 90:BF3E m16 x16 t1 entry   # stored by D0:BD80
+seed 90:C279 m16 x16 t1 entry   # stored by D0:C1A3
+seed 90:C840 m16 x16 t1 entry   # stored by D0:C35E
+seed 90:D25F m16 x16 t1 entry   # stored by D0:D1BC
+seed 90:D3A5 m16 x16 t1 entry   # stored by D0:D37E
+seed 90:E616 m16 x16 t1 entry   # stored by D0:E600
+seed 90:FA74 m16 x16 t1 entry   # stored by D0:FA09
+seed 90:FB39 m16 x16 t1 entry   # stored by D0:FB2C
+seed 91:8773 m16 x16 t1 entry   # stored by D1:875E
+seed 91:87AD m16 x16 t1 entry   # stored by D1:8798
+seed 91:87E7 m16 x16 t1 entry   # stored by D1:87D2
+seed 92:E874 m16 x16 t1 entry   # stored by D2:E53F
+seed 92:EA57 m16 x16 t1 entry   # stored by D2:E878
+seed 93:80BD m16 x16 t1 entry   # stored by D3:804F
+seed 93:B2F6 m16 x16 t1 entry   # stored by D3:B2FC
+seed 94:C847 m16 x16 t1 entry   # stored by D4:C820
+seed 95:8206 m16 x16 t1 entry   # stored by D5:81C3
+seed 95:8213 m16 x16 t1 entry   # stored by D5:818D
+seed 97:97B5 m16 x16 t1 entry   # stored by D7:9799
+seed 98:B601 m16 x16 t1 entry   # stored by D8:B610
+seed 98:BF1E m16 x16 t1 entry   # stored by D8:BEDA
+seed 98:BF53 m16 x16 t1 entry   # stored by D8:BEF3
+seed 98:BF71 m16 x16 t1 entry   # stored by D8:BF64
+seed 98:C101 m16 x16 t1 entry   # stored by D8:C0BD
+seed 98:C136 m16 x16 t1 entry   # stored by D8:C0D6
+seed 98:C154 m16 x16 t1 entry   # stored by D8:C147
+seed 98:C253 m16 x16 t1 entry   # stored by D8:C259
+seed 98:C5F0 m16 x16 t1 entry   # stored by D8:C835
+seed 98:C666 m16 x16 t1 entry   # stored by D8:C5F4
+seed 98:C752 m16 x16 t1 entry   # stored by D8:C826
+seed 98:C8A0 m16 x16 t1 entry   # stored by D8:C991
+seed 98:C912 m16 x16 t1 entry   # stored by D8:C880
+seed 98:CA6A m16 x16 t1 entry   # stored by D8:CA02
+seed 98:CA6C m16 x16 t1 entry   # stored by D8:C96E
+seed 98:CABB m16 x16 t1 entry   # stored by D8:C97C
+seed 98:CABD m16 x16 t1 entry   # stored by D8:C960
+seed 98:CDFC m16 x16 t1 entry   # stored by D8:CDF0
+seed 98:CE41 m16 x16 t1 entry   # stored by D8:CE2C
+seed 98:CE88 m16 x16 t1 entry   # stored by D8:CE73
+seed 98:CF4F m16 x16 t1 entry   # stored by D8:CF4F
+seed 98:CFE5 m16 x16 t1 entry   # stored by D8:D046
+seed 98:D03B m16 x16 t1 entry   # stored by D8:CFF7
+seed 98:D069 m16 x16 t1 entry   # stored by D8:D03B
+seed 98:D2A5 m16 x16 t1 entry   # stored by D8:D24E
+seed 98:D303 m16 x16 t1 entry   # stored by D8:D330
+seed 98:D324 m16 x16 t1 entry   # stored by D8:D30F
+seed 98:D345 m16 x16 t1 entry   # stored by D8:D308
+seed 98:D366 m16 x16 t1 entry   # stored by D8:D316
+seed 98:D3C5 m16 x16 t1 entry   # stored by D8:D230
+seed 98:D4FE m16 x16 t1 entry   # stored by D8:D504
+seed 98:D525 m16 x16 t1 entry   # stored by D8:D54E
+seed 98:D54A m16 x16 t1 entry   # stored by D8:D529
+seed 98:D589 m16 x16 t1 entry   # stored by D8:D4C9
+seed 98:D5F1 m16 x16 t1 entry   # stored by D8:D5F5
+seed 98:D772 m16 x16 t1 entry   # stored by D8:D621
+seed 98:DDC0 m16 x16 t1 entry   # stored by D8:DD7F
+seed 98:DE91 m16 x16 t1 entry   # stored by D8:DE5C
+seed 98:E06F m16 x16 t1 entry   # stored by D8:E0DE
+seed 98:E1BF m16 x16 t1 entry   # stored by D8:E153
+seed 98:E1E8 m16 x16 t1 entry   # stored by D8:E11B
+seed 99:8156 m16 x16 t1 entry   # stored by D9:82CE
+seed 99:8300 m16 x16 t1 entry   # stored by D9:8306
+seed 99:863D m16 x16 t1 entry   # stored by D9:863D
+seed 99:86B5 m16 x16 t1 entry   # stored by D9:86B5
+seed 99:87EC m16 x16 t1 entry   # stored by D9:87F7
+seed 99:8DE7 m16 x16 t1 entry   # stored by D9:87EC
+seed 99:8E83 m16 x16 t1 entry   # stored by D9:8E09
+seed 99:9015 m16 x16 t1 entry   # stored by D9:8FD6
+seed 99:9017 m16 x16 t1 entry   # stored by D9:8FCF
+seed 99:9471 m16 x16 t1 entry   # stored by D9:91CC
+seed 99:95FA m16 x16 t1 entry   # stored by D9:95F3
+seed 99:964D m16 x16 t1 entry   # stored by D9:9646
+seed 99:96A0 m16 x16 t1 entry   # stored by D9:9699
+seed 99:96F3 m16 x16 t1 entry   # stored by D9:96EC
+seed 99:99D7 m16 x16 t1 entry   # stored by D9:97E7
+seed 99:9DF1 m16 x16 t1 entry   # stored by D9:9D38
+seed 99:9E1F m16 x16 t1 entry   # stored by D9:9E0E
+seed 99:9F8C m16 x16 t1 entry   # stored by D9:9F7E
+seed 99:A0FA m16 x16 t1 entry   # stored by D9:A0D7
+seed 99:A172 m16 x16 t1 entry   # stored by D9:A03C
+seed 99:A197 m16 x16 t1 entry   # stored by D9:A0AC
+seed 99:A236 m16 x16 t1 entry   # stored by D9:A0B9
+seed 99:A448 m16 x16 t1 entry   # stored by D9:9F53
+seed 99:A450 m16 x16 t1 entry   # stored by D9:9F60
+seed 99:A458 m16 x16 t1 entry   # stored by D9:9F6D
+seed 99:A460 m16 x16 t1 entry   # stored by D9:A52D
+seed 99:A47B m16 x16 t1 entry   # stored by D9:A560
+seed 99:A595 m16 x16 t1 entry   # stored by D9:A391
+seed 99:A599 m16 x16 t1 entry   # stored by D9:A387
+seed 99:A5A0 m16 x16 t1 entry   # stored by D9:A3A8
+seed 99:A5A4 m16 x16 t1 entry   # stored by D9:A39E
+seed 99:A5B3 m16 x16 t1 entry   # stored by D9:A3BF
+seed 99:A5C2 m16 x16 t1 entry   # stored by D9:A401
+seed 99:AC45 m16 x16 t1 entry   # stored by D9:B388
+seed 99:B153 m16 x16 t1 entry   # stored by D9:B078
+seed 99:B214 m16 x16 t1 entry   # stored by D9:AD41
+seed 99:B225 m16 x16 t1 entry   # stored by D9:ADDD
+seed 99:B287 m16 x16 t1 entry   # stored by D9:AC98
+seed 99:B2B7 m16 x16 t1 entry   # stored by D9:B175
+seed 99:B2C4 m16 x16 t1 entry   # stored by D9:B194
+seed 99:B2D1 m16 x16 t1 entry   # stored by D9:B1B3
+seed 99:B2DE m16 x16 t1 entry   # stored by D9:B1CC
+seed 99:B2EB m16 x16 t1 entry   # stored by D9:AED0
+seed 99:B3BD m16 x16 t1 entry   # stored by D9:ADE6
+seed 99:B3C8 m16 x16 t1 entry   # stored by D9:AD26
+seed 99:B3D0 m16 x16 t1 entry   # stored by D9:ADB9
+seed 99:B3D8 m16 x16 t1 entry   # stored by D9:AE97
+seed 99:B402 m16 x16 t1 entry   # stored by D9:AC8F
+seed 99:B659 m16 x16 t1 entry   # stored by D9:B19E
+seed 99:B666 m16 x16 t1 entry   # stored by D9:B17F
+seed 99:B673 m16 x16 t1 entry   # stored by D9:AEC4
+seed 99:B72C m16 x16 t1 entry   # stored by D9:BEA2
+seed 99:B763 m16 x16 t1 entry   # stored by D9:B43D
+seed 99:B76A m16 x16 t1 entry   # stored by D9:B469
+seed 99:B788 m16 x16 t1 entry   # stored by D9:B41D
+seed 99:B7A1 m16 x16 t1 entry   # stored by D9:B4F4
+seed 99:B7AC m16 x16 t1 entry   # stored by D9:B709
+seed 99:B7CF m16 x16 t1 entry   # stored by D9:B3DD
+seed 99:B7E9 m16 x16 t1 entry   # stored by D9:B3E8
+seed 99:B803 m16 x16 t1 entry   # stored by D9:B3F3
+seed 99:B8B3 m16 x16 t1 entry   # stored by D9:B28C
+seed 99:B8BF m16 x16 t1 entry   # stored by D9:B2BC
+seed 99:B8D4 m16 x16 t1 entry   # stored by D9:B2C9
+seed 99:B8FB m16 x16 t1 entry   # stored by D9:B297
+seed 99:B907 m16 x16 t1 entry   # stored by D9:B2D6
+seed 99:B91C m16 x16 t1 entry   # stored by D9:B2E3
+seed 99:BBD6 m16 x16 t1 entry   # stored by D9:B2F0
+seed 99:BC24 m16 x16 t1 entry   # stored by D9:B2FB
+seed 99:BCD1 m16 x16 t1 entry   # stored by D9:B65E
+seed 99:BCD9 m16 x16 t1 entry   # stored by D9:B66B
+seed 99:BCE1 m16 x16 t1 entry   # stored by D9:B683
+seed 99:BCF3 m16 x16 t1 entry   # stored by D9:B678
