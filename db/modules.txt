@@ -11,7 +11,9 @@ C4:8000-C5:0000  unsorted  unsorted/bank_c4_hi.s  run=84
 C5:0000-C5:8000  unsorted  unsorted/bank_c5_lo.s
 C5:8000-C6:0000  unsorted  unsorted/bank_c5_hi.s  run=85
 C6:0000-C6:8000  unsorted  unsorted/bank_c6_lo.s
-C6:8000-C7:0000  unsorted  unsorted/bank_c6_hi.s  run=86
+C6:8000-C6:AA9C  unsorted  unsorted/bank_c6_hi.s  run=86
+C6:AA9C-C6:B8D6  sound  sound/upload.s  run=86
+C6:B8D6-C7:0000  unsorted  unsorted/bank_c6_end.s  run=86
 C7:0000-C7:8000  unsorted  unsorted/bank_c7_lo.s
 C7:8000-C8:0000  unsorted  unsorted/bank_c7_hi.s  run=87
 C8:0000-C8:8000  unsorted  unsorted/bank_c8_lo.s
@@ -25,7 +27,9 @@ CB:8000-CC:0000  unsorted  unsorted/bank_cb_hi.s  run=8B
 CC:0000-CC:8000  data  data/bank_cc_lo.s
 CC:8000-CD:0000  unsorted  unsorted/bank_cc_hi.s  run=8C
 CD:0000-CD:8000  unsorted  unsorted/bank_cd_lo.s
-CD:8000-CE:0000  unsorted  unsorted/bank_cd_hi.s  run=8D
+CD:8000-CD:950A  unsorted  unsorted/bank_cd_hi.s  run=8D
+CD:950A-CD:95A8  sound  sound/song_change.s  run=8D
+CD:95A8-CE:0000  unsorted  unsorted/bank_cd_end.s  run=8D
 CE:0000-CE:8000  data  data/bank_ce_lo.s
 CE:8000-CF:0000  unsorted  unsorted/bank_ce_hi.s  run=8E
 CF:0000-CF:8000  unsorted  unsorted/bank_cf_lo.s

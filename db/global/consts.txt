@@ -1,0 +1,104 @@
+# Constants shared by every module. Format: docs/database.md of the toolkit.
+FACING_DOWN            0 Facing
+FACING_UP              1 Facing
+FACING_LEFT            2 Facing
+FACING_RIGHT           3 Facing
+# Actor::flags
+AF_PARRYABLE           $0001 ActorFlag   # its attack can be parried by an AF_PARRIES target
+AF_MISSILE             $0002 ActorFlag   # flies: Actor_MoveMissile instead of the wall code; no target for attacks
+AF_COLLIDES            $0004 ActorFlag   # walls stop it; clear = moves freely
+AF_PARRIES             $0008 ActorFlag   # its parry box is tested before the hit box
+AF_NO_ATTACK           $0010 ActorFlag   # its attack box is not tested
+AF_NO_HIT              $0020 ActorFlag   # cannot be hit
+AF_FROZEN              $0040 ActorFlag   # script and movement stand still (until stunTimer ends)
+AF_INACTIVE            $0080 ActorFlag   # dying, or a player that is not under control: left out of fights and player checks
+AF_NO_TOUCH_ATTACK     $0100 ActorFlag   # an AF_ENEMY that does not hurt the player's side
+AF_ENEMY               $0200 ActorFlag   # target of AF_PLAYER_SIDE attacks, and attacker of AF_PLAYER_SIDE
+AF_PLAYER_SIDE         $0400 ActorFlag   # player and what fights for the player; exact slope code
+AF_RUN_IN_MENU         $0800 ActorFlag   # runs in the menu frames (Frame_RunNestedMenu)
+AF_RUN_NESTED          $1000 ActorFlag   # runs in the nested frames of a waiting script (Frame_RunNested)
+AF_MOVES_HIDDEN        $2000 ActorFlag   # moves and collides although AF_HIDDEN is set
+AF_OFF_SCREEN          $4000 ActorFlag   # its picture is outside the screen; set by the draw pass
+AF_HIDDEN              $8000 ActorFlag   # not drawn, and only its script runs
+# Actor::flags2
+AF2_SPELL              $0001 ActorFlag2  # takes part while a spell stops the world (spell frames, actorsFrozen)
+AF2_SPELL_EFFECT       $0002 ActorFlag2  # deleted when the spell is over (spellOver); children inherit it
+AF2_OWN_PRIORITY       $0004 ActorFlag2  # sprite priority only from oamAttr, even when it is 0 (else a 0 leaves the priority of the pieces)
+AF2_NO_KNOCKBACK       $0010 ActorFlag2  # a hit does not start the hurt script
+AF2_NO_DAMAGE          $0020 ActorFlag2  # hits do no harm
+AF2_KEEP_LISTS         $0040 ActorFlag2  # the end of the animation does not end the velocity lists (COP_MOVE_WAIT)
+AF2_LISTS_ONCE         $0080 ActorFlag2  # velocity lists stop at their end instead of going round
+AF2_TALK_ANY           $0100 ActorFlag2  # can be talked to when it looks at the player already
+AF2_TURNED             $0200 ActorFlag2  # turned to the player by COP_FACE_TALKING_PLAYER
+AF2_NOT_WHILE_LOADING  $0400 ActorFlag2  # rests in the frames that run while a song is uploaded
+AF2_SORT_BEHIND_1      $0800 ActorFlag2  # sorted as if one pixel higher
+AF2_SORT_BEFORE_1      $1000 ActorFlag2  # sorted as if one pixel lower
+AF2_SORT_LAST          $2000 ActorFlag2  # drawn behind all others
+AF2_SORT_FIRST         $4000 ActorFlag2  # drawn in front of all others
+AF2_STREAMED           $8000 ActorFlag2  # its tiles are copied to VRAM frame by frame
+# ActorWork::events, handled by Actor_RunEvent in this order, one a frame
+EV_WALL_DOWN           $0002 Event
+EV_WALL_UP             $0004 Event
+EV_WALL_RIGHT          $0008 Event
+EV_WALL_LEFT           $0010 Event
+EV_MISSILE_WALL        $0020 Event   # Actor_MoveMissile met a wall: onWallLeft, or bursts (85:E5D7)
+EV_TILE_CD             $0040 Event
+EV_SLOPE               $0080 Event
+EV_LEDGE               $0100 Event
+EV_HIT_TARGET          $0200 Event
+EV_PARRIED             $0400 Event
+EV_HIT                 $0800 Event   # hit without harm
+EV_HURT                $1000 Event   # hit and thrown back
+EV_BREAK               $2000 Event   # starts breakScript
+EV_DEATH               $4000 Event
+EV_LOCKED              $8000 Event   # no events are taken
+# Task::flags
+TF_SPELL               $0001 TaskFlag   # runs in the spell frames
+TF_DIES_WITH_ACTOR     $0002 TaskFlag   # COP_DELETE_CHILDREN of its owner deletes it
+TF_RUN_IN_MENU         $0800 TaskFlag   # runs in the menu frames
+TF_WAVE                $2000 TaskFlag   # COP_WAVE_ROWS_X / _Y shall compute the wave once
+TF_LATE                $8000 TaskFlag   # runs after the actors (Task_RunLate), else before them (Task_RunEarly)
+# padHeld and all button masks
+PAD_R                  $0010 Pad
+PAD_L                  $0020 Pad
+PAD_X                  $0040 Pad
+PAD_A                  $0080 Pad
+PAD_RIGHT              $0100 Pad
+PAD_LEFT               $0200 Pad
+PAD_DOWN               $0400 Pad
+PAD_UP                 $0800 Pad
+PAD_START              $1000 Pad
+PAD_SELECT             $2000 Pad
+PAD_Y                  $4000 Pad
+PAD_B                  $8000 Pad
+# playerState. The bits come from the scripts of bank $84 that set them.
+PS_LEDGE_DROP          $0001 PlayerState # drops down a ledge (tile types 8, $1F)
+PS_FALLING             $0002 PlayerState # falls into a hole (tile type $14 under all four corners)
+PS_JUMPING             $0004 PlayerState # in the air
+PS_ON_EDGE             $0008 PlayerState # partly over a hole
+PS_SPELL               $0010 PlayerState # a spell is being cast; no map exits, no COP_START_PLAYER_SCRIPT
+PS_CLIMBING            $0020 PlayerState # on a climbing tile (type $1A)
+PS_CLIMBING_1F         $0040 PlayerState # on a tile of type $1F with item $7D
+PS_SWIMMING            $0080 PlayerState # in water (tile type $13)
+PS_CARRYING            $0300 PlayerState # carries something (carriedActor)
+PS_MENU                $0800 PlayerState # menu open
+PS_LOCKED              $8000 PlayerState # no control
+# playerMoveModes: what a blocked way may start (COP_SET_PLAYER_SCRIPT, first byte)
+PM_BUMP                $0010 PlayerMove  # any wall: bump sound, or the script onWallUp .. onWallRight of the player
+PM_TILE_15             $0020 PlayerMove  # tile type $15: pose repeated while the button is held (84:8C3A, 8C5F, 8C84, 8CA9)
+PM_LEDGE               $0040 PlayerMove  # tile types 8-$B: jump down the ledge; also bumps like PM_BUMP
+PM_PUSH                $0080 PlayerMove  # tile type 5: pushing after 30 frames (84:8CDE, 8CEF, 8D00, 8D11)
+# mapFlags, from the map's header
+MAPF_WATER_VEHICLE     $2000 MapFlag     # world map: water ($A0-$BF) is free, land is not
+MAPF_4000              $4000 MapFlag     # no status display and no player palette; leaving the map stores the place in the second return record
+MAPF_ACTION            $8000 MapFlag     # map with fights: running and attacks
+# scrollMode
+SCROLL_CAMERA_FIXED    $0001 ScrollMode  # the camera does not follow
+SCROLL_FREE            $0002 ScrollMode  # the camera follows without the limits of the map
+SCROLL_OFF             $0020 ScrollMode  # layers stand still
+SCROLL_WORLD_NEAR      $0040 ScrollMode  # world map with the other camera height
+SCROLL_WORLD           $0080 ScrollMode  # mode 7 world map
+# frameMode
+FM_SPELL_SCROLL        $0001 FrameMode   # the layers scroll as usual in spell frames
+FM_MENU                $4040 FrameMode   # menu frames; set in both bytes, tested in 8 bits ($40)
+FM_SPELL               $8080 FrameMode   # spell frames; set in both bytes, tested as the sign in 8 and 16 bits

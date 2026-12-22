@@ -29,7 +29,7 @@ $0480 holds the map number times 2, $047E the number. All tables below are index
 The interpreter is C6:86ED, called from CD:8BF0 at each map change. The scripts lie in five areas:
 D0:0000-0AFE (147 records), DA:8000-91C5 (199), DB:0000-13C9 (275), EE:0000-0C44 (166), F5:8000-8FFE (116).
 A record is a map number (word), commands, and $00. A word $FFFF closes an area. The table at C6:959C names the byte behind the map number,
-the table at C6:A28C the byte behind a `label` command; that holds for all 1107 entries. The first record of DA:8000 is for map 0 and lists the songs; it belongs to the sound codec.
+the table at C6:A28C the byte behind a `label` command; that holds for all 1107 entries. The first record of DA:8000 is for map 0 and lists the songs; it belongs to the sound codec ([sound.md](sound.md)).
 
 The first byte of a command has one bit for its kind. `address` stands for three bytes (see below).
 
@@ -70,7 +70,7 @@ C6:90E7 reads three bytes v that are not an address: bits 15-22 are a distance i
     place = v & $7FFF, with bit 15 set when bank < $C0
 
 Lower halves are read through banks $C0-$FF, upper halves through $80-$BF, so the bank tells which half is meant.
-When a script or an asset moves, the number changes.
+When a script or an asset moves, the number changes: the database knows this form as `ptr24 lin=BB`, and the codec reports each such field with it.
 
 ## Tilemaps, blocks, attributes
 
@@ -98,7 +98,7 @@ A list of 12 bytes for each exit, ended by $FF. CD:8797 compares the player's bl
 | Byte | |
 |---|---|
 | 0-3 | x, y, width, height in blocks |
-| 4-5 | the new map (CD:9FB5) |
+| 4-5 | the new map; with bit 15 the address of a list in bank C1 that flags choose from (CD:8911): flag, map, and bytes 6-11 of this table for it, 10 bytes each; flag 0 always, $FFFF no exit |
 | 6 | to $0484; its low 3 bits pick a byte of the table CD:89C1 |
 | 7 | to $0490: low half the player's script on the way out (CD:895B), high half the shift of the new place (CD:8985) |
 | 8-11 | x and y in the new map, pixels |

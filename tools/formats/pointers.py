@@ -5,7 +5,7 @@
 
 The places come from the tables the assets were found with (inventory.py) and from code_refs.txt. A constant in
 traced code becomes `ptrimm`, one in code that no trace has reached yet becomes `ptrfield`: run this again
-after the code map has grown. The pointers in the load scripts are no addresses; scenelink.py writes those.
+after the code map has grown. The pointers in the load scripts come from plugin.py.
 """
 import argparse
 import collections
@@ -28,7 +28,11 @@ PATH = os.path.join(ROOT, "db", "modules", "data", "trace.txt")
 HERO_TABLE, HERO_ENTRIES = 0x00A24F, 20         # frames and tiles in turn, 3 bytes each
 HEADER_TABLES = {0x028000: 0x82, 0x038000: 0x83}        # a word for each map: its header in that bank, or 0
 MAPS = 1110
-SCREEN_SETTINGS, SETTINGS = 0x19C2AE, 70        # words: where each set of 9 bytes is; C6:8C83 takes the start off again
+SCREEN_SETTINGS, SETTINGS = 0x19C2AE, 70        # words: where each set of 9 bytes is
+# code that takes the start of a table off an address, or adds it: (the instruction, bank of the table, place in it)
+BASES = ((0x068C83, 0x99, SCREEN_SETTINGS), (0x0D9136, 0x99, plans.CHESTS), (0x07C863, 0x99, plans.CHESTS),
+         (0x0DB8C0, 0x99, plans.EXTRAS), (0x0DA0DA, 0x99, plans.PLANS), (0x0D8FF4, 0x99, plans.CHANGES + 4),
+         (0x04FC62, 0x99, plans.ROUTES), (0x058DB9, 0xB2, 0x32E26C), (0x058DC7, 0xB2, 0x32E26C))
 # tables that are read with an index or with offsets from their start: each moves only as one piece
 UNITS = ((0x028000, 2 * MAPS), (0x038000, 2 * MAPS), (scene.MAP_TABLE, 3 * scene.MAPS),
          (scene.SCRIPT_TABLE, 3 * scene.SCRIPTS), (HERO_TABLE, 3 * HERO_ENTRIES),
@@ -62,7 +66,7 @@ def references(data):
     for i in range(SETTINGS):
         if u16(data, SCREEN_SETTINGS + 2 * i):
             out.append((SCREEN_SETTINGS + 2 * i, 2, 0x99, off(0x99, u16(data, SCREEN_SETTINGS + 2 * i))))
-    out.append((0x068C83, -2, 0x99, SCREEN_SETTINGS))
+    out += [(code, -2, bank, target) for code, bank, target in BASES]
     for r in sprites.records(data).values():
         out += [(p, 3, None, t) for p, t in r.fields if p >= 0x020000]
     out += plans.fields(data)

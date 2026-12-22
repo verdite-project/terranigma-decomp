@@ -676,6 +676,9 @@ ptrfield C3:F931 ptr24 stride=4 count=2
 ptrfield C3:F93E ptr24
 ptrfield C4:A90D ptr24
 ptrfield C4:DEB0 ptr16 bank=B3
+ptrfield C4:FC63 ptr16 bank=99
+ptrimm C5:8DB9 bank=B2
+ptrimm C5:8DC7 bank=B2
 ptrfield C5:A526 ptr16 bank=AB
 ptrfield C5:A5D2 ptr16 bank=AD
 ptrfield C5:A5FF ptr16 bank=B1
@@ -908,6 +911,7 @@ ptrimm C7:97A4 bank=B3
 ptrimm C7:9826 bank=9C
 ptrimm C7:9849 bank=9C
 ptrimm C7:987F bank=9C
+ptrimm C7:C863 bank=99
 ptrfield C7:CF2F ptr16 bank=E1
 ptrfield C7:CF5F ptr16 bank=EB
 ptrfield C7:CF96 ptr16 bank=FC
@@ -1007,6 +1011,8 @@ ptrfield CC:84C8 ptr16 bank=9C
 ptrfield CC:84EA ptr16 bank=9C
 ptrfield CC:8510 ptr16 bank=9C
 ptrfield CC:97A3 ptr16 bank=9C
+ptrimm CD:8FF4 bank=99
+ptrimm CD:9136 bank=99
 ptrfield CD:9407 ptr24 stride=3 count=2
 ptrfield CD:9A65 ptr24 stride=8 count=5
 ptrfield CD:9A89 ptr24 stride=4 count=5
@@ -1022,6 +1028,8 @@ ptrfield CD:9B79 ptr24 stride=4 count=8
 ptrfield CD:9B9D ptr24 stride=4 count=2
 ptrfield CD:9BA9 ptr24 stride=4 count=3
 ptrfield CD:9BB9 ptr24 stride=4 count=4
+ptrfield CD:A0DB ptr16 bank=99
+ptrimm CD:B8C0 bank=99
 ptrfield CD:DFCD ptr24
 ptrfield CD:E3A3 ptr24 stride=6 count=2
 ptrfield CD:E440 ptr24 stride=6 count=2

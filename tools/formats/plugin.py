@@ -41,7 +41,10 @@ class GameCodecs(registry.Codecs):
     def pointer_fields(self, rom):
         import anims
         import inventory
-        out = []
+        import scene
+        out = [(0xC00000 | c.field, scene.view_bank(c.target) << 16 | c.target & 0xFFFF, "load script: " + c.name,
+                "ptr24 lin=%02X" % scene.view_bank(c.at))
+               for _start, records, _end in scene.ranges(rom) for r in records for c in r.commands if c.field is not None]
         for a in inventory.collect().values():
             if a.kind == "palanims":
                 out += [(0xC00000 | o, 0xC00000 | t, "palette animation: steps and colours")
@@ -68,6 +71,6 @@ class GameCodecs(registry.Codecs):
 
 CODECS = GameCodecs()
 
-import scenelink                                    # noqa: E402
+import editscenes                                   # noqa: E402
 
-scenelink.install()
+editscenes.install()

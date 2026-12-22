@@ -1,0 +1,51 @@
+# Register contexts of the engine. Format: docs/database.md of the toolkit.
+# The engine and every script run with D = 0 and DB = $81.
+C0:8043-C0:8378 D=$0000 DB=$81
+# COP services: Y (and X after TYX) = record of the caller.
+C0:8378-C0:BC2F D=$0000 DB=$81 X=Actor Y=Actor
+C0:9F21-C0:9F4C D=$0000 DB=$81 X=Actor Y=ptr
+C0:B074-C0:B127 D=$0000 DB=$81 X=Actor Y=ptr
+C0:B136-C0:B1D1 D=$0000 DB=$81 X=Actor Y=ptr
+# services for tasks
+C0:988D-C0:99EB D=$0000 X=Task Y=? scope=+task
+C0:98D8-C0:990E D=$0000 DB=$7E X=? Y=? scope=+task
+C0:9CA5-C0:9D25 D=$0000 DB=$81 X=Task Y=Task scope=+task
+C0:9DD6-C0:9E13 D=$0000 DB=$81 X=Task Y=Task scope=+task
+C0:A05B-C0:A0AC D=$0000 DB=$81 X=Task Y=Task scope=+task
+C0:A2D9-C0:A32F D=$0000 DB=$81 X=Task Y=Task scope=+task
+C0:A3B5-C0:A453 D=$0000 DB=$81 X=Task Y=Task scope=+task
+C0:A897-C0:A965 D=$0000 DB=$81 X=Task Y=Task scope=+task
+C0:B885-C0:B929 D=$0000 DB=$81 X=Task Y=Task scope=+task
+C0:B9FB-C0:BAF9 D=$0000 DB=$81 X=Task Y=Task scope=+task
+# list and record helpers
+C0:BC2F-C0:C532 D=$0000 DB=$81 X=Actor Y=Actor
+C0:BCB5-C0:BCD0 D=$0000 DB=$7F X=ActorMotion Y=ActorMotion
+C0:BDA9-C0:BDD4 D=Actor DB=$81 X=Actor Y=Actor
+C0:BDE5-C0:BDF4 D=Actor DB=$81 X=Actor Y=Actor
+C0:BDF6-C0:BE8E D=$0000 DB=$81 X=Task Y=Task scope=+task
+C0:C532-C0:C6F0 D=$0000 X=Task Y=? scope=+task
+# actor pass, movement
+C0:C6F0-C0:E8AF D=$0000 DB=$81 X=Actor Y=Actor
+C0:E8AF-C0:E9A2 D=$0000 DB=$81 X=Task Y=Task scope=+task
+# draw passes: D = record
+C0:E9A2-C0:EBBB D=Actor DB=$81 X=Actor Y=?
+C0:EBBB-C0:EC1C D=? DB=$81 X=? Y=?
+C0:EC1C-C0:ED51 D=$0000 DB=$81 X=? Y=?
+C0:ED51-C0:EE14 D=$0000 X=Actor Y=ptr
+C0:EE14-C0:EE67 D=$0000 X=Actor Y=?
+C0:EE67-C0:EEE5 D=$0000 X=ptr Y=?
+C0:EEE5-C0:EEED D=$0000 X=Actor Y=?
+C0:EEED-C0:EF70 D=$0000 X=ptr Y=?
+C0:EF70-C0:EF7B D=$0000 X=Actor Y=?
+C0:EF7B-C0:EFFD D=$0000 X=ptr Y=?
+C0:EFFD-C0:F005 D=$0000 X=Actor Y=?
+C0:F005-C0:F0B1 D=$0000 X=ptr Y=?
+C0:F0B1-C0:F189 D=$0000 X=Actor Y=?
+C0:F189-C0:F1D9 D=$0000 X=Actor Y=?
+C0:F1D9-C0:F21B D=$0000 X=ptr Y=?
+C0:F21B-C0:F251 D=$0000 X=Actor Y=?
+C0:F251-C0:FB9F D=$0000 DB=$81 X=Actor Y=Actor
+C0:F6E6-C0:F746 D=$0000 DB=$81 X=Task Y=Task scope=+task
+C0:FB9F-C0:FBE3 D=$0000 DB=$7F X=ptr Y=?
+C0:FBE3-C0:FE8F D=$0000 X=Actor Y=?
+C0:FE98-C0:FF0E D=$0000 DB=$7E X=ptr Y=?
