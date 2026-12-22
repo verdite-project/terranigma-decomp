@@ -1,0 +1,223 @@
+# <range> <type>
+C5:AB68-C5:AB81 bytes cols=2       # Plan_FixedColorLines: lines, COLDATA
+C5:AB81-C5:AB9E bytes cols=2       # Plan_WindowLeftLines: lines, WH2
+C5:AB9E-C5:ABBB bytes cols=2       # Plan_WindowRightLines: lines, WH3
+C5:BE99-C5:BEE1 struct of=OptionPlace
+C5:BFBE-C5:BFC8 words cols=5       # ButtonSetup_Actions
+C5:C26E-C5:C273 bytes cols=5       # OptionsMark_LetterOffsets
+C5:C61C-C5:C65C bytes cols=16      # MenuWave_Colors
+C5:C65C-C5:C669 bytes cols=3       # MenuWave_WindowLines: lines, WH0, WH1
+C5:C669-C5:C66D bytes cols=3       # MenuWave_MathOnLines: lines, CGWSEL, CGADSUB
+C5:C66D-C5:C671 bytes cols=3
+C5:C671-C5:C675 bytes cols=3
+C5:C9EC-C5:C9F2 struct of=ScreenPoint
+C5:C9F2-C5:CA12 struct of=ZoomWay
+C5:CB81-C5:CB95 words cols=10      # Cursor_ScreenCells: addresses in bank $7E, by menuScreen - 1
+CD:A07F-CD:A080 bytes
+CD:A35F-CD:A39F struct of=PlanBlocks
+# parameters of COP and of the routines that read theirs behind the call
+C5:A1B7-C5:A1B9 words cols=1
+C5:A1CC-C5:A1CD bytes
+C5:A1D5-C5:A1D6 bytes
+C5:A21A-C5:A21C words cols=1
+C5:A231-C5:A232 bytes
+C5:A2C0-C5:A2C2 words cols=1
+C5:A2C7-C5:A2C9 words cols=1
+C5:A46A-C5:A46B bytes
+C5:A5EB-C5:A5EC bytes
+C5:A5EE-C5:A5F0 bytes cols=2
+C5:A5F2-C5:A5F3 bytes
+C5:A5F5-C5:A5F7 bytes cols=2
+C5:A5FE-C5:A5FF bytes
+C5:A601-C5:A603 bytes cols=2
+C5:A6DB-C5:A6DC bytes
+C5:A6DE-C5:A6E0 bytes cols=2
+C5:A775-C5:A776 bytes
+C5:A778-C5:A77A bytes cols=2
+C5:A831-C5:A832 bytes
+C5:A834-C5:A836 bytes cols=2
+C5:A83B-C5:A83D words cols=1
+C5:A842-C5:A844 words cols=1
+C5:A849-C5:A84B words cols=1
+C5:A84D-C5:A84E bytes
+C5:A850-C5:A852 bytes cols=2
+C5:A854-C5:A855 bytes
+C5:A857-C5:A859 bytes cols=2
+C5:A85B-C5:A85C bytes
+C5:A85E-C5:A860 bytes cols=2
+C5:A862-C5:A863 bytes
+C5:A865-C5:A867 bytes cols=2
+C5:A869-C5:A86A bytes
+C5:A86C-C5:A86E bytes cols=2
+C5:A870-C5:A871 bytes
+C5:A873-C5:A875 bytes cols=2
+C5:A877-C5:A878 bytes
+C5:A87A-C5:A87C bytes cols=2
+C5:A917-C5:A918 bytes
+C5:A91A-C5:A91C bytes cols=2
+C5:A921-C5:A923 words cols=1
+C5:A928-C5:A92A words cols=1
+C5:A92F-C5:A931 words cols=1
+C5:A933-C5:A934 bytes
+C5:A936-C5:A938 bytes cols=2
+C5:A93A-C5:A93B bytes
+C5:A93D-C5:A93F bytes cols=2
+C5:A941-C5:A942 bytes
+C5:A944-C5:A946 bytes cols=2
+C5:A948-C5:A949 bytes
+C5:A94B-C5:A94D bytes cols=2
+C5:A94F-C5:A950 bytes
+C5:A952-C5:A954 bytes cols=2
+C5:A956-C5:A957 bytes
+C5:A959-C5:A95B bytes cols=2
+C5:A95D-C5:A95E bytes
+C5:A960-C5:A962 bytes cols=2
+C5:A964-C5:A965 bytes
+C5:A967-C5:A969 bytes cols=2
+C5:A96B-C5:A96C bytes
+C5:A96E-C5:A970 bytes cols=2
+C5:AA67-C5:AA69 words cols=1
+C5:AA86-C5:AA88 words cols=1
+C5:AA8C-C5:AA8E words cols=1
+C5:AA92-C5:AA94 words cols=1
+C5:AA98-C5:AA9A words cols=1
+C5:AA9E-C5:AAA0 words cols=1
+C5:AAA4-C5:AAA6 words cols=1
+C5:AAAA-C5:AAAC words cols=1
+C5:AAB0-C5:AAB2 words cols=1
+C5:AAB6-C5:AAB8 words cols=1
+C5:AABF-C5:AAC1 words cols=1
+C5:AAC6-C5:AAC7 bytes
+C5:AAD9-C5:AADA bytes
+C5:AB5A-C5:AB5B bytes
+C5:AB60-C5:AB61 bytes
+C5:AB66-C5:AB67 bytes
+C5:ACCC-C5:ACCE words cols=1
+C5:ACFB-C5:ACFC bytes
+C5:AD13-C5:AD14 bytes
+C5:AD3A-C5:AD3B bytes
+C5:AD62-C5:AD63 bytes
+C5:AD88-C5:AD89 bytes
+C5:ADA7-C5:ADA8 bytes
+C5:ADCE-C5:ADCF bytes
+C5:ADE0-C5:ADE1 bytes
+C5:ADE9-C5:ADEA bytes
+C5:AE3D-C5:AE3E bytes
+C5:AE7E-C5:AE7F bytes
+C5:AE8A-C5:AE8B bytes
+C5:AEC3-C5:AEC4 bytes
+C5:AECA-C5:AECB bytes
+C5:AED5-C5:AED6 bytes
+C5:AF0A-C5:AF0B bytes
+C5:AF2D-C5:AF2E bytes
+C5:AF4F-C5:AF50 bytes
+C5:AF56-C5:AF57 bytes
+C5:AF5B-C5:AF5C bytes
+C5:AF64-C5:AF65 bytes
+C5:AF6B-C5:AF6C bytes
+C5:AF70-C5:AF71 bytes
+C5:AF86-C5:AF87 bytes
+C5:AF8D-C5:AF8E bytes
+C5:AF92-C5:AF93 bytes
+C5:AF9B-C5:AF9C bytes
+C5:AFA2-C5:AFA3 bytes
+C5:AFA7-C5:AFA8 bytes
+C5:AFB0-C5:AFB1 bytes
+C5:AFC6-C5:AFC7 bytes
+C5:AFCD-C5:AFCE bytes
+C5:AFD2-C5:AFD3 bytes
+C5:AFDB-C5:AFDC bytes
+C5:AFE2-C5:AFE3 bytes
+C5:AFE7-C5:AFE8 bytes
+C5:AFF8-C5:AFF9 bytes
+C5:AFFF-C5:B000 bytes
+C5:B004-C5:B005 bytes
+C5:B00D-C5:B00E bytes
+C5:B014-C5:B015 bytes
+C5:B019-C5:B01A bytes
+C5:B082-C5:B083 bytes
+C5:B091-C5:B092 bytes
+C5:B0A6-C5:B0A7 bytes
+C5:B0B5-C5:B0B6 bytes
+C5:B0C4-C5:B0C5 bytes
+C5:B0D3-C5:B0D4 bytes
+C5:B0DC-C5:B0DD bytes
+C5:B0EE-C5:B0EF bytes
+C5:B0F7-C5:B0F8 bytes
+C5:B14B-C5:B14C bytes
+C5:B176-C5:B177 bytes
+C5:B182-C5:B183 bytes
+C5:B1C3-C5:B1C4 bytes
+C5:B1CA-C5:B1CB bytes
+C5:B1D5-C5:B1D6 bytes
+C5:B204-C5:B205 bytes
+C5:B218-C5:B219 bytes
+C5:B22E-C5:B22F bytes
+C5:B240-C5:B241 bytes
+C5:B249-C5:B24A bytes
+C5:B29D-C5:B29E bytes
+C5:B2C8-C5:B2C9 bytes
+C5:B2D4-C5:B2D5 bytes
+C5:B315-C5:B316 bytes
+C5:B31C-C5:B31D bytes
+C5:B327-C5:B328 bytes
+C5:B356-C5:B357 bytes
+C5:B36A-C5:B36B bytes
+C5:B386-C5:B387 bytes
+C5:B396-C5:B397 bytes
+C5:B3A5-C5:B3A6 bytes
+C5:B3B1-C5:B3B2 bytes
+C5:B3EB-C5:B3EC bytes
+C5:B400-C5:B401 bytes
+C5:B430-C5:B432 words cols=1
+C5:B436-C5:B437 bytes
+C5:B43D-C5:B43E bytes
+C5:B44E-C5:B44F bytes
+C5:B45B-C5:B45C bytes
+C5:B464-C5:B465 bytes
+C5:B46E-C5:B46F bytes
+C5:B478-C5:B479 bytes
+C5:B487-C5:B488 bytes
+C5:B491-C5:B492 bytes
+C5:B49B-C5:B49C bytes
+C5:B4AD-C5:B4AE bytes
+C5:B4BE-C5:B4BF bytes
+C5:B4CF-C5:B4D0 bytes
+C5:B4D8-C5:B4D9 bytes
+C5:B4F4-C5:B4F5 bytes
+C5:B505-C5:B506 bytes
+C5:B516-C5:B517 bytes
+C5:B51F-C5:B520 bytes
+C5:B54F-C5:B550 bytes
+C5:B556-C5:B557 bytes
+C5:B583-C5:B584 bytes
+C5:B596-C5:B597 bytes
+C5:B5B2-C5:B5B3 bytes
+C5:B5B8-C5:B5B9 bytes
+C5:B871-C5:B872 bytes
+C5:B878-C5:B879 bytes
+C5:B8A5-C5:B8A6 bytes
+C5:B8B8-C5:B8B9 bytes
+C5:B8D4-C5:B8D5 bytes
+C5:B8DA-C5:B8DB bytes
+C5:BC55-C5:BC56 bytes
+C5:BC84-C5:BC85 bytes
+C5:BCA8-C5:BCA9 bytes
+C5:BEE3-C5:BEE4 bytes
+C5:BEF9-C5:BEFA bytes
+C5:BF00-C5:BF01 bytes
+C5:BF1E-C5:BF1F bytes
+C5:C2D6-C5:C2D7 bytes
+C5:C2E6-C5:C2E7 bytes
+C5:C2F8-C5:C2F9 bytes
+C5:C477-C5:C479 words cols=1
+C5:C696-C5:C698 words cols=1
+C5:CCC7-C5:CCC8 bytes
+C5:CCE3-C5:CCE4 bytes
+C5:CCFF-C5:CD00 bytes
+C5:CD4C-C5:CD4E words cols=1
+C5:CD8E-C5:CD90 words cols=1
+C5:CDCF-C5:CDD1 words cols=1
+C5:CDEA-C5:CDEC words cols=1
+C5:CE66-C5:CE67 bytes
+C5:CE92-C5:CE94 words cols=1
