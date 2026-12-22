@@ -1,0 +1,23 @@
+# What the tools must be told about this cartridge (docs/profile.md of the toolkit).
+[rom]
+name = "terranigma"
+title = "Terranigma P"
+file = "baserom.sfc"
+sha1 = "911239b4b21106ae4a284454d345c55554985525"
+size = 0x400000
+map = "hirom"
+canonical = 0xC0
+
+[run]
+# banks in which the same ROM is also seen; FastROM: code normally runs in $80 and up
+mirrors = [0x80, 0x00]
+
+[sram]
+size = 0x2000
+
+[trace]
+# opcodes that only stop the game, if unused table entries turn out to point at them
+trap = ["BRK"]     # 85:ED15 bcc over a BRK: a debug stop
+
+[emulator]
+wram_exclude = "inputs/wram_exclude.txt"   # pages that hold addresses of the code: learned from the rotated ROM

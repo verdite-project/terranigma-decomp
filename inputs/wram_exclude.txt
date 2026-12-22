@@ -1,0 +1,14 @@
+# WRAM pages that differed between the two runs (offset range, first frame)
+00000-000FF   # first differs at frame 14
+00100-001FF   # first differs at frame 1
+00400-004FF   # first differs at frame 18
+00D00-00DFF   # first differs at frame 1606
+00E00-00EFF   # first differs at frame 45
+01000-010FF   # first differs at frame 41
+01100-011FF   # first differs at frame 1277
+01200-012FF   # first differs at frame 2662
+01300-013FF   # first differs at frame 2662
+10E00-10EFF   # first differs at frame 722
+11000-110FF   # first differs at frame 179
+11100-111FF   # first differs at frame 2761
+13100-131FF   # first differs at frame 2761

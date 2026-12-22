@@ -1,0 +1,23 @@
+# Operand expressions derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
+# A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
+C0:8205 .loword(sub_C0805D)  # ptrimm, seeds.txt:260
+C0:821D .loword(sub_C0805D)  # ptrimm, seeds.txt:277
+C0:90DA .loword(sub_CD950A)  # ptrimm, seeds.txt:264
+C0:9C29 .loword(sub_C09C67-1)  # retaddr pushed for RTS/RTL, $9C66+1 is a labelled instruction
+C0:9C4F .loword(sub_C09C67-1)  # retaddr pushed for RTS/RTL, $9C66+1 is a labelled instruction
+C0:C716 .loword(loc_C0C753-1)  # retaddr pushed for RTS/RTL, $C752+1 is a labelled instruction
+C0:C735 .loword(loc_C0C75D-1)  # retaddr pushed for RTS/RTL, $C75C+1 is a labelled instruction
+C0:C7A8 .loword(loc_C0C7D7-1)  # retaddr pushed for RTS/RTL, $C7D6+1 is a labelled instruction
+C0:C7C2 .loword(loc_C0C7D7-1)  # retaddr pushed for RTS/RTL, $C7D6+1 is a labelled instruction
+C0:C813 .loword(loc_C0C843-1)  # retaddr pushed for RTS/RTL, $C842+1 is a labelled instruction
+C0:C832 .loword(loc_C0C84D-1)  # retaddr pushed for RTS/RTL, $C84C+1 is a labelled instruction
+C0:C889 .loword(loc_C0C8C6-1)  # retaddr pushed for RTS/RTL, $C8C5+1 is a labelled instruction
+C0:C8A8 .loword(loc_C0C8D0-1)  # retaddr pushed for RTS/RTL, $C8CF+1 is a labelled instruction
+C0:C90F .loword(sub_C0C94C-1)  # retaddr pushed for RTS/RTL, $C94B+1 is a labelled instruction
+C0:C92E .loword(loc_C0C956-1)  # retaddr pushed for RTS/RTL, $C955+1 is a labelled instruction
+C0:E8E4 .loword(loc_C0E8F7-1)  # retaddr pushed for RTS/RTL, $E8F6+1 is a labelled instruction
+C0:E922 .loword(loc_C0E935-1)  # retaddr pushed for RTS/RTL, $E934+1 is a labelled instruction
+C0:E957 .loword(loc_C0E968-1)  # retaddr pushed for RTS/RTL, $E967+1 is a labelled instruction
+C0:E98A .loword(loc_C0E99B-1)  # retaddr pushed for RTS/RTL, $E99A+1 is a labelled instruction
+C0:F132 .loword(sub_C0EFFD-1)  # retaddr pushed for RTS/RTL, $EFFC+1 is a labelled instruction
+C0:F66A .loword(data_DCD000)  # ptrimm, seeds.txt:262

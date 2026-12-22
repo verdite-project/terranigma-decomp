@@ -1,0 +1,7 @@
+# <range> <type>
+C0:FFE4-C0:FFE6 ptr16 to=code      # Cop
+C0:FFE6-C0:FFE8 ptr16 to=code      # Brk
+C0:FFEA-C0:FFEC ptr16 to=code      # Nmi
+C0:FFEE-C0:FFF0 ptr16 to=code      # Irq
+C0:FFF4-C0:FFF6 ptr16 to=code      # EmulationCop
+C0:FFFC-C0:FFFE ptr16 to=code      # Reset

@@ -1,0 +1,134 @@
+# Code map written by tools/dis/trace.py -- do not edit by hand.
+# Change the seeds (db/seeds.txt, trace.txt in this directory) and re-run the tracer.
+# code <range> <A width> <index width> <tier>   tier 1 = reached from a vector or a
+#   hand-verified seed, tier 2/3 = heuristic (see docs/database.md)
+# jumptable <range> ...  16-bit code pointers read by the dispatch at site=
+# immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
+# copargs <COP> +<n> ...  n bytes of parameters behind the COP; addresses among them at these offsets
+code C0:8000-C0:8007 m8 x8 t1
+code C0:8007-C0:8017 m16 x16 t1
+code C0:8017-C0:808D m8 x8 t1
+code C0:80DF-C0:818F m8 x16 t1
+code C0:818F-C0:81BE m16 x16 t1
+code C0:81BE-C0:81BF m16 x16 t1
+code C0:81BF-C0:8297 m8 x16 t1
+code C0:8378-C0:83B2 m16 x16 t1
+jumptable C0:83B2-C0:8592 site=C0:838D bank=80 m16 x16
+code C0:8592-C0:8F6D m16 x16 t1
+code C0:8F85-C0:8FB5 m16 x16 t1
+code C0:8FD5-C0:9E13 m16 x16 t1
+code C0:9E14-C0:9F15 m16 x16 t1
+code C0:9F21-C0:A24F m16 x16 t1
+code C0:A28B-C0:AF4C m16 x16 t1
+code C0:AF4C-C0:AF7F m16 x16 t1
+code C0:AF7F-C0:B055 m16 x16 t1
+code C0:B055-C0:BB39 m8 x16 t1
+code C0:BB39-C0:BB3B m16 x16 t1
+code C0:BB3B-C0:BB58 m8 x16 t1
+code C0:BB58-C0:BBD3 m16 x16 t1
+code C0:BBDB-C0:C584 m16 x16 t1
+code C0:C584-C0:C5AC m8 x16 t1
+code C0:C5AC-C0:C5FF m16 x16 t1
+code C0:C5FF-C0:C627 m8 x16 t1
+code C0:C627-C0:C6C9 m16 x16 t1
+code C0:C6C9-C0:C6F0 m8 x16 t1
+code C0:C6F0-C0:C746 m8 x16 t1
+code C0:C753-C0:C76D m16 x16 t1
+code C0:C76D-C0:C7E7 m8 x16 t1
+code C0:C7E7-C0:C85D m8 x16 t1
+code C0:C85D-C0:C8B9 m8 x16 t1
+code C0:C8C6-C0:C8E0 m16 x16 t1
+code C0:C8E0-C0:C93F m8 x16 t1
+code C0:C94C-C0:C966 m16 x16 t1
+code C0:C966-C0:C967 m8 x16 t1
+code C0:C967-C0:C9C1 m16 x16 t1
+code C0:CB91-C0:CC93 m16 x16 t1
+copargs C0:CC91 +4 bank=80
+code C0:CC97-C0:CD6C m16 x16 t1
+copargs C0:CD6A +4 bank=80
+code C0:CD70-C0:CD7D m16 x16 t1
+copargs C0:CD7B +4 bank=80
+code C0:CD81-C0:CD93 m16 x16 t1
+copargs C0:CD91 +4 bank=80
+code C0:CD97-C0:CDED m16 x16 t1
+copargs C0:CDEB +4 bank=80
+code C0:CDF1-C0:CDFC m16 x16 t1
+copargs C0:CDFA +4 bank=80
+code C0:CE00-C0:CEB1 m16 x16 t1
+code C0:CED1-C0:CF30 m16 x16 t1
+code C0:CF50-C0:CF67 m16 x16 t1
+copargs C0:CF65 +4 bank=80
+code C0:CF6B-C0:CF74 m16 x16 t1
+copargs C0:CF72 +4 bank=80
+code C0:CF78-C0:D1FB m16 x16 t1
+jumptable C0:D1FB-C0:D27B site=C0:D1F8 bank=80 m16 x16
+code C0:D27B-C0:D542 m16 x16 t1
+jumptable C0:D542-C0:D582 site=C0:D3A9 bank=80 m16 x16
+jumptable C0:D582-C0:D5C2 site=C0:D3B3 bank=80 m16 x16
+jumptable C0:D5C2-C0:D602 site=C0:D3BD bank=80 m16 x16
+jumptable C0:D602-C0:D642 site=C0:D3C7 bank=80 m16 x16
+jumptable C0:D642-C0:D682 site=C0:D309 bank=80 m16 x16
+code C0:D682-C0:D8E8 m16 x16 t1
+jumptable C0:D8E8-C0:D928 site=C0:D79D bank=80 m16 x16
+jumptable C0:D928-C0:D968 site=C0:D7A7 bank=80 m16 x16
+jumptable C0:D968-C0:D9A8 site=C0:D7B1 bank=80 m16 x16
+jumptable C0:D9A8-C0:D9E8 site=C0:D7BB bank=80 m16 x16
+jumptable C0:D9E8-C0:DA28 site=C0:D6FE bank=80 m16 x16
+code C0:DA28-C0:DC60 m16 x16 t1
+jumptable C0:DC60-C0:DCA0 site=C0:DB45 bank=80 m16 x16
+jumptable C0:DCA0-C0:DCE0 site=C0:DB4F bank=80 m16 x16
+jumptable C0:DCE0-C0:DD20 site=C0:DB59 bank=80 m16 x16
+jumptable C0:DD20-C0:DD60 site=C0:DB63 bank=80 m16 x16
+jumptable C0:DD60-C0:DDA0 site=C0:DAA5 bank=80 m16 x16
+code C0:DDA0-C0:DFDC m16 x16 t1
+jumptable C0:DFDC-C0:E01C site=C0:DEBB bank=80 m16 x16
+jumptable C0:E01C-C0:E05C site=C0:DEC5 bank=80 m16 x16
+jumptable C0:E05C-C0:E09C site=C0:DECF bank=80 m16 x16
+jumptable C0:E09C-C0:E0DC site=C0:DED9 bank=80 m16 x16
+jumptable C0:E0DC-C0:E11C site=C0:DE1C bank=80 m16 x16
+code C0:E15C-C0:E2FE m16 x16 t1
+copargs C0:E2FC +1 bank=80
+code C0:E2FF-C0:E44A m16 x16 t1
+copargs C0:E448 +1 bank=80
+code C0:E44B-C0:E59C m16 x16 t1
+copargs C0:E59A +1 bank=80
+code C0:E59D-C0:E6EB m16 x16 t1
+copargs C0:E6E9 +1 bank=80
+code C0:E6EC-C0:E730 m16 x16 t1
+code C0:E750-C0:E85C m16 x16 t1
+code C0:E87C-C0:E88F m16 x16 t1
+code C0:E8AF-C0:E8FD m8 x16 t1
+code C0:E8FD-C0:E93B m8 x16 t1
+code C0:E93B-C0:E96E m8 x16 t1
+code C0:E96E-C0:E9A1 m8 x16 t1
+code C0:E9A1-C0:EA4A m8 x16 t1
+code C0:EA4A-C0:EAE6 m8 x16 t1
+code C0:EAE6-C0:EC1B m8 x16 t1
+code C0:EC1B-C0:EC8A m8 x16 t1
+code C0:EC8A-C0:EC8B m8 x16 t1
+code C0:EC8B-C0:F3F1 m16 x16 t1
+code C0:F3F1-C0:F4AB m8 x16 t1
+code C0:F4AB-C0:F4AC m8 x16 t1
+code C0:F4AC-C0:F8FB m16 x16 t1
+copargs C0:F8F9 +5 bank=80
+code C0:F900-C0:F90B m16 x16 t1
+copargs C0:F909 +5 bank=80
+code C0:F910-C0:F914 m16 x16 t1
+copargs C0:F912 +5 bank=80
+code C0:F919-C0:F92B m16 x16 t1
+copargs C0:F929 +5 bank=80
+code C0:F930-C0:F932 m16 x16 t1
+copargs C0:F930 +1 bank=80
+code C0:F933-C0:F937 m16 x16 t1
+copargs C0:F935 +5 bank=80
+code C0:F93C-C0:F93E m16 x16 t1
+copargs C0:F93C +1 bank=80
+code C0:F93F-C0:F943 m16 x16 t1
+copargs C0:F941 +5 bank=80
+code C0:F948-C0:F94A m16 x16 t1
+copargs C0:F948 +1 bank=80
+code C0:F94B-C0:F9A0 m16 x16 t1
+code C0:F9A0-C0:FA26 m8 x16 t1
+code C0:FA4E-C0:FC72 m16 x16 t1
+code C0:FCD2-C0:FDA4 m16 x16 t1
+code C0:FE04-C0:FF0E m16 x16 t1

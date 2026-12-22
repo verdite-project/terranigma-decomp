@@ -1,0 +1,36 @@
+# Operand expressions derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
+# A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
+C4:D55C .loword(data_C4D5B1)  # mvn source of C4:D566
+C4:D566 data_C4D5B1,$7F0000  # mvn bank of C4:D566
+C4:D629 .loword(data_EA8000)  # xptr adc base, then the index of C4:D62D
+C4:D631 .loword(data_EA8000)  # xptr adc base, then the index of C4:D635
+C5:850A .loword(data_D2BC4B)  # xptr Y holds the address, used as the index of C5:8518
+C5:8515 .loword(data_D2BE4F)  # xptr Y holds the address, used as the index of C5:8518
+C5:E849 .loword(data_C5E996)  # mvn source of C5:E852
+C5:E852 data_C5E996,$7F0000  # mvn bank of C5:E852
+C5:E85B .loword(data_C5E996)  # mvn source of C5:E861
+C5:E861 data_C5E996,$7F0000  # mvn bank of C5:E861
+C5:E86A .loword(data_C5E996)  # mvn source of C5:E873
+C5:E873 data_C5E996,$7F0000  # mvn bank of C5:E873
+C5:E876 .loword(data_C5E996)  # mvn source of C5:E87C
+C5:E87C data_C5E996,$7F0000  # mvn bank of C5:E87C
+C5:E87F .loword(data_C5E996)  # mvn source of C5:E888
+C5:E888 data_C5E996,$7F0000  # mvn bank of C5:E888
+C5:E88B .loword(data_C5E996)  # mvn source of C5:E891
+C5:E891 data_C5E996,$7F0000  # mvn bank of C5:E891
+C5:E8B7 .loword(data_CD2CF5)  # mvn source of C5:E8BE
+C5:E8BE data_CD2CF5,$7F0000  # mvn bank of C5:E8BE
+C5:E8D4 .loword(data_CD2CF5)  # mvn source of C5:E8DB
+C5:E8DB data_CD2CF5,$7F0000  # mvn bank of C5:E8DB
+C5:F3A3 .loword(data_F1E981)  # mvn source of C5:F3AB
+C5:F3AB $800000 | ($3FFFFF & (data_F1E981)),$7F0000  # mvn bank of C5:F3AB
+C5:FAA2 .loword(data_C1E080)  # ptr16 stored to $0000, used as ($0000) at a known data bank
+C6:86A4 .loword(loc_C6861A-1)  # retaddr pushed for RTS/RTL, $8619+1 is a labelled instruction
+C6:8700 .loword(loc_C686F9-1)  # retaddr pushed for RTS/RTL, $86F8+1 is a labelled instruction
+C6:AA9C .loword(data_C6AC42)  # ptrimm, seeds.txt:258
+C7:96CD .loword(data_F287D9)  # xptr adc base, then the index of C7:96D1
+C7:96D5 .loword(data_F287D9)  # xptr adc base, then the index of C7:96D9
+CD:8B50 .loword(sub_C0805D)  # ptrimm, seeds.txt:259
+CD:8FF4 .loword(data_D9D4EB)  # mvn source of CD:8FFE
+CD:8FFE $800000 | ($3FFFFF & (data_D9D4EB)),$810000  # mvn bank of CD:8FFE
+CD:A8B1 .loword(data_C1F422)  # ptr24 low word to CD:A8B1, used by [$4302]

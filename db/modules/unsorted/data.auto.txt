@@ -1,0 +1,21 @@
+# Pointer fields derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
+# Words/longs inside data or codec ranges that the generator writes as label references.
+C2:97FB +$2 ptr16 bank=90  # ptrfield, seeds.txt:267
+C3:88B2 +$2 ptr16 bank=87  # ptrfield, seeds.txt:280
+C3:88B5 +$2 ptr16 bank=AD  # ptrfield, seeds.txt:281
+C3:892F +$2 ptr16 bank=87  # ptrfield, seeds.txt:282
+C3:8D2C +$2 ptr16 bank=84  # ptrfield, seeds.txt:271
+C3:8D3B +$2 ptr16 bank=87  # ptrfield, seeds.txt:283
+C3:92C2 +$2 ptr16 bank=86  # ptrfield, seeds.txt:261
+C3:92C7 +$2 ptr16 bank=86  # ptrfield, seeds.txt:263
+C4:87FE +$2 ptr16 bank=84  # ptrfield, seeds.txt:272
+C4:88E5 +$2 ptr16 bank=84  # ptrfield, seeds.txt:273
+C4:88FD +$2 ptr16 bank=84  # ptrfield, seeds.txt:274
+C4:88FF +$2 ptr16 bank=87  # ptrfield, seeds.txt:284
+C4:8BE0 +$2 ptr16 bank=84  # ptrfield, seeds.txt:294
+C4:8D34 +$2 ptr16 bank=84  # ptrfield, seeds.txt:292
+C4:8EA5 +$2 ptr16 bank=84  # ptrfield, seeds.txt:293
+C4:974E +$2 ptr16 bank=84  # ptrfield, seeds.txt:290
+C4:9758 +$2 ptr16 bank=84  # ptrfield, seeds.txt:291
+CD:B038 +$2 ptr16 bank=8D  # loaded at CD:B005, used as the index of CD:B00C
+D9:F9EA +$3 ptr24  # loaded at CD:957B/CD:9586 as address and bank

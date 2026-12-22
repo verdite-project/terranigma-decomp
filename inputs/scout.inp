@@ -1,0 +1,5 @@
+wait 900
+repeat 40
+press Start 4 56
+press A 4 56
+end
