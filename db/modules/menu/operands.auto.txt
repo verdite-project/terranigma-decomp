@@ -38,6 +38,7 @@ C5:C602 ^MenuWave_MathOffLines  # ptrarg bank of the call at C5:C607
 C5:C604 .loword(MenuWave_MathOffLines)  # ptrarg Y of the call at C5:C607
 C5:C60E ^MenuWave_NoWindowLines  # ptrarg bank of the call at C5:C613
 C5:C610 .loword(MenuWave_NoWindowLines)  # ptrarg Y of the call at C5:C613
+C5:CA44 .loword(Extra_TilesE48000)  # ptrimm, trace.txt:2
 C5:CCB4 .loword(Cursor_FlyScript)  # ptrimm, trace.txt:1950
 C5:CE7B .loword(Cursor_GoHomeScript)  # ptrimm, trace.txt:1951
 C5:CEF1 .loword(ItemDescriptions)  # ptrimm, seeds.txt:403

@@ -24,9 +24,9 @@ another one. `Menu_PlaceLists` and `Shop_SpellCosts` lie in bank D2.
 ## shops.txt
 
 ```
-shop map 01E flag 000 x 39 y 5 keeper 0 goods NAME
+shop map 123 flag 045 x 6 y 7 keeper 8 goods NAME        ; invented values
 NAME:
-    item 10 price 10 once
+    item 10 price 99 once
 ```
 
 | Field | Bytes | Meaning |

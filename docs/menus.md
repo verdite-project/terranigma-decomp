@@ -55,7 +55,7 @@ square grows out of the door by which the player comes.
 | Number | Kind | Question |
 |---|---|---|
 | $01-$0F | spell | page of the spells only |
-| $10-$2F | usable | use or equip |
+| $10-$2F | usable | use or equip; only $10-$1A exist (below) |
 | $30-$7B | held | equip |
 | $7C-$7F | passive | none, a text |
 | $80-$9F | weapon | wear |
@@ -123,6 +123,7 @@ bands behind the options and the status page, 7E:3F00 the blocks of the icons.
 - Ten maps have a plan but no room in it, so the cursor starts where the last plan left it ([formats/menus.md](formats/menus.md)).
 - `Save_Read` does not try the second copy.
 - `Menu_LoadScreen` with 6, 7 or 8 would crash; nobody passes these. Number 11 is a second entry for the closing loader and is not used.
+- The table of the item scripts (CD:C71C) has 11 entries, $10 to $1A. $1B to $2F have a placeholder as their name; the menu lets the player use one, and the game crashes.
 - No path leads to the BRK at C5:CED2. The byte at CD:A07F is not read.
 
 ## Runs
@@ -135,6 +136,10 @@ python tools/emu/batch.py run box --workers 4
 
 27 jobs go through every room with things put into the bag, and one shop. Together with the `menu_*` and `games_*` jobs of `extra.jsonl` they run every routine and entry of the module on the original. They are `forced`: things and flags
 come from the job, not from play. Pictures of such runs confirmed the names of the screens, the doors, the parts of the plan and the exchanged texts.
+
+On moved ROMs (`tools/emu/jobcmp.py run tools/emu/joblists/menu.jsonl`, as in [emulator-runs.md](emulator-runs.md)) the 27 jobs are identical on pad and 24 of them on rot. The other three, `box_status`, `box_actions` and
+`box_demonstrations`, show the same picture and hold other bytes in VRAM for some frames. These are tiles of the player's figure that no sprite shows: sets of tiles that go on from E1:BFFF to E1:C000, where the rotation cuts the bank, and
+one that the original seems to read past the end of bank E2.
 
 ## Open
 
