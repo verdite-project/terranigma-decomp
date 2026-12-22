@@ -24,8 +24,8 @@ C8:8148 local stand2
 C8:815C local stand3
 C8:816B local stand4
 C8:817F local stand5
-C8:81E6 data Crysta_FountainFigureHeader
-C8:81EB routine Crysta_FountainFigureScript
+C8:81E6 data Crysta_RoofChickenHeader
+C8:81EB routine Crysta_RoofChickenScript
 C8:81F4 local animate
 C8:8236 data Crysta_VoiceBehindDoorHeader
 C8:823B routine Crysta_VoiceBehindDoorScript
@@ -43,12 +43,12 @@ C8:8379 entry Crysta_ChildrenRest
 C8:837D local stand
 C8:83AB entry Crysta_JumpingChildATalk
 C8:83BE local afterTowers
-C8:8429 entry Crysta_JumpingChildATalkNotMap00A
+C8:8429 entry Crysta_JumpingChildATalkOtherMap
 C8:8462 routine Crysta_JumpingChildBScript
 C8:8474 local awake
 C8:8481 local talk
 C8:8494 local afterTowers
-C8:84E1 entry Crysta_JumpingChildBNotMap00A
+C8:84E1 entry Crysta_JumpingChildBOtherMap
 C8:850E data Crysta_GateHoleHeader
 C8:8511 routine Crysta_GateHoleScript
 C8:8519 local flag001Clear
@@ -181,7 +181,7 @@ C8:9F4D data Crysta_BoyLeaderHeader
 C8:9F52 routine Crysta_BoyLeaderScript
 C8:9F7A local beforeTower4
 C8:9F82 local refused
-C8:9F92 local notMap00C
+C8:9F92 local otherMap
 C8:9F9D local awake
 C8:9FA8 local live
 C8:9FB3 local flagsMatch
@@ -222,7 +222,7 @@ C8:A7E8 data Crysta_BoySecondHeader
 C8:A7ED routine Crysta_BoySecondScript
 C8:A815 local beforeTower4
 C8:A81D local refused
-C8:A82D local notMap00C
+C8:A82D local otherMap
 C8:A838 local awake
 C8:A843 local live
 C8:A84E local flagsMatch
@@ -240,7 +240,7 @@ C8:A9A6 data Crysta_BoyThirdHeader
 C8:A9AB routine Crysta_BoyThirdScript
 C8:A9D3 local beforeTower4
 C8:A9DB local refused
-C8:A9EB local notMap00C
+C8:A9EB local otherMap
 C8:A9F6 local awake
 C8:AA01 local live
 C8:AA0C local stand

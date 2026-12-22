@@ -6,6 +6,7 @@
     python tools/game/mapscripts.py maps [10-20]                 the maps with their names and the scripts of their lists
     python tools/game/mapscripts.py flags 21 [22 ..]             every place in the game that sets, clears or tests a story flag
     python tools/game/mapscripts.py map 21 [22 ..]               every place that goes to a map or tests its number
+    python tools/game/mapscripts.py looks C9:B57F [C9:8000-C9:A000]   the graphics of the actors and every other script that wears them
 
 Addresses are those of the database (C8:8000); a range is `start-end`, end not included. Numbers are hexadecimal.
 
@@ -156,7 +157,7 @@ class Book:
 
 # ---------------------------------------------------------------- the lists of the maps
 
-Entry = collections.namedtuple("Entry", "map kind x y param script cond")
+Entry = collections.namedtuple("Entry", "map kind x y param script cond gfx", defaults=(0,))
 
 
 def map_entries():
@@ -168,7 +169,7 @@ def map_entries():
             v = w16(base + 2 * m)
             if not v:
                 continue
-            todo, seen = [(base & 0x3F0000 | v, 2, "")], set()
+            todo, seen, gfx = [(base & 0x3F0000 | v, 2, "")], set(), 0
             while todo:
                 o, skip, cond = todo.pop()
                 o += skip
@@ -206,7 +207,8 @@ def map_entries():
                         cond = (cond + "," if cond else "") + "else " + yes
                         o = q + 2
                     else:
-                        out.append(Entry(m, "actor", R[o + 1], R[o + 2], R[o + 3], w24(o + 4), cond))
+                        gfx = w24(o + 7) or gfx                           # 0: those of the entry before
+                        out.append(Entry(m, "actor", R[o + 1], R[o + 2], R[o + 3], w24(o + 4), cond, gfx))
                         o += 16 if R[o + 3] & 0xC0 == 0xC0 else 10
     return out, names
 
@@ -548,7 +550,7 @@ class Reader:
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("what", choices=("table", "list", "maps", "flags", "map"))
+    ap.add_argument("what", choices=("table", "list", "maps", "flags", "map", "looks"))
     ap.add_argument("where", nargs="*")
     ap.add_argument("--text", type=int, default=240, help="most characters of a text in `list`; 0 = none")
     args = ap.parse_args()
@@ -563,6 +565,17 @@ def main():
     elif args.what == "list":
         for w in args.where:
             r.listing(*span(w), out=sys.stdout)
+    elif args.what == "looks":
+        wear = collections.defaultdict(lambda: collections.defaultdict(set))
+        for e in r.entries:
+            if e.gfx:
+                wear[e.gfx][off(e.script)].add(e.map)
+        for w in args.where:
+            a, b = span(w) if "-" in w else (off(int(w.replace(":", ""), 16)), None)
+            for g, scripts in sorted(wear.items()):
+                if any(a <= h < b if b else h == a for h in scripts):
+                    print("graphics %06X: %s" % (g, "; ".join("%s on %s" % (r.ref(h), ",".join("%03X" % m for m in sorted(ms)))
+                                                               for h, ms in sorted(scripts.items()))))
     elif args.what == "maps":
         a, b = (int(x, 16) for x in args.where[0].split("-")) if args.where else (0, MAPS)
         lists = collections.defaultdict(list)
