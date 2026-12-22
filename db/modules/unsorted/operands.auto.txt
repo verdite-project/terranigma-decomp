@@ -4,13 +4,6 @@ C4:D55C .loword(data_C4D5B1)  # mvn source of C4:D566
 C4:D566 data_C4D5B1,$7F0000  # mvn bank of C4:D566
 C4:D629 .loword(data_EA8000)  # xptr adc base, then the index of C4:D62D
 C4:D631 .loword(data_EA8000)  # xptr adc base, then the index of C4:D635
-C5:80FA .loword(data_C58160)  # ptrimm, seeds.txt:387
-C5:810A .loword(data_C58176)  # ptrimm, seeds.txt:388
-C5:850A .loword(data_D2BC4B)  # xptr Y holds the address, used as the index of C5:8518
-C5:8515 .loword(data_D2BE4F)  # xptr Y holds the address, used as the index of C5:8518
-C5:872F .loword(Font)  # ptrimm, seeds.txt:389
-C5:93B2 .loword(Font)  # ptrimm, seeds.txt:390
-C5:9EF3 .loword(TextCursor)  # ptrimm, seeds.txt:391
 C5:D2BF .loword(data_F3DDB2)  # ptrimm, seeds.txt:392
 C5:E849 .loword(data_C5E996)  # mvn source of C5:E852
 C5:E852 data_C5E996,$7F0000  # mvn bank of C5:E852
