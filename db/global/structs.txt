@@ -1,0 +1,180 @@
+# Structs shared by every module. Format: docs/database.md of the toolkit; the design is explained in docs/engine.md.
+
+# Actor: one thing in the world with a script (player, person, monster, effect, invisible helper).
+# 63 records of $40 bytes at 7E:1000-1FBF. X = address of the record ($1000 + n * $40), D = 0, so a field is `absolute,x`.
+# The same X addresses the three extension planes: ActorMotion at 7F:0000,x, ActorHooks at 7F:1000,x, ActorWork at 7F:2000,x.
+# $1FC0 is a dummy record that a failed allocation returns. Bytes $30-$3F have no user.
+struct Actor size=$40
+  $00 2 xPos           # pixels on the map, middle of the feet
+  $02 2 yPos           # pixels on the map, feet; map cell row = (yPos - $10) / $10
+  $04 2 flags          # AF_*
+  $06 2 flags2         # AF2_*
+  $08 2 oamAttr        # exclusive-ored into the attribute word of each sprite: bit 15 vertical flip, bit 14 horizontal flip, $3000 priority, $0E00 palette, $0100 tile bit 8
+  $0A 2 script         # address where the script goes on at the next pass
+  $0C 2 scriptBank     # its bank
+  $0E 2 wait           # frames until the script runs again, counted down by the actor pass; Anim_NextStep writes the time of the step here
+  $10 2 frameSet       # address of the frame set (animation table and sprite pieces)
+  $12 2 frameSetBank   # its bank
+  $14 2 facing         # FACING_*: 0 down, 1 up, 2 left, 3 right
+  $16 2 level          # height class: 0 or 1, chosen by the tile the actor stands on (table 80:FA2E at the start, 80:CEB1 for the player); index part of the tile jump tables, and an attack only meets targets of its own level
+  $18 2 extentLeft     # frame box for the on-screen test and drawing: left edge, distance from xPos
+  $1A 2 extentTop      # top edge, distance from yPos
+  $1C 2 extentRight    # right edge
+  $1E 2 extentBottom   # bottom edge
+  $20 2 animStep       # number of the next step of the animation
+  $22 2 loopCount      # rounds left for the ..LoopWait services
+  $24 2 helperPhase    # camera helper: 0 on the way out, not 0 after COP_END_CAMERA_MOVE; free for other scripts
+  $26 2 spawnParam     # parameter byte of the spawn list entry; children start with 0 and use it as they like
+  $28 2 xVelTimer      # frames left of the current entry of the x velocity list
+  $2A 2 yVelTimer      # the same for y
+  $2C 2 prev           # list links: record in front of this one, 0 = first
+  $2E 2 next           # record behind it, 0 = last
+end
+
+# First extension plane, 7F:0000 + X.
+struct ActorMotion size=$40
+  $00 2 loopStart      # COP_LOOP_BEGIN: address of the loop body
+  $00 2 unused00       view=wave
+  $02 2 loopsLeft      # rounds left of it
+  $04 2 returnAddr     # COP_CALL_SCRIPT: where COP_RETURN goes on; 0 = nowhere
+  $06 2 returnBank
+  $08 2 anim           # animation number in the frame set; negative = none
+  $0A 2 pieces         # address of the current frame: four signed bytes each for the body box, the attack box and the hit box (x, width, y, height), at +$0C the number of pieces, then the pieces
+  $0C 2 xVel           # last step from the x velocity list
+  $0E 2 yVel           # the same for y
+  $10 2 xVelList       # next entry of the x velocity list, 0 = none. An entry is a pair of words: frames, pixels per frame
+  $12 2 yVelList
+  $14 2 xVelRestart    # start of the list, taken again when an animation repeats (COP_ANIM_LOOP_WAIT)
+  $16 2 yVelRestart
+  $18 2 xStep          # pixels to move in this pass; Actor_Move uses it up
+  $1A 2 yStep
+  $1C 2 turnTime       # COP_CHASE_INIT: frames between two aims; saved returnAddr while a talk or spell script runs
+  $1E 2 parent         # record that created this one; $FFFF = root of a family
+  $20 2 talkRoutine    # COP_SET_TALK_SCRIPT, 0 = none
+  $22 2 velTable       # velocity table: two list addresses (x, y) for each number
+  $24 2 velTableBank   # its bank; 0 = bank $7F, with absolute list addresses
+  $26 2 velListBase    # added to the list addresses when velTableBank is not 0
+  $28 2 boxX           # body box for the map and for pushing: left edge, distance from xPos
+  $2A 2 boxWidth
+  $2C 2 boxY           # top edge, distance from yPos
+  $2E 2 boxHeight
+end
+
+# Second extension plane, 7F:1000 + X: scripts that events start, and the fight values. An address of 0 = no script;
+# without a bank of its own a script is in ActorWork::ownBank.
+struct ActorHooks size=$40
+  $00 2 onSlope        # EV_SLOPE: walked against a tile of type 6 or 7
+  $02 2 onWallLeft     # EV_WALL_LEFT, used once
+  $04 2 onWallRight    # EV_WALL_RIGHT, used once
+  $06 2 onWallUp       # EV_WALL_UP, used once
+  $08 2 onWallDown     # EV_WALL_DOWN, used once
+  $0A 2 onDoorTile     # EV_TILE_CD: walked against a tile of type $C or $D
+  $0C 2 onLedge        # EV_LEDGE: walked over the edge of a tile of type 8-$B from level 1
+  $0E 2 onParried      # EV_PARRIED: its attack box met the parry box of the target
+  $10 2 onHitTarget    # EV_HIT_TARGET: its attack met a target
+  $12 2 deathScript    # EV_DEATH; 0 = 85:E313
+  $14 2 deathScriptBank
+  $16 2 onHitScript    # EV_HIT: hit without harm; $FFFF = 87:CA22
+  $18 2 breakScript    # EV_BREAK and COP_RUN_BREAK_SCRIPT; third long word of the spawn list entry, or COP_SET_HIT_SCRIPTS
+  $1A 2 breakScriptBank
+  $1C 2 clearedFlag    # number of the monster-cleared flag from the spawn list
+  $1E 2 mapChangeNo    # low byte: record of the table 8D:B90A for COP_CHANGE_MAP_BY_TABLE
+  $20 2 stunTimer      # not 0 = cannot be hit. Above 0: counts down and clears AF_FROZEN at the end. Below 0: counts up, the sprite blinks
+  $22 2 statRecord     # address of its entry in the monster table (8D:BCC3), 0 = no stats
+  $24 2 isCounted      # 1 = counted in monstersLeft until it dies
+  $26 2 savedScript    # script that EV_HURT interrupted
+  $28 2 savedScriptBank
+  $2A 2 hp
+  $2C 2 attackKind     # number of the attack (0 = none): scales the damage
+  $2E 2 familyRoot     # record of the family's root, 0 = none
+end
+
+# Third extension plane, 7F:2000 + X: events, and working space that several services share. Only one of them can be active.
+struct ActorWork size=$40
+  $00 2 work0
+  $00 2 travelled      view=move     # COP_MOVE_TO: frames done
+  $00 2 halfWidth      view=arc      # COP_ARC: half the way in x
+  $00 2 angle          view=orbit
+  $00 2 cameraHelper   view=camera   # record of the helper actor
+  $02 2 work2
+  $02 2 travelTime     view=move     # frames for the way; bit 15 up, bit 14 left
+  $02 2 halfHeight     view=arc
+  $02 2 orbitEnd       view=orbit
+  $02 2 targetX        view=helper   # camera helper
+  $04 2 workX
+  $04 2 centerX        view=arc
+  $04 2 offsetX        view=orbit
+  $04 2 chaseXStep     view=chase
+  $04 2 startX         view=helper
+  $06 2 workY
+  $06 2 centerY        view=arc
+  $06 2 offsetY        view=orbit
+  $06 2 chaseYStep     view=chase
+  $06 2 startY         view=helper
+  $08 2 work8
+  $08 2 movedXY        view=move     # low byte: x pixels done, high byte: y pixels done
+  $08 2 phase          view=arc      # 0-$7F
+  $08 2 radiusStep     view=orbit
+  $08 2 chaseSpeed     view=chase    # low byte: pixels a frame, high byte: pause after a step
+  $08 2 targetY        view=helper
+  $0A 2 animTimer      # frames left of the step for the services that run the script in every frame
+  $0A 2 radius         view=orbit
+  $0C 2 workC
+  $0C 2 arcSigns       view=arc      # bit 1: start on the left, bit 0: start above
+  $0C 2 centerActor    view=orbit
+  $0C 2 chaseTarget    view=chase
+  $0E 2 workE
+  $0E 2 angleStep      view=orbit
+  $0E 2 chaseCode      view=chase    # address in bank $87 of the part that runs next
+  $10 2 savedChaseCode
+  $12 2 work12
+  $12 2 chaseTime      view=chase    # frames left, negative = no end
+  $12 2 orbitAnimTimer view=orbit
+  $14 2 velNumber      # player: velocity number set by COP_IF_PAD_DIR_MOVE_PLAYER; COP_PLAY_SONG child: the song; COP_MOVE_TO: rounds left; saved returnBank while a talk script runs
+  $16 2 gfxSet         # graphics set of an actor with streamed tiles
+  $18 2 wanderStyle    # COP_SET_WANDER_STYLE
+  $1A 2 counter        # number to show in BCD, frames to shake, metatile or row of the map services
+  $1C 2 startY2        # COP_MOVE_CAMERA_TARGET: y where the helper starts (x in counter)
+  $1E 2 events         # EV_*: what happened since the last pass; bit 15 = events are switched off
+  $20 2 ownBank        # bank of the actor's scripts
+  $22 2 spellAction    # COP_SET_SPELL_REACTION: script flag or script address
+  $24 2 spellNumber    # its spell, 0 = none
+  $26 2 talkChoice     # COP_SET_TALK_TEXT
+  $28 2 talkFlag       # its flag, 0 = none
+  $2A 2 ignoresHit     # 1 = the last blow does not start onHitScript
+end
+
+# Task: a small background script (palettes, tile animations, HDMA effects). 16 records of $10 bytes at 7E:0E00-0EFF,
+# X = address of the record. TaskMotion at 7F:0000,x and TaskWork at 7F:0100,x belong to it.
+struct Task size=$10
+  $00 2 prev           # list links, 0 = first
+  $02 2 next           # 0 = last
+  $04 2 flags          # TF_*
+  $06 2 loopCount      # parameter of COP_TASK_PARAM; rounds left
+  $08 2 step           # number of the next animation step
+  $0A 2 script
+  $0C 2 scriptBank
+  $0E 2 wait           # frames until the script runs again
+end
+
+struct TaskMotion size=$10
+  $00 2 loopStart
+  $02 2 loopsLeft
+  $04 2 returnAddr
+  $06 2 returnBank
+  $08 2 anim           # number of the palette or tile animation; COP_CROSS_FADE: number of steps
+  $0A 2 stepTime       # frames of the current step; COP_WAVE_STEP: phase; COP_CROSS_FADE: steps done
+  $0C 2 waveTimer      # COP_WAVE_STEP
+  $0E 2 waveBuffer     # COP_WAVE_INIT: buffer in bank $7E
+end
+
+struct TaskWork size=$10
+  $00 2 owner          # actor that started the task
+  $02 2 param          # COP_START_CIRCLE: growth; COP_START_BEAM: type
+  $04 2 animBank       # bank of the animation data
+  $06 2 animBase       # start of the animation tables there
+  $08 2 stepsLeft      # repetitions of the current entry
+  $0A 2 source         # palette or tile data of the next step; wave: height
+  $0C 2 dest           # address in paletteBuffer, or VRAM address; wave: angle step
+  $0E 2 byteCount
+end

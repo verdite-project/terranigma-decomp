@@ -1,0 +1,149 @@
+# RAM symbols shared by every module. Format: docs/database.md of the toolkit. Records: db/global/structs.txt, design: docs/engine.md.
+# --- records
+7E:1000 $FC0 actors           of=Actor note=63 actor records of $40 bytes
+7E:1FC0 $40 dummyActor        of=Actor note=record that a failed allocation returns; nothing runs it
+7F:0000 $40 actorMotion       of=ActorMotion note=first extension plane, indexed with the address of the actor record: real bytes 7F:1000-1FFF
+7F:1000 $40 actorHooks        of=ActorHooks note=second extension plane, indexed with the address of the actor record: real bytes 7F:2000-2FFF
+7F:2000 $40 actorWork         of=ActorWork note=third extension plane, indexed with the address of the actor record: real bytes 7F:3000-3FFF
+7E:0E00 $100 tasks            of=Task note=16 task records of $10 bytes
+7F:0000 $10 taskMotion        scope=task of=TaskMotion note=indexed with the address of the task record: real bytes 7F:0E00-0EFF
+7F:0100 $10 taskWork          scope=task of=TaskWork note=indexed with the address of the task record: real bytes 7F:0F00-0FFF
+# --- lists
+7E:0F00 $80 freeActorStack    note=addresses of the free actor records; freeActorTop points behind the lowest, 0 ends it
+7E:007A 2 freeActorTop        note=address in freeActorStack of the next free record
+7E:007C 2 firstTask           note=head of the task list, 0 = empty
+7E:007E 2 lastTask
+7E:0080 2 taskBitmap          note=bit n = task record n is in use
+7E:0DFA 2 firstActor          note=head of the actor list, 0 = empty
+7E:0DFC 2 lastActor
+7E:0DEA 2 playerActor         note=record of the player
+7E:0DEC 2 cameraActor         note=record the camera follows
+7E:0DEE 2 controllerActor     note=record of the script that reads the pad for the player (bank $84)
+7E:0DF0 2 streamedActor1      note=actor whose sprite tiles are copied to VRAM slot $E0
+7E:0DF2 2 streamedActor2      note=the same for slot $E8
+7E:0DF4 2 carriedActor        note=companion record that follows the player (84:D6C1 gives it a script)
+7E:0DF8 2 spellActor          note=attacker of the spell collision test 85:D42B
+# --- frame
+7E:0042 2 frameCounter        note=counted up by the NMI
+7E:0044 2 waveCounter         note=counted up by the NMI, kept over the pause; drives the wave tables
+7E:0488 2 mapLoading          note=map change in progress: no text and no poison steps
+7E:049A 2 actorsFrozen        note=not 0: only AF2_SPELL actors run in spell frames, no fights
+7E:049C 2 pauseBlockers       note=not 0: Start does not pause (bit 0 a song is being changed)
+7E:049E 2 mainFrame           note=address in bank $80 of the part of the main loop for frameMode
+7E:04A0 2 frameMode           note=FM_*
+7E:4518 2 spellOver           note=not 0: actors with AF2_SPELL_EFFECT and tasks with TF_SPELL are deleted
+7E:0918 2 activeSpell         note=number of the spell being cast
+7E:0916 2 spellDrawMask       note=flags of the actors drawn in spell frames; bit 15 = all
+# --- pad
+7E:0454 2 padHeld             note=PAD_*: buttons down after padIgnore and padDisabled
+7E:0456 2 pad1Raw
+7E:0458 2 pad2Raw
+7E:045A 2 padIgnore           note=buttons that count as up until they are released
+7E:045C 2 padRepeat           note=buttons of padIgnore that come back after padRepeatTimer
+7E:045E 2 padDisabled         note=buttons that count as up as long as their bit is set
+7E:0460 2 padRepeatTimer
+7E:0462 2 padRecordMode       note=0 normal, 1 records the pad through $E1, 2 plays it
+7E:0408 $10 randomState       note=16 bytes, advanced by 86:8236
+7E:0402 6 copyRoutine         note=MVN in RAM, called with jsr; its operand bytes at 7E:0404 are set before: target bank, source bank (X source, Y target, A bytes - 1)
+# --- map change
+7E:047C 2 nextMap             note=requested map, 0 = none
+7E:047E 2 currentMap
+7E:0480 2 mapIndex            note=map number * 2
+7E:0482 2 previousMap
+7E:0484 2 mapChangeKind       note=bits 0-2: way of the screen change
+7E:048A 2 mapFlags            note=MAPF_*
+7E:048C 2 worldPlace5         note=place on map 5 (COP_ENTER_WORLD_MAP5)
+7E:048E 2 worldPlace2         note=place on map 2 (COP_ENTER_WORLD_MAP2)
+7E:0490 2 arrivalAnim         note=animation the player arrives with; bits 4-7 the arrival script
+7E:0492 2 arrivalX
+7E:0494 2 arrivalY
+7E:0498 2 monstersLeft        note=counted monsters (spawnParam bit 7) still alive
+7E:0600 2 returnMap           note=first return record: map, facing, x, y
+7E:0602 2 returnFacing
+7E:0604 2 returnX
+7E:0606 2 returnY
+7E:0608 2 returnMap2          note=second return record
+7E:060A 2 returnFacing2
+7E:060C 2 returnX2
+7E:060E 2 returnY2
+# --- sound
+7E:04B2 2 mapSong             note=song number of COP_PLAY_MAP_SONG
+7E:04B4 2 loadedSong
+7E:04B6 1 soundPort2          note=value for APUIO2, sent and cleared by the NMI every other frame
+7E:04B7 1 soundPort3          note=value for APUIO3, the same
+7E:04B8 2 songRequest         note=song to upload; $FFFF = done
+# --- PPU
+7E:04D2 2 ppuQueueLost        note=writes that found the queue full
+7E:04D4 2 ppuQueueCount       note=entries waiting in ppuQueue, at most 16
+7E:04D6 $20 ppuQueue          note=pairs of PPU register number and value, written by 86:8260 in the vertical blank
+7E:0082 2 vramQueueEnd        note=end of the VRAM transfer queue at 7E:0920
+7E:0084 2 vramQueueBytes      note=bytes in it, limit $281
+7E:0086 1 hdmaChannels        note=HDMAEN of this frame
+7E:0088 1 hdmaNextBit         note=bit of the next free channel
+7E:008A 2 hdmaNextEntry       note=offset of the next free channel record at $8C
+7E:0910 2 tileQueueEnd        note=bytes in the metatile queue at 7E:088E, limit $80
+7E:0A00 $200 oamBuffer        note=sprite list for the DMA of the NMI
+7E:0C00 $20 oamHighBuffer
+7E:0C20 2 oamBytes            note=used bytes of oamBuffer
+7E:0C24 $FC drawList          note=actors on the screen in drawing order, 0 ends it; while it is built: pairs of sort key and actor
+7F:0600 $200 paletteBuffer    note=all colours, copied to CGRAM by every NMI
+7F:0800 3 fixedColors         note=three writes to COLDATA for every NMI
+# --- scrolling
+7E:080E 2 cameraX             note=wanted scroll position of BG1
+7E:0812 2 cameraY
+7E:0810 2 cameraX2            note=the same for BG2
+7E:0814 2 cameraY2
+7E:081E 2 scrollX             note=scroll position of BG1
+7E:0822 2 scrollY
+7E:0820 2 scrollX2            note=of BG2
+7E:0824 2 scrollY2
+7E:0868 2 scrollMode          note=SCROLL_*
+7E:0866 2 screenHeight
+7E:0874 2 cameraMinX          note=limits of the camera in pixels
+7E:0876 2 cameraMinY
+7E:0878 2 cameraMaxX
+7E:087A 2 cameraMaxY
+# --- player
+7E:0952 2 playerLeft          note=player x - 8
+7E:0954 2 playerTop           note=player y - 16
+7E:0956 2 playerFacing        note=copy of the player's facing
+7E:0958 2 safeX               note=last place on firm ground
+7E:095A 2 safeY
+7E:095C 2 safeFacing
+7E:0962 2 playerTileX
+7E:0964 2 playerTileY
+7E:0966 2 playerX             note=copy of the player's x
+7E:0968 2 playerY             note=player's y - 8
+7E:096E 2 pushTimer           note=frames the player has walked against a tile of type 5
+7E:0970 2 playerHeight        note=height of the player's picture above the ground (jump), negative = up
+7E:0978 2 playerFlags         note=copy of the player's Actor::flags
+7E:097A 2 playerFlags2        note=copy of the player's Actor::flags2
+7E:097C 2 playerState         note=PS_*
+7E:097E 2 playerRequest       note=bits tested by COP_IF_PLAYER_BUSY; the walking scripts clear it
+7E:0980 2 playerMoveModes     note=PM_*
+7E:0986 2 playerStatus        note=bits 10-11 not attackable / jumping in this frame (Player_UpdateTerrain), bits 12-13 the same of the last frame, bit 9 cleared by the walking scripts
+7E:0999 2 carriedHeight       note=height of carriedActor's picture
+7E:04D0 2 playerPalette       note=player palette in use, $FFFF = none
+7E:0657 2 maxHp
+7E:065D 2 playerHp
+7E:066C 2 playerAilments      note=status bits, highest first with one timer each at 0670
+# --- game data
+7E:0640 $40 gameVars          note=BCD words for COP_IF_VAR and COP_CHANGE_VAR; the money and the statistics lie in the same space
+7E:0648 2 activeItem
+7E:064A 2 activeWeapon
+7E:064C 2 activeArmor
+7E:0694 3 money               note=BCD, 6 digits
+7E:06C0 $E0 scriptFlags       note=script flags, bit n & 7 of byte n / 8
+7E:07A0 $4D clearedFlags      note=one bit per monster that stays defeated, numbered as scriptFlags
+7F:8160 $40 gameVars2         note=BCD words for COP_IF_VAR2 and COP_CHANGE_VAR2
+7E:09C7 2 itemNumber          note=argument of the inventory routines 8D:9653, 96A0, 96ED
+7E:09CB 3 moneyAmount         note=argument of 8D:95DB and 95FF
+# --- text
+7E:0DC0 2 textPtr             note=text stream 1 (window): address; bank in textBank, 0 = nothing runs
+7E:0DC2 2 textBank
+7E:099D 2 text2Ptr            note=text stream 2
+7E:099F 2 text2Bank
+# --- windows
+7E:00F7 2 beamSize            note=size of the window of COP_START_BEAM
+7E:0474 2 windowEffectSize    note=size parameter of COP_WINDOW_EFFECT
+7E:0476 2 windowEffectActor   note=actor it belongs to
