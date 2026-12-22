@@ -161,6 +161,6 @@ Not seen: rapid thrusts and lunge in all four directions, teetering, pushing, th
 
 ## Open
 
-- What a kind of attack is worth, and the boxes of the weapons: fight code.
+- What a kind of attack is worth stands in [battle.md](battle.md) (`Damage_ApplyElements`); the boxes of the weapons are not described.
 - 87:8FDE and 85:EF9C are spawned with the player; the first is `Camera_FollowPlayer`, the second belongs to the fight module.
 - The actor header of the demo begins one byte before its file, at C7:F357.
