@@ -338,8 +338,9 @@ CE:B218 head Shows the text of the repelled hit, if no other text is on the scre
 CE:B243 head Header of Enemy_SabredogScript (docs/actors-spawn.md).
 CE:B248 head Sabredog, a wolf (monsters 24 and 25). spawnParam counts the helpers it has called, startY2 keeps its hit
 CE:B248 head points at the start for them.
-CE:B263 pre Within $40 pixels: three jumps and a bite in the direction of the player. Else runs towards the
-CE:B263 pre player, or at random; one time in 32 it howls.
+CE:B256 head Until it is on the screen and the player within $80 pixels.
+CE:B263 head Loop. Within $40 pixels: three jumps and a bite in the direction of the player. Else runs towards the
+CE:B263 head player, or at random; one time in 32 it howls.
 CE:B36F pre With less than two helpers: creates a Sabredog that runs out of the screen first. The new one gets
 CE:B36F pre spawnParam 3 (it calls no one), the hit points of the start, and the caller in counter.
 CE:B3DB head Called Sabredog: hidden, runs down until it is off the screen, then comes back up as an ordinary one and is
@@ -697,7 +698,10 @@ CE:E1E9 head wider without attack.
 CE:E35B head Helper of the swarm: a speech every 300 frames.
 CE:E368 head Shows the next of ten speeches and counts ghostSpeech; nothing while a text is on the screen or ghostBeaten
 CE:E368 head is set.
-CE:E57F head Waits until no text is on the screen and shows the speech of the end.
+CE:E53D head No caller: like Enemy_MiserlyGhost_LastSpeech with Map3C7_Text2, a sentence that is not among the ten of
+CE:E53D head Enemy_MiserlyGhost_Scold.
+CE:E57F head Shows the speech of the end. The test is the wrong way round against the other messages: it waits until a
+CE:E57F head text is on the screen, and COP_SHOW_TEXT then waits for its end.
 CE:E5BD head Header of Enemy_ShipGhostScript (docs/actors-spawn.md).
 CE:E5C2 head Ghosts of map 3AD (monster 29), gone when flag $AB is set. The actor is the hidden manager; counter = hits
 CE:E5C2 head still needed (3). Starts with flag 1 and the player within $30 pixels.
@@ -901,6 +905,7 @@ CF:8614 head random it opens for 60 rounds, sends one large seed (Boss_Parasite_
 CF:8614 head (Boss_Parasite_FlyingSeed0). spawnParam = seeds on the way; until it is 0 nothing else happens.
 CF:8614 head Boss_Parasite_Roots runs all the time.
 CF:875F head Seed that flies out and then follows the player until it is destroyed (1 hit point).
+CF:8770 head Common part of the six: 1 hit point, can be hit from now on.
 CF:87BE head The same with another way out and the values of entry $13.
 CF:87D2 head The same.
 CF:87E6 head The same.
@@ -996,7 +1001,7 @@ CF:9531 head $18 right.
 CF:9545 head $28 right.
 CF:9559 head $38 right.
 CF:956D head $48 right.
-CF:9581 pre Common part of the ten: flies to its place, burns, and is deleted.
+CF:9581 head Common part of the ten: flies to its place, burns, and is deleted.
 CF:95C7 head Scythe on the left: swings out, goes to the player, and comes back.
 CF:9610 head Comes back to the god and counts its spawnParam down.
 CF:963B head Scythe on the right.
@@ -1073,6 +1078,7 @@ CF:A378 head necks, shows the first message, waits until the player has landed, 
 CF:A430 head Head of the right neck. Loop: moves in a small way; while a starfish sits on Gossie or the player
 CF:A430 head (starfishAttached) it breathes fire at times.
 CF:A4E4 head Link of the right neck: half way between its neighbours in the actor list.
+CF:A4F5 head Every frame: place = middle between the actors in front and behind; both necks.
 CF:A51E head Hidden actor at the root of a neck.
 CF:A521 head Head of the left neck, the same behaviour.
 CF:A5CE head Link of the left neck.

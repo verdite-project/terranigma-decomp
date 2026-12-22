@@ -109,3 +109,8 @@ seed 8F:DAB3 m16 x16 t2 entry
 # --- the ends of both banks: rests of an earlier state of the same scripts, then zeros with single bits set
 filler CE:FE5F-CF:0000
 filler CF:EAE4-D0:0000
+seed 8E:E53D m16 x16 t2       # between two texts of the miserly ghost; no caller
+# --- addresses in constants: scripts of the actors that nothing places
+ptrimm CE:9E11 bank=8E
+ptrimm CE:A30F bank=8E
+ptrimm CE:FA7F bank=8E

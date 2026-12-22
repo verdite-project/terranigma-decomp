@@ -1,0 +1,17 @@
+# Constants of the enemy module. Format: docs/database.md of the toolkit.
+YETI_THROWS_ICE        1 YetiPhase    # the block of ice appears over the yeti
+YETI_ICE_FALLS         2 YetiPhase    # its pieces fall
+YETI_BLIZZARD          3 YetiPhase    # gusts push the player
+YETI_ENDS              4 YetiPhase    # the pieces melt, the fight is over
+BATS_WHOLE             0 BatState     # Dark Morph has its own shape
+BATS_FLY               1 BatState     # the eight bats fly
+BATS_RETURN            2 BatState     # they are called back; + 1 for each that has arrived
+BATS_ALL_BACK         10 BatState
+GIANT_STRIKES_RIGHT    1 GiantOrder   # spawnParam of the head: what the body shall do
+GIANT_STRIKES_LEFT     2 GiantOrder
+GIANT_SPITS_FIRE       3 GiantOrder
+MARY_BUSY              0 MarySignal   # spawnParam of Bloody Mary: a helper is under way
+MARY_READY             1 MarySignal   # the helper is back
+MARY_HUNTS             2 MarySignal   # the triangle hunts the player
+PARASITE_GAS_STOPS $8000 ParasiteFlag
+MARY_HUNT_MOVES       60              # short moves of the triangle in one hunt

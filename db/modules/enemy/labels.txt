@@ -6,6 +6,7 @@ CE:8000 data    Enemy_DoumaFromFlagHeader
 CE:8005 routine Enemy_DoumaFromFlagScript
 CE:8008 data    Enemy_DoumaHeader
 CE:800D routine Enemy_DoumaScript
+CE:8019 local   start
 CE:802E entry   Enemy_Douma_Sleep
 CE:803B routine Enemy_Douma_Act
 CE:804F local   alignedX
@@ -14,14 +15,24 @@ CE:8063 local   alignedY
 CE:806D local   wander
 CE:8075 local   rest
 CE:807F local   restFacing
+CE:808F local   restSide
+CE:8097 local   restDown
+CE:809F local   restUp
 CE:80A7 local   step
+CE:80BE local   stepSide
+CE:80C6 local   stepDown
+CE:80CE local   stepUp
 CE:80D6 local   below
+CE:80E9 local   calmBelow
 CE:80F1 local   spitDown
 CE:8121 local   above
+CE:8134 local   calmAbove
 CE:813C local   spitUp
 CE:816C local   right
+CE:817F local   calmRight
 CE:8187 local   spitRight
 CE:81B7 local   left
+CE:81CC local   calmLeft
 CE:81D4 local   spitLeft
 CE:8204 entry   Enemy_Douma_MissileLeft
 CE:8225 entry   Enemy_Douma_MissileRight
@@ -63,6 +74,7 @@ CE:84D7 local   fly
 CE:84E0 routine Enemy_Douma_LandSide
 CE:850E routine Enemy_Douma_LandVertical
 CE:853C entry   Enemy_Douma_BreathMessage
+CE:8544 local   show
 CE:854A local   delete
 CE:854D data    Enemy_Douma_BreathText
 
@@ -159,6 +171,7 @@ CE:8B3E local   jump
 CE:8B57 local   rest
 CE:8B5F routine Enemy_QuakerUnused_Shadow
 CE:8B68 entry   Enemy_QuakerUnused_Message
+CE:8B70 local   show
 CE:8B76 local   delete
 CE:8B79 data    Enemy_QuakerUnused_Text
 
@@ -266,6 +279,7 @@ CE:9370 local   fly
 CE:9379 local   hitWall
 CE:93BC local   storeHp
 CE:93C8 entry   Enemy_Yeti_Message
+CE:93D0 local   show
 CE:93D6 local   delete
 CE:93D9 data    Enemy_Yeti_Text
 
@@ -322,6 +336,7 @@ CE:9671 local   dodgeUpMove
 CE:967A local   tryStabUp
 CE:9682 local   stabUp
 CE:9698 entry   Enemy_Rakshaki_DodgeMessage
+CE:96A0 local   show
 CE:96A6 local   delete
 CE:96A9 data    Enemy_Rakshaki_DodgeText
 CE:96C6 routine Enemy_Rakshaki_Unused96C6
@@ -408,6 +423,7 @@ CE:9C77 entry   Enemy_Basilisk_HoldPlace
 CE:9C9A local   facesLeft
 CE:9CAE local   return
 CE:9CB0 entry   Enemy_Basilisk_SqueezeMessage
+CE:9CB8 local   show
 CE:9CBE local   delete
 CE:9CC1 data    Enemy_Basilisk_SqueezeText
 
@@ -752,14 +768,15 @@ CE:B1D7 entry   Enemy_Pupila_PlayerThrownLeft
 CE:B1D9 entry   Enemy_Pupila_PlayerThrownSide
 CE:B1FF local   land
 CE:B218 entry   Enemy_Pupila_Message
+CE:B220 local   show
 CE:B226 local   delete
 CE:B229 data    Enemy_Pupila_Text
 
 # --- sabredog.s
 CE:B243 data    Enemy_SabredogHeader
 CE:B248 routine Enemy_SabredogScript
-CE:B256 local   wait
-CE:B263 local   act
+CE:B256 entry   Enemy_Sabredog_Wait
+CE:B263 entry   Enemy_Sabredog_Act
 CE:B273 local   near
 CE:B27D local   nearLeft
 CE:B287 local   nearRight
@@ -796,12 +813,15 @@ CE:B4F5 local   arrive1
 CE:B4FA local   arriveLast
 CE:B502 routine Enemy_Sabredog_NoHelper
 CE:B50A entry   Enemy_Sabredog_HowlMessage
+CE:B512 local   show
 CE:B518 local   delete
 CE:B51B data    Enemy_Sabredog_HowlText
 CE:B53C entry   Enemy_Sabredog_HelpMessage
+CE:B544 local   show
 CE:B54D local   later
 CE:B552 data    Enemy_Sabredog_HelpText
 CE:B56C entry   Enemy_Sabredog_NoHelpMessage
+CE:B574 local   show
 CE:B57D local   later
 CE:B582 data    Enemy_Sabredog_NoHelpText
 
@@ -818,8 +838,10 @@ CE:B68C entry   Enemy_Chonchon_Dust
 CE:B6AC local   fly
 CE:B700 local   delete
 CE:B703 routine Enemy_Chonchon_UnusedMessage
+CE:B70B local   show
 CE:B711 local   delete
 CE:B714 entry   Enemy_Chonchon_DustMessage
+CE:B71C local   show
 CE:B722 local   delete
 CE:B725 data    Enemy_Chonchon_UnusedText
 CE:B73C data    Enemy_Chonchon_DustText
@@ -911,6 +933,7 @@ CE:BC6C local   getUp
 CE:BC7D routine Enemy_BloodSkeleton_Death
 CE:BC97 local   return
 CE:BC98 entry   Enemy_BloodSkeleton_ReviveMessage
+CE:BCA0 local   show
 CE:BCA6 local   delete
 CE:BCA9 data    Enemy_BloodSkeleton_ReviveText
 
@@ -962,6 +985,7 @@ CE:BEBD entry   Enemy_Borfes_Spin
 CE:BEE5 routine Enemy_Borfes_SpinEnd
 CE:BEF6 routine Enemy_Borfes_Flurry
 CE:BF76 entry   Enemy_Borfes_FlurryMessage
+CE:BF7E local   show
 CE:BF84 local   delete
 CE:BF87 data    Enemy_Borfes_FlurryText
 CE:BF9D data    Enemy_BorfesWeakHeader
@@ -1045,6 +1069,7 @@ CE:C3A2 local   left
 CE:C3A4 local   right
 CE:C3AB routine Enemy_Slime_PartDeath
 CE:C3B5 entry   Enemy_Slime_SplitMessage
+CE:C3BD local   show
 CE:C3C3 local   delete
 CE:C3C6 data    Enemy_Slime_SplitText
 
@@ -1111,6 +1136,7 @@ CE:C776 local   wait
 CE:C792 local   blink
 CE:C7A4 local   take
 CE:C7AC entry   Enemy_Lobber_Message
+CE:C7B4 local   show
 CE:C7BA local   delete
 CE:C7BD data    Enemy_Lobber_Text
 
@@ -1235,12 +1261,15 @@ CE:D129 entry   Enemy_Maduu_HealSpark5
 CE:D140 entry   Enemy_Maduu_HealSparkEnd
 CE:D143 routine Enemy_Maduu_HealSparkInit
 CE:D152 entry   Enemy_Maduu_GhostMessage
+CE:D15E local   show
 CE:D164 local   delete
 CE:D167 data    Enemy_Maduu_GhostText
 CE:D18F entry   Enemy_Maduu_GrabMessage
+CE:D197 local   show
 CE:D1A0 local   later
 CE:D1A6 data    Enemy_Maduu_GrabText
 CE:D1C2 entry   Enemy_Maduu_HealMessage
+CE:D1CA local   show
 CE:D1D0 local   delete
 CE:D1D3 data    Enemy_Maduu_HealText
 CE:D1F2 data    Enemy_GhostKidnapperHeader
@@ -1362,6 +1391,7 @@ CE:D7D2 routine Enemy_ChakraCeiling_Fall
 CE:D7D7 local   fall
 CE:D807 routine Enemy_ChakraCeiling_UnusedD807
 CE:D80A entry   Enemy_ChakraCeiling_Message
+CE:D812 local   show
 CE:D818 local   delete
 CE:D81B data    Enemy_ChakraCeiling_Text
 
@@ -1438,6 +1468,7 @@ CE:DCEB local   rightDown
 CE:DCF7 local   flash
 CE:DD0F routine Enemy_SecurityBall_UnusedDD0F
 CE:DD12 entry   Enemy_SecurityBall_Message
+CE:DD1A local   show
 CE:DD20 local   delete
 CE:DD23 data    Enemy_SecurityBall_Text
 
@@ -1463,6 +1494,7 @@ CE:DFC1 entry   Enemy_Cube_PlayerDrained
 CE:DFD3 entry   Enemy_Cube_KeepBlinking
 CE:DFE4 local   keep
 CE:DFF3 entry   Enemy_Cube_Message
+CE:DFFB local   show
 CE:E001 local   delete
 CE:E004 data    Enemy_Cube_Text
 
@@ -1496,6 +1528,7 @@ CE:E2EC local   orbit2
 CE:E31D local   orbit3
 CE:E35B entry   Enemy_MiserlyGhost_KeepScolding
 CE:E368 entry   Enemy_MiserlyGhost_Scold
+CE:E370 local   silent
 CE:E378 local   choose
 CE:E3AA local   speech0
 CE:E3B5 local   speech1
@@ -1509,7 +1542,11 @@ CE:E402 local   speech8
 CE:E40D local   speech9
 CE:E418 local   delete
 CE:E41B data    Enemy_MiserlyGhost_Speeches
+CE:E53D routine Enemy_MiserlyGhost_UnusedSpeech
+CE:E545 local   notYet
+CE:E54B local   show
 CE:E57F entry   Enemy_MiserlyGhost_LastSpeech
+CE:E587 local   notYet
 CE:E58D local   show
 CE:E591 local   wait
 CE:E596 data    Enemy_MiserlyGhost_LastText
@@ -1523,6 +1560,7 @@ CE:E635 entry   Enemy_ShipGhost_AfterHit
 CE:E642 local   sendAway
 CE:E661 local   gone
 CE:E670 local   beaten
+CE:E685 local   show
 CE:E698 local   setFlag
 CE:E6A3 entry   Enemy_ShipGhost_Leaper
 CE:E6D1 local   fake
@@ -1559,9 +1597,11 @@ CE:EAC5 entry   Enemy_ShipGhost_PlayerHeldPose
 CE:EACD entry   Enemy_ShipGhost_PlayerFree
 CE:EAE2 entry   Enemy_ShipGhost_PlayerLosesPoint
 CE:EAED entry   Enemy_ShipGhost_DrainMessage
+CE:EAF5 local   show
 CE:EAFB local   delete
 CE:EAFE data    Enemy_ShipGhost_DrainText
 CE:EB26 entry   Enemy_ShipGhost_RealMessage
+CE:EB2E local   show
 CE:EB34 entry   Enemy_ShipGhost_MessageEnd
 CE:EB37 entry   Enemy_ShipGhost_RealMessageWait
 CE:EB3D data    Enemy_ShipGhost_RealText
@@ -1632,6 +1672,7 @@ CE:EF97 entry   Enemy_CallyPair_HelperBall
 CE:EFBE local   rise
 CE:EFCF routine Enemy_CallyPair_HelperBallHit
 CE:EFD2 entry   Enemy_CallyPair_BumpMessage
+CE:EFDA local   show
 CE:EFE0 entry   Enemy_CallyPair_MessageEnd
 CE:EFE3 data    Enemy_CallyPair_BumpText
 CE:EFFE entry   Enemy_CallyPair_BubbleMessage
@@ -1711,18 +1752,22 @@ CE:F79F entry   Enemy_Doll_Light2
 CE:F7CA entry   Enemy_Doll_Light3
 CE:F7F5 routine Enemy_Doll_Beaten
 CE:F804 entry   Enemy_Doll_SlowSpeech
+CE:F80C local   show
 CE:F823 entry   Enemy_Doll_SpeechEnd
 CE:F826 entry   Enemy_Doll_SlowSpeechWait
 CE:F82C data    Enemy_Doll_SlowSpeechText
 CE:F855 data    Enemy_Doll_CloseText
 CE:F858 data    Enemy_Doll_LastText
 CE:F88D entry   Enemy_Doll_NormalSpeech
+CE:F895 local   show
 CE:F8AF local   later
 CE:F8B5 data    Enemy_Doll_NormalSpeechText
 CE:F8E0 entry   Enemy_Doll_FastSpeech
+CE:F8E8 local   show
 CE:F902 local   later
 CE:F908 data    Enemy_Doll_FastSpeechText
 CE:F937 entry   Enemy_Doll_CaughtMessage
+CE:F93F local   show
 CE:F948 local   later
 CE:F94E data    Enemy_Doll_CaughtText
 
@@ -1905,7 +1950,7 @@ CF:86B6 local   waitSeed
 CF:86C1 local   seedGone
 CF:86CD local   flyingSeeds
 CF:875F entry   Boss_Parasite_FlyingSeed0
-CF:8770 local   start
+CF:8770 entry   Boss_Parasite_FlyingSeedStart
 CF:8793 local   follow
 CF:87A2 local   moveLeft
 CF:87A7 local   moveRight
@@ -1965,10 +2010,13 @@ CF:8B19 local   other
 CF:8B1E local   done
 CF:8B21 routine Boss_Parasite_Death
 CF:8B8D entry   Boss_Parasite_StageMessage
+CF:8B95 local   show
 CF:8B9B local   delete
 CF:8B9E entry   Boss_Parasite_ScreenedMessage
+CF:8BA6 local   show
 CF:8BAC local   delete
 CF:8BAF entry   Boss_Parasite_PoisonedMessage
+CF:8BB7 local   show
 CF:8BBD local   delete
 CF:8BC0 data    Boss_Parasite_StageText
 CF:8BF5 data    Boss_Parasite_ScreenedText
@@ -2050,9 +2098,11 @@ CF:924D entry   Boss_DarkTwins_EggEnd
 CF:9250 routine Boss_DarkTwins_EggHit
 CF:9257 routine Boss_DarkTwins_Death
 CF:927D entry   Boss_DarkTwins_HelpMessage
+CF:9285 local   show
 CF:928B local   delete
 CF:928E data    Boss_DarkTwins_HelpText
 CF:92AD entry   Boss_DarkTwins_EggMessage
+CF:92B5 local   show
 CF:92BB local   delete
 CF:92BE data    Boss_DarkTwins_EggText
 
@@ -2085,7 +2135,7 @@ CF:9531 entry   Boss_PaganGod_Flame6
 CF:9545 entry   Boss_PaganGod_Flame7
 CF:9559 entry   Boss_PaganGod_Flame8
 CF:956D entry   Boss_PaganGod_Flame9
-CF:9581 local   fall
+CF:9581 entry   Boss_PaganGod_FlameFall
 CF:95C7 entry   Boss_PaganGod_ScytheLeft
 CF:9610 entry   Boss_PaganGod_ScytheBack
 CF:963B entry   Boss_PaganGod_ScytheRight
@@ -2197,7 +2247,7 @@ CF:A48E local   fireDown
 CF:A4B8 local   fireMirrored
 CF:A4BA local   fireSide
 CF:A4E4 entry   Boss_Gossie_NeckLink
-CF:A4F5 local   follow
+CF:A4F5 entry   Boss_Gossie_NeckFollow
 CF:A51E entry   Boss_Gossie_NeckRoot
 CF:A521 entry   Boss_Gossie_LeftHead
 CF:A52D local   act
@@ -2218,6 +2268,7 @@ CF:A62E local   left
 CF:A630 local   side
 CF:A638 routine Boss_Gossie_FireHit
 CF:A647 entry   Boss_Gossie_Message
+CF:A64F local   show
 CF:A655 local   delete
 CF:A658 data    Boss_Gossie_Text
 CF:A67A data    Boss_HitoderonHeader
@@ -2270,9 +2321,11 @@ CF:AC58 routine Boss_Hitoderon_GripperDeath
 CF:AC60 entry   Boss_Hitoderon_Spray
 CF:AC6D entry   Boss_Hitoderon_Splash
 CF:AC82 entry   Boss_Hitoderon_ClingMessage
+CF:AC8A local   show
 CF:AC90 local   delete
 CF:AC93 data    Boss_Hitoderon_ClingText
 CF:ACAD entry   Boss_Hitoderon_ComeMessage
+CF:ACB9 local   show
 CF:ACBF local   delete
 CF:ACC2 data    Boss_Hitoderon_ComeText
 
@@ -2304,9 +2357,11 @@ CF:AFCC entry   Boss_DarkMorph_PushRight2
 CF:AFDB entry   Boss_DarkMorph_PushLeft1
 CF:AFEA entry   Boss_DarkMorph_PushLeft2
 CF:AFF9 entry   Boss_DarkMorph_IceMessage
+CF:B001 local   show
 CF:B007 local   delete
 CF:B00A data    Boss_DarkMorph_IceText
 CF:B02C entry   Boss_DarkMorph_BlizzardMessage
+CF:B034 local   show
 CF:B03A local   delete
 CF:B03D data    Boss_DarkMorph_BlizzardText
 CF:B05C data    Boss_DarkMorphIceHeader

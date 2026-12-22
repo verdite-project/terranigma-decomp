@@ -3782,6 +3782,11 @@ copargs CE:E402 +2 bank=8E ptr16=0
 code CE:E406-CE:E40F m16 x16 t1
 copargs CE:E40D +2 bank=8E ptr16=0
 code CE:E411-CE:E41B m16 x16 t1
+code CE:E53D-CE:E547 m16 x16 t2
+copargs CE:E545 +2 bank=8E
+code CE:E549-CE:E54D m16 x16 t2
+copargs CE:E54B +2 bank=8E ptr16=0
+code CE:E54F-CE:E554 m16 x16 t2
 code CE:E57F-CE:E589 m16 x16 t1
 copargs CE:E587 +2 bank=8E
 code CE:E58B-CE:E58F m16 x16 t1

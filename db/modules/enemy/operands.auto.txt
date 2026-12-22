@@ -30,7 +30,9 @@ CE:98EA .loword(Enemy_FlameMage_LieDown)  # ptrimm, trace.txt:1994
 CE:98F9 .loword(Enemy_FlameMage_LieDown)  # ptrimm, trace.txt:1995
 CE:9A91 .loword(Enemy_FlameMage_LieDown)  # ptrimm, trace.txt:1996
 CE:9B89 .loword(Enemy_Basilisk_Squeeze)  # ptrimm, trace.txt:1997
+CE:9E11 .loword(Enemy_FlailKnight_StatueHit)  # ptrimm, trace.txt:114
 CE:9E6D .loword(Enemy_FlailKnight_Walk)  # ptrimm, trace.txt:1998
+CE:A30F .loword(Enemy_ShieldKnight_StatueHit)  # ptrimm, trace.txt:115
 CE:A36B .loword(Enemy_ShieldKnight_StepBack)  # ptrimm, trace.txt:1999
 CE:A930 .loword(Enemy_DodgingKnight_Dodge)  # ptrimm, trace.txt:2000
 CE:AC5A .loword(Enemy_Pupila_Repel)  # ptrimm, trace.txt:2001
@@ -148,6 +150,7 @@ CE:F596 .loword(Enemy_Doll_Beaten)  # ptrimm, trace.txt:2112
 CE:F5A4 .loword(Enemy_Doll_Beaten)  # ptrimm, trace.txt:2113
 CE:F975 .loword(Enemy_Zombie_ThrowHead)  # ptrimm, trace.txt:2114
 CE:F9C5 .loword(Enemy_Zombie_HeadBurst)  # ptrimm, trace.txt:2115
+CE:FA7F .loword(Enemy_ZombieSplitUnused_Death)  # ptrimm, trace.txt:116
 CE:FBAA .loword(Enemy_ZombieExploding_LoseHead)  # ptrimm, trace.txt:2116
 CE:FBB1 .loword(Enemy_ZombieExploding_LoseHead)  # ptrimm, trace.txt:2117
 CE:FE42 .loword(Player_ControlParked)  # ptrimm, seeds.txt:409
