@@ -45,12 +45,12 @@ C7:8FD0 head HDMA tables of lines, main screen, sub screen.
 C7:8FD7 head The table for the name entry.
 C7:CA62 head Writes the list of the three games into the text map (the text in Y, then SaveSlots_CheckAndShow
 C7:CA62 head with DB = bank 92). In: Y = text of the frame of the list, 16-bit A and index. Keeps X, DB.
-C7:CA76 head Name of the present game, level (gameVars + 22) and play time (playSeconds) into line $15 of the
-C7:CA76 head text map. In: Y = text. Keeps X; clobbers A, Y, $00, $08, $12, $66, $68.
+C7:CA76 head Name of the present game, level (playerLevel) and play time (playSeconds) into line $15 of the text
+C7:CA76 head map. In: Y = text. Keeps X; clobbers A, Y, $00, $08, $12, $66, $68.
 C7:CB08 head For each of the three games of $500 bytes at 30:6100: if its sum is right (CD:A82E) it is copied
 C7:CB08 head over its second copy at +$1000, else the copy is taken when that is right. A bad game: text "empty".
-C7:CB08 head A good one: name, level, hours and minutes in its line. slotLast at 30:7FFE becomes 0 when no game
-C7:CB08 head is there, else keeps 0 to 3. DB = bank 92. Clobbers A, X, Y, $00 to $12, $46, $66.
+C7:CB08 head A good one: name, level, hours and minutes in its line. lastSaveSlot at 30:7FFE becomes 0 when no
+C7:CB08 head game is there, else keeps 0 to 3. DB = bank 92. Clobbers A, X, Y, $00 to $12, $46, $66.
 C7:CC64 head Everything that is saved to 0: $200 bytes from returnMap and $300 from inventory, then
 C7:CC64 head Memory_ResetFirstValues. Keeps X.
 C7:CC8B head First values of a new game from NewGame_Values (pairs address, value; a negative address ends) and,

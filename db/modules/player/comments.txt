@@ -155,7 +155,7 @@ C4:9252 head Control script of the attack from standing or walking, facing down:
 C4:9252 head PlayerPose_ThrustDown, AF_NO_ATTACK off, 16 frames. spawnParam counts the presses of A
 C4:9252 head (Player_CountAttackPress): one press in time starts the thrust again, two or more go to the rapid
 C4:9252 head thrusts (Player_CheckCombo, Player_RapidDown). In the last ten frames another direction ends the
-C4:9252 head attack and walks. The beam of ailment $0010: Player_TryBeam.
+C4:9252 head attack and walks. The shield of AIL_SHIELD: Player_TryThrowShield.
 C4:92BE head As Player_ThrustDown, facing up.
 C4:932A head As Player_ThrustDown, facing right.
 C4:9396 head As Player_ThrustDown, facing left.
@@ -163,8 +163,8 @@ C4:9402 head What a press of A during a thrust does. In: X = controller: loopsLe
 C4:9402 head spawnParam = presses. Out: carry set = thrust again; carry clear and Z set = rapid thrusts (two
 C4:9402 head presses or more with 12 to 8 frames left); carry clear and Z clear = nothing (the first three
 C4:9402 head frames; the count starts again). In the last seven frames the count starts again too. Clobbers A.
-C4:942A head With 8 frames of a thrust left and bit $0010 of playerAilments set spawns 8D:E8EC (a shot of the
-C4:942A head weapon). In: X = controller. Clobbers A, Y.
+C4:942A head With 8 frames of a thrust left and AIL_SHIELD set spawns Spell5_ShieldScript, a shield that flies
+C4:942A head ahead. In: X = controller. Clobbers A, Y.
 C4:9443 head Out: carry set = A pressed; then counted in spawnParam and taken out of the pad until released. In:
 C4:9443 head X = controller. Clobbers A.
 C4:9458 head Control script: rapid thrusts facing down, 24 frames a round; goes on while A is pressed two times
@@ -289,7 +289,7 @@ C4:A0B0 head player is in the middle of the screen's height (or the camera at th
 C4:A0B0 head player is the camera again. Only y. In: X = controller. Out: carry clear = done, carry set = call
 C4:A0B0 head again next frame. Clobbers A, Y.
 C4:A129 head Spawn header of the player, named by the actor list of every map with a player; the code follows.
-C4:A12E head First script of the player's record: statRecord $064E, the safe place, the helper actors:
+C4:A12E head First script of the player's record: statRecord = playerResists, the safe place, the helper actors:
 C4:A12E head PlayerWatch_Main, the controller (Player_BeginOnMap; its record goes to controllerActor),
 C4:A12E head Carried_Main, 8D:B907, 8D:B848, DoorCover_Main, Shadow_Main and 87:8FDE. Then by the tile below the
 C4:A12E head player: water ($13) = Swim_Start, cliff ($1F) and ladder ($1A) = climbing, or falling on when the
@@ -346,8 +346,8 @@ C4:A44F head The same upwards.
 C4:A460 head The same to the right.
 C4:A464 head The same to the left.
 C4:A466 head Common end of left and right.
-C4:A475 head Body script: thrust facing down (set 4, animation 0, sound 1), once; attack kind 0, attackKindBits
-C4:A475 head 0. Moves forward with velocity $54 only while DOWN is held.
+C4:A475 head Body script: thrust facing down (set 4, animation 0, sound 1), once; attack kind 0,
+C4:A475 head playerAttackTypes 0. Moves forward with velocity $54 only while DOWN is held.
 C4:A49C head The same facing up.
 C4:A4C3 head The same facing right.
 C4:A4C7 head The same facing left.
@@ -356,7 +356,7 @@ C4:A4C9 head is closed for the player (Player_IsPointBlocked) a short thrust wit
 C4:A52D head In: testX, testY. Out: carry set = that cell is closed for the player (PlayerBlocked_Table). Keeps
 C4:A52D head X.
 C4:A540 head Body script: rapid thrusts facing down (set 5, animation 0, sound 4), repeated; attack kind 1,
-C4:A540 head attackKindBits $8400.
+C4:A540 head playerAttackTypes $8400.
 C4:A55B head The same facing up.
 C4:A576 head The same facing right.
 C4:A587 head The same facing left.
@@ -378,14 +378,14 @@ C4:A646 head PlayerPose_CrouchDown facing left.
 C4:A648 head Common end of left and right.
 C4:A652 head PlayerPose_JumpDown for left and right; the mirroring comes from the crouch.
 C4:A664 head Body script: attack in a jump, facing down (set 4, animation 6, sound 5), once; attack kind 2,
-C4:A664 head attackKindBits $4400.
+C4:A664 head playerAttackTypes $4400.
 C4:A67F head The same facing up.
 C4:A69A head The same facing left.
 C4:A69E head The same facing right.
 C4:A6A0 head Common end of left and right.
 C4:A6B9 head Body script: lands from the jump attack, by playerFacing: sound $0F, attack kind 0.
 C4:A6F1 head Body script: attack out of the run, facing down (set 4, animation $0C, velocity $27, sound 6), then
-C4:A6F1 head slower with set 3; attack kind 3, attackKindBits $1400, no hits for 38 frames.
+C4:A6F1 head slower with set 3; attack kind 3, playerAttackTypes $1400, no hits for 38 frames.
 C4:A717 head The same facing up.
 C4:A73D head The same facing right.
 C4:A741 head The same facing left.
@@ -395,13 +395,13 @@ C4:A77B head The same facing up.
 C4:A78F head The same facing right.
 C4:A7A3 head The same facing left.
 C4:A7B7 head Body script: attack in a run jump, facing down: sound $0E, a start animation (set 4, $18), then
-C4:A7B7 head sound 3 and the spin repeated; attack kind 4, attackKindBits $2400.
+C4:A7B7 head sound 3 and the spin repeated; attack kind 4, playerAttackTypes $2400.
 C4:A7DB head The same facing up.
 C4:A7FF head The same facing right.
 C4:A803 head The same facing left.
 C4:A805 head Common end of left and right.
 C4:A827 head Body script: slides on after the run-jump attack, by playerFacing, repeated; attack kind 4 stays,
-C4:A827 head attackKindBits $1400.
+C4:A827 head playerAttackTypes $1400.
 C4:A859 head Body script: falls down a ledge, facing down: AF_COLLIDES off, AF_NO_HIT on, sound $10; fallRounds
 C4:A859 head counts the rounds of the animation.
 C4:A87F head The same facing up.
@@ -797,35 +797,35 @@ C4:CFAB head Queues the picture of the present ailment (16 x 16 pixels, Extra_Ti
 C4:CFAB head Ailment_LoadIcon.
 C4:CFB2 head The same for VRAM $46C0, the display of the fights.
 C4:CFB7 head Takes the highest of the bits 15 to 9 of playerAilments, none of them = picture 7, and queues two
-C4:CFB7 head transfers of two tiles each (streamListStart). ailmentIconMask and ailmentIconLimit get the words of
+C4:CFB7 head transfers of two tiles each (streamListStart). iconAilment and iconAilmentLimit get the words of
 C4:CFB7 head AilmentIcon_Masks and AilmentIcon_Limits; the fight display (C5:F062) loads again when the bit of
 C4:CFB7 head the mask is gone from playerAilments or playerAilments as a number is not below the limit. Keeps X,
 C4:CFB7 head Y, DB.
 C4:D026 head One word for each picture: bits of playerAilments.
 C4:D038 head One word for each picture: the bit of the next higher ailment. The word of AIL_CURSED does not fit
 C4:D038 head into the row (two bits, not AIL_CONFUSED alone): while its picture is shown, AIL_CONFUSED,
-C4:D038 head AIL_POISON or AIL_GRAVE_POISON alone do not change the picture.
+C4:D038 head AIL_POISON or AIL_STRONG_POISON alone do not change the picture.
 C4:D04A head Every frame of a fight map (C5:F053): the thirteen ailments of playerAilments from bit 15 down, each
 C4:D04A head with its timer in ailmentTimers. Not while the player is inactive, the actors are frozen, a map
 C4:D04A head loads, a spell runs or PS_LOCKED is set. The hit writes a positive time; the first frame here turns
 C4:D04A head it negative, starts what belongs to it (text, pose) and counts it up to 0.
-C4:D04A head AIL_DEATH_CURSE: at 0 the player dies (Player_Defeat). AIL_GRAVE_POISON: damage every 64 frames
+C4:D04A head AIL_DEATH_CURSE: at 0 the player dies (Player_Defeat). AIL_STRONG_POISON: damage every 64 frames
 C4:D04A head (Player_FallDamage). AIL_POISON: the same while a direction is held. AIL_CONFUSED: only counts
-C4:D04A head (Player_ConfusePad). AIL_CURSED: every 128 frames a fit (PlayerPose_CurseFit). AIL_ATTACK_DOWN,
-C4:D04A head AIL_DEFENCE_DOWN: end with a text. AIL_FROZEN, AIL_IMMOBILE, AIL_ASLEEP (A shortens it by 8 frames a
-C4:D04A head press), AIL_TOASTED: a pose; end at once in water, on ladders or in the air. AIL_BEAM (a spell's
+C4:D04A head (Player_ConfusePad). AIL_CURSED: every 128 frames a fit (PlayerPose_CurseFit). AIL_WEAK,
+C4:D04A head AIL_DEFENSELESS: end with a text. AIL_FROZEN, AIL_IMMOBILE, AIL_ASLEEP (A shortens it by 8 frames a
+C4:D04A head press), AIL_BURNT: a pose; end at once in water, on ladders or in the air. AIL_SHIELD (a spell's
 C4:D04A head gift) and $0008: only end. Clobbers A, X, Y, $00.
 C4:D3AC head A thing in use (carriedInUse) falls down: Carried_Drop. Keeps Y; clobbers A.
 C4:D3BB head One frame more, then AilmentText_AttackBack.
-C4:D3BD head Actor script: waits until no other text is shown (textBank), shows that AIL_ATTACK_DOWN has ended,
-C4:D3BD head then is deleted.
+C4:D3BD head Actor script: waits until no other text is shown (textBank), shows that AIL_WEAK has ended, then is
+C4:D3BD head deleted.
 C4:D3E6 head One frame more, then AilmentText_DefenceBack.
-C4:D3E8 head The same for AIL_DEFENCE_DOWN.
+C4:D3E8 head The same for AIL_DEFENSELESS.
 C4:D411 head Actor script: the text for AIL_POISON, when no other text is shown; then deleted.
-C4:D436 head The same for AIL_GRAVE_POISON.
+C4:D436 head The same for AIL_STRONG_POISON.
 C4:D463 head The same for AIL_DEATH_CURSE.
-C4:D491 head The same for AIL_ATTACK_DOWN.
-C4:D4B6 head The same for AIL_DEFENCE_DOWN.
+C4:D491 head The same for AIL_WEAK.
+C4:D4B6 head The same for AIL_DEFENSELESS.
 C4:D4DB head Damage without an attacker: a sixteenth of the greater of maxHp / 2 and playerHp, at least 4. Takes
 C4:D4DB head it from playerHp (not below 0) and sets stunTimer = -16. Out: carry clear, A = damage; carry set =
 C4:D4DB head nothing done, because the player is frozen or inactive. 16-bit A and index; keeps X, Y.
@@ -883,7 +883,7 @@ C4:DA6B head A fit of AIL_CURSED: eight rounds of an animation by playerFacing (
 C4:DA6B head playerStatus, and its text. Then stands.
 C4:DAF0 head The same for AIL_FROZEN: eight rounds (set 1, $29, $2B, $2D), then the ice picture for 100 frames,
 C4:DAF0 head or until the bit is gone.
-C4:DBBE head The same for AIL_TOASTED: burned (set 5, animations 4 and 5), 62 frames.
+C4:DBBE head The same for AIL_BURNT: burned (set 5, animations 4 and 5), 62 frames.
 C4:DC20 head Control script, also from the fight code: the player is beaten. playerHp = 0; the body falls (or
 C4:DC20 head sinks, falls into the hole, throws a carried thing away), song $3B, a text, then flag $0FF, full hit
 C4:DC20 head points, no ailments, and back to the return place (returnMap, returnX, returnY, returnFacing).

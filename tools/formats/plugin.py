@@ -2,7 +2,7 @@
 
 Graphics, maps, palettes, animations, sprites and load scripts share cli.py in this directory. A codec with a
 directory of its own has a cli.py there that knows `extract` and `build`, and can have a hooks.py with
-pointer_fields(rom).
+pointer_fields(rom), edited_fields(address, data, tree) and text_labels(rom, tree).
 """
 import importlib.util
 import os
@@ -56,6 +56,12 @@ class GameCodecs(registry.Codecs):
             if hasattr(hooks(codec), "pointer_fields"):
                 out += hooks(codec).pointer_fields(rom)
         return out
+
+    def edited_fields(self, codec, address, data, tree):
+        """The pointers of an edited range, from a codec whose hooks.py knows them."""
+        if codec in OWN and hasattr(hooks(codec), "edited_fields"):
+            return hooks(codec).edited_fields(address, data, tree)
+        return None
 
     def text_labels(self, codec, rom, tree=None):
         """A codec with a hooks.py answers itself. Load scripts: where the maps and the numbered scripts start in the load scripts: they move when one is edited."""

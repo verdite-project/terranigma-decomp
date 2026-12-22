@@ -87,8 +87,8 @@ C7:B136 head BG1 and BG2 are bent to the sides against each other: BG1HOFS = spe
 C7:B136 head BG2HOFS = its own value + the same.
 C7:B192 head The lines of both layers, 224 words each. Keeps X, DB.
 C7:B1CC head One offset for each line.
-C7:B38C head Window 1 (WH0, WH1) by one of four fixed tables: spellFxPhase negative, 0, 1 or more.
-C7:B3DC head HDMA table for WH0 and WH1, spellFxPhase 0.
+C7:B38C head Window 1 (WH0, WH1) by one of four fixed tables: effectStep negative, 0, 1 or more.
+C7:B3DC head HDMA table for WH0 and WH1, effectStep 0.
 C7:B3E6 head The same for phase 1.
 C7:B3ED head The same for phase 2 and more.
 C7:B3F7 head The same for a negative phase: closed.
@@ -131,9 +131,9 @@ C7:BEEE head BG1HOFS and BG1VOFS of the lines from two waves of 16 lines (SpellF
 C7:BEEE head line further every 2 frames.
 C7:BF53 head Offsets to the side, 16 lines, twice.
 C7:BF93 head Offsets up and down, 16 lines, twice.
-C7:BFD3 head BG2 appears line by line (TM $13 instead of $11): from spellFxPhase 1 on every fourth line from the
-C7:BFD3 head bottom up, then the next ones downwards, then the rest upwards; at the end spellFxPhase goes up by
+C7:BFD3 head BG2 appears line by line (TM $13 instead of $11): from effectStep 1 on every fourth line from the
+C7:BFD3 head bottom up, then the next ones downwards, then the rest upwards; at the end effectStep goes up by
 C7:BFD3 head one. oamAttr = place in the table.
-C7:C076 head With SpellFx_ShowBg2Lines: BG2HOFS in waves of 32 pixels from spellFxPhase 1 on (COP_WAVE_ROWS_X),
-C7:C076 head from phase 2 on one pixel less each frame; at 0 the scroll value of BG2 becomes 0 and spellFxPhase
+C7:C076 head With SpellFx_ShowBg2Lines: BG2HOFS in waves of 32 pixels from effectStep 1 on (COP_WAVE_ROWS_X),
+C7:C076 head from phase 2 on one pixel less each frame; at 0 the scroll value of BG2 becomes 0 and effectStep
 C7:C076 head goes up by one.

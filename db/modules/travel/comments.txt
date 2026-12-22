@@ -381,8 +381,7 @@ C4:FBD5 head The walker appears at the ship's place and is playerActor and camer
 C4:FBD5 head bit $2000 off. Clobbers A, Y; keeps X.
 C4:FC03 head The ship appears at arrivalX, arrivalY with the pose for arrivalAnim (WorldShip_BoardPoses); flag
 C4:FC03 head $0F2 set, mapFlags bit $2000 on. Clobbers A, Y; keeps X.
-C4:FC46 head Pose of the ship by facing, 3 bytes each.
-C4:FC48 head The bank bytes of the same records.
+C4:FC46 head Pose of the ship by facing, 3 bytes each; WorldShip_BoardPoseBanks is the bank byte of the first.
 C4:FC52 head At the start: the record of route worldPlace2 (table D9:FCFA: pairs of tiles and direction, end mark
 C4:FC52 head $FFFF, then map, kind, arrival, x, y), routeSteps = tiles of the first pair, script by direction.
 C4:FC52 head When routeSteps is negative the route is over: the map change of the record is requested,

@@ -77,9 +77,9 @@ ask which weapon is worn: weapons differ in their picture and in the fight table
 | lunge | run, A | 3 | 18 with the weapon on, 5 without |
 | spin | run, B, A | 4 | until the ground, then a slide; A in the last 8 frames adds a lunge |
 
-`attackKindBits` ($066E) gets one bit for each kind as well ($8400, $4400, $2400, $1400); nothing reads it.
+`playerAttackTypes` ($066E) gets one bit for each kind as well ($8400, $4400, $2400, $1400). It lies in the record of the player's attack, and `Damage_ApplyElements` tests it against what a monster resists or fears (docs/battle.md).
 
-With the ailment bit `AIL_BEAM`, a gift of a spell, the thrust also shoots a beam (`Player_TryBeam`).
+With the bit `AIL_SHIELD`, which spell 5 sets, the thrust also throws a shield (`Player_TryThrowShield`).
 
 ## When a hit does not count
 
@@ -91,7 +91,7 @@ With the ailment bit `AIL_BEAM`, a gift of a spell, the thrust also shoots a bea
 
 ## Ailments
 
-`playerAilments` ($066C) has a bit for each, `AIL_..` in `db/modules/player/consts.txt`; `ailmentTimers` a word for each. The hit writes a positive time; `Ailments_Update` starts what belongs to it, makes the time negative and counts it to 0.
+`playerAilments` ($066C) has a bit for each, `AIL_..` in `db/modules/battle/consts.txt`; `ailmentTimers` a word for each, the first at $0672. `AIL_WEAK` halves the strength, `AIL_DEFENSELESS` the defence. The hit writes a positive time; `Ailments_Update` starts what belongs to it, makes the time negative and counts it to 0.
 Four of them are poses that hold the player (frozen, immobile, asleep, toasted). They end when the player stands up again, since `Player_StandDown` clears the bits $01E0. In sleep each press of A takes 8 frames off.
 The status display shows one picture at a time, that of the highest bit.
 
@@ -124,7 +124,7 @@ In a flight the ground is a mode 7 picture with a size for each line. `worldFloo
 - **Camera.** `Camera_FollowPlayer` is an actor of every map with a player: it keeps the scroll values at `cameraActor`, so scripts move the camera by changing that cell.
 - **Demo.** `DemoPlay_Main` plays a recorded pad on map 025; the persons there wait for landings of the player (`jumpsSeen`).
 - **Ending.** `Ending_Main` loads one picture after the other, and `endingStep` tells the bird, train, airship and names what they may do. The bird is two records too, as the player.
-- **Effects.** Most are tasks that write a table for each line of the screen and put it on the HDMA list in every frame. The spells (`SpellFx_..`) share `spellFxPhase` with their script in bank CD.
+- **Effects.** Most are tasks that write a table for each line of the screen and put it on the HDMA list in every frame. The spells (`SpellFx_..`) share `effectStep` with their script in bank CD.
 
 ## Seen in runs
 

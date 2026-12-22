@@ -1,42 +1,49 @@
 # Operand expressions derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
 C5:A1E6 .loword(Player_Stand)  # ptrimm, trace.txt:1942
-C5:A3D6 .loword(sub_C5D28D)  # ptrimm, trace.txt:1943
+C5:A3D6 .loword(MenuTiles_End)  # ptrimm, trace.txt:1943
 C5:A525 .loword(Extra_TilesEBF02F)  # ptrimm, trace.txt:684
+C5:A52A ^Extra_TilesEBF02F  # ptr24 bank byte of the pointer at C5:A525
 C5:A5AF .loword(Map004_Tiles0)  # ptrimm, seeds.txt:448
+C5:A5B4 ^Map004_Tiles0  # ptr24 bank byte of the pointer at C5:A5AF
 C5:A5D1 .loword(Extra_TilesED9543)  # ptrimm, trace.txt:685
+C5:A5D6 ^Extra_TilesED9543  # ptr24 bank byte of the pointer at C5:A5D1
 C5:A817 .loword(Extra_TilesE52DC4)  # ptrimm, trace.txt:689
+C5:A81C ^Extra_TilesE52DC4  # ptr24 bank byte of the pointer at C5:A817
 C5:A8A9 .loword(Extra_TilesF3D8A3)  # ptrimm, trace.txt:693
+C5:A8AE ^Extra_TilesF3D8A3  # ptr24 bank byte of the pointer at C5:A8A9
 C5:A8FD .loword(Extra_TilesE35DD5)  # ptrimm, trace.txt:694
+C5:A902 ^Extra_TilesE35DD5  # ptr24 bank byte of the pointer at C5:A8FD
 C5:A97E .loword(Extra_TilesEBF02F)  # ptrimm, trace.txt:699
-C5:B847 .loword(sub_C5C6EB)  # ptrimm, trace.txt:1944
-C5:BB9E .loword(sub_C5C6EB)  # ptrimm, trace.txt:1945
-C5:BBF7 .loword(sub_C5C6AE)  # ptrimm, trace.txt:1946
+C5:A983 ^Extra_TilesEBF02F  # ptr24 bank byte of the pointer at C5:A97E
+C5:B847 .loword(Cursor_RestScript)  # ptrimm, trace.txt:1944
+C5:BB9E .loword(Cursor_RestScript)  # ptrimm, trace.txt:1945
+C5:BBF7 .loword(Cursor_GoHomeScript)  # ptrimm, trace.txt:1946
 C5:BC1F .loword(Extra_PaletteF1E971)  # mvn source of C5:BC2A
 C5:BC2A Extra_PaletteF1E971,$7F0000  # mvn bank of C5:BC2A
-C5:BC3E .loword(sub_C5C6EB)  # ptrimm, trace.txt:1947
-C5:BF47 .loword(sub_C5C6EB)  # ptrimm, trace.txt:1948
-C5:C482 .loword(sub_C5C5FD)  # ptrimm, trace.txt:1949
-C5:C4E7 .loword(data_C5C61C)  # mvn source of C5:C4F0
-C5:C4F0 data_C5C61C,$7E0000  # mvn bank of C5:C4F0
-C5:C4F3 .loword(data_C5C61C)  # mvn source of C5:C4F9
-C5:C4F9 data_C5C61C,$7E0000  # mvn bank of C5:C4F9
-C5:C4FC .loword(data_C5C61C)  # mvn source of C5:C502
-C5:C502 data_C5C61C,$7E0000  # mvn bank of C5:C502
-C5:C50C ^data_C5C669  # ptrarg bank of the call at C5:C511
-C5:C50E .loword(data_C5C669)  # ptrarg Y of the call at C5:C511
-C5:C524 ^data_C5C65C  # ptrarg bank of the call at C5:C529
-C5:C526 .loword(data_C5C65C)  # ptrarg Y of the call at C5:C529
-C5:C602 ^data_C5C66D  # ptrarg bank of the call at C5:C607
-C5:C604 .loword(data_C5C66D)  # ptrarg Y of the call at C5:C607
-C5:C60E ^data_C5C671  # ptrarg bank of the call at C5:C613
-C5:C610 .loword(data_C5C671)  # ptrarg Y of the call at C5:C613
-C5:CCB4 .loword(sub_C5C6FA)  # ptrimm, trace.txt:1950
-C5:CE7B .loword(sub_C5C6AE)  # ptrimm, trace.txt:1951
+C5:BC3E .loword(Cursor_RestScript)  # ptrimm, trace.txt:1947
+C5:BF47 .loword(Cursor_RestScript)  # ptrimm, trace.txt:1948
+C5:C482 .loword(MenuWave_EndTask)  # ptrimm, trace.txt:1949
+C5:C4E7 .loword(MenuWave_Colors)  # mvn source of C5:C4F0
+C5:C4F0 MenuWave_Colors,$7E0000  # mvn bank of C5:C4F0
+C5:C4F3 .loword(MenuWave_Colors)  # mvn source of C5:C4F9
+C5:C4F9 MenuWave_Colors,$7E0000  # mvn bank of C5:C4F9
+C5:C4FC .loword(MenuWave_Colors)  # mvn source of C5:C502
+C5:C502 MenuWave_Colors,$7E0000  # mvn bank of C5:C502
+C5:C50C ^MenuWave_MathOnLines  # ptrarg bank of the call at C5:C511
+C5:C50E .loword(MenuWave_MathOnLines)  # ptrarg Y of the call at C5:C511
+C5:C524 ^MenuWave_WindowLines  # ptrarg bank of the call at C5:C529
+C5:C526 .loword(MenuWave_WindowLines)  # ptrarg Y of the call at C5:C529
+C5:C602 ^MenuWave_MathOffLines  # ptrarg bank of the call at C5:C607
+C5:C604 .loword(MenuWave_MathOffLines)  # ptrarg Y of the call at C5:C607
+C5:C60E ^MenuWave_NoWindowLines  # ptrarg bank of the call at C5:C613
+C5:C610 .loword(MenuWave_NoWindowLines)  # ptrarg Y of the call at C5:C613
+C5:CA44 .loword(Extra_TilesE48000)  # ptrimm, trace.txt:2
+C5:CCB4 .loword(Cursor_FlyScript)  # ptrimm, trace.txt:1950
+C5:CE7B .loword(Cursor_GoHomeScript)  # ptrimm, trace.txt:1951
 C5:CEF1 .loword(ItemDescriptions)  # ptrimm, seeds.txt:403
 C5:D04D .loword(Extra_FramesEA8000)  # xptr adc base, then the index of C5:D051
 C5:D055 .loword(Extra_FramesEA8000)  # xptr adc base, then the index of C5:D059
 C5:D05D .loword(Extra_FramesEA8000)  # ptrimm, seeds.txt:411
 C5:D073 .loword(Extra_TilesE48000)  # ptr24 table base added to an offset, stored to [$4302] (bank $A4)
-C5:D193 .loword(data_D2BE51)  # ptrimm, seeds.txt:404
-CD:A0DA .loword(data_D9F046)  # ptrimm, trace.txt:1037
+C5:D22A .loword(Menu_PlaceLists)  # ptrimm, seeds.txt:405

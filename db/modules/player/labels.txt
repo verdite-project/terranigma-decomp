@@ -269,7 +269,7 @@ C4:9402 routine Player_CheckCombo
 C4:941D local tooEarly
 C4:9425 local late
 C4:9428 local again
-C4:942A routine Player_TryBeam
+C4:942A routine Player_TryThrowShield
 C4:9434 local inTime
 C4:943D local shoot
 C4:9443 routine Player_CountAttackPress
@@ -1206,9 +1206,9 @@ C4:D322 local toasted
 C4:D33B local toastedPossible
 C4:D355 local toastedCount
 C4:D35A local toastedEnds
-C4:D367 local beam
-C4:D37E local beamCount
-C4:D383 local beamEnds
+C4:D367 local shield
+C4:D37E local shieldCount
+C4:D383 local shieldEnds
 C4:D389 local last
 C4:D3A0 local lastCount
 C4:D3A5 local lastEnds

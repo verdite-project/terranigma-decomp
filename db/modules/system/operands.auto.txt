@@ -24,7 +24,7 @@ C0:A083 .loword(BeamWindow_Main)  # ptrimm, trace.txt:1836
 C0:B0CB .loword(Chase_Aim)  # ptrimm, seeds.txt:312
 C0:B3E1 .loword(NumberPop_Main)  # ptrimm, trace.txt:1837
 C0:B451 .loword(NumberPop_MainB)  # ptrimm, trace.txt:1838
-C0:B51E .loword(data_CDBCC3)  # ptrimm, seeds.txt:401
+C0:B51E .loword(Monster_Records)  # ptrimm, seeds.txt:401
 C0:B6AE .loword(Camera_FlyScroll)  # ptrimm, trace.txt:1839
 C0:B755 .loword(Camera_FlyActor)  # ptrimm, trace.txt:1840
 C0:B85B .loword(Player_ControlParked)  # ptrimm, trace.txt:1841
@@ -41,12 +41,12 @@ C0:C889 .loword(loc_C0C8C6-1)  # retaddr pushed for RTS/RTL, $C8C5+1 is a labell
 C0:C8A8 .loword(loc_C0C8D0-1)  # retaddr pushed for RTS/RTL, $C8CF+1 is a labelled instruction
 C0:C90F .loword(Actor_RunWhileLoadingMove-1)  # retaddr pushed for RTS/RTL, $C94B+1 is a labelled instruction
 C0:C92E .loword(loc_C0C956-1)  # retaddr pushed for RTS/RTL, $C955+1 is a labelled instruction
-C0:C9FA .loword(sub_C5E313)  # ptrimm, trace.txt:1843
-C0:CA4B .loword(sub_C5E0D5)  # ptrimm, trace.txt:1844
-C0:CA66 .loword(sub_C5E191)  # ptrimm, trace.txt:1845
+C0:C9FA .loword(Death_EnemyScript)  # ptrimm, trace.txt:1843
+C0:CA4B .loword(Hurt_EnemyScript)  # ptrimm, trace.txt:1844
+C0:CA66 .loword(Hurt_PlayerSideScript)  # ptrimm, trace.txt:1845
 C0:CA87 .loword(Actor_TalkBreak)  # ptrimm, trace.txt:1846
-C0:CAC8 .loword(sub_C5E5D7)  # ptrimm, trace.txt:1847
-C0:CB7F .loword(sub_C5E5D7)  # ptrimm, trace.txt:1848
+C0:CAC8 .loword(Missile_BurstScript)  # ptrimm, trace.txt:1847
+C0:CB7F .loword(Missile_BurstScript)  # ptrimm, trace.txt:1848
 C0:CCDC .loword(Player_BalanceOnEdge)  # ptrimm, trace.txt:1849
 C0:D116 .loword(TileRules)  # ptrimm, seeds.txt:441
 C0:E261 .loword(Player_DropAtWall)  # ptrimm, trace.txt:1850
@@ -80,5 +80,5 @@ C0:E98A .loword(loc_C0E99B-1)  # retaddr pushed for RTS/RTL, $E99A+1 is a labell
 C0:F132 .loword(Oam_DrawStreamedOwnPriority-1)  # retaddr pushed for RTS/RTL, $EFFC+1 is a labelled instruction
 C0:F4D1 .loword(MapHelper_Script)  # ptrimm, trace.txt:1874
 C0:F66A .loword(Extra_FramesDCD000)  # ptrimm, seeds.txt:381
-C0:F964 .loword(data_CDBCC3)  # ptrimm, seeds.txt:402
+C0:F964 .loword(Monster_Records)  # ptrimm, seeds.txt:402
 C0:F9CF .loword(Extra_FramesE4C000)  # ptrimm, seeds.txt:442

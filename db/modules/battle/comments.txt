@@ -1,0 +1,458 @@
+# Header and line comments of the battle module. Format: docs/database.md of the toolkit.
+C5:D290 head Copies one of the player's palettes to paletteBuffer. In: 16-bit A and index; A = number of the palette, 0 =
+C5:D290 head that of activeWeapon (PlayerPalette_OfWeapon; 0 again without a weapon). Nothing happens when playerPalette
+C5:D290 head has the number already, and on maps with MAPF_4000 (but playerPalette is set). The 12 bytes from F3:DDF2 +
+C5:D290 head 12 * number go to colour 2 of palette 1, 5 or 7 of the sprites, by mapFlags. Keeps X, DB; clobbers A, Y.
+C5:D2F6 head Palette for weapon $80 + n.
+C5:D316 head End of Hits_TestPlayerSide.
+C5:D319 head Attacks of the player's side on enemies, once a frame. Each actor of drawList with AF_PLAYER_SIDE that is
+C5:D319 head not frozen, inactive or AF_NO_ATTACK is an attacker; its attack box is tested against every AF_ENEMY of
+C5:D319 head drawList on the same level (a negative level of the attacker hits all levels) whose stunTimer is 0. An
+C5:D319 head attack with AF_PARRYABLE on a target with AF_PARRIES is tested against the parry box first. Nothing happens
+C5:D319 head while actorsFrozen is set or the player is AF_INACTIVE. In: D = 0, DB = $81, any widths. Keeps P, DB;
+C5:D319 head clobbers A, X, Y and $00-$24, $3E-$40, $C5-$CC.
+C5:D39A head End of Hits_TestEnemies: looks after the player's life (Player_WatchLife), also when the player takes no
+C5:D39A head part in fights.
+C5:D3A1 head The same without this, for frozen actors.
+C5:D3A4 head Attacks of enemies on the player's side, once a frame: the counterpart of Hits_TestPlayerSide. An attacker
+C5:D3A4 head is an AF_ENEMY without AF_NO_TOUCH_ATTACK; the target must be on exactly its level, and a player who jumps
+C5:D3A4 head over it is not hit (Hit_DoesPlayerJump). The same registers.
+C5:D428 head End of Hits_TestSpell.
+C5:D42B head Tests the attack box of spellActor against every AF_ENEMY of drawList, on all levels; called in spell
+C5:D42B head frames. Actors with AF2_SPELL are no targets. First the effect on the whole screen, if the spell has one
+C5:D42B head (SpellHit_WholeScreen). An AF_HIDDEN spellActor keeps the box that is in $1C-$24. In: D = 0, DB = $81, any
+C5:D42B head widths. Keeps P, DB; clobbers A, X, Y and the cells of a hit.
+C5:D494 head Tests the attack box against the parry box of the enemy X = target and, when they meet and the target looks
+C5:D494 head the right way (Hit_IsFacingParry), parries: sound 9, the attacker is frozen for 16 frames and gets
+C5:D494 head EV_PARRIED if it has an onParried script, the enemy is pushed back by 2 pixels. A missile only gets the
+C5:D494 head event. In: 16-bit A and index, attacker, target, attack box. Out: carry clear = parried; carry set = go on
+C5:D494 head with the hit box. Keeps Y; clobbers A, X, $00-$0A.
+C5:D4F3 head The same for the player's side: the attacker is frozen for 8 frames; if it has an onParried script it is not
+C5:D4F3 head frozen, only the event is set. Only the player is pushed.
+C5:D560 head A blow against the enemy X = target: tests its hit box, and when it is met works out the damage, shows the
+C5:D560 head number and starts what follows. The attacker gets EV_HIT_TARGET. An actor without a statRecord, or one that
+C5:D560 head the blow cannot harm, only gets EV_HIT (stunTimer 16). AF2_NO_DAMAGE: no damage, but thrown back. In: 16-bit
+C5:D560 head A and index, D = 0, attacker, target, attack box. The number is grey ($38), or $3A when it was a critical
+C5:D560 head blow. Afterwards the enemy cannot be hit for 16 frames, nor can its family, and Hurt_EnemyScript runs; with
+C5:D560 head AF2_NO_KNOCKBACK Hit_AfterDamage follows at once. Keeps Y, DB; clobbers A, X, $00-$24, $3E-$40.
+C5:D65F head A blow that the enemy resists completely heals it when attack and resistance share one of the upper three
+C5:D65F head elements ($E000): a sixteenth of the life in its record, at least 1, not above that life; the number appears
+C5:D65F head by COP $77. In: 16-bit A and index, DB = $8D, target. Out: X = target. Clobbers A, Y.
+C5:D6A8 head When X is the root of a family (parent = $FFFF), every visible member that is no missile gets stunTimer
+C5:D6A8 head $FFF0: one blow hits only one part of a monster. In: 16-bit A and index. Keeps X; clobbers A, Y, $00, $02.
+C5:D6E0 head A blow against X = target on the player's side: as Hit_Enemy with sound 7 and the attack of the attacker's
+C5:D6E0 head record. The number has attribute $36. The player cannot be hit for 200 frames ($FF38) and the script C4:8000
+C5:D6E0 head of controllerActor throws the player back, with the side of the attacker in its anim; other targets are
+C5:D6E0 head frozen and run Hurt_PlayerSideScript or, with AF2_NO_KNOCKBACK, Hit_AfterDamage. In: 16-bit A and index,
+C5:D6E0 head attacker, target, attack box. Keeps Y, DB; clobbers A, X and the cells of a hit.
+C5:D7EF head A spell met the enemy X = target: goes to the routine of activeSpell in SpellHit_OfSpell. DB and Y are on
+C5:D7EF head the stack for it. In: 16-bit A and index. Keeps Y, DB; clobbers A, X and the cells of a hit. The
+C5:D7EF head instructions behind it (a test of the hit box) are not reached: a spell that is on the screen hits every
+C5:D7EF head enemy on it.
+C5:D808 head Spell without a collision of its own: its missiles are attackers for Hits_TestPlayerSide, or it does no
+C5:D808 head harm.
+C5:D80B head Spells 2, 4, 6 and 10: harm the enemy unless it has a resistance of any degree to one of the elements. The
+C5:D80B head weakness is looked at too, but all three ways lead to SpellHit_Harm. 16-bit A and index.
+C5:D84C head Spell 8: always harms; a resistance only makes it less.
+C5:D854 head Works out the damage of a spell (no critical blow, no ailment), shows it, freezes the enemy, and goes on
+C5:D854 head with Hit_AfterDamage. The enemy cannot be hit for 32 frames. In: 16-bit A and index, DB = $8D, attacker,
+C5:D854 head target; Y and DB of the caller on the stack.
+C5:D89E head Target without a record: only its onHitScript, if a spell may start it.
+C5:D8BC head What a spell does to an enemy that Hits_TestSpell found: spells 1-15.
+C5:D8DA head Effect of activeSpell on the whole screen, by SpellHit_WholeScreenOfSpell. In: 16-bit A and index. Out:
+C5:D8DA head carry set = the spell is done with, no collision test. Keeps Y, DB; clobbers A, X.
+C5:D8E9 head No such effect: carry clear.
+C5:D8ED head Spell 7: freezes for 480 frames ($FE20) every AF_ENEMY of the actor list that has a record, does not resist
+C5:D8ED head the element of the spell, and walks on the ground (AF_COLLIDES); with a weakness of degree 0 also one that
+C5:D8ED head does not. Not those that are missiles, frozen, hidden, dying, or marked with AF2_NO_DAMAGE. Nothing else of
+C5:D8ED head the spell harms. Out: carry set.
+C5:D986 head Effect on the whole screen: spells 1-15.
+C5:D9A4 head Notes in ActorWork::ignoresHit whether this blow may start the onHitScript of X: not when X has
+C5:D9A4 head AF2_SPELL_NO_SCRIPT and the attacker is part of a spell. In: 16-bit A and index, attacker. Clobbers A, Y.
+C5:D9CB head Out: carry set = the onHitScript of X may start. In: 16-bit A. Clobbers A.
+C5:D9D5 head Changes damage by the kind of the attack and by elements; docs/battle.md has the table. In: 16-bit A and
+C5:D9D5 head index, DB = $8D; X = Monster record of the target, Y = record of the attacker + 5 * number of its attack,
+C5:D9D5 head damage, attacker. Out: carry clear = damage (at least 1), carry set = no harm, damage = 0. Keeps X, Y;
+C5:D9D5 head clobbers A, $12, $14, $3E-$41. Sets lastElements, lastResists. An attacker other than the player with
+C5:D9D5 head attackKind 0 (touch) has no elements.
+C5:DB36 head Rolls the ailment that an attack gives the player, and the critical blow. In: 16-bit A and index, DB = $8D;
+C5:DB36 head Y as above, ailmentRow, damage, attacker, target. Chance of the ailment: chance of the attack + 8 - luck of
+C5:DB36 head the target, at least 4, of 32; not when the armour prevents it, or when an ailment in blockedBy is there.
+C5:DB36 head When the roll succeeds, being asleep or burnt ends. Chance of the critical blow (ailmentRow =
+C5:DB36 head AILMENT_ROW_CRITICAL): the same sum, at least 4, of 128; it doubles damage. Out: isCritical; X = Monster
+C5:DB36 head record of the target. Clobbers A.
+C5:DBF7 head What an attack can do to the player beside the damage: row = bits 11-14 of Monster::power.
+C5:DC77 head Attack of the player's side: X = attacker. Player: (level + 7) * strength / 8 + attack of the weapon;
+C5:DC77 head strength is halved by AIL_WEAK. An actor of a spell: (level + 7) * luck / 8 + power of the spell. Another
+C5:DC77 head helper: (level + 7) * power of its attack / 8. At least 1. In: 16-bit A and index, DB = $8D. Out: damage,
+C5:DC77 head minimumBase (weapon or spell power, else 0), ailmentRow (0 for spells, else AILMENT_ROW_CRITICAL), Y =
+C5:DC77 head record + 5 * number of the attack, for a spell the player's record + 10; carry clear. Clobbers A, $12, $14.
+C5:DC77 head Uses the hardware multiplier.
+C5:DDE3 head Takes the defence of the enemy target from damage: (level + 11) * defence / 12, against a spell (level + 11)
+C5:DDE3 head * luck / 12. If nothing is left: minimumBase / 32 + 1. In: 16-bit A and index, DB = $8D, X = attacker,
+C5:DDE3 head damage. Out: damage, X = Monster record of the target. Keeps Y; clobbers A, $12-$15.
+C5:DED2 head Varies damage by frameCounter: bit 3 clear: not; else by a quarter (bit 2 set) or an eighth of it, at least
+C5:DED2 head 1, which is added, or taken away when bit 8 is set (at least 1 stays). The ROL doubles the damage before the
+C5:DED2 head three shifts; with ROR for the 32-bit number it would be half as much. In: 16-bit A, D = 0. Clobbers A, $12.
+C5:DF27 head Attack of the enemy X = attacker: (level + 7) * power of its attack / 8. In: 16-bit A and index, DB = $8D.
+C5:DF27 head Out: damage, minimumBase = its level, ailmentRow from the attack, Y = record + 5 * number of the attack;
+C5:DF27 head carry clear. Clobbers A.
+C5:DFA3 head Takes the defence of target on the player's side from damage: attack of the armour + (level + 7) * defence /
+C5:DFA3 head 12; defence is halved by AIL_DEFENSELESS. If nothing is left: level of the attacker / 4 + 1. In: 16-bit A
+C5:DFA3 head and index, DB = $8D. Out: damage, X = Monster record of the target. Keeps Y; clobbers A, $12-$15, $1A. For
+C5:DFA3 head another target than the player the word at $0D of its record is money, not armour.
+C5:E040 head Map change: ends the ailments that do not last (all but the two poisons, the curse and the curse of death),
+C5:E040 head on a map without fights all of them, and gives a player with 0 life 1. Any widths, DB = $81; 8-bit A
+C5:E040 head afterwards. Clobbers A.
+C5:E088 head Takes damageShown from the life of X and puts damageBcd into ActorWork::counter for the number. At 0 an
+C5:E088 head actor that is not the player becomes AF_INACTIVE. In: 16-bit A and index, D = 0. Clobbers A.
+C5:E0C2 head Puts the number, actor Y, 8 pixels above the picture of X. In: 16-bit A and index. Clobbers A.
+C5:E0D5 head Script after EV_HURT of an enemy: 200 frames without another hit, flight in the direction in anim (0 down, 1
+C5:E0D5 head up, 2 left, 3 right, from Hit_SideOfAttacker) with the velocity table at velListBase, then Hit_AfterDamage;
+C5:E0D5 head if it lives, its onHitScript or the script it was in. 16-bit A and index, X = actor.
+C5:E191 head The same for an actor of the player's side other than the player: animations $0C-$0E. It neither dies here
+C5:E191 head nor does Hit_AfterDamage run. The return address is pushed without the DEC of the enemy's script, so the old
+C5:E191 head script would go on one byte too far.
+C5:E1E3 head Once a frame for X = player: weapons $81 and $9C give a point of life back every 256 or 64 frames
+C5:E1E3 head (weaponsHealAllowed not 0, maps with fights); sound $1C every 128 frames while life is at most a quarter;
+C5:E1E3 head with 0 life the defeat: the script C4:DC20 for controllerActor, as soon as the player is not jumping,
+C5:E1E3 head falling, casting or in a menu. In: 16-bit A and index, DB = $81. Out: carry set = the player is defeated.
+C5:E1E3 head Keeps X on the way through the defeat, Y; clobbers A.
+C5:E2B0 head After the damage to X: with life left the onHitScript (EV_HIT), if a spell does not forbid it; without:
+C5:E2B0 head experience, monstersLeft, EV_DEATH. In: 16-bit A and index. Out: carry set = it dies. Keeps X; clobbers A,
+C5:E2B0 head Y.
+C5:E313 head Default script of a dying enemy: takes its family along, then the breakScript if there is one, else a cloud
+C5:E313 head (animation $16) and perhaps money. Money: value & $0FFF of Monster::money, when a random number has none of
+C5:E313 head the bits 12-15 of it, and when the ground is free. The coin is the same actor with animation $0B, $0C or $0D
+C5:E313 head by the amount (below 10, below 100). 16-bit A and index, X = actor.
+C5:E3EB head Script of the members of a family whose root has died: cloud, no money.
+C5:E41B head When X is the root of a family, sets Death_FamilyScript for each member; hidden ones and missiles are
+C5:E41B head deleted. In: 16-bit A and index. Keeps X; clobbers A, Y, $00, $02.
+C5:E467 head Script of a coin: lies still for 16 frames, then waits 240 frames for the player, blinks 32 + 32 frames and
+C5:E467 head is gone. The player who stands on it gets the amount (spawnParam, BCD). 16-bit A and index, X = actor.
+C5:E51A head Out: carry clear = the player is within 16 x 16 pixels of the coin X (workX, workY: its left upper corner).
+C5:E51A head In: 16-bit A. Clobbers A.
+C5:E53B head Out: carry clear = none of the one to four map cells under the actor X is blocked. In: 16-bit A and index.
+C5:E53B head Keeps X, Y; clobbers A, $00-$04, $1C, $22.
+C5:E5BC head Out: carry clear = the cell X of mapWords1 has a tile type on which a coin can lie: 0, 1, $11, $16. In:
+C5:E5BC head 16-bit A. Clobbers A.
+C5:E5D7 head Script of a missile that met a wall and has no script for it: bursts (animation 8 of the common set).
+C5:E5F4 head Actor code of a number: moves X by its step and draws ActorWork::counter (BCD, 1-4 digits) into mapSprites,
+C5:E5F4 head its middle at xPos, 7 pixels a digit. Nothing is drawn when mapSprites holds 64 sprites. In: 16-bit A and
+C5:E5F4 head index. Keeps X; clobbers A, Y, $00, $1C.
+C5:E64A head Reached by RTS with A = pixels from the first digit to xPos and the number in $00. X = offset in mapSprites,
+C5:E64A head Y = actor.
+C5:E683 head End: X = actor again.
+C5:E685 head One digit from bits 4-7 of A. The rest as NumberSprite_AddTile.
+C5:E689 head One digit from bits 0-3 of A: tile $40 + digit.
+C5:E690 head Adds tile A with the attributes of the actor Y at $1C, yPos to mapSprites. In: 16-bit A and index, X =
+C5:E690 head offset. Out: X = next offset, $1C + 7. Clobbers A.
+C5:E6B1 head Draws the sign (tile $5D) in front of a number: healing. In: 16-bit A and index, X = actor. Keeps X;
+C5:E6B1 head clobbers A, Y, $1C.
+C5:E70A head Draws the two tiles $5A, $5B at xPos + A. In: 16-bit A and index, X = actor. Keeps X; clobbers A, Y, $1C.
+C5:E731 head Arrow down (tile $5C turned over) at the place of the actor X, then the number $12 beside it. In: 16-bit A
+C5:E731 head and index, $22 = y of the number. Out: X = offset in mapSprites, Y = actor, whose yPos is y of the number.
+C5:E731 head Clobbers A, $12-$15, $1C.
+C5:E742 head The same with the attributes as they are.
+C5:E78F head Arrow up and number.
+C5:E796 head Draws the mark of worn equipment (tile $1BF) at the actor X. In: 16-bit A and index. Keeps X; clobbers A, Y,
+C5:E796 head $1C.
+C5:E7AE head Makes windowMap empty but for the frame of the screen, draws the status display on maps with fights, and
+C5:E7AE head copies the map to VRAM $6800 (forced blank). Not on maps with MAPF_4000 or MAPF_NO_STATUS. Any widths; D =
+C5:E7AE head 0, DB = $81. Keeps P, X; clobbers A, Y.
+C5:E82F head Draws the frame of the display for statusLayout from the stored maps at CD:2CF5 into windowMap; when the
+C5:E82F head layout has changed it clears the old places first. Then all values anew (Status_Update). Layout 0: left and
+C5:E82F head right upper corner, 1 and 3: two rows at the top, 2: two rows at the bottom, which are also put into
+C5:E82F head savedStatusMap. Any widths, DB = $81. Keeps P, X; clobbers A, Y.
+C5:E976 head For each layout the offset of its record from here; a record is source (from CD:2CF5), destination (in
+C5:E976 head windowMap), bytes.
+C5:E996 head Empty cells for the frame: blank tile $2820.
+C5:E9D6 head The status display, once a frame: gives one point of pendingLife (sound $29 every 4 frames), tests for a new
+C5:E9D6 head level, and draws those of the values life, highest life, level, money that differ from what is shown. The
+C5:E9D6 head level is not drawn while a lasting ailment is there: its icon and seconds stand in this place. In: any
+C5:E9D6 head widths, D = 0, DB = $81. Keeps P; clobbers A, X, Y, $12-$16.
+C5:EB11 head Places in windowMap by layout: life, highest life, level, money.
+C5:EB19 head Highest life.
+C5:EB21 head Level.
+C5:EB29 head Money.
+C5:EB31 head When experience has reached what Level_Rows wants for the next level, and the player is free (not jumping,
+C5:EB31 head casting, in a menu), starts Level_UpScript for controllerActor and makes the player untouchable for 200
+C5:EB31 head frames. Level 50 is the last: its row is $FFFFFF. In: 16-bit A and index. Keeps X; clobbers A, Y.
+C5:EBAB head Asks the NMI to copy the first rows of windowMap (windowRowToCopy = 1), unless a request is waiting. 16-bit
+C5:EBAB head A. Clobbers A.
+C5:EBB3 head Sets the request to A.
+C5:EBB8 head The money has changed: request for layouts 1 and 2 at once, for 0 and 3 one that waits (their money is in
+C5:EBB8 head the lower rows). 16-bit A. Clobbers A.
+C5:EBD0 head Makes the request of the frame: the rows of the layout when a value has changed, else the waiting one of the
+C5:EBD0 head money ($0320). 16-bit A and index. Clobbers A, X.
+C5:EBEC head windowRowToCopy = rows of the layout (Status_RowsOfLayout). 16-bit A and index. Clobbers A, X.
+C5:EBFD head What the NMI is asked to copy for each layout: windowRowToCopy.
+C5:EC05 head Clears four digits at place X of windowMap and draws the number $14 (BCD) there, right aligned. 16-bit A and
+C5:EC05 head index. Clobbers A, X, Y.
+C5:EC1C head Clears five digits at place X of windowMap and draws moneyAmount there. 16-bit A and index. Clobbers A, X,
+C5:EC1C head Y, $12-$15.
+C5:EC3D head Draws the money at the place of the layout, but not while a window with text is open (layout 1 is above the
+C5:EC3D head windows). 16-bit A and index. Clobbers A, X, Y, $12-$15.
+C5:EC62 head Draws the money at place X of windowMap. 16-bit A and index. Clobbers A, Y, X, $12-$15.
+C5:EC89 head Draws $12 (upper digits, in A) and $14 right aligned in five places.
+C5:EC8E head The same for $14 alone.
+C5:ECA5 head Draws 5, 4, 3, 2 or 1 digits at X, and returns with RTL.
+C5:ECA9 head Four.
+C5:ECAD head Three.
+C5:ECB1 head Two.
+C5:ECB5 head One.
+C5:ECC5 head Draws $14 in three places, right aligned, blanks for zeros in front. In: 16-bit A and index, X = place.
+C5:ECC5 head Clobbers A, X, Y, $16.
+C5:ECD1 head The same in two places. The code behind it for one and for four places is not reached.
+C5:ECEF head Counts in Y the zeros in front, A = number, then draws.
+C5:ECF5 head The same from the second digit on.
+C5:ECFB head Draws Y blanks, then the digits that are left of $16 through Status_DigitCode.
+C5:ED23 head Return addresses of the routines for 1-5 digits.
+C5:ED2D head Draws the fifth digit (from $12) and all below it at X. 16-bit A and index. Out: X = next place. Clobbers A.
+C5:ED32 head From the fourth digit on. The numbers of three and of two digits read $15, that is the high byte of $14.
+C5:ED3B head From the third digit on.
+C5:ED40 head From the second digit on.
+C5:ED49 head The first digit.
+C5:ED4F head Draws the digit in bits 0-3 of A at place X of windowMap: upper half $2C21 + digit, lower half one row
+C5:ED4F head below. 16-bit A and index. Out: X + 2. Clobbers A.
+C5:ED67 head Draws $14 (up to three digits) at X, left aligned: the highest life behind the stroke. Clears two places
+C5:ED67 head first. 16-bit A and index. Clobbers A, X.
+C5:EDE8 head Turning coin in front of the money: when coinSpins is not 0, counts coinTimer and draws its next picture at
+C5:EDE8 head X - 4. In: 16-bit A and index. Out: carry set = no coin turns, draw the money. Keeps X; clobbers A.
+C5:EE48 head Frames of the three pictures of the coin.
+C5:EE4E head L and R change the layout of the display, in the pause (Main_CheckPause). Draws it anew, asks for a copy of
+C5:EE4E head windowMap to VRAM and moves the sprites of both icons in oamBuffer. Only on maps with fights and display.
+C5:EE4E head In: 16-bit A and index, DB = $81. Keeps X; clobbers A, Y, $12-$24.
+C5:EF9C head Script of the icons: loads palette and tiles of the active item, then draws the item and, with a lasting
+C5:EF9C head ailment, its blinking icon, and the seconds left with the curse of death, as map sprites at the places of
+C5:EF9C head the layout. Runs also in spell frames. C4:D04A, called from here, lets the ailments take effect. 16-bit A
+C5:EF9C head and index.
+C5:F142 head The same for maps with MAPF_IN_MENU, whose pictures stand at other tiles. Out: carry set = done, or not a map
+C5:F142 head with fights; carry clear = draw as usual. In: 16-bit A and index. Keeps X; clobbers A, Y, $12-$24.
+C5:F2B9 head Draws A / 60 in two digits at the place of the seconds. In: 16-bit A and index, X = offset in mapSprites, Y
+C5:F2B9 head = actor for the attributes (its yPos is set). Clobbers A, X, $12-$15, $1C.
+C5:F30A head Places on the screen by layout, x and y.
+C5:F31A head Icon of the ailment.
+C5:F32A head Seconds that are left.
+C5:F33A head Clears the level in windowMap: the icon of the ailment comes there. shownLevel = $FFFF, so that it is drawn
+C5:F33A head again later. 16-bit A and index. Keeps X; clobbers A.
+C5:F388 head Copies the palette of the active item to palette 1 of the sprites in savedPalette: the menu is open. 16-bit
+C5:F388 head A and index. Keeps X, DB; clobbers A, Y.
+C5:F38E head The same to paletteBuffer.
+C5:F392 head Y = destination in bank $7F. F3:DFB2 has the number of the palette for each item.
+C5:F3B1 head Adds the experience of the enemy X (Monster::experience, BCD), at most 999999. In: 16-bit A and index. Keeps
+C5:F3B1 head X, DB; clobbers A, Y.
+C5:F3E4 head Script of the player while the level rises: stands still.
+C5:F3F3 head Script for controllerActor: level + 1. The player strikes a pose (not when climbing, swimming or gliding),
+C5:F3F3 head then a text for the level and one for each value that rises by the difference of two rows of Level_Rows:
+C5:F3F3 head life, strength, defence, luck. Life rises too, not only the highest life. Then back to the script for
+C5:F3F3 head walking, gliding, swimming or climbing. 16-bit A and index.
+C5:F512 head Gain of the word at offset Y of a row of Level_Rows: next row - this row. In: 16-bit A and index, spawnParam
+C5:F512 head of X = offset of the row. Out: A = textValue = gain, carry set = none. Keeps X, Y.
+C5:F530 head The same for a byte: luck. Clobbers nothing else.
+C5:F555 head Works out the values of the player anew from the values without equipment, weapon, armour and their bonus
+C5:F555 head rows, after a change of the equipment, a new level, a potion. Highest life 1-999, life not above it; luck at
+C5:F555 head least 1; strength and defence at least 0. Any widths, DB = $81. Keeps P, X; clobbers A.
+C5:F628 head Adds the bonus row in bits 10-14 of A (life, strength, defence, luck; signed) to lifeBonus, playerStrength,
+C5:F628 head playerDefense, luckBonus. 16-bit A and index. Keeps A, X.
+C5:F68A head Bonus of equipment: 19 rows.
+C5:F6D6 head Attack box of X (second box of the frame, turned over with oamAttr bit 14) in map pixels: attackLeft ..
+C5:F6D6 head attackBottom; left and top at least 0. In: 16-bit index, any width of A. Keeps P, X, DB; clobbers A, Y.
+C5:F77F head Parry box of the target X: also the second box of its frame. In: 16-bit A and index. Out: targetLeft ..
+C5:F77F head targetBottom. Keeps X, DB; clobbers A, Y.
+C5:F826 head Hit box of the target X: the third box of its frame. As above.
+C5:F8CD head Out: carry set = attack box and target box meet. A box beyond the left or upper edge meets nothing. In:
+C5:F8CD head 16-bit A. Clobbers A.
+C5:F8EE head Out: carry set = the target X is the player and at least 16 pixels above the ground. In: 16-bit A and index.
+C5:F8EE head Clobbers A.
+C5:F90D head Tests whether the target looks towards the attacker (Hit_ParryFacings; missiles can be parried from all
+C5:F90D head sides). In: 16-bit A and index, attacker, target. Out: carry clear = it can parry, parryPush = where it is
+C5:F90D head pushed to; carry set = no. Keeps X; clobbers A, Y.
+C5:F94E head For the facing of the attacker (0-3, 4-7 diagonal, 8 none) three facings of the target that can parry it;
+C5:F94E head the first is also the number for Hit_PushTarget.
+C5:F969 head Side on which the attacker is, seen from X: A = 0 above, 1 below, 2 right, 3 left. In: 16-bit A and index,
+C5:F969 head attacker. Clobbers Y, $04-$07.
+C5:F9BD head Moves X two pixels: parryPush 0 up, 1 down, 2 right, 3 left. In: 16-bit A and index. Clobbers A.
+C5:F9F7 head Clears all scripts that events start for the actor X, except breakScript. In: 16-bit A. Clobbers A.
+CD:B841 head Maps with extra pictures: map (word), packed pictures (far address). A negative map ends the list. There is
+CD:B841 head one entry.
+CD:B848 head Script of an actor that a map starts (C4:A12E): for a map in MapExtra_PicturesOfMap it unpacks the pictures
+CD:B848 head to 7E:5000 and copies them to 7F:E000, unless mapExtraPictures says that they are there; then it copies the
+CD:B848 head 15 bytes for the map from the list D9:E507 to mapExtraValues. Deletes itself. In: 16-bit A and index, D = 0,
+CD:B848 head DB = $81, X = actor. Nothing was found that reads either of the two.
+CD:B907 head The same actor without anything to do: only deletes itself.
+CD:B90A head Map changes that a script takes by number (Cop_ChangeMapByTable). Number 0 is empty.
+CD:B92A head What each level needs and gives: row n is for level n + 1. $FFFFFF in the row after level 50 stops the
+CD:B92A head count.
+CD:BB5B head Values of the weapons, items $80 + n, then of the armour, items $A0 + n.
+CD:BC5B head Word for each armour: ailments that no attack can give while it is worn.
+CD:BC9B head Power and elements of the spells 1-10, which can do harm.
+CD:BCC3 head Values of the monsters: a table of addresses, then the records (Monster and as many further attacks of 5
+CD:BCC3 head bytes as it has). Entry 0 is the player's record in RAM. COP_SET_STATS takes the number and copies the life
+CD:BCC3 head to the actor. Some entries share a record; one is 0.
+CD:C6FD head Script for an item that the menu uses at once: chosenItem $10-$2F goes through ItemUse_AtOnceCode, which has
+CD:C6FD head rows for $10-$1A only ($1B-$2F, items without a use, would jump to a wrong address); for every other item
+CD:C6FD head the script only ends. In: 16-bit A and index, X = actor.
+CD:C71C head Code for the items $10-$1A used from the menu.
+CD:C732 head Item 0: only sound $1B.
+CD:C735 head End of every item: takes PS_SPELL and PS_MENU off, lets the actors run again and gives controllerActor back
+CD:C735 head the return address that ItemUse_Script has put away. 16-bit A and index, X = controllerActor.
+CD:C750 head Script of controllerActor for the item on the button: when the flag of COP_IF_FLAG is not as wanted, it only
+CD:C750 head ignores button X. Else it stops all actors, puts the return address of the controller away in turnTime and
+CD:C750 head velNumber, stops the player and jumps through ItemUse_Code by activeItem. Not while a text is on the screen;
+CD:C750 head BRK for an item number from $80 on. 16-bit A and index.
+CD:C7A1 head Code for each item $00-$7F, reached by RTS.
+CD:C8A1 head Items that do nothing here.
+CD:C8A4 head Spells as items on the button: they jump to the script of the spell.
+CD:C8E0 head Small bulb, item $10: 20 points of life, given one a frame. The player strikes a pose, 90 frames. Not when
+CD:C8E0 head life and pendingLife together reach the highest life. 16-bit A and index, X = controllerActor; so all of
+CD:C8E0 head these.
+CD:C928 head The same from the menu: two texts, whose commands do the rest. It gives the item back when it is not needed.
+CD:C972 head Medium bulb, item $11: 70 points.
+CD:C9BD head From the menu.
+CD:CA07 head Large bulb, item $12: 150 points, a longer pose (140 frames).
+CD:CA55 head From the menu.
+CD:CAA0 head Item $13: ends AIL_POISON. Not when it is not there.
+CD:CADD head From the menu.
+CD:CB22 head Item $14: ends AIL_CURSED.
+CD:CB59 head From the menu.
+CD:CBA2 head Item $15: ends both poisons.
+CD:CBD9 head From the menu.
+CD:CC09 head Item $16: ends AIL_DEATH_CURSE.
+CD:CC49 head From the menu.
+CD:CC9B head Strength potion, item $17: the text command adds 1 to baseStrength; then Player_ComputeStats.
+CD:CCCC head From the menu.
+CD:CD18 head Defence potion, item $18: baseDefense + 1.
+CD:CD4B head From the menu.
+CD:CD92 head Luck potion, item $19: baseLuck + 1.
+CD:CDC6 head From the menu.
+CD:CE0B head Life potion, item $1A: baseLife + 5.
+CD:CE3F head From the menu.
+CD:CE8D head Items $30-$32: nothing.
+CD:CE90 head Item $33: at its place on its map it is used up and sets flag $12F; elsewhere a text.
+CD:CF0B head Items $34-$3B: nothing.
+CD:CF0E head Item $3C: at its place it plays the pose CB:9135, a text, sets flag $065 and is used up.
+CD:CF6E head Item $3D: at its place it opens the cell: changes two tiles, sound $1A, a text, sets flag $002, and is used
+CD:CF6E head up.
+CD:CFBD head Item $3E: opens one of two doors, each only once (flags $266, $267).
+CD:D020 head Item $3F: sound $45, a text, flag $1B6, used up. It works everywhere.
+CD:D079 head Item $40: only shows its text.
+CD:D306 head Item $41: nothing.
+CD:D309 head Item $42: nothing.
+CD:D30C head Item $43: a text on its map, sets flag $004. It is kept.
+CD:D340 head Items $44-$47: nothing.
+CD:D343 head Item $48: one of seven places on five maps, each once (flags $188-$18E); every one takes an item. Elsewhere
+CD:D343 head a text.
+CD:D4D8 head Items $49-$4B: nothing.
+CD:D4DB head Item $4C: one of five places on one map, each once (flags $179-$17D).
+CD:D5D4 head Items $4D-$52: nothing.
+CD:D5D7 head Item $53: takes a picture on one of 20 maps. They form eight groups, each with a flag ($220-$224, $253-$255)
+CD:D5D7 head and a text of its own; the script CA:F99D makes the flash. A picture can be taken again.
+CD:D79B head Item $54: at its place on its map sound $47 and a text, flag $0DA, used up.
+CD:D81E head Items $55-$5F: nothing.
+CD:D821 head Item $7B: the controller goes on with the script C4:9195, running fast.
+CD:D838 head Items $7C-$7E: nothing.
+CD:D83B head Tests whether an item for life or an ailment is needed. If not, it does not return: it gives the item back,
+CD:D83B head shows a text, and the menu's script ends. In: 16-bit A and index; A = 0 life, 1 AIL_POISON, 2 AIL_CURSED, 3
+CD:D83B head both poisons, 4 AIL_DEATH_CURSE. Clobbers A, Y, $00.
+CD:D842 head The same for an item on the button: if it is not needed, a text and ItemUse_End.
+CD:D844 head $00 = what to do when it is not needed; A = need.
+CD:D8FB head Out: carry set = the spell activeSpell would do nothing now: 5 when its shield is there, 11 when life is
+CD:D8FB head full, 12 without a lasting ailment, 14 when its state is there, 15 while the player is untouchable for more
+CD:D8FB head than 60 frames. In: 16-bit A and index. Keeps X; clobbers A.
+CD:D95A head Script of controllerActor that casts activeSpell at once (as from the jewel box when the choice is made).
+CD:D95D head Script of the jewel box, item $7A: nothing when there is a text on the screen, a text when there are no
+CD:D95D head spells. Else the ring of spells: arrows choose, A casts, B leaves, L shows a text while it is held. The
+CD:D95D head sprite of the choice is the actor Y at the place of the player. 16-bit A and index, X = controllerActor.
+CD:D9BA head One frame of the choice: B cancels, A chooses, L shows the help text as long as it is held, else
+CD:D9BA head SpellMenu_MoveCursor. 16-bit A and index.
+CD:D9F4 head Shows the name of the spell.
+CD:DA02 head Runs a frame of the game with the menu open.
+CD:DA0C head B: closes the text; spellMenuPlace goes to 0 unless the setting says to keep it.
+CD:DA28 head There is no spell: a text.
+CD:DA45 head A: tests whether the spell may be cast here and would do anything, then goes on with SpellMenu_Cast. A map
+CD:DA45 head where the flag of COP_IF_FLAG is set refuses too.
+CD:DA8D head Takes one of the spell from the inventory, adds to its counter and starts the script of the spell. 16-bit A
+CD:DA8D head and index, X = controllerActor.
+CD:DABD head Scripts of the 15 spells for RTS: address - 1.
+CD:DADD head 1 = the spell needs a map with fights (MAPF_ACTION): all but none.
+CD:DAED head Out: A = 0 and Z set = the spell activeSpell may be cast on this map. In: 16-bit A and index. Keeps X.
+CD:DB07 head Moves the choice with the arrow keys over 15 places in three rows of five; empty places are left out, and it
+CD:DB07 head goes round in the row and among the rows. In: 16-bit A and index; A = padHeld. Out: carry set = moved (then
+CD:DB07 head the arrow keys are ignored until they are let go), carry clear = not. Keeps X; clobbers A, $00, $02.
+CD:DC74 head First place with a spell in the row that begins with place A. Out: spellMenuPlace = A = place, carry clear
+CD:DC74 head when found; carry set = the row is empty and A as before. In: 16-bit A and index. Clobbers X, $00.
+CD:DC96 head Out: carry set = there is no spell. In: 16-bit A and index. Keeps X; clobbers A.
+CD:DCAA head Takes the spell at spellMenuPlace (or the first one there is) as activeSpell, chosenItem and itemNumber,
+CD:DCAA head chosenCount = its number, and loads its pictures. A spell that is not allowed here is shown grey. In:
+CD:DCAA head 16-bit A and index. Keeps X; clobbers A, Y.
+CD:DCFE head Script of the player's record for spell 7: puts the weapon upright in front, stays untouchable. Remembers
+CD:DCFE head the facing in castFacing. 16-bit A and index, X = player; so all of these.
+CD:DD21 head Takes the weapon down again.
+CD:DD34 head Pose for spells with a screen of their own that harm: the player goes to the middle of the screen;
+CD:DD34 head castFromX, castFromY = place before.
+CD:DD8D head Goes back from there.
+CD:DDC6 head The same for the spells that help: floats to the middle.
+CD:DE18 head Floats back.
+CD:DE3D head Pose for spells 1, 3 and 9 by the facing: the arm is stretched out until the script is replaced.
+CD:DE99 head Pose for spell 5.
+CD:DEB4 head End of every pose: the player can be hit again and goes on standing in the direction of castFacing.
+CD:DEF3 head Fire ring: a stream of 64 missiles, one every 4 frames, that can be turned with the arrow keys across the
+CD:DEF3 head way. 16-bit A and index, X = controllerActor; the same for the scripts of all spells. They end with
+CD:DEF3 head Spell_StartReactions and ItemUse_End.
+CD:DF9F head Turns the stream by 16 pixels, at most 80. In: 16-bit A, zero flag clear = to the smaller side; helperPhase
+CD:DF9F head of X. Keeps X; clobbers A.
+CD:DFCB head A missile to the left or right: from the player 80 pixels ahead and helperPhase of the parent to the side.
+CD:DFCB head It harms by the attack box as a weapon does; attackKind 1 has the values of the spell.
+CD:E03F head A missile up or down.
+CD:E0B3 head A missile that met a wall: bursts.
+CD:E0CF head Pyro ring: a screen of its own: a starry sky, a sun that rises, and flames that fall. The damage is done by
+CD:E0CF head Hits_TestSpell while the spell is on.
+CD:E311 head COLDATA for the flash at the end of the spell.
+CD:E318 head Actor that starts a part every few frames by Spell2_PartList, then again from the beginning.
+CD:E37F head Frames until the next part and place of this one; $FF = from the beginning.
+CD:E391 head Places on the spell's layer, x and y.
+CD:E3A1 head One part: two animations, the second above the layer.
+CD:E3D1 head Ice ring: one missile that leaves sparks at its sides, two on each side in turn, until it meets a wall or
+CD:E3D1 head leaves the screen.
+CD:E6B6 head Snow ring: a storm of ice needles on both layers, faster in five steps, 440 frames at full brightness.
+CD:E8A0 head Zap ring: AIL_SHIELD for 900 frames.
+CD:E8EC head The shield that a blow of the weapon throws (from C4:942A): a missile in the player's direction, on which
+CD:E8EC head AF_MISSILE and AF_COLLIDES are set, but not AF_HIDDEN. 16-bit A and index, X = actor.
+CD:E9CB head Boom ring: nine strokes of lightning at three places.
+CD:EB77 head Scroll of the layer for the three places.
+CD:EB7D head The same, y.
+CD:EB83 head Asks the NMI to copy the upper half of the map of picture effectStep to VRAM $6400. In: 16-bit A and index.
+CD:EB83 head Clobbers A, Y; the next free transfer at $82 is moved on.
+CD:EBBA head The lower half to VRAM $6600.
+CD:EBF1 head Task that plays the colour animation $39 with the stroke. X = task.
+CD:EC07 head The stroke on the ground, sound $14.
+CD:EC3D head Places of it on the screen for the three pictures.
+CD:EC43 head The same, y.
+CD:EC49 head Geo ring: the picture shakes for 180 frames; enemies on the ground are stopped for 480 frames.
+CD:ECCB head Offsets of the shake in turns of four; the last two are never used.
+CD:ECD7 head Sky ring: glowing ground in a round window that opens at the player over the whole screen and closes after
+CD:ECD7 head 240 frames, with a beam of light above it.
+CD:EE46 head Ray ring: one missile that flies through walls and hits on all levels, until it leaves the screen.
+CD:EFAF head Elec ring: balls of light fly from all sides to the player, then a window of light grows from there in 24
+CD:EFAF head steps, with rings that burst in it.
+CD:F107 head Next step of the window. 16-bit A and index. Keeps X; clobbers A.
+CD:F11B head Size of the window for the 24 steps.
+CD:F133 head Actor of the balls: every 2 frames one flies to the middle from one of 32 directions; after effectStep 1 the
+CD:F133 head actor itself is seen there, and at step $18 come six bursts, one after another.
+CD:F251 head Place, attributes and velocity number for each of the 32 directions.
+CD:F351 head Order of the directions.
+CD:F371 head Frames and place of the bursts; the list of six is there twice, $FF ends it.
+CD:F38B head Places of the bursts, x and y from the middle.
+CD:F3A3 head Task that plays colour animation $54 until effectStep reaches $19, then takes fixedColors down to 0. X =
+CD:F3A3 head task.
+CD:F3FD head Grass pin: a tree in changing colours; gives all life back.
+CD:F52E head Wind pin: a flock of red birds over a green ground; ends all lasting ailments.
+CD:F7A9 head Bone pin: two hands, a star and a white screen; out of the dungeon, to the map, place and facing kept in
+CD:F7A9 head returnMap2, returnX2, returnY2, returnFacing2.
+CD:FA07 head Horn pin: two dragons with a white ball between them, from which rays fly; AIL_SPELL14 for 600 frames.
+CD:FD6C head Order of the rays: index in Spell14_RayAnims.
+CD:FD7C head Animation of a ray, by which it also takes its velocity.
+CD:FD9C head Water pin: a pool and two knights with crossed swords; the player cannot be hit for 660 frames.
+CD:FF3C head Pose of the player for the bulbs. 16-bit A and index, X = player.
+CD:FF46 head The longer one for the large bulb.

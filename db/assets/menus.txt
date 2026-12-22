@@ -1,0 +1,7 @@
+# Written by `python tools/formats/menus/cli.py manifest`; docs/formats/menus.md describes the codec.
+!build {python} tools/formats/menus/cli.py build --build-dir {build}
+D2:BE51  +$5B6  {build}/assets/menus/Menu_PlaceLists.bin  label=Menu_PlaceLists
+D2:EBEF  +$20  {build}/assets/menus/Shop_SpellCosts.bin  label=Shop_SpellCosts
+D9:CE26  +$6C1  {build}/assets/menus/Shop_Records.bin  label=Shop_Records
+D9:EA76  +$5D0  {build}/assets/menus/Plan_OfMap.bin  label=Plan_OfMap
+D9:F046  +$9A8  {build}/assets/menus/Plan_Records.bin  label=Plan_Records

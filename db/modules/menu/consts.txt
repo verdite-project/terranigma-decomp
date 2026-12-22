@@ -1,0 +1,68 @@
+# Constants of the menu module. Format: docs/database.md of the toolkit.
+# menuScreen
+MENU_MAIN              0 MenuScreen      # main room of the box
+MENU_PLAN              1 MenuScreen      # plan of the dungeon
+MENU_ITEMS             2 MenuScreen      # item room
+MENU_ARMOR             3 MenuScreen      # armour room
+MENU_WEAPONS           4 MenuScreen      # weapon room
+MENU_SPELLS            5 MenuScreen      # spells and Magirock
+MENU_SCREENS           6 MenuScreen      # number of the screens with a picture of their own
+MENU_ATTACKS           8 MenuScreen      # window in the main room: attacks
+MENU_ACTIONS           9 MenuScreen      # window in the main room: actions
+MENU_BUTTONS           $A MenuScreen     # window in the main room: button setup
+# parameter of Menu_LoadScreen beyond the screens above
+LOADER_OPENING         9 MenuLoader      # tiles for the status display, once
+LOADER_COMMON          $A MenuLoader     # pictures and colours that all rooms share
+LOADER_CLOSING         $C MenuLoader     # tiles and colours back for the map
+# mainCursor
+MAIN_OPTIONS           0 MainPlace
+MAIN_STATUS            1 MainPlace
+MAIN_PLAN              2 MainPlace
+MAIN_SPELLS            3 MainPlace
+MAIN_ATTACKS           4 MainPlace
+MAIN_ACTIONS           5 MainPlace
+MAIN_WEAPONS           6 MainPlace
+MAIN_ITEMS             7 MainPlace
+MAIN_ARMOR             8 MainPlace
+# itemCursor, armorCursor, weaponCursor
+ROOM_DOOR_LEFT         0 RoomPlace
+ROOM_DOOR_MIDDLE       1 RoomPlace
+ROOM_DOOR_RIGHT        2 RoomPlace
+ROOM_TRASH             3 RoomPlace
+ROOM_FIRST_ITEM        4 RoomPlace       # first place of the inventory
+# spellCursor
+SPELL_MAGIROCK         $F SpellPlace     # behind the 15 spells
+# menuSettings
+SETTING_BUTTONS        $8000 MenuSetting # "Change: Yes"; set only while the button setup is open
+SETTING_MEMORY         $4000 MenuSetting # the menu opens where it was closed
+SETTING_MONO           $2000 MenuSetting # mono sound
+# optionRow
+OPTION_BUTTONS         0 OptionRow
+OPTION_MEMORY          1 OptionRow
+OPTION_SOUND           2 OptionRow
+OPTION_WINDOW          3 OptionRow
+OPTION_SPEED           4 OptionRow
+OPTION_GAUGE           5 OptionRow
+BUTTONROW_NO           0 ButtonRow       # button setup: "No", leaves it
+BUTTONROW_YES          1 ButtonRow
+BUTTONROW_FIRST        2 ButtonRow       # first of the five actions
+# number of an item (itemNumber, chosenItem, first byte of a pair in inventory)
+ITEM_FIRST_USABLE      $10 ItemKind      # below: spells
+ITEM_FIRST_HELD        $30 ItemKind      # equipped only
+ITEM_FIRST_PASSIVE     $7C ItemKind      # work without being equipped
+ITEM_FIRST_WEAPON      $80 ItemKind
+ITEM_FIRST_ARMOR       $A0 ItemKind
+# parameter of DoorLeaf_Draw: one of these + 0 left, 1 middle, 2 right
+LEAF_HALF_OPEN          0 DoorLeaf
+LEAF_OPEN               3 DoorLeaf
+LEAF_SHUT               6 DoorLeaf
+# mapFlags
+# shape of a room of the plan: bits 14-15 of PlanRoom::map
+PLAN_MAP_MASK          $3FFF PlanRoom
+# second byte of a word in Plan_OfMap: below this a script flag, counted from PLAN_FIRST_FLAG, must be set
+PLAN_NO_FLAG           $28 Plan
+PLAN_FIRST_FLAG        $0258 Plan
+# save RAM
+SAVE_SUM_START         $5236 Save        # start value of sum and exclusive or
+SAVE_SUM_WORDS         $027D Save        # words of a slot in front of its sums
+SAVE_COPY              $1000 Save        # distance of the second copy

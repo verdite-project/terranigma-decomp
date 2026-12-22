@@ -1,0 +1,8 @@
+# uses the item on button X (needs story flag 0FE): for the jobs of tools/emu/joblists/spells.jsonl
+wait 260
+hold X 4
+wait 20
+hold Down 40
+wait 700
+hold X 4
+wait 260
