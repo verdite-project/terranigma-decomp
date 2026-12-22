@@ -1,18 +1,18 @@
 # The copy of the toolkit in tools/snesdis/ (`python tools/kit.py verify`). Do not edit either.
-commit cd61b06eda6bd5c0bec2e4c79b38c4795ee13268
-tree 96643800dbff7e68c0e9460827069c55e5953b08
+commit 4d188dfadef4535a3633e0daf20ff30e31fd279e
+tree 03688b82b82a0e534b24fea36ae5f6b2cad064e7
 file ace0a2f1deb77c55c79d65692cbf0abe79bd1405 __init__.py
 file af6380379faf1341dd959f638b72d42745b6e7ff __main__.py
 file da39a3ee5e6b4b0d3255bfef95601890afd80709 build/__init__.py
 file d715eb9cf43709e06771ccf3f42cf3c95b40a6c5 build/assettree.py
-file e36c9d4cc5c22f43593ea267734398a94454f351 build/build.py
+file bef1e6eafbab339a6c99e1aae8b13c386b77c3e3 build/build.py
 file aca5a11c8213a11c1ee45baba102822d0e70261e build/modbuild.py
 file 015b0a5c38c072710006c5f2824c4e905a74b4f9 build/overlays.py
 file 1ba681344203ce3a0390959e4f5c0628cdda7d60 build/shiftcheck.py
 file f4eaa6ca58afef6001e38337912e52da5a8a2666 build/shiftcheck_test.py
 file 77ba4deb5dd1d0bd4fb627d52f90997c88234413 build/unreadfill.py
 file e38fb50a720957eafa7bb7e3a5f20f6f4e2b3b44 c816.py
-file 2de03fa664ca1f61a8d0faf7d9a13d02ef42c49c cli.py
+file 252b5bb2f6447c17946c9e81e99eed1f47d21bc5 cli.py
 file da39a3ee5e6b4b0d3255bfef95601890afd80709 codec/__init__.py
 file d9b9128491ab3bcd67a5bac0134796f8d5d0ba27 codec/bitmap.py
 file c403f128787c39f2bf0004c42ca6c27c2bdb7374 codec/brr.py
@@ -27,20 +27,21 @@ file 9efdf9f831acad7700bbae08a71e6ee7b544be06 emu/batch.py
 file 5f9a27be375ed53c7444dc296459705867241fa9 emu/compare.py
 file de882fb2ab4a36fbfd5ccc7777a957a948f5d069 emu/coverage.py
 file f6248c0a730a6bcaf1aa7766cd8862fd28e9d423 emu/dbreport.py
-file 8c73af216722fa4d964040d32d20f3e845500bb9 emu/diverge.py
+file 53fa35add41f8dca8f406ee59767d7fa818ca4fe emu/diverge.py
 file 5d311eaad68b8a5b13d0da456fd6eafa3e1c483b emu/env.py
 file afb93804df5eea1022815f34108bbd0855c26301 emu/explore.py
-file 9f1fc6768df4acfa93630a646d3398408090bb9d emu/faults.py
+file a106ea0f5f4db1c8fd48fbfdec1f0eb1c829329f emu/faults.py
+file 0b2766ada920782c15c03cabf8c4fcbf5b0aabdc emu/firstdiff.py
 file 0dc9e7d42650babf027605d05a2183348be7c82e emu/game.py
 file a533cb2e46a94099d3b9362ef1a4c19b0ca2dfbc emu/inputs.py
-file b8cbf7d2316fa00163948bceadc35655d10b7df5 emu/jobcmp.py
+file e13e294ad44366ea36d775a1974720a0ff295c0b emu/jobcmp.py
 file 71b621e41d1cb2f85f5b321524d3886bcf0b0de2 emu/jobs.py
 file 70d9691a5b98a38a5d43ac5d0ea34dde0cc163da emu/lua/framehash.lua
 file bf3497dd9966befdca2d38b5f242f1a13d69729d emu/lua/spcio.lua
-file ae72f6bc24d66d861acabe8132a2555fd8d2ff43 emu/mesen.py
+file c0800a9c3d9c475021c95b5ca872fdc7c44e2037 emu/mesen.py
 file 0689d4f60e7c59d50f2735ac88a46012176b64ed emu/mkpatch.py
-file 69c842a96e6bbc5184014dde454572f7dd2bd24e emu/mkstate.py
-file cdb192f2b2ab52db0647a0415e40d9e84900ade1 emu/movedcheck.py
+file f24cee3ecc8fa78c7b8074c1112ca923438f45ba emu/mkstate.py
+file 30c70f8dd7672af29fcb562ae6ce008a4ba06be7 emu/movedcheck.py
 file ae1619e50bc48268526b81ccefff7bd6e4debd8f emu/native/origins.c
 file a4f093daffe958d0a84cb3407d36539b329d349e emu/probe.py
 file 63b5ffbec68eac410790a7baa6d17807577797ed emu/run.py
@@ -54,7 +55,7 @@ file e36a935d48ed82c30310b10a3749eb21b027150e expr.py
 file 3a5869263432b02cc4812f66e832165ddf17cd30 hardware.py
 file 9033e9177d04121f895237deb2749e64442f8e11 kit/__init__.py
 file d298c20cf713b4510447b67095312f4048f00979 kit/new.py
-file f6d99363b6d6fbb15e79989be4af7fbbcb24ef0e kit/template/Makefile
+file 05e132eabbbc7d89abf2711dde3f9fe265ca8806 kit/template/Makefile
 file 961fac504cbcb13a41e901bbd58873765beb7a93 kit/template/README.md
 file f4fec4630a11d9d3ba965f2afff687fe43e3c426 kit/template/emu.py
 file bf6666330a19a4fa27822a0e42ad24047861a9cd kit/template/gitattributes
@@ -90,6 +91,7 @@ file f5d18e1eea638d0215472c8156a0da32f142da8f tests/test_commands.py
 file 2c3c91b8d87dee59517572e555eaaf337bb19c31 tests/test_cop.py
 file 996efeb03773964abdd391db145291a12730eb94 tests/test_dispatch.py
 file bf5ea4a1958d79c62a1d816f9a278bad36634f03 tests/test_faults.py
+file b434aa665fee0ce21eabeb413fa4a7025385c66e tests/test_harness.py
 file d76a1e04569232cca34a3d90d5c11355243abe10 tests/test_kit.py
 file 1c8da3c4b905ff802a3704bf700bc19e310b4d85 tests/test_lorom.py
 file b1bedf3c4d670c4c19aa7c1b01ae0d741021aac9 tests/test_mapping.py
