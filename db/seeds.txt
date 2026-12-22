@@ -13,7 +13,7 @@ seed 00:8013 m16 x16 t1      # Brk
 # Lengths and code addresses: tools/game/cops.py walks each handler; 238 of 264 executed calls checked against a trace.
 tablelen 80:838D 240
 cop $00 3 code24=0
-cop $01 0
+cop $01 0 end
 cop $02 2
 cop $03 0
 cop $04 0
@@ -21,6 +21,7 @@ cop $05 2
 cop $06 3 code24=0 end
 cop $07 2
 cop $08 4 code16=2
+cop $09 2 code16=0 list=$7000
 cop $0A 4 code16=2
 cop $0B 4 code16=2
 cop $0C 7 code16=5
@@ -37,16 +38,18 @@ cop $16 7
 cop $17 5
 cop $18 6
 cop $19 14
-cop $1B 2
+cop $1B 2 ptr16=0
 cop $1C 3
-cop $1D 2
+cop $1D 2 ptr16=0
 cop $1E 3
 cop $1F 0
 cop $20 0
-cop $21 2
+cop $21 2 code16=0
 cop $23 2 code16=0
 cop $24 3 code16=1
 cop $25 0
+cop $26 4
+cop $27 6
 cop $28 1
 cop $29 2
 cop $2A 2
@@ -72,15 +75,21 @@ cop $3D 3
 cop $3E 3
 cop $3F 3
 cop $40 3
+cop $41 4 code16=2
+cop $42 6 code16=4
 cop $43 4
 cop $44 4
 cop $45 0
+cop $46 7
+cop $47 0 list=$7000
 cop $48 2
 cop $49 2
 cop $4A 5 code16=3
+cop $4B 3
 cop $4C 5 code16=3
-cop $4E 4
-cop $4F 4
+cop $4D 3
+cop $4E 4 ptr24=0
+cop $4F 4 ptr24=0
 cop $50 3
 cop $51 1
 cop $52 1
@@ -92,28 +101,33 @@ cop $57 3 code16=1
 cop $58 3 code16=1
 cop $59 1
 cop $5A 5
-cop $5B 5
+cop $5B 5 ptr24=0
 cop $5C 3
 cop $5D 5 code16=3
 cop $5E 6 code16=4
+cop $5F 8 code16=0,2,4,6
 cop $60 4
+cop $61 6 code16=4
 cop $62 1
 cop $63 2
 cop $64 2
-cop $65 5
+cop $65 5 code16=0 code24=2
+cop $66 0 end
 cop $67 1
+cop $68 0 end
 cop $69 0
 cop $6A 2
-cop $6B 2
+cop $6B 2 ptr16=0
 cop $6C 3
+cop $6D 0
 cop $6E 0
 cop $6F 0
-cop $70 4
+cop $70 4 ptr16=2
 cop $71 6 code16=4
 cop $72 3
 cop $73 3
 cop $74 3
-cop $75 4
+cop $75 4 code16=2
 cop $76 2
 cop $77 0
 cop $78 1
@@ -134,11 +148,13 @@ cop $8D 2
 cop $8E 0
 cop $8F 0
 cop $90 0
+cop $91 0 end
+cop $92 0 end
 cop $93 0
 cop $94 0
 cop $95 0
 cop $96 0
-cop $97 8
+cop $97 8 ptr24=0
 cop $98 10
 cop $99 5 code24=0
 cop $9A 3 code24=0
@@ -156,13 +172,13 @@ cop $A5 7 code24=0
 cop $A6 9 code24=0
 cop $A7 0
 cop $A8 1
+cop $A9 3 code24=0
 cop $AA 3 code24=0
 cop $AB 5 code24=0
 cop $AC 4 code24=1
 cop $AD 6 code24=1
 cop $AE 0
 cop $AF 1
-cop $B0 1
 cop $B1 2
 cop $B2 2
 cop $B3 4
@@ -176,33 +192,34 @@ cop $BA 1
 cop $BB 1
 cop $BC 0
 cop $BD 0
-cop $09 2 code16=0 list=$7000
-cop $47 0 list=$7000
-cop $5F 8 code16=0,2,4,6
-cop $61 6 code16=4
-cop $6D 0
-cop $C7 2 code16=0
-cop $C8 2 code16=0
-cop $C9 2 code16=0
-cop $CA 2 code16=0
 cop $BE 5 code24=0 end
 cop $BF 3 code24=0 end
 cop $C0 3 code24=0
 cop $C1 2
+cop $C2 2 code16=0
+cop $C3 2 code16=0
+cop $C4 2 code16=0
+cop $C5 2 code16=0
 cop $C6 0
-cop $CB 4
+cop $CB 4 code24=1
 cop $CC 5
+cop $CD 0
 cop $CF 0
 cop $D0 16
 cop $D1 0
 cop $D2 5 code16=3
+cop $D3 8 code16=2,4,6 end
+cop $D4 8 code16=2,4,6 end
 cop $D5 2
 cop $D6 3 code16=1
-cop $D8 3
+cop $D7 4 code16=0,2 end
+cop $D8 3 ptr24=0
 cop $D9 1
-cop $DA 2
+cop $DA 2 code16=0
+cop $DB 7 code16=5
 cop $DC 5
-cop $DF 3
+cop $DE 1
+cop $DF 3 code24=0
 cop $E0 1
 cop $E1 2
 cop $E2 0
@@ -215,183 +232,157 @@ cop $E8 9 code24=0
 cop $E9 9 code24=0
 cop $EA 3 code24=0
 cop $EB 0
-cop $EC 8
+cop $EC 8 ptr24=0,3
 cop $ED 5
+cop $EE 1
 cop $EF 1
+# How many bytes follow these depends on the parameters themselves (tools/game/cops.py): the trace stops here,
+# and `python tools/game/cops.py sites` writes the seed of the instruction behind each one, with its table.
+cop $1A 3 ptr16=1 end
+cop $22 2 end
+cop $B0 0 end
+cop $CE 0 end
+cop $C7 0 end
+cop $C8 0 end
+cop $C9 0 end
+cop $CA 0 end
+cop $DD 0 end
 
-# from the recorded runs : how each place was reached
-tablelen 85:8760 39   # at least 39; the trace took 4
-tablelen 85:91E1 39   # at least 39; the trace took 32
-seed 80:805D m8 x16 t1   # indirect jump at 80:805A
-seed 84:80E8 m16 x16 t1   # return at 80:C726
-seed 84:87CE m16 x16 t1   # return at 80:C726
-seed 84:A12E m16 x16 t1   # return at 80:C745
-seed 84:A258 m16 x16 t1   # return at 80:C745
-seed 84:A2F3 m16 x16 t1   # return at 80:C745
-seed 85:8008 m16 x16 t1   # return at 80:C726
-seed 85:EF9C m16 x16 t1   # return at 80:C726
-seed 86:E473 m16 x16 t1   # return at 80:C726
-seed 86:E974 m16 x16 t1   # return at 80:C726
-seed 86:EA4B m16 x16 t1 entry   # ran
-seed 86:EAC5 m16 x16 t1   # return at 80:C726
-seed 86:FD2B m16 x16 t1   # return at 80:C726
-seed 86:FD82 m16 x16 t1   # return at 80:C726
-seed 87:8005 m16 x16 t1   # return at 80:C726
-seed 87:8FDE m16 x16 t1   # return at 80:C726
-seed 87:9199 m16 x16 t1 entry   # ran
-seed 87:97A4 m16 x16 t1   # return at 80:C745
-seed 87:98A8 m16 x16 t1   # return at 80:E932
-seed 88:803D m16 x16 t1   # return at 80:C726
-seed 88:8BD3 m16 x16 t1   # return at 80:C726
-seed 88:9B81 m16 x16 t1   # return at 80:C745
-seed 88:9BCF m16 x16 t1   # return at 80:C745
-seed 88:9BDA m16 x16 t1   # return at 80:C745
-seed 88:9BE0 m16 x16 t1 entry   # ran
-seed 88:9BE9 m16 x16 t1   # return at 80:C745
-seed 88:9BEF m16 x16 t1 entry   # ran
-seed 88:E414 m16 x16 t1   # return at 80:C726
-seed 8D:950A m16 x16 t1   # return at 80:C726
-seed 8D:B848 m16 x16 t1   # return at 80:C745
-seed 8D:B907 m16 x16 t1   # return at 80:C726
-seed 90:87B0 m16 x16 t1   # return at 80:C726
+# Tables of code addresses behind a pushed address and RTS. The length is the limit of the test in front of the jump,
+# and each table ends where the code of its first target starts.
+codetable 80:C9C1 +30 m16 x16 minus1 site=80:C9C0     # bit of +$7F201E: 15 of them (80:C96A counts Y from 0 to 14)
+codetable 84:87FE +30 m16 x16 site=84:87FD            # +$7F0008 below $F (84:87DB)
+codetable 84:E013 +30 m16 x16 site=84:E00E            # +$7F0008 below $F
+codetable 84:E4FA +30 m16 x16 site=84:E4F5            # +$7F0008 below $F
+codetable 84:E7BA +18 m16 x16 site=84:E7B5            # +$7F0008 below 5 (84:E7A7); the table has 9 words up to its first target
+codetable 84:FE35 +8 m16 x16 site=84:FD93             # two bits of $00
+codetable 85:A2F4 +12 m16 x16 minus1 site=85:A2F3     # $06BC below 6 (85:A2D3)
+codetable 85:A4A3 +26 m16 x16 minus1 site=85:A4A2     # number of a scene; empty words for those without code; up to its first target
+codetable 85:ACE4 +12 m16 x16 minus1 site=85:ACE3     # $06BC below 6
+codetable 85:ED23 +10 m16 x16 minus1 site=85:ED22     # below 5 (85:ED12)
+codetable 8D:C71C +22 m16 x16 site=8D:C718            # value - $10; up to its first target
+codetable 8D:C7A1 +256 m16 x16 site=8D:C7A0           # $0648 below $80 (8D:C78F)
+codetable 85:AD74 +18 m16 x16 minus1 site=85:AD73     # $06A6; code starts behind it at 85:AD86
+codetable 85:B5D9 +12 m16 x16 minus1 site=85:B5D8     # $06B0; up to its first target
+codetable 85:CA81 +2 m16 x16 minus1 site=85:CA7E     # records of x, y, code: 9 of them up to the first target
+codetable 85:CA85 +2 m16 x16 minus1 site=85:CA7E     # the same
+codetable 85:CA89 +2 m16 x16 minus1 site=85:CA7E     # the same
+codetable 85:CA8D +2 m16 x16 minus1 site=85:CA7E     # the same
+codetable 85:CA91 +2 m16 x16 minus1 site=85:CA7E     # the same
+codetable 85:CA95 +2 m16 x16 minus1 site=85:CA7E     # the same
+codetable 85:CA99 +2 m16 x16 minus1 site=85:CA7E     # the same
+codetable 85:CA9D +2 m16 x16 minus1 site=85:CA7E     # the same
+codetable 85:CAA1 +2 m16 x16 minus1 site=85:CA7E     # the same
+unit C5:CA7F-C5:CAA4
+codetable 84:F73F +64 m16 x16      # +$24 & $1F: script of the actor in $0DEC (84:F60E, F679); the next table starts behind it
+codetable 84:F77F +64 m16 x16      # $04BC & $1F: the same (84:F6F5)
+codetable 87:DE1F +64 m16 x16      # +$24 & $1F: script of the actor in $0DEC (87:DD98, DDC7); code starts behind it
+ptrfield CD:895B ptr24 stride=3 count=14      # scripts by $0490 & 15 for the actor in $0DEE (8D:888E); 8D:8985 is the next routine
+seed 84:88AC m16 x16 t1
+seed 84:89D1 m16 x16 t1
+seed 84:8BA7 m16 x16 t1
+seed 84:8ABC m16 x16 t1
+seed 84:B94D m16 x16 t1
+seed 84:B979 m16 x16 t1
+seed 84:B9B2 m16 x16 t1
+seed 84:B9DE m16 x16 t1
+seed 84:BA0A m16 x16 t1
+seed 84:BA37 m16 x16 t1
+seed 84:BA6E m16 x16 t1
+seed 84:BA9E m16 x16 t1
+seed 84:BACE m16 x16 t1
+seed 84:BAFB m16 x16 t1
+ptrfield C4:FC46 ptr24 stride=3 count=4      # script of a player by $0490 (84:FC26); up to the next routine
+seed 84:E448 m16 x16 t1
+seed 84:E452 m16 x16 t1
+seed 84:E460 m16 x16 t1
+seed 84:E45C m16 x16 t1
+codetable 85:B8EF +12 m16 x16 minus1 site=85:B8EE     # $06AE; code starts behind it at 85:B8FB
+codetable 85:BCFF +12 m16 x16 minus1 site=85:BCFE     # $06B2; up to its first target
+codetable 85:BDEF +12 m16 x16 minus1 site=85:BDEE     # $06B2; up to its first target
+# routines that end in a COP with places of its own to go on at, all of which end in RTS: the trace sees no return
+seed 99:9FF1 m16 x16 t1 entry        # behind JSR $A823 (COP $22 with a table)
+seed 86:E059 m16 x16 t1 entry        # behind JSR $E077 (COP $B0)
+seed 86:E064 m16 x16 t1 entry
+seed 86:E06F m16 x16 t1 entry
+seed 87:C0FF m16 x16 t1
+seed 87:C296 m16 x16 t1
+ijump 87:C0FE 87:C0FF 87:C296      # +$7F200E, set at C0:B0CE, C7:C275 and C7:C292
+ptrimm C0:B0CB bank=87
+ptrimm C7:C272 bank=87
+ptrimm C7:C28F bank=87
+codetable 85:D8BC +30 m16 x16 site=85:D7FF            # $0918 from 1 to 15; code starts behind it at 85:D8DA
+codetable 85:D986 +30 m16 x16 site=85:D8E8            # the same; 85:D9A4
+codetable 8D:DABD +32 m16 x16 minus1 site=8D:DABC     # $0918 from 1 to 15, word 0 is empty; a table of 16 bytes follows
 
-ptrimm C6:AA9C bank=86
-ptrimm CD:8B50 bank=80
-ptrimm C0:8205 bank=80
-ptrfield C3:92C2 ptr16 bank=86
-ptrimm C0:F66A bank=9C
-ptrfield C3:92C7 ptr16 bank=86
-ptrimm C0:90DA bank=8D
+# the part of the frame that waits for the picture: 80:81EF stores one of three
+seed 80:805D m8 x16 t1
+seed 80:808D m8 x16 t1
+seed 80:80BE m8 x16 t1
+ijump 80:805A slot=$049E 80:805D 80:808D 80:80BE      # the third byte is another cell, so no `hook`
+ptrimm C0:81F4 bank=80
+ptrimm C0:81FE bank=80
 
-# proposed from one run each: read the code
-ptrfield C2:97FB ptr16 bank=90
+codetable 84:E7C4 +8 m16 x16 site=84:FCF7             # the last four words of the table above, by its own base
+ijump 84:FD0F 84:E7CC 84:E7CC 84:E7D8 84:E7F0 84:E7E4 84:E7FC 84:E80B 84:E829 84:E81A   # the same table as 84:E7B5
 
-# proposed from one run each: read the code
-unit D0:87AB-D0:87B1
-ptrfield C3:8D2C ptr16 bank=84
-ptrfield C4:87FE ptr16 bank=84
-ptrfield C4:88E5 ptr16 bank=84
-ptrfield C4:88FD ptr16 bank=84
+codetable 87:C45E +2 m16 x16 site=87:C45D     # 16 records of code address, byte, byte by a direction & 15 (87:C430); a table of words follows
+codetable 87:C462 +2 m16 x16 site=87:C45D     # the same
+codetable 87:C466 +2 m16 x16 site=87:C45D     # the same
+codetable 87:C46A +2 m16 x16 site=87:C45D     # the same
+codetable 87:C46E +2 m16 x16 site=87:C45D     # the same
+codetable 87:C472 +2 m16 x16 site=87:C45D     # the same
+codetable 87:C476 +2 m16 x16 site=87:C45D     # the same
+codetable 87:C47A +2 m16 x16 site=87:C45D     # the same
+codetable 87:C47E +2 m16 x16 site=87:C45D     # the same
+codetable 87:C482 +2 m16 x16 site=87:C45D     # the same
+codetable 87:C486 +2 m16 x16 site=87:C45D     # the same
+codetable 87:C48A +2 m16 x16 site=87:C45D     # the same
+codetable 87:C48E +2 m16 x16 site=87:C45D     # the same
+codetable 87:C492 +2 m16 x16 site=87:C45D     # the same
+codetable 87:C496 +2 m16 x16 site=87:C45D     # the same
+codetable 87:C49A +2 m16 x16 site=87:C45D     # the same
+unit C7:C45E-C7:C49E
 
-# proposed from one run each: read the code
-ptrimm C0:821D bank=80
+# Tables of addresses of data
+ptrarg 8D:B7C2 Y bank=A.lo           # starts an HDMA channel; A: bank and register, Y: the table
+ptrfield C5:8161 ptr16 bank=85 stride=3 count=7      # HDMA table: lines, address; a zero ends it
+ptrfield C5:8177 ptr16 bank=85 stride=3 count=7      # HDMA table: lines, address; a zero ends it
+ptrfield C5:818D ptr16 bank=85 stride=3 count=7      # HDMA table: lines, address; a zero ends it
+ptrfield C5:81A3 ptr16 bank=85 stride=3 count=7      # HDMA table: lines, address; a zero ends it
+ptrfield C5:81B9 ptr16 bank=85 stride=3 count=7      # HDMA table: lines, address; a zero ends it
+ptrfield C5:81CF ptr16 bank=85 stride=3 count=7      # HDMA table: lines, address; a zero ends it
+ptrfield D2:BC4B ptr16 bank=92 stride=14 count=24    # regions of a map with the text of their name, read by 85:84FA; a zero word ends the list
+ptrimm 85:850A bank=92
+ptrimm 85:8515 bank=92
+ptrimm C5:9FC8 bank=92            # start of the menus; offsets into them are kept in RAM
+ptrimm C5:A027 bank=92
+ptrimm C5:A051 bank=92
 
-# proposed from one run each: read the code
-ptrfield C3:88B2 ptr16 bank=87
-ptrfield C3:88B5 ptr16 bank=AD
-ptrfield C3:892F ptr16 bank=87
-ptrfield C3:8D3B ptr16 bank=87
-ptrfield C4:88FF ptr16 bank=87
-
-# proposed from one run each: read the code
-unit C7:8000-C7:8006
-
-# proposed from one run each: read the code
-ptrfield C4:974E ptr16 bank=84
-ptrfield C4:9758 ptr16 bank=84
-ptrfield C4:8D34 ptr16 bank=84
-ptrfield C4:8EA5 ptr16 bank=84
-ptrfield C4:8BE0 ptr16 bank=84
-
-# from emu audit over inputs/walk.inp and inputs/scout.inp: addresses that this run used
-seed 84:A308 m16 x16
-seed 84:A318 m16 x16
-seed 84:A33A m16 x16
-seed 84:A385 m16 x16
-seed 84:A606 m16 x16
-seed 84:A60D m16 x16
-seed 84:A646 m16 x16
-seed 84:A64D m16 x16
-seed 8D:C750 m16 x16
-seed 8D:C756 m16 x16
-ptrfield C5:8161 ptr16 bank=85 stride=3 count=7
-ptrfield C5:8177 ptr16 bank=85 stride=3 count=7
-ptrfield C4:8A0A ptr24
-ptrfield C4:8AF5 ptr24
-ptrfield C4:8DAF ptr24
-ptrfield C4:8E2A ptr24
-ptrfield C4:9792 ptr24
-ptrfield C4:979C ptr24
-ptrfield C3:8002 ptr16 bank=83
-ptrfield C3:8008 ptr16 bank=83
-ptrfield C3:801E ptr16 bank=83
-ptrfield C3:8044 ptr16 bank=83
-ptrfield C6:959F ptr24
-ptrfield C6:95C9 ptr24
-ptrfield C6:9602 ptr24
-ptrfield C6:959C ptr24
+tablelen 85:8760 39                  # text codes by code & $3F; code starts behind the table
+tablelen 85:91E1 39                  # the same for the other window
+ptrfield CD:9407 ptr24 stride=3 count=2      # tables by the offset with bit 15 (8D:93F0); code starts behind them
 ptrfield DC:8000 ptr16 bank=9C stride=2 count=6
 ptrfield DC:80C3 ptr16 bank=9C stride=6 count=8
 ptrfield DC:81E4 ptr16 bank=9C stride=6 count=8
 ptrfield DC:8305 ptr16 bank=9C stride=6 count=8
 ptrfield DC:8426 ptr16 bank=9C stride=6 count=8
 ptrfield DC:8547 ptr16 bank=9C stride=6 count=8
-ptrfield DC:8668 ptr16 bank=9C stride=6 count=8
-ptrfield D9:FA62 ptr24
-ptrfield C6:EAD7 ptr16 bank=92
-ptrfield C6:EAE2 ptr16 bank=92
-ptrfield C7:80A7 ptr16 bank=92
-ptrfield C7:8131 ptr16 bank=92
-ptrfield C7:8138 ptr16 bank=92
-ptrfield D2:D437 ptr16 bank=92
-ptrfield C6:F3FA ptr24
-ptrfield C6:F3D6 ptr24
-ptrfield C6:95A8 ptr24
-ptrfield C6:9917 ptr24
-ptrfield C6:A28F ptr24
-ptrfield C6:A29E ptr24
-ptrfield C6:A2A1 ptr24
-ptrfield C6:A2BC ptr24
-ptrfield C6:A307 ptr24
-ptrfield C7:8098 ptr24
-ptrfield C7:842F ptr24
-ptrfield D2:C8CF ptr16 bank=92
-ptrfield C2:8252 ptr16 bank=82
-ptrfield D9:FA5E ptr24
-ptrfield D0:8867 ptr16 bank=90
-ptrfield D0:8888 ptr24
-ptrfield D2:C7A7 ptr16 bank=92
-ptrfield D2:C7AD ptr16 bank=92
-ptrfield D2:C82F ptr16 bank=92
-ptrfield D2:C8E5 ptr16 bank=92
-ptrfield D2:C929 ptr16 bank=92
-ptrfield C3:8D42 ptr24
-ptrfield C3:8D4C ptr24
-ptrfield C3:8D54 ptr24
-ptrfield C3:8D5B ptr24
-ptrfield C3:8D45 ptr24
-ptrfield C3:8D4F ptr24
-ptrfield C3:ECF7 ptr24
-ptrfield C3:F829 ptr24
-ptrfield C0:FDD4 ptr24
-ptrfield C0:A24F ptr24
-ptrfield C4:A90D ptr24
-ptrfield C8:E451 ptr24
-ptrfield CD:9407 ptr24
-ptrfield C0:F915 ptr16 bank=B3
-ptrfield C0:F944 ptr16 bank=B3
-ptrfield C0:FC72 ptr16 bank=CE
-ptrfield C0:FCA2 ptr16 bank=CE
-ptrfield C0:A252 ptr24
-ptrfield C1:801E ptr16 bank=81
-ptrfield C8:9B9B ptr16 bank=88 stride=6 count=3
-ptrfield D2:C5D1 ptr16 bank=92
-ptrfield D2:C5DB ptr16 bank=92
-ptrfield D2:D3E1 ptr16 bank=92
-ptrfield C0:A261 ptr24
-ptrfield C0:A264 ptr24
-ptrfield C0:A26D ptr24
-ptrfield C0:A255 ptr24
-ptrfield C0:A258 ptr24
-ptrimm C0:F4D1 bank=85
+ptrfield DC:8668 ptr16 bank=9C stride=6 count=8     # frame set 9C:8000: animations and their frames as far as the runs showed them
+ptrfield D0:8888 ptr24               # an address in a text (text code $CC)
+
+# Constants that are the address of something, from the recorded runs (tools/emu/audit.py)
+ptrimm C0:8205 bank=80
+ptrimm C0:821D bank=80
+ptrimm C0:F66A bank=9C
 ptrimm C5:80FA bank=85
 ptrimm C5:810A bank=85
 ptrimm C5:872F bank=B6
 ptrimm C5:93B2 bank=B6
 ptrimm C5:9EF3 bank=CD
 ptrimm C5:D2BF bank=B3
+ptrimm C6:AA9C bank=86
 ptrimm C6:AADF bank=BA
-ptrimm C6:AB46 bank=BB
 ptrimm C6:C388 bank=AB
 ptrimm C6:C3B8 bank=B4
 ptrimm C6:E9FE bank=F7
@@ -410,9 +401,4 @@ ptrimm C7:9826 bank=9C
 ptrimm C7:9849 bank=9C
 ptrimm C7:CB5E bank=92
 ptrimm CD:87B2 bank=81
-seed 84:A31D m16 x16
-seed 84:A33F m16 x16
-seed 84:A612 m16 x16
-seed 84:A652 m16 x16
-seed 84:A32A m16 x16
-seed 84:A355 m16 x16
+ptrimm CD:8B50 bank=80

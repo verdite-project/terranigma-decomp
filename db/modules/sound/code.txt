@@ -8,7 +8,9 @@
 #   (minus1: of the byte before it)
 # copargs <COP or BRK> +<n> ...  n bytes of parameters behind it; addresses among them at these offsets
 code C6:AA9C-C6:AC42 m8 x16 t1
-code CD:950A-CD:9512 m16 x16 t1
+code CD:94C5-CD:94CD m16 x16 t1
+copargs CD:94CB +2 bank=8D
+code CD:94CF-CD:9512 m16 x16 t1
 copargs CD:9510 +2 bank=8D
 code CD:9514-CD:956E m16 x16 t1
 code CD:956E-CD:95A8 m8 x16 t1

@@ -9,8 +9,7 @@
 # copargs <COP or BRK> +<n> ...  n bytes of parameters behind it; addresses among them at these offsets
 code C0:8000-C0:8007 m8 x8 t1
 code C0:8007-C0:8017 m16 x16 t1
-code C0:8017-C0:808D m8 x8 t1
-code C0:80DF-C0:818F m8 x16 t1
+code C0:8017-C0:818F m8 x8 t1
 code C0:818F-C0:81BE m16 x16 t1
 code C0:81BE-C0:81BF m16 x16 t1
 code C0:81BF-C0:8297 m8 x16 t1
@@ -44,24 +43,25 @@ code C0:C8E0-C0:C93F m8 x16 t1
 code C0:C94C-C0:C966 m16 x16 t1
 code C0:C966-C0:C967 m8 x16 t1
 code C0:C967-C0:C9C1 m16 x16 t1
-code C0:CB91-C0:CC93 m16 x16 t1
-copargs C0:CC91 +4 bank=80
+jumptable C0:C9C1-C0:C9DF site=C0:C9C0 bank=80 m16 x16 minus1
+code C0:C9DF-C0:CC93 m16 x16 t1
+copargs C0:CC91 +4 bank=80 code24=1
 code C0:CC97-C0:CD6C m16 x16 t1
-copargs C0:CD6A +4 bank=80
+copargs C0:CD6A +4 bank=80 code24=1
 code C0:CD70-C0:CD7D m16 x16 t1
-copargs C0:CD7B +4 bank=80
+copargs C0:CD7B +4 bank=80 code24=1
 code C0:CD81-C0:CD93 m16 x16 t1
-copargs C0:CD91 +4 bank=80
+copargs C0:CD91 +4 bank=80 code24=1
 code C0:CD97-C0:CDED m16 x16 t1
-copargs C0:CDEB +4 bank=80
+copargs C0:CDEB +4 bank=80 code24=1
 code C0:CDF1-C0:CDFC m16 x16 t1
-copargs C0:CDFA +4 bank=80
+copargs C0:CDFA +4 bank=80 code24=1
 code C0:CE00-C0:CEB1 m16 x16 t1
 code C0:CED1-C0:CF30 m16 x16 t1
 code C0:CF50-C0:CF67 m16 x16 t1
-copargs C0:CF65 +4 bank=80
+copargs C0:CF65 +4 bank=80 code24=1
 code C0:CF6B-C0:CF74 m16 x16 t1
-copargs C0:CF72 +4 bank=80
+copargs C0:CF72 +4 bank=80 code24=1
 code C0:CF78-C0:D1FB m16 x16 t1
 jumptable C0:D1FB-C0:D27B site=C0:D1F8 bank=80 m16 x16
 code C0:D27B-C0:D542 m16 x16 t1

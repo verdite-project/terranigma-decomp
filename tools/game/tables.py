@@ -1,0 +1,102 @@
+"""Tables of addresses of data whose length is in the ROM itself: lines for db/tables/trace.txt.
+
+    python tools/game/tables.py            what it finds, a line for each table
+    python tools/game/tables.py --write    write db/tables/trace.txt
+    python tools/game/tables.py --check    exit status 1 when the file is not what the ROM gives
+
+A table of words ends where the first thing it points at starts: nothing in the ROM says how long it is, but the
+data always follows its table. The tool stops when an entry points into the table or below it. Entries that are not
+addresses (0, or a small number in place of an address) are left out: a pointer line is for addresses only. A table
+of 24-bit addresses has a count, with the reason next to it."""
+import argparse
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import actors  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+OUT = os.path.join(ROOT, "db", "tables", "trace.txt")
+R = actors.R
+
+# run address, what reads it
+WORDS = [
+    (0x818000, "exits of each map, read at 8D:87B2"),
+    (0x9281A4, "texts by number, read at 92:E845"),
+    (0x928EA4, "texts by number, read at 85:CEEB"),
+    (0x92BE51, "lists of a menu, read at 85:D18E"),
+    (0x92C5CD, "texts that a text code names by number, read at 85:89B6 and 85:9D23"),
+    (0x92C793, "texts by number"),
+    (0x92D2BB, "names by number, read at 85:8D5A and 85:97CE"),
+    (0x99C2AE, "records of five words, read at 86:8C7E"),
+    (0x99F046, "records of words, read at 8D:A0D5"),
+]
+# run address, number of entries, what it is
+LONGS = [
+    (0x86959C, 1104, "scene data of each map, by $047E + $0480 (86:9010); the next table starts behind it"),
+    (0x86A28C, 211, "scene data by number (86:902C); code starts behind it"),
+]
+
+
+def runs(at, size, good):
+    """[(offset, count)] of the entries for which good is true, neighbours in one run"""
+    out = []
+    for i, g in enumerate(good):
+        if g and i and good[i - 1]:
+            out[-1][1] += 1
+        elif g:
+            out.append([at + size * i, 1])
+    return out
+
+
+def lines():
+    out = ["# Written by `python tools/game/tables.py --write`. Do not edit; the docstring of the tool says how long a table is."]
+    seen = []
+    for a, what in WORDS:
+        o, bank = actors.off(a), a >> 16
+        end, v = 0x10000, []
+        while (a & 0xFFFF) + 2 * len(v) + 1 < end:
+            v.append(R[o + 2 * len(v)] | R[o + 2 * len(v) + 1] << 8)
+            if v[-1] >= 0x8000:
+                end = min(end, v[-1])
+        if any(0x8000 <= x < (a & 0xFFFF) + 2 * len(v) for x in v):
+            raise SystemExit("tables: %06X has an entry that points into it or below" % a)
+        seen.append((a, len(v), sum(x >= 0x8000 for x in v), what))
+        out.append("# %02X:%04X: %d words, %s" % (bank, a & 0xFFFF, len(v), what))
+        out.append("unit %s-%s" % (name(o), name(o + 2 * len(v))))
+        for at, n in runs(o, 2, [x >= 0x8000 for x in v]):
+            out.append("ptrfield %s ptr16 bank=%02X stride=2 count=%d" % (name(at), bank, n))
+    for a, n, what in LONGS:
+        o = actors.off(a)
+        good = [R[o + 3 * i + 2] >= 0x80 for i in range(n)]
+        seen.append((a, n, sum(good), what))
+        out.append("# %02X:%04X: %d addresses, %s" % (a >> 16, a & 0xFFFF, n, what))
+        out.append("unit %s-%s" % (name(o), name(o + 3 * n)))
+        for at, k in runs(o, 3, good):
+            out.append("ptrfield %s ptr24 stride=3 count=%d" % (name(at), k))
+    return seen, "\n".join(out) + "\n"
+
+
+def name(o):
+    return "%02X:%04X" % (0xC0 + (o >> 16), o & 0xFFFF)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--write", action="store_true")
+    ap.add_argument("--check", action="store_true")
+    a = ap.parse_args()
+    seen, new = lines()
+    for at, n, k, what in seen:
+        print("%02X:%04X  %4d entries, %4d addresses  %s" % (at >> 16, at & 0xFFFF, n, k, what))
+    old = open(OUT, encoding="utf-8").read() if os.path.exists(OUT) else ""
+    if a.write and new != old:
+        os.makedirs(os.path.dirname(OUT), exist_ok=True)
+        with open(OUT, "w", encoding="utf-8", newline="\n") as f:
+            f.write(new)
+    print("tables: %d lines for db/tables/trace.txt, %s" % (new.count("\n"), "no change" if new == old else "CHANGED"))
+    return int(a.check and new != old)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

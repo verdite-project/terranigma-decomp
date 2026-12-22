@@ -1,0 +1,115 @@
+# Written by `python tools/game/tables.py --write`. Do not edit; the docstring of the tool says how long a table is.
+# 81:8000: 1110 words, exits of each map, read at 8D:87B2
+unit C1:8000-C1:88AC
+ptrfield C1:8004 ptr16 bank=81 stride=2 count=2
+ptrfield C1:800A ptr16 bank=81 stride=2 count=1
+ptrfield C1:8014 ptr16 bank=81 stride=2 count=24
+ptrfield C1:808C ptr16 bank=81 stride=2 count=4
+ptrfield C1:8098 ptr16 bank=81 stride=2 count=3
+ptrfield C1:80A0 ptr16 bank=81 stride=2 count=8
+ptrfield C1:80C0 ptr16 bank=81 stride=2 count=52
+ptrfield C1:812A ptr16 bank=81 stride=2 count=61
+ptrfield C1:81A6 ptr16 bank=81 stride=2 count=42
+ptrfield C1:8200 ptr16 bank=81 stride=2 count=6
+ptrfield C1:820E ptr16 bank=81 stride=2 count=6
+ptrfield C1:821C ptr16 bank=81 stride=2 count=13
+ptrfield C1:8238 ptr16 bank=81 stride=2 count=8
+ptrfield C1:824A ptr16 bank=81 stride=2 count=1
+ptrfield C1:824E ptr16 bank=81 stride=2 count=2
+ptrfield C1:8254 ptr16 bank=81 stride=2 count=23
+ptrfield C1:828A ptr16 bank=81 stride=2 count=23
+ptrfield C1:82BC ptr16 bank=81 stride=2 count=18
+ptrfield C1:82E4 ptr16 bank=81 stride=2 count=25
+ptrfield C1:8320 ptr16 bank=81 stride=2 count=17
+ptrfield C1:8344 ptr16 bank=81 stride=2 count=1
+ptrfield C1:8348 ptr16 bank=81 stride=2 count=49
+ptrfield C1:83AC ptr16 bank=81 stride=2 count=46
+ptrfield C1:840A ptr16 bank=81 stride=2 count=5
+ptrfield C1:8416 ptr16 bank=81 stride=2 count=4
+ptrfield C1:8424 ptr16 bank=81 stride=2 count=8
+ptrfield C1:8436 ptr16 bank=81 stride=2 count=6
+ptrfield C1:844C ptr16 bank=81 stride=2 count=12
+ptrfield C1:8474 ptr16 bank=81 stride=2 count=18
+ptrfield C1:849C ptr16 bank=81 stride=2 count=9
+ptrfield C1:84B0 ptr16 bank=81 stride=2 count=25
+ptrfield C1:84F4 ptr16 bank=81 stride=2 count=4
+ptrfield C1:8514 ptr16 bank=81 stride=2 count=13
+ptrfield C1:8578 ptr16 bank=81 stride=2 count=37
+ptrfield C1:8640 ptr16 bank=81 stride=2 count=167
+ptrfield C1:8790 ptr16 bank=81 stride=2 count=35
+ptrfield C1:87D8 ptr16 bank=81 stride=2 count=29
+ptrfield C1:8818 ptr16 bank=81 stride=2 count=68
+# 92:81A4: 512 words, texts by number, read at 92:E845
+unit D2:81A4-D2:85A4
+ptrfield D2:81A4 ptr16 bank=92 stride=2 count=512
+# 92:8EA4: 200 words, texts by number, read at 85:CEEB
+unit D2:8EA4-D2:9034
+ptrfield D2:8EA4 ptr16 bank=92 stride=2 count=200
+# 92:BE51: 11 words, lists of a menu, read at 85:D18E
+unit D2:BE51-D2:BE67
+ptrfield D2:BE51 ptr16 bank=92 stride=2 count=1
+ptrfield D2:BE55 ptr16 bank=92 stride=2 count=4
+ptrfield D2:BE61 ptr16 bank=92 stride=2 count=3
+# 92:C5CD: 27 words, texts that a text code names by number, read at 85:89B6 and 85:9D23
+unit D2:C5CD-D2:C603
+ptrfield D2:C5CF ptr16 bank=92 stride=2 count=12
+ptrfield D2:C5E9 ptr16 bank=92 stride=2 count=11
+ptrfield D2:C601 ptr16 bank=92 stride=2 count=1
+# 92:C793: 256 words, texts by number
+unit D2:C793-D2:C993
+ptrfield D2:C793 ptr16 bank=92 stride=2 count=256
+# 92:D2BB: 256 words, names by number, read at 85:8D5A and 85:97CE
+unit D2:D2BB-D2:D4BB
+ptrfield D2:D2BB ptr16 bank=92 stride=2 count=256
+# 99:C2AE: 70 words, records of five words, read at 86:8C7E
+unit D9:C2AE-D9:C33A
+ptrfield D9:C2B0 ptr16 bank=99 stride=2 count=64
+# 99:F046: 30 words, records of words, read at 8D:A0D5
+unit D9:F046-D9:F082
+ptrfield D9:F048 ptr16 bank=99 stride=2 count=24
+# 86:959C: 1104 addresses, scene data of each map, by $047E + $0480 (86:9010); the next table starts behind it
+unit C6:959C-C6:A28C
+ptrfield C6:959C ptr24 stride=3 count=8
+ptrfield C6:95BA ptr24 stride=3 count=29
+ptrfield C6:9650 ptr24 stride=3 count=9
+ptrfield C6:966E ptr24 stride=3 count=4
+ptrfield C6:9680 ptr24 stride=3 count=3
+ptrfield C6:968C ptr24 stride=3 count=8
+ptrfield C6:96B3 ptr24 stride=3 count=2
+ptrfield C6:96BC ptr24 stride=3 count=114
+ptrfield C6:9815 ptr24 stride=3 count=81
+ptrfield C6:990B ptr24 stride=3 count=1
+ptrfield C6:9911 ptr24 stride=3 count=26
+ptrfield C6:996B ptr24 stride=3 count=23
+ptrfield C6:99B6 ptr24 stride=3 count=46
+ptrfield C6:9A4C ptr24 stride=3 count=17
+ptrfield C6:9A82 ptr24 stride=3 count=1
+ptrfield C6:9A88 ptr24 stride=3 count=102
+ptrfield C6:9BD2 ptr24 stride=3 count=15
+ptrfield C6:9C0E ptr24 stride=3 count=12
+ptrfield C6:9C4A ptr24 stride=3 count=19
+ptrfield C6:9C86 ptr24 stride=3 count=9
+ptrfield C6:9CA4 ptr24 stride=3 count=25
+ptrfield C6:9CFE ptr24 stride=3 count=2
+ptrfield C6:9D0A ptr24 stride=3 count=4
+ptrfield C6:9D1C ptr24 stride=3 count=3
+ptrfield C6:9D3A ptr24 stride=3 count=13
+ptrfield C6:9DD0 ptr24 stride=3 count=12
+ptrfield C6:9DF7 ptr24 stride=3 count=2
+ptrfield C6:9E00 ptr24 stride=3 count=2
+ptrfield C6:9E09 ptr24 stride=3 count=2
+ptrfield C6:9E12 ptr24 stride=3 count=2
+ptrfield C6:9E1B ptr24 stride=3 count=3
+ptrfield C6:9E2A ptr24 stride=3 count=3
+ptrfield C6:9E3C ptr24 stride=3 count=1
+ptrfield C6:9EFC ptr24 stride=3 count=203
+ptrfield C6:A160 ptr24 stride=3 count=29
+ptrfield C6:A1C0 ptr24 stride=3 count=68
+# 86:A28C: 211 addresses, scene data by number (86:902C); code starts behind it
+unit C6:A28C-C6:A505
+ptrfield C6:A28F ptr24 stride=3 count=14
+ptrfield C6:A2BC ptr24 stride=3 count=1
+ptrfield C6:A2C5 ptr24 stride=3 count=10
+ptrfield C6:A2E6 ptr24 stride=3 count=35
+ptrfield C6:A352 ptr24 stride=3 count=72
+ptrfield C6:A42D ptr24 stride=3 count=72
