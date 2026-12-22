@@ -8,9 +8,9 @@ C5:80FA .loword(data_C58160)  # ptrimm, seeds.txt:387
 C5:810A .loword(data_C58176)  # ptrimm, seeds.txt:388
 C5:850A .loword(data_D2BC4B)  # xptr Y holds the address, used as the index of C5:8518
 C5:8515 .loword(data_D2BE4F)  # xptr Y holds the address, used as the index of C5:8518
-C5:872F .loword(data_F68000)  # ptrimm, seeds.txt:389
-C5:93B2 .loword(data_F68000)  # ptrimm, seeds.txt:390
-C5:9EF3 .loword(data_CD7A98)  # ptrimm, seeds.txt:391
+C5:872F .loword(Font)  # ptrimm, seeds.txt:389
+C5:93B2 .loword(Font)  # ptrimm, seeds.txt:390
+C5:9EF3 .loword(TextCursor)  # ptrimm, seeds.txt:391
 C5:D2BF .loword(data_F3DDB2)  # ptrimm, seeds.txt:392
 C5:E849 .loword(data_C5E996)  # mvn source of C5:E852
 C5:E852 data_C5E996,$7F0000  # mvn bank of C5:E852
@@ -43,10 +43,10 @@ C6:EA2E .loword(data_FC3957)  # ptrimm, seeds.txt:398
 C6:EA4B .loword(data_F91212)  # ptrimm, seeds.txt:399
 C6:EA62 .loword(data_FC1541)  # ptrimm, seeds.txt:400
 C7:8037 .loword(data_ED9543)  # ptrimm, seeds.txt:401
-C7:8067 .loword(data_F68000)  # ptrimm, seeds.txt:402
-C7:80AB .loword(data_D2E1BE)  # ptrimm, seeds.txt:403
+C7:8067 .loword(Font)  # ptrimm, seeds.txt:402
+C7:80AB .loword(SaveMenuTexts)  # ptrimm, seeds.txt:403
 C7:8108 .loword(data_E06DBF)  # ptrimm, seeds.txt:404
-C7:8239 .loword(data_D2E241)  # ptrimm, seeds.txt:405
+C7:8239 .loword(SaveMenuTexts+131)  # ptrimm, seeds.txt:405
 C7:8FB5 .loword(data_C78FD0)  # ptrimm, seeds.txt:406
 C7:8FC6 .loword(data_C78FD7)  # ptrimm, seeds.txt:407
 C7:96CD .loword(data_F287D9)  # xptr adc base, then the index of C7:96D1
@@ -54,9 +54,9 @@ C7:96D5 .loword(data_F287D9)  # xptr adc base, then the index of C7:96D9
 C7:97A4 .loword(data_F3EAE6)  # ptrimm, seeds.txt:408
 C7:9826 .loword(data_DC8000)  # ptrimm, seeds.txt:409
 C7:9849 .loword(data_DC8000)  # ptrimm, seeds.txt:410
-C7:CB5E .loword(data_D2E268)  # ptrimm, seeds.txt:411
+C7:CB5E .loword(SaveMenuTexts+170)  # ptrimm, seeds.txt:411
 CD:87B2 .loword(data_C18000)  # ptrimm, seeds.txt:412
-CD:8B50 .loword(sub_C0805D)  # ptrimm, seeds.txt:259
+CD:8B50 .loword(Main_FrameNormal)  # ptrimm, seeds.txt:259
 CD:8FF4 .loword(data_D9D4EB)  # mvn source of CD:8FFE
 CD:8FFE $800000 | ($3FFFFF & (data_D9D4EB)),$810000  # mvn bank of CD:8FFE
 CD:A8B1 .loword(data_C1F422)  # ptr24 low word to CD:A8B1, used by [$4302]
