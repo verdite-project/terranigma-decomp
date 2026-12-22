@@ -10,7 +10,6 @@ after the code map has grown. The pointers in the load scripts are no addresses;
 import argparse
 import collections
 import os
-import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -20,6 +19,7 @@ for p in (os.path.dirname(HERE), HERE):
 
 import anims                        # noqa: E402
 import inventory                    # noqa: E402
+import plans                        # noqa: E402
 import scene                        # noqa: E402
 import sprites                      # noqa: E402
 from rom import ROOT, off, rom, snes, u16, u24, write_file       # noqa: E402
@@ -28,14 +28,13 @@ PATH = os.path.join(ROOT, "db", "modules", "data", "trace.txt")
 HERO_TABLE, HERO_ENTRIES = 0x00A24F, 20         # frames and tiles in turn, 3 bytes each
 HEADER_TABLES = {0x028000: 0x82, 0x038000: 0x83}        # a word for each map: its header in that bank, or 0
 MAPS = 1110
-SCREEN_SETTINGS, SETTINGS = 0x19C2AE, 64        # words: where each set of 9 bytes is; C6:8C83 takes the start off again
+SCREEN_SETTINGS, SETTINGS = 0x19C2AE, 70        # words: where each set of 9 bytes is; C6:8C83 takes the start off again
 # tables that are read with an index or with offsets from their start: each moves only as one piece
 UNITS = ((0x028000, 2 * MAPS), (0x038000, 2 * MAPS), (scene.MAP_TABLE, 3 * scene.MAPS),
          (scene.SCRIPT_TABLE, 3 * scene.SCRIPTS), (HERO_TABLE, 3 * HERO_ENTRIES),
          (sprites.PALETTE_TABLE, 3 * sprites.PALETTES), (sprites.TILE_TABLE, 3 * sprites.TILE_SETS),
          (inventory.OVERLAY_TABLES, 24 * inventory.OVERLAYS), (0x0D9407, 6), (0x068E5B, 64),
-         (0x19C2AE, 0x2CC), (0x19C57A, 2 * scene.MAPS))
-ROOMS = (0x19F07F, 0x19F9EE)                    # lists of what a room holds; $13 $55 $CC names its tilemap
+         (SCREEN_SETTINGS, 2 * SETTINGS), (0x19C57A, 2 * MAPS))
 LOADS = (0xA9, 0xA2, 0xA0)
 
 
@@ -66,8 +65,7 @@ def references(data):
     out.append((0x068C83, -2, 0x99, SCREEN_SETTINGS))
     for r in sprites.records(data).values():
         out += [(p, 3, None, t) for p, t in r.fields if p >= 0x020000]
-    for m in re.finditer(b"\x13\x55\xCC", data[ROOMS[0]:ROOMS[1]]):
-        table(ROOMS[0] + m.end(), 1)
+    out += plans.fields(data)
     for o, _kind, args in inventory.code_refs():
         for by in args.get("by", "").split(","):
             if by and by != "-":
@@ -123,7 +121,7 @@ def text():
     prog = analysis.Program(trace.load_image(database), database)
     refs = references(rom())
     found = lines(refs, lambda o: o in prog.insn)
-    found += ["unit %s-%s" % (snes(o), snes(o + n)) for o, n in UNITS]
+    found += ["unit %s-%s" % (snes(o), snes(o + n)) for o, n in UNITS + tuple(plans.units(rom()))]
     for o, end in anims.TILE_BANKS.items():
         found.append("unit %s-%s" % (snes(o), snes(end)))
     found += ["filler %s-%s" % (snes(o), snes(end)) for o, end in inventory.UNUSED]

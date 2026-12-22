@@ -1052,31 +1052,126 @@ ptrfield D7:BE19 ptr16 bank=ED
 ptrfield D8:9E17 ptr24
 ptrfield D9:95CE ptr16 bank=CE
 ptrfield D9:9B79 ptr16 bank=CE stride=7 count=2
-ptrfield D9:C2B0 ptr16 bank=99 stride=2 count=63
-ptrfield D9:F085 ptr24
+ptrfield D9:C2B0 ptr16 bank=99 stride=2 count=64
+ptrfield D9:CE2A ptr16 bank=99
+ptrfield D9:CE33 ptr16 bank=99
+ptrfield D9:CE3C ptr16 bank=99
+ptrfield D9:CE45 ptr16 bank=99
+ptrfield D9:CE4E ptr16 bank=99
+ptrfield D9:CE57 ptr16 bank=99
+ptrfield D9:CE60 ptr16 bank=99
+ptrfield D9:CE69 ptr16 bank=99
+ptrfield D9:CE72 ptr16 bank=99
+ptrfield D9:CE7B ptr16 bank=99
+ptrfield D9:CE84 ptr16 bank=99
+ptrfield D9:CE8D ptr16 bank=99
+ptrfield D9:CE96 ptr16 bank=99
+ptrfield D9:CE9F ptr16 bank=99
+ptrfield D9:CEA8 ptr16 bank=99
+ptrfield D9:CEB1 ptr16 bank=99
+ptrfield D9:CEBA ptr16 bank=99
+ptrfield D9:CEC3 ptr16 bank=99
+ptrfield D9:CECC ptr16 bank=99
+ptrfield D9:CED5 ptr16 bank=99
+ptrfield D9:CEDE ptr16 bank=99
+ptrfield D9:CEE7 ptr16 bank=99
+ptrfield D9:CEF0 ptr16 bank=99
+ptrfield D9:CEF9 ptr16 bank=99
+ptrfield D9:CF02 ptr16 bank=99
+ptrfield D9:CF0B ptr16 bank=99
+ptrfield D9:CF14 ptr16 bank=99
+ptrfield D9:CF1D ptr16 bank=99
+ptrfield D9:CF26 ptr16 bank=99
+ptrfield D9:CF2F ptr16 bank=99
+ptrfield D9:CF38 ptr16 bank=99
+ptrfield D9:CF41 ptr16 bank=99
+ptrfield D9:CF4A ptr16 bank=99
+ptrfield D9:CF53 ptr16 bank=99
+ptrfield D9:CF5C ptr16 bank=99
+ptrfield D9:CF65 ptr16 bank=99
+ptrfield D9:CF6E ptr16 bank=99
+ptrfield D9:CF77 ptr16 bank=99
+ptrfield D9:CF80 ptr16 bank=99
+ptrfield D9:CF89 ptr16 bank=99
+ptrfield D9:CF92 ptr16 bank=99
+ptrfield D9:CF9B ptr16 bank=99
+ptrfield D9:CFA4 ptr16 bank=99
+ptrfield D9:CFAD ptr16 bank=99
+ptrfield D9:CFB6 ptr16 bank=99
+ptrfield D9:CFBF ptr16 bank=99
+ptrfield D9:CFC8 ptr16 bank=99
+ptrfield D9:CFD1 ptr16 bank=99
+ptrfield D9:CFDA ptr16 bank=99
+ptrfield D9:CFE3 ptr16 bank=99
+ptrfield D9:CFEC ptr16 bank=99
+ptrfield D9:CFF5 ptr16 bank=99
+ptrfield D9:CFFE ptr16 bank=99
+ptrfield D9:D007 ptr16 bank=99
+ptrfield D9:D010 ptr16 bank=99
+ptrfield D9:D019 ptr16 bank=99
+ptrfield D9:D022 ptr16 bank=99
+ptrfield D9:D02B ptr16 bank=99
+ptrfield D9:D034 ptr16 bank=99
+ptrfield D9:D03D ptr16 bank=99
+ptrfield D9:D046 ptr16 bank=99
+ptrfield D9:D859 ptr16 bank=99 stride=2 count=1110
+ptrfield D9:E509 ptr16 bank=99 stride=4 count=246
+ptrfield D9:F048 ptr16 bank=99 stride=2 count=24
+ptrfield D9:F082 ptr24 stride=3 count=2
+ptrfield D9:F0C2 ptr24
+ptrfield D9:F0CD ptr24 stride=5 count=2
 ptrfield D9:F0D5 ptr24
+ptrfield D9:F112 ptr24
+ptrfield D9:F11D ptr24 stride=5 count=2
 ptrfield D9:F125 ptr24
+ptrfield D9:F16C ptr24
+ptrfield D9:F177 ptr24 stride=5 count=2
 ptrfield D9:F17F ptr24
+ptrfield D9:F1BC ptr24
+ptrfield D9:F1C7 ptr24
+ptrfield D9:F1D2 ptr24 stride=5 count=2
 ptrfield D9:F1DA ptr24
+ptrfield D9:F22B ptr24
+ptrfield D9:F236 ptr24 stride=5 count=2
 ptrfield D9:F23E ptr24
+ptrfield D9:F2CB ptr24
+ptrfield D9:F2D6 ptr24
+ptrfield D9:F2E1 ptr24 stride=5 count=2
 ptrfield D9:F2E9 ptr24
+ptrfield D9:F36C ptr24
+ptrfield D9:F377 ptr24
+ptrfield D9:F382 ptr24 stride=5 count=2
 ptrfield D9:F38A ptr24
+ptrfield D9:F3DB ptr24 stride=5 count=2
 ptrfield D9:F3E3 ptr24
-ptrfield D9:F431 ptr24
-ptrfield D9:F475 ptr24
-ptrfield D9:F4C3 ptr24
-ptrfield D9:F507 ptr24
-ptrfield D9:F541 ptr24
+ptrfield D9:F42E ptr24 stride=3 count=2
+ptrfield D9:F472 ptr24 stride=3 count=2
+ptrfield D9:F4C0 ptr24 stride=3 count=2
+ptrfield D9:F504 ptr24 stride=3 count=2
+ptrfield D9:F53E ptr24 stride=3 count=2
+ptrfield D9:F628 ptr24
+ptrfield D9:F633 ptr24 stride=5 count=2
 ptrfield D9:F63B ptr24
-ptrfield D9:F66B ptr24
-ptrfield D9:F691 ptr24
+ptrfield D9:F668 ptr24 stride=3 count=2
+ptrfield D9:F68E ptr24 stride=3 count=2
+ptrfield D9:F750 ptr24
+ptrfield D9:F75B ptr24
+ptrfield D9:F766 ptr24 stride=5 count=2
 ptrfield D9:F76E ptr24
-ptrfield D9:F7D0 ptr24
+ptrfield D9:F7CD ptr24 stride=3 count=2
+ptrfield D9:F83F ptr24
+ptrfield D9:F84A ptr24
+ptrfield D9:F855 ptr24
+ptrfield D9:F860 ptr24 stride=5 count=2
 ptrfield D9:F868 ptr24
-ptrfield D9:F88E ptr24
-ptrfield D9:F8FA ptr24
+ptrfield D9:F88B ptr24 stride=3 count=2
+ptrfield D9:F8F7 ptr24 stride=3 count=2
+ptrfield D9:F923 ptr24 stride=5 count=2
 ptrfield D9:F92B ptr24
+ptrfield D9:F95E ptr24
+ptrfield D9:F969 ptr24 stride=5 count=2
 ptrfield D9:F971 ptr24
+ptrfield D9:FCFA ptr16 bank=99 stride=2 count=3
 unit C2:8000-C2:88AC
 unit C3:8000-C3:88AC
 unit C6:959C-C6:A28C
@@ -1087,8 +1182,15 @@ unit C0:FDA4-C0:FE04
 unit CD:9A61-CD:9BC9
 unit CD:9407-CD:940D
 unit C6:8E5B-C6:8E9B
-unit D9:C2AE-D9:C57A
-unit D9:C57A-D9:CE1A
+unit D9:C2AE-D9:C33A
+unit D9:C57A-D9:CE26
+unit D9:CE26-D9:D04B
+unit D9:D4E7-D9:D859
+unit D9:D859-D9:E105
+unit D9:E507-D9:E8E1
+unit D9:EA76-D9:F046
+unit D9:F046-D9:F078
+unit D9:FCFA-D9:FD00
 unit DD:8000-DD:FBE0
 unit DE:8000-DE:F6AB
 filler CF:1CC9-CF:8000
