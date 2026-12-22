@@ -1,0 +1,104 @@
+# RAM of the fights, the player's values, the status display, items and spells. Format: docs/database.md of the toolkit.
+# --- the player's record: the layout of a Monster with two attacks, 1 = weapon, 2 = spell (entry 0 of Monster_Records points here)
+7E:064E 2 playerResists        note=start of the player's record: element word of the armour, else 0
+7E:0650 2 playerTypeResists    note=the same when its bit $0400 is set (attack types instead of elements)
+7E:0652 2 playerWeaknesses     note=always 0
+7E:0654 2 playerTypeWeaknesses note=always 0
+7E:0656 1 playerLevel
+7E:0659 2 weaponAttack         note=from Equipment_Rows
+7E:065B 2 armorDefense         note=from Equipment_Rows
+7E:065F 2 playerDefense        note=baseDefense and the bonus of the equipment
+7E:0661 1 playerLuck           note=against ailments and critical hits
+7E:0662 2 playerStrength       note=baseStrength and the bonus of the equipment
+7E:0664 2 weaponElements       note=from Equipment_Rows
+7E:0666 1 playerLuck2          note=the same value as playerLuck: chance of a critical hit, strength of spells
+7E:0667 2 spellPower           note=of the spell being cast, from Spell_Rows
+7E:0669 2 spellElements
+7E:066B 1 spellLuck            note=copy of playerLuck2; nothing reads it
+7E:066E 2 playerAttackTypes    note=way of the blow, set by the attack scripts of bank $84: bit 15 thrust, 14 .. 11 the others; bit 10 is set too
+7E:0670 $20 ailmentTimers      note=one word for each bit of playerAilments, highest first
+7E:0690 3 experience           note=BCD, 6 digits
+7E:0698 2 lifeBonus            note=sum of the bonus rows of weapon and armour
+7E:069A 2 luckBonus
+7E:069C 2 baseLife             note=values without equipment: raised by levels and potions
+7E:069E 2 baseLuck
+7E:06A0 2 baseStrength
+7E:06A2 2 baseDefense
+7E:07EF 2 weaponsHealAllowed   note=not 0: weapons $81 and $9C give life back
+# --- life
+7E:04CE 2 pendingLife          note=life still to be given, one point a frame
+7E:04FC 2 lastElements         note=element word of the last attack
+7E:04FE 2 lastResists          note=element resistance of its target
+# --- fight, direct page
+7E:00C5 2 attackerFlags        in=C5:D319-C5:FA27 note=Actor::flags of the attacker
+7E:00C7 2 targetFlags          in=C5:D319-C5:FA27
+7E:00C9 2 attacker             in=C5:D319-C5:FA27 note=its actor record
+7E:00CB 2 target               in=C5:D319-C5:FA27
+7E:000C 2 attackLevel          in=C5:D319-C5:D428 note=Actor::level of the attacker; negative = hits on every level
+7E:000E 4 damage               in=C5:D560-C5:E088
+7E:0012 2 damageShown          in=C5:D560-C5:D808,C5:D854-C5:D89E,C5:E088-C5:E0C2 note=limited to 9999; argument of Math_ToBcd4
+7E:0014 2 damageBcd            in=C5:D560-C5:D808,C5:D854-C5:D89E,C5:E088-C5:E0C2 note=its result
+7E:0012 2 elementWord          in=C5:D80B-C5:D854,C5:D8ED-C5:D986,C5:DA21-C5:DB36 note=elements of the attack
+7E:0014 2 degreeWord           in=C5:D80B-C5:D854,C5:D8ED-C5:D986,C5:DA21-C5:DB36 note=word of the target: flags in bits 11-15, two bits of degree for each below
+7E:0012 2 quarterDamage        in=C5:D9D5-C5:DA21
+7E:0014 2 kindsLeft            in=C5:D9D5-C5:DA21
+7E:0012 4 defenseProduct       in=C5:DDE3-C5:DED2,C5:DFA3-C5:E040
+7E:0012 2 variance             in=C5:DED2-C5:DF27
+7E:0016 2 ailmentRow           in=C5:DB36-C5:DC77,C5:DD0D-C5:DD66,C5:DDD6-C5:DDE3,C5:DF8A-C5:DFA3 note=offset in Ailment_Rows; AILMENT_ROW_CRITICAL = the blow can be a critical one
+7E:0016 2 attackerPower        in=C5:DC96-C5:DD0D,C5:DD66-C5:DDD6,C5:DF27-C5:DF8A note=low byte: level of the attacker
+7E:0018 2 strengthWord         in=C5:DC96-C5:DD0D
+7E:0018 2 minimumBase          in=C5:DD0D-C5:DDE3,C5:DDE3-C5:DB36,C5:DE28-C5:DED2,C5:DF27-C5:E040 note=what the damage is taken from when the defence is higher than the attack
+7E:0018 2 isCritical           in=C5:D560-C5:D7EF,C5:DBB2-C5:DC77
+7E:001A 2 defenseWord          in=C5:DFA3-C5:E040
+7E:003E 4 halfDamage           in=C5:D9D5-C5:DB36 note=half the damage before the elements
+7E:000A 2 parryPush            in=C5:F90D-C5:FA27 note=direction the target is pushed to: 0 up, 1 down, 2 right, 3 left
+7E:0000 2 targetLeft           in=C5:F77F-C5:F8EE note=box of the target, map pixels
+7E:0002 2 targetRight          in=C5:F77F-C5:F8EE
+7E:0004 2 targetTop            in=C5:F77F-C5:F8EE
+7E:0006 2 targetBottom         in=C5:F77F-C5:F8EE
+7E:0004 2 distanceX            in=C5:F969-C5:F9BD
+7E:0006 2 distanceY            in=C5:F969-C5:F9BD
+7E:001C 2 attackLeft           in=C5:F6D6-C5:F77F,C5:F8CD-C5:F8EE note=box of the attack, map pixels
+7E:001E 2 attackRight          in=C5:F6D6-C5:F77F,C5:F8CD-C5:F8EE
+7E:0022 2 attackTop            in=C5:F6D6-C5:F77F,C5:F8CD-C5:F8EE
+7E:0024 2 attackBottom         in=C5:F6D6-C5:F77F,C5:F8CD-C5:F8EE
+7E:0000 2 familyHead           in=C5:D6A8-C5:D6E0,C5:E41B-C5:E467
+7E:0002 2 familyCount          in=C5:D6A8-C5:D6E0,C5:E41B-C5:E467 note=members found; nothing reads it
+# --- status display
+7E:06BE 1 statusLayout         note=place of the display, 0-3, changed with L and R
+7E:06BF 1 drawnLayout          note=the one that is drawn
+7F:0CA2 2 iconAilment          note=bit of the ailment whose icon is in VRAM
+7F:0CA4 2 iconAilmentLimit     note=playerAilments from this value on hold a stronger one
+7F:0CA6 2 shownLife            note=values the display shows, $FFFF = draw anew
+7F:0CA8 2 shownMaxLife
+7F:0CAA 4 shownMoney
+7F:0CAE 2 coinSpins            note=pictures of the coin still to come
+7F:0CB0 2 coinTimer
+7F:0CB2 2 shownLevel
+7F:0CB6 2 moneyRowsPending     note=1 = the rows of the money wait for a free frame
+7F:0CB8 2 itemIconSprites      note=offset in mapSprites
+7F:0CBA 2 ailmentIconSprites   note=offset in mapSprites
+7F:0CBC 2 ailmentIconTime      note=frames of the icon; bit 4 = hidden
+7E:0016 2 digitsLeft           in=C5:ECC5-C5:ED23
+7E:0C22 2 coinAttr             note=attribute word of a coin
+7E:0982 2 textValue            note=number that a text shows
+# --- items and spells
+7E:0DD0 2 chosenItem           note=item picked in the menu
+7E:0DD2 2 chosenItemCount
+7F:8080 $20 ownedSpells        note=15 words: low byte spell, high byte number of it; 0 = none
+7E:06B8 2 spellMenuPlace       note=place in ownedSpells, three rows of five
+7E:0000 2 rowStart             in=CD:DB07-CD:DC96
+7E:0002 2 rowEnd               in=CD:DB07-CD:DC74
+7E:0000 2 givesBack            in=CD:D83B-CD:D8FB
+7E:04C2 2 effectStep           note=counter that the parts of a spell or of another scene share
+7E:003A 3 velTablePtr          in=CD:F133-CD:F249,CD:FCF1-CD:FD6C
+7E:4510 2 spellStepXBg1        in=CD:DEF3-CE:0000 note=frames until the next step of the spell screen, set to 1 with a new rate
+7E:4512 2 spellStepXBg2        in=CD:DEF3-CE:0000
+7E:4514 2 spellStepYBg1        in=CD:DEF3-CE:0000
+7E:4516 2 spellStepYBg2        in=CD:DEF3-CE:0000
+7E:452E 2 castFromX            in=CD:DCFE-CD:DEF3 note=place and facing of the player before the spell
+7E:4530 2 castFromY            in=CD:DCFE-CD:DEF3
+7E:4532 2 castFacing           in=CD:DCFE-CD:DEF3
+# --- map_extras
+7E:0451 3 mapExtraPictures     note=address of the pictures at 7F:E000
+7E:098A $F mapExtraValues      note=copy of the values of the map from D9:E507; nothing found reads them

@@ -1,0 +1,32 @@
+# Constants of the battle module. Format: docs/database.md of the toolkit.
+# playerAilments, one timer each in ailmentTimers. Meaning: the handlers at C4:D04A and the texts they show.
+AIL_DEATH_CURSE        $8000 Ailment   # life ends with the timer
+AIL_STRONG_POISON      $4000 Ailment   # life lost every 64 frames
+AIL_POISON             $2000 Ailment   # the same, only while the player walks
+AIL_CONFUSED           $1000 Ailment   # directions of the pad are mixed
+AIL_CURSED             $0800 Ailment   # a short halt every 128 frames
+AIL_WEAK               $0400 Ailment   # strength halved
+AIL_DEFENSELESS        $0200 Ailment   # defence halved
+AIL_FROZEN             $0100 Ailment
+AIL_IMMOBILE           $0080 Ailment
+AIL_ASLEEP             $0040 Ailment   # button A shortens it
+AIL_BURNT              $0020 Ailment
+AIL_SHIELD             $0010 Ailment   # no harm: spell 5 is at work
+AIL_SPELL14            $0008 Ailment   # no harm: spell 14 is at work
+AIL_ANY_LASTING        $FE00 Ailment   # those that show an icon
+AILMENT_ROW_CRITICAL   $0068 AilmentRow
+# degree of a resistance or weakness
+DEGREE_MASK            $0003 Degree
+DEGREE_HIGH            $0002 Degree
+ELEMENTS_ARE_TYPES     $0400 Element   # the word holds attack types
+ELEMENT_FLAGS          $F800 Element
+DEGREE_BITS            $03FF Element
+POWER_MASK             $03FF Power
+FIRST_WEAPON           $0080 Item
+FIRST_ARMOR            $00A0 Item
+MAX_DAMAGE             9999  Damage
+MAX_LIFE               999   Damage
+MAPF_0400              $0400 MapFlag   # map with fights and the other set of status icons
+MAPF_NO_STATUS         $0800 MapFlag   # no status display
+MAPF_NO_ICONS          $0200 MapFlag   # no icons in the status display
+AF2_SPELL_NO_SCRIPT    $0008 ActorFlag2  # a spell does not start its onHitScript (Hit_NoteHitScript)

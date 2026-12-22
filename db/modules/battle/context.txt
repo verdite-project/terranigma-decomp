@@ -1,0 +1,27 @@
+# Register contexts. Format: docs/database.md of the toolkit.
+C5:D197-C5:FA27 X=Actor Y=Actor
+C5:D66B-C5:D6A8 X=Actor Y=Monster
+C5:D813-C5:D829 X=Actor Y=Monster
+C5:D829-C5:D84C X=Monster Y=Monster
+C5:D854-C5:D876 X=Actor Y=Monster
+C5:D921-C5:D934 X=Actor Y=Monster
+C5:D934-C5:D957 X=Monster Y=Monster
+C5:D9D5-C5:DA21 X=Actor Y=Monster
+C5:DA21-C5:DB36 X=Monster Y=Monster
+C5:DB36-C5:DB5A X=Actor Y=Monster
+C5:DB5A-C5:DBF7 X=Monster Y=Monster
+C5:DC96-C5:DDE3 X=Actor Y=Monster
+C5:DDE3-C5:DE05 X=Actor Y=Monster
+C5:DE05-C5:DE7A X=Monster Y=Monster
+C5:DE80-C5:DED2 X=Monster Y=Monster
+C5:DF2F-C5:DFA3 X=Actor Y=Monster
+C5:DFAD-C5:E040 X=Monster Y=Monster
+C5:E390-C5:E3E7 X=Actor Y=Monster
+C5:F3BE-C5:F3E4 X=Actor Y=Monster
+C5:F6E9-C5:F77F X=Actor Y=Box
+C5:F791-C5:F826 X=Actor Y=Box
+C5:F838-C5:F8CD X=Actor Y=Box
+CD:C6FD-CE:0000 X=Actor Y=Actor
+CD:EB83-CD:EBF1 X=Actor Y=VramTransfer
+CD:EBF1-CD:EC07 X=Task scope=task
+CD:F3A3-CD:F3FD X=Task scope=task

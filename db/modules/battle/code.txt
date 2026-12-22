@@ -11,7 +11,8 @@ code C5:D197-C5:D210 m16 x16 t1
 code C5:D211-C5:D26F m8 x16 t1
 code C5:D270-C5:D288 m8 x16 t1
 copargs C5:D286 +1 bank=85
-code C5:D289-C5:D2F6 m16 x16 t1
+code C5:D289-C5:D290 m16 x16 t1
+code C5:D290-C5:D2F6 m16 x16 t1
 code C5:D316-C5:D318 m16 x16 t1
 code C5:D318-C5:D3A3 m8 x16 t1
 code C5:D3A3-C5:D42A m8 x16 t1
@@ -25,7 +26,8 @@ code C5:D75D-C5:D761 m16 x16 t1
 copargs C5:D75F +2 bank=85
 code C5:D763-C5:D7E9 m16 x16 t1
 copargs C5:D7E7 +4 bank=85 code24=1
-code C5:D7ED-C5:D800 m16 x16 t1
+code C5:D7ED-C5:D7EF m16 x16 t1
+code C5:D7EF-C5:D800 m16 x16 t1
 code C5:D808-C5:D87D m16 x16 t1
 copargs C5:D87B +2 bank=85
 code C5:D87F-C5:D8BC m16 x16 t1
@@ -35,7 +37,8 @@ jumptable C5:D986-C5:D9A4 site=C5:D8E8 bank=85 m16 x16
 code C5:D9A4-C5:DBF7 m16 x16 t1
 code C5:DC77-C5:E040 m16 x16 t1
 code C5:E040-C5:E088 m8 x16 t1
-code C5:E088-C5:E107 m16 x16 t1
+code C5:E088-C5:E0D5 m16 x16 t1
+code C5:E0D5-C5:E107 m16 x16 t1
 copargs C5:E105 +1 bank=85
 code C5:E108-C5:E116 m16 x16 t1
 copargs C5:E114 +1 bank=85
@@ -79,7 +82,8 @@ code C5:E5E6-C5:E5E8 m16 x16 t1
 copargs C5:E5E6 +3 bank=85 ptr24=0
 code C5:E5EB-C5:E5ED m16 x16 t1
 copargs C5:E5EB +2 bank=85
-code C5:E5EF-C5:E7AE m16 x16 t1
+code C5:E5EF-C5:E5F4 m16 x16 t1
+code C5:E5F4-C5:E7AE m16 x16 t1
 code C5:E7AE-C5:E82E m8 x16 t1
 code C5:E82E-C5:E976 m8 x16 t1
 code C5:E9D6-C5:EB11 m16 x16 t1
@@ -95,7 +99,8 @@ code C5:ED2D-C5:ED93 m16 x16 t1
 code C5:ED9E-C5:EE48 m16 x16 t1
 code C5:EE4E-C5:EE73 m16 x16 t1
 code C5:EE73-C5:F30A m16 x16 t1
-code C5:F33A-C5:F3E6 m16 x16 t1
+code C5:F33A-C5:F3B1 m16 x16 t1
+code C5:F3B1-C5:F3E6 m16 x16 t1
 copargs C5:F3E4 +1 bank=85
 code C5:F3E7-C5:F3F5 m16 x16 t1
 copargs C5:F3F3 +4 bank=85 code24=1
@@ -580,7 +585,8 @@ code CD:D88F-CD:D8A3 m16 x16 t1
 copargs CD:D8A1 +2 bank=8D ptr16=0
 code CD:D8A5-CD:D8A9 m16 x16 t1
 copargs CD:D8A7 +0 bank=8D end
-code CD:D8FB-CD:D9B5 m16 x16 t1
+code CD:D8FB-CD:D95A m16 x16 t1
+code CD:D95A-CD:D9B5 m16 x16 t1
 copargs CD:D9B3 +3 bank=8D
 code CD:D9B8-CD:D9CE m16 x16 t1
 copargs CD:D9CC +3 bank=8D
@@ -609,7 +615,8 @@ code CD:DA78-CD:DA89 m16 x16 t1
 copargs CD:DA87 +4 bank=8D code16=2
 code CD:DA8D-CD:DABD m16 x16 t1
 jumptable CD:DABD-CD:DADD site=CD:DABC bank=8D m16 x16 minus1
-code CD:DAED-CD:DD12 m16 x16 t1
+code CD:DAED-CD:DCFE m16 x16 t1
+code CD:DCFE-CD:DD12 m16 x16 t1
 copargs CD:DD10 +3 bank=8D
 code CD:DD15-CD:DD19 m16 x16 t1
 copargs CD:DD17 +3 bank=8D
@@ -665,7 +672,8 @@ code CD:DEDD-CD:DEE3 m16 x16 t1
 copargs CD:DEE1 +3 bank=8D code24=0
 code CD:DEE6-CD:DEEC m16 x16 t1
 copargs CD:DEEA +3 bank=8D code24=0
-code CD:DEEF-CD:DEF5 m16 x16 t1
+code CD:DEEF-CD:DEF3 m16 x16 t1
+code CD:DEF3-CD:DEF5 m16 x16 t1
 copargs CD:DEF3 +4 bank=8D code24=1
 code CD:DEF9-CD:DF06 m16 x16 t1
 copargs CD:DF04 +2 bank=8D
@@ -1244,7 +1252,8 @@ code CD:F3C2-CD:F3C4 m16 x16 t1
 copargs CD:F3C2 +2 bank=8D
 code CD:F3C6-CD:F3F3 m16 x16 t1
 copargs CD:F3F1 +2 bank=8D
-code CD:F3F5-CD:F3FF m16 x16 t1
+code CD:F3F5-CD:F3FD m16 x16 t1
+code CD:F3FD-CD:F3FF m16 x16 t1
 copargs CD:F3FD +4 bank=8D code24=1
 code CD:F403-CD:F42D m16 x16 t1
 copargs CD:F42B +2 bank=8D
@@ -1554,7 +1563,8 @@ code CD:FEFA-CD:FF03 m16 x16 t1
 copargs CD:FF01 +3 bank=8D ptr24=0
 code CD:FF06-CD:FF36 m16 x16 t1
 copargs CD:FF34 +1 bank=8D
-code CD:FF37-CD:FF3E m16 x16 t1
+code CD:FF37-CD:FF3C m16 x16 t1
+code CD:FF3C-CD:FF3E m16 x16 t1
 copargs CD:FF3C +3 bank=8D
 code CD:FF41-CD:FF48 m16 x16 t1
 copargs CD:FF46 +3 bank=8D
