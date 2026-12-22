@@ -1,0 +1,2 @@
+# Constants of the module; FLAG_*: story flags.
+FLAG_COUSIN_TALK         $262 StoryFlag   # the drink seller of Freedom has told of his cousin: set by Food_SapSellerDrink

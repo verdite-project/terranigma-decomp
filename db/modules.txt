@@ -1,7 +1,7 @@
 # <range, end exclusive>  <module>  <source file>  [run=BB] [fixed]     (docs/database.md of the toolkit)
 # A first cut: split and name the files as the subsystems become known.
 C0:0000-C0:8000  unsorted  unsorted/bank_c0_lo.s
-C0:8000-C0:8017  system  system/entry.s  run=00 
+C0:8000-C0:8017  system  system/entry.s  run=00
 C0:8017-C0:FFB0  system  system/bank_c0_hi.s  run=80
 C0:FFB0-C1:0000  system  system/header.s  fixed  run=00
 C1:0000-C1:8000  unsorted  unsorted/bank_c1.s
@@ -174,8 +174,25 @@ D4:0000-D4:8000  data  data/bank_d4_lo.s
 D4:8000-D4:C192  unsorted  unsorted/bank_d4_hi.s  run=94
 D4:C192-D5:0000  unsorted  unsorted/bank_d4_end.s  run=94
 D5:0000-D5:8000  data  data/bank_d5_lo.s
-D5:8000-D5:BFBB  unsorted  unsorted/bank_d5_hi.s  run=95
-D5:BFBB-D6:0000  unsorted  unsorted/bank_d5_end.s  run=95
+D5:8000-D5:83BB  minigame  minigame/beasts.s  run=95
+D5:83BB-D5:9054  minigame  minigame/chicken_race.s  run=95
+D5:9054-D5:94C6  minigame  minigame/cake_contest.s  run=95
+D5:94C6-D5:9975  minigame  minigame/foot_race.s  run=95
+D5:9975-D5:9FBA  minigame  minigame/cream_a_cat.s  run=95
+D5:9FBA-D5:A57A  minigame  minigame/noodle_contest.s  run=95
+D5:A57A-D5:A91D  foodstand  foodstand/yunkou.s  run=95
+D5:A91D-D5:B188  foodstand  foodstand/liotto.s  run=95
+D5:B188-D5:B337  foodstand  foodstand/neotokio_pub.s  run=95
+D5:B337-D5:B889  foodstand  foodstand/drinks.s  run=95
+D5:B889-D5:BB83  foodstand  foodstand/seafood_buffet.s  run=95
+D5:BB83-D5:C122  foodstand  foodstand/mick_burger.s  run=95
+D5:C122-D5:C3FA  foodstand  foodstand/food_on_tables.s  run=95
+D5:C3FA-D5:C70D  foodstand  foodstand/ark_eats.s  run=95
+D5:C70D-D5:D9FC  inn  inn/keepers.s  run=95
+D5:D9FC-D5:DA57  inn  inn/room.s  run=95
+D5:DA57-D5:DE46  freedom_lottery  freedom_lottery/lottery.s  run=95
+D5:DE46-D5:E08E  ghostgirl  ghostgirl/ghost_girl.s  run=95
+D5:E08E-D6:0000  quintet  quintet/people.s  run=95
 D6:0000-D6:8000  data  data/bank_d6_lo.s
 D6:8000-D6:BF5D  unsorted  unsorted/bank_d6_hi.s  run=96
 D6:BF5D-D7:0000  unsorted  unsorted/bank_d6_end.s  run=96

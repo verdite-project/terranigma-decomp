@@ -1,0 +1,2 @@
+# Constants of the module; FLAG_*: story flags.
+FLAG_WEEKEND_ANNOUNCED   $263 StoryFlag   # the makers get two free days a week: set by Quintet_ManagerScript

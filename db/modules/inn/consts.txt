@@ -1,0 +1,3 @@
+# Constants of the module; FLAG_*: story flags.
+FLAG_ROOM_PAID           $24D StoryFlag   # a room is paid: set by the keepers of the inns, cleared by Inn_BedScript and when Ark goes and says that he does not stay
+FLAG_OLD_KEEPER_MET      $24E StoryFlag   # Ark knows the rude innkeeper of Freedom; the new one speaks of her once: set by Inn_FreedomOldKeeperTalk

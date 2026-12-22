@@ -1,0 +1,2 @@
+# <address> <size> <name> [in=<range>] [note=<text>]
+7E:00F3 2 lotteryNumber     in=D5:DA57-D5:DE46 note=number on the ticket, 2-64; the text shows it

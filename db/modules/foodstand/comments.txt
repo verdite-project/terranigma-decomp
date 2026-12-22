@@ -1,0 +1,136 @@
+# <address> head|pre|eol <text>
+D5:A57A head Header of Food_RiceBrothSellerScript (docs/actors-spawn.md).
+D5:A57F head Seller of rice broth in Yunkou, 10 gems. Two bowls at most (CHANGE_VAR counts them), then he refuses. Food of all stands gives
+D5:A57F head back the whole life.
+D5:A589 head Loop in which the actor of Food_RiceBrothSellerScript stays until something happens; other routines come back to it.
+D5:A590 head Goes on here when the broth is paid: bowl off the counter, life filled, one of two poses and comments, bowl back.
+D5:A5F1 head What happens when Ark talks to the actor of Food_RiceBrothSellerScript.
+D5:A604 head Two bowls are enough; Food_RiceBrothRefusedAgain is the next text.
+D5:A60F head Second text of the refusal; the two take turns.
+D5:A61A head Answer no.
+D5:A621 head Not enough money.
+D5:A628 head Answer yes: takes 10 gems.
+D5:A643 head Where Food_RiceBrothSellerTalk goes on after its choice: B button, then the answers from the first.
+D5:A7D8 head Header of Food_YunkouFruitSellerScript (docs/actors-spawn.md).
+D5:A7DD head Seller of fruit in Yunkou, 10 gems.
+D5:A7E7 head Loop in which the actor of Food_YunkouFruitSellerScript stays until something happens; other routines come back to it.
+D5:A7EE head Goes on here when it is paid: tile of the fruit away and back as an empty place, life filled.
+D5:A828 head What happens when Ark talks to the actor of Food_YunkouFruitSellerScript.
+D5:A91D head Header of Food_LiottoFruitSellerScript (docs/actors-spawn.md).
+D5:A922 head Seller of apples (8 gems) and watermelons (12 gems) in Liotto.
+D5:A92C head Loop in which the actor of Food_LiottoFruitSellerScript stays until something happens; other routines come back to it.
+D5:A933 head Goes on here when the apple is paid.
+D5:A96D head Goes on here when the watermelon is paid.
+D5:A9A7 head What happens when Ark talks to the actor of Food_LiottoFruitSellerScript.
+D5:AB4D head Header of Food_CottonCandySellerScript (docs/actors-spawn.md).
+D5:AB52 head Seller of cotton candy in Liotto, 10 gems.
+D5:AB5C head Loop in which the actor of Food_CottonCandySellerScript stays until something happens; other routines come back to it.
+D5:AB63 head Goes on here when it is paid.
+D5:AB97 head What happens when Ark talks to the actor of Food_CottonCandySellerScript.
+D5:ACDE head Header of Food_IceCreamSellerScript (docs/actors-spawn.md).
+D5:ACE3 head Seller of ice cream and coffee in Liotto, 10 gems each.
+D5:ACED head Loop in which the actor of Food_IceCreamSellerScript stays until something happens; other routines come back to it.
+D5:ACF4 head Goes on here when the ice cream is paid.
+D5:AD28 head Goes on here when the coffee is paid.
+D5:AD62 head What happens when Ark talks to the actor of Food_IceCreamSellerScript.
+D5:AE94 head Header of Food_BrazilianCookScript (docs/actors-spawn.md).
+D5:AE99 head Cook on map $3BE: a bean dish, a beef dish and a cocktail, 10 gems each.
+D5:AE9F head Loop in which the actor of Food_BrazilianCookScript stays until something happens; other routines come back to it.
+D5:AEA6 head Goes on here when the bean dish is paid; Food_ArkEatsBrazilian does the rest.
+D5:AEB3 head Goes on here when the beef dish is paid.
+D5:AEBE head Common end of both dishes: life filled, comment, both plates empty.
+D5:AEED head Goes on here when the cocktail is paid: Ark drinks, and gets drunk.
+D5:AF37 head What happens when Ark talks to the actor of Food_BrazilianCookScript.
+D5:B188 head Header of Food_PubKeeperScript (docs/actors-spawn.md).
+D5:B18D head Keeper of the pub in Neotokio: grilled chicken and sake, 10 gems each.
+D5:B197 head Loop in which the actor of Food_PubKeeperScript stays until something happens; other routines come back to it.
+D5:B19E head Goes on here when the chicken is paid.
+D5:B1D8 head Goes on here when the sake is paid: like the cocktail; sets flag $001, which other people of the pub test.
+D5:B220 head What happens when Ark talks to the actor of Food_PubKeeperScript.
+D5:B337 head Header of Food_CoconutSellerScript (docs/actors-spawn.md).
+D5:B33C head Seller of coconut juice in Suncoast, 10 gems; another text on map $3FA, where the town has grown.
+D5:B342 head Loop in which the actor of Food_CoconutSellerScript stays until something happens; other routines come back to it.
+D5:B34D head Goes on here when the juice is paid.
+D5:B381 head What happens when Ark talks to the actor of Food_CoconutSellerScript.
+D5:B4D1 head Header of Food_LitzCoffeeSellerScript (docs/actors-spawn.md).
+D5:B4D6 head Seller of coffee in Litz, 10 gems.
+D5:B4E0 head Loop in which the actor of Food_LitzCoffeeSellerScript stays until something happens; other routines come back to it.
+D5:B4EB head Goes on here when the coffee is paid.
+D5:B525 head What happens when Ark talks to the actor of Food_LitzCoffeeSellerScript.
+D5:B62F head Header of Food_SapSellerScript (docs/actors-spawn.md).
+D5:B634 head Seller of a drink of plant sap in Freedom, 10 gems.
+D5:B63A head Loop in which the actor of Food_SapSellerScript stays until something happens; other routines come back to it.
+D5:B647 head Goes on here when the drink is paid. The first time he tells of his cousin (FLAG_COUSIN_TALK), later he only mentions him.
+D5:B693 head What happens when Ark talks to the actor of Food_SapSellerScript.
+D5:B889 head Header of Food_BuffetCashierScript (docs/actors-spawn.md).
+D5:B88E head Cashier of the seafood buffet in Suncoast: 15 gems, then flag $001 frees all dishes as long as Ark stays on the map.
+D5:BA67 head Header of Food_BuffetDishAScript (docs/actors-spawn.md).
+D5:BA6C head Dish of the buffet; Ark is told off when he has not paid (not flag $001). Eaten: life filled, empty dish, which also after a
+D5:BA6C head reload of the area stays so. A, B and C differ in their tiles.
+D5:BA8E head Goes on here when a dish of the first kind is taken: life filled, 75 frames with the half eaten dish, then the empty one.
+D5:BAB0 head The dish is empty: its actor deletes itself.
+D5:BAB3 head Talk of all three kinds while nothing is paid.
+D5:BABA head Talk when it is paid: Food_EatDishA in the next frame.
+D5:BADF head Header of Food_BuffetDishBScript (docs/actors-spawn.md).
+D5:BAE4 head Second kind of dish, like Food_BuffetDishAScript.
+D5:BB31 head Header of Food_BuffetDishCScript (docs/actors-spawn.md).
+D5:BB36 head Third kind of dish.
+D5:BB83 head Header of Food_MickBurgerClerkScript (docs/actors-spawn.md).
+D5:BB88 head Clerk of Mick Burger in Nirlake: burger, fries and cola for 10 gems each, a smile for nothing; offers in turn what was not yet
+D5:BB88 head ordered. Flags $001, $002 and $003: burger, fries and cola ordered; $004: the food was brought, and Ark is thanked when he leaves.
+D5:BB8E head Loop in which the actor of Food_MickBurgerClerkScript stays until something happens; other routines come back to it.
+D5:BB94 head The clerk stands and waits until Ark walks to the door (tiles 41-42, 12-16) after his meal, and thanks him.
+D5:BBB3 head Goes on here when a smile was ordered.
+D5:BBBB head Goes on here when all is ordered: Ark sits down, and after 300 frames the waiter comes.
+D5:BBD5 head Player script: Ark walks to the table and waits.
+D5:BBE6 head Player script: Ark eats what was ordered, one thing after the other, with its tile; clears the flags $001-$003.
+D5:BC54 head What happens when Ark talks to the actor of Food_MickBurgerClerkScript.
+D5:BC60 head B button: the clerk does not know what to do.
+D5:BC67 head A smile was ordered: Food_ClerkSmiles in the next frame.
+D5:BC73 head Not enough money: Food_ClerkMoneyGone when something was ordered before.
+D5:BC85 head Takes 10 gems for the burger and sets flag $001.
+D5:BC98 head One thing less to offer (Actor::spawnParam counts from 3); offers the fries.
+D5:BCAF head Takes 10 gems for the fries and sets flag $002.
+D5:BCC2 head Offers the cola, unless all is ordered.
+D5:BCD9 head Takes 10 gems for the cola and sets flag $003.
+D5:BCEC head Offers the burger, unless all is ordered.
+D5:BD03 head The money did not last for all that was wished; what is ordered is brought all the same.
+D5:BD09 head All is ordered: Ark shall sit down; Food_ClerkSendsOrder follows.
+D5:BD15 head Where Food_MickBurgerClerkTalk goes on after its choice: B button, then the answers from the first.
+D5:BD1F head Where Food_OfferBurger goes on after its choice: B button, then the answers from the first.
+D5:BD25 head Where Food_OfferFries goes on after its choice: B button, then the answers from the first.
+D5:BD2B head Where Food_OfferCola goes on after its choice: B button, then the answers from the first.
+D5:BEDA head Waiter who brings the order to the table, puts the tiles down, starts Food_ArkEatsBurgerScript and leaves.
+D5:BF6C head Header of Food_SmilingGuestScript (docs/actors-spawn.md).
+D5:BF71 head Guest who has lost a bet and must ask for a smile.
+D5:BFBB head Header of Food_GuestsAtMicksScript (docs/actors-spawn.md).
+D5:BFC0 head Two guests of Mick Burger (parameter 1, 2): one wishes a good meal, one knows who Mick was.
+D5:C084 head Header of Food_HungryGuestsScript (docs/actors-spawn.md).
+D5:C089 head Two more: one has eaten eight burgers and gets a stomach ache, one marvels at Mick.
+D5:C122 head Header of Food_SpoiledFoodScript (docs/actors-spawn.md).
+D5:C127 head Food left in the Crashpad of the makers: spoiled, no life for it.
+D5:C183 head Header of Food_LunchScript (docs/actors-spawn.md).
+D5:C188 head Lunch of the musician in the sound room of the makers; fills the life, and he complains.
+D5:C216 head Header of Food_OnTableAScript (docs/actors-spawn.md).
+D5:C21B head Food on a table that anybody may take, maps $0FC, $378 and $404. All of them fill the life, leave another tile behind and stay
+D5:C21B head eaten as long as the tile stands. The kinds differ in tiles and in the pose of Ark.
+D5:C265 head Header of Food_OnTableBScript (docs/actors-spawn.md).
+D5:C26A head Food on the tables of the inn in Litz (maps $392 and $39F).
+D5:C2B6 head Header of Food_OnTableCScript (docs/actors-spawn.md).
+D5:C2BB head Another dish in the inn of Litz.
+D5:C307 head Header of Food_CupAScript (docs/actors-spawn.md).
+D5:C30C head A cup in the inn of Litz, drunk.
+D5:C358 head Header of Food_CupBScript (docs/actors-spawn.md).
+D5:C35D head A cup on the maps $327 and $33C.
+D5:C3A9 head Header of Food_CupCScript (docs/actors-spawn.md).
+D5:C3AE head A cup on the maps $0E3 and $33B.
+D5:C3FA head Player script: one of the poses of eating, then Ark has his own script again. So do all that follow.
+D5:C40A head Player script: Ark eats, short.
+D5:C41A head Player script: third pose of eating.
+D5:C42A head Player script: Ark eats, then twice one long pose and another one.
+D5:C449 head Player script: Ark eats, then two other poses.
+D5:C467 head Player script: Ark eats, then the pose for good food.
+D5:C47E head Player script: Ark eats, then three times the pose for hot or spoiled food.
+D5:C496 head Player script: end of an eating contest.
+D5:C4A6 head Player script: Ark drinks.
+D5:C4B6 head Player script: Ark drinks alcohol.

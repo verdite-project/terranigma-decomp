@@ -1,0 +1,11 @@
+# Constants of the module; FLAG_*: story flags.
+FLAG_BEASTS_WON          $248 StoryFlag   # 30 beasts hit within the time; the prize is free: set by BeastGame_ClockScript
+FLAG_CAKES_WON           $249 StoryFlag   # 25 points in the speed eating; the prize is free: set by CakeContest_ClockScript
+FLAG_FOOT_RACE_WON       $24A StoryFlag   # the goal reached in less than 1500 frames; the prize is free: set by FootRace_GoalScript
+FLAG_CATS_WON            $24B StoryFlag   # all twelve cats hit with eight throws; the prize is free: set by CreamACat_HostScript
+FLAG_NOODLE_KING         $24C StoryFlag   # Ark holds the title; cleared when he loses it: set by Noodles_JudgeScript
+FLAG_NOODLE_PRIZE_TAKEN  $95B StoryFlag   # chest of the noodle contest: set when it is opened
+FLAG_CAT_PRIZE_TAKEN     $95C StoryFlag   # chest of Cream-a-Cat: set when it is opened
+FLAG_BEAST_PRIZE_TAKEN   $95D StoryFlag   # chest of the beasts: set when it is opened
+FLAG_CAKE_PRIZE_TAKEN    $95E StoryFlag   # chest of the speed eating: set when it is opened
+FLAG_FOOT_PRIZE_TAKEN    $95F StoryFlag   # chest of the foot race: set when it is opened

@@ -1,0 +1,9 @@
+# <address> <kind> <name>     (docs/database.md of the toolkit)
+D5:DE46 data GhostGirl_RoomSetupHeader
+D5:DE4B routine GhostGirl_RoomSetupScript
+D5:DE8E data GhostGirl_GirlHeader
+D5:DE93 routine GhostGirl_GirlScript
+D5:DEE2 local stand
+D5:DEEF local then
+D5:DEFC local talk
+D5:E072 entry GhostGirl_CloudScript
