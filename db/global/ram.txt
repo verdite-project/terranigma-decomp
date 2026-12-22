@@ -67,8 +67,8 @@
 7E:060C 2 returnX2
 7E:060E 2 returnY2
 # --- sound
-7E:04B2 2 mapSong             note=song number of COP_PLAY_MAP_SONG
-7E:04B4 2 loadedSong
+7E:04B2 2 mapSong             note=song of the map: set by the load script of the map and by COP_PLAY_MAP_SONG; COP_PLAY_SONG leaves it
+7E:04B4 2 songWanted          note=song number the scene loader looks for in the load script
 7E:04B6 1 soundPort2          note=value for APUIO2, sent and cleared by the NMI every other frame
 7E:04B7 1 soundPort3          note=value for APUIO3, the same
 7E:04B8 2 songRequest         note=song to upload; $FFFF = done

@@ -56,9 +56,9 @@ four banks. There is no table: `Sound_UploadPack` walks over all samples in fron
 A song arrives in one of two ways. A scene names it with load command 2 (C6:8F37), which follows the packed pointer.
 An event script calls COP $32 (C0:913C), which starts the song change actor; that one uses the song table.
 
-RAM: `songNumber` 7E:04B2 is the song in the memory of the sound CPU, `loadedPack` 7E:044E its address, `songRequest`
-7E:04B8 the number + 1 of the song to send ($FFFF: sent), `effectRequest` 7E:04B6 two effect numbers. The NMI (C5:FB7C)
-sends `effectRequest` to ports 2 and 3 in every second frame and clears it.
+RAM: `mapSong` 7E:04B2 is the song of the map (COP_PLAY_SONG plays another one without changing it), `loadedPack` 7E:044E the address of the pack in the memory of the sound CPU, `songRequest`
+7E:04B8 the number + 1 of the song to send ($FFFF: sent), `soundPort2` 7E:04B6 and `soundPort3` 7E:04B7 two effect numbers. The NMI (C5:FB7C)
+sends them to ports 2 and 3 in every second frame and clears them.
 
 COP calls of event scripts: $32 change the song (1 byte, $FF = the same again), $33 wait until it is sent, $34 music
 volume, $35 tempo add, $36 effect on port 3, $37 effect on port 2, $38 effects on both ports.
