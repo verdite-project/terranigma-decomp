@@ -171,7 +171,8 @@ C5:9F49 head Cursor and tile numbers to the start; clears all textFlags but TEXT
 C5:9F49 head TEXT_CLOSED. Clobbers A.
 C5:9F62 head Pushes the return address Y + textScratch and DB on textReturns. Clobbers A, X.
 C5:9F80 head Sends textSound unless TEXT_SILENT. Clobbers A.
-C5:9F92 head Copies windowMapTop to savedMapTop, unless mapFlags & $0400. Clobbers A, X, Y.
+C5:9F92 head Copies statusMap, the rows of the status display that a window covers, to savedStatusMap, unless mapFlags &
+C5:9F92 head $0400. Clobbers A, X, Y.
 C5:9FA9 head The opposite, when the window closes.
 C5:9FC0 head One frame of COP_CHOICE. In: A = number of the menu in ChoiceMenus, 16 bits. Moves the cursor with the direction
 C5:9FC0 head buttons to the neighbour that the entry names, blinks it every 16 frames. Out: carry set = goes on; carry clear

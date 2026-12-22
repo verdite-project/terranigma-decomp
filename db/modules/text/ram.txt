@@ -31,8 +31,8 @@
 7E:0DE2 2 textMapBytes
 7E:0DE4 2 choiceResult        note=chosen entry + 1, 0 = cancelled with B
 7F:D000 $800 windowMap        note=copy of the BG3 map
-7F:D640 $80 windowMapTop      note=two rows of windowMap that a window can cover (status display)
-7F:D780 $80 savedMapTop       note=their copy while a window is open
+7F:D640 $80 statusMap           note=rows 25 and 26 of windowMap: the status display, which a window at the bottom covers
+7F:D780 $80 savedStatusMap      note=their copy while a window is open
 7E:4100 $1000 textTiles       note=tiles of the glyphs until the next copy to VRAM
 7E:00D3 3 glyphPtr            in=C5:86BB-C5:A12C note=picture of the glyph; in the effects of stream 2 the sprite list
 7E:0634 2 buttonActionA       note=pad bits that button A stands for, changed in the menu

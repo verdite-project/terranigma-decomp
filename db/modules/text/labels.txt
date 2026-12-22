@@ -146,8 +146,8 @@ C5:9F3B routine Text1Code_SoundEffect
 C5:9F49 routine Text1_ResetCursor
 C5:9F62 routine Text1_PushReturn
 C5:9F80 routine Text1_PlaySound
-C5:9F92 routine Text1_SaveMapTop
-C5:9FA9 routine Text1_RestoreMapTop
+C5:9F92 routine Text1_SaveStatusMap
+C5:9FA9 routine Text1_RestoreStatusMap
 C5:9FC0 routine Choice_Step
 C5:A07F routine Choice_HideCursor
 C5:A0AE routine Choice_ShowCursor
