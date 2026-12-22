@@ -153,7 +153,7 @@ third line<end>
   line is a $CF; empty lines behind the end of a text do not count.
 - `<space>` is a space at the end of a line; `<char $XX>` a character without a letter; `<glyph $XXXX>` the two-byte form.
 - A line has 18 characters in the normal window. Nothing breaks lines by itself.
-- In `dictionary.txt` the space behind each word is not written. In `staff.txt` `<colour n>`, `<page>`, `<pause>` and `<end>` stand for the codes of `StaffRoll_DrawPage`.
+- In `dictionary.txt` the space behind each word is not written. In `staff.txt` `<colour n>`, `<page>` and `<pause>` stand for the codes of `StaffRoll_DrawPage`.
 - Texts whose place is computed have a fixed length (the slots of the save menu); the codec stops when they change size.
 
 **Longer texts.** Build with `--mod`. What stands behind the text in its bank moves, and the pointers follow. The scripts behind it must be known to the database for that; until they are, take the room from a text beside it, as
