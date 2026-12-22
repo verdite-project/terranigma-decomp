@@ -1,0 +1,22 @@
+# in the list of saved games: the first one is copied to the second place, then loaded
+wait 420
+hold Down 4
+wait 16
+hold Down 4
+wait 16
+hold Down 4
+wait 16
+hold Down 4
+wait 16
+hold A 4
+wait 60
+hold A 4
+wait 60
+hold Down 4
+wait 30
+hold A 4
+wait 60
+hold A 4
+wait 60
+hold A 4
+wait 60

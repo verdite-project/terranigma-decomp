@@ -1,0 +1,4 @@
+# in the list of saved games: the first one is loaded
+wait 420
+hold A 4
+wait 300

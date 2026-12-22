@@ -1,0 +1,24 @@
+# in the list of saved games: the first one is erased, then a new game is begun
+wait 420
+hold Down 4
+wait 16
+hold Down 4
+wait 16
+hold Down 4
+wait 16
+hold Down 4
+wait 16
+hold Down 4
+wait 16
+hold A 4
+wait 60
+hold A 4
+wait 60
+hold A 4
+wait 60
+hold A 4
+wait 60
+hold A 4
+wait 60
+hold A 4
+wait 60

@@ -1,0 +1,18 @@
+# from the start of the title sequence (map 001) into the list of saved games; the first one is loaded
+wait 600
+hold Start 4
+wait 40
+hold A 4
+wait 60
+hold Start 4
+wait 60
+hold A 4
+wait 60
+hold A 4
+wait 60
+hold Start 4
+wait 60
+hold A 4
+wait 120
+hold A 4
+wait 200

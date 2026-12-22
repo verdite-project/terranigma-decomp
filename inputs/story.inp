@@ -1,0 +1,3832 @@
+# From power-on through the first part of the story, all by the pad: the houses, the friends' talk, the pots thrown at the blue door,
+# the box and its rooms, the first weapon and how it is worn, the frozen village, the way under the ground, the first tower, fights, a stone, a defeat.
+# States: village, box (its main room open), underworld, tower, fight (in the second room of the tower), stone.
+wait 700
+hold Start 6
+wait 40
+hold A 6
+wait 60
+hold Start 6
+wait 40
+hold A 6
+wait 60
+hold Start 6
+wait 40
+hold A 6
+wait 60
+hold Start 6
+wait 40
+hold A 6
+wait 60
+hold Start 6
+wait 40
+hold A 6
+wait 60
+hold Start 6
+wait 40
+hold A 6
+wait 60
+hold Start 6
+wait 40
+hold A 6
+wait 60
+hold Start 6
+wait 40
+hold A 6
+wait 60
+hold Start 6
+wait 40
+hold A 6
+wait 60
+hold Start 6
+wait 40
+hold A 6
+wait 60
+hold Start 6
+wait 40
+hold A 6
+wait 60
+hold Start 6
+wait 40
+hold A 6
+wait 60
+hold B 4
+wait 30
+hold A 4
+wait 40
+hold B 4
+wait 30
+hold A 4
+wait 40
+hold B 4
+wait 30
+hold A 4
+wait 40
+hold B 4
+wait 30
+hold A 4
+wait 40
+hold B 4
+wait 30
+hold A 4
+wait 40
+hold B 4
+wait 30
+hold A 4
+wait 40
+hold B 4
+wait 30
+hold A 4
+wait 64
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 62
+hold Right 20
+wait 38
+hold Right 42
+hold Down 123
+wait 242
+hold Right 4
+hold A 3
+wait 97
+hold Down 56
+hold Up 4
+hold Left 24
+hold Down 56
+wait 152
+hold Down 23
+hold Right 48
+wait 2
+hold A 3
+wait 92
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 62
+hold Left 89
+hold Down 24
+hold Up 4
+hold Left 16
+wait 60
+hold Left 91
+wait 2
+hold A 3
+wait 30
+hold Right 5
+hold Up 45
+hold Right 24
+hold Up 16
+wait 60
+hold Left 25
+hold Up 3
+wait 2
+hold A 3
+wait 30
+hold Left 22
+hold Up 37
+wait 2
+hold A 3
+wait 30
+hold Left 12
+hold Up 24
+hold Right 18
+wait 2
+hold A 3
+wait 30
+hold Left 13
+hold Down 56
+hold Up 4
+hold Right 58
+hold Up 56
+hold Left 3
+wait 2
+hold A 3
+wait 30
+hold Down 69
+wait 58
+hold Down 115
+wait 62
+save village
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 62
+hold Up 67
+wait 58
+hold Left 25
+wait 10
+hold Up 10
+wait 4
+hold A 4
+wait 30
+hold Up 10
+wait 6
+hold A 4
+wait 30
+hold Up 10
+wait 6
+hold A 4
+wait 30
+hold Up 10
+wait 6
+hold Left 22
+hold Up 34
+wait 10
+hold Up 10
+wait 4
+hold A 4
+wait 92
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 62
+hold Left 12
+hold Up 24
+hold Right 15
+wait 10
+hold Right 10
+wait 4
+hold A 4
+wait 92
+hold A 3
+wait 62
+hold Left 13
+hold Down 56
+hold Up 4
+hold Right 58
+hold Up 56
+wait 10
+hold Left 10
+wait 4
+hold A 4
+wait 92
+hold A 3
+wait 62
+hold Up 12
+hold Right 13
+hold Up 360
+wait 2
+hold Left 24
+wait 10
+hold Down 10
+wait 4
+hold A 4
+wait 30
+hold Down 10
+wait 6
+hold A 4
+wait 92
+hold A 3
+wait 62
+hold Right 13
+hold Down 66
+hold Left 58
+hold Up 56
+hold Right 15
+wait 10
+hold Right 10
+wait 4
+hold A 4
+wait 92
+hold A 3
+wait 72
+hold Down 10
+wait 4
+hold A 4
+wait 92
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 62
+hold Left 13
+hold Down 34
+hold Right 13
+hold Up 3
+wait 10
+hold Right 10
+wait 4
+hold A 4
+wait 30
+hold Right 10
+wait 6
+hold A 4
+wait 92
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 64
+hold Left 13
+hold Down 24
+hold Up 4
+hold Right 60
+hold Up 87
+wait 7
+hold A 4
+wait 95
+hold Up 50
+wait 104
+hold A 3
+wait 62
+hold Up 44
+wait 10
+hold Up 10
+wait 4
+hold A 4
+wait 92
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 62
+hold Right 45
+wait 8
+hold Up 12
+wait 4
+hold A 4
+wait 42
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 62
+hold Left 14
+hold Down 24
+hold Up 4
+hold Right 16
+wait 8
+hold Up 12
+wait 4
+hold A 4
+wait 42
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 64
+hold Left 46
+hold Down 36
+wait 58
+hold Down 11
+hold Right 34
+wait 8
+hold Up 12
+wait 4
+hold A 4
+wait 42
+hold Left 45
+hold Down 56
+hold Up 4
+hold Down 15
+wait 58
+hold Down 67
+wait 148
+hold Down 23
+hold Right 124
+wait 10
+hold Down 10
+wait 4
+hold A 4
+wait 30
+hold Down 10
+wait 6
+hold A 4
+wait 92
+hold A 3
+wait 62
+hold Right 22
+hold Down 33
+hold Right 44
+hold Up 45
+wait 10
+hold Up 10
+wait 4
+hold A 4
+wait 92
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 62
+hold Down 34
+hold Left 46
+hold Up 120
+hold Right 133
+wait 10
+hold Down 10
+wait 4
+hold A 4
+wait 30
+hold Down 10
+wait 6
+hold A 4
+wait 30
+hold Down 10
+wait 6
+hold A 4
+wait 30
+hold Down 10
+wait 6
+hold Up 88
+hold Left 46
+wait 10
+hold Up 10
+wait 4
+hold A 4
+wait 30
+hold Up 10
+wait 6
+hold A 4
+wait 30
+hold Up 10
+wait 6
+hold A 4
+wait 30
+hold Up 10
+wait 6
+hold Up 62
+hold Left 25
+hold Right 2
+hold Left 16
+hold Right 2
+hold Left 16
+hold Right 2
+hold Left 16
+hold Right 2
+hold Left 16
+hold Right 2
+hold Left 16
+hold Right 2
+hold Left 16
+hold Right 2
+hold Left 16
+hold Right 2
+hold Left 16
+hold Right 2
+hold Left 16
+hold Right 2
+hold Left 16
+hold Right 2
+hold Left 16
+hold Right 2
+hold Left 16
+hold Right 2
+hold Left 16
+hold Right 2
+hold Left 16
+hold Right 2
+hold Left 16
+hold Right 2
+hold Left 16
+hold Right 2
+hold Left 16
+hold Right 2
+hold Left 16
+hold Right 2
+hold Left 16
+hold Right 2
+hold Left 16
+hold Right 2
+hold Left 16
+hold Right 2
+hold Left 16
+hold Right 2
+hold Left 16
+hold Right 2
+hold Left 16
+hold Right 2
+hold Left 16
+wait 10
+hold Up 10
+wait 4
+hold A 4
+wait 30
+hold Up 10
+wait 6
+hold A 4
+wait 30
+hold Up 10
+wait 6
+hold A 4
+wait 30
+hold Up 10
+wait 6
+hold Down 27
+hold Left 26
+wait 10
+hold Down 10
+wait 4
+hold A 4
+wait 92
+hold A 3
+wait 62
+hold Up 13
+hold Left 109
+hold Down 68
+hold Up 4
+wait 10
+hold Down 10
+wait 4
+hold A 4
+wait 30
+hold Down 10
+wait 6
+hold A 4
+wait 30
+hold Down 10
+wait 6
+hold A 4
+wait 30
+hold Down 10
+wait 6
+hold Up 13
+hold Left 45
+wait 10
+hold Left 10
+wait 4
+hold A 4
+wait 30
+hold Left 10
+wait 6
+hold A 4
+wait 30
+hold Left 10
+wait 6
+hold A 4
+wait 30
+hold Left 10
+wait 6
+hold Up 12
+hold Left 57
+wait 10
+hold Left 10
+wait 4
+hold A 4
+wait 30
+hold Left 10
+wait 6
+hold A 4
+wait 30
+hold Left 10
+wait 6
+hold A 4
+wait 30
+hold Left 10
+wait 6
+hold Right 74
+hold Left 2
+hold Up 12
+hold Right 14
+hold Up 76
+wait 10
+hold Up 10
+wait 4
+hold A 4
+wait 92
+hold A 3
+wait 62
+hold Right 12
+wait 10
+hold Up 10
+wait 4
+hold A 4
+wait 92
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 62
+hold Down 13
+hold Left 113
+hold Up 46
+hold Left 24
+wait 10
+hold Left 10
+wait 4
+hold A 4
+wait 92
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 62
+hold Up 12
+hold Left 78
+hold Down 23
+hold Left 44
+hold Up 4
+wait 10
+hold Left 10
+wait 4
+hold A 4
+wait 92
+hold A 3
+wait 62
+hold Right 89
+hold Up 22
+hold Right 66
+hold Down 56
+hold Right 44
+hold Up 40
+wait 4
+hold A 4
+wait 30
+hold Up 15
+wait 85
+hold Up 12
+hold Left 24
+hold Up 34
+wait 10
+hold Up 10
+wait 4
+hold A 4
+wait 92
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 62
+hold Left 44
+hold Down 13
+hold Left 14
+wait 60
+hold Left 34
+wait 10
+hold Up 10
+wait 4
+hold A 4
+wait 30
+hold Up 10
+wait 6
+hold A 4
+wait 92
+hold A 3
+wait 62
+hold Left 12
+hold Up 13
+hold Left 15
+wait 10
+hold Up 10
+wait 4
+hold A 4
+wait 30
+hold Up 10
+wait 6
+hold A 4
+wait 92
+hold A 3
+wait 72
+hold Down 10
+wait 4
+hold A 4
+wait 30
+hold Down 10
+wait 6
+hold A 4
+wait 92
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 62
+hold Left 12
+wait 10
+hold Left 10
+wait 4
+hold A 4
+wait 30
+hold Left 10
+wait 6
+hold A 4
+wait 92
+hold A 3
+wait 62
+hold Right 24
+hold Up 13
+hold Right 45
+hold Down 14
+hold Right 14
+wait 64
+hold Right 44
+hold Down 13
+hold Right 68
+hold Up 13
+hold Right 23
+wait 59
+hold Left 15
+wait 64
+hold Left 34
+hold Down 13
+hold Left 23
+hold Down 16
+wait 86
+hold Down 34
+hold Up 14
+hold Right 222
+hold Up 24
+hold Right 44
+hold Up 16
+wait 4
+hold A 4
+wait 30
+hold Up 16
+wait 78
+hold Up 12
+hold Left 45
+wait 10
+hold Up 10
+wait 4
+hold A 4
+wait 30
+hold Up 10
+wait 6
+hold A 4
+wait 30
+hold Up 10
+wait 6
+hold A 4
+wait 30
+hold Up 10
+wait 6
+hold Left 34
+wait 59
+hold Up 34
+hold Left 89
+wait 10
+hold Left 10
+wait 4
+hold A 4
+wait 92
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 62
+hold Right 89
+hold Down 24
+hold Up 4
+hold Right 16
+wait 57
+hold Right 12
+hold Down 13
+hold Right 102
+hold Up 13
+hold Right 23
+wait 53
+hold Left 15
+wait 57
+hold Left 12
+hold Up 57
+wait 100
+hold Down 34
+hold Up 15
+wait 104
+hold Right 1
+hold Down 92
+hold Up 4
+hold Left 45
+hold Down 17
+wait 86
+hold Down 75
+hold Right 89
+hold Down 270
+hold Left 57
+hold Up 51
+wait 4
+hold A 4
+wait 30
+hold Up 16
+wait 121
+hold Down 15
+wait 136
+hold Down 43
+hold Left 78
+hold Up 73
+wait 4
+hold A 4
+wait 30
+hold Up 14
+wait 115
+hold Down 15
+wait 133
+hold Down 44
+hold Left 57
+hold Up 24
+hold Left 144
+hold Down 34
+hold Left 111
+hold Up 100
+hold Left 68
+hold Down 46
+hold Left 122
+hold Up 94
+wait 4
+hold A 4
+wait 30
+hold Up 15
+wait 201
+hold Down 15
+wait 136
+hold Down 76
+hold Right 133
+hold Up 46
+hold Right 122
+hold Down 100
+hold Right 144
+hold Up 34
+hold Right 46
+hold Down 33
+hold Right 132
+hold Up 72
+wait 4
+hold A 4
+wait 30
+hold Up 16
+wait 118
+hold Up 12
+wait 10
+hold Up 10
+wait 4
+hold A 4
+wait 30
+hold Up 10
+wait 6
+hold A 4
+wait 92
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 72
+hold Up 10
+wait 4
+hold A 4
+wait 92
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 164
+hold Up 10
+wait 4
+hold A 4
+wait 92
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 72
+hold Up 10
+wait 4
+hold A 4
+wait 92
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 156
+hold Down 46
+wait 137
+hold Down 11
+hold Left 78
+hold Up 41
+wait 4
+hold A 4
+wait 30
+hold Up 14
+wait 110
+hold Up 34
+wait 10
+hold Up 10
+wait 4
+hold A 4
+wait 147
+hold Down 13
+hold Up 2
+hold Right 13
+hold Left 2
+wait 20
+hold Down 13
+hold Up 2
+hold Right 13
+hold Left 2
+wait 20
+hold Down 13
+hold Up 2
+hold Right 13
+hold Left 2
+wait 20
+hold Down 13
+hold Up 2
+hold Right 13
+hold Left 2
+wait 20
+hold Down 13
+hold Up 2
+hold Right 13
+hold Left 2
+wait 20
+hold Down 13
+hold Up 2
+hold Right 13
+hold Left 2
+wait 20
+hold Down 13
+hold Up 2
+hold Right 13
+hold Left 2
+wait 20
+hold Down 13
+hold Up 2
+hold Right 13
+hold Left 2
+wait 20
+hold Down 13
+hold Up 2
+hold Right 13
+hold Left 2
+wait 20
+hold Down 13
+hold Up 2
+hold Right 13
+hold Left 2
+wait 20
+hold Down 13
+hold Up 2
+hold Right 13
+hold Left 2
+wait 20
+hold Down 13
+hold Up 2
+hold Right 13
+hold Left 2
+wait 20
+hold Down 13
+hold Up 2
+hold Right 13
+hold Left 2
+wait 20
+hold Down 13
+hold Up 2
+hold Right 13
+hold Left 2
+wait 20
+hold Down 13
+hold Up 2
+hold Right 13
+hold Left 2
+wait 20
+hold Down 13
+hold Up 2
+hold Right 13
+hold Left 2
+wait 20
+hold Down 13
+hold Up 2
+hold Right 13
+hold Left 2
+wait 20
+hold Down 13
+hold Up 2
+hold Right 13
+hold Left 2
+wait 112
+hold Right 4
+wait 10
+hold Up 4
+wait 10
+hold A 4
+wait 62
+hold A 3
+wait 62
+hold B 4
+wait 30
+hold B 4
+wait 30
+hold B 4
+wait 30
+hold B 4
+wait 85
+hold Down 46
+wait 124
+hold Down 23
+hold Left 200
+hold Up 40
+wait 4
+hold A 4
+wait 30
+hold Up 16
+wait 77
+hold Up 77
+wait 82
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 124
+hold Up 12
+hold Right 46
+wait 10
+hold Up 10
+wait 4
+hold A 4
+wait 92
+hold A 3
+wait 62
+hold Left 25
+hold Up 34
+wait 10
+hold Up 10
+wait 4
+hold A 4
+wait 92
+hold A 3
+wait 62
+hold Right 46
+wait 10
+hold Up 10
+wait 4
+hold A 4
+wait 92
+hold A 3
+wait 62
+hold Left 68
+hold Up 13
+hold Left 47
+wait 10
+hold Down 10
+wait 4
+hold A 4
+wait 92
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 64
+hold Right 58
+hold Down 13
+hold Right 34
+hold Up 14
+wait 8
+hold Up 12
+wait 4
+hold A 4
+wait 44
+hold Down 13
+hold Left 45
+hold Up 14
+hold Left 25
+hold Up 12
+wait 4
+hold A 4
+wait 62
+hold Right 36
+hold Down 13
+hold Right 34
+hold Up 14
+wait 7
+hold A 4
+wait 76
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 64
+hold Left 3
+hold Down 13
+hold Left 45
+hold Up 14
+hold Left 35
+hold Up 12
+wait 4
+hold A 4
+wait 62
+hold Right 46
+hold Down 13
+hold Right 34
+hold Up 14
+wait 5
+hold A 4
+wait 74
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 64
+hold Left 91
+hold Up 12
+wait 4
+hold A 4
+wait 62
+hold Right 89
+hold Down 13
+hold Up 10
+wait 5
+hold A 4
+wait 191
+hold Up 60
+wait 152
+hold Left 34
+hold Up 15
+wait 166
+hold Left 34
+hold Up 15
+wait 235
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 164
+hold Down 56
+hold Up 4
+hold Down 100
+hold Up 4
+hold Down 14
+wait 10
+hold Down 10
+wait 4
+hold A 4
+wait 92
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 115
+hold Up 20
+wait 10
+hold Down 30
+wait 420
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 124
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 21
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 76
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 21
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 21
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 23
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 239
+hold Up 13
+hold Left 24
+hold Up 68
+hold Left 24
+hold Up 20
+wait 5
+hold A 4
+wait 207
+hold Up 45
+hold Left 47
+hold Up 35
+wait 5
+hold A 4
+wait 60
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 62
+hold A 4
+wait 92
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 124
+hold L 4
+wait 62
+hold R 4
+wait 62
+hold Select 4
+wait 62
+hold B 4
+wait 72
+hold Up 10
+wait 4
+hold A 4
+wait 92
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 179
+hold Up 238
+wait 105
+hold Down 36
+hold Right 35
+hold Up 15
+wait 104
+hold Down 36
+hold Right 35
+hold Up 15
+wait 220
+hold Left 34
+hold Up 29
+wait 4
+hold A 4
+wait 30
+hold Up 15
+wait 275
+hold Up 44
+hold Right 46
+wait 8
+hold Up 12
+wait 4
+hold A 4
+wait 42
+hold Left 14
+hold Down 24
+hold Up 4
+hold Right 16
+wait 8
+hold Up 12
+wait 4
+hold A 4
+wait 42
+hold Left 46
+hold Down 36
+wait 58
+hold Down 11
+hold Left 13
+hold Down 56
+hold Up 4
+hold Down 15
+wait 173
+hold Down 415
+wait 147
+hold Down 12
+wait 5
+hold A 4
+wait 40
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 217
+hold Up 34
+wait 10
+hold Up 10
+wait 4
+hold A 4
+wait 30
+hold Up 10
+wait 6
+hold A 4
+wait 30
+hold Up 10
+wait 6
+hold A 4
+wait 30
+hold Up 10
+wait 6
+hold Down 10
+wait 186
+hold Select 4
+wait 304
+save box
+hold Left 4
+wait 50
+hold A 4
+wait 170
+hold Down 4
+wait 50
+hold A 4
+wait 110
+hold A 4
+wait 140
+hold Select 4
+wait 230
+hold B 6
+wait 74
+hold A 6
+wait 74
+hold X 6
+wait 74
+hold Y 6
+wait 74
+hold L 6
+wait 74
+hold R 6
+wait 74
+hold Down 15
+wait 58
+hold Down 67
+wait 285
+hold Down 200
+wait 252
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 11
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 175
+hold Down 114
+wait 305
+save underworld
+hold Down 89
+hold Left 56
+hold Down 56
+hold Left 120
+hold Up 16
+hold Right 16
+hold Down 16
+wait 304
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 62
+save tower
+wait 113
+hold Right 6
+hold Up 47
+hold Down 2
+hold Left 13
+hold Right 15
+hold Left 2
+hold Down 13
+hold Up 2
+wait 20
+hold Up 13
+hold Down 2
+hold Left 13
+hold Right 15
+hold Left 2
+hold Down 13
+hold Up 2
+wait 73
+hold Up 13
+hold Down 2
+hold Left 13
+hold Right 15
+hold Left 2
+hold Down 13
+hold Up 2
+wait 20
+hold Up 11
+wait 10
+hold Up 10
+wait 4
+hold A 4
+wait 92
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 217
+hold Up 13
+hold Down 2
+hold Left 13
+hold Right 20
+hold Up 34
+hold Left 13
+hold Up 14
+wait 248
+hold Right 6
+hold Up 112
+wait 62
+hold Up 56
+hold Down 6
+hold Right 24
+hold Up 3
+hold A 3
+wait 9
+hold Up 3
+hold A 3
+wait 9
+hold Down 4
+hold Left 80
+hold Up 11
+hold A 3
+wait 9
+hold Up 8
+hold Right 42
+hold Up 120
+hold Left 4
+hold Up 3
+hold A 3
+wait 9
+hold Up 32
+hold Down 23
+hold Right 16
+hold Up 47
+hold Left 12
+hold Up 13
+wait 172
+save fight
+hold Down 13
+hold Right 177
+hold Down 54
+hold Right 3
+hold A 3
+wait 9
+hold Right 3
+hold A 3
+wait 9
+hold Right 3
+hold A 3
+wait 9
+hold Up 8
+hold Down 19
+hold Right 111
+hold Down 130
+hold Left 8
+hold Down 11
+hold Left 8
+hold Up 13
+wait 2
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 72
+hold Left 60
+hold Down 30
+hold A 6
+wait 197
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 65
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 65
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 65
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 65
+hold Down 10
+hold Right 24
+hold Up 120
+hold Right 16
+hold Up 3
+hold A 3
+wait 9
+hold Up 3
+hold A 3
+wait 9
+hold Up 3
+hold A 3
+wait 9
+hold Left 4
+hold Down 64
+wait 90
+hold Down 30
+hold A 6
+wait 197
+hold Down 8
+hold Left 14
+hold Down 41
+hold Up 2
+hold Down 6
+hold Right 13
+hold Down 33
+hold Left 14
+hold Up 35
+hold Down 2
+hold Up 12
+hold Left 70
+wait 2
+hold Down 30
+hold A 6
+wait 197
+hold Left 14
+hold A 6
+wait 42
+hold A 3
+wait 122
+save stone
+hold Right 90
+wait 400
+hold Right 10
+wait 400
+hold Right 10
+wait 1034
+hold A 4
+wait 488

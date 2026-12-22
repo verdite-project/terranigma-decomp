@@ -1,0 +1,7 @@
+{"id": "room_0", "state": "build/emu/states/control.mss", "frames": 900, "set": "legit", "profile": "buttons", "seed": 0, "require": [{"player": true}]}
+{"id": "room_1", "state": "build/emu/states/control.mss", "frames": 900, "set": "legit", "profile": "buttons", "seed": 1, "require": [{"player": true}]}
+{"id": "room_2", "state": "build/emu/states/control.mss", "frames": 900, "set": "legit", "profile": "buttons", "seed": 2, "require": [{"player": true}]}
+{"id": "room_3", "state": "build/emu/states/control.mss", "frames": 900, "set": "legit", "profile": "buttons", "seed": 3, "require": [{"player": true}]}
+{"id": "room_4", "state": "build/emu/states/control.mss", "frames": 900, "set": "legit", "profile": "buttons", "seed": 4, "require": [{"player": true}]}
+{"id": "room_5", "state": "build/emu/states/control.mss", "frames": 900, "set": "legit", "profile": "buttons", "seed": 5, "require": [{"player": true}]}
+{"id": "save_again", "state": "build/emu/states/saved.mss", "frames": 700, "set": "legit", "inputs": "inputs/save_again.inp", "require": [{"player": true}]}
