@@ -296,8 +296,7 @@ CD:B907 head The same actor without anything to do: only deletes itself.
 CD:B90A head Map changes that a script takes by number (Cop_ChangeMapByTable). Number 0 is empty.
 CD:B92A head What each level needs and gives: row n is for level n + 1. $FFFFFF in the row after level 50 stops the
 CD:B92A head count.
-CD:BB5B head Values of the weapons, items $80 + n.
-CD:BBDB head Values of the armour, items $A0 + n.
+CD:BB5B head Values of the weapons, items $80 + n, then of the armour, items $A0 + n.
 CD:BC5B head Word for each armour: ailments that no attack can give while it is worn.
 CD:BC9B head Power and elements of the spells 1-10, which can do harm.
 CD:BCC3 head Values of the monsters: a table of addresses, then the records (Monster and as many further attacks of 5

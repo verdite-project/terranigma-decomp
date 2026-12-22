@@ -540,7 +540,6 @@ CD:B90A data MapChange_Records
 # --- stats
 CD:B92A data Level_Rows
 CD:BB5B data Equipment_Rows
-CD:BBDB data Equipment_ArmorRows
 CD:BC5B data Armor_PreventedAilments
 CD:BC9B data Spell_Rows
 CD:BCC3 table Monster_Records
