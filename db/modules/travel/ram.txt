@@ -1,0 +1,19 @@
+# RAM of the travel module. The four vehicles use the same cells. Format: docs/database.md of the toolkit.
+7E:04BC 2 worldWalker         in=C4:DEA5-C4:E895,C4:FA52-C4:FD10 note=actor of the player on foot
+7E:04BE 2 worldShip           in=C4:DEA5-C4:E895,C4:FA52-C4:FD10 note=actor of the ship
+7E:04BC 2 planeHeight         in=C4:E895-C4:F214,C4:F91D-C4:FA52 note=0-2 step of height, $FFFF = taking off or landing
+7E:04BE 2 planeShadowGap      in=C4:E895-C4:F214,C4:F91D-C4:FA52 note=pixels between plane and shadow
+7E:04C0 2 planeSpeed          in=C4:E895-C4:F214,C4:F91D-C4:FA52
+7E:04BC 2 birdHeading         in=C4:F214-C4:F91D,C4:FD10-C5:0000 note=0-31
+7E:04BE 2 birdLongTurns       in=C4:F214-C4:F91D,C4:FD10-C5:0000
+7E:04C0 2 birdTurn            in=C4:F214-C4:F91D,C4:FD10-C5:0000
+7E:04C2 2 birdPhase           in=C4:F214-C4:F91D,C4:FD10-C5:0000
+7E:00E1 2 birdVisits          in=C4:F214-C4:F91D,C4:FD10-C5:0000
+7E:00E3 2 birdAtGoal          in=C4:F214-C4:F91D,C4:FD10-C5:0000
+7E:00E1 2 routeSteps          in=C4:DEA5-C4:E895,C4:FA52-C4:FD10 note=steps left of the present leg of a sea route
+7E:00E3 2 routeRecord         in=C4:DEA5-C4:E895,C4:FA52-C4:FD10 note=place in the list of routes
+7E:004E 2 worldFloorStep       in=C4:E895-C5:0000,C7:9E2D-C7:9F49,C7:CEB1-C7:EBFD note=as in the screen module: tilt of the mode 7 floor
+7E:0050 2 worldFloorDistance       in=C4:E895-C5:0000,C7:9E2D-C7:9F49,C7:CEB1-C7:EBFD
+7E:0052 2 worldFloorTop         in=C4:E895-C5:0000,C7:9E2D-C7:9F49,C7:CEB1-C7:EBFD note=first line of the floor
+7E:0054 2 worldFloorAngle        in=C4:E895-C5:0000,C7:9E2D-C7:9F49,C7:CEB1-C7:EBFD note=512 steps
+7E:003E 2 worldTileUnder        in=C4:DEA5-C4:F214 note=answer of COP $C6: tile type below the actor

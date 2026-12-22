@@ -1,0 +1,215 @@
+# Code map written by tools/dis/trace.py -- do not edit by hand.
+# Change the seeds (db/seeds.txt, trace.txt in this directory) and re-run the tracer.
+# code <range> <A width> <index width> <tier>   tier 1 = reached from a vector or a
+#   hand-verified seed, tier 2/3 = heuristic (see docs/database.md)
+# jumptable <range> ...  16-bit code pointers read by the dispatch at site= (minus1: the byte before,
+#   as RTS takes it)
+# immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
+#   (minus1: of the byte before it)
+# copargs <COP or BRK> +<n> ...  n bytes of parameters behind it; addresses among them at these offsets
+code C7:97A4-C7:97D7 m16 x16 t1
+copargs C7:97D5 +4 bank=87
+code C7:97DB-C7:97DD m16 x16 t1
+copargs C7:97DB +2 bank=87
+code C7:97DF-C7:97E3 m16 x16 t1
+copargs C7:97E1 +3 bank=87 code24=0
+code C7:97E6-C7:97E8 m16 x16 t1
+copargs C7:97E6 +4 bank=87
+code C7:97EC-C7:97EE m16 x16 t1
+copargs C7:97EC +1 bank=87
+code C7:97EF-C7:97F6 m16 x16 t1
+copargs C7:97F4 +3 bank=87 code24=0
+code C7:97F9-C7:97FB m16 x16 t1
+copargs C7:97F9 +3 bank=87 code24=0
+code C7:97FE-C7:9800 m16 x16 t1
+copargs C7:97FE +2 bank=87
+code C7:9802-C7:9815 m16 x16 t1
+copargs C7:9813 +2 bank=87
+code C7:9817-C7:981B m16 x16 t1
+copargs C7:9819 +8 bank=87
+code C7:9823-C7:9836 m16 x16 t1
+copargs C7:9834 +1 bank=87
+code C7:9837-C7:983B m16 x16 t1
+copargs C7:9839 +1 bank=87
+code C7:983C-C7:9840 m16 x16 t1
+copargs C7:983E +1 bank=87
+code C7:9841-C7:9859 m16 x16 t1
+copargs C7:9857 +1 bank=87
+code C7:985A-C7:985E m16 x16 t1
+copargs C7:985C +1 bank=87
+code C7:985F-C7:9863 m16 x16 t1
+copargs C7:9861 +1 bank=87
+code C7:9864-C7:9869 m16 x16 t1
+code C7:9869-C7:9874 m8 x16 t1
+copargs C7:9872 +3 bank=87
+code C7:9877-C7:987C m16 x16 t1
+code C7:F35C-C7:F389 m16 x16 t1
+copargs C7:F387 +5 bank=87 code24=0
+code C7:F38E-C7:F390 m16 x16 t1
+copargs C7:F38E +2 bank=87
+code C7:F392-C7:F394 m16 x16 t1
+copargs C7:F392 +3 bank=87
+code C7:F397-C7:F39B m16 x16 t1
+copargs C7:F399 +3 bank=87
+code C7:F39E-C7:F3A2 m16 x16 t1
+copargs C7:F3A0 +2 bank=87
+code C7:F3A4-C7:F3A6 m16 x16 t1
+copargs C7:F3A4 +3 bank=87
+code C7:F3A9-C7:F3AD m16 x16 t1
+copargs C7:F3AB +3 bank=87
+code C7:F3B0-C7:F3B4 m16 x16 t1
+copargs C7:F3B2 +2 bank=87
+code C7:F3B6-C7:F3B8 m16 x16 t1
+copargs C7:F3B6 +3 bank=87
+code C7:F3BB-C7:F3BF m16 x16 t1
+copargs C7:F3BD +3 bank=87
+code C7:F3C2-C7:F3C6 m16 x16 t1
+copargs C7:F3C4 +2 bank=87
+code C7:F3C8-C7:F3CA m16 x16 t1
+copargs C7:F3C8 +3 bank=87
+code C7:F3CD-C7:F3D1 m16 x16 t1
+copargs C7:F3CF +3 bank=87
+code C7:F3D4-C7:F3D8 m16 x16 t1
+copargs C7:F3D6 +2 bank=87
+code C7:F3DA-C7:F3DC m16 x16 t1
+copargs C7:F3DA +3 bank=87
+code C7:F3DF-C7:F3E3 m16 x16 t1
+copargs C7:F3E1 +2 bank=87
+code C7:F3E5-C7:F3E7 m16 x16 t1
+copargs C7:F3E5 +1 bank=87
+code C7:F3E8-C7:F3EA m16 x16 t1
+copargs C7:F3E8 +2 bank=87
+code C7:F3EC-C7:F3F1 m16 x16 t1
+copargs C7:F3EF +3 bank=87 code24=0
+code C7:F3F4-C7:F40B m16 x16 t1
+copargs C7:F409 +8 bank=87
+code C7:F413-C7:F431 m16 x16 t1
+code C7:F436-C7:F43A m16 x16 t1
+copargs C7:F438 +1 bank=87
+code C7:F43B-C7:F43D m16 x16 t1
+copargs C7:F43B +2 bank=87 end
+jumptable C7:F43F-C7:F447 bank=87 m16 x16
+code C7:F447-C7:F449 m16 x16 t1
+copargs C7:F447 +1 bank=87
+code C7:F44A-C7:F450 m16 x16 t1
+copargs C7:F44E +1 bank=87
+code C7:F451-C7:F457 m16 x16 t1
+copargs C7:F455 +1 bank=87
+code C7:F458-C7:F460 m16 x16 t1
+copargs C7:F45E +1 bank=87
+code C7:F461-C7:F467 m16 x16 t1
+copargs C7:F465 +1 bank=87
+code C7:F468-C7:F46C m16 x16 t1
+code C7:F471-C7:F475 m16 x16 t1
+copargs C7:F473 +1 bank=87
+code C7:F476-C7:F478 m16 x16 t1
+copargs C7:F476 +2 bank=87 end
+jumptable C7:F47A-C7:F48A bank=87 m16 x16
+code C7:F48A-C7:F493 m16 x16 t1
+copargs C7:F491 +1 bank=87
+code C7:F494-C7:F49F m16 x16 t1
+copargs C7:F49D +1 bank=87
+code C7:F4A0-C7:F4AD m16 x16 t1
+copargs C7:F4AB +1 bank=87
+code C7:F4AE-C7:F4B9 m16 x16 t1
+copargs C7:F4B7 +1 bank=87
+code C7:F4BA-C7:F4CA m16 x16 t1
+copargs C7:F4C8 +1 bank=87
+code C7:F4CB-C7:F4D6 m16 x16 t1
+copargs C7:F4D4 +1 bank=87
+code C7:F4D7-C7:F4E4 m16 x16 t1
+copargs C7:F4E2 +1 bank=87
+code C7:F4E5-C7:F4F0 m16 x16 t1
+copargs C7:F4EE +1 bank=87
+code C7:F4F1-C7:F4F3 m16 x16 t1
+code C7:F4F8-C7:F4FA m16 x16 t1
+copargs C7:F4F8 +1 bank=87
+code C7:F4FB-C7:F507 m16 x16 t1
+copargs C7:F505 +2 bank=87
+code C7:F509-C7:F50D m16 x16 t1
+copargs C7:F50B +1 bank=87
+code C7:F50E-C7:F514 m16 x16 t1
+copargs C7:F512 +3 bank=87
+code C7:F517-C7:F51B m16 x16 t1
+copargs C7:F519 +3 bank=87
+code C7:F51E-C7:F524 m16 x16 t1
+copargs C7:F522 +3 bank=87
+code C7:F527-C7:F52B m16 x16 t1
+copargs C7:F529 +2 bank=87
+code C7:F52D-C7:F52F m16 x16 t1
+copargs C7:F52D +1 bank=87
+code C7:F530-C7:F538 m16 x16 t1
+copargs C7:F536 +2 bank=87
+code C7:F53A-C7:F53E m16 x16 t1
+copargs C7:F53C +2 bank=87
+code C7:F540-C7:F544 m16 x16 t1
+copargs C7:F542 +2 bank=87
+code C7:F546-C7:F54C m16 x16 t1
+copargs C7:F54A +2 bank=87
+code C7:F54E-C7:F552 m16 x16 t1
+code C7:F557-C7:F559 m16 x16 t1
+copargs C7:F557 +1 bank=87
+code C7:F55A-C7:F566 m16 x16 t1
+copargs C7:F564 +1 bank=87
+code C7:F567-C7:F56B m16 x16 t1
+copargs C7:F569 +3 bank=87
+code C7:F56E-C7:F572 m16 x16 t1
+copargs C7:F570 +1 bank=87
+code C7:F573-C7:F579 m16 x16 t1
+copargs C7:F577 +3 bank=87
+code C7:F57C-C7:F580 m16 x16 t1
+copargs C7:F57E +3 bank=87
+code C7:F583-C7:F588 m16 x16 t1
+code C7:F58D-C7:F58F m16 x16 t1
+copargs C7:F58D +1 bank=87
+code C7:F590-C7:F59C m16 x16 t1
+copargs C7:F59A +1 bank=87
+code C7:F59D-C7:F5A1 m16 x16 t1
+copargs C7:F59F +3 bank=87
+code C7:F5A4-C7:F5A8 m16 x16 t1
+copargs C7:F5A6 +1 bank=87
+code C7:F5A9-C7:F5AF m16 x16 t1
+copargs C7:F5AD +3 bank=87
+code C7:F5B2-C7:F5B6 m16 x16 t1
+copargs C7:F5B4 +3 bank=87
+code C7:F5B9-C7:F5BE m16 x16 t1
+code C7:F5C3-C7:F5C5 m16 x16 t1
+copargs C7:F5C3 +1 bank=87
+code C7:F5C6-C7:F5D3 m16 x16 t1
+code C7:F5D8-C7:F5DA m16 x16 t1
+copargs C7:F5D8 +1 bank=87
+code C7:F5DB-C7:F5E7 m16 x16 t1
+copargs C7:F5E5 +2 bank=87
+code C7:F5E9-C7:F5ED m16 x16 t1
+copargs C7:F5EB +5 bank=87
+code C7:F5F2-C7:F5F4 m16 x16 t1
+copargs C7:F5F2 +1 bank=87
+code C7:F5F5-C7:F5F8 m16 x16 t1
+code C7:F5FD-C7:F604 m16 x16 t1
+copargs C7:F602 +2 bank=87
+code C7:F606-C7:F608 m16 x16 t1
+copargs C7:F606 +1 bank=87
+code C7:F609-C7:F60D m16 x16 t1
+copargs C7:F60B +2 bank=87
+code C7:F60F-C7:F611 m16 x16 t1
+copargs C7:F60F +2 bank=87
+code C7:F613-C7:F615 m16 x16 t1
+copargs C7:F613 +1 bank=87
+code C7:F616-C7:F61A m16 x16 t1
+copargs C7:F618 +2 bank=87
+code C7:F61C-C7:F622 m16 x16 t1
+copargs C7:F620 +1 bank=87
+code C7:F623-C7:F627 m16 x16 t1
+copargs C7:F625 +2 bank=87
+code C7:F629-C7:F62B m16 x16 t1
+copargs C7:F629 +1 bank=87
+code C7:F62C-C7:F62E m16 x16 t1
+copargs C7:F62C +3 bank=87
+code C7:F631-C7:F635 m16 x16 t1
+copargs C7:F633 +1 bank=87
+code C7:F636-C7:F638 m16 x16 t1
+code C7:F63D-C7:F63F m16 x16 t1
+copargs C7:F63D +1 bank=87
+code C7:F640-C7:F644 m16 x16 t1
+copargs C7:F642 +4 bank=87
+code C7:F648-C7:F64E m16 x16 t1

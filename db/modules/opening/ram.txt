@@ -1,0 +1,3 @@
+# RAM of the opening module. Format: docs/database.md of the toolkit.
+7E:04BC 2 logoShineDone       in=C7:979F-C7:987C note=1 = the colours of the second sign have run through
+7E:04BC 2 jumpsSeen           in=C7:F357-C7:F64E note=landings of the player in the demo

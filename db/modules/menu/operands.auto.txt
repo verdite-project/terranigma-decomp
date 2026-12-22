@@ -1,6 +1,6 @@
 # Operand expressions derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
-C5:A1E6 .loword(sub_C487C1)  # ptrimm, trace.txt:1942
+C5:A1E6 .loword(Player_Stand)  # ptrimm, trace.txt:1942
 C5:A3D6 .loword(MenuTiles_End)  # ptrimm, trace.txt:1943
 C5:A525 .loword(Extra_TilesEBF02F)  # ptrimm, trace.txt:684
 C5:A52A ^Extra_TilesEBF02F  # ptr24 bank byte of the pointer at C5:A525

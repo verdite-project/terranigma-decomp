@@ -43,7 +43,7 @@ LOADED = [
 ]
 SLOTS = (0x12E244, 0x12E268)            # three texts of SLOT_SIZE bytes each: 87:CB08 adds the size
 SLOT_SIZE = 12
-STAFF, STAFF_END = 0x07ED24, 0x07F358   # loaded at C7:CF0E, own reader at 87:EBFD
+STAFF, STAFF_END = 0x07ED24, 0x07F357   # loaded at C7:CF0E, own reader at 87:EBFD
 PLACES = 0x12BC4B                       # 14-byte records: text, corners, flag, next record
 AREA_MAPS, AREA_MAPS_END = 0x19F046, 0x19F9C0
 MAP_LISTS = (0x028000, 0x038000)
