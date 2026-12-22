@@ -383,22 +383,93 @@ ptrimm C5:9EF3 bank=CD
 ptrimm C5:D2BF bank=B3
 ptrimm C6:AA9C bank=86
 ptrimm C6:AADF bank=BA
-ptrimm C6:C388 bank=AB
-ptrimm C6:C3B8 bank=B4
-ptrimm C6:E9FE bank=F7
-ptrimm C6:EA2E bank=FC
-ptrimm C6:EA4B bank=F9
-ptrimm C6:EA62 bank=FC
-ptrimm C7:8037 bank=AD
 ptrimm C7:8067 bank=B6
 ptrimm C7:80AB bank=92
-ptrimm C7:8108 bank=E0
 ptrimm C7:8239 bank=92
 ptrimm C7:8FB5 bank=87
 ptrimm C7:8FC6 bank=87
-ptrimm C7:97A4 bank=B3
-ptrimm C7:9826 bank=9C
-ptrimm C7:9849 bank=9C
 ptrimm C7:CB5E bank=92
 ptrimm CD:87B2 bank=81
 ptrimm CD:8B50 bank=80
+
+# The base of a table as a number in the arithmetic of its reader: records name other records by address, the reader
+# subtracts the base and uses the rest as index; or offsets count from the base, and the reader adds it.
+ptrimm C0:B51E bank=8D      # 8D:BCC3
+ptrimm C0:F964 bank=8D
+ptrimm C5:CEF1 bank=92      # 92:8EA4
+ptrimm C5:D193 bank=92      # 92:BE51
+ptrimm C5:D22A bank=92
+ptrimm D2:E352 bank=99      # 99:CE26
+ptrimm D2:E84A bank=92      # 92:81A4
+ptrimm C7:CB5A bank=92      # 92:E244, as distance between two forms of the same text
+ptrimm CE:FE42 bank=84      # 84:B7E3, a place in the player's script
+ptrimm C4:D639 bank=AA      # AA:8000 (DB=$AA)
+ptrimm C5:D05D bank=AA
+
+# Pictures: number * size + start. The bank is the low byte of the first word of an entry of the NMI queue ($0D22), or
+# stands behind the address in a DMA record.
+ptrimm C4:D00B bank=A7
+ptrimm C4:D665 bank=A4
+ptrimm CD:EB99 bank=9A
+ptrimm CD:EBD0 bank=9A
+ptrimm C5:86DD bank=B6      # letters, 64 bytes each
+ptrimm C5:8A58 bank=CD
+ptrimm C5:936B bank=B6
+ptrimm C7:8DA1 bank=B6
+
+# Steps of the player by direction: six records of 0 and the address of a list, right behind the code that reads them
+ptrimm C4:D7FC bank=84
+ptrimm C4:D817 bank=84
+ptrimm C4:D832 bank=84
+ptrimm C4:D851 bank=84
+unit C4:D869-C4:D933
+ptrfield C4:D86B ptr16 bank=84 stride=4 count=6
+# in the lists: step and count, count and step ...; behind $FFFF the address where the list goes on (84:D749)
+ptrfield C4:D8AD ptr16 bank=84
+ptrfield C4:D8B5 ptr16 bank=84
+ptrfield C4:D8E5 ptr16 bank=84
+ptrfield C4:D8ED ptr16 bank=84
+ptrfield C4:D905 ptr16 bank=84
+ptrfield C4:D931 ptr16 bank=84
+
+# An address and its bank in a pair of cells, for a routine that is called later. The pictures among them are in
+# db/modules/data/trace.txt (tools/formats/pointers.py).
+ptrimm C0:D116 bank=80
+ptrimm C0:F9CF bank=A4
+ptrimm C4:C0EB bank=AA
+ptrimm C4:C105 bank=AA
+ptrimm C4:C11A bank=AA
+ptrimm C5:80B9 bank=85
+ptrimm C5:85B0 bank=85
+ptrimm C5:A5AF bank=C8
+ptrimm C6:EB99 bank=C4
+ptrimm C7:86CB bank=C8
+ptrimm C7:CFF5 bank=C3
+
+# The sine table 81:F422 and its parts (F462 and F562: a quarter and more further on), and the exits at 81:8000, read with
+# DB=$81, the data bank of all scripts. The trace does not know DB at these places.
+ptrimm C0:C56C bank=81
+ptrimm C0:C5E7 bank=81
+ptrimm C6:A72A bank=81
+ptrimm C6:A731 bank=81
+ptrimm C6:A74A bank=81
+ptrimm C7:C6CC bank=81
+ptrimm C7:C6FA bank=81
+ptrimm C7:CDFE bank=81
+ptrimm CD:875F bank=81
+ptrimm CF:DA41 bank=81
+ptrimm CF:DA6F bank=81
+ptrimm CF:EA25 bank=81
+ptrimm CF:EA59 bank=81
+ptrimm D8:D6E2 bank=81
+ptrimm D8:D71E bank=81
+ptrimm D9:AA62 bank=81
+ptrimm D9:AA96 bank=81
+ptrimm D9:AAD4 bank=81
+ptrimm D9:AB08 bank=81
+ptrimm D9:AB4A bank=81
+ptrimm D9:AB7B bank=81
+ptrimm C7:AC16 bank=81
+ptrimm C7:AD22 bank=81
+unit C1:F422-C1:F562        # 320 bytes: a sine of 256 steps and its first quarter again
+unit C1:F562-C1:FA62        # 640 words: a sine of 512 steps and its first quarter again

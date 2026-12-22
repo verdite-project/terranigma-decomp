@@ -57,49 +57,47 @@ C4:BF2C .loword(sub_C487C1)  # ptrimm, trace.txt:1934
 C4:BF3E .loword(sub_C4C020)  # ptrimm, trace.txt:1935
 C4:BF56 .loword(sub_C4C020)  # ptrimm, trace.txt:1936
 C4:BF8F .loword(sub_C4C0B2)  # ptrimm, trace.txt:1937
-C4:C287 .loword(data_F1E981)  # mvn source of C4:C292
-C4:C292 $800000 | ($3FFFFF & (data_F1E981)),$7F0000  # mvn bank of C4:C292
+C4:C0EB .loword(Extra_FramesEA8000)  # ptrimm, seeds.txt:439
+C4:C105 .loword(Extra_FramesEA8000)  # ptrimm, seeds.txt:440
+C4:C11A .loword(Extra_FramesEA8000)  # ptrimm, seeds.txt:441
+C4:C287 .loword(Extra_PaletteF1E971+16)  # mvn source of C4:C292
+C4:C292 Extra_PaletteF1E971+16,$7F0000  # mvn bank of C4:C292
 C4:C80E .loword(sub_C4C5D3)  # ptrimm, trace.txt:1938
 C4:C817 .loword(sub_C4C5CB)  # ptrimm, trace.txt:1939
 C4:C820 .loword(sub_C4C5E5)  # ptrimm, trace.txt:1940
 C4:C829 .loword(sub_C4C5E9)  # ptrimm, trace.txt:1941
+C4:D00B .loword(Extra_TilesE78000)  # ptrimm, seeds.txt:411
 C4:D3B2 .loword(sub_C4C5CB)  # ptrimm, trace.txt:1942
 C4:D55C .loword(data_C4D5B1)  # mvn source of C4:D566
 C4:D566 data_C4D5B1,$7F0000  # mvn bank of C4:D566
-C4:D629 .loword(data_EA8000)  # xptr adc base, then the index of C4:D62D
-C4:D631 .loword(data_EA8000)  # xptr adc base, then the index of C4:D635
+C4:D629 .loword(Extra_FramesEA8000)  # xptr adc base, then the index of C4:D62D
+C4:D631 .loword(Extra_FramesEA8000)  # xptr adc base, then the index of C4:D635
+C4:D639 .loword(Extra_FramesEA8000)  # ptrimm, seeds.txt:406
+C4:D665 .loword(Extra_TilesE48000)  # ptrimm, seeds.txt:412
+C4:D7FC .loword(data_C4D869)  # ptrimm, seeds.txt:421
+C4:D817 .loword(data_C4D869)  # ptrimm, seeds.txt:422
+C4:D832 .loword(data_C4D869)  # ptrimm, seeds.txt:423
+C4:D851 .loword(data_C4D869)  # ptrimm, seeds.txt:424
 C4:DC83 .loword(sub_C4C48B)  # ptrimm, trace.txt:1943
 C4:DD9E .loword(sub_C4DE80)  # ptrimm, trace.txt:1944
 C4:FB63 .loword(sub_C4DED4)  # ptrimm, trace.txt:1945
+C4:FC62 .loword(data_D9FCFA)  # ptrimm, trace.txt:679
 C4:FCBE .loword(sub_C4DED4)  # ptrimm, trace.txt:1946
 C4:FEFE .loword(sub_C4F6E6)  # ptrimm, trace.txt:1947
-C5:80FA .loword(data_C58160)  # ptrimm, seeds.txt:378
-C5:8102 ^data_C58160  # ptrarg bank of the call at C5:8106
-C5:810A .loword(data_C58176)  # ptrimm, seeds.txt:379
-C5:8112 ^data_C58176  # ptrarg bank of the call at C5:8116
-C5:811E .loword(data_C5818C)  # ptrarg Y of the call at C5:812A
-C5:8126 ^data_C5818C  # ptrarg bank of the call at C5:812A
-C5:812E .loword(data_C581A2)  # ptrarg Y of the call at C5:813A
-C5:8136 ^data_C581A2  # ptrarg bank of the call at C5:813A
-C5:813F .loword(data_C581B8)  # ptrarg Y of the call at C5:814B
-C5:8147 ^data_C581B8  # ptrarg bank of the call at C5:814B
-C5:814F .loword(data_C581CE)  # ptrarg Y of the call at C5:815B
-C5:8157 ^data_C581CE  # ptrarg bank of the call at C5:815B
-C5:850A .loword(data_D2BC4B)  # ptrimm, seeds.txt:356
-C5:8515 .loword(data_D2BE4F)  # ptrimm, seeds.txt:357
-C5:872F .loword(data_F68000)  # ptrimm, seeds.txt:380
-C5:93B2 .loword(data_F68000)  # ptrimm, seeds.txt:381
-C5:9EF3 .loword(data_CD7A98)  # ptrimm, seeds.txt:382
-C5:9FC8 .loword(data_D2C407)  # ptrimm, seeds.txt:358
-C5:A027 .loword(data_D2C407)  # ptrimm, seeds.txt:359
-C5:A051 .loword(data_D2C407)  # ptrimm, seeds.txt:360
 C5:A1E6 .loword(sub_C487C1)  # ptrimm, trace.txt:1948
 C5:A3D6 .loword(sub_C5D28D)  # ptrimm, trace.txt:1949
+C5:A525 .loword(Extra_TilesEBF02F)  # ptrimm, trace.txt:684
+C5:A5AF .loword(Map004_Tiles0)  # ptrimm, seeds.txt:444
+C5:A5D1 .loword(Extra_TilesED9543)  # ptrimm, trace.txt:685
+C5:A817 .loword(Extra_TilesE52DC4)  # ptrimm, trace.txt:689
+C5:A8A9 .loword(Extra_TilesF3D8A3)  # ptrimm, trace.txt:693
+C5:A8FD .loword(Extra_TilesE35DD5)  # ptrimm, trace.txt:694
+C5:A97E .loword(Extra_TilesEBF02F)  # ptrimm, trace.txt:699
 C5:B847 .loword(sub_C5C6EB)  # ptrimm, trace.txt:1950
 C5:BB9E .loword(sub_C5C6EB)  # ptrimm, trace.txt:1951
 C5:BBF7 .loword(sub_C5C6AE)  # ptrimm, trace.txt:1952
-C5:BC1F .loword(data_F1E971)  # mvn source of C5:BC2A
-C5:BC2A $800000 | ($3FFFFF & (data_F1E971)),$7F0000  # mvn bank of C5:BC2A
+C5:BC1F .loword(Extra_PaletteF1E971)  # mvn source of C5:BC2A
+C5:BC2A Extra_PaletteF1E971,$7F0000  # mvn bank of C5:BC2A
 C5:BC3E .loword(sub_C5C6EB)  # ptrimm, trace.txt:1953
 C5:BF47 .loword(sub_C5C6EB)  # ptrimm, trace.txt:1954
 C5:C482 .loword(sub_C5C5FD)  # ptrimm, trace.txt:1955
@@ -111,10 +109,14 @@ C5:C4FC .loword(data_C5C61C)  # mvn source of C5:C502
 C5:C502 data_C5C61C,$7E0000  # mvn bank of C5:C502
 C5:CCB4 .loword(sub_C5C6FA)  # ptrimm, trace.txt:1956
 C5:CE7B .loword(sub_C5C6AE)  # ptrimm, trace.txt:1957
-C5:D04D .loword(data_EA8000)  # xptr adc base, then the index of C5:D051
-C5:D055 .loword(data_EA8000)  # xptr adc base, then the index of C5:D059
-C5:D073 .loword(data_E48000)  # ptr24 table base added to an offset, stored to [$4302] (bank $A4)
-C5:D2BF .loword(data_F3DDB2)  # ptrimm, seeds.txt:383
+C5:CEF1 .loword(ItemDescriptions)  # ptrimm, seeds.txt:399
+C5:D04D .loword(Extra_FramesEA8000)  # xptr adc base, then the index of C5:D051
+C5:D055 .loword(Extra_FramesEA8000)  # xptr adc base, then the index of C5:D059
+C5:D05D .loword(Extra_FramesEA8000)  # ptrimm, seeds.txt:407
+C5:D073 .loword(Extra_TilesE48000)  # ptr24 table base added to an offset, stored to [$4302] (bank $A4)
+C5:D193 .loword(data_D2BE51)  # ptrimm, seeds.txt:400
+C5:D22A .loword(data_D2BE51)  # ptrimm, seeds.txt:401
+C5:D2BF .loword(Extra_PaletteF3DDB2)  # ptrimm, seeds.txt:383
 C5:E3DA .loword(sub_C5E467)  # ptrimm, trace.txt:1958
 C5:E44A .loword(sub_C5E3EB)  # ptrimm, trace.txt:1959
 C5:E626 .loword(sub_C5E64A-1)  # retaddr pushed for RTS/RTL, $E649+1 is a labelled instruction
@@ -135,51 +137,255 @@ C5:E8BE data_CD2CF5,$7F0000  # mvn bank of C5:E8BE
 C5:E8D4 .loword(data_CD2CF5)  # mvn source of C5:E8DB
 C5:E8DB data_CD2CF5,$7F0000  # mvn bank of C5:E8DB
 C5:EB89 .loword(sub_C4C5CB)  # ptrimm, trace.txt:1960
-C5:F3A3 .loword(data_F1E981)  # mvn source of C5:F3AB
-C5:F3AB $800000 | ($3FFFFF & (data_F1E981)),$7F0000  # mvn bank of C5:F3AB
+C5:F3A3 .loword(Extra_PaletteF1E971+16)  # mvn source of C5:F3AB
+C5:F3AB Extra_PaletteF1E971+16,$7F0000  # mvn bank of C5:F3AB
 C5:FAA2 .loword(data_C1E080)  # ptr16 stored to $0000, used as ($0000) at a known data bank
 C6:86A4 .loword(loc_C6861A-1)  # retaddr pushed for RTS/RTL, $8619+1 is a labelled instruction
 C6:8700 .loword(loc_C686F9-1)  # retaddr pushed for RTS/RTL, $86F8+1 is a labelled instruction
+C6:8C83 .loword(data_D9C2AE)  # ptrimm, trace.txt:702
 C6:A727 .loword(loc_C6A75D-1)  # retaddr pushed for RTS/RTL, $A75C+1 is a labelled instruction
-C6:C388 .loword(data_EBF02F)  # ptrimm, seeds.txt:386
-C6:C3B8 .loword(data_F4909B)  # ptrimm, seeds.txt:387
-C6:E9FE .loword(data_F77B4A)  # ptrimm, seeds.txt:388
-C6:EA2E .loword(data_FC3957)  # ptrimm, seeds.txt:389
-C6:EA4B .loword(data_F91212)  # ptrimm, seeds.txt:390
-C6:EA62 .loword(data_FC1541)  # ptrimm, seeds.txt:391
-C7:8037 .loword(data_ED9543)  # ptrimm, seeds.txt:392
-C7:8067 .loword(data_F68000)  # ptrimm, seeds.txt:393
-C7:80AB .loword(data_D2E1BE)  # ptrimm, seeds.txt:394
-C7:8108 .loword(data_E06DBF)  # ptrimm, seeds.txt:395
-C7:8239 .loword(data_D2E241)  # ptrimm, seeds.txt:396
-C7:8FB5 .loword(data_C78FD0)  # ptrimm, seeds.txt:397
-C7:8FC6 .loword(data_C78FD7)  # ptrimm, seeds.txt:398
+C6:A72A .loword(data_C1F662)  # ptrimm, seeds.txt:453
+C6:A731 .loword(data_C1F562)  # ptrimm, seeds.txt:454
+C6:A74A .loword(data_C1F562)  # ptrimm, seeds.txt:455
+C6:BBF0 .loword(Extra_Mode7TilesE3430F)  # ptrimm, trace.txt:745
+C6:BC15 .loword(Extra_Mode7TilesE44B95)  # ptrimm, trace.txt:746
+C6:BC39 .loword(Extra_Mode7TilesDC6920)  # ptrimm, trace.txt:747
+C6:BC5D .loword(Extra_Mode7TilesE615CF)  # ptrimm, trace.txt:748
+C6:BC81 .loword(Extra_Mode7MapE56F94)  # ptrimm, trace.txt:749
+C6:BCC3 .loword(Extra_Mode7TilesDB64F8)  # ptrimm, trace.txt:750
+C6:BCF3 .loword(Extra_PaletteED0416)  # ptrimm, trace.txt:751
+C6:BD57 .loword(Extra_Mode7TilesE00000)  # ptrimm, trace.txt:752
+C6:BDAE .loword(Extra_PaletteED0616)  # ptrimm, trace.txt:753
+C6:BE46 .loword(Extra_Mode7TilesE30000)  # ptrimm, trace.txt:754
+C6:BEB5 .loword(Extra_PaletteED174E)  # ptrimm, trace.txt:755
+C6:BED9 .loword(Extra_TilesE75756)  # ptrimm, trace.txt:756
+C6:C01A .loword(Extra_TilesE6413F)  # ptrimm, trace.txt:757
+C6:C04A .loword(Extra_PaletteED3C92)  # ptrimm, trace.txt:758
+C6:C0BA .loword(Extra_PaletteED3D92)  # ptrimm, trace.txt:759
+C6:C10D .loword(Extra_Mode7TilesE72A58)  # ptrimm, trace.txt:760
+C6:C13E .loword(Extra_Mode7TilesE85E16)  # ptrimm, trace.txt:761
+C6:C16F .loword(Extra_Mode7TilesE821E2)  # ptrimm, trace.txt:762
+C6:C19F .loword(Extra_Mode7TilesE816E6)  # ptrimm, trace.txt:763
+C6:C1CF .loword(Extra_Mode7TilesEA1A27)  # ptrimm, trace.txt:764
+C6:C29E .loword(Extra_PaletteF490DB)  # ptrimm, trace.txt:765
+C6:C388 .loword(Extra_TilesEBF02F)  # ptrimm, trace.txt:766
+C6:C3B8 .loword(Extra_PaletteF4909B)  # ptrimm, trace.txt:767
+C6:C421 .loword(Extra_Tiles8bppDC0000)  # ptrimm, trace.txt:768
+C6:C438 .loword(Extra_ScreenEB622E)  # ptrimm, trace.txt:769
+C6:C468 .loword(Extra_TilesED60D4)  # ptrimm, trace.txt:770
+C6:C498 .loword(Extra_PaletteED6811)  # ptrimm, trace.txt:771
+C6:C4B5 .loword(Extra_ScreenED5AE1)  # ptrimm, trace.txt:772
+C6:C4E5 .loword(Extra_TilesED6050)  # ptrimm, trace.txt:773
+C6:C515 .loword(Extra_PaletteED6831)  # ptrimm, trace.txt:774
+C6:C554 .loword(Extra_PaletteED11BE)  # ptrimm, trace.txt:775
+C6:C59A .loword(Extra_PaletteAnimsE08000)  # ptrimm, trace.txt:776
+C6:C67C .loword(Extra_Tiles8bppDD0000)  # ptrimm, trace.txt:778
+C6:C693 .loword(Extra_ScreenEB6B5D)  # ptrimm, trace.txt:779
+C6:C6C3 .loword(Extra_TilesE74B9F)  # ptrimm, trace.txt:780
+C6:C6F3 .loword(Extra_Mode7MapEB3634)  # ptrimm, trace.txt:781
+C6:C7F0 .loword(Extra_PaletteED6851)  # ptrimm, trace.txt:782
+C6:C881 .loword(Extra_TilesEC7B76)  # ptrimm, trace.txt:783
+C6:C8B1 .loword(Extra_PaletteED6871)  # ptrimm, trace.txt:784
+C6:C8CE .loword(Extra_ScreenED5B9B)  # ptrimm, trace.txt:785
+C6:C918 .loword(Extra_PaletteED21AC)  # ptrimm, trace.txt:786
+C6:C965 .loword(Extra_PaletteAnimsE08000)  # ptrimm, trace.txt:787
+C6:C97B .loword(Extra_PaletteAnimsE08000)  # ptrimm, trace.txt:788
+C6:C991 .loword(Extra_PaletteAnimsE08000)  # ptrimm, trace.txt:789
+C6:C9A7 .loword(Extra_PaletteAnimsE08000)  # ptrimm, trace.txt:790
+C6:CA04 .loword(Extra_Tiles8bppE20000)  # ptrimm, trace.txt:791
+C6:CA34 .loword(Extra_PaletteED5966)  # ptrimm, trace.txt:792
+C6:CA51 .loword(Extra_ScreenEC74F9)  # ptrimm, trace.txt:793
+C6:CA81 .loword(Extra_TilesE7155D)  # ptrimm, trace.txt:794
+C6:CAB1 .loword(Extra_PaletteED6891)  # ptrimm, trace.txt:795
+C6:CACE .loword(Extra_ScreenEC5D92)  # ptrimm, trace.txt:796
+C6:CC03 .loword(Extra_Mode7TilesED3E92)  # ptrimm, trace.txt:797
+C6:CC33 .loword(Extra_PaletteED66C7)  # ptrimm, trace.txt:798
+C6:CC50 .loword(Extra_Mode7MapED3615)  # ptrimm, trace.txt:799
+C6:CC87 .loword(Extra_TilesE04000)  # ptrimm, trace.txt:800
+C6:CCB7 .loword(Extra_PaletteED68B1)  # ptrimm, trace.txt:801
+C6:CDC4 .loword(Extra_Mode7TilesE51710)  # ptrimm, trace.txt:803
+C6:CDF4 .loword(Extra_PaletteED68D1)  # ptrimm, trace.txt:804
+C6:CE11 .loword(Extra_Mode7MapDF7175)  # ptrimm, trace.txt:805
+C6:CE48 .loword(Extra_Tiles8bppDB13CC)  # ptrimm, trace.txt:806
+C6:CE5F .loword(Extra_PaletteED190E)  # ptrimm, trace.txt:807
+C6:CE7C .loword(Extra_ScreenEC2F09)  # ptrimm, trace.txt:808
+C6:CF94 .loword(Extra_PaletteAnimsE08000)  # ptrimm, trace.txt:809
+C6:CFEE .loword(Extra_TilesE978A1)  # ptrimm, trace.txt:810
+C6:D01E .loword(Extra_PaletteED68F1)  # ptrimm, trace.txt:811
+C6:D03B .loword(Extra_ScreenED0000)  # ptrimm, trace.txt:812
+C6:D06B .loword(Extra_TilesEC7D85)  # ptrimm, trace.txt:813
+C6:D09B .loword(Extra_ScreenED5C55)  # ptrimm, trace.txt:814
+C6:D0CB .loword(Extra_TilesED322C)  # ptrimm, trace.txt:815
+C6:D0FB .loword(Extra_ScreenED5A26)  # ptrimm, trace.txt:816
+C6:D12B .loword(Extra_TilesEC0D02)  # ptrimm, trace.txt:817
+C6:D15B .loword(Extra_PaletteED6911)  # ptrimm, trace.txt:818
+C6:D178 .loword(Extra_ScreenED2B11)  # ptrimm, trace.txt:819
+C6:D190 .loword(Extra_ScreenED298B)  # ptrimm, trace.txt:820
+C6:D30F .loword(Extra_Mode7TilesE155D7)  # ptrimm, trace.txt:821
+C6:D33F .loword(Extra_PaletteED3A92)  # ptrimm, trace.txt:822
+C6:D35C .loword(Extra_Mode7MapEB1BEE)  # ptrimm, trace.txt:823
+C6:D393 .loword(Extra_TilesE762DC)  # ptrimm, trace.txt:824
+C6:D3C3 .loword(Extra_PaletteED6931)  # ptrimm, trace.txt:825
+C6:D3E0 .loword(Extra_ScreenED3385)  # ptrimm, trace.txt:826
+C6:D410 .loword(Extra_PaletteED6911)  # ptrimm, trace.txt:827
+C6:D83A .loword(Extra_PaletteAnimsE08000)  # ptrimm, trace.txt:830
+C6:D853 .loword(Extra_PaletteAnimsE08000)  # ptrimm, trace.txt:831
+C6:D8B1 .loword(Extra_Tiles8bppDE0000)  # ptrimm, trace.txt:832
+C6:D8C8 .loword(Extra_PaletteED5FB0)  # ptrimm, trace.txt:833
+C6:D8E5 .loword(Extra_ScreenEB166A)  # ptrimm, trace.txt:834
+C6:DA84 .loword(Extra_TilesEB6FED)  # ptrimm, trace.txt:835
+C6:DAB4 .loword(Extra_PaletteED6707)  # ptrimm, trace.txt:836
+C6:DADB .loword(Extra_Mode7TilesE73CFC)  # ptrimm, trace.txt:837
+C6:DB0B .loword(Extra_PaletteED1ACE)  # ptrimm, trace.txt:838
+C6:DBCF .loword(Extra_TilesE3236C)  # ptrimm, trace.txt:839
+C6:DBFF .loword(Extra_PaletteED3B92)  # ptrimm, trace.txt:840
+C6:DC1C .loword(Extra_ScreenED2F6D)  # ptrimm, trace.txt:841
+C6:DDCF .loword(Extra_Mode7TilesE10000)  # ptrimm, trace.txt:844
+C6:DDFF .loword(Extra_PaletteED1C8E)  # ptrimm, trace.txt:845
+C6:DE1C .loword(Extra_Mode7MapED0C09)  # ptrimm, trace.txt:846
+C6:DF06 .loword(Extra_Tiles8bppDF0000)  # ptrimm, trace.txt:847
+C6:DF1D .loword(Extra_Tiles8bppE2531E)  # ptrimm, trace.txt:848
+C6:DF4D .loword(Extra_PaletteED139E)  # ptrimm, trace.txt:849
+C6:DF6A .loword(Extra_ScreenE971D6)  # ptrimm, trace.txt:850
+C6:DF9A .loword(Extra_TilesED30CD)  # ptrimm, trace.txt:851
+C6:DFCA .loword(Extra_PaletteED6951)  # ptrimm, trace.txt:852
+C6:E9E7 .loword(Extra_Tiles8bppEF0000)  # ptrimm, trace.txt:855
+C6:E9FE .loword(Extra_ScreenF77B4A)  # ptrimm, trace.txt:856
+C6:EA2E .loword(Extra_PaletteFC3957)  # ptrimm, trace.txt:857
+C6:EA4B .loword(Extra_TilesF91212)  # ptrimm, trace.txt:858
+C6:EA62 .loword(Extra_ScreenFC1541)  # ptrimm, trace.txt:859
+C6:EB35 .loword(Extra_Tiles8bppF00000)  # ptrimm, trace.txt:860
+C6:EB4C .loword(Extra_ScreenFA6E3C)  # ptrimm, trace.txt:861
+C6:EB7C .loword(Extra_PaletteFC4125)  # ptrimm, trace.txt:862
+C6:EB99 .loword(Map16F_Tiles0)  # ptrimm, seeds.txt:445
+C6:EBB0 .loword(Extra_ScreenFC0000)  # ptrimm, trace.txt:863
+C6:EC46 .loword(Extra_Tiles8bppF10000)  # ptrimm, trace.txt:864
+C6:EC5D .loword(Extra_ScreenFA72CF)  # ptrimm, trace.txt:865
+C6:EC8D .loword(Extra_PaletteFC4305)  # ptrimm, trace.txt:866
+C6:ECAA .loword(Extra_TilesF86063)  # ptrimm, trace.txt:867
+C6:ECC1 .loword(Extra_PaletteFD42D8)  # ptrimm, trace.txt:868
+C6:ED33 .loword(Extra_Tiles8bppF20000)  # ptrimm, trace.txt:869
+C6:ED4A .loword(Extra_ScreenFA6513)  # ptrimm, trace.txt:870
+C6:ED7A .loword(Extra_PaletteFC44E5)  # ptrimm, trace.txt:871
+C6:EDD6 .loword(Extra_Tiles8bppF30000)  # ptrimm, trace.txt:872
+C6:EDED .loword(Extra_ScreenFA69A8)  # ptrimm, trace.txt:873
+C6:EE1D .loword(Extra_PaletteFC46C5)  # ptrimm, trace.txt:874
+C6:EE7B .loword(Extra_PaletteFD42D8)  # ptrimm, trace.txt:875
+C6:EEBC .loword(Extra_Tiles8bppF40000)  # ptrimm, trace.txt:876
+C6:EED3 .loword(Extra_ScreenFA7762)  # ptrimm, trace.txt:877
+C6:EF03 .loword(Extra_PaletteFC48A5)  # ptrimm, trace.txt:878
+C6:EF20 .loword(Extra_TilesFD3B78)  # ptrimm, trace.txt:879
+C6:EF37 .loword(Extra_ScreenFD411F)  # ptrimm, trace.txt:880
+C6:EFF1 .loword(Extra_PaletteFD42D8)  # ptrimm, trace.txt:881
+C6:F00E .loword(Extra_PaletteFD42D8)  # ptrimm, trace.txt:882
+C6:F09C .loword(Extra_Mode7TilesE00000)  # ptrimm, trace.txt:883
+C6:F178 .loword(Extra_Tiles8bppF50000)  # ptrimm, trace.txt:886
+C6:F190 .loword(Extra_Tiles8bppF44BD6)  # ptrimm, trace.txt:887
+C6:F1A7 .loword(Extra_ScreenFA1E9C)  # ptrimm, trace.txt:888
+C6:F1D7 .loword(Extra_TilesF80000)  # ptrimm, trace.txt:889
+C6:F1EE .loword(Extra_PaletteFD0E85)  # ptrimm, trace.txt:890
+C6:F22B .loword(Extra_PaletteFC4A85)  # ptrimm, trace.txt:891
+C6:F2E4 .loword(Extra_Mode7TilesEE6557)  # ptrimm, trace.txt:892
+C6:F353 .loword(Extra_PaletteFD3F7F)  # ptrimm, trace.txt:893
+C6:F370 .loword(Extra_TilesEBF02F)  # ptrimm, trace.txt:894
+C6:F69F .loword(Extra_PaletteAnimsE08000)  # ptrimm, trace.txt:897
+C6:F6B5 .loword(Extra_PaletteAnimsE08000)  # ptrimm, trace.txt:898
+C6:F891 .loword(Extra_PaletteF4909B)  # ptrimm, trace.txt:903
+C6:FC43 .loword(Extra_PaletteAnimsDC8000)  # ptrimm, trace.txt:905
+C7:8037 .loword(Extra_TilesED9543)  # ptrimm, trace.txt:906
+C7:8067 .loword(Font)  # ptrimm, seeds.txt:386
+C7:80AB .loword(SaveMenuTexts)  # ptrimm, seeds.txt:387
+C7:8108 .loword(Extra_ScreenE06DBF)  # ptrimm, trace.txt:907
+C7:8239 .loword(SaveMenuTexts+131)  # ptrimm, seeds.txt:388
+C7:8666 .loword(Extra_TilesED9543)  # ptrimm, trace.txt:908
+C7:8696 .loword(Extra_ScreenE9198F)  # ptrimm, trace.txt:909
+C7:86AE .loword(Extra_PaletteCE7096)  # ptrimm, trace.txt:910
+C7:86CB .loword(Map004_Tiles0)  # ptrimm, seeds.txt:446
+C7:86FB .loword(Extra_PaletteCF0953)  # ptrimm, trace.txt:911
+C7:8DA1 .loword(Font)  # ptrimm, seeds.txt:418
+C7:8FB5 .loword(data_C78FD0)  # ptrimm, seeds.txt:389
+C7:8FC6 .loword(data_C78FD7)  # ptrimm, seeds.txt:390
 C7:9520 .loword(sub_C4BFDF)  # ptrimm, trace.txt:1961
 C7:9646 .loword(sub_C4C2B8)  # ptrimm, trace.txt:1962
-C7:96CD .loword(data_F287D9)  # xptr adc base, then the index of C7:96D1
-C7:96D5 .loword(data_F287D9)  # xptr adc base, then the index of C7:96D9
-C7:97A4 .loword(data_F3EAE6)  # ptrimm, seeds.txt:399
-C7:9826 .loword(data_DC8000)  # ptrimm, seeds.txt:400
-C7:9849 .loword(data_DC8000)  # ptrimm, seeds.txt:401
+C7:96CD .loword(Extra_FramesF287D9)  # ptrimm, trace.txt:912
+C7:96D5 .loword(Extra_FramesF287D9)  # ptrimm, trace.txt:913
+C7:96DD .loword(Extra_FramesF287D9)  # ptrimm, trace.txt:914
+C7:970A .loword(Extra_TilesE6C278)  # ptrimm, trace.txt:915
+C7:97A4 .loword(Extra_PaletteF3EAE6)  # ptrimm, trace.txt:916
+C7:9826 .loword(Extra_PaletteAnimsDC8000)  # ptrimm, trace.txt:917
+C7:9849 .loword(Extra_PaletteAnimsDC8000)  # ptrimm, trace.txt:918
+C7:987F .loword(Extra_PaletteAnimsDC8000)  # ptrimm, trace.txt:919
+C7:AC16 .loword(data_C1F422)  # ptrimm, seeds.txt:472
+C7:AD22 .loword(data_C1F422)  # ptrimm, seeds.txt:473
 C7:B79A .loword(sub_C7B7A1)  # ptrimm, trace.txt:1963
 C7:C272 .loword(sub_C7C0FF)  # ptrimm, seeds.txt:312
 C7:C28F .loword(sub_C7C296)  # ptrimm, seeds.txt:313
+C7:C6CC .loword(data_C1F663)  # ptrimm, seeds.txt:456
+C7:C6FA .loword(data_C1F563)  # ptrimm, seeds.txt:457
+C7:C863 .loword(data_D9D859)  # ptrimm, trace.txt:920
 C7:C915 .loword(sub_C4B66C)  # ptrimm, trace.txt:1964
-C7:CB5E .loword(data_D2E268)  # ptrimm, seeds.txt:402
+C7:CB5A .loword(SaveMenuTexts+134)  # ptrimm, seeds.txt:404
+C7:CB5E .loword(SaveMenuTexts+170)  # ptrimm, seeds.txt:391
+C7:CDFE .loword(data_C1F462)  # ptrimm, seeds.txt:458
+C7:CF2E .loword(Extra_Mode7TilesE155D7)  # ptrimm, trace.txt:921
+C7:CF5E .loword(Extra_Mode7MapEB1BEE)  # ptrimm, trace.txt:922
+C7:CF95 .loword(Extra_ScreenFC671C)  # ptrimm, trace.txt:923
+C7:CFC5 .loword(Extra_TilesF96E10)  # ptrimm, trace.txt:924
+C7:CFF5 .loword(Actor_Tiles021)  # ptrimm, seeds.txt:447
+C7:D025 .loword(Extra_TilesF84249)  # ptrimm, trace.txt:925
+C7:D055 .loword(Extra_Mode7TilesF60000)  # ptrimm, trace.txt:926
+C7:D06D .loword(Extra_Mode7MapFA4C0B)  # ptrimm, trace.txt:927
+C7:D144 .loword(Extra_PaletteFD06E2)  # ptrimm, trace.txt:930
+C7:D161 .loword(Extra_PaletteEE7F75)  # ptrimm, trace.txt:931
+C7:D3A9 .loword(Extra_Mode7TilesF4711B)  # ptrimm, trace.txt:962
+C7:D3DF .loword(Extra_Mode7MapFB3CD3)  # ptrimm, trace.txt:963
+C7:D41C .loword(Extra_TilesF837F4)  # ptrimm, trace.txt:964
+C7:D54B .loword(Extra_Mode7TilesF663F1)  # ptrimm, trace.txt:973
+C7:D57B .loword(Extra_Mode7MapF82D90)  # ptrimm, trace.txt:974
+C7:D5AB .loword(Extra_PaletteFD0F85)  # ptrimm, trace.txt:975
+C7:D5CF .loword(Extra_TilesFB7ABD)  # ptrimm, trace.txt:976
+C7:D5FF .loword(Extra_ScreenFD36D4)  # ptrimm, trace.txt:977
+C7:D62F .loword(Extra_PaletteFD4358)  # ptrimm, trace.txt:978
+C7:D64C .loword(Extra_Mode7TilesEF46C0)  # ptrimm, trace.txt:979
+C7:D79D .loword(Extra_PaletteFD1085)  # ptrimm, trace.txt:980
+C7:D8C9 .loword(Extra_Mode7TilesE155D7)  # ptrimm, trace.txt:981
+C7:D8F9 .loword(Extra_Mode7MapEB1BEE)  # ptrimm, trace.txt:982
+C7:D929 .loword(Extra_PaletteFD04A2)  # ptrimm, trace.txt:983
+C7:D94D .loword(Extra_Tiles2bppEBD625)  # ptrimm, trace.txt:984
+C7:D97D .loword(Extra_ScreenFC671C)  # ptrimm, trace.txt:985
 C7:DFC9 .loword(sub_C7DFD0)  # ptrimm, trace.txt:1965
+C7:F35F .loword(Extra_InputCE057D)  # ptrimm, trace.txt:1007
+C7:F665 .loword(Extra_PaletteCE2A0C+96)  # ptrimm, trace.txt:1008
+C7:F682 .loword(Extra_PaletteCE2A0C+96)  # ptrimm, trace.txt:1009
+C7:F69F .loword(Extra_PaletteCE2A0C+96)  # ptrimm, trace.txt:1010
 C8:86FC .loword(sub_C886EB)  # ptrimm, trace.txt:1966
 C8:B55B .loword(sub_C8B5C4)  # ptrimm, trace.txt:1967
+C8:D5D5 .loword(Extra_PaletteAnimsDC8000)  # ptrimm, trace.txt:1011
 C9:B835 .loword(sub_C9B821)  # ptrimm, trace.txt:1968
-CD:87B2 .loword(data_C18000)  # ptrimm, seeds.txt:403
+C9:CB44 .loword(Extra_TilesE35DD5)  # ptrimm, trace.txt:1012
+CC:84C7 .loword(Extra_PaletteAnimsDC8000)  # ptrimm, trace.txt:1016
+CC:84E9 .loword(Extra_PaletteAnimsDC8000)  # ptrimm, trace.txt:1017
+CC:850F .loword(Extra_PaletteAnimsDC8000)  # ptrimm, trace.txt:1018
+CC:97A2 .loword(Extra_PaletteAnimsDC8000)  # ptrimm, trace.txt:1019
+CD:875F .loword(data_C18000)  # ptrimm, seeds.txt:459
+CD:87B2 .loword(data_C18000)  # ptrimm, seeds.txt:392
 CD:88C4 .loword(sub_C4C5CB)  # ptrimm, trace.txt:1969
-CD:8B50 .loword(Main_FrameNormal)  # ptrimm, seeds.txt:404
-CD:8FF4 .loword(data_D9D4EB)  # mvn source of CD:8FFE
+CD:8B50 .loword(Main_FrameNormal)  # ptrimm, seeds.txt:393
+CD:8FF4 .loword(data_D9D4EB)  # ptrimm, trace.txt:1020
 CD:8FFE data_D9D4EB,$810000  # mvn bank of CD:8FFE
+CD:9136 .loword(data_D9D859)  # ptrimm, trace.txt:1021
+CD:A0DA .loword(data_D9F046)  # ptrimm, trace.txt:1037
+CD:A8AC ^data_C1F422  # ptr24 bank byte of the pointer at CD:A8B1
 CD:A8B1 .loword(data_C1F422)  # ptr24 low word to CD:A8B1, used by [$4302]
+CD:B8C0 .loword(data_D9E507)  # ptrimm, trace.txt:1038
 CD:D827 .loword(sub_C49195)  # ptrimm, trace.txt:1970
 CD:D97F .loword(sub_C4C38F)  # ptrimm, trace.txt:1971
 CD:DA1E .loword(sub_C4BFDF)  # ptrimm, trace.txt:1972
 CD:DA80 .loword(sub_C4BFDF)  # ptrimm, trace.txt:1973
+CD:EB99 .loword(Overlay_Screen000)  # ptrimm, seeds.txt:413
+CD:EBD0 .loword(Overlay_Screen000+1024)  # ptrimm, seeds.txt:414
+CD:EBF1 .loword(Extra_PaletteAnimsDC8000)  # ptrimm, trace.txt:1043
+CD:F3A3 .loword(Extra_PaletteAnimsDC8000)  # ptrimm, trace.txt:1047
 CE:8019 .loword(sub_CE8272)  # ptrimm, trace.txt:1974
 CE:8020 .loword(sub_CE8272)  # ptrimm, trace.txt:1975
 CE:8324 .loword(sub_CE8272)  # ptrimm, trace.txt:1976
@@ -330,14 +536,16 @@ CE:F975 .loword(sub_CEF97F)  # ptrimm, trace.txt:2120
 CE:F9C5 .loword(sub_CEFA11)  # ptrimm, trace.txt:2121
 CE:FBAA .loword(sub_CEFBF2)  # ptrimm, trace.txt:2122
 CE:FBB1 .loword(sub_CEFBF2)  # ptrimm, trace.txt:2123
+CE:FE42 .loword(sub_C4B7E3)  # ptrimm, seeds.txt:405
+CF:816D .loword(Extra_PaletteAnimsDC8000)  # ptrimm, trace.txt:1054
 CF:82B5 .loword(data_CF8DD5)  # mvn source of CF:82BE
 CF:82BE data_CF8DD5,$7F0000  # mvn bank of CF:82BE
 CF:83DF .loword(sub_CF84A7)  # ptrimm, trace.txt:2124
 CF:83E6 .loword(sub_CF84A7)  # ptrimm, trace.txt:2125
 CF:8618 .loword(sub_CF8B21)  # ptrimm, trace.txt:2126
 CF:8779 .loword(sub_CF8822)  # ptrimm, trace.txt:2127
-CF:8D63 .loword(data_CE4E0C)  # mvn source of CF:8D6C
-CF:8D6C data_CE4E0C,$7E0000  # mvn bank of CF:8D6C
+CF:8D63 .loword(Extra_PaletteCE4E0C)  # mvn source of CF:8D6C
+CF:8D6C Extra_PaletteCE4E0C,$7E0000  # mvn bank of CF:8D6C
 CF:8EC6 .loword(sub_CF9257)  # ptrimm, trace.txt:2128
 CF:8EE8 .loword(sub_CF9132)  # ptrimm, trace.txt:2129
 CF:9204 .loword(sub_CF9250)  # ptrimm, trace.txt:2130
@@ -367,11 +575,17 @@ CF:B495 .loword(sub_CFB6CE)  # ptrimm, trace.txt:2153
 CF:B4C3 .loword(sub_CFB590)  # ptrimm, trace.txt:2154
 CF:B5CA .loword(sub_CFB590)  # ptrimm, trace.txt:2155
 CF:B815 .loword(sub_CFC60D)  # ptrimm, trace.txt:2156
+CF:DA41 .loword(data_C1F462)  # ptrimm, seeds.txt:460
+CF:DA6F .loword(data_C1F422)  # ptrimm, seeds.txt:461
 CF:DB85 .loword(sub_CFE9BD)  # ptrimm, trace.txt:2157
 CF:E08B .loword(sub_CFE31C)  # ptrimm, trace.txt:2158
 CF:E411 .loword(sub_CFE04E)  # ptrimm, trace.txt:2159
 CF:E53A .loword(sub_CFE5C0)  # ptrimm, trace.txt:2160
 CF:E541 .loword(sub_CFE5C0)  # ptrimm, trace.txt:2161
+CF:EA25 .loword(data_C1F462)  # ptrimm, seeds.txt:462
+CF:EA59 .loword(data_C1F422)  # ptrimm, seeds.txt:463
+D0:8586 .loword(Extra_Mode7TilesEE6557)  # ptrimm, trace.txt:1059
+D0:85F5 .loword(Extra_PaletteFD3F7F)  # ptrimm, trace.txt:1060
 D0:A529 .loword(sub_D0A5D5)  # ptrimm, trace.txt:2162
 D0:BD80 .loword(sub_D0BF3E)  # ptrimm, trace.txt:2163
 D0:C1A3 .loword(sub_D0C279)  # ptrimm, trace.txt:2164
@@ -389,9 +603,11 @@ D0:FBAA .loword(sub_C48D00)  # ptrimm, trace.txt:2175
 D1:875E .loword(sub_D18773)  # ptrimm, trace.txt:2176
 D1:8798 .loword(sub_D187AD)  # ptrimm, trace.txt:2177
 D1:87D2 .loword(sub_D187E7)  # ptrimm, trace.txt:2178
+D2:E352 .loword(data_D9CE26)  # ptrimm, seeds.txt:402
 D2:E40D .loword(sub_C4C3B7)  # ptrimm, trace.txt:2179
 D2:E53F .loword(sub_D2E874)  # ptrimm, trace.txt:2180
 D2:E54B .loword(sub_C4BFDF)  # ptrimm, trace.txt:2181
+D2:E84A .loword(ItemNamesCentered)  # ptrimm, seeds.txt:403
 D2:E878 .loword(sub_D2EA57)  # ptrimm, trace.txt:2182
 D3:804F .loword(sub_D380BD)  # ptrimm, trace.txt:2183
 D3:809E .loword(sub_D380BD)  # ptrimm, trace.txt:2184
@@ -401,6 +617,8 @@ D5:818D .loword(sub_D58213)  # ptrimm, trace.txt:2187
 D5:81C3 .loword(sub_D58206)  # ptrimm, trace.txt:2188
 D5:81EF .loword(sub_D58206)  # ptrimm, trace.txt:2189
 D7:9799 .loword(sub_D797B5)  # ptrimm, trace.txt:2190
+D7:BDE8 .loword(Extra_TilesE6413F)  # ptrimm, trace.txt:1064
+D7:BE18 .loword(Extra_PaletteED3C92)  # ptrimm, trace.txt:1065
 D8:B610 .loword(sub_D8B601)  # ptrimm, trace.txt:2191
 D8:B617 .loword(sub_D8B601)  # ptrimm, trace.txt:2192
 D8:B61E .loword(sub_D8B601)  # ptrimm, trace.txt:2193
@@ -479,6 +697,8 @@ D8:D5F5 .loword(sub_D8D5F1)  # ptrimm, trace.txt:2265
 D8:D5FC .loword(sub_D8D5F1)  # ptrimm, trace.txt:2266
 D8:D603 .loword(sub_D8D5F1)  # ptrimm, trace.txt:2267
 D8:D621 .loword(sub_D8D772)  # ptrimm, trace.txt:2268
+D8:D6E2 .loword(data_C1F663)  # ptrimm, seeds.txt:464
+D8:D71E .loword(data_C1F563)  # ptrimm, seeds.txt:465
 D8:DD7F .loword(sub_D8DDC0)  # ptrimm, trace.txt:2269
 D8:DE5C .loword(sub_D8DE91)  # ptrimm, trace.txt:2270
 D8:DE9E .loword(sub_D8DE91)  # ptrimm, trace.txt:2271
@@ -546,6 +766,12 @@ D9:A401 .loword(sub_D9A5C2)  # ptrimm, trace.txt:2332
 D9:A41A .loword(sub_D9A5C2)  # ptrimm, trace.txt:2333
 D9:A52D .loword(sub_D9A460)  # ptrimm, trace.txt:2334
 D9:A560 .loword(sub_D9A47B)  # ptrimm, trace.txt:2335
+D9:AA62 .loword(data_C1F422)  # ptrimm, seeds.txt:466
+D9:AA96 .loword(data_C1F462)  # ptrimm, seeds.txt:467
+D9:AAD4 .loword(data_C1F422)  # ptrimm, seeds.txt:468
+D9:AB08 .loword(data_C1F462)  # ptrimm, seeds.txt:469
+D9:AB4A .loword(data_C1F462)  # ptrimm, seeds.txt:470
+D9:AB7B .loword(data_C1F422)  # ptrimm, seeds.txt:471
 D9:AC8F .loword(sub_D9B402)  # ptrimm, trace.txt:2336
 D9:AC98 .loword(sub_D9B287)  # ptrimm, trace.txt:2337
 D9:AD26 .loword(sub_D9B3C8)  # ptrimm, trace.txt:2338

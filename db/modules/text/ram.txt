@@ -1,0 +1,83 @@
+# RAM of the text engine. textPtr, textBank, text2Ptr, text2Bank: db/global/ram.txt. Format: docs/database.md of the toolkit.
+# --- stream 1: text in a window of BG3
+7E:0100 $2A textReturns       of=TextReturn note=return addresses of the called texts, textDepth in use; the bottom of the stack page
+7E:06A4 2 textSpeedSetting    note=frames a character, chosen by the player; copied to textSpeed when a window opens
+7E:06B6 2 windowColorSetting  note=0, 1, 2: colour run of the window background, chosen by the player
+7E:0DA4 2 textFlags           note=TEXT_*
+7E:0DA6 2 textScratch         note=bytes of parameters for the return address; row counter; left pixels of a glyph row
+7E:0DA8 2 textScratch2        note=map offset of a row; two planes of a glyph row
+7E:0DAA 2 textTile            note=number of the next free BG tile, $60-$1C7, goes round
+7E:0DAC 2 textColumn          note=cursor in bytes of the map row (one tile = 2)
+7E:0DAE 2 windowWidth         note=in tiles, without the frame
+7E:0DB0 2 textLine            note=line of the cursor; a line is two tile rows
+7E:0DB2 2 windowLines
+7E:0DB4 2 windowVramMap       note=VRAM word address of the first map row of the window
+7E:0DB6 2 windowMapOffset     note=offset of the top left corner in the map copy at 7F:D000
+7E:0DB8 2 textTileOffset      note=offset of the glyph being built, from 7E:4100
+7E:0DBA 2 textAttr            note=attribute bits of the map word: priority, palette
+7E:0DBE 2 textSpeed           note=frames a character
+7E:0DC4 2 textDepth           note=used entries of textReturns
+7E:0DC6 2 textSound           note=sound of a character, sent as soundPort3
+7E:0DC8 3 textNumber          note=number being printed; also the blink timer of the page mark and of the choice cursor
+7E:0DCC 2 textDigit           note=digit of textNumber that comes next; also the picture of the page mark, the timer of the choice cursor
+7E:0DCE 2 choiceIndex         note=chosen entry of the menu, from 0
+7E:0DD4 2 textTileSource      note=DMA of finished glyphs: source, bank, VRAM word address, bytes (0 = nothing to copy)
+7E:0DD6 2 textTileBank
+7E:0DD8 2 textTileVram
+7E:0DDA 2 textTileBytes
+7E:0DDC 2 textMapSource       note=DMA of map rows: source, bank, VRAM word address, bytes (0 = nothing to copy)
+7E:0DDE 2 textMapBank
+7E:0DE0 2 textMapVram
+7E:0DE2 2 textMapBytes
+7E:0DE4 2 choiceResult        note=chosen entry + 1, 0 = cancelled with B
+7F:D000 $800 windowMap        note=copy of the BG3 map
+7F:D640 $80 statusMap           note=rows 25 and 26 of windowMap: the status display, which a window at the bottom covers
+7F:D780 $80 savedStatusMap      note=their copy while a window is open
+7E:4100 $1000 textTiles       note=tiles of the glyphs until the next copy to VRAM
+7E:00D3 3 glyphPtr            in=C5:86BB-C5:A12C note=picture of the glyph; in the effects of stream 2 the sprite list
+7E:0634 2 buttonActionA       note=pad bits that button A stands for, changed in the menu
+7E:0636 2 buttonActionB
+7E:0638 2 buttonActionX
+7E:063A 2 buttonActionY
+7E:063C 2 buttonActionL
+7E:063E 2 buttonActionR
+# --- stream 2: text of sprites
+7E:09A1 2 text2Vram           note=VRAM word address of the first glyph slot
+7E:09A3 2 text2Slots          note=glyph slots; when all are used the first is written again
+7E:09A5 2 text2Slot
+7E:09A7 2 text2Left           note=start of the lines, pixels on the screen
+7E:09A9 2 text2Top
+7E:09AB 2 text2X              note=place of the next glyph
+7E:09AD 2 text2Y
+7E:09AF 2 text2Flags          note=TEXT2_*
+7E:09B1 2 text2Attr           note=attribute bits of the sprites: priority, palette, tile bit 8
+7E:09B3 2 text2Sound          note=sound of a character, sent as soundPort3
+7E:09B5 2 text2Speed          note=frames a character
+7E:09B7 2 text2EffectStart    note=offset in overlaySprites of the first sprite of the effect
+7E:09B9 2 text2LineBytes      note=bytes in overlaySprites of the first line
+7E:09BB 2 text2EffectParams   note=low byte number of the effect, high byte frames between two glyphs
+7E:09BD 3 text2Number         note=number being printed; also the picture of the page mark
+7E:09C1 2 text2Digit          note=digit that comes next; also the timer of the page mark and of the scrolling
+7E:09C3 2 text2Repeats        note=rounds of the effect left
+7E:09C5 2 text2Advance        note=pixels from glyph to glyph
+7F:0B12 $180 textMotions      of=TextMotion
+7F:0C92 2 text2ReturnBytes    note=used bytes of text2Returns
+7F:0C94 $2A text2Returns      of=TextReturn
+7F:D800 $80 text2Tiles        note=glyph as sprite tiles: upper pair at +0, lower pair at +$40
+# --- names of places
+7F:0806 2 placeText           note=name of the place the player is in: sprite text, 0:0 = none
+7F:0808 2 placeTextBank
+7F:080A 2 placeRecord         note=first record that matched
+7F:080C 2 placeDepth          note=number of records that matched
+7E:0066 3 countPtr            in=C5:85A6-C5:869B note=text whose characters are counted
+7E:006A 3 countLengths        in=C5:85A6-C5:8631 note=TextCodeLengths
+# --- staff roll
+7E:04C4 2 staffPtr            note=next page of StaffRoll, bank $87
+7E:04C6 2 staffShiftX         note=distance of the page from its place, both directions
+7E:04C8 2 staffShiftY
+7E:000E 2 staffLineLength     in=C7:EBFD-C7:ECE7
+7E:0000 2 staffAttr           in=C7:EBFD-C7:ECE7 note=attribute of the letters
+7E:0002 2 staffLine           in=C7:EBFD-C7:ECE7 note=address of the line being drawn
+7E:001C 2 staffX              in=C7:EBFD-C7:ECE7
+7E:001E 2 staffMiddle         in=C7:EBFD-C7:ECE7
+7E:0022 2 staffY              in=C7:EBFD-C7:ECE7

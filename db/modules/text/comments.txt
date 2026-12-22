@@ -1,0 +1,198 @@
+# Header and line comments of the text module. Format: docs/database.md of the toolkit.
+C5:8008 head Script of a helper actor that Map_AddStartActor (C0:F4AC) puts on every map: waits two frames, then becomes the
+C5:8008 head script for the map's place name; first starts a second helper with TextBackground_Script. In: X = actor.
+C5:800C head Second step of MapHelper_Script.
+C5:8019 head With the flag of COP_IF_FLAG here no name is shown.
+C5:801F head Shows the name of the map as sprite text once (Text2_StartPlaceName with placeText), then runs the closing text
+C5:801F head of BannerTexts and ends. A map without a name (first code TEXT_END) or of the world goes to PlaceBanner_End.
+C5:803D head Behind the closing text: takes the sprites of the name off the screen.
+C5:8046 head Ends stream 2 and deletes the helper.
+C5:804F head Maps with scrollMode bit 7: on maps 2, 3 and 5 the helper splits: this one looks up the place of the player
+C5:804F head every frame (PlaceBanner_FollowPlayer), the new one shows it (PlaceBanner_ShowPlaces). Other maps:
+C5:804F head PlaceBanner_End.
+C5:8068 head Waits one frame and for the flag of COP_WAIT_FLAG, then goes on with PlaceBanner_FollowPlayer.
+C5:806E head One frame of the first world map helper: Place_FindAtPlayer writes placeText.
+C5:8075 head The second world map helper: sets two colours, then shows placeText whenever it changes, at y = $50, one step of
+C5:8075 head stream 2 a frame, and the second text of BannerTexts when the name has been shown. In: X = actor, whose fields
+C5:8075 head $24 and $26 keep the name on the screen.
+C5:80D3 head Script of the second helper of every map: while a framed window of stream 1 is open, or mapFlags & $0500, adds
+C5:80D3 head two HDMA lists for this frame (8D:B7C2) that write colours 3 and 7, the background of the window, line by line.
+C5:80D3 head windowColorSetting chooses one of three colour runs. In: X = actor. The frame script runs in menus too.
+C5:84E4 head Out: carry clear when fields $24 and $26 of the actor equal placeText. In: X = actor. Clobbers A.
+C5:84FA head Finds the name of the place at 7E:095E/0960 (place of the player on the world map) in PlaceRecords, on map 3 in
+C5:84FA head PlaceRecordsMap3 (an empty list). Goes from a matching record to the smaller areas inside it and keeps the last
+C5:84FA head name. Out: carry set when placeText is new, clear when nothing changed. Clobbers A, Y, $00-$05; keeps X, DB.
+C5:85A6 head Length of a text in characters: skips control codes with TextCodeLengths, counts the characters of dictionary
+C5:85A6 head words of code $E4 (the words of $E5 and $E6 would be skipped). In: countPtr. Out: A = number. Keeps X. Clobbers
+C5:85A6 head Y, $00-$05, countPtr, countLengths.
+C5:8656 head Starts placeText in stream 2, centred on the screen at y = $30 (Text2_InitDefault). Out: carry set when the name
+C5:8656 head is empty. text2Advance = 12. Clobbers A, X, Y, countPtr.
+C5:869B head One step of stream 2 (sprite text): draws up to one character or runs one control code that takes time. In: DB =
+C5:869B head bank of the caller, 16-bit A and index; text2Ptr, text2Bank. Out: carry set = the text goes on, A = frames to
+C5:869B head wait; carry clear = it is over (or nothing runs). Keeps X, P apart from carry. JSL.
+C5:86AF head End of a step without waiting: A = 0. In: Y = next byte. Pulls X and P of Text2_Step.
+C5:86B4 head End of a step. In: A = frames, Y = next byte.
+C5:86BB head Reads the next code of stream 2. In: Y = its address, DB = its bank, any A width. A character is drawn and ends
+C5:86BB head the step, a control code goes through Text2_Codes. $80-$BF: glyph number of 14 bits, high byte first.
+C5:8704 head Draws character A and ends the step. In: 8-bit A, Y = address of the code. A space only moves the cursor.
+C5:8759 head In: A = code * 2, Y = address of the code. Jumps to the handler with Y behind the code and 16-bit A.
+C5:87B1 head $C0, $D7 (no parameters): takes all sprites of the text off the screen, cursor to the start; ends the step.
+C5:87CA head $C1: Text2_InitDefault, at the place that text2Left and text2Top have.
+C5:87D0 head $C2 b x, b y, w VRAM, b slots: start of a text at a place of the screen. VRAM = word address of the glyph slots.
+C5:87D6 head Common end: VRAM address and number of slots at Y+2; takes five bytes.
+C5:87F8 head $E0 w x, w y, w VRAM, b slots: as $C2 with a place relative to the player on the screen.
+C5:882B head $C3 b x, b y: moves the cursor and the start of the lines.
+C5:8833 head text2Left, text2X = byte at Y; text2Top, text2Y = byte at Y+1. Clobbers A.
+C5:884C head $C5 b: waits b frames.
+C5:8856 head $C6 b: sprite palette b / 2 (palette bits b << 7 of the attribute).
+C5:886B head $C7 b: sound of the characters: 0 = on, $FF = off, else the sound number.
+C5:8891 head $C8 b: b frames a character.
+C5:889E head $C9 b: cursor b pixels to the right.
+C5:88AF head $CA b, w: colour w to entry b of paletteBuffer.
+C5:88C4 head $CB w: goes on at w in the same bank.
+C5:88CE head $CC w, b bank: calls a text, which returns with $D4.
+C5:88EA head $CD w: prints the binary word at RAM address w, one digit a step, without leading zeros.
+C5:8960 head $CE w RAM, w table: calls entry (byte at RAM) of a table of text addresses in the same bank.
+C5:8980 head $CF: cursor to the start of the line 16 pixels lower.
+C5:8993 head $D0: second font.
+C5:899C head $D1: normal font.
+C5:89A5 head $D2 b: calls name b of SpeakerNames.
+C5:89C9 head $D3: waits for a button, takes the text off the screen and ends it.
+C5:89DF head $D4: back to the calling text; in the outermost text the end, the sprites stay.
+C5:8A01 head Leaves Text2_Step with carry clear.
+C5:8A05 head $D5: blinking page mark until A or B is pressed, then as $C0. The mark has a slot and a sprite of its own.
+C5:8A72 head $D6: waits for any button.
+C5:8A82 head $D8 w: prints the BCD number of three bytes at RAM address w, lowest five digits, one digit a step.
+C5:8B09 head $D9 b: sound b on soundPort2; ends the step.
+C5:8B17 head $DD: the glyphs that follow start outside the screen; a later effect brings them in.
+C5:8B27 head $DE b effect, b delay: moves the glyphs since $DD, each starting `delay` frames after the one before. Waits for
+C5:8B27 head the end of the effect.
+C5:8B63 head $DF b effect, b delay: moves the first line, takes it out of the list and moves the others up by 16 pixels.
+C5:8C28 head $E1 b effect, b delay, b rounds: as $DE for the first line, with repeats ($80 and more: until the text ends).
+C5:8C9D head $E2 b: b pixels from glyph to glyph; bit 7 set = the normal 12.
+C5:8CB2 head $E3 w: name of the button that stands for pad bits w (buttonActionA ..). Original bug: when no button has them
+C5:8CB2 head it goes on in stream 1 (Text1_FetchCode).
+C5:8D01 head $E4 b: word b of TextWords1. No text uses it.
+C5:8D25 head $E5 b: calls word b of TextWords1.
+C5:8D49 head $E6 b: calls word b of TextWords2.
+C5:8D6D head State for place names: 8 slots at VRAM $4B00, palette 7, silent, glyphs start outside, no wait. Clobbers A.
+C5:8DA9 head Makes the textMotions of an effect. In: text2EffectParams, $04 = delay, $02 = bytes of records (12 a glyph).
+C5:8DA9 head Effects: offsets of an x list and a y list for each at B2:E26C. Clobbers A, X, $00, $1C, $22. Sets TEXT2_EFFECT.
+C5:8E0A head Moves the sprites of the effect by one frame. In: $02 = bytes of records, text2EffectStart. Out: carry set = the
+C5:8E0A head effect is over. Clobbers A, X, Y, $00, $1C, $22, $6A-$6C, glyphPtr.
+C5:8F04 head Appends a sprite at the cursor for the page mark, with the tiles of the current slot. Clobbers A, X, $00-$03.
+C5:8F6F head Turns the glyph at glyphPtr into four sprite tiles (text2Tiles) and queues two copies to the current slot. Out:
+C5:8F6F head $00 = VRAM address of the slot. Clobbers A, X, Y, $02, $0E.
+C5:901D head Converts two-plane rows so that colour 3 becomes transparent. In: Y = offset in the glyph, A = its end, X =
+C5:901D head offset in text2Tiles. Out: X, Y behind. Clobbers A, $00, $0E.
+C5:9046 head In: A = digit in the low four bits. Out: carry set = print it (not a leading zero). text2Digit + 1.
+C5:905D head Divides text2Number by A. Out: carry set = print digit A; carry clear = leading zero. text2Digit + 1. Clobbers
+C5:905D head X.
+C5:908A head Pushes the return address Y + textScratch and DB on text2Returns. Clobbers A, X.
+C5:90AF head Default state of stream 2: 12 pixels a glyph, sound $28, 1 frame a character, 16 slots, no sprites. Clobbers A.
+C5:90E1 head Draws the glyph at glyphPtr at the cursor and moves the cursor. Out: carry set = no room in the VRAM queue in
+C5:90E1 head this frame, nothing drawn. Clobbers A, X, Y, $00-$03, $0E, $1E.
+C5:9145 head Sends text2Sound unless TEXT2_SILENT or TEXT2_HIDDEN. Clobbers A.
+C5:915A head One step of stream 1 (window text): goes on until a character has to be waited for or a control code ends the
+C5:915A head step. In: Y = textPtr, DB = textBank, 16-bit A and index. Out: carry set = the text goes on, A = frames to wait;
+C5:915A head carry clear = it is over or nothing runs. While the NMI has not yet copied the last step it does nothing. Keeps
+C5:915A head X. JSL.
+C5:917F head With textSpeed 0 goes on in this step, else ends it.
+C5:918A head Reads the code at Y. $80-$BF: glyph number of 14 bits, high byte first.
+C5:91B7 head Draws character A at the cursor. In: 8-bit A, Y = address of the code. A space makes no sound.
+C5:91DA head In: A = code * 2, Y = address of the code. Jumps to the handler with Y behind the code and 16-bit A.
+C5:9232 head End of a step: makes the copy of the drawn tiles, wait = textSpeed - 1 (0 while waiting or scrolling). In: Y.
+C5:9266 head In: A = frames, Y = next byte. Pulls X and P of Text1_Step.
+C5:927F head Before a glyph is drawn: starts the tile copy of this step (once) and queues the map rows of the line. The tile
+C5:927F head number goes back to $60 behind $1C7. Clobbers A.
+C5:92DD head Writes the map words of the drawn glyph and moves the cursor by a tile and a half: 12 pixels. A glyph takes four
+C5:92DD head tiles, or six with TEXT_HALF_TILE. Clobbers A, X.
+C5:935D head Draws glyph A (14 bits) from bank $B6 + (A >> 9) and the banks behind it. In: X = address of the tiles. Clobbers
+C5:935D head A, Y.
+C5:93A8 head Draws character A of Font. In: X = address of the tiles in textTiles. Clobbers A, X, Y.
+C5:93F5 head Copies one half (16 rows of 8 pixels) of the glyph at glyphPtr; with TEXT_HALF_TILE shifted by 4 pixels into the
+C5:93F5 head tile on the left and a new one, whose free part gets colour 3. In/out: X. Clobbers A, Y. JSL.
+C5:94CF head As Text1_CopyHalf for TEXT_PLAIN: colour 3 becomes 0, transparent.
+C5:960D head $C0: empties the window, cursor to the start; ends the step.
+C5:965D head $C1: opens the normal window at the bottom: 28 tiles, 4 lines, text at column 2, row 19 of the screen.
+C5:969D head $DA: the normal window at the side of the screen where the player is not; on maps with mapFlags bit 15 at the
+C5:969D head bottom.
+C5:96AF head $DF: the normal window at the top.
+C5:96EF head $DC: colour 0.
+C5:96F9 head $DD w RAM, w: adds a number to a word in RAM.
+C5:970E head $E3 w: name of the button that stands for pad bits w (buttonActionA ..); nothing when no button does.
+C5:9775 head $E4 b: word b of TextWords1. No text uses it.
+C5:9799 head $E5 b: calls word b of TextWords1.
+C5:97BD head $E6 b: calls word b of TextWords2.
+C5:97E1 head $DB: window of 22 tiles and 4 lines for the map screen.
+C5:981A head textSound = $28; without TEXT_PLAIN draws the frame around the window and fills it. Clobbers A, X, Y.
+C5:9895 head Writes the map word A into windowWidth words behind X. Out: X = the word behind them. Clobbers Y.
+C5:98A4 head Queues the copy of all rows of the window with its frame. Clobbers A.
+C5:98C5 head $C2 b column, b row, b width, b height: opens a window; width in tiles, height in tile rows.
+C5:9924 head $C3 b column, b line: moves the cursor; column in bytes of the map, two a tile.
+C5:994F head $C4 b: 0 = TEXT_PLAIN for the windows that follow, else framed windows.
+C5:9967 head $C5 b: waits b frames.
+C5:9996 head $C6 b: palette b / 4 of BG3.
+C5:99A6 head Common end of $C6 and $DC: a half used tile keeps its palette, the cursor's next glyph starts a new tile.
+C5:99C8 head $C7 b: sound of the characters: 0 = on, $FF = off, else the sound number.
+C5:99EE head $C8 b: b frames a character, $FF = textSpeedSetting.
+C5:9A03 head $C9 b: cursor b half tiles to the right.
+C5:9A8C head $CA b, w: colour w to entry b of paletteBuffer.
+C5:9AA1 head $CB w: goes on at w in the same bank.
+C5:9AAB head $CC w, b bank: calls a text, which returns with $D4.
+C5:9AC7 head $DE w: as $CD, but prints nothing for 0 and 1.
+C5:9AE0 head $CD w: prints the binary word at RAM address w, one digit a step, without leading zeros.
+C5:9AEF head In: A = number. Prints its first digit.
+C5:9AF5 head Prints the next digit of textNumber; TEXT_IN_NUMBER and Y - 1 repeat the code until the last.
+C5:9B56 head Divides textNumber by A. Out: carry set = print digit A; carry clear = leading zero. textDigit + 1. Clobbers X.
+C5:9B83 head $D8 w: prints a BCD number at RAM address w & $7FFF: four digits, with bit 15 five digits (three bytes).
+C5:9C14 head In: A = digit in the low four bits. Out: carry set = print it (not a leading zero). textDigit + 1.
+C5:9C2B head $CE w RAM, w table: calls entry (byte at RAM) of a table of text addresses in the same bank.
+C5:9C4B head $CF: next line. In the last line scrolls the window up instead: one tile row in this step, the second in the
+C5:9C4B head next.
+C5:9CA9 head Moves the window in windowMap up by one tile row and empties the last. Clobbers A, X; keeps Y.
+C5:9CED head Out: A = map word of an empty tile of the window: $20 with textAttr, 0 with TEXT_PLAIN.
+C5:9D00 head $D0: second font.
+C5:9D09 head $D1: normal font.
+C5:9D12 head $D2 b: calls name b of SpeakerNames.
+C5:9D36 head $D3: waits for a button (not R, Start, Select), closes the window and ends the text, also from a called text.
+C5:9D50 head Takes the window off the screen and swallows the buttons in A; the code before Y runs again and finds
+C5:9D50 head TEXT_CLOSED.
+C5:9DAB head $D4: back to the calling text; in the outermost text the end, the window stays open.
+C5:9DD3 head Queues what is left to copy and leaves Text1_Step with carry clear.
+C5:9E17 head $D7: closes the window without waiting and ends the text.
+C5:9E2C head $D5: page mark behind the last character until A or L is pressed, then empties the window. Every 9 frames the
+C5:9E2C head next picture of MarkSequence is drawn over the last one.
+C5:9EA1 head Moves the cursor back by one glyph (the page mark). Clobbers A.
+C5:9EE9 head Draws picture A of TextCursor. In: X = address of the tiles. Clobbers A, X, Y.
+C5:9F29 head $D6: waits for any button.
+C5:9F3B head $D9 b: sound b on soundPort2.
+C5:9F49 head Cursor and tile numbers to the start; clears all textFlags but TEXT_PLAIN, TEXT_SILENT, TEXT_IN_NUMBER,
+C5:9F49 head TEXT_CLOSED. Clobbers A.
+C5:9F62 head Pushes the return address Y + textScratch and DB on textReturns. Clobbers A, X.
+C5:9F80 head Sends textSound unless TEXT_SILENT. Clobbers A.
+C5:9F92 head Copies statusMap, the rows of the status display that a window covers, to savedStatusMap, unless mapFlags &
+C5:9F92 head $0400. Clobbers A, X, Y.
+C5:9FA9 head The opposite, when the window closes.
+C5:9FC0 head One frame of COP_CHOICE. In: A = number of the menu in ChoiceMenus, 16 bits. Moves the cursor with the direction
+C5:9FC0 head buttons to the neighbour that the entry names, blinks it every 16 frames. Out: carry set = goes on; carry clear
+C5:9FC0 head = choiceResult is entry + 1 (A or L) or 0 (B). Keeps X. JSL.
+C5:A07F head Empties the two tiles of the cursor in windowMap. In: X = offset of the entry in ChoiceMenus. Keeps X.
+C5:A0AE head Draws the cursor, tiles $2C and $3C ($2B, $3B with TEXT_PLAIN). In: X = offset of the entry. Clobbers A, X.
+C5:A0E9 head In: X = offset of the entry. Out: X = offset in windowMap of the entry's cursor. Row with bit 7: relative to the
+C5:A0E9 head window.
+C5:A110 head Queues the copy of the text rows of the window. Clobbers A.
+C5:A12C head Part of the NMI: copies the queued map rows, then the glyph tiles of stream 1 to VRAM. In: 16-bit index.
+C5:A12C head Clobbers A, X. JSL from C5:FB49. Tiles are only copied together with map rows; Text1_Step always queues both.
+C7:CD0E head Runs a window text of bank $92 to its end; the world stands still meanwhile (nested menu frames). In: Y = its
+C7:CD0E head address, 16-bit A and index. Clobbers A, Y. JSL.
+C7:CD38 head The same for a sprite text in stream 2.
+C7:EBFD head Draws the page of the staff roll at staffPtr into mapSprites (8 x 8 letters, tile = character - $30), the lines
+C7:EBFD head centred on the screen from y = $A0 down. Codes: `\` next line, 14 pixels lower; `/n` colour n (sprite palette);
+C7:EBFD head `=` end of the page; `/` and a byte from $80 on: end of the page, and the pages are over for a while.
+C7:EBFD head staffShiftX * 2 is the distance from the centre, to the other side in every second line, staffShiftY the
+C7:EBFD head distance below. In: 16-bit A and index. Out: Y = next page, carry set = the page ended with `/` $80. Keeps X,
+C7:EBFD head DB; clobbers A, $00-$03, $0E, $1C, $1E, $22.
+C7:ECB9 head Letter A at staffX, staffY; moves staffX by 8 pixels. In: X = bytes in mapSprites. Out: X behind the letter.
+C7:ECB9 head Characters below $30 draw nothing, and only the space moves on. Clobbers A.
+C7:ECF0 head Writes three colours each for sprite palettes 4, 5 and 6 to paletteBuffer. Clobbers A.

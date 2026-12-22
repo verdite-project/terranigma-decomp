@@ -18,9 +18,13 @@ The trace starts at the five vectors and at the scripts, and follows calls, bran
 | `db/seeds.txt` | hand | vectors, `cop` lines, tables of code addresses, jumps through RAM, single constants |
 | `db/actors/trace.txt` | `tools/game/actors.py --write` | all actor lists of the maps ([actors-spawn.md](actors-spawn.md)) |
 | `db/cops/trace.txt` | `tools/game/cops.py all` | COP calls with parameters of variable length or form, code addresses stored in actor fields |
-| `db/tables/trace.txt` | `tools/game/tables.py --write` | tables of data addresses that end where their first target starts |
+| `db/tables/trace.txt` | `tools/game/tables.py --write` | tables of data addresses that end where their first target starts; the exits of the maps |
+
+The addresses of pictures, maps and load scripts are lines of `db/modules/data/trace.txt` (`tools/formats/pointers.py`); run it again when the code map has grown.
 
 `cops.py all` runs the tools in turn with `trace.py` until nothing changes. After it: `python tools/dis/reloc.py`.
+
+The upper half of each script bank is two files, `bank_xx_hi.s` and `bank_xx_end.s`, cut in front of a script: a bank of one file does not move in a ROM built with `--shift rotate`, and nothing in it would be tested.
 
 No branch, `JMP`, `JSR` or `JSL` of the map leads outside it: what is not in the map is reached by none of the known code.
 
@@ -59,7 +63,7 @@ All of it is tier 1: `trace.py` reports 0 bytes of tier 2 and 3 and 0 operand-wi
 | Bank | Lower half (0000-7FFF) | Upper half (8000-FFFF) |
 |---|---|---|
 | C0 | packed data | vectors' entry points (8000-8016, run in bank 00), the engine ([engine.md](engine.md)), ROM header |
-| C1 | packed data | table of the exits of each map (81:8000, 1110 words) and its records of 12 bytes |
+| C1 | packed data | table of the exits of each map (81:8000, 1110 words), their lists up to F3EE (`tools/game/tables.py`), a small table without a reader, sines (F422: 320 bytes, 256 steps; F562: 640 words, 512 steps) |
 | C2, C3 | packed data | actor lists and map names (C2:8000-E96D, C3:8000-EB8C), graphics sets behind them |
 | C4 | packed data | scripts of the player |
 | C5 | packed data | text windows (85:869B, 85:915A), menus, fights (C5:D319, D3A4), status display, NMI (C5:FA27) |
@@ -98,6 +102,13 @@ The services that store the place behind their own call need no line, because th
 
 The part of the frame at `JMP ($049E)` (80:805A) has three targets, 80:805D, 808D and 80BE. The cell is set only with constants (at 80:81F4, 81FE, 8205 and 8D:8B50); an `ijump` line names them.
 
+## Numbers that are addresses
+
+Records name other records by address, and the reader subtracts the base of the table to get an index: `SBC #$C2AE / TAX / LDA $99C2AE,x`. Offsets count from a base that the reader adds. In both cases the base is a plain number in the code.
+Each such place has a `ptrimm` line, here or in `tools/formats/pointers.py` (`BASES`); a new reader of a table needs one too, because no tool finds it.
+
+Scripts run with DB = $81. Where the trace does not know that, a `ptrimm` line gives the bank of `LDA $F422,y` and its like.
+
 ## Code that nothing reaches
 
 `dispatch.py --untraced` lists what decodes well outside the map. No address of these places stands in the bank's code or data as an operand, a table word or a branch.
@@ -119,6 +130,9 @@ The part of the frame at `JMP ($049E)` (80:805A) has three targets, 80:805D, 808
 
 Behind a loop or an `RTL` of a script there are more pieces of a few instructions, mostly texts that are never shown and poses of scripts that were changed. `python tools/dis/discover.py` finds them, together with much
 that is data; none of them is named anywhere either. They are not in the map: a seed there would only be a guess about the registers.
+
+COP calls that show a text lie in such pieces too. No branch, COP parameter or table word names the piece around any of them, and each hole starts behind an `RTL`, a `BRA` or a text.
+They are the variants of a dialogue whose test is gone. The texts themselves are in the text module.
 
 ## Register widths
 

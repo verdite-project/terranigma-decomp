@@ -1,0 +1,50 @@
+# Code map written by tools/dis/trace.py -- do not edit by hand.
+# Change the seeds (db/seeds.txt, trace.txt in this directory) and re-run the tracer.
+# code <range> <A width> <index width> <tier>   tier 1 = reached from a vector or a
+#   hand-verified seed, tier 2/3 = heuristic (see docs/database.md)
+# jumptable <range> ...  16-bit code pointers read by the dispatch at site= (minus1: the byte before,
+#   as RTS takes it)
+# immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
+#   (minus1: of the byte before it)
+# copargs <COP or BRK> +<n> ...  n bytes of parameters behind it; addresses among them at these offsets
+code C5:8008-C5:800A m16 x16 t1
+copargs C5:8008 +2 bank=85
+code C5:800C-C5:8016 m16 x16 t1
+copargs C5:8014 +3 bank=85 code24=0
+code C5:8019-C5:801B m16 x16 t1
+copargs C5:8019 +4 bank=85 code16=2
+code C5:801F-C5:803B m16 x16 t1
+copargs C5:8039 +2 bank=85 ptr16=0
+code C5:803D-C5:8065 m16 x16 t1
+copargs C5:8063 +3 bank=85 code24=0
+code C5:8068-C5:806C m16 x16 t1
+copargs C5:806A +2 bank=85
+code C5:806E-C5:8160 m16 x16 t1
+code C5:84E4-C5:8631 m16 x16 t1
+code C5:8656-C5:86AD m16 x16 t1
+code C5:86AD-C5:8704 m16 x16 t1
+code C5:8704-C5:8759 m8 x16 t1
+code C5:8759-C5:8763 m8 x16 t1
+jumptable C5:8763-C5:87B1 site=C5:8760 bank=85 m16 x16
+code C5:87B1-C5:8960 m16 x16 t1
+code C5:8960-C5:8A01 m16 x16 t1
+code C5:8A01-C5:8B09 m16 x16 t1
+code C5:8B09-C5:9045 m16 x16 t1
+code C5:9045-C5:9159 m16 x16 t1
+code C5:9159-C5:91B7 m16 x16 t1
+code C5:91B7-C5:91DA m8 x16 t1
+code C5:91DA-C5:91E4 m8 x16 t1
+jumptable C5:91E4-C5:9232 site=C5:91E1 bank=85 m16 x16
+code C5:9232-C5:94CE m16 x16 t1
+code C5:94CE-C5:9531 m16 x16 t1
+code C5:9531-C5:960C m16 x16 t1
+code C5:960C-C5:975D m16 x16 t1
+code C5:9775-C5:9B56 m16 x16 t1
+code C5:9B56-C5:9C14 m16 x16 t1
+code C5:9C14-C5:9E9C m16 x16 t1
+code C5:9EA1-C5:9F80 m16 x16 t1
+code C5:9F80-C5:9F92 m8 x16 t1
+code C5:9F92-C5:A12C m16 x16 t1
+code C5:A12C-C5:A188 m8 x16 t1
+code C7:CD0E-C7:CD62 m16 x16 t1
+code C7:EBFD-C7:ED24 m16 x16 t1

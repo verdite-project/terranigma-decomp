@@ -1,0 +1,19 @@
+# Constants of the text engine. Format: docs/database.md of the toolkit.
+# textFlags
+TEXT_FONT2             $0001 TextFlag   # characters from the second half of the font area (F6:A000, empty)
+TEXT_HALF_TILE         $0002 TextFlag   # the cursor stands in the middle of a tile; the next glyph is shifted by 4 pixels
+TEXT_PLAIN             $0004 TextFlag   # no frame, background transparent
+TEXT_SILENT            $0008 TextFlag   # no sound for each character
+TEXT_WAITING           $0010 TextFlag   # waits for a button: next step in the next frame
+TEXT_MARK_SHOWN        $0020 TextFlag   # the page mark is drawn behind the last character
+TEXT_IN_NUMBER         $0040 TextFlag   # a number is half printed
+TEXT_CLOSED            $0080 TextFlag   # the window was taken off the screen; the text ends at the next step
+TEXT_SCROLLING         $8000 TextFlag   # the second half of a scroll follows
+# text2Flags
+TEXT2_FONT2            $0001 Text2Flag
+TEXT2_HIDDEN           $0002 Text2Flag  # new glyphs start 256 pixels to the right, for the effect that brings them in
+TEXT2_SILENT           $0008 Text2Flag
+TEXT2_MARK_SHOWN       $0020 Text2Flag
+TEXT2_IN_NUMBER        $0040 Text2Flag
+TEXT2_EFFECT           $0100 Text2Flag  # an effect is running
+TEXT2_SCROLLING        $0200 Text2Flag
