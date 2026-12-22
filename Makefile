@@ -2,7 +2,7 @@
 PYTHON ?= python
 BUILD  ?= build/default
 
-.PHONY: all setup build check trace lint moved sample clean
+.PHONY: all setup build check trace lint moved moved-rot moved-pad sample clean
 
 all: build
 
@@ -23,16 +23,17 @@ lint:
 # the copy of the toolkit is unmodified, the code map is what the seeds give, no entry of the
 # database was dropped, the tools do what their own tests say, and the ROM is the original's
 check:
-	$(PYTHON) tools/kit.py verify
-	$(PYTHON) tools/dis/trace.py --check
-	$(PYTHON) tools/lint.py
-	$(PYTHON) tools/dis/shiftcheck.py selftest
-	$(PYTHON) -m unittest discover -s tools/snesdis/tests -t tools
-	$(PYTHON) tools/build.py --build-dir $(BUILD)
+	$(PYTHON) tools/check.py --build-dir $(BUILD)
 
-# the same game with every file at another address, and with bytes inserted
-moved:
+# (parts that do not depend on each other run side by side; logs in $(BUILD)/check)
+
+# `make -j2 moved` builds both at once: the same game with every file at another address, and with bytes inserted
+moved: moved-rot moved-pad
+
+moved-rot:
 	$(PYTHON) tools/build.py --build-dir $(BUILD)-rot --shift rotate
+
+moved-pad:
 	$(PYTHON) tools/build.py --build-dir $(BUILD)-pad --shift pad=16,data=16
 
 # the jobs of [emulator] sample in game.toml, on the original and on both moved ROMs

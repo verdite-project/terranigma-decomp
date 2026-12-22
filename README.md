@@ -1,7 +1,7 @@
-# Terranigma P: disassembly
+# Terranigma (Europe): disassembly
 
 A disassembly that builds back into the original ROM, byte for byte. The ROM is not here and is not
-derivable from what is: you need your own copy of `Terranigma P`, SHA-1
+derivable from what is: you need your own copy of `Terranigma (Europe)`, SHA-1
 `911239b4b21106ae4a284454d345c55554985525`, as `baserom.sfc` in this directory.
 
 ```

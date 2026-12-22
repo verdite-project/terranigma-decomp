@@ -1,6 +1,6 @@
 # The copy of the toolkit in tools/snesdis/ (`python tools/kit.py verify`). Do not edit either.
-commit c4604eb43eb5fa78813eae7ea946ca47cb2b61af
-tree 27a3be82dcd1f40fd35734b9ad2ea595a7f8d456
+commit d5247f6f5b9b1c9584a60cf3bc541ef0f573c6c0
+tree b4ea1df1085e9b312be5beb27033be1d86ed4bcf
 file ace0a2f1deb77c55c79d65692cbf0abe79bd1405 __init__.py
 file af6380379faf1341dd959f638b72d42745b6e7ff __main__.py
 file da39a3ee5e6b4b0d3255bfef95601890afd80709 build/__init__.py
@@ -60,7 +60,7 @@ file f4fec4630a11d9d3ba965f2afff687fe43e3c426 kit/template/emu.py
 file bf6666330a19a4fa27822a0e42ad24047861a9cd kit/template/gitattributes
 file ae2bbc3c256e87ae37917898fa7f61c5e8398d57 kit/template/gitignore
 file d93e870ac9c12af373d97100df395a147b5ce9be kit/vendor.py
-file e034017ea827bfe6bb494ec462b532c58c6f6c02 lint.py
+file 46e9e69a9771c723e32f1fffdceef9ae3fba6d82 lint.py
 file f62eb4eb785ca03b05a010c931ec28df45c44ba6 mapping.py
 file da39a3ee5e6b4b0d3255bfef95601890afd80709 model/__init__.py
 file 1cf6131798ef978785d6ee7dda73d53a28b4c2a4 model/analysis.py
@@ -89,7 +89,7 @@ file 333307f6b9a698c550d67a974e784d3e71923edf tests/test_cop.py
 file 22bea8ef01bc7f34c65558ca78536dc7b81aa7b2 tests/test_dispatch.py
 file bf5ea4a1958d79c62a1d816f9a278bad36634f03 tests/test_faults.py
 file d76a1e04569232cca34a3d90d5c11355243abe10 tests/test_kit.py
-file 1c82d98ea50b376a440a79350b241353d1f0e8a5 tests/test_lorom.py
+file 1c8da3c4b905ff802a3704bf700bc19e310b4d85 tests/test_lorom.py
 file b1bedf3c4d670c4c19aa7c1b01ae0d741021aac9 tests/test_mapping.py
 file aed41f022132d301909938f7acf82c2acdcaa50c tests/test_names.py
 file 5345a2303f21e9c4b82003c8117b92ff58191447 tests/test_open.py

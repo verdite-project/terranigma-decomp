@@ -1,7 +1,7 @@
 # What the tools must be told about this cartridge (docs/profile.md of the toolkit).
 [rom]
 name = "terranigma"
-title = "Terranigma P"
+title = "Terranigma (Europe)"
 file = "baserom.sfc"
 sha1 = "911239b4b21106ae4a284454d345c55554985525"
 size = 0x400000
