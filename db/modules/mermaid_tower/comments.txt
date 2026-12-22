@@ -12,6 +12,12 @@ D3:9B06 head Room $220: when monstersLeft is 0 ailments are cured and the text t
 D3:9B06 head Map $220. Tests FLAG_MERMAIDS_FREE ($169). Sets FLAG_MERMAIDS_FREE ($169), $2C6.
 D3:9BA0 head Fish of the tower after FLAG_MERMAIDS_FREE ($169): swim to the right, and begin again at the left edge.
 D3:9BA0 head Map $21D (4). Tests FLAG_MERMAIDS_FREE ($169).
+D3:9BC0 head Not used, no actor list names it: a picture after FLAG_MERMAIDS_FREE ($169).
+D3:9BC0 head Tests FLAG_MERMAIDS_FREE ($169).
+D3:9BCC head Not used, no actor list names it: the same.
+D3:9BCC head Tests FLAG_MERMAIDS_FREE ($169).
+D3:9BD8 head Not used, no actor list names it: the same.
+D3:9BD8 head Tests FLAG_MERMAIDS_FREE ($169).
 D3:9BE4 head Mermaid at the entrance after FLAG_MERMAIDS_FREE ($169): leaps in an arc from one side to the other and back.
 D3:9BE4 head Map $21D. Tests FLAG_MERMAIDS_FREE ($169).
 D3:9CF0 head Mermaid after FLAG_MERMAIDS_FREE ($169): wishes a safe voyage. Swims about near her place while on the screen.

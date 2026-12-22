@@ -82,3 +82,8 @@ copargs D3:DFEF +2 bank=93
 code D3:DFF3-D3:DFF5 m16 x16 t1
 copargs D3:DFF3 +8 bank=93
 code D3:DFFD-D3:E000 m16 x16 t1
+code D3:E1CB-D3:E1CD m16 x16 t1
+copargs D3:E1CB +2 bank=93
+code D3:E1CF-D3:E1D9 m16 x16 t1
+copargs D3:E1D7 +2 bank=93
+code D3:E1DB-D3:E1DE m16 x16 t1

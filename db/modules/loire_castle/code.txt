@@ -33,10 +33,23 @@ code D4:8040-D4:8046 m16 x16 t1
 copargs D4:8044 +4 bank=94 code16=2
 code D4:804A-D4:804C m16 x16 t1
 copargs D4:804A +2 bank=94 ptr16=0
-code D4:804E-D4:8051 m16 x16 t1
+code D4:804E-D4:8053 m16 x16 t1
+copargs D4:8051 +2 bank=94 ptr16=0
+code D4:8055-D4:8058 m16 x16 t1
 code D4:805F-D4:8061 m16 x16 t1
 copargs D4:805F +2 bank=94 ptr16=0
 code D4:8063-D4:8066 m16 x16 t1
+code D4:8173-D4:8175 m16 x16 t1
+copargs D4:8173 +6 bank=94 code16=4
+code D4:817B-D4:817F m16 x16 t1
+copargs D4:817D +2 bank=94 code16=0
+code D4:8181-D4:8183 m16 x16 t1
+copargs D4:8181 +2 bank=94 code16=0
+code D4:8185-D4:8189 m16 x16 t1
+copargs D4:8187 +1 bank=94
+code D4:818A-D4:8190 m16 x16 t1
+copargs D4:818E +2 bank=94 ptr16=0
+code D4:8192-D4:8195 m16 x16 t1
 code D4:81D3-D4:81D5 m16 x16 t1
 copargs D4:81D3 +6 bank=94 code16=4
 code D4:81DB-D4:81DF m16 x16 t1

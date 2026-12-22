@@ -21,6 +21,7 @@ D0:E339 head is above row $150, ice falls and a way opens at the top, once; FLAG
 D0:E339 head Map $17F. Tests FLAG_EKLEMATA_ICE_LEFT ($294). Sets FLAG_EKLEMATA_ICE_LEFT ($294).
 D0:E42E head Right ice slide on map $17F; FLAG_EKLEMATA_ICE_RIGHT ($295).
 D0:E42E head Map $17F. Tests FLAG_EKLEMATA_ICE_RIGHT ($295). Sets FLAG_EKLEMATA_ICE_RIGHT ($295).
+D0:E4F0 head Not used, no actor list names it: two ice slides as rectangles in which the hero moves 3 pixels up in each frame.
 D0:E51F head Map $17C: carries the hero up the ice slope, one pixel faster every 16 frames up to 8 pixels; not while he uses a spell.
 D0:E51F head Map $17C.
 D0:E56D head Map $178, when the hero comes in at the left: he slides into the wall (@heroSlides), the ground shakes, and an avalanche on the

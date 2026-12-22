@@ -586,3 +586,37 @@ copargs D1:FAA0 +4 bank=91 code16=2
 code D1:FAA6-D1:FAAA m16 x16 t1
 copargs D1:FAA8 +1 bank=91
 code D1:FAAB-D1:FAB0 m16 x16 t1
+code D1:FADA-D1:FADC m16 x16 t1
+copargs D1:FADA +2 bank=91
+code D1:FADE-D1:FAE0 m16 x16 t1
+copargs D1:FADE +2 bank=91
+code D1:FAE2-D1:FAE7 m16 x16 t1
+copargs D1:FAE5 +2 bank=91
+code D1:FAE9-D1:FB21 m16 x16 t1
+copargs D1:FB1F +2 bank=91
+code D1:FB23-D1:FB25 m16 x16 t1
+copargs D1:FB23 +2 bank=91
+code D1:FB27-D1:FB29 m16 x16 t1
+copargs D1:FB27 +2 bank=91 ptr16=0
+code D1:FB2B-D1:FB2F m16 x16 t1
+copargs D1:FB2D +2 bank=91
+code D1:FB31-D1:FB33 m16 x16 t1
+copargs D1:FB31 +2 bank=91
+code D1:FB35-D1:FB3F m16 x16 t1
+copargs D1:FB3D +2 bank=91
+code D1:FB41-D1:FB44 m16 x16 t1
+code D1:FDFC-D1:FDFE m16 x16 t1
+copargs D1:FDFC +2 bank=91
+code D1:FE00-D1:FE02 m16 x16 t1
+copargs D1:FE00 +2 bank=91
+code D1:FE04-D1:FE0F m16 x16 t1
+copargs D1:FE0D +1 bank=91
+code D1:FE10-D1:FE14 m16 x16 t1
+copargs D1:FE12 +2 bank=91
+code D1:FE16-D1:FE18 m16 x16 t1
+copargs D1:FE16 +1 bank=91
+code D1:FE19-D1:FE1D m16 x16 t1
+copargs D1:FE1B +4 bank=91 code16=2
+code D1:FE21-D1:FE25 m16 x16 t1
+copargs D1:FE23 +1 bank=91
+code D1:FE26-D1:FE2B m16 x16 t1

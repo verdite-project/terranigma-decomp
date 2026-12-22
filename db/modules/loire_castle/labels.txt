@@ -4,7 +4,12 @@ D4:8005 routine LoireCastle_GateGuardScript
 D4:801F local loop
 D4:8037 local padDown
 D4:8044 local talk
-D4:805F local castleClosed
+D4:8051 routine LoireCastle_UnusedGuardTalk
+D4:805F entry LoireCastle_GateGuardCastleClosed
+D4:816E data LoireCastle_UnusedHallGuardHeader
+D4:8173 routine LoireCastle_UnusedHallGuardScript
+D4:8181 local stands
+D4:818E local talk
 D4:81CE data LoireCastle_GuardOnBedHeader
 D4:81D3 routine LoireCastle_GuardOnBedScript
 D4:81E1 local stand

@@ -223,8 +223,13 @@ code D0:BF5B-D0:BF5D m16 x16 t1
 copargs D0:BF5B +3 bank=90 code24=0
 code D0:BF60-D0:BF63 m16 x16 t1
 copargs D0:BF61 +2 bank=90 ptr16=0
-code D0:BF65-D0:BF68 m16 x16 t1
-code D0:BF78-D0:BF7A m16 x16 t1
+code D0:BF65-D0:BF6A m16 x16 t1
+copargs D0:BF68 +2 bank=90 ptr16=0
+code D0:BF6C-D0:BF70 m16 x16 t1
+copargs D0:BF6E +2 bank=90 code16=0
+code D0:BF72-D0:BF74 m16 x16 t1
+copargs D0:BF72 +3 bank=90 code24=0
+code D0:BF77-D0:BF7A m16 x16 t1
 copargs D0:BF78 +2 bank=90 ptr16=0
 code D0:BF7C-D0:BF7F m16 x16 t1
 code D0:C142-D0:C144 m16 x16 t1
@@ -555,8 +560,13 @@ code D0:C891-D0:C895 m16 x16 t1
 copargs D0:C893 +2 bank=90 code16=0
 code D0:C897-D0:C899 m16 x16 t1
 copargs D0:C897 +3 bank=90 code24=0
-code D0:C89C-D0:C89D m16 x16 t1
-code D0:C8AD-D0:C8AF m16 x16 t1
+code D0:C89C-D0:C89F m16 x16 t1
+copargs D0:C89D +2 bank=90 ptr16=0
+code D0:C8A1-D0:C8A5 m16 x16 t1
+copargs D0:C8A3 +2 bank=90 code16=0
+code D0:C8A7-D0:C8A9 m16 x16 t1
+copargs D0:C8A7 +3 bank=90 code24=0
+code D0:C8AC-D0:C8AF m16 x16 t1
 copargs D0:C8AD +2 bank=90 ptr16=0
 code D0:C8B1-D0:C8B5 m16 x16 t1
 copargs D0:C8B3 +2 bank=90 code16=0
@@ -634,7 +644,11 @@ code D0:CC0A-D0:CC0C m16 x16 t1
 copargs D0:CC0A +2 bank=90 ptr16=0
 code D0:CC0E-D0:CC12 m16 x16 t1
 copargs D0:CC10 +3 bank=90 code24=0
-code D0:CC15-D0:CC16 m16 x16 t1
+code D0:CC15-D0:CC18 m16 x16 t1
+copargs D0:CC16 +2 bank=90 ptr16=0
+code D0:CC1A-D0:CC1E m16 x16 t1
+copargs D0:CC1C +3 bank=90 code24=0
+code D0:CC21-D0:CC22 m16 x16 t1
 code D0:CD14-D0:CD16 m16 x16 t1
 copargs D0:CD14 +2 bank=90
 code D0:CD18-D0:CD1A m16 x16 t1
@@ -719,7 +733,11 @@ code D0:CEFE-D0:CF02 m16 x16 t1
 copargs D0:CF00 +2 bank=90 code16=0
 code D0:CF04-D0:CF06 m16 x16 t1
 copargs D0:CF04 +3 bank=90 code24=0
-code D0:CF09-D0:CF0A m16 x16 t1
+code D0:CF09-D0:CF0C m16 x16 t1
+copargs D0:CF0A +2 bank=90 ptr16=0
+code D0:CF0E-D0:CF12 m16 x16 t1
+copargs D0:CF10 +3 bank=90 code24=0
+code D0:CF15-D0:CF16 m16 x16 t1
 code D0:CFC1-D0:CFC3 m16 x16 t1
 copargs D0:CFC1 +2 bank=90
 code D0:CFC5-D0:CFC7 m16 x16 t1

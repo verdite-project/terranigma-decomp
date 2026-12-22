@@ -49,6 +49,8 @@ D1:A414 head Castle $1D6: the Sapphire in the fountain, once.
 D1:A414 head Map $1D6 Castle. Tests FLAG_SAPPHIRE_TAKEN ($138). Sets FLAG_SAPPHIRE_TAKEN ($138). Gives item $37.
 D1:A4B8 head Kitchen: the Black Opal in the soot of the fireplace, once.
 D1:A4B8 head Map $1E1 Kitchen. Tests FLAG_BLACK_OPAL_TAKEN ($139). Sets FLAG_BLACK_OPAL_TAKEN ($139). Gives item $38.
+D1:A556 head Not used, no actor list names it: the Ruby ($39) as the other three jewels, with $13A. In the game it lies in a chest on map $1E2.
+D1:A556 head Tests $13A. Sets $13A. Gives item $39.
 D1:A5DB head Tower wall $1D7: the Topaz in the eye of the serpent, once.
 D1:A5DB head Map $1D7. Tests FLAG_TOPAZ_TAKEN ($13B). Sets FLAG_TOPAZ_TAKEN ($13B). Gives item $3A.
 D1:A66C head Resume point after a jewel was given: fanfare, then the song of the map and control back; deletes the helper.

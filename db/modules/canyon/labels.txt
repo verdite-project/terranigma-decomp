@@ -47,6 +47,7 @@ D0:BF0D local runsAhead
 D0:BF3E routine Canyon_LeimCaught213
 D0:BF51 entry Canyon_Leim213LeimFirstTalk
 D0:BF61 entry Canyon_Leim213LeimCommonTalk
+D0:BF68 routine Canyon_Leim213UnusedTalk
 D0:BF78 entry Canyon_Leim213LeimAtCliffTalk
 D0:C13D data Canyon_Leim214Header
 D0:C142 routine Canyon_Leim214Script
@@ -169,6 +170,7 @@ D0:C86E table Canyon_LeimCaught215Answers
 D0:C876 local goLook
 D0:C87D local lowerFork
 D0:C88D local rightFork
+D0:C89D routine Canyon_Leim215UnusedTalk
 D0:C8AD entry Canyon_Leim215LeimDeadEndTalk
 D0:CAAE data Canyon_Leim216Header
 D0:CAB3 routine Canyon_Leim216Script
@@ -189,6 +191,7 @@ D0:CBE6 local goesOn
 D0:CBF0 local walk4
 D0:CBFB local gone
 D0:CC0A entry Canyon_Leim216LeimBridgeTalk
+D0:CC16 routine Canyon_Leim216UnusedTalk
 D0:CD03 data Canyon_LeimFollowAnims
 D0:CD0F data Canyon_Leim217Header
 D0:CD14 routine Canyon_Leim217Script
@@ -206,6 +209,7 @@ D0:CEE0 local walk2
 D0:CEEB local gone
 D0:CEEE entry Canyon_Leim217LeimCliffTalk
 D0:CEFA entry Canyon_Leim217LeimWinsTalk
+D0:CF0A routine Canyon_Leim217UnusedTalk
 D0:CFBC data Canyon_Leim218Header
 D0:CFC1 routine Canyon_Leim218Script
 D0:CFD6 local goesAhead

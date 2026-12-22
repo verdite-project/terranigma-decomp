@@ -23,7 +23,11 @@ code D3:C535-D3:C537 m16 x16 t1
 copargs D3:C535 +8 bank=93 ptr24=0
 code D3:C53F-D3:C543 m16 x16 t1
 copargs D3:C541 +4 bank=93 code24=1
-code D3:C547-D3:C54A m16 x16 t1
+code D3:C547-D3:C55A m16 x16 t1
+copargs D3:C558 +8 bank=93 ptr24=0,3
+code D3:C562-D3:C575 m16 x16 t1
+copargs D3:C573 +8 bank=93 ptr24=0,3
+code D3:C57D-D3:C580 m16 x16 t1
 code D3:C585-D3:C590 m16 x16 t1
 code D3:C595-D3:C597 m16 x16 t1
 copargs D3:C595 +2 bank=93

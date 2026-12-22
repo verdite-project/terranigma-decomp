@@ -5,6 +5,7 @@ FLAG_CANDIDATES_CALLED     $060 StoryFlag   # the guard of the lounge fetches th
 FLAG_GROOM_TASK_TAKEN      $061 StoryFlag   # the hero has heard the rules: find out why the Princess does not speak: set by LoireCastle_ButlerScript
 FLAG_FYDA_MET_AT_COURT     $062 StoryFlag   # first talk to the attendant of the Princess: set by LoireCastle_FydaScript
 FLAG_PRINCESS_MET          $063 StoryFlag   # the Princess did not answer; the butler explains only after this and $0E8: set by LoireCastle_PrincessScript
+FLAG_CASTLE_DRUGGED        $065 StoryFlag   # the Sleep Potion is in the pot of the cook; the castle sleeps until $148: set by the item (CD:CF33)
 FLAG_JAIL_KEY_PROMISED     $066 StoryFlag   # the hero will fetch the key for the thief; the sleeping guard can be searched: set by LoireCastle_ThiefScript
 FLAG_THIEF_REFUSED         $067 StoryFlag   # the hero has once said no to the thief: set by LoireCastle_ThiefScript
 FLAG_JAIL_KEY_TAKEN        $068 StoryFlag   # the key of the jail is out of the pocket of the guard: set by LoireCastle_SearchGuard
@@ -148,6 +149,7 @@ FLAG_THIRD_CALL            $1AA StoryFlag   # third call, with the lion; with th
 FLAG_SEWER_ENTRY_OPEN      $1AB StoryFlag   # the hero has found the door of map $3E0 open: set by Neotokio_SewerEntryScript
 FLAG_LAB_COMPUTER_EXPLAINED $1AD StoryFlag   # Yomi has said what the computer on map $22E is: set by BerugasLab_YomiAtComputerScript
 FLAG_LAB_PASSWORD_GIVEN    $1AE StoryFlag   # the password of the computer is entered: set by BerugasLab_ComputerScript
+FLAG_ELDER_AT_PORTAL_MET   $1AF StoryFlag   # first talk to the Elder at the portal: set by Portal_ElderScript
 FLAG_MEIHOU_LETTER_READ    $1B0 StoryFlag   # the hero has read the letter that the bird brought: set by Norfest_LetterBirdScript
 FLAG_HEDYN_MET             $1B5 StoryFlag   # Hedyn has been met in the dead town: set by LouranNight_HedynScript
 FLAG_STORKOLM_LEFT         $1B7 StoryFlag   # the hero and Meilin have parted at the edge of Norfest: set by Norfest_LeaveStorkolmScript

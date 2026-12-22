@@ -14,3 +14,6 @@ D3:DF99 routine SunCorridor_LightsArc8
 D3:DFA5 routine SunCorridor_LightsEnds
 D3:DFB6 data SunCorridor_VoiceHeader
 D3:DFBB routine SunCorridor_VoiceScript
+D3:E1C6 data SunCorridor_UnusedMonstersGoneHeader
+D3:E1CB routine SunCorridor_UnusedMonstersGoneScript
+D3:E1D7 local beaten

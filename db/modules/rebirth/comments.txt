@@ -34,4 +34,10 @@ D1:F7E4 head Map $203. Tests FLAG_HERO_ARMS_TAKEN ($185), FLAG_CRYSTA_ELLE_GONE 
 D1:F7E4 head $9C, $BC.
 D1:FA81 head The Yomi of the surface: comes out of the box at $00C and stays until FLAG_HERO_ARMS_TAKEN ($185).
 D1:FA81 head Map $203. Tests FLAG_HERO_ARMS_TAKEN ($185).
+D1:FADA head Not used: opens a window with a red that grows, waits for $00A, shows one last text and closes it. The text is still German.
+D1:FDFC head Not used, no actor list names it: Yomi of that older scene, there from $00C to FLAG_HERO_ARMS_TAKEN ($185).
+D1:FDFC head Tests FLAG_HERO_ARMS_TAKEN ($185).
 D1:F198 head The white colours between baby and hero.
+D1:FB7F head Not used, no actor list names it: an older script for the hero's arms, with header, by touch instead of talk; FLAG_HERO_ARMS_TAKEN
+D1:FB7F head ($185) at its end, texts still in German. Kept as data: the address of its player script (D0:E309) lies in the middle of a text
+D1:FB7F head today, so it could not run.

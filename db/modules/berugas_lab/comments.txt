@@ -12,6 +12,10 @@ D1:C256 head Shutters on maps $228 and $22C: closed until FLAG_LAB_LIGHT_ON ($15
 D1:C256 head Maps $228 (3), $22C. Tests FLAG_LAB_LIGHT_ON ($15A).
 D1:C27A head The two red and white devices on the wall of map $259; no action.
 D1:C27A head Map $259 (2).
+D1:C280 head Not used: the device of BerugasLab_WallDeviceScript with two pictures in turn once there is power (FLAG_LAB_POWER_ON ($15B)).
+D1:C280 head Tests FLAG_LAB_POWER_ON ($15B).
+D1:C29F head Not used, no actor list names it: the same for the other device.
+D1:C29F head Tests FLAG_LAB_POWER_ON ($15B).
 D1:C2C1 head Cabinets on map $22C that the hero can push: starts Prop_PushFromMiddleScript as a child and deletes itself.
 D1:C2C1 head Map $22C (3).
 D1:C2D1 head Task: tile animation $30 of the machines, once there is power (FLAG_LAB_POWER_ON ($15B)).
@@ -22,6 +26,10 @@ D1:C310 head Task: palette animation $45, once there is power.
 D1:C310 head Maps $227 Lab 1F, $228. Tests FLAG_LAB_POWER_ON ($15B).
 D1:C32E head Robots on the assembly belts of map $228: they work without power and stand still after FLAG_LAB_POWER_ON ($15B).
 D1:C32E head Map $228 (4). Tests FLAG_LAB_POWER_ON ($15B).
+D1:C348 head Not used, no actor list names it: with power (FLAG_LAB_POWER_ON ($15B)) throws a spark every 128 frames in one of three ways.
+D1:C348 head Tests FLAG_LAB_POWER_ON ($15B).
+D1:C393 head Not used, no actor list names it: the same with other animations.
+D1:C393 head Tests FLAG_LAB_POWER_ON ($15B).
 D1:C3DE head Maps $22B and $22E: moves the hero with the belt he stands on (table BerugasLab_BeltZones) in every frame; not while he jumps, uses
 D1:C3DE head a spell or is locked.
 D1:C3DE head Maps $22B, $22E.
@@ -32,7 +40,9 @@ D1:C575 head also FLAG_LAB_LIFT_TO_3 ($182); without them it only clicks.
 D1:C575 head Map $226 Elevator. Tests FLAG_LAB_POWER_ON ($15B), FLAG_LAB_LIFT_TO_2 ($181), FLAG_LAB_LIFT_TO_3 ($182).
 D1:C5E4 head The lift itself, map $226. Game variable 6 is its stop, 0 to 3. The way out in the north leads to map $227, $229, $22E or $231 by
 D1:C5E4 head the stop; with $003 (doors closed) the ride begins: the picture scrolls until the next stop and the variable changes.
-D1:C5E4 head Map $226 Elevator. Tests FLAG_LAB_LIFT_TO_2 ($181). Goes to map $231, $227, $229, $22E.
+D1:C5E4 head Map $226 Elevator. Goes to map $231, $227, $229, $22E.
+D1:C7A0 head Not used: a second end of the ride of the lift, only with a sound.
+D1:C7A0 head Tests FLAG_LAB_LIFT_TO_2 ($181).
 D1:C894 head Machine part at the left of the lift, turns while it rides ($003).
 D1:C894 head Map $226 Elevator.
 D1:C8B0 head Machine part at the right of the lift, turns while it rides.

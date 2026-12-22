@@ -53,6 +53,10 @@ D0:E42E routine Eklemata_SlideRightScript
 D0:E444 local slides
 D0:E4A3 local again
 D0:E4A8 entry Eklemata_SlideRightFallingIce
+D0:E4EB data Eklemata_UnusedSlideHeader
+D0:E4F0 routine Eklemata_UnusedSlideScript
+D0:E505 local onSlide
+D0:E519 local rtl
 D0:E51A data Eklemata_IceSlopeHeader
 D0:E51F routine Eklemata_IceSlopeScript
 D0:E53C local faster

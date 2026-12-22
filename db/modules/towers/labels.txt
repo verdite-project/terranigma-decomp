@@ -65,6 +65,7 @@ D0:964F routine Tower1_ShrineDoorScript
 D0:9667 local trialDone
 D0:9685 local waits
 D0:9691 local opens
+D0:96B4 routine Tower1_UnusedGuardianVoiceScript
 D0:977B routine Tower2_Soul108Script
 D0:9782 local talk
 D0:97D8 routine Tower2_Soul109Script
@@ -172,6 +173,8 @@ D0:9F3E local slides
 D0:9F4F data Tower3_FallingPlateHeader
 D0:9F54 routine Tower3_FallingPlateScript
 D0:9F65 local falls
+D0:9F7E data Tower3_UnusedPlateHeader
+D0:9F83 routine Tower3_UnusedPlateScript
 D0:9F9B data Tower3_TrialHeader
 D0:9FA0 routine Tower3_TrialScript
 D0:9FB0 local starts

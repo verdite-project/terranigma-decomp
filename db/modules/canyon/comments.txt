@@ -15,6 +15,7 @@ D0:BD2F head Map $213. Tests FLAG_CANYON_DONE ($162), FLAG_LEIM_213_DONE ($155),
 D0:BD2F head FLAG_LEIM_213_DONE ($155).
 D0:BF3E head Death script of Leim on map $213: the stage begins again.
 D0:BF3E head Goes to map $213.
+D0:BF68 head Not used: another text at the cliff of map $213.
 D0:C142 head Leim on map $214 between FLAG_LEIM_213_DONE ($155) and FLAG_LEIM_214_DONE ($156): comes in with the hero, waits for the first talk
 D0:C142 head ($001), goes ahead to the end of the map as before; FLAG_LEIM_214_DONE ($156).
 D0:C142 head Map $214. Tests FLAG_CANYON_DONE ($162), FLAG_LEIM_214_DONE ($156), FLAG_LEIM_213_DONE ($155). Sets FLAG_LEIM_214_DONE ($156).
@@ -26,13 +27,16 @@ D0:C330 head a dead end. FLAG_LEIM_215_DONE ($157) at the end.
 D0:C330 head Map $215. Tests FLAG_CANYON_DONE ($162), FLAG_LEIM_215_DONE ($157), FLAG_LEIM_214_DONE ($156). Sets FLAG_LEIM_215_DONE ($157).
 D0:C840 head Death script on map $215.
 D0:C840 head Goes to map $215.
+D0:C89D head Not used: another text at the end of map $215.
 D0:CAB3 head Leim on map $216 between FLAG_LEIM_215_DONE ($157) and FLAG_LEIM_216_DONE ($158): follows the hero to see him fight, with praise for
 D0:CAB3 head each monster. At the stone bridge he runs ahead, and falls where the stones have gone; else he waits on the other side;
 D0:CAB3 head FLAG_LEIM_216_DONE ($158).
 D0:CAB3 head Map $216. Tests FLAG_CANYON_DONE ($162), FLAG_LEIM_216_DONE ($158), FLAG_LEIM_215_DONE ($157). Sets FLAG_LEIM_216_DONE ($158).
+D0:CC16 head Not used: another text at the end of map $216.
 D0:CD14 head Leim on map $217 between FLAG_LEIM_216_DONE ($158) and FLAG_LEIM_217_DONE ($159): shows the cliff and races the hero to its top in
 D0:CD14 head leaps from side to side.
 D0:CD14 head Map $217. Tests FLAG_CANYON_DONE ($162), FLAG_LEIM_217_DONE ($159), FLAG_LEIM_216_DONE ($158). Sets FLAG_LEIM_217_DONE ($159).
+D0:CF0A head Not used: another text at the end of map $217.
 D0:CFC1 head Leim on map $218 between FLAG_LEIM_217_DONE ($159) and FLAG_LEIM_218_DONE ($128): feels a monster, then leaps on ahead;
 D0:CFC1 head FLAG_LEIM_218_DONE ($128).
 D0:CFC1 head Map $218. Tests FLAG_CANYON_DONE ($162), FLAG_LEIM_218_DONE ($128), FLAG_LEIM_217_DONE ($159). Sets FLAG_LEIM_218_DONE ($128).

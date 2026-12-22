@@ -80,6 +80,33 @@ copargs D0:A920 +1 bank=90
 code D0:A923-D0:A925 m16 x16 t1
 copargs D0:A923 +1 bank=90
 code D0:A926-D0:A92B m16 x16 t1
+code D0:A930-D0:A932 m16 x16 t1
+copargs D0:A930 +2 bank=90
+code D0:A934-D0:A936 m16 x16 t1
+copargs D0:A934 +3 bank=90
+code D0:A939-D0:A93B m16 x16 t1
+copargs D0:A939 +4 bank=90 code16=2
+code D0:A93F-D0:A959 m16 x16 t1
+copargs D0:A957 +4 bank=90 code24=1
+code D0:A95D-D0:A95F m16 x16 t1
+copargs D0:A95D +3 bank=90
+code D0:A962-D0:A964 m16 x16 t1
+copargs D0:A962 +1 bank=90
+code D0:A965-D0:A969 m16 x16 t1
+copargs D0:A967 +3 bank=90
+code D0:A96C-D0:A971 m16 x16 t1
+copargs D0:A96F +2 bank=90
+code D0:A973-D0:A975 m16 x16 t1
+copargs D0:A973 +1 bank=90
+code D0:A976-D0:A97F m16 x16 t1
+copargs D0:A97D +7 bank=90
+code D0:A986-D0:A98B m16 x16 t1
+copargs D0:A989 +3 bank=90
+code D0:A98E-D0:A990 m16 x16 t1
+copargs D0:A98E +4 bank=90
+code D0:A994-D0:A996 m16 x16 t1
+copargs D0:A994 +3 bank=90
+code D0:A999-D0:A99C m16 x16 t1
 code D0:A9A1-D0:A9A3 m16 x16 t1
 copargs D0:A9A1 +2 bank=90
 code D0:A9A5-D0:A9A7 m16 x16 t1
@@ -132,6 +159,33 @@ copargs D0:AA31 +5 bank=90 code24=0
 code D0:AA38-D0:AA3A m16 x16 t1
 copargs D0:AA38 +2 bank=90
 code D0:AA3C-D0:AA3F m16 x16 t1
+code D0:AA44-D0:AA46 m16 x16 t1
+copargs D0:AA44 +4 bank=90 code16=2
+code D0:AA4A-D0:AA4C m16 x16 t1
+copargs D0:AA4A +3 bank=90 ptr24=0
+code D0:AA4F-D0:AA51 m16 x16 t1
+copargs D0:AA4F +1 bank=90
+code D0:AA52-D0:AA56 m16 x16 t1
+copargs D0:AA54 +1 bank=90
+code D0:AA57-D0:AA59 m16 x16 t1
+copargs D0:AA57 +5 bank=90 code16=0 code24=2
+code D0:AA5E-D0:AA63 m16 x16 t1
+copargs D0:AA61 +2 bank=90
+code D0:AA65-D0:AA67 m16 x16 t1
+copargs D0:AA65 +2 bank=90
+code D0:AA69-D0:AA6B m16 x16 t1
+copargs D0:AA69 +2 bank=90
+code D0:AA6D-D0:AA6F m16 x16 t1
+copargs D0:AA6D +4 bank=90
+code D0:AA73-D0:AA75 m16 x16 t1
+copargs D0:AA73 +4 bank=90
+code D0:AA79-D0:AA7B m16 x16 t1
+copargs D0:AA79 +4 bank=90
+code D0:AA7F-D0:AA81 m16 x16 t1
+copargs D0:AA7F +4 bank=90
+code D0:AA85-D0:AA87 m16 x16 t1
+copargs D0:AA85 +2 bank=90
+code D0:AA89-D0:AA8C m16 x16 t1
 code D0:AA91-D0:AA99 m16 x16 t1
 copargs D0:AA97 +2 bank=90
 code D0:AA9B-D0:AA9D m16 x16 t1

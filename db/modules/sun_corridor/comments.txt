@@ -6,3 +6,5 @@ D3:DEDC head gone.
 D3:DFBB head Map $282, the endless corridor in the sun: scrolling without edges (scrollMode bit 1), then six texts of the voice while the hero
 D3:DFBB head walks, and on to map $280.
 D3:DFBB head Map $282. Goes to map $280.
+D3:E1CB head Not used, no actor list names it: sets $1A5 when no monster is left.
+D3:E1CB head Tests $1A5. Sets $1A5.

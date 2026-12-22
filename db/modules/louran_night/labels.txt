@@ -1,6 +1,7 @@
 # <address> <kind> <name>     (docs/database.md of the toolkit)
 D3:8000 data LouranNight_EmptyTaskHeader
 D3:8003 routine LouranNight_EmptyTask
+D3:8004 routine LouranNight_UnusedWave
 D3:8023 data LouranNight_BarrelInRowHeader
 D3:8028 routine LouranNight_BarrelInRowScript
 D3:8039 local onScreen
@@ -20,6 +21,14 @@ D3:80EB local splinter1
 D3:80F3 local splinter2
 D3:80FB local splinter3
 D3:8103 local splinter4
+D3:810B data LouranNight_UnusedDoorStoneHeader
+D3:8110 routine LouranNight_UnusedDoorStoneScript
+D3:8120 local wait
+D3:812C local heroAtDoor
+D3:8135 routine LouranNight_UnusedDoorStoneHeroGoes
+D3:8157 data LouranNight_UnusedShopRemarkHeader
+D3:815C routine LouranNight_UnusedShopRemarkScript
+D3:816F local speaks
 D3:81C1 data LouranNight_RoomTriggerHeader
 D3:81C6 routine LouranNight_RoomTriggerScript
 D3:81D2 local playerThere
@@ -42,6 +51,13 @@ D3:8543 routine LouranNight_FirstLookScript
 D3:8603 data LouranNight_YomiScarfHeader
 D3:8608 routine LouranNight_YomiScarfScript
 D3:8614 local item34
+D3:86EC data LouranNight_UnusedMeilinHeader
+D3:86F1 routine LouranNight_UnusedMeilinScript
+D3:86F6 local wait
+D3:8706 local heroSeen
+D3:8708 local walks
+D3:8713 local talk
+D3:8729 routine LouranNight_UnusedMeilinBringsDog
 D3:888D data LouranNight_TurboAtGraveHeader
 D3:8892 routine LouranNight_TurboAtGraveScript
 D3:889C local stands

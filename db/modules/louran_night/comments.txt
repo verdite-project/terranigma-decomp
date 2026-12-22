@@ -1,6 +1,7 @@
 # <address> head|pre|eol <text>
 D3:8003 head Task of the outdoor maps that does nothing.
 D3:8003 head Maps $1A4 Louran, $1A5 W Side, $1A6 Square, $1A7 E Side, $1A8 N Side, $1A9 Cemetery.
+D3:8004 head Not used: a wave over both layers with two HDMA tables at 7E:5000 and 7E:5200.
 D3:8028 head Barrel (docs/story/louran_night.md). Lies still until it is on the screen and the hero comes within $20 pixels of its row; then it
 D3:8028 head rolls along the row towards him until a wall breaks it.
 D3:8028 head Maps $1AE, $1B3 Meilin's, $1C5 (3).
@@ -8,6 +9,10 @@ D3:8077 head The same for a column: rolls up or down towards the hero.
 D3:8077 head Maps $1B6 (4), $1C5 (3).
 D3:80BD head Script of the walls (EV_WALL_*, EV_TILE_CD) of a rolling barrel: sound, four splinters as children, then deletes the barrel. X =
 D3:80BD head actor.
+D3:8110 head Not used, no actor list names it: a thing to push; when it is out of the way the hero goes through to map $1C4.
+D3:8110 head Goes to map $1C4.
+D3:815C head Not used, no actor list names it: once ($131) the hero says that this must have been a shop.
+D3:815C head Tests $131. Sets $131.
 D3:81C6 head Map $1C7: sets $001 when the hero comes to the middle of the room.
 D3:81C6 head Map $1C7.
 D3:81DE head Room $1CD: Yomi warns that some of the dead are coming; the door is closed, down pressed there brings another warning. When the hero
@@ -24,6 +29,7 @@ D3:8543 head In front of the inn, once: the hero and Yomi see the walking dead; 
 D3:8543 head Map $1AB Front. Tests FLAG_LOURAN_DEAD_SEEN ($142). Sets FLAG_LOURAN_DEAD_SEEN ($142).
 D3:8608 head Map $1B5 after the Red Scarf ($34) was found, once: Yomi comes out of the box and speaks about it; FLAG_SCARF_TALK ($143).
 D3:8608 head Map $1B5 Meilin's. Tests FLAG_SCARF_TALK ($143). Sets FLAG_SCARF_TALK ($143).
+D3:86F1 head Not used, no actor list names it: an older meeting with Meilin, who walks to and fro in a room.
 D3:8892 head Meilin's dog Turbo in the cemetery, until FLAG_TURBO_HAS_SCARF ($134). Talked to with the Red Scarf selected he takes it and follows
 D3:8892 head the hero from then on, also over walls.
 D3:8892 head Map $1A9 Cemetery. Tests FLAG_TURBO_HAS_SCARF ($134). Sets FLAG_TURBO_HAS_SCARF ($134). Takes item $34.

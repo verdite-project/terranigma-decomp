@@ -32,6 +32,8 @@ D0:95FF head Maps $105 (4), $10B (12).
 D0:964F head Door of the shrine of Tower 1, until $101. When no monster is left the voice praises the hero, FLAG_TOWER1_TRIAL_DONE ($114); then
 D0:964F head the door opens to one who stands before it: map $106.
 D0:964F head Map $105. Tests $101, FLAG_TOWER1_TRIAL_DONE ($114). Sets FLAG_TOWER1_TRIAL_DONE ($114). Goes to map $106.
+D0:96B4 head Not used: what the guardian says after the trial, sets FLAG_TOWER1_TRIAL_DONE ($114). No code leads here.
+D0:96B4 head Sets FLAG_TOWER1_TRIAL_DONE ($114).
 D0:977B head Wandering soul on map $108: hint on the statues; FLAG_TOWER2_SOUL1_MET ($116).
 D0:977B head Map $108. Sets FLAG_TOWER2_SOUL1_MET ($116).
 D0:97D8 head Wandering soul on map $109: hint on the switches; FLAG_TOWER2_SOUL2_MET ($118).
@@ -99,6 +101,8 @@ D0:9F2D head The same from the left.
 D0:9F2D head Map $10F (4).
 D0:9F54 head Floor plates on map $10F that break away $3C frames after the hero has come within $30 pixels.
 D0:9F54 head Map $10F (8).
+D0:9F83 head Not used, no actor list names it: a plate that plays its animation until $001; flag $119 lets it be there only once.
+D0:9F83 head Tests $119. Sets $119.
 D0:9FA0 head Map $113, once: in the middle of the hall the guardian's voice speaks, the ways are taken away and the monsters come ($001). When
 D0:9FA0 head they are beaten ($002) the voice lets the hero go on; FLAG_TOWER3_TRIAL_DONE ($11A).
 D0:9FA0 head Map $113. Tests FLAG_TOWER3_TRIAL_DONE ($11A). Sets FLAG_TOWER3_TRIAL_DONE ($11A).

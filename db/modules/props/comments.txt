@@ -12,6 +12,7 @@ D0:F88D head scenes.
 D0:F8B8 head End of the break scripts of souls: the soul floats on its place for ever. X = actor.
 D0:F8BF head Resume point after a soul has spoken: it no longer talks, a second light (@secondLight) runs beside it, it bursts and is gone. When
 D0:F8BF head no slot for a child is free ($1FC0) it goes at once.
+D0:F902 head Not used, no actor list names it: a switch that works once; talking sets the flag of its parameter and makes the tile $FF.
 D0:F93A head Switch on a pedestal: A sets flag number parameter, A again clears it, and the button moves. On map $112 it works only once.
 D0:F93A head Maps $110 (8), $112 (2).
 D0:F999 head Row of spears in the right wall on map $110: they shoot out when the hero is within $60 pixels.

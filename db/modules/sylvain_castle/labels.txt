@@ -92,6 +92,10 @@ D1:A424 local gives
 D1:A4B3 data SylvainCastle_BlackOpalHeader
 D1:A4B8 routine SylvainCastle_BlackOpalScript
 D1:A4C8 local gives
+D1:A551 data SylvainCastle_UnusedRubyHeader
+D1:A556 routine SylvainCastle_UnusedRubyScript
+D1:A55D local gives
+D1:A56F local packFull
 D1:A5D6 data SylvainCastle_TopazHeader
 D1:A5DB routine SylvainCastle_TopazScript
 D1:A5EB local gives

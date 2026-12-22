@@ -442,6 +442,17 @@ copargs D1:A4E7 +2 bank=91
 code D1:A4EB-D1:A4ED m16 x16 t1
 copargs D1:A4EB +3 bank=91 code24=0
 code D1:A4F0-D1:A4F1 m16 x16 t1
+code D1:A556-D1:A558 m16 x16 t1
+copargs D1:A556 +2 bank=91
+code D1:A55A-D1:A55F m16 x16 t1
+copargs D1:A55D +2 bank=91 ptr16=0
+code D1:A561-D1:A565 m16 x16 t1
+copargs D1:A563 +3 bank=91 code16=1
+code D1:A568-D1:A56A m16 x16 t1
+copargs D1:A568 +2 bank=91
+code D1:A56C-D1:A571 m16 x16 t1
+copargs D1:A56F +3 bank=91
+code D1:A574-D1:A577 m16 x16 t1
 code D1:A5DB-D1:A5DD m16 x16 t1
 copargs D1:A5DB +2 bank=91
 code D1:A5DF-D1:A5E3 m16 x16 t1

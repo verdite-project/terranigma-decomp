@@ -20,6 +20,11 @@ D0:F8BF routine Prop_SoulVanishes
 D0:F8D3 local bursts
 D0:F8DB local secondLight
 D0:F8FA local delete
+D0:F8FD data Prop_UnusedSwitchHeader
+D0:F902 routine Prop_UnusedSwitchScript
+D0:F912 local pressed
+D0:F91E local delete
+D0:F921 local talk
 D0:F935 data Prop_LeverHeader
 D0:F93A routine Prop_LeverScript
 D0:F941 local down

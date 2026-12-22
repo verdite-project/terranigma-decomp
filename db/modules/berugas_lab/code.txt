@@ -114,7 +114,30 @@ copargs D1:C26D +1 bank=91
 code D1:C270-D1:C275 m16 x16 t1
 code D1:C27A-D1:C27C m16 x16 t1
 copargs D1:C27A +1 bank=91
-code D1:C27D-D1:C280 m16 x16 t1
+code D1:C27D-D1:C282 m16 x16 t1
+copargs D1:C280 +2 bank=91
+code D1:C284-D1:C286 m16 x16 t1
+copargs D1:C284 +2 bank=91
+code D1:C288-D1:C28C m16 x16 t1
+copargs D1:C28A +2 bank=91
+code D1:C28E-D1:C290 m16 x16 t1
+copargs D1:C28E +2 bank=91
+code D1:C292-D1:C296 m16 x16 t1
+copargs D1:C294 +2 bank=91
+code D1:C298-D1:C29A m16 x16 t1
+code D1:C29F-D1:C2A1 m16 x16 t1
+copargs D1:C29F +1 bank=91
+code D1:C2A2-D1:C2A4 m16 x16 t1
+copargs D1:C2A2 +2 bank=91
+code D1:C2A6-D1:C2A8 m16 x16 t1
+copargs D1:C2A6 +2 bank=91
+code D1:C2AA-D1:C2AE m16 x16 t1
+copargs D1:C2AC +2 bank=91
+code D1:C2B0-D1:C2B2 m16 x16 t1
+copargs D1:C2B0 +2 bank=91
+code D1:C2B4-D1:C2B8 m16 x16 t1
+copargs D1:C2B6 +2 bank=91
+code D1:C2BA-D1:C2BC m16 x16 t1
 code D1:C2C1-D1:C2C3 m16 x16 t1
 copargs D1:C2C1 +1 bank=91
 code D1:C2C4-D1:C2C6 m16 x16 t1
@@ -140,6 +163,36 @@ copargs D1:C334 +1 bank=91
 code D1:C337-D1:C33F m16 x16 t1
 copargs D1:C33D +1 bank=91
 code D1:C340-D1:C343 m16 x16 t1
+code D1:C348-D1:C34C m16 x16 t1
+copargs D1:C34A +4 bank=91 code16=2
+code D1:C350-D1:C353 m16 x16 t1
+copargs D1:C351 +2 bank=91
+code D1:C355-D1:C357 m16 x16 t1
+copargs D1:C355 +5 bank=91 code24=0
+code D1:C35C-D1:C360 m16 x16 t1
+copargs D1:C35E +1 bank=91
+code D1:C361-D1:C372 m16 x16 t1
+copargs D1:C370 +3 bank=91
+code D1:C375-D1:C37C m16 x16 t1
+copargs D1:C37A +3 bank=91
+code D1:C37F-D1:C386 m16 x16 t1
+copargs D1:C384 +3 bank=91
+code D1:C389-D1:C38E m16 x16 t1
+code D1:C393-D1:C397 m16 x16 t1
+copargs D1:C395 +4 bank=91 code16=2
+code D1:C39B-D1:C39E m16 x16 t1
+copargs D1:C39C +2 bank=91
+code D1:C3A0-D1:C3A2 m16 x16 t1
+copargs D1:C3A0 +5 bank=91 code24=0
+code D1:C3A7-D1:C3AB m16 x16 t1
+copargs D1:C3A9 +1 bank=91
+code D1:C3AC-D1:C3BD m16 x16 t1
+copargs D1:C3BB +3 bank=91
+code D1:C3C0-D1:C3C7 m16 x16 t1
+copargs D1:C3C5 +3 bank=91
+code D1:C3CA-D1:C3D1 m16 x16 t1
+copargs D1:C3CF +3 bank=91
+code D1:C3D4-D1:C3D9 m16 x16 t1
 code D1:C3DE-D1:C44A m16 x16 t1
 code D1:C4DD-D1:C4DF m16 x16 t1
 copargs D1:C4DD +2 bank=91
@@ -307,6 +360,12 @@ code D1:C796-D1:C798 m16 x16 t1
 copargs D1:C796 +3 bank=91
 code D1:C79B-D1:C79D m16 x16 t1
 copargs D1:C79B +3 bank=91 code24=0 end
+code D1:C7A0-D1:C7A2 m16 x16 t1
+copargs D1:C7A0 +1 bank=91
+code D1:C7A3-D1:C7A5 m16 x16 t1
+copargs D1:C7A3 +2 bank=91
+code D1:C7A7-D1:C7A9 m16 x16 t1
+copargs D1:C7A7 +3 bank=91 code24=0 end
 code D1:C7AC-D1:C7AE m16 x16 t1
 copargs D1:C7AC +4 bank=91 code16=2
 code D1:C7B2-D1:C7B4 m16 x16 t1

@@ -15,6 +15,7 @@ D0:B11E head Map $167, once: beside the thin rock wall the hero says that it loo
 D0:B11E head Map $167. Tests FLAG_ZUE_WALL_HINT ($1A3). Sets FLAG_ZUE_WALL_HINT ($1A3).
 D0:B1AF head Plant between the rocks on map $160, until FLAG_DARK_MORPH_BEATEN ($161): tells of rain and altars.
 D0:B1AF head Map $160.
+D0:B291 head Not used, no actor list names it: a second plant beside Zue_TalkingPlantScript whose text is only the name.
 D0:B2C3 head Map $171 after the ritual at Altar 1: a beam of light goes down over the empty place while the camera moves on; then map $162. The
 D0:B2C3 head hero is not seen.
 D0:B2C3 head Map $171. Goes to map $162.
@@ -60,6 +61,8 @@ D0:B7FF head Soul on map $16A; FLAG_ZUE_SOUL_11 ($711).
 D0:B7FF head Map $16A. Tests FLAG_ZUE_SOUL_11 ($711). Sets FLAG_ZUE_SOUL_11 ($711).
 D0:B834 head Soul on map $16B; FLAG_ZUE_SOUL_12 ($712).
 D0:B834 head Map $16B. Tests FLAG_ZUE_SOUL_12 ($712). Sets FLAG_ZUE_SOUL_12 ($712).
+D0:B86E head Not used, no actor list names it: closes five cells around $29-$2C/$2A-$2C until FLAG_ZUE_ALTAR2_DONE ($14B).
+D0:B86E head Tests FLAG_ZUE_ALTAR2_DONE ($14B).
 D0:B893 head Tree stump that closes the river on map $169 until FLAG_ZUE_ALTAR3_DONE ($14C).
 D0:B893 head Map $169. Tests FLAG_ZUE_ALTAR3_DONE ($14C).
 D0:B8B0 head Weak rock wall on map $167: when a monster throws the hero ($8000 in playerRequest) while he is beside it, it breaks;

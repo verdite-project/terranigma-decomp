@@ -213,3 +213,30 @@ copargs D4:F434 +3 bank=94 code24=0 end
 code D4:F43A-D4:F43C m16 x16 t1
 copargs D4:F43A +2 bank=94 ptr16=0
 code D4:F43E-D4:F441 m16 x16 t1
+code D4:F619-D4:F61D m16 x16 t1
+copargs D4:F61B +2 bank=94 code16=0
+code D4:F61F-D4:F621 m16 x16 t1
+copargs D4:F61F +2 bank=94 code16=0
+code D4:F623-D4:F627 m16 x16 t1
+copargs D4:F625 +1 bank=94
+code D4:F628-D4:F62E m16 x16 t1
+copargs D4:F62C +2 bank=94 ptr16=0
+code D4:F630-D4:F633 m16 x16 t1
+code D4:F664-D4:F668 m16 x16 t1
+copargs D4:F666 +2 bank=94 code16=0
+code D4:F66A-D4:F66C m16 x16 t1
+copargs D4:F66A +2 bank=94 code16=0
+code D4:F66E-D4:F672 m16 x16 t1
+copargs D4:F670 +1 bank=94
+code D4:F673-D4:F679 m16 x16 t1
+copargs D4:F677 +2 bank=94 ptr16=0
+code D4:F67B-D4:F67E m16 x16 t1
+code D4:F6C4-D4:F6C8 m16 x16 t1
+copargs D4:F6C6 +2 bank=94 code16=0
+code D4:F6CA-D4:F6CC m16 x16 t1
+copargs D4:F6CA +2 bank=94 code16=0
+code D4:F6CE-D4:F6D2 m16 x16 t1
+copargs D4:F6D0 +1 bank=94
+code D4:F6D3-D4:F6D9 m16 x16 t1
+copargs D4:F6D7 +2 bank=94 ptr16=0
+code D4:F6DB-D4:F6DE m16 x16 t1

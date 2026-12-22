@@ -23,6 +23,12 @@ D3:9B9B data MermaidTower_FishHeader
 D3:9BA0 routine MermaidTower_FishScript
 D3:9BA6 local animate
 D3:9BB3 local skip
+D3:9BBB data MermaidTower_UnusedPicture1Header
+D3:9BC0 routine MermaidTower_UnusedPicture1Script
+D3:9BC7 data MermaidTower_UnusedPicture2Header
+D3:9BCC routine MermaidTower_UnusedPicture2Script
+D3:9BD3 data MermaidTower_UnusedPicture3Header
+D3:9BD8 routine MermaidTower_UnusedPicture3Script
 D3:9BDF data MermaidTower_MermaidJumpsHeader
 D3:9BE4 routine MermaidTower_MermaidJumpsScript
 D3:9BEC local leapRight

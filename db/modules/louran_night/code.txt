@@ -7,7 +7,15 @@
 # immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
 #   (minus1: of the byte before it)
 # copargs <COP or BRK> +<n> ...  n bytes of parameters behind it; addresses among them at these offsets
-code D3:8003-D3:8004 m16 x16 t1
+code D3:8003-D3:800F m16 x16 t1
+copargs D3:800D +3 bank=93
+code D3:8012-D3:8014 m16 x16 t1
+copargs D3:8012 +2 bank=93
+code D3:8016-D3:8018 m16 x16 t1
+copargs D3:8016 +4 bank=93 ptr24=0
+code D3:801C-D3:801E m16 x16 t1
+copargs D3:801C +4 bank=93 ptr24=0
+code D3:8022-D3:8023 m16 x16 t1
 code D3:8028-D3:802A m16 x16 t1
 copargs D3:8028 +2 bank=93
 code D3:802C-D3:803B m16 x16 t1
@@ -58,6 +66,30 @@ copargs D3:80FB +1 bank=93
 code D3:80FE-D3:8105 m16 x16 t1
 copargs D3:8103 +1 bank=93
 code D3:8106-D3:810B m16 x16 t1
+code D3:8110-D3:8112 m16 x16 t1
+copargs D3:8110 +5 bank=93 code24=0
+code D3:8117-D3:8124 m16 x16 t1
+copargs D3:8122 +7 bank=93 code16=5
+code D3:812B-D3:812E m16 x16 t1
+copargs D3:812C +3 bank=93 code24=0
+code D3:8131-D3:8139 m16 x16 t1
+copargs D3:8137 +3 bank=93
+code D3:813C-D3:814C m16 x16 t1
+copargs D3:814A +8 bank=93
+code D3:8154-D3:8157 m16 x16 t1
+code D3:815C-D3:815E m16 x16 t1
+copargs D3:815C +2 bank=93
+code D3:8160-D3:8162 m16 x16 t1
+copargs D3:8160 +2 bank=93
+code D3:8164-D3:8171 m16 x16 t1
+copargs D3:816F +3 bank=93 code24=0
+code D3:8174-D3:8176 m16 x16 t1
+copargs D3:8174 +2 bank=93
+code D3:8178-D3:817A m16 x16 t1
+copargs D3:8178 +2 bank=93 ptr16=0
+code D3:817C-D3:8180 m16 x16 t1
+copargs D3:817E +4 bank=93 code24=1
+code D3:8184-D3:8187 m16 x16 t1
 code D3:81C6-D3:81CA m16 x16 t1
 copargs D3:81C8 +7 bank=93 code16=5
 code D3:81D1-D3:81D4 m16 x16 t1
@@ -187,6 +219,26 @@ copargs D3:8648 +1 bank=93
 code D3:864B-D3:864F m16 x16 t1
 copargs D3:864D +2 bank=93
 code D3:8651-D3:8654 m16 x16 t1
+code D3:86F1-D3:86F3 m16 x16 t1
+copargs D3:86F1 +3 bank=93
+code D3:86F6-D3:86F8 m16 x16 t1
+copargs D3:86F6 +7 bank=93 code16=5
+code D3:86FF-D3:8701 m16 x16 t1
+copargs D3:86FF +1 bank=93
+code D3:8702-D3:870A m16 x16 t1
+copargs D3:8708 +3 bank=93
+code D3:870D-D3:8715 m16 x16 t1
+copargs D3:8713 +1 bank=93
+code D3:8716-D3:871A m16 x16 t1
+copargs D3:8718 +2 bank=93 ptr16=0
+code D3:871C-D3:8720 m16 x16 t1
+copargs D3:871E +3 bank=93 ptr16=1 end
+jumptable D3:8723-D3:8729 bank=93 m16 x16
+code D3:8729-D3:872B m16 x16 t1
+copargs D3:8729 +2 bank=93 ptr16=0
+code D3:872D-D3:8733 m16 x16 t1
+copargs D3:8731 +1 bank=93
+code D3:8734-D3:8737 m16 x16 t1
 code D3:8892-D3:8894 m16 x16 t1
 copargs D3:8892 +2 bank=93
 code D3:8896-D3:889A m16 x16 t1

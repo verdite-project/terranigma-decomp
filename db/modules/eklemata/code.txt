@@ -339,6 +339,13 @@ copargs D0:E4DE +3 bank=90 ptr24=0
 code D0:E4E3-D0:E4E5 m16 x16 t1
 copargs D0:E4E3 +1 bank=90
 code D0:E4E6-D0:E4EB m16 x16 t1
+code D0:E4F0-D0:E4F4 m16 x16 t1
+copargs D0:E4F2 +7 bank=90 code16=5
+code D0:E4FB-D0:E4FD m16 x16 t1
+copargs D0:E4FB +7 bank=90 code16=5
+code D0:E504-D0:E507 m16 x16 t1
+copargs D0:E505 +6 bank=90 code16=4
+code D0:E50D-D0:E51A m16 x16 t1
 code D0:E51F-D0:E53E m16 x16 t1
 copargs D0:E53C +6 bank=90 code16=4
 code D0:E544-D0:E555 m16 x16 t1

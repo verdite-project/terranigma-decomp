@@ -1,9 +1,11 @@
 # Register contexts. Format: docs/database.md of the toolkit.
 D1:C0EA-D1:C4D8 X=Actor Y=Actor
+D1:C280-D1:C29A X=Task Y=Actor scope=task
 D1:C2D1-D1:C2F1 X=Task Y=Actor scope=task
 D1:C2F4-D1:C30D X=Task Y=Actor scope=task
 D1:C310-D1:C329 X=Task Y=Actor scope=task
 D1:C4D8-D1:C8F5 X=Actor Y=Actor
+D1:C7A0-D1:C88F X=Task Y=Actor scope=task
 D1:C8C8-D1:C8D9 X=Task Y=Actor scope=task
 D1:C8DC-D1:C8F5 X=Task Y=Actor scope=task
 D1:C8F5-D1:D0B1 X=Actor Y=Actor

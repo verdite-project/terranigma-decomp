@@ -383,7 +383,11 @@ code D0:96A3-D0:96A5 m16 x16 t1
 copargs D0:96A3 +2 bank=90
 code D0:96A7-D0:96A9 m16 x16 t1
 copargs D0:96A7 +8 bank=90
-code D0:96B1-D0:96B4 m16 x16 t1
+code D0:96B1-D0:96B6 m16 x16 t1
+copargs D0:96B4 +2 bank=90 ptr16=0
+code D0:96B8-D0:96BC m16 x16 t1
+copargs D0:96BA +2 bank=90
+code D0:96BE-D0:96C1 m16 x16 t1
 code D0:977B-D0:977D m16 x16 t1
 copargs D0:977B +2 bank=90 code16=0
 code D0:977F-D0:9784 m16 x16 t1
@@ -852,6 +856,15 @@ copargs D0:9F73 +1 bank=90
 code D0:9F76-D0:9F78 m16 x16 t1
 copargs D0:9F76 +1 bank=90
 code D0:9F79-D0:9F7E m16 x16 t1
+code D0:9F83-D0:9F85 m16 x16 t1
+copargs D0:9F83 +2 bank=90
+code D0:9F87-D0:9F89 m16 x16 t1
+copargs D0:9F87 +2 bank=90
+code D0:9F8B-D0:9F8F m16 x16 t1
+copargs D0:9F8D +1 bank=90
+code D0:9F90-D0:9F94 m16 x16 t1
+copargs D0:9F92 +4 bank=90 code16=2
+code D0:9F98-D0:9F9B m16 x16 t1
 code D0:9FA0-D0:9FA2 m16 x16 t1
 copargs D0:9FA0 +2 bank=90
 code D0:9FA4-D0:9FA8 m16 x16 t1

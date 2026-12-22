@@ -2,100 +2,107 @@
 D4:8005 head Guard in front of the way into the castle, with occupied cells on both sides. Answers left and right pressed at his side with a
 D4:8005 head warning. He is gone while only one of $05F and $072 is set; other text after $072.
 D4:8005 head Map $09C 1F. Tests $05F, $072.
-D4:81D3 head Guard in the quarters. Talks about the Princess; sleeps once the guards are drugged ($065 without FLAG_PORTRAIT_FOUND ($148)).
-D4:81D3 head Map $0A3 Quarters. Tests $065, FLAG_PORTRAIT_FOUND ($148).
+D4:8051 head Not used: another text of the guard in front of the way into the castle.
+D4:8173 head Not used, no actor list names it: a guard who sends candidates to the room at the back; asleep in the drugged night.
+D4:8173 head Tests FLAG_CASTLE_DRUGGED ($065), FLAG_PORTRAIT_FOUND ($148).
+D4:81D3 head Guard in the quarters. Talks about the Princess; sleeps once the guards are drugged (FLAG_CASTLE_DRUGGED ($065) without
+D4:81D3 head FLAG_PORTRAIT_FOUND ($148)).
+D4:81D3 head Map $0A3 Quarters. Tests FLAG_CASTLE_DRUGGED ($065), FLAG_PORTRAIT_FOUND ($148).
 D4:827D head Second guard in the quarters, looks left. Tells where the Princess is from; sleeps once the guards are drugged.
-D4:827D head Map $0A3 Quarters. Tests $065, FLAG_PORTRAIT_FOUND ($148).
+D4:827D head Map $0A3 Quarters. Tests FLAG_CASTLE_DRUGGED ($065), FLAG_PORTRAIT_FOUND ($148).
 D4:830B head Third guard in the quarters, looks right. Three texts in turn about the thief he caught; clears $08D. Sleeps once the guards are
 D4:830B head drugged.
-D4:830B head Map $0A3 Quarters. Tests $065, FLAG_PORTRAIT_FOUND ($148). Clears $08D.
+D4:830B head Map $0A3 Quarters. Tests FLAG_CASTLE_DRUGGED ($065), FLAG_PORTRAIT_FOUND ($148). Clears $08D.
 D4:843E head Guard who blocks the corridor, two texts in turn. He is there except in the night when the guards are drugged, when
 D4:843E head LoireCastle_FallenGuardScript takes his place.
-D4:843E head Map $0B4. Tests $065, FLAG_PORTRAIT_FOUND ($148).
+D4:843E head Map $0B4. Tests FLAG_CASTLE_DRUGGED ($065), FLAG_PORTRAIT_FOUND ($148).
 D4:845C head The same guard asleep on the floor in the drugged night: a thing that the hero can push aside (Prop_PushScript).
-D4:845C head Map $0B4. Tests $065, FLAG_PORTRAIT_FOUND ($148).
+D4:845C head Map $0B4. Tests FLAG_CASTLE_DRUGGED ($065), FLAG_PORTRAIT_FOUND ($148).
 D4:84F8 head Guard of the lounge ($0A9) and of the hall in front of it ($0AB); gone once exactly one of FLAG_CANDIDATES_CALLED ($060) and
 D4:84F8 head FLAG_AUDIENCE_OVER ($06E) is set. In the hall he asks whether the hero wants to marry the Princess and closes the way to the right
 D4:84F8 head until he says so; pressed at his side he corrects who goes the wrong way. In the lounge he waits for FLAG_CANDIDATES_CALLED ($060),
 D4:84F8 head walks to the candidates and calls the last of them.
 D4:84F8 head Maps $0A9 Lounge, $0AB. Tests FLAG_CANDIDATES_CALLED ($060), FLAG_AUDIENCE_OVER ($06E), FLAG_GROOM_CANDIDATE ($05A). Sets
 D4:84F8 head FLAG_GROOM_CANDIDATE ($05A).
-D4:89BD head Guard in the jail. After $065 he sleeps, and the key can be taken from him.
-D4:89BD head Map $0AD Jail. Tests $065.
+D4:89BD head Guard in the jail. After FLAG_CASTLE_DRUGGED ($065) he sleeps, and the key can be taken from him.
+D4:89BD head Map $0AD Jail. Tests FLAG_CASTLE_DRUGGED ($065).
 D4:8A0F head Guard at the left side of a passage, looks to the right. Asleep in the drugged night.
-D4:8A0F head Maps $09C 1F, $0AC 2F. Tests $065, FLAG_PORTRAIT_FOUND ($148).
+D4:8A0F head Maps $09C 1F, $0AC 2F. Tests FLAG_CASTLE_DRUGGED ($065), FLAG_PORTRAIT_FOUND ($148).
 D4:8A43 head Guard at the right side of a passage, looks to the left. Asleep in the drugged night.
-D4:8A43 head Maps $09C 1F, $0AC 2F. Tests $065, FLAG_PORTRAIT_FOUND ($148).
+D4:8A43 head Maps $09C 1F, $0AC 2F. Tests FLAG_CASTLE_DRUGGED ($065), FLAG_PORTRAIT_FOUND ($148).
 D4:8A77 head The four guards along the way to the throne: parameter 1 looks left, 2 looks right. Asleep in the drugged night.
-D4:8A77 head Map $0A8 Chamber (4). Tests $065, FLAG_PORTRAIT_FOUND ($148).
+D4:8A77 head Map $0A8 Chamber (4). Tests FLAG_CASTLE_DRUGGED ($065), FLAG_PORTRAIT_FOUND ($148).
 D4:8AE3 head Librarian. Question with three answers, no flags. Asleep in the drugged night.
-D4:8AE3 head Map $0A5 Library. Tests $065, FLAG_PORTRAIT_FOUND ($148).
+D4:8AE3 head Map $0A5 Library. Tests FLAG_CASTLE_DRUGGED ($065), FLAG_PORTRAIT_FOUND ($148).
 D4:8C0B head The four books of the library, one text for each parameter: 1 report about a thief, 2 illness of the daughter of Storkolm's mayor, 3
 D4:8C0B head campaign against Storkolm, 4 the forest after it.
 D4:8C0B head Map $0A5 Library (4).
 D4:8F45 head Guest of the dining hall. On the first visit (until FLAG_KING_GOSSIP_HEARD ($059)) the camera goes to the table and he and the maid
 D4:8F45 head talk about King and Princess; FLAG_KING_GOSSIP_HEARD ($059) ends it, and he walks about. Asleep in the drugged night. $001 and $002
 D4:8F45 head give the others their cues.
-D4:8F45 head Map $0A4 Dining. Tests FLAG_KING_GOSSIP_HEARD ($059), $065, FLAG_PORTRAIT_FOUND ($148). Sets $014, FLAG_KING_GOSSIP_HEARD ($059).
+D4:8F45 head Map $0A4 Dining. Tests FLAG_KING_GOSSIP_HEARD ($059), FLAG_CASTLE_DRUGGED ($065), FLAG_PORTRAIT_FOUND ($148). Sets $014,
+D4:8F45 head FLAG_KING_GOSSIP_HEARD ($059).
 D4:917A head Woman of the dining hall: listens in the scene of LoireCastle_DinerScript, then walks to her place and wanders. Two texts in turn.
 D4:917A head Asleep in the drugged night.
-D4:917A head Map $0A4 Dining. Tests FLAG_KING_GOSSIP_HEARD ($059), $065, FLAG_PORTRAIT_FOUND ($148).
+D4:917A head Map $0A4 Dining. Tests FLAG_KING_GOSSIP_HEARD ($059), FLAG_CASTLE_DRUGGED ($065), FLAG_PORTRAIT_FOUND ($148).
 D4:92C5 head Cook. Takes part in the gossip scene, then walks between pot and shelf. While the hero stands at the pot she warns him off; after
-D4:92C5 head the potion is in it ($065 without FLAG_COOK_SENT_HERO_OUT ($25A)) she declares dinner ready and sends him out of the castle.
-D4:92C5 head Map $0A4 Dining. Tests FLAG_KING_GOSSIP_HEARD ($059), $065, FLAG_PORTRAIT_FOUND ($148), FLAG_COOK_SENT_HERO_OUT ($25A). Sets
-D4:92C5 head FLAG_COOK_SENT_HERO_OUT ($25A). Goes to map $002.
+D4:92C5 head the potion is in it (FLAG_CASTLE_DRUGGED ($065) without FLAG_COOK_SENT_HERO_OUT ($25A)) she declares dinner ready and sends him out
+D4:92C5 head of the castle.
+D4:92C5 head Map $0A4 Dining. Tests FLAG_KING_GOSSIP_HEARD ($059), FLAG_CASTLE_DRUGGED ($065), FLAG_PORTRAIT_FOUND ($148),
+D4:92C5 head FLAG_COOK_SENT_HERO_OUT ($25A). Sets FLAG_COOK_SENT_HERO_OUT ($25A). Goes to map $002.
 D4:9434 head Maid in a guest room, walks about. Asleep in the drugged night.
-D4:9434 head Map $0A6. Tests $065, FLAG_PORTRAIT_FOUND ($148).
+D4:9434 head Map $0A6. Tests FLAG_CASTLE_DRUGGED ($065), FLAG_PORTRAIT_FOUND ($148).
 D4:94A0 head Maid in the other guest room, tells about a guest with long hair. Asleep in the drugged night.
-D4:94A0 head Map $0A7. Tests $065, FLAG_PORTRAIT_FOUND ($148).
+D4:94A0 head Map $0A7. Tests FLAG_CASTLE_DRUGGED ($065), FLAG_PORTRAIT_FOUND ($148).
 D4:953A head Maid on the upper floor in front of the rooms of King and Princess. Asleep in the drugged night.
-D4:953A head Maps $0B5 3F, $0B6 3F. Tests $065, FLAG_PORTRAIT_FOUND ($148).
-D4:95BD head The thief in the cell. Before $065 he only chats; after it he asks for the key (FLAG_JAIL_KEY_PROMISED ($066) yes,
-D4:95BD head FLAG_THIEF_REFUSED ($067) no). When the door of the cell is open (the tile beside him has changed) he comes out, thanks, sets
+D4:953A head Maps $0B5 3F, $0B6 3F. Tests FLAG_CASTLE_DRUGGED ($065), FLAG_PORTRAIT_FOUND ($148).
+D4:95BD head The thief in the cell. Before FLAG_CASTLE_DRUGGED ($065) he only chats; after it he asks for the key (FLAG_JAIL_KEY_PROMISED ($066)
+D4:95BD head yes, FLAG_THIEF_REFUSED ($067) no). When the door of the cell is open (the tile beside him has changed) he comes out, thanks, sets
 D4:95BD head FLAG_THIEF_FREED ($069) and walks out of the jail; he pushes past the hero on the way.
-D4:95BD head Map $0AD Jail. Tests FLAG_THIEF_FREED ($069), $065, FLAG_JAIL_KEY_PROMISED ($066), FLAG_THIEF_REFUSED ($067). Sets FLAG_THIEF_FREED
-D4:95BD head ($069), FLAG_THIEF_REFUSED ($067), FLAG_JAIL_KEY_PROMISED ($066).
+D4:95BD head Map $0AD Jail. Tests FLAG_THIEF_FREED ($069), FLAG_CASTLE_DRUGGED ($065), FLAG_JAIL_KEY_PROMISED ($066), FLAG_THIEF_REFUSED ($067).
+D4:95BD head Sets FLAG_THIEF_FREED ($069), FLAG_THIEF_REFUSED ($067), FLAG_JAIL_KEY_PROMISED ($066).
 D4:9CB9 head The locked door of the cell: a text, until FLAG_THIEF_FREED ($069).
 D4:9CB9 head Map $0AD Jail. Tests FLAG_THIEF_FREED ($069).
 D4:9D0D head Beds and benches at the bottom of a room, which heal: talking to one makes the hero sit, plays the healing sound and fills his life;
 D4:9D0D head the thing then is used up until the room is entered again.
 D4:9D0D head Maps $0A4 Dining (4), $0A6.
 D4:9D3F head Player script: pose $21 of set 0, then control back. Also used by CA:A4DE.
-D4:9D5D head Candidate in the lounge, looks left. Gone after $065.
-D4:9D5D head Map $0A9 Lounge. Tests $065.
-D4:9DA4 head Candidate who boasts of his strength. Gone after $065.
-D4:9DA4 head Map $0A9 Lounge. Tests $065.
-D4:9DFB head Candidate who wants an easy life. Gone after $065.
-D4:9DFB head Map $0A9 Lounge. Tests $065.
+D4:9D5D head Candidate in the lounge, looks left. Gone after FLAG_CASTLE_DRUGGED ($065).
+D4:9D5D head Map $0A9 Lounge. Tests FLAG_CASTLE_DRUGGED ($065).
+D4:9DA4 head Candidate who boasts of his strength. Gone after FLAG_CASTLE_DRUGGED ($065).
+D4:9DA4 head Map $0A9 Lounge. Tests FLAG_CASTLE_DRUGGED ($065).
+D4:9DFB head Candidate who wants an easy life. Gone after FLAG_CASTLE_DRUGGED ($065).
+D4:9DFB head Map $0A9 Lounge. Tests FLAG_CASTLE_DRUGGED ($065).
 D4:9E56 head Royd among the candidates. The first talk sets FLAG_CANDIDATES_CALLED ($060), which brings the guard who calls the candidates. Gone
-D4:9E56 head after $065.
-D4:9E56 head Map $0A9 Lounge. Tests $065, FLAG_CANDIDATES_CALLED ($060). Sets FLAG_CANDIDATES_CALLED ($060).
+D4:9E56 head after FLAG_CASTLE_DRUGGED ($065).
+D4:9E56 head Map $0A9 Lounge. Tests FLAG_CASTLE_DRUGGED ($065), FLAG_CANDIDATES_CALLED ($060). Sets FLAG_CANDIDATES_CALLED ($060).
 D4:A044 head Butler beside the throne. Sends the hero to King and Princess first (FLAG_KING_GREETED ($0E8) and FLAG_PRINCESS_MET ($063)), then
 D4:A044 head explains the task; a yes sets FLAG_GROOM_TASK_TAKEN ($061). After FLAG_PORTRAIT_FOUND ($148) he wants to hear the report. Asleep in
 D4:A044 head the drugged night.
-D4:A044 head Map $0A8 Chamber. Tests $065, FLAG_PORTRAIT_FOUND ($148), FLAG_GROOM_TASK_TAKEN ($061), FLAG_KING_GREETED ($0E8), FLAG_PRINCESS_MET
-D4:A044 head ($063). Sets FLAG_GROOM_TASK_TAKEN ($061).
+D4:A044 head Map $0A8 Chamber. Tests FLAG_CASTLE_DRUGGED ($065), FLAG_PORTRAIT_FOUND ($148), FLAG_GROOM_TASK_TAKEN ($061), FLAG_KING_GREETED
+D4:A044 head ($0E8), FLAG_PRINCESS_MET ($063). Sets FLAG_GROOM_TASK_TAKEN ($061).
 D4:A418 head The King on his throne, except in the drugged night. Turns his head to the hero. When LoireCastle_FydaScript sets $006 he ends the
 D4:A418 head audience: FLAG_AUDIENCE_OVER ($06E), clears $076, back to the hall $0AB.
-D4:A418 head Map $0A8 Chamber. Tests $065, FLAG_PORTRAIT_FOUND ($148). Sets FLAG_AUDIENCE_OVER ($06E). Clears $076. Goes to map $0AB.
+D4:A418 head Map $0A8 Chamber. Tests FLAG_CASTLE_DRUGGED ($065), FLAG_PORTRAIT_FOUND ($148). Sets FLAG_AUDIENCE_OVER ($06E). Clears $076. Goes to
+D4:A418 head map $0AB.
 D4:A524 head What the King says (the sprite is LoireCastle_KingScript). First talk sets FLAG_KING_GREETED ($0E8). After FLAG_PORTRAIT_FOUND
 D4:A524 head ($148) the talk leads to map $204, the memory of the Princess. Gone after $06D.
-D4:A524 head Map $0A8 Chamber. Tests $06D, $065, FLAG_PORTRAIT_FOUND ($148), FLAG_GROOM_TASK_TAKEN ($061). Sets FLAG_KING_GREETED ($0E8). Goes to
-D4:A524 head map $204.
+D4:A524 head Map $0A8 Chamber. Tests $06D, FLAG_CASTLE_DRUGGED ($065), FLAG_PORTRAIT_FOUND ($148), FLAG_GROOM_TASK_TAKEN ($061). Sets
+D4:A524 head FLAG_KING_GREETED ($0E8). Goes to map $204.
 D4:A650 head The Princess on her throne. The first talk is one-sided (FLAG_PRINCESS_MET ($063)). When the hero comes back from the memory ($06D
 D4:A650 head without FLAG_AUDIENCE_OVER ($06E)) she stands up and cries out; $005 starts Fyda, $006 ends it.
-D4:A650 head Map $0A8 Chamber. Tests $065, FLAG_PORTRAIT_FOUND ($148), $06D, FLAG_AUDIENCE_OVER ($06E), FLAG_PRINCESS_MET ($063). Sets
-D4:A650 head FLAG_PRINCESS_MET ($063), $014.
+D4:A650 head Map $0A8 Chamber. Tests FLAG_CASTLE_DRUGGED ($065), FLAG_PORTRAIT_FOUND ($148), $06D, FLAG_AUDIENCE_OVER ($06E), FLAG_PRINCESS_MET
+D4:A650 head ($063). Sets FLAG_PRINCESS_MET ($063), $014.
 D4:A7FE head Fyda, attendant of the Princess. First talk sets FLAG_FYDA_MET_AT_COURT ($062), later talk needs FLAG_GROOM_TASK_TAKEN ($061). When
 D4:A7FE head the Princess cries out ($005) she runs to her and sets $006 for LoireCastle_KingScript.
-D4:A7FE head Map $0A8 Chamber. Tests $065, FLAG_PORTRAIT_FOUND ($148), FLAG_GROOM_TASK_TAKEN ($061), FLAG_FYDA_MET_AT_COURT ($062). Sets
-D4:A7FE head FLAG_FYDA_MET_AT_COURT ($062).
+D4:A7FE head Map $0A8 Chamber. Tests FLAG_CASTLE_DRUGGED ($065), FLAG_PORTRAIT_FOUND ($148), FLAG_GROOM_TASK_TAKEN ($061), FLAG_FYDA_MET_AT_COURT
+D4:A7FE head ($062). Sets FLAG_FYDA_MET_AT_COURT ($062).
 D4:A949 head Corridor $0B1 in the drugged night: the Princess, awake, walks up to the hero, does not answer and walks away on his free side. Sets
 D4:A949 head FLAG_NIGHT_PRINCESS_MET ($075), FLAG_NIGHT_PRINCESS_LEFT ($06A). $001 and $002 with LoireCastle_NightYomiScript.
-D4:A949 head Map $0B1. Tests FLAG_PORTRAIT_FOUND ($148), $065, FLAG_NIGHT_PRINCESS_MET ($075). Sets FLAG_NIGHT_PRINCESS_MET ($075),
-D4:A949 head FLAG_NIGHT_PRINCESS_LEFT ($06A).
+D4:A949 head Map $0B1. Tests FLAG_PORTRAIT_FOUND ($148), FLAG_CASTLE_DRUGGED ($065), FLAG_NIGHT_PRINCESS_MET ($075). Sets FLAG_NIGHT_PRINCESS_MET
+D4:A949 head ($075), FLAG_NIGHT_PRINCESS_LEFT ($06A).
 D4:AAC1 head Yomi comes out of the box after the Princess has left and comments on it.
-D4:AAC1 head Map $0B1. Tests FLAG_PORTRAIT_FOUND ($148), $065, FLAG_NIGHT_PRINCESS_LEFT ($06A).
+D4:AAC1 head Map $0B1. Tests FLAG_PORTRAIT_FOUND ($148), FLAG_CASTLE_DRUGGED ($065), FLAG_NIGHT_PRINCESS_LEFT ($06A).
 D4:AAFF head The King asleep in his bed in room $0B3: animation only.
 D4:AAFF head Map $0B3 King.
 D4:AB0F head What the King says in his sleep: do not touch the statue.

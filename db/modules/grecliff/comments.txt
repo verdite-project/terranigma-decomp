@@ -8,9 +8,13 @@ D0:A8BD head Boulders in the way on maps $154 and $165: only weapon $83 breaks t
 D0:A8BD head Maps $154 (4), $165 (2).
 D0:A900 head Floor pieces on map $156: fall one by one at random when the monster Quaker shakes the ground ($01E), and leave holes.
 D0:A900 head Map $156 (17). Tests $01E.
+D0:A930 head Not used, no actor list names it: a stone that the hero pushes to the left into a hole ($12C); then it stays there.
+D0:A930 head Tests $12C. Sets $12C.
 D0:A9A1 head Map $157, once: as soon as the hero has weapon $83 a boulder falls and shuts him in; a hit with that weapon breaks it,
 D0:A9A1 head FLAG_GRECLIFF_BOULDER_BROKEN ($19E).
 D0:A9A1 head Map $157. Tests FLAG_GRECLIFF_BOULDER_BROKEN ($19E). Sets FLAG_GRECLIFF_BOULDER_BROKEN ($19E).
+D0:AA44 head Not used, no actor list names it: a thing that breaks when it is hit ($12D) and changes four tiles.
+D0:AA44 head Tests $12D. Sets $12D.
 D0:AA91 head Maps $15A and $15B: the hero falls through the shaft, faster and faster up to 8 pixels in a frame, then at that speed; left and
 D0:AA91 head right steer 2 pixels.
 D0:AA91 head Maps $15A, $15B.

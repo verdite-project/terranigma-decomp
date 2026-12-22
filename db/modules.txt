@@ -220,7 +220,8 @@ D3:BCB5-D3:C4F8  lab_tower  lab_tower/machines.s  run=93
 D3:C4F8-D3:D2AE  airship  airship/deck.s  run=93
 D3:D2AE-D3:DB82  airship  airship/bombs.s  run=93
 D3:DB82-D3:DECA  underworld  underworld/elder_at_portal.s  run=93
-D3:DECA-D4:0000  sun_corridor  sun_corridor/corridor.s  run=93
+D3:DECA-D3:E1DE  sun_corridor  sun_corridor/corridor.s  run=93
+D3:E1DE-D4:0000  debug  debug/test_people.s  run=93
 D4:0000-D4:8000  data  data/bank_d4_lo.s
 D4:8000-D4:8ADE  loire_castle  loire_castle/guards.s  run=94
 D4:8ADE-D4:95B8  loire_castle  loire_castle/household.s  run=94

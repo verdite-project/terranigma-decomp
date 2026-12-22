@@ -66,3 +66,15 @@ D4:F41C entry Quatro_MassageDancerAsksToGoOn
 D4:F423 entry Quatro_MassageDancerContent
 D4:F42A routine Quatro_MassageDancerSaysYes
 D4:F43A routine Quatro_MassageDancerSaysNo
+D4:F614 data Quatro_UnusedMan1Header
+D4:F619 routine Quatro_UnusedMan1Script
+D4:F61F local stands
+D4:F62C local talk
+D4:F65F data Quatro_UnusedMan2Header
+D4:F664 routine Quatro_UnusedMan2Script
+D4:F66A local stands
+D4:F677 local talk
+D4:F6BF data Quatro_UnusedMan3Header
+D4:F6C4 routine Quatro_UnusedMan3Script
+D4:F6CA local stands
+D4:F6D7 local talk

@@ -1,6 +1,8 @@
 # <address> <kind> <name>     (docs/database.md of the toolkit)
 D3:C4F8 data Airship_ArrivalHeader
 D3:C4FD routine Airship_ArrivalScript
+D3:C54A routine Airship_UnusedFadeSlow
+D3:C565 routine Airship_UnusedFadeFast
 D3:C580 data Airship_ShakeHeader
 D3:C585 routine Airship_ShakeScript
 D3:C590 data Airship_DeckColorsHeader

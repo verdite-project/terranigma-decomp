@@ -77,3 +77,10 @@ D1:FA7C data Rebirth_SurfaceYomiHeader
 D1:FA81 routine Rebirth_SurfaceYomiScript
 D1:FA9B local stands
 D1:FAA8 local leaves
+D1:FADA routine Rebirth_UnusedFarewell
+D1:FB1D local redDone
+D1:FB7F data Rebirth_UnusedHeroArms
+D1:FDF7 data Rebirth_UnusedYomiHeader
+D1:FDFC routine Rebirth_UnusedYomiScript
+D1:FE16 local stands
+D1:FE23 local leaves

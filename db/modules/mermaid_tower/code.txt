@@ -86,6 +86,15 @@ copargs D3:9BA0 +2 bank=93
 code D3:9BA4-D3:9BA8 m16 x16 t1
 copargs D3:9BA6 +2 bank=93
 code D3:9BAA-D3:9BBB m16 x16 t1
+code D3:9BC0-D3:9BC2 m16 x16 t1
+copargs D3:9BC0 +2 bank=93
+code D3:9BC4-D3:9BC7 m16 x16 t1
+code D3:9BCC-D3:9BCE m16 x16 t1
+copargs D3:9BCC +2 bank=93
+code D3:9BD0-D3:9BD3 m16 x16 t1
+code D3:9BD8-D3:9BDA m16 x16 t1
+copargs D3:9BD8 +2 bank=93
+code D3:9BDC-D3:9BDF m16 x16 t1
 code D3:9BE4-D3:9BE6 m16 x16 t1
 copargs D3:9BE4 +2 bank=93
 code D3:9BE8-D3:9BEA m16 x16 t1

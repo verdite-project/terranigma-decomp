@@ -57,6 +57,17 @@ copargs D0:F8E9 +1 bank=90
 code D0:F8EC-D0:F8F6 m16 x16 t1
 copargs D0:F8F4 +3 bank=90 code24=0
 code D0:F8F9-D0:F8FD m16 x16 t1
+code D0:F902-D0:F90D m16 x16 t1
+copargs D0:F90B +2 bank=90 code16=0
+code D0:F90F-D0:F914 m16 x16 t1
+copargs D0:F912 +1 bank=90
+code D0:F915-D0:F917 m16 x16 t1
+copargs D0:F915 +4 bank=90
+code D0:F91B-D0:F92D m16 x16 t1
+copargs D0:F92B +2 bank=90 code16=0
+code D0:F92F-D0:F931 m16 x16 t1
+copargs D0:F92F +3 bank=90 code24=0
+code D0:F934-D0:F935 m16 x16 t1
 code D0:F93A-D0:F93C m16 x16 t1
 copargs D0:F93A +2 bank=90 code16=0
 code D0:F93E-D0:F943 m16 x16 t1
