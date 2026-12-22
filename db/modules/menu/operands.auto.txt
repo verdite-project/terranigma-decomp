@@ -1,7 +1,7 @@
 # Operand expressions derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
-C5:A1E6 .loword(Player_Stand)  # ptrimm, trace.txt:1942
-C5:A3D6 .loword(MenuTiles_End)  # ptrimm, trace.txt:1943
+C5:A1E6 .loword(Player_Stand)  # ptrimm, trace.txt:1944
+C5:A3D6 .loword(MenuTiles_End)  # ptrimm, trace.txt:1945
 C5:A525 .loword(Extra_TilesEBF02F)  # ptrimm, trace.txt:684
 C5:A52A ^Extra_TilesEBF02F  # ptr24 bank byte of the pointer at C5:A525
 C5:A5AF .loword(Map004_Tiles0)  # ptrimm, seeds.txt:448
@@ -16,14 +16,14 @@ C5:A8FD .loword(Extra_TilesE35DD5)  # ptrimm, trace.txt:694
 C5:A902 ^Extra_TilesE35DD5  # ptr24 bank byte of the pointer at C5:A8FD
 C5:A97E .loword(Extra_TilesEBF02F)  # ptrimm, trace.txt:699
 C5:A983 ^Extra_TilesEBF02F  # ptr24 bank byte of the pointer at C5:A97E
-C5:B847 .loword(Cursor_RestScript)  # ptrimm, trace.txt:1944
-C5:BB9E .loword(Cursor_RestScript)  # ptrimm, trace.txt:1945
-C5:BBF7 .loword(Cursor_GoHomeScript)  # ptrimm, trace.txt:1946
+C5:B847 .loword(Cursor_RestScript)  # ptrimm, trace.txt:1946
+C5:BB9E .loword(Cursor_RestScript)  # ptrimm, trace.txt:1947
+C5:BBF7 .loword(Cursor_GoHomeScript)  # ptrimm, trace.txt:1948
 C5:BC1F .loword(Extra_PaletteF1E971)  # mvn source of C5:BC2A
 C5:BC2A Extra_PaletteF1E971,$7F0000  # mvn bank of C5:BC2A
-C5:BC3E .loword(Cursor_RestScript)  # ptrimm, trace.txt:1947
-C5:BF47 .loword(Cursor_RestScript)  # ptrimm, trace.txt:1948
-C5:C482 .loword(MenuWave_EndTask)  # ptrimm, trace.txt:1949
+C5:BC3E .loword(Cursor_RestScript)  # ptrimm, trace.txt:1949
+C5:BF47 .loword(Cursor_RestScript)  # ptrimm, trace.txt:1950
+C5:C482 .loword(MenuWave_EndTask)  # ptrimm, trace.txt:1951
 C5:C4E7 .loword(MenuWave_Colors)  # mvn source of C5:C4F0
 C5:C4F0 MenuWave_Colors,$7E0000  # mvn bank of C5:C4F0
 C5:C4F3 .loword(MenuWave_Colors)  # mvn source of C5:C4F9
@@ -39,8 +39,8 @@ C5:C604 .loword(MenuWave_MathOffLines)  # ptrarg Y of the call at C5:C607
 C5:C60E ^MenuWave_NoWindowLines  # ptrarg bank of the call at C5:C613
 C5:C610 .loword(MenuWave_NoWindowLines)  # ptrarg Y of the call at C5:C613
 C5:CA44 .loword(Extra_TilesE48000)  # ptrimm, trace.txt:2
-C5:CCB4 .loword(Cursor_FlyScript)  # ptrimm, trace.txt:1950
-C5:CE7B .loword(Cursor_GoHomeScript)  # ptrimm, trace.txt:1951
+C5:CCB4 .loword(Cursor_FlyScript)  # ptrimm, trace.txt:1952
+C5:CE7B .loword(Cursor_GoHomeScript)  # ptrimm, trace.txt:1953
 C5:CEF1 .loword(ItemDescriptions)  # ptrimm, seeds.txt:403
 C5:D04D .loword(Extra_FramesEA8000)  # xptr adc base, then the index of C5:D051
 C5:D055 .loword(Extra_FramesEA8000)  # xptr adc base, then the index of C5:D059

@@ -32,5 +32,3 @@ D6:F81B +$2 ptr16 bank=CB  # text: text
 D6:F8AF +$2 ptr16 bank=D6  # text: COP $1B
 D6:F8C0 +$2 ptr16 bank=D6  # text: COP $1B
 D6:F92E +$2 ptr16 bank=D6  # text: text
-D6:FA01 +$2 ptr16 bank=D6  # text: COP $1B
-D6:FA1F +$2 ptr16 bank=D6  # text: COP $1B

@@ -1,0 +1,4 @@
+# Constants of the module; FLAG_*: story flags.
+FLAG_ELLE_WOKE_ARK_LAST  $1B2 StoryFlag   # Elle has called Ark out of his thoughts on the last day: set by CrystaLastDay_ElleScript
+FLAG_LAST_DAY_ROOM_SEEN  $1B3 StoryFlag   # Ark has thought of the beginning in the Elder's room: set by CrystaLastDay_ArkRemembersScript
+FLAG_LAST_DREAM          $1B4 StoryFlag   # Ark sleeps his last sleep, the end can be shown: set by CrystaLastDay_ElleFarewellScript; condition in the list of map $1F7

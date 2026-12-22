@@ -27,7 +27,7 @@ C7:D8F9 .loword(Extra_Mode7MapEB1BEE)  # ptrimm, trace.txt:982
 C7:D929 .loword(Extra_PaletteFD04A2)  # ptrimm, trace.txt:983
 C7:D94D .loword(Extra_Tiles2bppEBD625)  # ptrimm, trace.txt:984
 C7:D97D .loword(Extra_ScreenFC671C)  # ptrimm, trace.txt:985
-C7:DFC9 .loword(EndTrain_Rest)  # ptrimm, trace.txt:1959
+C7:DFC9 .loword(EndTrain_Rest)  # ptrimm, trace.txt:1961
 C7:E1B3 ^EndFloor_AllSky  # ptrarg bank of the call at C7:E1B8
 C7:E1B5 .loword(EndFloor_AllSky)  # ptrarg Y of the call at C7:E1B8
 C7:E1BF ^EndFloor_AllSkyLayers  # ptrarg bank of the call at C7:E1C4

@@ -1,0 +1,4 @@
+# Constants of the module; FLAG_*: story flags.
+FLAG_ASTARICA_DREAM      $17F StoryFlag   # Ark dreams of old Astarica: set by Astarica_WelcomeScript, cleared by Astarica_FullGobletScript
+FLAG_ASTARICA_GODDESS    $12A StoryFlag   # the priestess Elle has killed Roy and Fyla before Ark: set by Astarica_ElleScript
+FLAG_ASTARICA_STATUES    $29E StoryFlag   # the two statues on map $27B stand on their places, the way is open: set by Astarica_StatueDoorScript

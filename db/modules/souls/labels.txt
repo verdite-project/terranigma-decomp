@@ -1,0 +1,17 @@
+# <address> <kind> <name>     (docs/database.md of the toolkit)
+D7:C93C data Souls_SoulHeader
+D7:C941 routine Souls_SoulScript
+D7:C94B routine Souls_Hovers
+D7:C952 entry Souls_FliesAway
+D7:C966 entry Souls_Vanishes
+D7:C96E entry Souls_FlashScript
+D7:C98D local delete
+D7:C990 routine Souls_PlantHistoryScript
+D7:C997 local talk
+D7:CA1B routine Souls_LeaderScript
+D7:CA5B entry Souls_FollowMeScript
+D7:CA83 data Souls_LilySoulHeader
+D7:CA88 routine Souls_LilySoulScript
+D7:CABB data Souls_FixedLightHeader
+D7:CAC0 routine Souls_FixedLightScript
+D7:CACF local otherMap

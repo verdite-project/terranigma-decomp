@@ -1,0 +1,67 @@
+# <address> head|pre|eol <text>
+D7:CADE head Header of Astarica_GobletScript (docs/actors-spawn.md).
+D7:CAE3 head Goblet on the altar of Astarica (map $125). After flag $0B9 and before FLAG_ASTARICA_GODDESS a voice makes Ark drink: he falls
+D7:CAE3 head (Astarica_ArkDrinksScript), light, the screen fades; flag $002 lets the figures and the welcome come. Else it is empty. Sound $46
+D7:CAE3 head now and then.
+D7:CAF7 head Talk at the goblet.
+D7:CBAB head Player script: Ark drinks, stands for 180 frames, falls and lies.
+D7:CBCE head Astarica_GobletTalk goes on here when FLAG_ASTARICA_GODDESS is set.
+D7:CC7D head The light round him: the fixed colour seven steps up and down through a window; then flag $001.
+D7:CCDF head Header of Astarica_FigureSouthScript (docs/actors-spawn.md).
+D7:CCE4 head The four figures that circle in the dark after flag $002; this one also starts Astarica_WelcomeScript and
+D7:CCE4 head Astarica_FiguresAppearTask.
+D7:CD0B head Header of Astarica_FigureWestScript (docs/actors-spawn.md).
+D7:CD10 head Second figure.
+D7:CD26 head Header of Astarica_FigureNorthScript (docs/actors-spawn.md).
+D7:CD2B head Third figure.
+D7:CD41 head Header of Astarica_FigureEastScript (docs/actors-spawn.md).
+D7:CD46 head Fourth figure.
+D7:CD5C head Loop of the figures: four quarters of a circle of radius 64 as arcs. Each figure enters at its own quarter.
+D7:CD68 head Second quarter.
+D7:CD74 head Third quarter.
+D7:CD80 head Fourth quarter.
+D7:CD8E head Task: palettes of the figures from black in 240 frames.
+D7:CDA9 head The voice of Astarica; then FLAG_ASTARICA_DREAM and the map again, with people.
+D7:CE45 head Header of Astarica_MeiliaScript (docs/actors-spawn.md).
+D7:CE4A head Priestess who looks like Meilin, in the dream (FLAG_ASTARICA_DREAM).
+D7:CEC9 head Header of Astarica_PelaScript (docs/actors-spawn.md).
+D7:CECE head Priest who looks like Perel.
+D7:CF57 head Header of Astarica_MeilaScript (docs/actors-spawn.md).
+D7:CF5C head The Lord of Astarica: tells of the six goblets and asks Ark to look for the two who did not come back. Closes the row of cells
+D7:CF5C head behind him.
+D7:D199 head Header of Astarica_ElleScript (docs/actors-spawn.md).
+D7:D19E head The one who drank the right goblet a year ago (map $27D). When Ark comes near: camera, Roy and Fyla come (flags $001-$003), she
+D7:D19E head calls people pathetic, light (Astarica_JudgementLightScript), Roy and Fyla go under (flags $004-$007); FLAG_ASTARICA_GODDESS.
+D7:D19E head Later talk: Astarica_ElleOffers.
+D7:D22F head After the scene: she stands and can be talked to, with a sound now and then (Astarica_CandleSoundScript).
+D7:D245 head Sound $46 now and then.
+D7:D255 head Goes on here after the talk: she tells Ark to drink himself, walks aside, and the six goblets can be used
+D7:D255 head (Astarica_FullGobletScript).
+D7:D2D4 head What happens when Ark talks to the actor of Astarica_ElleWaits.
+D7:D2DE head What happens when Ark talks to the actor of Astarica_ElleOffers.
+D7:D2E5 head One of the six goblets: whichever Ark takes, he drinks and falls; FLAG_ASTARICA_DREAM is cleared, back to map $125, where he wakes
+D7:D2E5 head (Astarica_ArkWakesScript).
+D7:D2F5 head Talk of the goblet.
+D7:D32B head Not used: a copy of Astarica_ArkDrinksScript with 60 instead of 180 frames.
+D7:D37E head The light round her: a window that grows for 44 frames while the background colour goes from black to white, then flag $004; after
+D7:D37E head flag $007 it closes.
+D7:D3EC head Task: one colour goes between Astarica_LightWhite and Astarica_LightBlue, 24 frames each way, until flag $007.
+D7:D425 head Colour of the light: white.
+D7:D427 head Colour of the light: light blue.
+D7:D73C head Header of Astarica_RoyScript (docs/actors-spawn.md).
+D7:D741 head Roy in the scene of the altar: comes after flag $001, speaks before and after the light, stops Fyla, and goes under after her
+D7:D741 head answer (flags $002, $005, $006).
+D7:D99B head Header of Astarica_FylaScript (docs/actors-spawn.md).
+D7:D9A0 head Fyla in that scene (flags $002, $003, $005-$007).
+D7:DADE head Header of Astarica_ArkWakesScript (docs/actors-spawn.md).
+D7:DAE3 head Map $125 when Ark comes back from the altar (screen at 128, 160): Astarica_ArkWakesScript for the player.
+D7:DAFB head Player script: Ark lies for 120 animations, gets up and calls it a strange dream.
+D7:DB42 head Header of Astarica_DuskScript (docs/actors-spawn.md).
+D7:DB47 head Helper of map $125: takes 15 steps of red and 8 of green out of the palettes.
+D7:DB62 head Header of Astarica_AltarStatueScript (docs/actors-spawn.md).
+D7:DB67 head Statue at the altar of map $125. In the dream it moves aside by 32 pixels when Ark stands before it at the start, and the way down
+D7:DB67 head is free; else it stands in the way.
+D7:DBEA head Header of Astarica_PushStatueScript (docs/actors-spawn.md).
+D7:DBEF head One of two statues on map $27B, pushed by Ark (D0:F9F0); counts itself in gameVar 6 when it stands at y $70, x $40 or $C0.
+D7:DC31 head Header of Astarica_StatueDoorScript (docs/actors-spawn.md).
+D7:DC36 head Map $27B: when both count, a piece of the map is replaced: the way is open (FLAG_ASTARICA_STATUES).

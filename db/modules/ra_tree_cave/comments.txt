@@ -1,0 +1,38 @@
+# <address> head|pre|eol <text>
+D7:C13A head Header of RaTreeCave_ArrivalScript (docs/actors-spawn.md).
+D7:C13F head First visit of map $12F: Ark wonders; FLAG_RA_CAVE_SEEN.
+D7:C1D9 head Header of RaTreeCave_PopUpPlantScript (docs/actors-spawn.md).
+D7:C1DE head Enemy: a plant that comes out of the ground, on a free cell only (else it is deleted), shoots twice at Ark
+D7:C1DE head (RaTreeCave_PlantShotScript), and goes down for 180 frames.
+D7:C23D head Its shot, flies to where Ark was.
+D7:C26A head Deletes the actor; end of the shot, and of a plant without place.
+D7:C26D head Header of RaTreeCave_WaterTilesScript (docs/actors-spawn.md).
+D7:C270 head Task of the cave: tile animation 4 without end.
+D7:C277 head Header of RaTreeCave_WayOpensScript (docs/actors-spawn.md).
+D7:C27C head Map $137: when the monsters are beaten eight explosions, and a piece of the map is replaced (COPY_TILE_BLOCK);
+D7:C27C head FLAG_RA_CAVE_137_OPEN.
+D7:C2B7 head Header of RaTreeCave_DewdropGiverScript (docs/actors-spawn.md).
+D7:C2BC head Plant on map $13E: gives the Ra Dewdrop (item $3F) unless Ark has it.
+D7:C2C9 head Goes on here after the talk.
+D7:C2FE head What happens when Ark talks to the actor of RaTreeCave_DewdropGiverScript.
+D7:C3C3 head Header of RaTreeCave_HuskHintScript (docs/actors-spawn.md).
+D7:C3C8 head Plant on map $13F that points at the husk beside it.
+D7:C3F6 head Header of RaTreeCave_EvegreenTellerScript (docs/actors-spawn.md).
+D7:C3FB head Plant on map $13F that tells of Evegreen.
+D7:C48B head Header of RaTreeCave_LilyScript (docs/actors-spawn.md).
+D7:C490 head Lily on map $13B, there when her soul is free (FLAG_LILY_SAVED); without her the tile stays open.
+D7:C53E head Header of RaTreeCave_ParasiteWarnerScript (docs/actors-spawn.md).
+D7:C543 head Plant on map $13B that warns of the cloud of Parasite.
+D7:C59A head Header of RaTreeCave_YomiAtWaterScript (docs/actors-spawn.md).
+D7:C59F head Map $13B, once, when Ark has the Giant Leaves (item $7C): Yomi appears and they talk (RaTreeCave_YomiTalkScript) until
+D7:C59F head FLAG_YOMI_ABOUT_SWIMMING.
+D7:C5EC head The talk, with song $31.
+D7:C6B2 head Header of RaTreeCave_BeamPlantScript (docs/actors-spawn.md).
+D7:C6B7 head Plant that lights a beam every 240 frames.
+D7:C6D4 head The beam (START_BEAM): 32 frames wider, 15 frames darker.
+D7:C707 head Header of RaTreeCave_FallArrivalScript (docs/actors-spawn.md).
+D7:C70C head Map $132, when Ark enters at x $288, y $68: RaTreeCave_ArkFallsScript.
+D7:C733 head Player script: Ark falls into the map, bounces twice, gets up; the playerState bits $8002 are set meanwhile.
+D7:C7E9 head Header of RaTreeCave_ParasiteBeatenScript (docs/actors-spawn.md).
+D7:C7EE head Room of Parasite (map $140): when it is beaten the player's ailments go, song, Player_WaitUntilCalm, the voice of Ra Tree; the
+D7:C7EE head return place is Evegreen (map $047), then map $007, the scene of the continents, with number 5 in 7E:04CC.

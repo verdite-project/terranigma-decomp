@@ -1,0 +1,2 @@
+# Seeds and addresses that no traced code shows. Format: docs/database.md of the toolkit.
+seed 97:D32B m16 x16 t2       # player script without a caller

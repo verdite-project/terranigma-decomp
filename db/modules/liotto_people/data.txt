@@ -166,7 +166,6 @@ D6:EA29 +2 words cols=1
 D6:EA2D +1 bytes cols=1
 D6:EA32 +2 words cols=1
 D6:EA36 +1 bytes cols=1
-D6:EA37 +2 words cols=1
 D6:EA43 +2 words cols=1
 D6:EA45 +1 bytes cols=1
 D6:EA46 +6 words cols=3

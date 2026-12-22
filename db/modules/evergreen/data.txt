@@ -48,7 +48,6 @@ D6:8327 +2 words cols=1
 D6:8329 +1 bytes cols=1
 D6:832C +2 words cols=1
 D6:8332 +1 bytes cols=1
-D6:8333 +2 words cols=1
 D6:833F +2 words cols=1
 D6:8343 +2 words cols=1
 D6:8347 +2 words cols=1

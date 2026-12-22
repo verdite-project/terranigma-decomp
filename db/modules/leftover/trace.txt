@@ -1,0 +1,12 @@
+# Seeds and addresses that no traced code shows. Format: docs/database.md of the toolkit.
+seed 95:E8DF m16 x16 t2       # script without a caller, behind the header 00 00 D1 00 01
+seed 95:E9F1 m16 x16 t2       # the second
+seed 97:DC60 m16 x16 t2       # script without a caller, behind the header 00 00 C1 00 00
+seed 95:E8E8 m16 x16 t2       # target of COP_GOTO_YIELD in an answer
+seed 95:E8F5 m16 x16 t2       # the same
+seed 95:E902 m16 x16 t2       # the same
+seed 95:E90F m16 x16 t2       # the same
+seed 95:E9FA m16 x16 t2       # target of COP_GOTO_YIELD in an answer
+seed 95:EA07 m16 x16 t2       # the same
+seed 95:EA14 m16 x16 t2       # the same
+seed 95:EA21 m16 x16 t2       # the same

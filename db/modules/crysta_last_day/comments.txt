@@ -1,0 +1,87 @@
+# <address> head|pre|eol <text>
+D7:A8A9 head Header of CrystaLastDay_GirlWithPromiseScript (docs/actors-spawn.md).
+D7:A8AE head Crysta on the last day (FLAG_LAST_DAY; so all actors of this module): girl who speaks of the promise of boys and girls.
+D7:A934 head Header of CrystaLastDay_GirlWaitsForElleScript (docs/actors-spawn.md).
+D7:A939 head Girl beside her who waits for Elle.
+D7:A984 head Header of CrystaLastDay_JumpingBoysScript (docs/actors-spawn.md).
+D7:A989 head Two boys who try to jump like Ark; after 64 rounds one step on.
+D7:A9EC head Header of CrystaLastDay_BoyWantsToPlayScript (docs/actors-spawn.md).
+D7:A9F1 head Boy who wants to play.
+D7:AA21 head Header of CrystaLastDay_SkyWatcherScript (docs/actors-spawn.md).
+D7:AA26 head One who looks at the crystal blue.
+D7:AA84 head Header of CrystaLastDay_GardenerScript (docs/actors-spawn.md).
+D7:AA89 head Gardener at the field.
+D7:AB17 head Header of CrystaLastDay_PoolGazerScript (docs/actors-spawn.md).
+D7:AB1C head One at the pool.
+D7:ABA6 head Header of CrystaLastDay_AnglerScript (docs/actors-spawn.md).
+D7:ABAB head Angler.
+D7:AC2E head Header of CrystaLastDay_ChickensScript (docs/actors-spawn.md).
+D7:AC33 head Two chickens that walk about.
+D7:AC48 head Header of CrystaLastDay_PeckingChickenScript (docs/actors-spawn.md).
+D7:AC4D head Chicken that walks and pecks in turn.
+D7:ACBA head Header of CrystaLastDay_RoofAnimalScript (docs/actors-spawn.md).
+D7:ACBF head Animal at the side of a house that looks round.
+D7:AD0A head Header of CrystaLastDay_ArkRemembersScript (docs/actors-spawn.md).
+D7:AD0F head The Elder's room, once: Ark thinks of how it began.
+D7:AE62 head Header of CrystaLastDay_NeverHeardOfElderScript (docs/actors-spawn.md).
+D7:AE67 head Woman in the domicile (map $00C) who knows no Elder.
+D7:AEBB head Header of CrystaLastDay_DoorIsClosetScript (docs/actors-spawn.md).
+D7:AEC0 head Woman there who calls the blue door a closet.
+D7:AF21 head Header of CrystaLastDay_TeaserScript (docs/actors-spawn.md).
+D7:AF26 head Boy there who teases Ark.
+D7:AF60 head Header of CrystaLastDay_WalkerInElderHouseScript (docs/actors-spawn.md).
+D7:AF65 head One in the Elder's house who finds Ark changed.
+D7:AFA6 head Header of CrystaLastDay_PeacefulManScript (docs/actors-spawn.md).
+D7:AFAB head Man there content with the quiet days.
+D7:B004 head Header of CrystaLastDay_ArkBedScript (docs/actors-spawn.md).
+D7:B009 head Ark's bed (map $00F): he lies down, the screen gets dark (Fade_OutScript), after 600 frames only the sprites come back: flag $001.
+D7:B060 head Player script: Ark sleeps.
+D7:B07D head Header of CrystaLastDay_ElleFarewellScript (docs/actors-spawn.md).
+D7:B082 head Elle in the dream after flag $001: comes out of the dark (CROSS_FADE), speaks, fades. Clears FLAG_LAST_DAY, FLAG_VILLAGERS_CHANGED
+D7:B082 head and the flags of the night of the cape so that Crysta is as at the start; FLAG_LAST_DREAM; map $026, the ending.
+D7:B0ED head Task: her palette from black, in 180 frames.
+D7:B108 head Task: back to black in 240 frames.
+D7:B321 head Header of CrystaLastDay_TeaserAtHomeAScript (docs/actors-spawn.md).
+D7:B326 head Two in house $010 who tease Ark: the first.
+D7:B373 head Header of CrystaLastDay_TeaserAtHomeBScript (docs/actors-spawn.md).
+D7:B378 head The second, who sees the blue in his eyes.
+D7:B3BC head Header of CrystaLastDay_CookingWomanScript (docs/actors-spawn.md).
+D7:B3C1 head Woman in house $011 who cooks for him.
+D7:B41A head Header of CrystaLastDay_Weaver1Script (docs/actors-spawn.md).
+D7:B41F head The four weavers in the hall (map $012), one text for all.
+D7:B431 head Header of CrystaLastDay_Weaver2Script (docs/actors-spawn.md).
+D7:B436 head Second weaver.
+D7:B44A head Header of CrystaLastDay_Weaver3Script (docs/actors-spawn.md).
+D7:B44F head Third weaver.
+D7:B463 head Header of CrystaLastDay_Weaver4Script (docs/actors-spawn.md).
+D7:B468 head Fourth weaver.
+D7:B47E head Text of the weavers: of Elle's work.
+D7:B4F3 head Header of CrystaLastDay_WeaverAtHomeScript (docs/actors-spawn.md).
+D7:B4F8 head Weaver in the house of the weavers (map $013).
+D7:B568 head Header of CrystaLastDay_ElleScript (docs/actors-spawn.md).
+D7:B56D head Elle in the weaving room (map $014), where the last day begins: calls Ark out of his thoughts (once, FLAG_ELLE_WOKE_ARK_LAST),
+D7:B56D head then speaks of happiness.
+D7:B63B head Header of CrystaLastDay_ClothMakerScript (docs/actors-spawn.md).
+D7:B640 head Woman who makes clothes (map $015).
+D7:B68F head Header of CrystaLastDay_WorkerWithMemoryScript (docs/actors-spawn.md).
+D7:B694 head Worker (map $016) who seems to remember.
+D7:B70A head Header of CrystaLastDay_MillerScript (docs/actors-spawn.md).
+D7:B70F head Miller who walks from side to side in the mill.
+D7:B799 head Header of CrystaLastDay_WomanGoingOutScript (docs/actors-spawn.md).
+D7:B79E head Woman in house $01A.
+D7:B7F1 head Header of CrystaLastDay_MotherScript (docs/actors-spawn.md).
+D7:B7F6 head Mother in the domicile (map $01B).
+D7:B84E head Header of CrystaLastDay_ShopKeepersScript (docs/actors-spawn.md).
+D7:B853 head Keepers of the Magishop and, parameter 1, of the shop of armour; they look up when Ark is near. Nobody knows a Magirock any more.
+D7:B8FD head Text of the keeper with parameter 1.
+D7:B948 head Header of CrystaLastDay_FortuneDeskScript (docs/actors-spawn.md).
+D7:B94D head Desk of the fortune teller; continues as CrystaLastDay_FortuneTellerScript.
+D7:B94F head Header of CrystaLastDay_FortuneTellerScript (docs/actors-spawn.md).
+D7:B954 head Fortune teller: a new world begins.
+D7:B99C head Header of CrystaLastDay_TheEndScript (docs/actors-spawn.md).
+D7:B9A1 head Last scene, Elle's house in Storkolm (map $1F7, FLAG_LAST_DREAM): night, somebody knocks, Elle goes to the door and opens; dark,
+D7:B9A1 head and the last text.
+D7:BA6A head Her words while she walks.
+D7:BA73 head Sound $46 every 240 frames until she is at the door (flag $001).
+D7:BB21 head Header of CrystaLastDay_MagirockSignScript (docs/actors-spawn.md).
+D7:BB26 head Sign in the Magishop of Crysta that explains the Magirocks; always there.

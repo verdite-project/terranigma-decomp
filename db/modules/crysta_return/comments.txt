@@ -1,0 +1,33 @@
+# <address> head|pre|eol <text>
+D7:9727 head Header of CrystaReturn_VillagersScript (docs/actors-spawn.md).
+D7:972C head People of Crysta when Ark comes back after Beruga's death (flag $196). They greet him, text by the parameter 1-5 (else only a
+D7:972C head sound).
+D7:973D head Goes on here after the talk: when Ark is more than 48 pixels away the villager becomes a light that chases him, an enemy. The
+D7:973D head first time with song and a text, and FLAG_VILLAGERS_CHANGED.
+D7:97B5 head Its onHitScript: Death_EnemyScript.
+D7:97BA head What happens when Ark talks to the actor of CrystaReturn_VillagersScript.
+D7:9946 head Header of CrystaReturn_DarknessScript (docs/actors-spawn.md).
+D7:994B head Helper of all maps of the false Crysta: takes colour out of the palettes, in eight steps when FLAG_VILLAGERS_CHANGED is set, at
+D7:994B head once when it was set before. Hits do Ark no harm meanwhile (AF2_NO_DAMAGE).
+D7:9999 head Header of CrystaReturn_ElderScript (docs/actors-spawn.md).
+D7:999E head The Elder in his room of the false Crysta: talks to Ark, sets the return place to map $128 (SET_RETURN_PLACES), walks out.
+D7:999E head FLAG_ELDER_AT_GATE.
+D7:99B3 head Goes on here after the talk.
+D7:99D4 head What happens when Ark talks to the actor of CrystaReturn_ElderScript.
+D7:9AB8 head Header of CrystaReturn_ElderAtGateScript (docs/actors-spawn.md).
+D7:9ABD head The Elder in front of the village after FLAG_ELDER_AT_GATE. The first time he tells what the people of Crysta are. A gate of light
+D7:9ABD head opens (window), both turn into light, and Ark is on map $282; the later times on map $280.
+D7:9BF0 head Hides Ark and plays the light in his place.
+D7:9DCC head Header of CrystaReturn_LastTalkScript (docs/actors-spawn.md).
+D7:9DD1 head In front of the village after flag $1B1 (the end of Dark Gaia): Ark and Yomi talk about what remains; Yomi goes, four lights fly
+D7:9DD1 head round Ark, and Light Gaia speaks to him. FLAG_LAST_DAY; the blue door is whole again (FLAG_BLUE_DOOR_OPEN, FLAG_ELDER_AGREED
+D7:9DD1 head cleared); map $014.
+D7:9E74 head The talk of Ark and Yomi; then flag $002.
+D7:9E85 head Not used: an earlier form of the four lights that turns the other way round.
+D7:9EB7 head Not used.
+D7:9EE9 head Not used.
+D7:9F1B head Not used.
+D7:9F4D head First of the four lights: spirals in, then circles round Ark. The other three begin a quarter further each.
+D7:9F7F head Second light.
+D7:9FB1 head Third light.
+D7:9FE3 head Fourth light.
