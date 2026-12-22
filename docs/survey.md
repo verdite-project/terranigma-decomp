@@ -109,6 +109,19 @@ Each such place has a `ptrimm` line, here or in `tools/formats/pointers.py` (`BA
 
 Scripts run with DB = $81. Where the trace does not know that, a `ptrimm` line gives the bank of `LDA $F422,y` and its like.
 
+An address can also be the argument of a routine, with its bank as a constant of its own:
+
+| Routine | Address | Bank |
+|---|---|---|
+| 8D:B7C2, 8D:B7D8, 8D:928A, 8D:9274 | Y: table of an HDMA channel | low half of A (`ptrarg`) |
+| 8D:92C3 | Y: the same | high half of A, loaded apart (`ptrimm` at each call) |
+| 87:CD0E, 87:CD38 | Y: text of a menu | 92 (`ptrimm` at each call) |
+| 87:9313 | Y: where the caller goes on, less one | 87 (`ptrimm ... minus1`) |
+
+COP $65 with $FFFF as its first parameter has no address there. A `COP $01` at the end of a script can stand in front of a table (CD:E311, CD:EB77) or a text; `cops.py` takes the bytes behind it as code only when no reader of a table names them.
+Six `BRK` are in the map. The vector C0:8013 leads to 85:FB99, which writes A to FF:8000 (ROM) and returns with `RTI`, so the code goes on two bytes behind the `BRK`.
+Five are the last case of comparisons (C5:CED2, C5:D20F, C5:D26E, C5:ED17, CD:C794); C0:9E12 is where COP $6A goes when no task is free.
+
 ## Code that nothing reaches
 
 `dispatch.py --untraced` lists what decodes well outside the map. No address of these places stands in the bank's code or data as an operand, a table word or a branch.

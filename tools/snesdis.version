@@ -1,12 +1,12 @@
 # The copy of the toolkit in tools/snesdis/ (`python tools/kit.py verify`). Do not edit either.
-commit f7a26e2dd942430406772f7d020b0498f4b77aa5
-tree 89cda1f96bc9d9e9806919d8236c74ed39b34624
+commit 1749a60998a1f3aa36ea00172cad0e6a7812091f
+tree 872234481f1afc1fda44b7c5f69d582d27bd7e0b
 file ace0a2f1deb77c55c79d65692cbf0abe79bd1405 __init__.py
 file af6380379faf1341dd959f638b72d42745b6e7ff __main__.py
 file da39a3ee5e6b4b0d3255bfef95601890afd80709 build/__init__.py
 file d715eb9cf43709e06771ccf3f42cf3c95b40a6c5 build/assettree.py
-file 2fd6b024107daac578e168fc90051a4d4923e054 build/build.py
-file 6f15d212f204ceee5b75e0b45f5f2388b470b904 build/modbuild.py
+file 32c88292ac334afd0c31ac6b77b2cb6dd125a8e8 build/build.py
+file 52a3b4baf7bea29f39685608da13d5eae6ed8313 build/modbuild.py
 file 015b0a5c38c072710006c5f2824c4e905a74b4f9 build/overlays.py
 file a2f3994f65be37a7ad0df3d3a018504800440f69 build/shiftcheck.py
 file f4eaa6ca58afef6001e38337912e52da5a8a2666 build/shiftcheck_test.py
@@ -18,7 +18,7 @@ file d9b9128491ab3bcd67a5bac0134796f8d5d0ba27 codec/bitmap.py
 file c403f128787c39f2bf0004c42ca6c27c2bdb7374 codec/brr.py
 file 97f852a344c105749fd4333ecea9a3f23103cbf5 codec/palette.py
 file c07d966b5421f44ca377e01138bbdaa1eb9c7157 codec/png.py
-file a83f545265f580f0d1c5994f7c37828f9cc074d1 codec/registry.py
+file efd9829acc4891c3ad06c4230a9c035d6acb1858 codec/registry.py
 file 06389819f5d52b8fc30df58db174f30721a7b2cc codec/tiles.py
 file 2390726b7deea90b1148e0f62d65a5d46d953d3b db.py
 file da39a3ee5e6b4b0d3255bfef95601890afd80709 emu/__init__.py
@@ -63,7 +63,7 @@ file d93e870ac9c12af373d97100df395a147b5ce9be kit/vendor.py
 file badb5cecce52567c9c06a8392dfb31269a25d1fe lint.py
 file f62eb4eb785ca03b05a010c931ec28df45c44ba6 mapping.py
 file da39a3ee5e6b4b0d3255bfef95601890afd80709 model/__init__.py
-file ffcb996916b3a4f023a2a3d15fc3b428331a4b71 model/analysis.py
+file d9c123e884fb122906c61383168eab7a8b6af21d model/analysis.py
 file 4f20b9848a4a159794d60109713ecf392dbe6551 model/frames.py
 file 36be92cdf50ae57e8858aec02a4496693d5d30f1 model/packed.py
 file e0db21e0aea91b80213098fe944c62cb941a0bda model/ptrs.py
@@ -72,7 +72,7 @@ file e3aaf44b6b3c87f152bf3df8c5439f9135dfd014 model/reloc.py
 file 57faeb9304663c737c60a10c33a9c8a4d3c50c78 profile.py
 file df20ee26edeb84bba0718ca24d2b0e0752887df2 show.py
 file da39a3ee5e6b4b0d3255bfef95601890afd80709 source/__init__.py
-file b555926248309423ff06e86f696343d060edc9ef source/gen.py
+file cb4402c6752eb88a4e4e57ffd0dddceee27fb7ca source/gen.py
 file aeaa373514f6ae37f34ba02e6bd2f1102138bebb source/layoutdoc.py
 file bace1b73d7e26729a1552daa65b3ee5a562317d8 source/relayout.py
 file 0156d277c3ed09fda6b31599c31dfc575fdf0df7 source/relayout_text.py
@@ -86,14 +86,15 @@ file 8bee02a963cdd45cbbcbcf72f0b9b88ec36b1af5 spc700/selftest.py
 file f19d9b6e53da475265c4b80961892b29e551b3cd tests/__init__.py
 file 8e64a3e8f4d734fe3c985b1f3ab768522b4da670 tests/game.toml
 file dd227e4fcd929c6c98b6ff4ae38ded5fb4432d54 tests/test_audit.py
-file 0a6ceaf3bc4f8d5169be9e8fa942e70a854fcadd tests/test_cop.py
-file 22bea8ef01bc7f34c65558ca78536dc7b81aa7b2 tests/test_dispatch.py
+file 2c3c91b8d87dee59517572e555eaaf337bb19c31 tests/test_cop.py
+file 996efeb03773964abdd391db145291a12730eb94 tests/test_dispatch.py
 file bf5ea4a1958d79c62a1d816f9a278bad36634f03 tests/test_faults.py
 file d76a1e04569232cca34a3d90d5c11355243abe10 tests/test_kit.py
 file 1c8da3c4b905ff802a3704bf700bc19e310b4d85 tests/test_lorom.py
 file b1bedf3c4d670c4c19aa7c1b01ae0d741021aac9 tests/test_mapping.py
+file 23f902999cca038702c6f906b87dc48fee36e3fc tests/test_modbuild.py
 file aed41f022132d301909938f7acf82c2acdcaa50c tests/test_names.py
-file 5345a2303f21e9c4b82003c8117b92ff58191447 tests/test_open.py
+file 222e17ecead7d5c62fb856dbb1f5f0fa718fce41 tests/test_open.py
 file 726e06f1879dbaa63ddac5ce5ce5da2a00a4e009 tests/test_packed.py
 file ce631c86340552e93c80f2bd726e04ec36f1af88 tests/test_selftests.py
 file a58c851e793491342e1bebeb49b4a275dfba3d1e tests/test_spc700.py

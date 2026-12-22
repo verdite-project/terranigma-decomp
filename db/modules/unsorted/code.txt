@@ -8048,7 +8048,7 @@ copargs C8:86D9 +3 bank=88 code24=0 end
 code C8:86DE-C8:86E0 m16 x16 t1
 copargs C8:86DE +2 bank=88 code16=0
 code C8:86E2-C8:86E4 m16 x16 t1
-copargs C8:86E2 +5 bank=88 code16=0 code24=2
+copargs C8:86E2 +5 bank=88 code24=2
 code C8:86E9-C8:86ED m16 x16 t1
 copargs C8:86EB +2 bank=88 code16=0
 code C8:86EF-C8:86F1 m16 x16 t1
@@ -8117,7 +8117,7 @@ copargs C8:88DB +3 bank=88 code24=0 end
 code C8:88E0-C8:88E2 m16 x16 t1
 copargs C8:88E0 +2 bank=88 code16=0
 code C8:88E4-C8:88E6 m16 x16 t1
-copargs C8:88E4 +5 bank=88 code16=0 code24=2
+copargs C8:88E4 +5 bank=88 code24=2
 code C8:88EB-C8:88ED m16 x16 t1
 copargs C8:88EB +2 bank=88 code16=0
 code C8:88EF-C8:88F1 m16 x16 t1
@@ -10287,7 +10287,6 @@ copargs C8:E44F +3 bank=88 ptr24=0
 code C8:E454-C8:E456 m16 x16 t1
 copargs C8:E454 +1 bank=88
 code C8:E457-C8:E45B m16 x16 t1
-code C8:FFFF-C9:0000 m16 x16 t1
 code C9:8005-C9:8009 m16 x16 t1
 copargs C9:8007 +2 bank=89 code16=0
 code C9:800B-C9:800D m16 x16 t1
@@ -20223,8 +20222,9 @@ code CD:E2C0-CD:E2CC m16 x16 t1
 copargs CD:E2CA +2 bank=8D
 code CD:E2CE-CD:E2F3 m16 x16 t1
 copargs CD:E2F1 +2 bank=8D
-code CD:E2F5-CD:E362 m16 x16 t1
+code CD:E2F5-CD:E311 m16 x16 t1
 copargs CD:E30F +0 bank=8D end
+code CD:E318-CD:E362 m16 x16 t1
 copargs CD:E360 +5 bank=8D code24=0
 code CD:E367-CD:E372 m16 x16 t1
 copargs CD:E370 +3 bank=8D code24=0
@@ -20521,7 +20521,7 @@ code CD:EB59-CD:EB5B m16 x16 t1
 copargs CD:EB59 +2 bank=8D
 code CD:EB5D-CD:EB6B m16 x16 t1
 copargs CD:EB69 +2 bank=8D
-code CD:EB6D-CD:EB7F m16 x16 t1
+code CD:EB6D-CD:EB77 m16 x16 t1
 copargs CD:EB75 +0 bank=8D end
 code CD:EB83-CD:EC01 m16 x16 t1
 copargs CD:EBFF +1 bank=8D
@@ -37904,7 +37904,7 @@ code D3:C9D6-D3:C9E6 m16 x16 t1
 copargs D3:C9E4 +3 bank=93 ptr24=0
 code D3:C9E9-D3:C9EB m16 x16 t1
 copargs D3:C9E9 +1 bank=93
-code D3:C9EC-D3:C9FF m16 x16 t1
+code D3:C9EC-D3:C9FE m16 x16 t1
 copargs D3:C9FC +0 bank=93 end
 code D3:CA36-D3:CA38 m16 x16 t1
 copargs D3:CA36 +2 bank=93

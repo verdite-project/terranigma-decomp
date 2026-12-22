@@ -279,6 +279,10 @@ def sites():
     ranges = code_ranges()
     found = calls(ranges)
     tables = {o & 0x3F0000 | w16(o + 3): (M[R[o + 2]][1] + 1, name(o)) for o, n in found if n == 0x1A}
+    tables_read = set()                             # where the map's code reads a table with an index
+    for o, op, v, n in instructions(ranges):
+        if n == 4 and op not in (0x22, 0x5C):
+            tables_read.add(v & 0x3FFFFF)
     known, L = {o for o, _op, _v, _n in instructions(ranges)}, cop_lines()
 
     def follow(o):
@@ -300,8 +304,9 @@ def sites():
         bank, p = 0x80 | o >> 16, o + 2
         at, go = name(o), None
         if n == 0x01:
-            # not when a script, a menu's table or a text ($C4 opens its window) starts there
-            if p not in headers and p not in tables and R[p] != 0xC4:
+            # not when a script, a menu's table, a table that code reads, two bytes 0 or a text ($C4 opens its
+            # window) start there
+            if p not in headers | tables_read and p not in tables and w16(p) and R[p] != 0xC4:
                 go = p
         elif n == 0x22:
             k = want = R[p + 1] - R[p] + 1

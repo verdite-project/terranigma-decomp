@@ -949,10 +949,6 @@ ptrfield CD:DA58 ptr16 bank=92   # COP $1E at CD:DA55
 ptrfield CD:DA62 ptr16 bank=92   # COP $1E at CD:DA5F
 ptrfield CD:DA6C ptr16 bank=8D   # COP $1E at CD:DA69
 ptrfield CD:DA76 ptr16 bank=92   # COP $1E at CD:DA73
-seed 8D:E311 m16 x16 t1 entry   # goes on behind COP $01 at CD:E30F
-unit CD:E30F-CD:E312
-seed 8D:EB77 m16 x16 t1 entry   # goes on behind COP $01 at CD:EB75
-unit CD:EB75-CD:EB78
 seed 8E:CC3B m16 x16 t1 entry   # goes on behind COP $01 at CE:CC39
 unit CE:CC39-CE:CC3C
 seed 8E:F430 m16 x16 t1 entry   # goes on behind COP $01 at CE:F42E
@@ -1333,8 +1329,6 @@ seed 93:BA90 m16 x16 t1 entry   # goes on behind COP $3A at D3:BA85
 unit D3:BA85-D3:BA91
 seed 93:BAAE m16 x16 t1 entry   # goes on behind COP $3A at D3:BAA3
 unit D3:BAA3-D3:BAAF
-seed 93:C9FE m16 x16 t1 entry   # goes on behind COP $01 at D3:C9FC
-unit D3:C9FC-D3:C9FF
 codetable D3:DF35 +16 m16 x16 bank=93   # COP $22 at D3:DF31
 seed 93:DF45 m16 x16 t1 entry   # goes on behind COP $22 at D3:DF31
 unit D3:DF31-D3:DF46

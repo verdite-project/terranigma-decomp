@@ -112,6 +112,7 @@ cop $62 1
 cop $63 2
 cop $64 2
 cop $65 5 code16=0 code24=2
+cop $65 5 when16=$FFFF code24=2  # no first address
 cop $66 0 end
 cop $67 1
 cop $68 0 end
@@ -346,6 +347,9 @@ unit C7:C45E-C7:C49E
 
 # Tables of addresses of data
 ptrarg 8D:B7C2 Y bank=A.lo           # starts an HDMA channel; A: bank and register, Y: the table
+ptrarg 8D:B7D8 Y bank=A.lo
+ptrarg 8D:928A Y bank=A.lo
+ptrarg 8D:9274 Y bank=A.lo           # the same with an indirect table
 ptrfield C5:8161 ptr16 bank=85 stride=3 count=7      # HDMA table: lines, address; a zero ends it
 ptrfield C5:8177 ptr16 bank=85 stride=3 count=7      # HDMA table: lines, address; a zero ends it
 ptrfield C5:818D ptr16 bank=85 stride=3 count=7      # HDMA table: lines, address; a zero ends it
@@ -473,3 +477,35 @@ ptrimm C7:AC16 bank=81
 ptrimm C7:AD22 bank=81
 unit C1:F422-C1:F562        # 320 bytes: a sine of 256 steps and its first quarter again
 unit C1:F562-C1:FA62        # 640 words: a sine of 512 steps and its first quarter again
+
+# HDMA tables for 8D:92C3 (Y: address, high half of A: bank, loaded in two bytes)
+ptrimm C7:98F9 bank=87
+ptrimm C7:9905 bank=87
+ptrimm C7:9911 bank=87
+ptrimm C7:B39F bank=87
+ptrimm C7:B3B0 bank=87
+ptrimm C7:B3C1 bank=87
+ptrimm C7:B3D2 bank=87
+
+# Texts of the menus in bank 92, passed in Y to 87:CD0E and 87:CD38, and the staff roll
+ptrimm C7:8242 bank=92
+ptrimm C7:8249 bank=92
+ptrimm C7:8728 bank=92
+ptrimm C7:8735 bank=92
+ptrimm C7:873B bank=92
+ptrimm C7:87F6 bank=92
+ptrimm C7:87FD bank=92
+ptrimm C7:88C9 bank=92
+ptrimm C7:88D0 bank=92
+ptrimm C7:CB0D bank=92
+ptrimm C7:CF0E bank=87
+
+# Where the caller of 87:9313 goes on, less one (it is pushed for an RTS)
+ptrimm C7:91DC minus1 bank=87
+ptrimm C7:920A minus1 bank=87
+ptrimm C7:922E minus1 bank=87
+ptrimm C7:925C minus1 bank=87
+ptrimm C7:9280 minus1 bank=87
+ptrimm C7:92AF minus1 bank=87
+ptrimm C7:92D6 minus1 bank=87
+ptrimm C7:9305 minus1 bank=87
