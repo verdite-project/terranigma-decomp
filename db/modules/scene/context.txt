@@ -1,0 +1,14 @@
+# Register contexts. Format: docs/database.md of the toolkit.
+C6:90E7-C6:927E X=ptr
+C6:92BD-C6:9305 Y=ptr
+C6:9351-C6:936C X=ptr
+C6:BAEF-C6:BB4A X=Actor Y=ptr
+C7:C0D6-C7:C740 X=Actor
+C7:C0FF-C7:C163 X=Actor Y=Actor
+C7:CD72-C7:CEB1 X=Actor
+CD:8756-CD:8911 X=MapExit
+CD:8892-CD:88A7 X=MapExit Y=Actor
+CD:8911-CD:895B X=MapGoal
+CD:91EB-CD:9202 X=Actor
+CD:AB5F-CD:ABDA X=Actor
+CD:AC3D-CD:AF26 X=Actor Y=Actor

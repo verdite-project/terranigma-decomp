@@ -1,0 +1,5 @@
+# <range> <type>
+C5:FDBA-C5:FE12 bytes cols=8       # SpellScreens
+CD:92E8-CD:9328 bytes cols=16      # Hdma_ModeOfRegister
+CD:9E01-CD:9E10 bytes cols=15      # Spell_ScreenNumbers
+CD:B801-CD:B841 bytes cols=16      # Hdma_ModeOfRegisterB

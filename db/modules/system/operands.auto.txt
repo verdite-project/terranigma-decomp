@@ -5,7 +5,7 @@ C0:81FE .loword(sub_C080BE)  # ptrimm, seeds.txt:325
 C0:8205 .loword(Main_FrameNormal)  # ptrimm, seeds.txt:379
 C0:821D .loword(Main_FrameNormal)  # ptrimm, seeds.txt:380
 C0:90DA .loword(SongChange_Init)  # ptrimm, trace.txt:1822
-C0:910D .loword(sub_CD94C5)  # ptrimm, trace.txt:1823
+C0:910D .loword(SongChangeB_Script)  # ptrimm, trace.txt:1823
 C0:9142 .loword(SongChange_Init)  # ptrimm, trace.txt:1824
 C0:9A17 .loword(sub_C4BEA2)  # ptrimm, trace.txt:1825
 C0:9A44 .loword(sub_C4B7E3)  # ptrimm, trace.txt:1826
@@ -17,11 +17,11 @@ C0:9CD3 .loword(sub_C7A614)  # ptrimm, trace.txt:1829
 C0:9CD8 .loword(sub_C7A636)  # ptrimm, trace.txt:1830
 C0:9CF4 .loword(sub_C7A206)  # ptrimm, trace.txt:1831
 C0:9CF9 .loword(sub_C7A228)  # ptrimm, trace.txt:1832
-C0:9DF3 .loword(sub_CDAFA1)  # ptrimm, trace.txt:1833
+C0:9DF3 .loword(Polygon_Script)  # ptrimm, trace.txt:1833
 C0:A079 .loword(sub_C7A916)  # ptrimm, trace.txt:1834
 C0:A07E .loword(sub_C7A922)  # ptrimm, trace.txt:1835
 C0:A083 .loword(sub_C7A94C)  # ptrimm, trace.txt:1836
-C0:B0CB .loword(sub_C7C0FF)  # ptrimm, seeds.txt:312
+C0:B0CB .loword(Chase_Aim)  # ptrimm, seeds.txt:312
 C0:B3E1 .loword(sub_C7A17C)  # ptrimm, trace.txt:1837
 C0:B451 .loword(sub_C7A1BB)  # ptrimm, trace.txt:1838
 C0:B51E .loword(data_CDBCC3)  # ptrimm, seeds.txt:401
@@ -29,8 +29,8 @@ C0:B6AE .loword(sub_C7C9A2)  # ptrimm, trace.txt:1839
 C0:B755 .loword(sub_C7C91D)  # ptrimm, trace.txt:1840
 C0:B85B .loword(sub_C4B7E3)  # ptrimm, trace.txt:1841
 C0:B86F .loword(sub_C4C5CB)  # ptrimm, trace.txt:1842
-C0:C56C .loword(data_C1F422)  # ptrimm, seeds.txt:455
-C0:C5E7 .loword(data_C1F422)  # ptrimm, seeds.txt:456
+C0:C56C .loword(SineBytes)  # ptrimm, seeds.txt:455
+C0:C5E7 .loword(SineBytes)  # ptrimm, seeds.txt:456
 C0:C716 .loword(loc_C0C753-1)  # retaddr pushed for RTS/RTL, $C752+1 is a labelled instruction
 C0:C735 .loword(loc_C0C75D-1)  # retaddr pushed for RTS/RTL, $C75C+1 is a labelled instruction
 C0:C7A8 .loword(loc_C0C7D7-1)  # retaddr pushed for RTS/RTL, $C7D6+1 is a labelled instruction

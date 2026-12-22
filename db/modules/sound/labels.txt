@@ -34,6 +34,7 @@ C6:AC0E local waitBlock
 C6:AC1C local nmiOff
 C6:AC26 routine Sound_GetEchoDelay
 C6:AC3C local none
+CD:94C5 routine SongChangeB_Script
 CD:950A routine SongChange_Init
 CD:9514 routine SongChange_Run
 CD:9537 local silent

@@ -1,0 +1,348 @@
+# Header and line comments. Format: docs/database.md of the toolkit.
+C1:F422 head Sine, 127 = 1, one signed byte for each of 256 steps, and a quarter more, so that the cosine is at
+C1:F422 head CosineBytes.
+C1:F562 head Sine, 32767 = 1, one word for each of 512 steps, and a quarter more.
+C5:FA27 head Vertical blank. In order: HDMA off, scroll registers (Scroll_WriteRegisters), colours from
+C5:FA27 head paletteBuffer, fixedColors, sprites, mode 7 matrix, new map columns and rows, tiles of streamed
+C5:FA27 head sprites, screen of a spell, VRAM queue; then, while the beam has not left the blank, the metatile
+C5:FA27 head queue, one map row of the window, the text engine's copies; HDMA channels, pads, sound ports or
+C5:FA27 head the frames of a song upload, frame counters. Interrupt handler: D = 0 and DB = $81 are set here,
+C5:FA27 head all registers kept.
+C5:FA9B pre the rest of the sprites goes to line 224: DMA of $E0 from the fixed address 7E:0001 (low RAM seen in bank $00)
+C5:FB26 pre low byte of the beam line + 1: negative in lines 225-255; from line 256 on there is no time for more
+C5:FB98 head The IRQ is not used: returns at once.
+C5:FB99 head Reached by BRK only: a write to the ROM address FF:8000, which does nothing on the console, and
+C5:FB99 head back.
+C5:FBA0 head Copies the seven records hdmaSlots to the registers of the HDMA channels 1-7, the bank also as the
+C5:FBA0 head bank of indirect tables. In: 8-bit A, 16-bit index. Clobbers A, Y.
+C5:FC1F head Works off the two lists of tile copies that the sprite pass made for streamed actors
+C5:FC1F head (streamTopList: upper halves, streamBottomList: lower halves). An entry is bank, count, VRAM
+C5:FC1F head address and count source addresses; each source gives one DMA of 64 bytes. A bank of 0 ends a
+C5:FC1F head list. The stack pointer is used to read the lists. Sets streamListStart back to the first list.
+C5:FC1F head In: 8-bit A, 16-bit index. Clobbers A, X, Y.
+C5:FC87 head Writes the metatile queue tileQueue (pairs of VRAM address and map word, 0 ends it; read with the
+C5:FC87 head stack pointer) to VRAM and empties it. With an empty queue it takes 4 lines off the beam line in
+C5:FC87 head vramQueueBytes, so that the next step has more time. In: 8-bit A, 16-bit index. Clobbers A, X.
+C5:FCB4 head Copies two rows ($80 bytes) of windowMap to the BG3 map in VRAM when windowRowToCopy is not 0, and
+C5:FCB4 head clears it. In: 8-bit A, 16-bit index, X = beam line (stored back to vramQueueBytes when it
+C5:FCB4 head copies). Uses the DMA mode left in channel 0. Clobbers A.
+C5:FCF3 head Carries out screenSwitch and clears it: 0 nothing, 1-11 the screen of a spell from SpellScreens
+C5:FCF3 head (BG1 map at VRAM $6000, BG2 map at $6400, tiles at $3000), negative the screen settings of the map
+C5:FCF3 head from the screen* copies. In and out: 8-bit A, 16-bit index. Clobbers A, X.
+C5:FDBA head Eleven screen settings for spell frames, number 1 first. The bytes behind them (C5:FE12-FE41) are
+C5:FDBA head the end of an older copy of the same table.
+C6:8000 head End of a frame: waits for the start of the next vertical blank, writes the PPU queue, reads the
+C6:8000 head pads into padHeld and advances the play clock. A pad whose four lowest bits are not 0 counts as
+C6:8000 head not connected. The buttons go through the actions chosen in the options (buttonActionA ..), then
+C6:8000 head padIgnore, padRepeat and padDisabled take buttons away. In: 16-bit index, any width of A, D = 0,
+C6:8000 head DB = $81. Keeps X, Y, P and the lower byte of A.
+C6:8080 pre padIgnore keeps only what is still held; padRepeat only what is still ignored
+C6:80B9 head Out: A = buttons of pad 1, or with padRecordMode 2 those of a recording. Mode 1 records:
+C6:80B9 head padRecordPtr points to entries of 3 bytes, frames and pad word; a new entry starts when the
+C6:80B9 head buttons change or the count reaches $FF. Mode 2 plays such a list (and counts it down, so it can
+C6:80B9 head be played once); $FFFF ends it. Nothing in the traced code sets padRecordMode. 16-bit A and index,
+C6:80B9 head D = 0. Clobbers Y.
+C6:8124 head Switches the NMI and the automatic pad reading on; a pending NMI flag is cleared first. Any
+C6:8124 head widths, any DB; keeps all registers.
+C6:8135 head Switches the NMI off; the pads are still read. Any widths, any DB; keeps all registers.
+C6:8142 head Screen on with brightness 0. Any widths, any DB; keeps all registers.
+C6:814F head Forced blank: the screen is off and VRAM can be written at any time. Any widths, any DB; keeps all
+C6:814F head registers.
+C6:815C head Waits A frames (0 = as many as A can count) with Frame_WaitVblank. In: 8-bit A, 16-bit index, D =
+C6:815C head 0, DB = $81. Out: A = 0. Actors and tasks stand still.
+C6:8164 head Play time: playClockFrames counts 60 frames down, then playSeconds goes up by one. The game runs
+C6:8164 head with 50 frames a second, so a counted second lasts 1.2 seconds. 16-bit A, DB = $81. Clobbers A.
+C6:8178 head In: $66 (32 bits) = seconds, 16-bit A, D = 0. Out: playHours ($E3), playMinutes ($E1), at most
+C6:8178 head 99:59. Clobbers A, $66, $68.
+C6:81B0 head Multiplies the low byte of A by its high byte. In: 8-bit A (B = second factor), any DB. Out:
+C6:81B0 head product in B:A. Keeps X, Y.
+C6:81C7 head Out: Y = Y / A (A = 1-255), A = remainder. 16-bit A and index, DB = a bank with the registers.
+C6:81E0 head In: $12 = number up to 9999, 16-bit A and index, D = 0, DB = a bank with the registers. Out: $14 =
+C6:81E0 head the number in BCD. P is kept. Clobbers A, X, Y.
+C6:8221 head Out: A = Y / A (quotient below 256), Y = remainder. 8-bit A, 16-bit index, DB = a bank with the
+C6:8221 head registers.
+C6:8236 head Next random number. In: 16-bit index. Out: A = 0-255 (also with 16-bit A). Adds the 16 bytes
+C6:8236 head randomState into each other from the last to the first, then counts the whole up by one. Needs DB
+C6:8236 head = $81; keeps X, Y, P.
+C6:8260 head Writes the ppuQueueCount entries of ppuQueue (register number and value) to the PPU, the last one
+C6:8260 head first, and empties the queue. Values for BG1SC, BG2SC and the registers from $2123 up to $2132
+C6:8260 head also go into their screen* copy (PpuQueue_Copies), from which Nmi_SwitchSpellScreen restores them
+C6:8260 head after a spell. BG12NBA ($210B) has an entry in the table too, but the test in front of it leaves
+C6:8260 head it out. In: 16-bit A and index, D = 0, DB = $81. Clobbers A, Y, $00.
+C6:82C1 head Address of the copy for the registers $2107-$210A, then $2123-$2132 (index: number - 7, or number
+C6:82C1 head - $1E up to $2132); 0 = no copy.
+C6:A505 head Writes the scroll registers of BG1, BG2 (scrollX, scrollX2 ..) and BG3 (textScrollX, textScrollY).
+C6:A505 head With LAYER_SWAPPED layer 1 goes to BG2 and layer 2 to BG1. In spell frames without FM_SPELL_SCROLL
+C6:A505 head BG1 and BG2 get the positions of the spell's screen. In: 8-bit A, 16-bit index, DB = $81. Clobbers
+C6:A505 head A, X, Y.
+C6:A565 head Scroll position of layer X (0 or 2) to the registers of BG1 (Y = 0) or BG2 (Y = 2), 10 bits each.
+C6:A565 head 8-bit A, 16-bit index, DB = $81. Clobbers A.
+C6:A582 head The same from spellScrollX, spellScrollY.
+C6:A5A3 head Sends the map column and the map row that scrolling has built for each layer to VRAM. On the world
+C6:A5A3 head map layer 1 goes in the form of mode 7 (Nmi_CopyWorldEdges). In: 16-bit index, DB = $81; any width
+C6:A5A3 head of A. Keeps X, P; clobbers A, Y. VMAIN = $80 afterwards.
+C6:A5C6 head Layer 1: on the world map Nmi_CopyWorldEdges, else Nmi_CopyLayerEdges.
+C6:A5D0 head Layer X (0 or 2): when newColumnVram is not 0, 32 map words from newColumnBuffer go to that
+C6:A5D0 head address - 1, downwards; the same with newRowVram and newRowBuffer to the right. Clears both cells.
+C6:A5D0 head In: 8-bit A, 16-bit index, DB = $81, DMA mode and source bank set by the caller. Clobbers A, Y.
+C6:A61B head The same for the mode 7 map: $80 tile numbers from worldColumnBuffer and worldRowBuffer into the
+C6:A61B head low bytes of VRAM. In: 16-bit index, DB = $81; A in either width, P kept. Clobbers A, X, Y. Sets
+C6:A61B head VMAIN to $80.
+C6:A678 head Carries out the transfers of vramQueue, entries of 10 bytes: size (bit 15 = count VRAM up after
+C6:A678 head the low byte), VRAM address, source address, bank (word), DMA mode and target register; size 0
+C6:A678 head ends it. Clears the sizes and sets vramQueueEnd back to the start. In: 8-bit A, 16-bit index, D =
+C6:A678 head 0, DB = $81. Clobbers A, X, Y.
+C6:A6C6 head Task script: a tilted mode 7 plane (planet, ground below the sky). Each line of the screen gets
+C6:A6C6 head its own matrix through four HDMA channels: M7A = M7D = cosine / distance, M7B = sine / distance,
+C6:A6C6 head M7C = -M7B. floorDistance is the distance of the first line, floorStep what it grows by for each
+C6:A6C6 head line (1/256), floorTop the first line, floorAngle the direction in 512 steps ($FFFF = keep the
+C6:A6C6 head tables as they are). First it prepares the tables floorCosine, floorSine and floorMinusSine (224
+C6:A6C6 head entries of one line), then it computes them in every frame. X = task, D = 0, DB = $81.
+C6:A75D head Second half of the frame, reached by the RTS of the four line routines: puts the tables on the
+C6:A75D head HDMA list.
+C6:A793 head Computes the lines for cosine and sine both not negative. In: $1C = |cosine|, $22 = |sine|, $02
+C6:A793 head distance (with fraction in $01), $04 its growth, X = offset of the first line in the tables, $0E =
+C6:A793 head number of lines; 16-bit A and index. When the distance passes 255 all four values are halved, so
+C6:A793 head that it fits the divider. Clobbers A, X, Y and these cells. Ends with RTS to Mode7Floor_AddHdma.
+C6:A7E4 head The same for a negative sine.
+C6:A835 head The same for a negative cosine.
+C6:A888 head The same for both negative.
+C6:A8DB head Halves cosine, sine, distance and growth, and goes on with the test below.
+C6:A8E3 head Halves cosine, sine, distance and growth until the distance is below 256. 16-bit A. Clobbers A.
+C6:A8EB head Matrix for turning and scaling: mode7A = cosine * scale X / 256, mode7B = sine * scale X / 256,
+C6:A8EB head mode7C = -sine * scale Y / 256, mode7D = cosine * scale Y / 256, with SineBytes. In: mode7Angle =
+C6:A8EB head angle in 256 steps, mode7ScaleX, mode7ScaleY = factors (8.8; as the sine table has 127 for 1,
+C6:A8EB head $0200 = full size), D = 0, DB = $81; 16-bit index, any width of A. The signs of the factors are
+C6:A8EB head not looked at. Keeps X, Y, P; clobbers A.
+C6:AA08 head Older form that nothing calls: the same matrix from an angle of 512 steps, with SineWords divided
+C6:AA08 head by the bytes mode7ScaleX and mode7ScaleY as magnification ($80 = full size, $40 = half). 16-bit
+C6:AA08 head index, D = 0, DB = $81; any width of A. Keeps X, P; clobbers A, Y.
+C6:E7EE head Fills a mode 7 map of 128 x 128 tiles at [$6A] (first bank $7F mostly) with the tile whose number
+C6:E7EE head is in the cell $00 and lays a picture on it whose tiles count up from 0: place $1C, $22, size $1E,
+C6:E7EE head $24, all in tiles. 16-bit A and index, D = 0. Clobbers A, Y, $04, $0E, $10. The address is written
+C6:E7EE head through [$6A],y.
+C6:E834 head One DMA into VRAM in forced blank or in the vertical blank: from [$66] ($66 address, $68 bank) to
+C6:E834 head VRAM word $6A, $6E bytes, DMA mode and target register in dmaMode ($F1, usually $1801). In: 16-bit
+C6:E834 head A and index, D = 0, DB = $81. Clobbers A, Y.
+C6:E85E head The same with the mode in dmaMode2 ($F3); $1800 writes the low bytes of VRAM only, with VMAIN = 0.
+C6:E85E head Leaves VMAIN = $80.
+C6:E894 head Copies $6E bytes from [$66] ($66 address, $68 bank) to $6A in bank $6C with MVN. In: 16-bit A and
+C6:E894 head index, D = 0, DB = $81. Keeps X and DB; clobbers A, Y.
+C6:E8B1 head Fills the 16 bytes at VRAM $7000 and at $7100 with 0 (DMA from the fixed cell $00). 16-bit A and
+C6:E8B1 head index, D = 0, DB = $81. Clobbers A, Y, $00, $01.
+C6:E8F0 head Appends a transfer to vramQueue without looking at its limits: A bytes from [$66] to VRAM word $ED
+C6:E8F0 head with dmaMode ($F1), then moves $66 and $ED on behind the block ($ED by A/2 words, by A for $1900).
+C6:E8F0 head 16-bit A and index, D = 0, DB = $81. Clobbers A, Y.
+CD:8000 head Fills the whole VRAM map of a layer at the camera's place: X = 0 (BG1) or 2 (BG2). Sets the scroll
+CD:8000 head position to the camera and builds 32 rows of tiles, each sent at once; on the world map it first
+CD:8000 head loads the 64 rows of cells (World_LoadRows) and then writes 128 rows of the mode 7 map. For forced
+CD:8000 head blank. Any width of A, 16-bit index, DB = $81. Clobbers A, X, Y.
+CD:8071 head Moves the scroll position of a layer (X = 0 or 2) towards its camera, by at most 8 pixels in each
+CD:8071 head direction; scrollStepX and scrollStepY keep the way of this frame. When it crosses a tile edge,
+CD:8071 head the column or row that comes into view is built for the next NMI (Scroll_BuildColumn,
+CD:8071 head Scroll_BuildRow; on the world map World_LoadRow, World_BuildColumn, World_BuildRow, with an edge
+CD:8071 head $180 pixels outside the scroll position). In: 16-bit index, DB = $81, D = 0. Keeps P; clobbers A,
+CD:8071 head X, Y.
+CD:81CA head Builds one column of 32 map words for a layer: edgeX, edgeY = map position in pixels of its upper
+CD:81CA head end. Each map cell (16 x 16 pixels) has a block number (9 bits of its word), and the block has
+CD:81CA head four map words: upper left, upper right, lower left, lower right. The column goes to the buffer at
+CD:81CA head newColumnBuffer, rotated as VRAM needs it, its VRAM address + 1 to newColumnVram. In: D = $0800 +
+CD:81CA head layer, X = layer, 16-bit A and index. Keeps X, DB; clobbers A, Y.
+CD:8299 head The same for a row of 32 map words into newRowBuffer and newRowVram; goes round at the right edge
+CD:8299 head of the map.
+CD:837A head Sets the camera of BG2 for this frame, separately for x (layer2MoveX) and y (layer2MoveY); 0 = the
+CD:837A head layer does not move by itself. LAYER_DRIFT: every n frames a fixed number of pixels (low byte:
+CD:837A head signed step, high byte: frames), and what BG1 scrolled. LAYER_LIST: the same with steps from a
+CD:837A head list in ROM or RAM: pairs of words, frames and pixels; a negative word is followed by the address
+CD:837A head where the list goes on; the bank is what $3C happens to hold. Otherwise a ratio: camera = scroll
+CD:837A head position of BG1 * low byte / high byte. A layer of one screen gets its scroll position at once.
+CD:837A head In: 16-bit index, D = 0, DB = $81; keeps P. Clobbers A, X, Y, $3A.
+CD:84B9 head Out: A = Y * (low byte of A) / (high byte of A); the product is cut to 16 bits. In: 16-bit A and
+CD:84B9 head index, DB = a bank with the registers. Clobbers Y.
+CD:9223 head Copies $2000 bytes of VRAM from word $5000 on to 7F:B000 (sprite tiles that the menu overwrites).
+CD:9223 head For forced blank; 8-bit A, 16-bit index, DB = $81. Clobbers A, X.
+CD:924D head Copies them back. The same registers.
+CD:9274 head Adds an indirect HDMA table for this frame: Y = address of the table, low byte of A = its bank
+CD:9274 head (also of the data), high byte = PPU register number; the mode comes from Hdma_ModeOfRegister. In:
+CD:9274 head 16-bit index, D = 0; any width of A. Keeps X, Y, P; clobbers A. Not more than seven tables in a
+CD:9274 head frame; nothing checks it.
+CD:928A head The same for a direct table.
+CD:92B3 head Indirect HDMA table with a chosen mode: Y = table, low byte of A = register number * 4 + (mode -
+CD:92B3 head 1), high byte = bank. Registers as above.
+CD:92C3 head The same for a direct table.
+CD:92E8 head One byte for each PPU register $2100-$213F: 0 = one byte, 1 = two registers, 2 = the same register
+CD:92E8 head twice. $80 marks the registers that are read (bits of the HDMA direction; they are not used).
+CD:9328 head Empties the list of HDMA tables at the start of a frame; channel 1 is the next free one (channel 0
+CD:9328 head belongs to the DMAs). In: 8-bit A, D = 0. Clobbers A.
+CD:9331 head Next step of a palette animation: X = task, TaskWork::animBank and animBase = tables,
+CD:9331 head TaskMotion::anim = number. The table of words at animBase gives the list of an animation, entries
+CD:9331 head of 6 bytes: repetitions (0 = end), source address, first colour, bytes - 1, frames. Fills
+CD:9331 head stepsLeft, source, dest, byteCount, wait and stepTime. An entry of three bytes (2) goes to
+CD:9331 head fixedColors instead of paletteBuffer. Out: carry set = end of the list, step is 0 again. 16-bit A
+CD:9331 head and index; keeps DB, P but carry. Clobbers A, Y.
+CD:93B2 head Copies the colours of the current step to paletteBuffer and moves source on, for the next
+CD:93B2 head repetition. In: X = task, 16-bit A and index, DB = $81. Keeps X, DB; clobbers A, Y.
+CD:93D8 head Sets TaskWork::animBank and animBase for the tile animation TaskMotion::anim: a table entry with
+CD:93D8 head bit 15 in bank $9D holds the offset in TileAnim_Banks, all others mean the first bank. In: X =
+CD:93D8 head task, 16-bit A and index. Keeps X, DB, P; clobbers A, Y.
+CD:940D head Next step of a tile animation, as PalAnim_NextStep; entries of 8 bytes: repetitions (0 = end),
+CD:940D head source (counted from the start of the tables), VRAM address, bytes, frames. Out: carry set = end
+CD:940D head of the list. The same registers.
+CD:9470 head Puts the tiles of the current step into vramQueue and moves source on. Out: carry clear = done;
+CD:9470 head carry set = the queue has its four entries already, try again in the next frame. More than $280
+CD:9470 head bytes in one frame stop the game: the routine loops on itself for ever. In: X = task, 16-bit A and
+CD:9470 head index, D = 0, DB = $81. Keeps X; clobbers A, Y.
+CD:979F head Start of a spell with its own screen: saves paletteBuffer (Palette_Save) and makes the colours
+CD:979F head $08-$7F and the sprite colours $91 and $98-$9F black, the backdrop too. In: 16-bit index, D = 0,
+CD:979F head DB = $81; any width of A. Keeps X, P; clobbers A.
+CD:983A head Loads the background tiles of the spell activeSpell (Spell_BgTiles) to VRAM $3000, $200 bytes a
+CD:983A head call; spellLoadStep counts the calls. Does nothing when the spell has none or all are sent; the
+CD:983A head scripts set spellLoadStep to 0 and call it eight times. In: 16-bit A and index, D = 0, DB = $81.
+CD:983A head Keeps X; clobbers A, Y, $00, $02.
+CD:9897 head The same for the sprite tiles (Spell_SpriteTiles) to VRAM $4B00.
+CD:98F4 head Loads the first $800 bytes of the two maps of the spell (Spell_Map1 to VRAM $6000, Spell_Map2 to
+CD:98F4 head $6400), $200 bytes a call; steps 0-3 the first, from 4 on the second. At steps 0 and 4 the cells
+CD:98F4 head for scrolling are set: address, bank, size in pixels and VRAM address of the map. The scripts call
+CD:98F4 head it eight times; it has no end of its own. The same registers.
+CD:9A0E head Copies the colours of the spell to paletteBuffer: Spell_BgColors from colour $20 on,
+CD:9A0E head Spell_SpriteColors to $F0-$F7. A bank word of 0 = none. In: 16-bit A and index, DB = $81. Keeps X;
+CD:9A0E head clobbers A, Y.
+CD:9A61 head Tables with four bytes for each of the 15 spells, number 1 first: address, bank, size. Here the
+CD:9A61 head size counts 256 bytes; 0 = none.
+CD:9A9D head Map of BG1. Upper four bits of the size: screens in x, lower four bits: screens in y.
+CD:9AD9 head The same for BG2.
+CD:9B15 head Size in 256 bytes.
+CD:9B51 head Size: bytes - 1.
+CD:9B8D head Size: bytes - 1, of which the first half is used (8 colours).
+CD:9BC9 head Scrolls a layer of the spell's screen, X = 0 (BG1) or 2 (BG2): spellScrollRateX holds the frames
+CD:9BC9 head between two steps (low byte, 0 = stands still) and the pixels of a step (high byte, counted as
+CD:9BC9 head 0-255), spellScrollRateY the same for y. The timer for y is only set again when a new row of tiles
+CD:9BC9 head comes into view: until then the layer moves in every frame, and then it rests. That row is built
+CD:9BC9 head with Spell_BuildRow; a y step from $80 on takes the upper edge for it. In: 8-bit A, 16-bit index,
+CD:9BC9 head D = 0. Keeps X, DB; clobbers A, Y, $1C, $22.
+CD:9C3B head Builds the row of 32 map words at pixel $1C, $22 of the spell's map from its ROM data for the next
+CD:9C3B head NMI (newRowBuffer, newRowVram). Does nothing for a map of one screen in height, which is in VRAM
+CD:9C3B head as a whole. In: X = layer, 16-bit A and index, DB = $7E. Keeps X; clobbers A, Y.
+CD:9CD5 head Start of a spell: clears the scroll cells of its screen, gives the player the sprite priority in A
+CD:9CD5 head (bits 12-13, 0 = unchanged), stops the velocity lists of the actor X, sets PS_SPELL and mapFlags
+CD:9CD5 head bit 9. Unless the map keeps scrolling (FM_SPELL_SCROLL) it asks the NMI for the first spell screen
+CD:9CD5 head and saves and clears two of the fixedColors. X = actor of the spell script; 16-bit A and index, D
+CD:9CD5 head = 0, DB = $81. Keeps X; clobbers A.
+CD:9D39 head The spell becomes visible: its screen (Spell_SelectScreen), its attack values, and spellFade = 30
+CD:9D39 head for the fade-in of the colours (not with FM_SPELL_SCROLL); marks the actor X as AF2_SPELL_EFFECT.
+CD:9D39 head The same registers.
+CD:9D58 head Start of a spell that shows only sprites over the map: as Spell_BeginScreen and Spell_ShowScreen
+CD:9D58 head without the screen, and ends the standstill of the actors (actorsFrozen). Stores $0667 in
+CD:9D58 head ActorHooks::statRecord of X, the address of the attack values. The same registers.
+CD:9D8B head End of the picture: spellOver makes the helpers of the spell disappear, the actors move again, all
+CD:9D8B head are drawn (bit 7 of spellDrawMask), and the NMI is asked for the plain spell screen 1 (not with
+CD:9D8B head FM_SPELL_SCROLL). The actor X loses AF2_SPELL_EFFECT, so that it lives on. The same registers.
+CD:9DB1 head End of a spell: screen settings of the map back, mapFlags bit 9 off, fixedColors back; the player
+CD:9DB1 head cannot be hit for 16 frames, unless stunTimer runs already; frameMode, spellActor and spellFade =
+CD:9DB1 head 0. With FM_SPELL_SCROLL the screen, mapFlags and fixedColors are left alone. The same registers.
+CD:9DEF head Asks the NMI for the screen of the spell activeSpell (Spell_ScreenNumbers). 16-bit A and index, DB
+CD:9DEF head = $81. Keeps X; clobbers A.
+CD:9E01 head Number in SpellScreens for each of the 15 spells.
+CD:9E10 head Copies the four bytes of the spell activeSpell from the table CD:BC9B to 7E:0667-066A, the attack
+CD:9E10 head record of spells, and the byte 7E:0666 behind them; ActorHooks::attackKind of X = 1. 16-bit A and
+CD:9E10 head index, DB = $81. Keeps X; clobbers A.
+CD:9E39 head Takes bit 4 of playerAilments away, except for spell 5. 16-bit A, DB = $81. Clobbers A.
+CD:9E49 head In every spell frame while spellFade is not 0: puts the full colours of the spell into
+CD:9E49 head paletteBuffer; Spell_DarkenColors follows after the actors. In: 8-bit A, 16-bit index, DB = $81;
+CD:9E49 head keeps X, P. Clobbers A, Y.
+CD:9E58 head Takes spellFade steps of brightness from the colours of the spell ($20-$7F and $F0-$F7); 30 =
+CD:9E58 head almost black. The same registers; clobbers A, X, $00-$04, $0E, $10. The spell scripts count
+CD:9E58 head spellFade.
+CD:9F04 head For all actors whose ActorWork::spellNumber is the spell activeSpell: runs
+CD:9F04 head COP_SET_SPELL_REACTION's order. spellAction positive: script flag to set (through 80:BBCD with bit
+CD:9F04 head 15); negative: script address in the actor's own bank, which starts at its next pass. 16-bit A and
+CD:9F04 head index, DB = $81. Keeps X; clobbers A, Y.
+CD:9F36 head Gives all drawn enemies (AF_ENEMY) whose upper four bits of oamAttr equal those of A the four bits
+CD:9F36 head from bits 4-7 of A instead, and keeps the list of them in priorityActors. In: 16-bit A and index,
+CD:9F36 head D = 0, DB = $81. Keeps X; clobbers A, Y, $00, $02, $0E.
+CD:9F90 head Gives the actors in priorityActors their old bits back. The same registers.
+CD:A3EE head Opens a menu: takes all twelve buttons away (padDisabled), blocks the pause and makes the screen
+CD:A3EE head dark (Screen_FadeOut 0). In: 16-bit A and index, DB = $81. Clobbers A.
+CD:A403 head Back from a menu: waits for the blank, brightness 0, Screen_FadeIn 0, pause allowed again. The
+CD:A403 head same registers.
+CD:A41A head Prepares the screen for a menu, in forced blank: clears the text map, saves the sprite tiles at
+CD:A41A head VRAM $5000, sets the PPU for the menu (BG1 map $3800, BG2 map $3C00, tiles at 0, no windows, no
+CD:A41A head colour math), and saves what the menu needs for itself: fixedColors, paletteBuffer (Palette_Save),
+CD:A41A head camera and scroll cells ($081E-$083D to menuSavedScroll, $085A-$0881 to menuSavedMap), loaded
+CD:A41A head blocks and stored map, place of the player. The camera limits are then the whole map. In: any
+CD:A41A head width of A, 16-bit index, D = 0, DB = $81. Keeps X, P; clobbers A, Y.
+CD:A529 head The way back, in forced blank: sprite tiles, status display, screen settings from the screen*
+CD:A529 head copies, colours, scroll cells; then it loads the BG tiles again from the packs in tileSlots (three
+CD:A529 head at most, until $6000 bytes), the blocks and the stored map if the menu changed them, fills both
+CD:A529 head layers and puts the player back. The streamed sprite tiles are copied anew. The same registers.
+CD:A889 head Clears the text layer: windowMap ($800 bytes at 7F:D000) and the BG3 map at VRAM $6800. For forced
+CD:A889 head blank; any width of A, 16-bit index, D = 0, DB = $81. Keeps X, P; clobbers A, $00. VMAIN keeps its
+CD:A889 head value: the instruction that should set it to $80 (CD:A8C9) reads it instead.
+CD:A8EA head Copies paletteBuffer to savedPalette. 16-bit A and index. Keeps X, Y, DB; clobbers A.
+CD:A8FD head Copies savedPalette back. The same registers.
+CD:A910 head One step of a fade for COP_FADE_TO_PALETTE: each of the red, green and blue parts of $3E / 2
+CD:A910 head colours of paletteBuffer, from byte offset A on, moves by one towards the colour in the list
+CD:A910 head [$66]. 16-bit A and index, D = 0. Keeps X; clobbers A, Y, $00-$04. Colour $20 is copied to the
+CD:A910 head backdrop (colour 0) afterwards.
+CD:A987 head For COP_ADD_TO_PALETTE: adds $00 (red), $02 (green, times $20) and $04 (blue, times $400) to $3E /
+CD:A987 head 2 colours from byte offset A on; each part stops at 0 or at 31. The same registers; clobbers $06,
+CD:A987 head $08 too.
+CD:AA2B head One step back from white (Screen_FadeInWhite): every part of the colours 4-$FF that is not that of
+CD:AA2B head savedPalette goes down by one. The colours 5-7 and 11 are left out (Palette_SkipText). In: 16-bit
+CD:AA2B head index, D = 0; any width of A, P kept. Clobbers A, X, $00-$04.
+CD:AA96 head One step towards white: every part of the colours 4-$FF but 5-7 and 11 goes up by one. The same
+CD:AA96 head registers.
+CD:AAE9 head Moves X, the byte offset of the colour just done, over colours that the text layer needs: from
+CD:AAE9 head colour 4 to 7 and from 10 to 11, so that the next is 8 or 12. 16-bit A and index.
+CD:AAFE head Saves paletteBuffer and makes all colours white but those of the text layer (1-3, 5-7, 11). In:
+CD:AAFE head 16-bit index; any width of A, P kept. Clobbers A, X.
+CD:AFA1 head Task script of COP_START_CIRCLE: turns the polygon by TaskWork::param steps (256 = once around)
+CD:AFA1 head and draws it around the owner in every frame. Ends when polygonCornerCount is 0. X = task, D = 0,
+CD:AFA1 head DB = $81.
+CD:AFE2 head Loads the shape number A of the turning window (COP_LOAD_CIRCLE, COP_START_CIRCLE): copies the
+CD:AFE2 head corners from Polygon_Shapes to polygonCorners and the links to polygonTurned. Also stores
+CD:AFE2 head polygonAngle - 1 in a cell that nothing reads. In: 16-bit A and index, D = 0. Keeps X, DB;
+CD:AFE2 head clobbers A, Y, $00, $0E.
+CD:B038 head Nine shapes: address of the corners, number of corners.
+CD:B05C head Corners of the nine shapes (PolygonCorner): x and y from the middle, then the offsets of the
+CD:B05C head corner below on the left side and on the right side.
+CD:B13A head The window is built in two buffers by turns, so that the running HDMA is not disturbed. Out: $6A =
+CD:B13A head line data (7E:5C00 or 5E00), $66 = HDMA table (7E:5A00 or 5A10); counts polygonFrame. 16-bit A, D
+CD:B13A head = 0. Clobbers A.
+CD:B15F head Draws the polygon as a window (left and right edge for each line, registers $2126 and $2127) with
+CD:B15F head its middle at map point $1C, $22, turned by polygonAngle, into the buffers $6A and $66. In: 16-bit
+CD:B15F head index, D = 0, any width of A. Keeps X, DB, P; clobbers A, Y, $00-$14, $1E-$26. The caller puts the
+CD:B15F head table on the HDMA list (Hdma_AddIndirectB, register $26).
+CD:B177 head From the highest corner down: first the left side, then the right side, line by line. A side ends
+CD:B177 head when the next corner lies higher. Then writes the empty window (left 255, right 0) for the lines
+CD:B177 head without polygon at $01C4 of the line data. Out: Y = offset behind the last line written on the
+CD:B177 head right. 16-bit A and index, D = 0, DB = $7E. Clobbers A, X.
+CD:B1E8 head Turns all corners into polygonTurned, then moves them so that the smallest x and y are 0. Out: $12
+CD:B1E8 head and $10 = those smallest values, polygonTop = offset of the highest corner. The same registers;
+CD:B1E8 head clobbers A, X, Y.
+CD:B274 head $10 = smallest y so far, polygonTop = its corner. In: A = y (N flag set by it), Y = offset of the
+CD:B274 head corner. Clobbers A.
+CD:B2A1 head The same for the smallest x: $12, polygonLeft (which nothing reads).
+CD:B2CE head Turns the point $1E, $24 by the angle with sine $00 and cosine $02 (signed, 127 = 1): $08 = x *
+CD:B2CE head cosine - y * sine, $0A = x * sine + y * cosine. On the world map, where mode 7 needs the matrix
+CD:B2CE head registers, it multiplies in the CPU, else with M7A and M7B. 16-bit A and index, D = 0. Clobbers A,
+CD:B2CE head $04-$0C.
+CD:B51E head Draws one edge into the left limits of the lines: from $1E, $24 to $20, $26 (y downwards), all
+CD:B51E head from the smallest values; nothing when it is level. The same registers. In: X is kept, Y comes out
+CD:B51E head behind the last line.
+CD:B539 head The same into the right limits.
+CD:B553 head Common part: A = 2 * line of the start (+ 1 for the right limit), 2 * number of lines on the
+CD:B553 head stack. Steps x with an error term, limits it to 0-255, and stops at line 224. An edge that lies
+CD:B553 head outside of the screen as a whole gets the same limit in all lines.
+CD:B669 head First line of an edge. When it starts above the screen: moves x on by the lines left out (dx *
+CD:B669 head lines / dy, the factors halved until they fit the 8-bit multiplier and divider) and begins at line
+CD:B669 head 0. In: X = x, Y = offset of the line, A = 0 when x grows, 1 when it falls, $02 = |dx|, $0A = dy,
+CD:B669 head $14 = end. Out: carry set = no line left; else the first line is written and Y stands on the next.
+CD:B669 head 16-bit A and index. Clobbers A, $08, $0A.
+CD:B70A head Builds the indirect HDMA table at ($66): empty lines above the polygon, its lines one by one
+CD:B70A head (repeat bit), empty lines below, 0. In: Y = offset behind the last line, $10, $22. 16-bit A and
+CD:B70A head index, D = 0, DB = $7E. Clobbers A, X, Y, $00, $06-$0C.
+CD:B79B head Appends A lines without a window to the table at ($66),y, at most 127 in one entry. The same
+CD:B79B head registers.
+CD:B7C2 head The same routine as Hdma_AddIndirect with its own copy of the mode table.
+CD:B7D8 head The same as Hdma_Add.

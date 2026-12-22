@@ -1,2 +1,0 @@
-# <address of the instruction> <expression>: operands that the generated file would write wrongly
-C5:FAA2 $E080              # Y of a sprite out of sight; the DMA from $0001 fills the unused part of OAM with it

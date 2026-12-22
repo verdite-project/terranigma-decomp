@@ -177,3 +177,69 @@ struct TaskWork size=$10
   $0C 2 dest           # address in paletteBuffer, or VRAM address; wave: angle step
   $0E 2 byteCount
 end
+
+struct HdmaSlot size=5
+  $00 1 mode            # DMAP
+  $01 1 register        # BBAD
+  $02 2 table
+  $04 1 bank            # also the bank of indirect data
+end
+
+struct PolygonCorner size=6
+  $00 2 xPos
+  $02 2 yPos
+  $04 1 nextLeft        # offset of the corner below on the left side
+  $05 1 nextRight
+end
+
+struct VramTransfer size=$0A
+  $00 2 size            # bit 15 = VMAIN 0; 0 ends the queue
+  $02 2 vram
+  $04 2 source
+  $06 2 bank
+  $08 2 mode            # DMAP and BBAD
+end
+
+struct TileWrite size=4
+  $00 2 vram            # 0 ends the queue
+  $02 2 word
+end
+
+# Entries of palette and tile animations
+struct PalStep size=6
+  $00 1 rounds          # 0 ends the list
+  $01 2 source
+  $03 1 color
+  $04 1 count           # bytes - 1
+  $05 1 frames
+end
+
+struct TileStep size=8
+  $00 1 rounds          # 0 ends the list
+  $01 2 source          # from the start of the tables
+  $03 2 vram
+  $05 2 size
+  $07 1 frames
+end
+
+# Lists of exits in bank C1
+struct MapExit size=$0C
+  $00 1 left            # in blocks
+  $01 1 top
+  $02 1 width
+  $03 1 height
+  $04 2 map             # bit 15 = address of a list of MapGoal
+  $06 1 kind            # to mapChangeKind; bit 7 = the flags of the list count when clear
+  $07 1 anim            # low half: script of the player, high half: shift of the arrival
+  $08 2 xPos            # arrival in pixels
+  $0A 2 yPos
+end
+
+struct MapGoal size=$0A
+  $00 2 flag            # 0 = always, $FFFF = end
+  $02 2 map
+  $04 1 kind
+  $05 1 anim
+  $06 2 xPos
+  $08 2 yPos
+end

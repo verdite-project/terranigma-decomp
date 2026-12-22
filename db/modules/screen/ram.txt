@@ -1,0 +1,69 @@
+# RAM of the screen module. Format: docs/database.md of the toolkit.
+7E:008C $23 hdmaSlots          of=HdmaSlot note=tables for the HDMA channels 1-7
+7E:0056 2 mode7A               in=C5:FA27-C5:FDBA,C6:8000-C6:82EB,C6:A8EB-C6:AA9C note=matrix that the NMI writes
+7E:0058 2 mode7B               in=C5:FA27-C5:FDBA,C6:8000-C6:82EB,C6:A8EB-C6:AA9C
+7E:005A 2 mode7C               in=C5:FA27-C5:FDBA,C6:8000-C6:82EB,C6:A8EB-C6:AA9C
+7E:005C 2 mode7D               in=C5:FA27-C5:FDBA,C6:8000-C6:82EB,C6:A8EB-C6:AA9C
+7E:005E 2 mode7CenterX         in=C5:FA27-C5:FDBA,C6:8000-C6:82EB
+7E:0060 2 mode7CenterY         in=C5:FA27-C5:FDBA,C6:8000-C6:82EB
+7E:0050 2 mode7ScaleX          in=C6:A8EB-C6:AA9C
+7E:0052 2 mode7ScaleY          in=C6:A8EB-C6:AA9C
+7E:0054 2 mode7Angle           in=C6:A8EB-C6:AA9C
+7E:004E 2 floorStep            in=C6:A6C6-C6:A8EB note=growth of the distance for each line, 1/256
+7E:0050 2 floorDistance        in=C6:A6C6-C6:A8EB
+7E:0052 2 floorTop             in=C6:A6C6-C6:A8EB note=first line of the plane
+7E:0054 2 floorAngle           in=C6:A6C6-C6:A8EB note=512 steps; $FFFF = keep the tables
+7E:5000 $300 floorCosine       in=C6:A6C6-C6:A8EB note=HDMA table for M7A and M7D
+7E:5400 $300 floorSine         in=C6:A6C6-C6:A8EB note=for M7B
+7E:5800 $300 floorMinusSine    in=C6:A6C6-C6:A8EB note=for M7C
+7E:00E1 3 padRecordPtr         in=C6:80B9-C6:8124 note=place in the list of recorded buttons
+7E:00E1 2 playMinutes          in=C6:8178-C6:81B0
+7E:00E3 2 playHours            in=C6:8178-C6:81B0
+7E:00ED 2 vramFill             note=VRAM address behind the transfers of VramQueue_Add
+7E:00F1 2 dmaMode              note=DMAP and BBAD for Dma_ToVram and VramQueue_Add
+7E:00F3 2 dmaMode2             note=for Dma_ToVramLowOrHigh
+7E:062C 2 playClockFrames      note=clock of the play time: frames of the running second
+7E:062E 4 playSeconds
+7E:0800 $C layerWork           in=CD:81CA-CD:837A,CD:9C3B-CD:9CD5 note=scratch, one word later for BG2
+7E:0806 2 loadedBytes          in=CD:A529-CD:A6FB
+7E:083E 4 newColumnBuffer      note=address of the map words of the column in bank $7E
+7E:0842 4 newRowBuffer
+7E:091A 2 spellLoadStep        note=transfers done for the pictures of the spell
+7E:091E 2 spellFade            note=steps by which the colours of the spell are darkened, 0 = none
+7E:4508 4 spellScrollRateX     note=low byte frames, high byte pixels; BG1 and BG2
+7E:450C 4 spellScrollRateY
+7E:4510 4 spellScrollTimerX    in=CD:979F-CD:9FB5
+7E:4514 4 spellScrollTimerY    in=CD:979F-CD:9FB5
+7E:451A 4 spellMapWidth        in=CD:979F-CD:9FB5 note=in pixels
+7E:451E 4 spellMapHeight       in=CD:979F-CD:9FB5
+7E:4522 4 spellMapVram         in=CD:979F-CD:9FB5
+7E:4526 4 spellMapSource       in=CD:979F-CD:9FB5 note=address of the map words
+7E:452A 4 spellMapBank         in=CD:979F-CD:9FB5
+7E:4534 2 prioritySwap         in=CD:979F-CD:9FB5 note=bits 12-15 old, 4-7 new
+7E:4538 $80 priorityActors     in=CD:979F-CD:9FB5 note=actors with changed priority, $FFFF ends the list
+7E:4502 2 menuSavedMapSource   in=CD:A41A-CD:A6FB note=loadedStoredMap, bank in 7E:4504
+7E:4504 2 menuSavedMapBank     in=CD:A41A-CD:A6FB
+7E:4506 2 menuSavedBlocks2     in=CD:A41A-CD:A6FB note=loadedBlocks2, bank in 7E:4508
+7E:4508 2 menuSavedBlocks2Bank in=CD:A41A-CD:A6FB
+7E:450A 2 menuSavedPlayerX     in=CD:A41A-CD:A6FB
+7E:450C 2 menuSavedPlayerY     in=CD:A41A-CD:A6FB
+7E:4510 $20 menuSavedScroll    in=CD:A41A-CD:A6FB note=copy of $081E-$083D
+7E:4530 $28 menuSavedMap       in=CD:A41A-CD:A6FB note=copy of $085A-$0881
+7E:46E4 2 polygonFrame         note=bit 0 picks the buffer
+7E:46E6 2 polygonCornerCount
+7E:46E8 1 polygonAngle         note=256 steps
+7E:46E9 1 polygonLastAngle     note=polygonAngle - 1 after loading; nothing reads it
+7E:46EA 2 polygonTop           note=offset of the highest corner
+7E:46EC 2 polygonLeft          note=offset of the leftmost one; nothing reads it
+7E:46EE $30 polygonCorners     of=PolygonCorner
+7E:471E $30 polygonTurned      of=PolygonCorner note=turned, smallest x and y = 0
+7E:5A00 $20 polygonTables      note=two HDMA tables of $10 bytes and more
+7F:0803 3 menuSavedFixed       note=fixedColors during a menu
+7F:0CB4 2 windowRowToCopy
+7F:B000 $2000 savedMenuTiles   note=VRAM from $5000 on, during a menu
+7E:0002 2 edgeRowEnd           in=CD:81CA-CD:837A note=column: map cells in a row; row: number of the first cell behind the row
+7E:0004 2 edgeRowStart         in=CD:8299-CD:837A note=number of the first cell of the row
+7E:0010 2 edgeCellsLeft        in=CD:81CA-CD:837A note=map cells still to do
+7E:0012 2 edgeBufferEnd        in=CD:81CA-CD:837A note=end of the 64 bytes of the buffer
+7E:001C 2 oldScrollX           in=CD:8071-CD:81CA note=scroll position before this frame
+7E:0022 2 oldScrollY           in=CD:8071-CD:81CA

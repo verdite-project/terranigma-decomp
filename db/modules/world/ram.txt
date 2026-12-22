@@ -1,0 +1,4 @@
+# RAM of the world map. Format: docs/database.md of the toolkit.
+7E:0883 1 worldBank            note=bank of the first half of the map
+7E:2F00 $80 worldColumnBuffer  note=128 tiles of a new column
+7E:2F80 $80 worldRowBuffer     note=128 tiles of a new row

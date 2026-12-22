@@ -1,0 +1,52 @@
+# RAM of the scene loader and the map. Format: docs/database.md of the toolkit.
+# --- unpacker
+7E:0066 3 packedSource        in=C6:83BE-C6:86ED,C6:8867-C6:8B58,C6:8B58-C6:8B6D,C6:8EB3-C6:8EFC,C6:8FC3-C6:9005 note=packed data
+7E:00AF 2 unpackPartsLeft
+7E:00B1 1 unpackBitsLeft      note=bits left in unpackBits, 1 = read the next byte
+7E:00B2 1 unpackBits
+7E:00B3 2 unpackLength        note=bytes to copy - 1
+7E:00B5 2 unpackDistance      note=negative distance of the copy
+7E:00B7 2 packedSize          note=size of the part, from the data
+7E:00B9 2 unpackTo
+7E:00BB 2 unpackToBank
+7E:5000 $2000 unpackRing      in=C6:84B9-C6:86ED note=ring through which data goes into VRAM
+# --- loader
+7E:0062 3 scriptPtr           in=C6:86ED-C6:9145 note=load script, Y = offset
+7E:0418 $18 tileSlots          note=three bytes for each $800 words of VRAM from 0 on: address of the tile set that is there
+7E:0430 3 loadedTiles4000      note=the same for VRAM $4000, $5000 and $7000
+7E:0433 3 loadedTiles5000
+7E:0436 3 loadedTiles7000
+7E:0439 3 loadedBlocks1        note=address of the blocks in blockTable1
+7E:043C 3 loadedBlocks2
+7E:043F 3 loadedTilemap1
+7E:0442 3 loadedTilemap2
+7E:0445 3 loadedStoredMap
+7E:0448 3 loadedFrames
+7E:044B 3 loadedPaths
+7E:047A 2 nextScript           note=load script that runs after the present one
+7E:0800 2 loadFrom             in=C6:83BE-C6:A505,CD:A529-CD:A6FB note=first byte of the part
+7E:0802 2 loadTo               in=C6:83BE-C6:A505,CD:A529-CD:A6FB note=byte behind it
+7E:0804 2 loadAt               in=C6:83BE-C6:A505 note=place in the target; tiles: VRAM byte of the command
+7E:0806 2 loadLayers           in=C6:83BE-C6:A505 note=layer byte of the command
+7E:0808 2 scriptCall           note=number of the called script, bit 14 = in a call, bit 15 = it ends at a label
+7E:080C 2 blockFlags           note=BLOCKS_*
+7E:0846 4 layerTileBits        note=bits that go into all blocks of a layer: priority ($2000), upper tile number
+7E:084A 4 loadedTileBits       note=those that are in the blocks
+7E:084E 4 attributeTable       note=address of the attributes in bank $7F: 7F:0000, 7F:0200
+7E:088B 2 storedMapWidth       note=in screens
+7E:088D 1 storedMapHeight
+7E:0C23 1 screenFlagBits       note=bits 4-5 of the flag byte of the screen settings; nothing reads it
+# --- change of the map
+7E:0486 2 mapLeaveDelay        note=frames before the screen gets dark
+7E:04F8 2 itemFull             note=item of which the player has nine already
+7E:0500 2 itemPlaceFound       note=not 0: there is a free place
+7E:0912 1 copyWidth            note=in blocks, from the record of the change
+7E:0913 1 copyHeight
+7E:0914 1 copyToX
+7E:0915 1 copyToY
+7E:0984 2 lastPlayerState      note=playerState at the end of the last map
+7E:07ED 2 counterTotal         note=BCD counter of CD:95C0
+7E:09CF 2 counterAmount
+7E:0200 $202 drawHeads         note=heads of the lists in Draw_Sort
+7F:8000 $80 inventory          note=pairs of bytes, item and number
+7F:80E0 $70 placesVisited      note=a bit for each map from $100 on

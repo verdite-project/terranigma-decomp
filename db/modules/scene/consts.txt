@@ -1,0 +1,22 @@
+# Constants of the scene module. Format: docs/database.md of the toolkit.
+# blockFlags
+BLOCKS_SET_BITS        $0001 BlockFlag   # layerTileBits go into the loaded blocks
+BLOCKS_SHARED          $8000 BlockFlag   # one set of blocks for both layers
+# loadLayers: third or fifth byte of a load command
+LOAD_LAYER1            $0001 LoadLayer
+LOAD_LAYER2            $0002 LoadLayer
+LOAD_ALWAYS1           $0010 LoadLayer   # blocks: do not ask whether they are there
+LOAD_ALWAYS2           $0020 LoadLayer
+LOAD_OTHER             $0080 LoadLayer   # blocks: attributes; tilemap: not packed; picture: see Load_Picture
+# second byte of a control command
+CONTROL_DISPLAY        $00 Control
+CONTROL_RETURN         $F8 Control
+CONTROL_CALL           $F9 Control
+CONTROL_THEN           $FA Control
+CONTROL_IF             $FD Control
+CONTROL_SONG           $FC Control
+CONTROL_GOTO           $FF Control
+SCRIPT_IN_CALL         $4000 ScriptCall  # bit of scriptCall
+# first word of a record in D9:D4E7
+CHANGE_LAYER2          $2000 MapChange
+CHANGE_SAME_FLAG       $4000 MapChange   # belongs to the flag of the record before

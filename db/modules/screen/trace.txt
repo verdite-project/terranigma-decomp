@@ -1,0 +1,32 @@
+# Code and pointers of the screen module that no traced call shows. Format: docs/database.md of the toolkit.
+seed 86:A6C6 m16 x16 t1       # Mode7Floor_Script: task script, COP $AA at C6:D439, C7:E0BB
+seed 86:A75D m16 x16 t1 entry # its second half: return address pushed at C6:A727
+seed 86:A8EB m16 x16 t1       # Mode7_SetMatrix: JSL from C6:F95C
+seed 86:AA08 m16 x16 t2       # Mode7_SetMatrixByZoom: no caller
+seed 8D:924D m8 x16 t1        # Vram_RestoreMenuTiles: JSL from C7:8960, CD:A532
+seed 8D:92B3 m16 x16 t1       # Hdma_AddIndirectMode: JSL from C7:BF4C
+seed 8D:92C3 m16 x16 t1       # Hdma_AddMode: JSL from C7:8FB8, C7:98FC
+seed 8D:979F m16 x16 t1       # Spell_BlackColors: JSL from CD:E0ED
+seed 8D:983A m16 x16 t1       # spell pictures: JSL from the spell scripts at CD:DEF9 and up
+seed 8D:9897 m16 x16 t1
+seed 8D:98F4 m16 x16 t1
+seed 8D:9A0E m16 x16 t1
+seed 8D:9CD5 m16 x16 t1
+seed 8D:9D39 m16 x16 t1
+seed 8D:9D58 m16 x16 t1
+seed 8D:9D8B m16 x16 t1
+seed 8D:9DB1 m16 x16 t1
+seed 8D:9E49 m8 x16 t1        # JSL from C0:80A0
+seed 8D:9E58 m8 x16 t1        # JSL from C0:80A8
+seed 8D:9F04 m16 x16 t1
+seed 8D:9F36 m16 x16 t1
+seed 8D:9F90 m16 x16 t1
+seed 8D:A403 m16 x16 t1       # Menu_FadeIn: JSL from C5:A46E, C7:89E2
+seed 8D:A529 m16 x16 t1       # Menu_RestoreScene: JSL from C5:A44C
+seed 8D:B7D8 m16 x16 t1       # Hdma_AddDirectB: JSL from C5:C511, D9:C2A7
+# The task that COP $6A starts: its address is a constant in the service.
+seed 8D:AFA1 m16 x16 t1       # Polygon_Script
+ptrimm C0:9DF3 bank=8D
+# Tables of the spells: six times 15 entries of address, bank, size; read by CD:983A-9A61. Corners of the polygons: address, number.
+ptrfield CD:9A61 ptr24 stride=4 count=90
+ptrfield CD:B038 ptr16 bank=8D stride=4 count=9
