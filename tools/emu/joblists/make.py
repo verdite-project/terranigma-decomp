@@ -22,6 +22,8 @@ import emu                                                      # noqa: E402  (t
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONTROL, SAVED = "build/emu/states/control.mss", "build/emu/states/saved.mss"
 LIFE = [["7E065D", "E703"], ["7E0657", "E703"]]                 # 999 of 999, written every frame
+BOSSES = {0x123: 0x3C, 0x14D: 0x3E, 0x16F: 0x3F, 0x170: 0x42, 0x18B: 0x49, 0x231: 0x45, 0x24C: 0x44, 0x277: 0x43}     # map: enemy with the
+#                                                 most experience to win there (table CD:BCC3), of those the lists met
 WEAPONS, ARMOURS = range(0x80, 0x9C), range(0xA0, 0xBC)
 POINTS = {0x001: (0, 0), 0x004: (296, 96), 0x022: (0, 0), 0x023: (0, 0), 0x024: (0, 0), 0x025: (496, 752), 0x041: (128, 192), 0x094: (112, 112),
           0x11B: (128, 112), 0x129: (0, 0), 0x21A: (144, 352), 0x3C7: (416, 1136)}
@@ -88,9 +90,11 @@ def main():
     for n, name in ((0x81, "81"), (0x84, "84"), (0x88, "88"), (0x8C, "8C"), (0x90, "90"), (0x94, "94"), (0x98, "98"), (0x9B, "9B")):
         extra.append(job("fight_%s" % name, dict(warp(0x102, doors), wear={"weapon": name, "armour": "A5"}), 900,
                          [{"map": "102"}, {"won": True}], profile="visit", seed=n, input_after=140, repoke=LIFE))
+    for m, e in BOSSES.items():
+        extra.append(dict(visit("boss_%03X" % m, m, doors, 1800, m), require=[{"map": "%03X" % m}, {"enemy": "%02X" % e}]))
     for name, script in (("load", "load"), ("copy", "copy"), ("erase", "erase"), ("title", "title")):
         extra.append(dict(job("games_%s" % name, {"warp": "001" if name == "title" else "004", "at": [0, 0]}, 1500 if name == "title" else 900,
-                              [{"map": "004"}], inputs="inputs/games_%s.inp" % script, profile="buttons", seed=5), state=SAVED))
+                              [{"path": ["004"] if name == "erase" else ["004", "00F"]}], inputs="inputs/games_%s.inp" % script, profile="buttons", seed=5), state=SAVED))
     extra.append(job("defeat", dict(warp(0x102, doors)), 1500, [{"map": "102"}, {"ram": [["7E065D", "FF", "00"], ["7E065E", "FF", "00"]]}],
                      profile="visit", seed=3, input_after=140, late_pokes=[[300, "7E065D", "0100"]]))
     write("extra.jsonl", extra)

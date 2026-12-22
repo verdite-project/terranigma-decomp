@@ -29,11 +29,13 @@ same seed: other actors appear and say other things. No state that a player can 
 **Requirements** beside the generic ones:
 
     {"map": "010"}                   the main loop ran in this map, with the change to it finished
+    {"path": ["004", "00F"]}         these maps ran, one after the other
     {"player": true}                 there was a player in control (any map) for one frame after the action
     {"moved": 8}                     the player's position came that far from where it first was in control after the action
     {"flag": "0F3"}                  the story flag is set
     {"has": "81"}                    the item, weapon or armour is among the player's things (7F:8000, two bytes each: number, count)
     {"menu": true}                   the box is open: the main loop's per-frame part is the menu's (80:80BE)
+    {"enemy": "3E"}                  an enemy of that number was there: the table CD:BCC3 gives the address of its record in bank 8D
     {"won": true}                    the player got experience ($0690, decimal) after the action: an enemy was defeated
 """
 import os
@@ -65,6 +67,7 @@ COMPANION = 0x0DEE                    # the record that follows the player's abo
 TASKS, TASK_SLOTS = 0x7C, 0x80
 EXPERIENCE = 0x0690                   # six decimal digits, low byte first
 THINGS = 0x18000                      # in 7F: items, weapons (+$48), armour (+$68)
+ENEMIES = 0xCDBCC3                    # 99 words: addresses of the enemies' records; experience is at +$0B
 ENEMY = 0x11022                       # 7F:1022 + actor: address in bank 8D of an enemy's record
 
 
@@ -256,6 +259,16 @@ class InMap(Requirement):
         return word(w, MAP) == it["map"] and GAME.runs(w)
 
 
+class Path(Requirement):
+    def prepare(self, v, rom, image):
+        return {"left": [int(m, 16) for m in v]}
+
+    def frame(self, it, w):
+        if word(w, MAP) == it["left"][0] and GAME.runs(w):
+            del it["left"][0]
+        return not it["left"]
+
+
 class PlayerFree(Requirement):
     def frame(self, it, w):
         return GAME.ready(w)
@@ -296,6 +309,15 @@ class Menu(Requirement):
         return word(w, FRAME_PART) == GAME.menu
 
 
+class Enemy(Requirement):
+    def prepare(self, v, rom, image):
+        o = image(ENEMIES + 2 * int(v, 16))
+        return {"record": rom[o] | rom[o + 1] << 8}
+
+    def frame(self, it, w):
+        return any(word(w, ENEMY + a[0]) == it["record"] for a in actors(w))
+
+
 class Won(Requirement):
     def prepare(self, v, rom, image):
         return {"at": None}
@@ -308,9 +330,9 @@ class Won(Requirement):
 
 
 class Terranigma(EmuGame):
-    requirements = {"map": InMap(), "player": PlayerFree(), "moved": Moved(), "flag": FlagSet(), "has": Has(),
-                    "menu": Menu(), "won": Won()}
-    boot = (("inputs/start.inp", ("control",)),)
+    requirements = {"map": InMap(), "path": Path(), "player": PlayerFree(), "moved": Moved(), "flag": FlagSet(), "has": Has(),
+                    "menu": Menu(), "enemy": Enemy(), "won": Won()}
+    boot = (("inputs/start.inp", ("control", "saved")),)
     confirm = ("A", "B")
     profiles = {"visit": profile_visit}
     reactive = ("visit",)

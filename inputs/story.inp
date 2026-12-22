@@ -1,5 +1,5 @@
 # From power-on through the first part of the story, all by the pad: the houses, the friends' talk, the pots thrown at the blue door,
-# the box and its rooms, the first weapon and how it is worn, the frozen village, the way under the ground, the first tower, fights, a stone, a defeat.
+# the box and its rooms, the first weapon and how it is worn, the frozen village, the way under the ground, the first tower, fights, a stone.
 # States: village, box (its main room open), underworld, tower, fight (in the second room of the tower), stone.
 wait 700
 hold Start 6
@@ -3577,46 +3577,40 @@ wait 9
 hold A 3
 wait 9
 hold A 3
-wait 217
+wait 215
 hold Up 13
 hold Down 2
 hold Left 13
-hold Right 20
+hold Right 22
 hold Up 34
 hold Left 13
 hold Up 14
-wait 248
+wait 206
 hold Right 6
-hold Up 112
-wait 62
-hold Up 56
-hold Down 6
-hold Right 24
+hold Up 168
+hold Down 8
+hold Right 32
 hold Up 3
 hold A 3
 wait 9
+hold Up 8
+hold Down 4
+hold Left 72
 hold Up 3
 hold A 3
 wait 9
 hold Down 4
-hold Left 80
-hold Up 11
+hold Right 32
+hold Up 131
 hold A 3
 wait 9
-hold Up 8
-hold Right 42
-hold Up 120
-hold Left 4
-hold Up 3
+hold Up 35
 hold A 3
 wait 9
-hold Up 32
-hold Down 23
-hold Right 16
-hold Up 47
-hold Left 12
-hold Up 13
-wait 172
+hold Right 8
+hold Left 21
+hold Up 46
+wait 170
 save fight
 hold Down 13
 hold Right 177
@@ -3632,201 +3626,81 @@ hold A 3
 wait 9
 hold Up 8
 hold Down 19
-hold Right 111
-hold Down 130
-hold Left 8
-hold Down 11
-hold Left 8
 hold Up 13
-wait 2
-hold Left 3
+hold Right 61
+hold Left 2
+hold Right 8
+hold Down 13
+hold Right 17
+hold Left 2
+wait 20
+hold Right 23
+hold Left 2
+wait 20
+hold Right 21
+hold Left 2
+hold Up 3
 hold A 3
-wait 12
-hold Left 3
+wait 9
+hold Up 3
 hold A 3
-wait 12
-hold Left 3
+wait 9
+hold Right 3
 hold A 3
-wait 12
-hold Left 3
-hold A 3
-wait 12
-hold Left 3
-hold A 3
-wait 12
-hold Left 3
-hold A 3
-wait 12
-hold Left 3
-hold A 3
-wait 12
-hold Left 3
-hold A 3
-wait 12
-hold Left 3
-hold A 3
-wait 12
-hold Left 3
-hold A 3
-wait 12
-hold Left 3
-hold A 3
-wait 12
-hold Left 3
-hold A 3
-wait 12
-hold Left 3
-hold A 3
-wait 12
-hold Left 3
-hold A 3
-wait 72
-hold Left 60
-hold Down 30
-hold A 6
-wait 197
-hold Left 3
-hold A 3
-wait 12
-hold Left 3
-hold A 3
-wait 12
-hold Left 3
-hold A 3
-wait 12
-hold Left 3
-hold A 3
-wait 12
-hold Left 3
-hold A 3
-wait 12
-hold Left 3
-hold A 3
-wait 12
-hold Left 3
-hold A 3
-wait 12
-hold Left 3
-hold A 3
-wait 65
-hold Left 3
-hold A 3
-wait 12
-hold Left 3
-hold A 3
-wait 12
-hold Left 3
-hold A 3
-wait 12
-hold Left 3
-hold A 3
-wait 12
-hold Left 3
-hold A 3
-wait 12
-hold Left 3
-hold A 3
-wait 12
-hold Left 3
-hold A 3
-wait 12
-hold Left 3
-hold A 3
-wait 65
-hold Left 3
-hold A 3
-wait 12
-hold Left 3
-hold A 3
-wait 12
-hold Left 3
-hold A 3
-wait 12
-hold Left 3
-hold A 3
-wait 12
-hold Left 3
-hold A 3
-wait 12
-hold Left 3
-hold A 3
-wait 12
-hold Left 3
-hold A 3
-wait 12
-hold Left 3
-hold A 3
-wait 65
-hold Left 3
-hold A 3
-wait 12
-hold Left 3
-hold A 3
-wait 12
-hold Left 3
-hold A 3
-wait 12
-hold Left 3
-hold A 3
-wait 12
-hold Left 3
-hold A 3
-wait 12
-hold Left 3
-hold A 3
-wait 12
-hold Left 3
-hold A 3
-wait 12
-hold Left 3
-hold A 3
-wait 65
+wait 9
+hold Right 9
+hold Up 11
+hold Right 58
+hold Down 75
+hold Up 2
+hold Down 14
+hold Left 27
+hold Right 2
 hold Down 10
-hold Right 24
-hold Up 120
-hold Right 16
-hold Up 3
+hold Right 31
+hold Left 2
+hold Down 3
 hold A 3
 wait 9
-hold Up 3
+hold Down 3
 hold A 3
 wait 9
-hold Up 3
-hold A 3
-wait 9
-hold Left 4
-hold Down 64
-wait 90
-hold Down 30
-hold A 6
-wait 197
-hold Down 8
-hold Left 14
-hold Down 41
+hold Down 14
+hold Left 18
+hold Down 61
 hold Up 2
 hold Down 6
 hold Right 13
-hold Down 33
+hold Down 67
 hold Left 14
-hold Up 35
-hold Down 2
-hold Up 12
-hold Left 70
-wait 2
-hold Down 30
+hold Up 4
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 12
+hold Left 3
+hold A 3
+wait 65
+hold Left 84
 hold A 6
-wait 197
-hold Left 14
-hold A 6
-wait 42
+wait 40
 hold A 3
 wait 122
 save stone
-hold Right 90
-wait 400
-hold Right 10
-wait 400
-hold Right 10
-wait 1034
-hold A 4
-wait 488
