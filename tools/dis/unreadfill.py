@@ -1,6 +1,6 @@
 """Thin command: the fill runs a padded ROM may use.
 
-The same as `python -m snesdis unreadfill` (the code: tools/snesdis/build/unreadfill.py)."""
+The same as `python -m snesdis unreadfill` (the code: toolkit/snesdis/build/unreadfill.py)."""
 import os
 import sys
 

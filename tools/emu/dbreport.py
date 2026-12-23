@@ -1,6 +1,6 @@
 """Thin command: coverage against the code map.
 
-The same as `python -m snesdis emu dbreport` (the code: tools/snesdis/emu/dbreport.py)."""
+The same as `python -m snesdis emu dbreport` (the code: toolkit/snesdis/emu/dbreport.py)."""
 import os
 import sys
 

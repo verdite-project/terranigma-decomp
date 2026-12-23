@@ -1,6 +1,6 @@
 """Thin command: generate the source, assemble, link, compare; --shift, --mod, --move.
 
-The same as `python -m snesdis build` (the code: tools/snesdis/build/build.py)."""
+The same as `python -m snesdis build` (the code: toolkit/snesdis/build/build.py)."""
 import os
 import sys
 

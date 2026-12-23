@@ -1,6 +1,6 @@
 """Thin command: put relocation bugs back and see which jobs notice.
 
-The same as `python -m snesdis emu faults` (the code: tools/snesdis/emu/faults.py)."""
+The same as `python -m snesdis emu faults` (the code: toolkit/snesdis/emu/faults.py)."""
 import os
 import sys
 

@@ -1,6 +1,6 @@
 """Thin command: nothing was lost by that.
 
-The same as `python -m snesdis relayout_verify` (the code: tools/snesdis/source/relayout_verify.py)."""
+The same as `python -m snesdis relayout_verify` (the code: toolkit/snesdis/source/relayout_verify.py)."""
 import os
 import sys
 

@@ -1,4 +1,4 @@
-# Operand expressions derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
+# Operand expressions derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
 C6:86A4 .loword(Unpack_VramDone-1)  # retaddr pushed for RTS/RTL, $8619+1 is a labelled instruction
 C6:8700 .loword(Scene_NextCommand-1)  # retaddr pushed for RTS/RTL, $86F8+1 is a labelled instruction

@@ -1,6 +1,6 @@
 """Thin command: propose seeds for code that nothing known reaches.
 
-The same as `python -m snesdis discover` (the code: tools/snesdis/trace/discover.py)."""
+The same as `python -m snesdis discover` (the code: toolkit/snesdis/trace/discover.py)."""
 import os
 import sys
 

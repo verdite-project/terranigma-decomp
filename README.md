@@ -20,12 +20,18 @@ linked from your own copy of the ROM it gives a file that is byte-identical to t
 
 ## Build
 
+The tools are a git submodule, so clone with `--recursive`. GitHub's "Download ZIP" leaves `toolkit/` empty and does not build.
+
 ```
+git clone --recursive https://github.com/verdite-project/terranigma-disasm
+cd terranigma-disasm
 cp /path/to/your/rom.sfc baserom.sfc
 python tools/setup.py                                          # once: the pinned assembler and linker
 python tools/build.py --build-dir build/x --strict-assets      # must print MATCH
 make check                                                     # everything that has to stay true
 ```
+
+When `toolkit/` is empty (a clone without `--recursive`, a new worktree), and after a pull that changed it: `git submodule update --init`.
 
 `MATCH` means that every byte equals your ROM. `--strict-assets` makes it an error when a range cannot be rebuilt from `assets/`.
 To change the game, edit files under `assets/` and build with `--mod`; what each file holds is in [docs/formats/README.md](docs/formats/README.md).
@@ -39,7 +45,7 @@ To change the game, edit files under `assets/` and build with `--mod`; what each
 | `assets/` | the decoded data; never committed |
 | `docs/` | how the game works |
 | `tools/formats/` | the codecs: packing, graphics, maps, sound, text, menus, numbers of the fights |
-| `tools/snesdis/` | a copy of the toolkit [snesdis](https://github.com/verdite-project/snesdis); not edited here (`python tools/kit.py verify`) |
+| `toolkit/` | the toolkit [snesdis](https://github.com/verdite-project/snesdis), a git submodule at a fixed commit; not edited here (`python tools/kit.py verify`) |
 
 The source is generated from the ROM and `db/`: change `db/`, not the output. `python tools/show.py <address or name>` shows a routine with its
 callers, or every use of a RAM address. The source is sorted in folders: `engine`, `player`, `battle`, `enemy`, `menu`, `maps/<place>` ..; [docs/tour.md](docs/tour.md) has the list.

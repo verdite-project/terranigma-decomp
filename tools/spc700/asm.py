@@ -1,6 +1,6 @@
 """Thin command: assembler for the sound CPU.
 
-The same as `python -m snesdis spc700 asm` (the code: tools/snesdis/spc700/asm.py)."""
+The same as `python -m snesdis spc700 asm` (the code: toolkit/snesdis/spc700/asm.py)."""
 import os
 import sys
 

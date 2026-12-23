@@ -1,6 +1,6 @@
 """Thin command: merge and read coverage files.
 
-The same as `python -m snesdis emu coverage` (the code: tools/snesdis/emu/coverage.py)."""
+The same as `python -m snesdis emu coverage` (the code: toolkit/snesdis/emu/coverage.py)."""
 import os
 import sys
 

@@ -1,6 +1,6 @@
 """Thin command: self-test and field coverage of the check of moved ROMs.
 
-The same as `python -m snesdis shiftcheck` (the code: tools/snesdis/build/shiftcheck.py)."""
+The same as `python -m snesdis shiftcheck` (the code: toolkit/snesdis/build/shiftcheck.py)."""
 import os
 import sys
 

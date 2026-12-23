@@ -1,6 +1,6 @@
 """Thin command: play the original: code and pointers it uses that the database does not know.
 
-The same as `python -m snesdis emu audit` (the code: tools/snesdis/emu/audit.py)."""
+The same as `python -m snesdis emu audit` (the code: toolkit/snesdis/emu/audit.py)."""
 import os
 import sys
 

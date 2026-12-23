@@ -20,7 +20,7 @@ trace:
 lint:
 	$(PYTHON) tools/lint.py
 
-# the copy of the toolkit is unmodified, the code map is what the seeds give, no entry of the
+# the toolkit is the pinned commit, unmodified, the code map is what the seeds give, no entry of the
 # database was dropped, the tools do what their own tests say, and the ROM is the original's
 check:
 	$(PYTHON) tools/check.py --build-dir $(BUILD)

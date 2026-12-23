@@ -1,6 +1,6 @@
 """Thin command: cut the source into other files and modules.
 
-The same as `python -m snesdis relayout` (the code: tools/snesdis/source/relayout.py)."""
+The same as `python -m snesdis relayout` (the code: toolkit/snesdis/source/relayout.py)."""
 import os
 import sys
 

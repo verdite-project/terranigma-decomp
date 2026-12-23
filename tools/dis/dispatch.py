@@ -1,6 +1,6 @@
 """Thin command: jumps with unknown targets, lines for them, and how much code is not traced.
 
-The same as `python -m snesdis dispatch` (the code: tools/snesdis/trace/dispatch.py)."""
+The same as `python -m snesdis dispatch` (the code: toolkit/snesdis/trace/dispatch.py)."""
 import os
 import sys
 

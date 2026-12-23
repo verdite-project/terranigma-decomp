@@ -1,6 +1,6 @@
 """Thin command: listing of a sound CPU program.
 
-The same as `python -m snesdis spc700 disasm` (the code: tools/snesdis/spc700/disasm.py)."""
+The same as `python -m snesdis spc700 disasm` (the code: toolkit/snesdis/spc700/disasm.py)."""
 import os
 import sys
 

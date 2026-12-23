@@ -1,6 +1,6 @@
 """Thin command: the first instruction at which each differing job leaves the original's path, in groups.
 
-The same as `python -m snesdis emu firstdiff` (the code: tools/snesdis/emu/firstdiff.py)."""
+The same as `python -m snesdis emu firstdiff` (the code: toolkit/snesdis/emu/firstdiff.py)."""
 import os
 import sys
 

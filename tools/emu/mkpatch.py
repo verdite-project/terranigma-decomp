@@ -1,6 +1,6 @@
 """Thin command: a copy of a ROM with some bytes changed.
 
-The same as `python -m snesdis emu mkpatch` (the code: tools/snesdis/emu/mkpatch.py)."""
+The same as `python -m snesdis emu mkpatch` (the code: toolkit/snesdis/emu/mkpatch.py)."""
 import os
 import sys
 

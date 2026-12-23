@@ -1,4 +1,4 @@
-"""Terranigma for the emulator tools (tools/snesdis/emu/game.py; docs/emulator-runs.md; game.toml [plugins] emulator).
+"""Terranigma for the emulator tools (toolkit/snesdis/emu/game.py; docs/emulator-runs.md; game.toml [plugins] emulator).
 
 **How an action is started** -- by the game's own script machine. Every frame the main loop (80:805D) runs the
 list of tasks that starts at $7C: records of 16 bytes in $0E00-$0EFF, used slots in the bit field $80, each with the address

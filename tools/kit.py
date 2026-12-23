@@ -1,6 +1,6 @@
-"""Thin command: the copy of this package in a game: verify, sync.
+"""Thin command: the toolkit as a submodule of a game: verify, sync, link.
 
-The same as `python -m snesdis kit` (the code: tools/snesdis/kit/vendor.py)."""
+The same as `python -m snesdis kit` (the code: toolkit/snesdis/kit/link.py)."""
 import os
 import sys
 

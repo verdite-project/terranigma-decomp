@@ -1,6 +1,6 @@
 """Thin command: routines no run reached.
 
-The same as `python -m snesdis emu unexec` (the code: tools/snesdis/emu/unexec.py)."""
+The same as `python -m snesdis emu unexec` (the code: toolkit/snesdis/emu/unexec.py)."""
 import os
 import sys
 
