@@ -9,7 +9,7 @@ C5:A1AB head Menu_PlayerCastsScript follows. Script, X = the player's figure; 16
 C5:A1D3 head The menu was left to cast a spell: the controller gets the spell script SpellMenu_CastScript, with Player_Stand as the
 C5:A1D3 head script it goes on with (turnTime and velNumber of the controller), and the status display comes
 C5:A1D3 head back. Script, X = the player's figure; 16-bit A and index.
-C5:A1F8 head The sparkle where the box vanishes: animation $41 of the frame set at E4:C000, in front of
+C5:A1F8 head The sparkle where the box vanishes: animation $41 of the frame set at Extra_FramesE4C000, in front of
 C5:A1F8 head everything, once. Script of an actor of its own (X); 16-bit A and index.
 C5:A211 head Select on the map, called as a script part: opens the box when an actor record is free and script
 C5:A211 head flag $FE is set (the player has the box). Otherwise Select is ignored until it is released and the
@@ -542,7 +542,7 @@ CD:A867 head on. In: X = offset of the slot. 16-bit A and index, D = 0. Keeps Y;
 C5:A2D8 eol no use: Menu_EnterScreen reads the cell again
 C5:CED2 pre no door leads to another screen
 C5:D197 head Draws the difference that a piece of equipment would make beside its place in the menu: number and arrow,
-C5:D197 head moving up and down with frameCounter. In: 16-bit A and index, D = 0; X = offset of the place in D2:BE51 (x,
+C5:D197 head moving up and down with frameCounter. In: 16-bit A and index, D = 0; X = offset of the place in Menu_PlaceLists (x,
 C5:D197 head y), Y = actor whose place and attributes are used, $00 = new value, $02 = value now. A smaller new value:
 C5:D197 head arrow down (NumberSprite_DrawWorse), else arrow up. Clobbers A, X, Y, $00, $12, $14, $1C, $22.
 C5:D1EB head Draws the mark of the worn armour at its place in the inventory. In: 16-bit A and index, X = actor for the

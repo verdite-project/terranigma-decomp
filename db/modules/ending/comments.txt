@@ -83,7 +83,7 @@ C7:DFD9 head endingStep 6: falls back, slowly and then faster, sets 7 and 8, and
 C7:E015 head In: called with JSR in a script. Places the train and ends the frame; the script goes on behind the
 C7:E015 head call in the next one. Clobbers A, Y.
 C7:E01A head In: X = train. xPos = that of the bird - helperPhase.
-C7:E028 head The airship of the third picture (frame set B0:996A): at a distance of endShipX, endShipY from the
+C7:E028 head The airship of the third picture (frame set Extra_FramesF0996A): at a distance of endShipX, endShipY from the
 C7:E028 head bird; with endingStep $A it slowly goes left and up out of the picture and ends 192 pixels later.
 C7:E0B9 head Tasks of the floor of each picture: Mode7Floor_Script with its first values (floorStep,
 C7:E0B9 head floorDistance, floorAngle) and the HDMA tables for BGMODE and TM above and below the

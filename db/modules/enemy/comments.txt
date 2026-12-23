@@ -98,8 +98,8 @@ CE:8F34 head parried. Attack 1.
 CE:8F62 head onParried of both feathers: deletes it.
 CE:8F65 head Feather for a player below; no attack number of its own.
 CE:8F8F head Header of Enemy_CrestedBirdUnusedScript; in no actor list.
-CE:8F94 head Unused bird that sits until the player comes within $50 pixels in y, flies over the player, drops something,
-CE:8F94 head and leaves the screen. One of eight uses the second set of animations ($1D, $1E).
+CE:8F94 head Unused bird that sits while the player is more than $50 pixels below, flies over the player, drops something, and
+CE:8F94 head leaves the screen. One of eight uses the second set of animations ($1D, $1E).
 CE:8FDF head What it drops: one animation, then deleted.
 CE:8FF0 head The same with the second set of animations.
 CE:9031 head What the second one drops.
@@ -129,7 +129,7 @@ CE:93F8 head Rakshaki with the trident (monster 27; takes the values of entry $4
 CE:93F8 head the player (within $12 pixels) what it does depends on where the player looks: across = dash with the
 CE:93F8 head trident; at it = steps back, and with A held dodges and shows a message; away from it = stab from within $30
 CE:93F8 head pixels.
-CE:948C pre Dash with attack 1. A wall ends it in dashSideWall: slides back for 4 or 16 rounds.
+CE:948C pre Dash with attack 1. A wall ends it in dashSideWall: stands stuck for 4 or 16 rounds, then backs off.
 CE:9698 head Shows the text of the dodge, if no other text is on the screen.
 CE:96C6 head No caller: does nothing for ever.
 CE:96C9 head Header of Enemy_OrbitChainUnusedScript; in no actor list.
@@ -164,7 +164,7 @@ CE:9AA3 head Basilisk, a large lizard (monster 13; entry $0C of the values, $0D 
 CE:9AA6 head Waits until it is on the screen and the player is within $80 pixels.
 CE:9AB3 head Loop: walks at random and turns at walls. With the player in line (within $12 pixels) above or below it
 CE:9AB3 head bites; at the side it lunges, and a hit starts Enemy_Basilisk_Squeeze.
-CE:9B95 head Draws back after the lunge.
+CE:9B95 head After the lunge, hit or not: 30 pixels more in the same direction (velocity $0C).
 CE:9BA9 head onHitTarget of the lunge: coils round the player and squeezes for six rounds, then lets go and goes back to
 CE:9BA9 head its place (kept in counter and startY2). Does nothing when the player is busy.
 CE:9C54 head Player script: squeezed for 240 rounds of animation 5, then the control comes back and the player can be hit again.
@@ -355,8 +355,8 @@ CE:B56C head The same with the text that no help comes.
 CE:B59A head Header of Enemy_ChonchonScript (docs/actors-spawn.md).
 CE:B59F head Chonchon, a flying head with ears for wings (monster 28). spawnParam: 0 = the dust flies, 1 = the dust ends.
 CE:B5B4 pre Flies after the player; within $50 pixels it scatters dust.
-CE:B658 pre Beats its wings while the player is near and not asleep.
-CE:B67C pre Waits while bit 10 of playerState is set (asleep).
+CE:B658 pre Beats its wings while the player is near and not in the crash pose (PS_CRASHED).
+CE:B67C pre Waits until the crash pose (PS_CRASHED) is over.
 CE:B68C head Dust: flies to random places within 32 pixels of the Chonchon until spawnParam of the root is 1. Attack 1.
 CE:B703 head No caller: shows Enemy_Chonchon_UnusedText.
 CE:B714 head Shows the text of the dust, if no other text is on the screen.
@@ -562,7 +562,7 @@ CE:D0F7 head Start angle $1FE.
 CE:D110 head Start angle $2A8.
 CE:D129 head Start angle $352.
 CE:D140 head Deletes the spark.
-CE:D143 head Gives a spark its pictures (frame set A4:C000) and draws it in front of all.
+CE:D143 head Gives a spark its pictures (frame set Extra_FramesE4C000) and draws it in front of all.
 CE:D143 head Entry: X = actor, m16. Changes A.
 CE:D152 head After 48 frames: shows the text of the ghost, if no other text is on the screen.
 CE:D18F head Waits until no text is on the screen and shows the text of the grab.
@@ -602,12 +602,14 @@ CE:D3E1 head Header of Enemy_ChakraScript (docs/actors-spawn.md).
 CE:D3E6 head Chakra, a spider (monsters 35 and 76). Waits until it is on the screen and the player is within $80 pixels.
 CE:D3F3 head Loop: shoots its thread at a player in line (within $10 pixels), else wanders. When A is held near it
 CE:D3F3 head (within $50 pixels, $30 during a step) it jumps away.
-CE:D434 head One jump along the longer axis.
-CE:D465 head One step in a random direction, or in the one it looks. The steps end early for Enemy_Chakra_JumpAway.
-CE:D4ED head Step with animation $0A; Enemy_ChakraCeilingScript goes on here when it has landed.
-CE:D50B head Step down.
-CE:D529 head Step to the side.
-CE:D547 head Step in the direction it looks.
+CE:D434 head One jump along the shorter axis: up or down when the player is farther away to the side; away from the player.
+CE:D465 head One slow or quick step in a random direction, or (one time in eight) none (Enemy_Chakra_GoOn). Original slip:
+CE:D465 head Enemy_Chakra_WalkDown stands behind a second test for 0 that never holds. The steps end early for
+CE:D465 head Enemy_Chakra_JumpAway.
+CE:D4ED head Slow step to the side (velocity $0A); Enemy_ChakraCeilingScript goes on here when it has landed.
+CE:D50B head Slow step down.
+CE:D529 head Slow step up (velocity 8).
+CE:D547 head Stays where it is for one animation, looking as before.
 CE:D5B0 head Shoots Enemy_Chakra_ThreadDown.
 CE:D5E2 head Shoots Enemy_Chakra_ThreadUp.
 CE:D614 head Mirrors the picture and shoots to the left.
@@ -748,12 +750,12 @@ CE:ECA5 pre Wall script: falls down, gets up, and the control comes back.
 CE:ECD7 head Header of Enemy_CallyPairScript (docs/actors-spawn.md).
 CE:ECDC head The large fish of map 220 (monster 57), gone when flag $169 is set. It waits until AF_COLLIDES of the player
 CE:ECDC head is set (the arrival is over), starts song 5, and creates two helpers (Enemy_CallyPair_Helper).
-CE:ED20 head Loop: swims to the player. Within $50 pixels it dodges when a direction or A is held
-CE:ED20 head (Enemy_CallyPair_Dodge), or one time in four blows a bubble; within $20 it circles the player.
+CE:ED20 head Loop: swims to the player. Within $50 pixels it dodges when a direction or A is held (Enemy_CallyPair_Dodge), or
+CE:ED20 head one time in four blows a bubble; within $20 it goes to the player's left side and bites (Enemy_CallyPair_Nibble).
 CE:ED98 head Bubble that aims at the player three times; a hit starts Enemy_CallyPair_BubbleCatch.
 CE:EDBF head onHitTarget of the bubble, unless the player is busy: the player is caught in it for ten rounds and can
 CE:EDBF head neither walk nor use A.
-CE:EE2C head Also its onHitScript: darts away along the longer axis.
+CE:EE2C head Also its onHitScript: darts away from the player along the shorter axis.
 CE:EE6A head Goes to a place $12 pixels left of the player, bites ten rounds, and swims away.
 CE:EEA0 head Helper of the large fish, other palette: takes no harm (hit points $6100).
 CE:EEB6 head Loop: swims to the player; within $60 pixels it rams the player, swims up or down, or spits a ball.
@@ -942,9 +944,9 @@ CF:8CBF head The same within 64 pixels to the sides and -$70 to $10 in height.
 CF:8D0B head The same within 64 pixels in both directions.
 CF:8D53 head End of the fight that does not take place: the player falls asleep (Boss_Parasite_PlayerFallsAsleep), the
 CF:8D53 head window of the gas stops growing (bit 15 of parasiteFlags).
-CF:8D61 head Task: copies the palette CE:4E0C to 7E:5C00, halves its colours, and fades the colours from $E0 on from
+CF:8D61 head Task: copies the palette Extra_PaletteCE4E0C to 7E:5C00, halves its colours, and fades the colours from $E0 on from
 CF:8D61 head Boss_Parasite_GasPalette to it.
-CF:8DA2 head Task: fades back to the palette CE:4E0C, and the colours from $71 on to CF:165B.
+CF:8DA2 head Task: fades back to the palette Extra_PaletteCE4E0C, and the colours from $71 on to CF:165B.
 CF:8DD5 head One dark colour 16 times.
 CF:8DF5 head Header of Boss_Parasite_EmptyScript (docs/actors-spawn.md).
 CF:8DFA head Second actor of map 140: deletes itself at once.
@@ -970,8 +972,8 @@ CF:905C head Feather to the right.
 CF:905E head Flies to the place of the player and corrects its way twice, slower each time.
 CF:90A6 head Flies in to a random distance, beats its wings, and creates Boss_DarkTwins_TornadoColumn; it cannot be hit
 CF:90A6 head meanwhile. Then it leaves.
-CF:9132 head onHitScript: turns to the player and throws feathers at once.
-CF:9150 head Tornado in the middle height of the screen for 17 rounds; Boss_DarkTwins_TornadoPull works all the time.
+CF:9132 head onHitScript: turns to the player, falls back up and away from the player ($3C pixels), and throws feathers at once.
+CF:9150 head Tornado in the middle height of the screen for 17 rounds; Boss_DarkTwins_TornadoPush works all the time.
 CF:9184 head Helper, every frame: moves the player two pixels away from its x, unless the player is busy.
 CF:91AA head The second bird, other palette: follows the player in x and drops an egg when it is over the player (within
 CF:91AA head $10 pixels).
@@ -1064,8 +1066,9 @@ CF:9ED2 head helpers.
 CF:9F39 pre Loop: throws the sceptre (one half), appears at five places one after the other (a quarter), or
 CF:9F39 pre hides while the triangle hunts the player (a quarter).
 CF:9FB3 pre spawnParam = 2: the triangle leaves her and hunts the player; 0 = it is back.
-CF:9FEF head The sceptre: rises, then four times two throws near the player and one at the player, each announced by a
-CF:9FEF head mark (Boss_BloodyMary_TargetMark). Comes back to her hand and sets spawnParam of her to 1.
+CF:9FEF head The sceptre: sinks 32 pixels to her hand's height, then four times two throws near the player and one at the
+CF:9FEF head player, each announced by a mark (Boss_BloodyMary_TargetMark). Comes back to her hand and sets spawnParam of her to
+CF:9FEF head 1.
 CF:A13A head Mark at the place where the sceptre will strike, 32 rounds.
 CF:A14C head Centre of the magic triangle: comes down from $100 pixels above with four lights round it, then stays with
 CF:A14C head her. While spawnParam of her is 2 it draws a new triangle and hunts the player for 60 short moves; then it
@@ -1119,10 +1122,10 @@ CF:ACAD head After 48 frames: shows the text when the others come, if no other t
 CF:ACDE head Header of Boss_DarkMorphDisguiseScript (docs/actors-spawn.md).
 CF:ACE3 head Dark Morph before the first fight (map 18B): turns round, changes its palette, and gives its place to
 CF:ACE3 head Boss_DarkMorphYetiScript with flag 1. After flag 2 it is back.
-CF:AD37 head Task: fades the palette CE:510C to black (Palette_AllBlack).
-CF:AD52 head Task: fades from there to CE:400C.
-CF:AD6D head Task: fades from white to the palette of the yeti.
-CF:AD88 head Task: fades the yeti to white.
+CF:AD37 head Task: fades the palette Actor_Palette034 to black (Palette_AllBlack).
+CF:AD52 head Task: fades from there to Actor_Palette020.
+CF:AD6D head Task: fades from black (Palette_AllBlack) to the palette of the yeti.
+CF:AD88 head Task: fades the yeti to black.
 CF:ADA3 head Header of Boss_DarkMorphYetiScript (docs/actors-spawn.md).
 CF:ADA8 head First fight with Dark Morph, in the shape of a yeti (map 18B, monster 26). It is over after a fixed time and
 CF:ADA8 head not by hits. yetiPhase: 1 = Boss_DarkMorphIceScript throws the block of ice, 2 = pieces fall, 3 = blizzard,
@@ -1145,7 +1148,7 @@ CF:B061 head twelve pieces fall (Boss_DarkMorph_IcePiece); yetiPhase becomes 2, 
 CF:B0CF head Piece: looks for a free cell at random, one try a frame, falls there from the top of the screen, and lies
 CF:B0CF head there until yetiPhase is 4 or the player touches it.
 CF:B156 head Also its onHitTarget: melts, breaks, and is deleted.
-CF:B167 head No caller: shows one picture of the frame set A4:C000 for ever.
+CF:B167 head No caller: shows one picture of the frame set Extra_FramesE4C000 for ever.
 CF:B174 head Header of Boss_DarkMorphMageScript (docs/actors-spawn.md).
 CF:B179 head Second fight (after flag $129, monster 73): Dark Morph with a pointed hat. Death starts
 CF:B179 head Boss_DarkMorphMage_Death.
@@ -1326,17 +1329,17 @@ CF:DAB3 head No caller: the same with $06.
 CF:DAD0 head Switches the colour window on for the cone of light.
 CF:DAE5 head Switches it off.
 CF:DAFA head Header of Boss_DarkGaiaScript (docs/actors-spawn.md).
-CF:DAFF head Dark Gaia, first form (map 280, monster 64): a giant on a pedestal. This actor is the trunk, or in most
-CF:DAFF head attacks only a point: arms, legs and the light in the body are actors of its family, which each attack makes
-CF:DAFF head anew. At the start a light comes down (Boss_DarkGaia_StartLight), and the giant fades in out of white.
-CF:DAFF head bodySide = 1 while it is mirrored.
+CF:DAFF head Dark Gaia, first form (map 280, monster 64): a giant on a pedestal. This actor is the trunk, or in most attacks
+CF:DAFF head only a point: arms, legs and the light in the body are actors of its family, which each attack makes anew. At the
+CF:DAFF head start a light comes down (Boss_DarkGaia_StartLight), and the giant fades in out of black. bodySide = 1 while it is
+CF:DAFF head mirrored.
 CF:DB99 head Loop: stands for one round of its picture, then with the same chance Boss_DarkGaia_Rage,
 CF:DB99 head Boss_DarkGaia_ThrowOrb, Boss_DarkGaia_Magirocks or Boss_DarkGaia_SonicBoom.
 CF:DBF3 head Part of the upper body at rest, one side.
 CF:DBFA head The other side.
 CF:DC01 head Legs during an attack.
 CF:DC11 head Legs at rest, moving with the breath.
-CF:DC21 head The light in the belly, frame set B2:CD04.
+CF:DC21 head The light in the belly, frame set Extra_FramesF2CD04.
 CF:DC3A head Called script: unmirrored, stands for 20 frames before the attack that wants the other side.
 CF:DC3C head Common part: the parts at rest, 20 frames. Returns.
 CF:DC74 head The same mirrored.
@@ -1401,7 +1404,7 @@ CF:E9BD head until the player is free, at most 600 frames, and goes to map 281.
 CF:EA17 head Y = actor (as a service leaves it): place = centre (001C, 0022) + (radius x (001E) * cos angle, radius y
 CF:EA17 head (0024) * sin angle) / 128. Angle in 0000, 256 steps. X is kept, A is lost.
 CF:EA8D head The light at the start: comes down $80 pixels and clears flag 1.
-CF:EAB6 head Task: fades the giant from black (Palette_AllBlack) to CE:560C.
+CF:EAB6 head Task: fades the giant from black (Palette_AllBlack) to Actor_Palette039.
 CF:EAD1 head Helper that every boss creates when it dies: after 60 frames bossesDead + 1, for which the scripts of the
 CF:EAD1 head maps wait.
 CF:EADB head Helper of the last boss: window 1 empty (left edge $FF, right edge 0), before the first polygon sets it.
@@ -1445,7 +1448,8 @@ D8:C2E9 head Header of Enemy_BudGroupUnusedScript.
 D8:C2EE head Not used: five buds of the whirling kind. Speaks when Ark is within 80 pixels; within 32 it opens (spawnParam = 1), and all whirl
 D8:C2EE head over the map from wall to wall, the four others (Enemy_BudGroupUnused_MemberScript) one after the other.
 D8:C38E head Its onHitScript: a cry (Enemy_BudGroupUnused_CryScript), and it flees slantwise from Ark.
-D8:C3B1 head One of the four others: waits until spawnParam of the family's root is set, then 2 to 8 rounds by its own spawnParam, and opens.
+D8:C3B1 head One of the four others: waits until spawnParam of the family's root is set, then 0, 2, 6 or 8 rounds by its own
+D8:C3B1 head spawnParam (0-3), and opens.
 D8:C3F8 head A slant direction at random.
 D8:C408 head Whirls right and down until a wall.
 D8:C420 head Right and up.
@@ -1588,7 +1592,8 @@ D8:D81C head Soldier with a flame thrower in the sewer (map $250). Walks from wa
 D8:D81C head toward him, or a blow when he is within 64 pixels.
 D8:D829 head Is Ark in line?
 D8:D85B head One step on; at a wall, and else once in four times, another way.
-D8:D92B head Eight flames to the left, mirrored; 64 pixels ahead, each four pixels further than the one before.
+D8:D92B head Eight flames to the left, mirrored; 64 pixels ahead, each four pixels farther right and down than the one before
+D8:D92B head (from -14 to 14 about that place).
 D8:D980 head The same to the right.
 D8:D9D5 head Downward.
 D8:DA2A head Upward.
@@ -1667,9 +1672,9 @@ D9:806A pre Player within $20 pixels: a jump in any direction but the one toward
 D9:80E0 head Header of Enemy_RollingHuballScript (docs/actors-spawn.md).
 D9:80E5 head Huball that rolls at the player (monster 1 or 22; Tower 2 and 3). Starts when it is on the screen.
 D9:80E8 head Hops about, about one time in eight it lies in wait (Enemy_RollingHuball_LieInWait).
-D9:8156 head Turns round on the spot, up to four rounds of four looks. With the player on its level and in sight it rolls
-D9:8156 head (Enemy_RollingHuball_Attack), else it goes on with Enemy_RollingHuball_Wander. The turn goes left or right by
-D9:8156 head randomState. Also the wall, tile, hit and parry script of the roll: that is how a roll ends.
+D9:8156 head Turns round on the spot once: four looks of 40 rounds, from the side it faces on. With the player on its level and
+D9:8156 head in sight it rolls (Enemy_RollingHuball_Attack), else it goes on with Enemy_RollingHuball_Wander. The turn goes left
+D9:8156 head or right by randomState. Also the wall, tile, hit and parry script of the roll: that is how a roll ends.
 D9:822A head Rolls to the place where the player is now, along the longer axis: gathers itself, sound $35, then COP_MOVE_TO
 D9:822A head with speed 3, during which hits do no harm (AF2_NO_DAMAGE).
 D9:82C1 head In: X = actor. Sets AF_PARRYABLE, makes Enemy_RollingHuball_LieInWait the wall, tile, hit and parry script, and
@@ -1716,17 +1721,16 @@ D9:8863 head Flies there with speed 1 while the player is on its level, with the
 D9:8863 head Enemy_Cadet_Aim.
 D9:892F head Shoots when it stands in line with the player (8 pixels), else it flies again. onHitScript is off here.
 D9:89F6 head The player looks at the Cadet from within $50 pixels while it wants to cast: the glance. Nothing happens when
-D9:89F6 head another text is on the screen or the player is busy. Three outcomes by randomState: the player cannot move for
-D9:89F6 head 160 frames (half of the time), nothing, or the Cadet itself blinks for 60 frames. One time in 32 it is the
-D9:89F6 head "sexy" look, which always holds.
+D9:89F6 head another text is on the screen or the player is busy. Three outcomes by randomState: the player cannot move for 80
+D9:89F6 head frames (half of the time), nothing, or the Cadet itself blinks for 60 frames. One time in 32 it is the "sexy" look,
+D9:89F6 head which always holds.
 D9:8B5F head One of six stars that circle in towards the player from $80 pixels, 60 degrees apart (ORBIT, 1024 steps).
 D9:8BFB head The same six stars round the Cadet, when the glance is returned.
 D9:8C97 head A star that flies from the player to the point half way to the Cadet, and bursts there.
 D9:8CF1 head A star that flies from the Cadet to the same point.
 D9:8D3B head The heart that rises from the Cadet with the "sexy" look.
 D9:8D56 head In: X = actor. Drawn in front (AF2_SORT_FIRST), frame set Extra_FramesE4C000. Clobbers A.
-D9:8D65 head Helper: takes the buttons away for 80 rounds of two frames, in which the player blinks; ends at once when the
-D9:8D65 head player dies.
+D9:8D65 head Helper: takes the buttons away for 80 frames, in which the player blinks; ends at once when the player dies.
 D9:8D93 head Missile of Enemy_Cadet_Aim and of the High Cadet: flies downwards until it is off the screen.
 D9:8DAF head The same upwards.
 D9:8DCB head The same to the side: the new actor is mirrored as its parent is.

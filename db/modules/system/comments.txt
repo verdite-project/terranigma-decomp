@@ -1021,7 +1021,7 @@ C0:F3F1 head If both tables have an entry the code stops in an endless loop (C0:
 C0:F4AC head Adds a last, hidden actor that runs MapHelper_Script; the address behind the spawn list is left at 7F:0806 for
 C0:F4AC head it. Out: X = record.
 C0:F4EA head Fills record X from the spawn list entry at spawnListPtr and moves the pointer on. First byte: $FE no
-C0:F4EA head place, $FD place without graphics (both hidden helpers with frame set 9C:D000), $FB a task, $FA a flag
+C0:F4EA head place, $FD place without graphics (both hidden helpers with frame set Extra_FramesDCD000), $FB a task, $FA a flag
 C0:F4EA head expression as in COP_IF_FLAGS and an address: goes on there when it is true, $F0 settings of the mode 7
 C0:F4EA head map; else priority, flip and tile bit of oamAttr (mask $C1). Then x and y in cells, spawnParam, the far
 C0:F4EA head address of the script header (animation, flags, flags2, code), the far address of the graphics record,
@@ -1035,7 +1035,7 @@ C0:F7F3 head groups of colours chosen by bit 0 and MAPF_ACTION, and the palette 
 C0:F7F3 head Clobbers A.
 C0:F94C head For an actor with stats: spawnParam bit 7 counts it in monstersLeft; hp = full value of statRecord;
 C0:F94C head spawnParam = 0. With spawnParam $FF and its clearedFlag set in clearedFlags the monster does not come
-C0:F94C head back: the record becomes an object that runs breakScript, with frame set A4:C000, animation $13. In: X =
+C0:F94C head back: the record becomes an object that runs breakScript, with frame set Extra_FramesE4C000, animation $13. In: X =
 C0:F94C head record. Clobbers A, Y.
 C0:F9F7 head level of actor X = SpawnLevel_Table entry of the tile type under it. Clobbers A, Y stays.
 C0:FA4E head Loads the graphics record at spawnGfxPtr for actor X: frame set, velocity table, palette, tiles. Without

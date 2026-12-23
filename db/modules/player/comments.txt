@@ -596,7 +596,7 @@ C4:B803 head clear of the edge, if one of the cells there is free (Cell_IsBlocke
 C4:B803 head player in the water, on the safe place itself. In: X = actor, 16-bit A and index. Keeps X; clobbers
 C4:B803 head A, Y, $14.., $1E, $24, pointX, pointY.
 C4:B8E4 head Actor script: a puff of dust at the feet of the skidding player, 8 pixels behind (2 when facing up)
-C4:B8E4 head (one animation of frame set A4:C000), then deleted.
+C4:B8E4 head (one animation of frame set Extra_FramesE4C000), then deleted.
 C4:B94D head Control script, number 4 of Map_LeaveScripts: walks out of the map downwards. First lets a jump end
 C4:B94D head (playerHeight not negative); then the player walks through walls (Player_BeginPassage), also in the
 C4:B94D head nested frames of the fade; mapLeaveDelay = 0 lets the picture go dark at once. Never ends by itself.
@@ -632,7 +632,7 @@ C4:BD83 head The player goes through walls from now on: AF_COLLIDES off, AF_RUN_
 C4:BD83 head cover actor (doorCoverActor), which is put at the player's place and started, 0 = none; Z set as A =
 C4:BD83 head 0 (the flags of the load are tested). Keeps X; clobbers A, Y.
 C4:BDBB head AF_RUN_NESTED off, AF_COLLIDES on. Keeps X; clobbers A, Y.
-C4:BDD4 head Script of an actor of Player_InitControl (doorCoverActor): a piece of frame set A4:C000 that covers
+C4:BDD4 head Script of an actor of Player_InitControl (doorCoverActor): a piece of frame set Extra_FramesE4C000 that covers
 C4:BDD4 head the player in doors and on stairs. Waits hidden until a leave or arrival script gives it one of the
 C4:BDD4 head scripts DoorCover_Show...
 C4:BDE8 head Hidden until the next script.
@@ -667,12 +667,12 @@ C4:BFC2 head Script of an actor of Player_InitControl (carriedActor): what the p
 C4:BFC2 head Spawns Status_IconScript and Carried_UpdateHeights, then Carried_Idle.
 C4:BFDF head Nothing in the hands: hidden, no attack, no collision, heights 0, liftedKind and carriedInUse 0. The
 C4:BFDF head scripts that end a throw come back here.
-C4:C020 head The item itemNumber rises from the ground (animations $2B to $2D of frame set A4:C000 by
+C4:C020 head The item itemNumber rises from the ground (animations $2B to $2D of frame set Extra_FramesE4C000 by
 C4:C020 head playerFacing), at the place of Carried_PlaceForLift; its palette by Item_LoadPalette. itemNumber
 C4:C020 head with bit 15 (money) shows nothing: Carried_Idle.
 C4:C0B2 head The item over the player's head: frame set Extra_FramesEA8000 with the number of the item as
 C4:C0B2 head animation, 10 pixels above the box of the player. The three branches for items, weapons and armour
-C4:C0B2 head are alike. Bit 15 = money: pictures $0E, $0F or $10 of A4:C000 for less than $10, less than $100,
+C4:C0B2 head are alike. Bit 15 = money: pictures $0E, $0F or $10 of Extra_FramesE4C000 for less than $10, less than $100,
 C4:C0B2 head and more.
 C4:C199 head Script of a helper of Carried_Main, every frame: while spawnParam of the player is set the thing
 C4:C199 head moves with the player (place, priority bits). Steps the jump of the player (Player_StepHeight to
@@ -691,7 +691,7 @@ C4:C29F head Halves the colours $F8 to $FF. Keeps X; clobbers A.
 C4:C2B8 head A pot, stone or the like comes up over the player's head: script of the carried thing from 87:9646.
 C4:C2B8 head liftedKind is the address of its record of five bytes (7E:098A, 098F or 0994 for the tiles $FA to
 C4:C2B8 head $FC of the map); the byte at +3 is the number of its statistics in the table Monster_Records. Frame set
-C4:C2B8 head A4:C000, animations $2B to $2D by playerFacing. spawnParam of the player goes up by one, so the
+C4:C2B8 head Extra_FramesE4C000, animations $2B to $2D by playerFacing. spawnParam of the player goes up by one, so the
 C4:C2B8 head thing moves with the player from then on; then it is held (Carried_HoldDown ..).
 C4:C38F head Used by a script of a spell scene: keeps the thing 8 pixels above the player's feet, animation $19,
 C4:C38F head repeated.
@@ -746,13 +746,13 @@ C4:C6E5 head water ($13) or type $19 = Object_Splash, hole ($14) = Object_FallIn
 C4:C6E5 head is a new actor and the thing itself goes to Carried_Idle.
 C4:C78B head spawnParam of the thing and of its helper 0, the height is taken into yPos. In: X = thing. Clobbers
 C4:C78B head A, Y.
-C4:C7A9 head Actor script: breaks with sound $13 (A4:C000, animation $36), then deleted.
+C4:C7A9 head Actor script: breaks with sound $13 (Extra_FramesE4C000, animation $36), then deleted.
 C4:C7BD head Actor script: falls into the water with sound $15 (animation $12), then deleted.
 C4:C7D9 head Actor script: gets smaller in a hole (animation 9), then deleted; sound $13 only over an exit of the
 C4:C7D9 head map (Map_IsOnExit).
 C4:C7F3 head Script of an actor spawned when the player gets into the water: sound $15, a carried thing falls in
 C4:C7F3 head (Carried_DropWaterUp ..), then the splash 8 pixels below the player, 16 when facing down.
-C4:C84C head The splash (A4:C000, animations $12 and $3D), then deleted.
+C4:C84C head The splash (Extra_FramesE4C000, animations $12 and $3D), then deleted.
 C4:C85E head Makes the controller's record the store of the four swimming axes (SwimControl): lists and timers 0,
 C4:C85E head listBank = $84, all states SWIM_REST but the present direction, which is SWIM_ON; PS_SWIMMING. In: A
 C4:C85E head = facing, X = controller. Clobbers A.
@@ -887,7 +887,7 @@ C4:DC20 head points, no ailments, and back to the return place (returnMap, retur
 C4:DCD9 head Actor script: the text for the end of AIL_DEATH_CURSE.
 C4:DD38 head Actor header (docs/actors-spawn.md) of Magirock_Script.
 C4:DD3D head Actor script: a magirock that lies in a map. Deleted when flag $900 + number (low byte of
-C4:DD3D head spawnParam) is set already; else shown (A4:C000, animation $11), solid, and lifted with the A button
+C4:DD3D head spawnParam) is set already; else shown (Extra_FramesE4C000, animation $11), solid, and lifted with the A button
 C4:DD3D head (Magirock_PickUp).
 C4:DD50 head Not used: sets level 0, flags2 bit 9 and flags bit 8, then goes on at Magirock_Show.
 C4:DD62 head The picture, and the wait for the player.

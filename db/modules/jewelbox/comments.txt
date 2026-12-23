@@ -1,6 +1,6 @@
 # <address> head|pre|eol <text>
 C9:CB3E head Header of JewelBox_LoadPicturesScript (docs/actors-spawn.md).
-C9:CB43 head Task of the central room: unpacks its tiles E3:5DD5 to VRAM $0000, copies seven palettes, and makes the drawing forget the tiles
+C9:CB43 head Task of the central room: unpacks its tiles Extra_TilesE35DD5 to VRAM $0000, copies seven palettes, and makes the drawing forget the tiles
 C9:CB43 head that it held (Cache_ForgetTiles).
 C9:CB9D head Header of JewelBox_YomiScript (docs/actors-spawn.md).
 C9:CBA2 head Yomi inside the box. In the central room he flies from one thing to the next while he explains them on the first visit: tourStep
