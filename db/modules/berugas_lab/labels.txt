@@ -42,7 +42,7 @@ D1:C310 routine BerugasLab_MachineColorsBTask
 D1:C322 local loop
 D1:C329 data BerugasLab_RobotOnBeltHeader
 D1:C32E routine BerugasLab_RobotOnBeltScript
-D1:C33B local still
+D1:C33B local works
 D1:C343 data BerugasLab_UnusedSparksAHeader
 D1:C348 routine BerugasLab_UnusedSparksAScript
 D1:C351 local loop

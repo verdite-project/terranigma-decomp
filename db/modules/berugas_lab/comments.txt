@@ -24,7 +24,7 @@ D1:C2F4 head Task: palette animation $44 of the machines, once there is power.
 D1:C2F4 head Maps $227 Lab 1F, $228. Tests FLAG_LAB_POWER_ON ($15B).
 D1:C310 head Task: palette animation $45, once there is power.
 D1:C310 head Maps $227 Lab 1F, $228. Tests FLAG_LAB_POWER_ON ($15B).
-D1:C32E head Robots on the assembly belts of map $228: they work without power and stand still after FLAG_LAB_POWER_ON ($15B).
+D1:C32E head Robots on the assembly belts of map $228: they stand still without power and move their arms after FLAG_LAB_POWER_ON ($15B).
 D1:C32E head Map $228 (4). Tests FLAG_LAB_POWER_ON ($15B).
 D1:C348 head Not used, no actor list names it: with power (FLAG_LAB_POWER_ON ($15B)) throws a spark every 128 frames in one of three ways.
 D1:C348 head Tests FLAG_LAB_POWER_ON ($15B).

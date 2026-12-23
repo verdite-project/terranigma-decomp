@@ -34,7 +34,7 @@ D4:C68F head Royd in that scene: walks in behind Wong, steps up to Elle when tol
 D4:C68F head Map $427.
 D4:C6DC head Wong in that scene: walks up to Elle, speaks, leaves after $004.
 D4:C6DC head Map $427.
-D4:C714 head The six candlesticks of map $433. A hit puts one out: its tile changes and gameVar $80 counts it.
+D4:C714 head The six candlesticks of map $433. A hit puts one out: its tile changes and game variable 0 counts it.
 D4:C714 head Map $433 (6).
 D4:C742 head Six candles out: the stairs come up in seven steps of a tile block and $2A0 keeps them.
 D4:C742 head Map $433. Tests $2A0. Sets $2A0.

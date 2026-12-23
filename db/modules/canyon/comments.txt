@@ -40,8 +40,8 @@ D0:CF0A head Not used: another text at the end of map $217.
 D0:CFC1 head Leim on map $218 between FLAG_LEIM_217_DONE ($159) and FLAG_LEIM_218_DONE ($128): feels a monster, then leaps on ahead;
 D0:CFC1 head FLAG_LEIM_218_DONE ($128).
 D0:CFC1 head Map $218. Tests FLAG_CANYON_DONE ($162), FLAG_LEIM_218_DONE ($128), FLAG_LEIM_217_DONE ($159). Sets FLAG_LEIM_218_DONE ($128).
-D0:D059 head The six stones of the bridge on map $216 until FLAG_LEIM_216_DONE ($158): a stone falls when the hero or Leim is on it, and leaves a
-D0:D059 head hole after $1E frames.
+D0:D059 head The six stones of the bridge on map $216 until FLAG_LEIM_216_DONE ($158): a stone falls as soon as the hero or Leim is more than $10
+D0:D059 head pixels to the right of it, so behind the one who crosses, and leaves a hole after $1E frames.
 D0:D059 head Map $216 (6). Tests FLAG_LEIM_216_DONE ($158).
 D0:D0BF head Leim on the ledge of map $219 during the fight with the old lion, between FLAG_LEIM_218_DONE ($128) and FLAG_CANYON_DONE ($162). As
 D0:D0BF head long as the cell $0B/$0A is free (type 0 or 1) he pushes the next boulder down ($008, $004).

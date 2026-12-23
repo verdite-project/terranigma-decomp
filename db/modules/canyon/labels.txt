@@ -216,8 +216,8 @@ D0:CFD6 local goesAhead
 D0:D015 local talk
 D0:D054 data Canyon_BridgeStoneHeader
 D0:D059 routine Canyon_BridgeStoneScript
-D0:D074 local leimOnIt
-D0:D082 local leimNear
+D0:D074 local whereIsLeim
+D0:D082 local leimPastMiddle
 D0:D088 local falls
 D0:D098 local makesHole
 D0:D0B7 local stands

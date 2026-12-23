@@ -54,7 +54,7 @@ D1:9048 head Map $1F4 Storkolm. Tests FLAG_WOLVES_GONE ($19F).
 D1:90C0 head Sixth wolf.
 D1:90C0 head Map $1F4 Storkolm. Tests FLAG_WOLVES_GONE ($19F).
 D1:D854 head Bird in Storkolm after $186, with a letter of Meihou: read as soon as the hero has control, once (FLAG_MEIHOU_LETTER_READ ($1B0));
-D1:D854 head later it only sits there.
+D1:D854 head then it sits there until the map is left, and never comes again.
 D1:D854 head Map $1F4 Storkolm. Tests FLAG_MEIHOU_LETTER_READ ($1B0). Sets FLAG_MEIHOU_LETTER_READ ($1B0).
 D1:DB71 head Broken doors of the houses of Storkolm, and of Crysta late in the story.
 D1:DB71 head Maps $00A Crysta (3), $1F4 Storkolm (10).
