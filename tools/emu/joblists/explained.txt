@@ -1,2 +1,4 @@
 # Jobs that verdict.py calls `different` and whose cause is known: JOB ROM CHANNELS  # cause
 map_38D rot video  # C7:8817 runs frames until the sound driver takes the command: two frames fewer. The pictures move with it, but those that also depend on frameCounter are other ones for some frames (549 to 569); before and behind these they are the same
+flags_112 pad video  # an actor (record $1540) is drawn once before its first animation has given it a list of pieces: Oam_Build (C0:EE68) takes the list from address $000C, work RAM, counts 256 pieces and gets into the stack, where return addresses lie. One frame
+flags_112 rot video,ppu  # the same; the high bits of sprites that are hidden again stay in OAM

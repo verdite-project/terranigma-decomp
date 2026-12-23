@@ -204,7 +204,7 @@ def moved(folder, jobs, workers):
         for line in p.stdout:
             if line.startswith("results: "):
                 outs.append(line[9:].strip())
-            if "[EXPECTED" not in line and not line.startswith("NOT OK"):       # those are the verdicts that are given here
+            if not any(w in line for w in ("[EXPECTED", " differ: ", "no recorded results", "NOT OK,")):     # the verdict is given here
                 print(line, end="", flush=True)
     return p.returncode, outs, {n: os.path.join(folder, n, P.output("sfc")) for n in ("rot", "pad")}
 
