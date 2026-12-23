@@ -18,7 +18,7 @@ $0480 holds the map number times 2, $047E the number. All tables below are index
 | C2:8000, C3:8000 | 1110 words each | header, actor list and name of the map, in the bank of the table; one of the two is 0 | C6:955C, C0:F3F1 |
 | C1:8000 | 1110 words | exits, in bank C1; 0: none | CD:87B2 |
 | D9:C57A | 1110 of 2 bytes | camera limits | C6:9371 |
-| D9:CE26 | 61 of 9 bytes | shops | not found |
+| D9:CE26 | 61 of 9 bytes | shops: `Shop_Records` | D2:E300 (`Shop_SpawnerScript`) |
 | D9:D859 | 1110 words | chests | CD:912B, C7:93B8, C7:C869 |
 | D9:E507 | 246 of 4 bytes | map and the address of 15 bytes that go to $098A | CD:B8AA |
 | D9:EA76 | 744 of 2 bytes | from map $100 on: low byte = overview plan | CD:A09A, CD:A0C7 |

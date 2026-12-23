@@ -46,4 +46,4 @@ The same deeds also add points (BCD) to words of `gameVars2`; the growth does no
 
 ## The nine letters of Nirlake
 
-`Nirlake_LetterWriter` hands them over (`$0DD`). The readers: Rich `$210`, Matis `$211`, Marily `$212`, Eddy `$213`, Bell `$214`, Pierre `$215`, the winery `$216`, the cannery of Litz `$217`, Will `$218`.
+`Nirlake_LetterWriterScript` hands them over (`$0DD`). The readers: Rich `$210`, Matis `$211`, Marily `$212`, Eddy `$213`, Bell `$214`, Pierre `$215`, the winery `$216`, the cannery of Litz `$217`, Will `$218`.

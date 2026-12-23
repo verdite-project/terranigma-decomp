@@ -159,7 +159,7 @@ FLAG_LITZ_PHOTO            $221 StoryFlag   # photo of Litz: CD:D681
 FLAG_FREEDOM_PHOTO         $222 StoryFlag   # photo of Freedom: CD:D66F
 FLAG_NIRLAKE_PHOTO         $223 StoryFlag   # photo of Nirlake: CD:D693
 FLAG_SUNCOAST_PHOTO        $224 StoryFlag   # photo of Suncoast: CD:D6A5
-FLAG_SUNCOAST_AD_LOIRE     $250 StoryFlag   # the office in Loire advertises Suncoast: set by TouristOffice_ClerkScript; the first time gameVar $8A grows by $20
+FLAG_SUNCOAST_AD_LOIRE     $250 StoryFlag   # the office in Loire advertises Suncoast: set by TouristOffice_ClerkScript; the first time word 10 of gameVars2 grows by 20
 FLAG_SUNCOAST_AD_FREEDOM   $251 StoryFlag   # the same for the office in Freedom
 FLAG_SUNCOAST_AD_NIRLAKE   $252 StoryFlag   # the same for the office on map $436
 FLAG_COOK_SENT_HERO_OUT    $25A StoryFlag   # the cook has thrown the hero out after the potion went into the pot: set by LoireCastle_CookScript

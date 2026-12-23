@@ -32,8 +32,8 @@
 7E:091E 2 spellFade            note=steps by which the colours of the spell are darkened, 0 = none
 7E:4508 4 spellScrollRateX     note=low byte frames, high byte pixels; BG1 and BG2
 7E:450C 4 spellScrollRateY
-7E:4510 4 spellScrollTimerX    in=CD:979F-CD:9FB5
-7E:4514 4 spellScrollTimerY    in=CD:979F-CD:9FB5
+7E:4510 4 spellScrollTimerX    in=CD:979F-CD:9FB5,CD:DEF3-CE:0000 note=frames until the next step, set to 1 with a new rate; BG1 and BG2
+7E:4514 4 spellScrollTimerY    in=CD:979F-CD:9FB5,CD:DEF3-CE:0000
 7E:451A 4 spellMapWidth        in=CD:979F-CD:9FB5 note=in pixels
 7E:451E 4 spellMapHeight       in=CD:979F-CD:9FB5
 7E:4522 4 spellMapVram         in=CD:979F-CD:9FB5

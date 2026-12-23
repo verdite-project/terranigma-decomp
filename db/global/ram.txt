@@ -179,7 +179,7 @@
 7E:065D 2 playerHp
 7E:066C 2 playerAilments      note=status bits, highest first with one timer each at 0670
 # --- game data
-7E:0640 $40 gameVars          note=BCD words for COP_IF_VAR and COP_CHANGE_VAR; the money and the statistics lie in the same space
+7E:0640 8 gameVars            note=BCD words for COP_IF_VAR and COP_CHANGE_VAR, which could also reach the values of the player behind them, up to 7E:067F
 7E:0648 2 activeItem
 7E:064A 2 activeWeapon
 7E:064C 2 activeArmor

@@ -149,7 +149,7 @@ Not seen: rapid thrusts and lunge in all four directions, teetering, pushing, th
 
 ## Defects of the original
 
-- PS bit $0200 (`PS_CARRYING_2`) is tested in many places and set nowhere, so the scripts `Player_CarryPress..` never run.
+- PS bit $0200 (`PS_CARRYING_2`) is tested in many places and set nowhere, so the scripts `Player_CarryPressDown`, `..Up`, `..Right` and `..Left` never run.
 - `AilmentIcon_Limits`: the word for the curse does not fit into the row. While its picture is shown, confusion or a poison that comes alone does not change the picture.
 - `Player_CarryLandRunUp`: with UP still held it runs down for one frame.
 - `Player_TestLadderAbove` takes x from the controller, not from the body.

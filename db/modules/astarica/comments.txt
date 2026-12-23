@@ -62,6 +62,6 @@ D7:DB62 head Header of Astarica_AltarStatueScript (docs/actors-spawn.md).
 D7:DB67 head Statue at the altar of map $125. In the dream it moves aside by 32 pixels when Ark stands before it at the start, and the way down
 D7:DB67 head is free; else it stands in the way.
 D7:DBEA head Header of Astarica_PushStatueScript (docs/actors-spawn.md).
-D7:DBEF head One of two statues on map $27B, pushed by Ark (D0:F9F0); counts itself in gameVar 6 when it stands at y $70, x $40 or $C0.
+D7:DBEF head One of two statues on map $27B, pushed by Ark (D0:F9F0); counts itself in word 6 of gameVars when it stands at y $70, x $40 or $C0.
 D7:DC31 head Header of Astarica_StatueDoorScript (docs/actors-spawn.md).
 D7:DC36 head Map $27B: when both count, a piece of the map is replaced: the way is open (FLAG_ASTARICA_STATUES).
