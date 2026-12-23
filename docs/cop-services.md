@@ -156,7 +156,7 @@ Parameters: `b` byte, `w` word, `l` three bytes; `[...]` only in some cases, `..
 | $72 | `COP_START_BEAM` | w type, b size | 3 | no | Starts a window task (87:A916 with $0004, 87:A922, or 87:A94C with $0010) that follows the actor; beamSize = size. Y = task. |
 | $73 | `COP_RAMP_BEAM` | b delta, w limit | 3 | repeats | beamSize += delta every frame until it reaches limit. |
 | $74 | `COP_SET_SPELL_REACTION` | b spell, w action | 3 | no | What happens to this actor when spell number spell is cast: action below $8000 = script flag to set, else script in the actor's bank. |
-| $75 | `COP_SET_TALK_TEXT` | w flag, w choice | 4 | no | Other answer when talked to: with flag set, one of the common answers choice (0-3) instead of talkRoutine; negative = talkRoutine all the same. |
+| $75 | `COP_SET_TALK_TEXT` | w flag, w choice | 4 | no | Other answer when talked to while flag is set (flag 0: never): choice 0-3 = one of the common short answers, choice from $8000 on = the address of another talk routine in the bank of the script, run instead of talkRoutine. |
 | $76 | `COP_WRITE_PPU` | b register, b value | 2 | no | Queues value for PPU register $21xx; counted in ppuQueueLost when 16 entries are waiting. |
 | $77 | `COP_SHOW_NUMBER2` | - | 0 | no | Number popping up from the actor (script 87:A1BB), value 7F:201A in BCD, OAM attribute $3800. |
 | $78 | `COP_WRITE_PPU_VAR` | b register | 1 | no | COP_WRITE_PPU with the value in 7E:0000. |

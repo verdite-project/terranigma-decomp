@@ -1,6 +1,6 @@
 # The copy of the toolkit in tools/snesdis/ (`python tools/kit.py verify`). Do not edit either.
-commit 9fc5639c5373a065cc0c8e689c0ee876f18dd539
-tree 365b07503b1ad7a14330a13d05baefb9597330c5
+commit a3da90d5e9cbe736e81a0ba94a57b141e3c33754
+tree bf8a06c934c5f9bc274fc4ccebaaa2a42128becf
 file ace0a2f1deb77c55c79d65692cbf0abe79bd1405 __init__.py
 file af6380379faf1341dd959f638b72d42745b6e7ff __main__.py
 file da39a3ee5e6b4b0d3255bfef95601890afd80709 build/__init__.py
@@ -61,7 +61,7 @@ file f4fec4630a11d9d3ba965f2afff687fe43e3c426 kit/template/emu.py
 file bf6666330a19a4fa27822a0e42ad24047861a9cd kit/template/gitattributes
 file ae2bbc3c256e87ae37917898fa7f61c5e8398d57 kit/template/gitignore
 file d93e870ac9c12af373d97100df395a147b5ce9be kit/vendor.py
-file badb5cecce52567c9c06a8392dfb31269a25d1fe lint.py
+file 89d46b380620275685591c306af2eeec7849bd40 lint.py
 file f62eb4eb785ca03b05a010c931ec28df45c44ba6 mapping.py
 file da39a3ee5e6b4b0d3255bfef95601890afd80709 model/__init__.py
 file 88e4ed9dffeb2e969ac9d7fc22614916c6c460d1 model/analysis.py
@@ -73,7 +73,7 @@ file 3c1784ff75211a95c41ee8a9f00ed16582fcc14a model/reloc.py
 file 57faeb9304663c737c60a10c33a9c8a4d3c50c78 profile.py
 file df20ee26edeb84bba0718ca24d2b0e0752887df2 show.py
 file da39a3ee5e6b4b0d3255bfef95601890afd80709 source/__init__.py
-file 2596b13ca79ecffdd2a9956066c6171ec0caff12 source/gen.py
+file 488b71ddd46437a198f6b6b533c9939c5eabc17c source/gen.py
 file aeaa373514f6ae37f34ba02e6bd2f1102138bebb source/layoutdoc.py
 file bace1b73d7e26729a1552daa65b3ee5a562317d8 source/relayout.py
 file 0156d277c3ed09fda6b31599c31dfc575fdf0df7 source/relayout_text.py
@@ -93,7 +93,7 @@ file 996efeb03773964abdd391db145291a12730eb94 tests/test_dispatch.py
 file bf5ea4a1958d79c62a1d816f9a278bad36634f03 tests/test_faults.py
 file b434aa665fee0ce21eabeb413fa4a7025385c66e tests/test_harness.py
 file d76a1e04569232cca34a3d90d5c11355243abe10 tests/test_kit.py
-file 1c8da3c4b905ff802a3704bf700bc19e310b4d85 tests/test_lorom.py
+file e997f8d2e6df46924546ace3500389e9df7d2197 tests/test_lorom.py
 file b1bedf3c4d670c4c19aa7c1b01ae0d741021aac9 tests/test_mapping.py
 file fb3f6deef94d1f89cc11b7151194708523e72ebd tests/test_modbuild.py
 file aed41f022132d301909938f7acf82c2acdcaa50c tests/test_names.py
