@@ -30,7 +30,8 @@ D0:93F8 head Map $103. Sets FLAG_TOWER1_SOUL2_MET ($113).
 D0:9470 head The cloaked guardian in front of the shrine of Tower 1 until FLAG_TOWER1_TRIAL_DONE ($114): talked to he vanishes, and four Huballs
 D0:9470 head come ($001).
 D0:9470 head Map $105. Tests FLAG_TOWER1_TRIAL_DONE ($114).
-D0:95FF head Huballs of maps $105 and $10B that stay hidden until $001: a puff (@puff), and they fight as monsters (D9:80E8).
+D0:95FF head Huballs of maps $105 and $10B that stay hidden until $001: a puff (@puff), and they fight as monsters
+D0:95FF head (Enemy_RollingHuball_Wander).
 D0:95FF head Maps $105 (4), $10B (12).
 D0:964F head Door of the shrine of Tower 1, until $101. When no monster is left the voice praises Ark, FLAG_TOWER1_TRIAL_DONE ($114); then
 D0:964F head the door opens to one who stands before it: map $106.
@@ -94,7 +95,7 @@ D0:9D86 head are there at once.
 D0:9D86 head Map $111. Tests FLAG_TOWER3_STAIRS_111 ($111). Sets FLAG_TOWER3_STAIRS_111 ($111).
 D0:9E64 head Map $112: both levers ($001, $002) bring the stairs, and also a swarm of Huballs ($003); FLAG_TOWER3_STAIRS_112 ($112).
 D0:9E64 head Map $112. Tests FLAG_TOWER3_STAIRS_112 ($112). Sets FLAG_TOWER3_STAIRS_112 ($112).
-D0:9EB7 head The eight Huballs of map $112: jump out one after another behind $003 and fight (D9:80E8).
+D0:9EB7 head The eight Huballs of map $112: jump out one after another behind $003 and fight (Enemy_RollingHuball_Wander).
 D0:9EB7 head Map $112 (8).
 D0:9EFC head First floor plate at the right of the narrow way on map $10F, drawn in front; else as the next.
 D0:9EFC head Map $10F.
@@ -113,7 +114,7 @@ D0:A0EE head Door of the shrine of Tower 3, until $105: opens after FLAG_TOWER3_
 D0:A0EE head Map $113. Tests $105, FLAG_TOWER3_TRIAL_DONE ($11A). Goes to map $106.
 D0:A130 head The guardian on map $118 until FLAG_TOWER4_CADETS_BEATEN ($11C): speaks when Ark comes, vanishes, and three Cadets come ($001).
 D0:A130 head Map $118. Tests FLAG_TOWER4_CADETS_BEATEN ($11C).
-D0:A206 head The three Cadets: hidden until $001, then they flicker in and fight (D9:87E9).
+D0:A206 head The three Cadets: hidden until $001, then they flicker in and fight (Enemy_CadetScript).
 D0:A206 head Map $118 (3).
 D0:A24F head Map $118: counts the monsters; when three are gone FLAG_TOWER4_CADETS_BEATEN ($11C) is set and the spikes at both sides open. Later
 D0:A24F head they are open at once.

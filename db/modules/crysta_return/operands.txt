@@ -1,0 +1,7 @@
+# Operands written by name. Format: docs/database.md of the toolkit.
+D7:978A .loword(~(AF_NO_TOUCH_ATTACK | AF_RUN_NESTED))
+D7:9793 AF_COLLIDES | AF_ENEMY
+D7:9951 AF2_NO_DAMAGE
+D7:9BF6 AF_HIDDEN
+D7:9DFC .loword(~AF_HIDDEN)
+D7:9E1F AF_HIDDEN

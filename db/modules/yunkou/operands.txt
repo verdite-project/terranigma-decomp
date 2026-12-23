@@ -1,0 +1,5 @@
+# Operands written by name. Format: docs/database.md of the toolkit.
+CC:A8F0 AF_HIDDEN
+CC:AAC0 AF_HIDDEN
+CC:B499 AF_HIDDEN
+CC:B52A .loword(~AF_HIDDEN)

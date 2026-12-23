@@ -1,6 +1,7 @@
 # <address> head|pre|eol <text>
 CC:C0C5 head Header of Nirlake_WorkshopPushableScript (docs/actors-spawn.md).
-CC:C0CA head Spawner in the workshop (map $3B9): makes the actor of D0:F9F0, a thing that Ark can push up and down, and deletes itself.
+CC:C0CA head Spawner in the workshop (map $3B9): makes the actor of Prop_PushFromMiddleScript, a thing that Ark can push up and down, and
+CC:C0CA head deletes itself.
 CC:C16D head Header of Nirlake_OldManScript (docs/actors-spawn.md).
 CC:C172 head Old man of the village; tells of Will, after flag $09C of Anita; a third text after the fire (map $3BA).
 CC:C2DC head Header of Nirlake_CornFarmerScript (docs/actors-spawn.md).

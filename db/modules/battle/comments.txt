@@ -41,7 +41,7 @@ C5:D65F head by COP $77. In: 16-bit A and index, DB = $8D, target. Out: X = targ
 C5:D6A8 head When X is the root of a family (parent = $FFFF), every visible member that is no missile gets stunTimer
 C5:D6A8 head $FFF0: one blow hits only one part of a monster. In: 16-bit A and index. Keeps X; clobbers A, Y, $00, $02.
 C5:D6E0 head A blow against X = target on the player's side: as Hit_Enemy with sound 7 and the attack of the attacker's
-C5:D6E0 head record. The number has attribute $36. The player cannot be hit for 200 frames ($FF38) and the script C4:8000
+C5:D6E0 head record. The number has attribute $36. The player cannot be hit for 200 frames ($FF38) and the script Player_HurtControl
 C5:D6E0 head of controllerActor throws the player back, with the side of the attacker in its anim; other targets are
 C5:D6E0 head frozen and run Hurt_PlayerSideScript or, with AF2_NO_KNOCKBACK, Hit_AfterDamage. In: 16-bit A and index,
 C5:D6E0 head attacker, target, attack box. Keeps Y, DB; clobbers A, X and the cells of a hit.
@@ -115,7 +115,7 @@ C5:E191 head nor does Hit_AfterDamage run. The return address is pushed without 
 C5:E191 head script would go on one byte too far.
 C5:E1E3 head Once a frame for X = player: weapons $81 and $9C give a point of life back every 256 or 64 frames
 C5:E1E3 head (weaponsHealAllowed not 0, maps with fights); sound $1C every 128 frames while life is at most a quarter;
-C5:E1E3 head with 0 life the defeat: the script C4:DC20 for controllerActor, as soon as the player is not jumping,
+C5:E1E3 head with 0 life the defeat: the script Player_Defeat for controllerActor, as soon as the player is not jumping,
 C5:E1E3 head falling, casting or in a menu. In: 16-bit A and index, DB = $81. Out: carry set = the player is defeated.
 C5:E1E3 head Keeps X on the way through the defeat, Y; clobbers A.
 C5:E2B0 head After the damage to X: with life left the onHitScript (EV_HIT), if a spell does not forbid it; without:
@@ -225,7 +225,7 @@ C5:EE4E head windowMap to VRAM and moves the sprites of both icons in oamBuffer.
 C5:EE4E head In: 16-bit A and index, DB = $81. Keeps X; clobbers A, Y, $12-$24.
 C5:EF9C head Script of the icons: loads palette and tiles of the active item, then draws the item and, with a lasting
 C5:EF9C head ailment, its blinking icon, and the seconds left with the curse of death, as map sprites at the places of
-C5:EF9C head the layout. Runs also in spell frames. C4:D04A, called from here, lets the ailments take effect. 16-bit A
+C5:EF9C head the layout. Runs also in spell frames. Ailments_Update, called from here, lets the ailments take effect. 16-bit A
 C5:EF9C head and index.
 C5:F142 head The same for maps with MAPF_IN_MENU, whose pictures stand at other tiles. Out: carry set = done, or not a map
 C5:F142 head with fights; carry clear = draw as usual. In: 16-bit A and index. Keeps X; clobbers A, Y, $12-$24.
@@ -276,7 +276,7 @@ C5:F9BD head Moves X two pixels: parryPush 0 up, 1 down, 2 right, 3 left. In: 16
 C5:F9F7 head Clears all scripts that events start for the actor X, except breakScript. In: 16-bit A. Clobbers A.
 CD:B841 head Maps with extra pictures: map (word), packed pictures (far address). A negative map ends the list. There is
 CD:B841 head one entry.
-CD:B848 head Script of an actor that a map starts (C4:A12E): for a map in MapExtra_PicturesOfMap it unpacks the pictures
+CD:B848 head Script of an actor that a map starts (Player_InitControl): for a map in MapExtra_PicturesOfMap it unpacks the pictures
 CD:B848 head to 7E:5000 and copies them to 7F:E000, unless mapExtraPictures says that they are there; then it copies the
 CD:B848 head 15 bytes for the map from MapExtra_ValuesOfMap to mapExtraValues. Deletes itself. In: 16-bit A and index, D = 0,
 CD:B848 head DB = $81, X = actor. Nothing was found that reads either of the two.
@@ -331,7 +331,7 @@ CD:CE3F head From the menu.
 CD:CE8D head Items $30-$32: nothing.
 CD:CE90 head Item $33: at its place on its map it is used up and sets flag $12F; elsewhere a text.
 CD:CF0B head Items $34-$3B: nothing.
-CD:CF0E head Item $3C: at its place it plays the pose CB:9135, a text, sets flag $065 and is used up.
+CD:CF0E head Item $3C: at its place it plays the pose Player_FacesUpScript, a text, sets flag $065 and is used up.
 CD:CF6E head Item $3D: at its place it opens the cell: changes two tiles, sound $1A, a text, sets flag $002, and is used
 CD:CF6E head up.
 CD:CFBD head Item $3E: opens one of two doors, each only once (flags $266, $267).
@@ -347,10 +347,10 @@ CD:D4D8 head Items $49-$4B: nothing.
 CD:D4DB head Item $4C: one of five places on one map, each once (flags $179-$17D).
 CD:D5D4 head Items $4D-$52: nothing.
 CD:D5D7 head Item $53: takes a picture on one of 20 maps. They form eight groups, each with a flag ($220-$224, $253-$255)
-CD:D5D7 head and a text of its own; the script CA:F99D makes the flash. A picture can be taken again.
+CD:D5D7 head and a text of its own; the script Loire_CameraFlash makes the flash. A picture can be taken again.
 CD:D79B head Item $54: at its place on its map sound $47 and a text, flag $0DA, used up.
 CD:D81E head Items $55-$5F: nothing.
-CD:D821 head Item $7B: the controller goes on with the script C4:9195, running fast.
+CD:D821 head Item $7B: the controller goes on with the script Player_Slide, running fast.
 CD:D838 head Items $7C-$7E: nothing.
 CD:D83B head Tests whether an item for life or an ailment is needed. If not, it does not return: it gives the item back,
 CD:D83B head shows a text, and the menu's script ends. In: 16-bit A and index; A = 0 life, 1 AIL_POISON, 2 AIL_CURSED, 3
@@ -417,7 +417,7 @@ CD:E3D1 head Ice ring: one missile that leaves sparks at its sides, two on each 
 CD:E3D1 head leaves the screen.
 CD:E6B6 head Snow ring: a storm of ice needles on both layers, faster in five steps, 440 frames at full brightness.
 CD:E8A0 head Zap ring: AIL_SHIELD for 900 frames.
-CD:E8EC head The shield that a blow of the weapon throws (from C4:942A): a missile in the player's direction, on which
+CD:E8EC head The shield that a blow of the weapon throws (from Player_TryThrowShield): a missile in the player's direction, on which
 CD:E8EC head AF_MISSILE and AF_COLLIDES are set, but not AF_HIDDEN. 16-bit A and index, X = actor.
 CD:E9CB head Boom ring: nine strokes of lightning at three places.
 CD:EB77 head Scroll of the layer for the three places.

@@ -25,3 +25,5 @@ D9:A9A4-D9:A9E1 X=?
 D9:B7AD-D9:B7BD X=?
 D9:BFD5-D9:BFEB X=?
 D9:C1C0-D9:C1D4 X=?
+# Scripts run with X = record of the actor; Y is the record of another actor wherever it is used as an index.
+D8:BAEA-D8:E3B4 X=Actor Y=Actor

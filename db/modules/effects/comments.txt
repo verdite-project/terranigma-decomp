@@ -31,9 +31,9 @@ C7:A083 head Actor script for maps, set by a script of bank CC: the same waves w
 C7:A083 head speed, with MapWave_Rows.
 C7:A0FC head 32 offsets, twice, for the waves at full speed.
 C7:A17C head Script of the actor of COP_SHOW_NUMBER: the number rises for 8 frames, sinks for 24, rests for 16
-C7:A17C head and is gone; C5:E5F4 draws it every frame. Moves without collision, hidden for the ordinary drawing
+C7:A17C head and is gone; NumberSprite_Draw draws it every frame. Moves without collision, hidden for the ordinary drawing
 C7:A17C head (AF_MOVES_HIDDEN).
-C7:A1BB head The same for COP_SHOW_NUMBER2, with C5:E6B1 behind it.
+C7:A1BB head The same for COP_SHOW_NUMBER2, with NumberSprite_DrawSign behind it.
 C7:A206 head Task of COP_WINDOW_EFFECT, kind 0: colour math only in window 1 (CGWSEL, WOBJSEL $20, CGADSUB $B3,
 C7:A206 head COLDATA $E7), then WindowCircle_Flat.
 C7:A228 head Task: a flat ellipse, half as high as wide, around windowEffectActor as window 1: windowEffectSize =

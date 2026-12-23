@@ -32,7 +32,7 @@ D6:DD30 head FLAG_LIOTTO_NIGHT_FREE.
 D6:DD6A head Header of Liotto_MeilinScript (docs/actors-spawn.md).
 D6:DD6F head Meilin catches up with Ark; after her question, whatever the answer, she follows him (FLAG_MEILIN_FOLLOWS). Gone after the hill
 D6:DD6F head (FLAG_HILL_VISITED).
-D6:DD9E head Goes on here then: COP_FOLLOW_ACTOR behind Ark, with the four animations at D6:DDB7.
+D6:DD9E head Goes on here then: COP_FOLLOW_ACTOR behind Ark, with the four animations at Liotto_MeilinSteps.
 D6:DDB7 head Animations of Meilin for COP_FOLLOW_ACTOR.
 D6:DDC3 head What happens when Ark talks to the actor of Liotto_MeilinScript.
 D6:DF86 head Header of Liotto_KeepsArkInTownScript (docs/actors-spawn.md).

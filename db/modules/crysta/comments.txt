@@ -87,7 +87,7 @@ C8:904F head The Elder stands and turns to Ark (animations 6-8).
 C8:905D head Text after the answer "apologize": he sends Ark to the weavers.
 C8:906D head Text after the excuse: the same order, with reproaches.
 C8:907D head Player script: Ark stands, looks down, and the player has control again.
-C8:908D head Healing by the Elder: Heal_ArkByPersonPart (C9:845C), then a text on other ways to get well.
+C8:908D head Healing by the Elder: Heal_ArkByPersonPart, then a text on other ways to get well.
 C8:90A5 head The Elder walks out of his room for ever.
 C8:90B5 head Talk of the Elder. Order of the tests: FLAG_TOWER5_DONE, FLAG_ELDER_AGREED, FLAG_ELDER_MET_FROZEN, FLAG_WEAVERS_APOLOGY,
 C8:90B5 head FLAG_ELDER_SCOLDED. The test of $03B leads to the next instruction either way.

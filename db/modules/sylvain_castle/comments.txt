@@ -11,7 +11,7 @@ D1:9283 head Sets the attribute of the cell under the actor to 0. X = actor.
 D1:928E head Hall, once: in front of the portraits the camera goes up to the faces without eyes; FLAG_SYLVAIN_PORTRAITS_SEEN ($135).
 D1:928E head Map $1D8 Hall. Tests FLAG_SYLVAIN_PORTRAITS_SEEN ($135). Sets FLAG_SYLVAIN_PORTRAITS_SEEN ($135).
 D1:9368 head Armor on map $1DB until FLAG_SYLVAIN_KNIGHT_BEATEN ($298). It stands still until the ghost has gone into it ($002): palette fade,
-D1:9368 head song, and it fights as a monster (CE:A927).
+D1:9368 head song, and it fights as a monster (Enemy_DodgingKnightScript).
 D1:9368 head Map $1DB. Tests FLAG_SYLVAIN_KNIGHT_BEATEN ($298).
 D1:93C0 head Map $1DB, once, when no monster is left: FLAG_SYLVAIN_KNIGHT_BEATEN ($298), and the stairs behind the knight appear step by step.
 D1:93C0 head Map $1DB. Tests FLAG_SYLVAIN_KNIGHT_BEATEN ($298). Sets FLAG_SYLVAIN_KNIGHT_BEATEN ($298).
@@ -24,7 +24,8 @@ D1:9CB4 head Map $1E3 Royalty.
 D1:9DCE head Chapel until FLAG_SYLVAIN_GHOST_JOINED ($149): when Ark is at the altar four skeletons wake ($002). After the fight a ghost
 D1:9DCE head appears and asks to come along. Yes: FLAG_SYLVAIN_GHOST_JOINED ($149), and it follows him.
 D1:9DCE head Map $1EA Chapel. Tests FLAG_SYLVAIN_GHOST_JOINED ($149). Sets FLAG_SYLVAIN_GHOST_JOINED ($149).
-D1:9F19 head The four skeletons of the chapel until FLAG_SYLVAIN_GHOST_JOINED ($149): they lie as pictures until $002, then they fight (CE:B76A).
+D1:9F19 head The four skeletons of the chapel until FLAG_SYLVAIN_GHOST_JOINED ($149): they lie as pictures until $002, then they fight
+D1:9F19 head (Enemy_SkeletonScript).
 D1:9F19 head Map $1EA Chapel (4). Tests FLAG_SYLVAIN_GHOST_JOINED ($149).
 D1:9F3A head Task: fades a row of sprite colours to those of the skeletons, in $3C frames.
 D1:9F5A head The ghost behind Ark in the whole castle, between FLAG_SYLVAIN_GHOST_JOINED ($149) and FLAG_SYLVAIN_KNIGHT_BEATEN ($298). On

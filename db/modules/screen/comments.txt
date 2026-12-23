@@ -263,7 +263,7 @@ CD:9DB1 head 0. With FM_SPELL_SCROLL the screen, mapFlags and fixedColors are le
 CD:9DEF head Asks the NMI for the screen of the spell activeSpell (Spell_ScreenNumbers). 16-bit A and index, DB
 CD:9DEF head = $81. Keeps X; clobbers A.
 CD:9E01 head Number in SpellScreens for each of the 15 spells.
-CD:9E10 head Copies the four bytes of the spell activeSpell from the table CD:BC9B to 7E:0667-066A, the attack
+CD:9E10 head Copies the four bytes of the spell activeSpell from the table Spell_Rows to 7E:0667-066A, the attack
 CD:9E10 head record of spells, and the byte 7E:0666 behind them; ActorHooks::attackKind of X = 1. 16-bit A and
 CD:9E10 head index, DB = $81. Keeps X; clobbers A.
 CD:9E39 head Takes bit 4 of playerAilments away, except for spell 5. 16-bit A, DB = $81. Clobbers A.
@@ -274,7 +274,7 @@ CD:9E58 head Takes spellFade steps of brightness from the colours of the spell (
 CD:9E58 head almost black. The same registers; clobbers A, X, $00-$04, $0E, $10. The spell scripts count
 CD:9E58 head spellFade.
 CD:9F04 head For all actors whose ActorWork::spellNumber is the spell activeSpell: runs
-CD:9F04 head COP_SET_SPELL_REACTION's order. spellAction positive: script flag to set (through 80:BBCD with bit
+CD:9F04 head COP_SET_SPELL_REACTION's order. spellAction positive: script flag to set (through Flag_WriteFar with bit
 CD:9F04 head 15); negative: script address in the actor's own bank, which starts at its next pass. 16-bit A and
 CD:9F04 head index, DB = $81. Keeps X; clobbers A, Y.
 CD:9F36 head Gives all drawn enemies (AF_ENEMY) whose upper four bits of oamAttr equal those of A the four bits

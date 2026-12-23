@@ -35,7 +35,7 @@ Unused scripts, with a header that no actor list and no script names, have `Unus
 | `sabredog` | Sabredog*, a wolf | 24 25 | 172 174 175 176 179 17A 190 191 192 193 194 197 19C 19E | bites; howls and calls others |
 | `chonchon` | Chonchon*, a flying head | 28 | 1A5 1A7 1A8 | scatters dust |
 | `skeleton` | skeleton | 33 | 1D9 1DA 1DC 1DF 1E0 1E1 1E6 1E7 1ED 1EE 1F1 | throws bones; one lies as a heap until flag 1 |
-| `blood_skeleton` | Blood skeleton* | 34 | 1DC 1DE | falls apart when hit without harm |
+| `blood_skeleton` | Blood skeleton* | 34 | 1DC 1DE | falls apart at a hit that it survives |
 | `bat` | small bat | 36 37 | 191 193 194 196 197 19B 19C 19D 1EB | flutters, hunts |
 | `borfes` | Borfes*, a small man | 31 97 | 148 14A 14B 1B9 1BC 1BE 1BF 1C9 1CF 1D1 | curls up and spins; the flurry |
 | `slime` | Slime* | 49 50 51 95 | 17E 180 183 186 23C 23E 243 24A 24E 251 | blows; splits into four small ones |
@@ -45,7 +45,7 @@ Unused scripts, with a header that no actor list and no script names, have `Unus
 | `maduu` | Maduu*, armour with a ghost in it | 29 | 1B8 1C1 1C4 1CA 1D4 | strides at the player, heals enemies; its ghost carries the player to another map |
 | `centipede` | red centipede | 41 | 198 | leaps between two stumps |
 | `chakra` | Chakra*, a spider | 35 76 | 1D9 1DA 1DC 1DF 1E4 1EB 1F1 27C | lunges; one kind hangs on a thread and falls |
-| `armored_giant` | giant in green armour | 64 80 98 | 006 255 264 267 269 26C 28F | shock wave in line with the player; strikes back at once after a hit without harm |
+| `armored_giant` | giant in green armour | 64 80 98 | 006 255 264 267 269 26C 28F | shock wave in line with the player; strikes back at once after a hit |
 | `robot` | robot in the shape of a man | 75 | 228 22E 262 263 265 26B | rushes forward with a blow and after-images |
 | `security_ball` | floating ball of the security system | 58 94 | 253 254 28D 28E | wakes up within $60 pixels, message |
 | `cube` | cube | 59 | 22E 25E 266 | moves on a straight way, swallows the player |

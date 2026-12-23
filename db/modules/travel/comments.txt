@@ -1,7 +1,7 @@
 # Header and line comments. Format: docs/database.md of the toolkit.
 C4:DEA5 head Actor header of WorldWalker_Script.
 C4:DEAA head The player on foot on the world map (map 2): worldWalker = this record, palette, the control actor
-C4:DEAA head WorldWalk_Start and the actor of 87:8FDE. Hidden until flag $0F2 (on board of the ship) is clear.
+C4:DEAA head WorldWalk_Start and the actor of Camera_FollowPlayer. Hidden until flag $0F2 (on board of the ship) is clear.
 C4:DEAA head Seen in a run: the walking picture belongs to this record.
 C4:DED4 head Script without work: set for the walker when the ship reaches a port and the map changes.
 C4:DED7 head Body scripts of the player on the world map: stands, by direction (graphics set 6, animations 0 to

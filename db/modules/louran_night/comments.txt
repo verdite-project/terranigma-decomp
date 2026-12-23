@@ -60,7 +60,8 @@ D3:928A head The traveller Hedyn on map $1AF, until FLAG_MIRAGE_LIFTED ($152): f
 D3:928A head Map $1AF. Tests FLAG_MIRAGE_LIFTED ($152), FLAG_HEDYN_MET ($1B5). Sets FLAG_HEDYN_MET ($1B5).
 D3:9373 head Hedyn in the house of the mage, after FLAG_HEDYN_MET ($1B5) and until FLAG_MIRAGE_LIFTED ($152).
 D3:9373 head Map $1C2 Mage's. Tests FLAG_MIRAGE_LIFTED ($152), FLAG_HEDYN_MET ($1B5).
-D3:9455 head The bed in the house of the mage. Ark comes back out of it: nothing. Steps into it: life full, the sleep of D6:C678, and the
+D3:9455 head The bed in the house of the mage. Ark comes back out of it: nothing. Steps into it: life full, the sleep of
+D3:9455 head Sleep_NightScript, and the
 D3:9455 head map again beside the bed.
 D3:9455 head Map $1C2 Mage's. Goes to map $1C2.
 D3:9487 head A diary in the house of the mage.

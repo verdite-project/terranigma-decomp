@@ -1,5 +1,5 @@
 # Header and line comments of the text module. Format: docs/database.md of the toolkit.
-C5:8008 head Script of a helper actor that Map_AddStartActor (C0:F4AC) puts on every map: waits two frames, then becomes the
+C5:8008 head Script of a helper actor that Map_AddStartActor puts on every map: waits two frames, then becomes the
 C5:8008 head script for the map's place name; first starts a second helper with TextBackground_Script. In: X = actor.
 C5:800C head Second step of MapHelper_Script.
 C5:8019 head With the flag of COP_IF_FLAG here no name is shown.
@@ -16,7 +16,7 @@ C5:8075 head The second world map helper: sets two colours, then shows placeText
 C5:8075 head stream 2 a frame, and the second text of BannerTexts when the name has been shown. In: X = actor, whose fields
 C5:8075 head $24 and $26 keep the name on the screen.
 C5:80D3 head Script of the second helper of every map: while a framed window of stream 1 is open, or mapFlags & $0500, adds
-C5:80D3 head two HDMA lists for this frame (8D:B7C2) that write colours 3 and 7, the background of the window, line by line.
+C5:80D3 head two HDMA lists for this frame (Hdma_AddIndirectB) that write colours 3 and 7, the background of the window, line by line.
 C5:80D3 head windowColorSetting chooses one of three colour runs. In: X = actor. The frame script runs in menus too.
 C5:84E4 head Out: carry clear when fields $24 and $26 of the actor equal placeText. In: X = actor. Clobbers A.
 C5:84FA head Finds the name of the place at 7E:095E/0960 (place of the player on the world map) in PlaceRecords, on map 3 in

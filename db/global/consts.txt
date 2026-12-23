@@ -47,7 +47,7 @@ EV_SLOPE               $0080 Event
 EV_LEDGE               $0100 Event
 EV_HIT_TARGET          $0200 Event
 EV_PARRIED             $0400 Event
-EV_HIT                 $0800 Event   # hit without harm
+EV_HIT                 $0800 Event   # hit that it survives, with or without harm
 EV_HURT                $1000 Event   # hit and thrown back
 EV_BREAK               $2000 Event   # starts breakScript
 EV_DEATH               $4000 Event

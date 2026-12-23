@@ -84,7 +84,7 @@ C6:FDF2 head Not read by anything: zeros with single bits set.
 C7:979F head Actor header of GameLogo_Script.
 C7:97A4 head First script of map 001. A console with 60 pictures a second (STAT78 bit 4 clear) gets only the text
 C7:97A4 head of a warning (local wrongConsole) and stops there. Else no pause (pauseBlockers $80); the first sign
-C7:97A4 head (animation 1) shows and fades out (86:E488), then the second (animation 0) while two tasks let its
+C7:97A4 head (animation 1) shows and fades out (Script_FadeOutScreen), then the second (animation 0) while two tasks let its
 C7:97A4 head colours shine (Extra_PaletteAnimsDC8000, 0 to 2 and 3 to 5); logoShineDone ends it, and the map
 C7:97A4 head changes to $022. Seen in a run.
 C7:F35C head Script of map 025: plays recorded buttons (Extra_InputCE057D, padRecordMode 2) while the names of

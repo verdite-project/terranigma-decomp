@@ -50,7 +50,7 @@ Parts that other modules use: `Script_FadeInScreen`, `Script_FadeOutScreen`, `Sc
 
 ## Defects of the original
 
-- `Revival_TurnSpiral` waits for `revivalStep` $0D, which nothing sets. `Revival_ClearScripts` deletes it.
+- `Revival_TurnSpiral` waits for `revivalStep` $0D, which nothing sets. `Script_ClearOthers` deletes it.
 - `Revival_CloudsPerspectiveTask` computes the same table in every frame.
 - The seeds of `Revival_Seed` are never deleted; they stay in the list of actors until the scene ends.
 - Three HDMA tables point at $090E, which nothing writes: they rely on its being 0.

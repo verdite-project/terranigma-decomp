@@ -1,0 +1,5 @@
+# Operands written by name. Format: docs/database.md of the toolkit.
+D8:A730 AF_RUN_NESTED
+D8:A736 AF2_SORT_FIRST
+D8:A75A AF_HIDDEN
+D8:A765 .loword(~AF_HIDDEN)

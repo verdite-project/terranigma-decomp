@@ -21,7 +21,7 @@ D6:830B head Header of Evegreen_RaTreeScript (docs/actors-spawn.md).
 D6:8310 head Ra Tree in Evegreen. The first talk ends with the GrassPin (item $0B), unless there is no room for it; the next ones tell Ark to
 D6:8310 head go on. When the birds are back (FLAG_BIRDS_BACK) Ark may rest: Evegreen_RaTreeRest.
 D6:831E head Goes on here after the first talk: text, Ark holds the GrassPin up for 420 frames, FLAG_GRASS_PIN_GIVEN and FLAG_RA_TREE_TALK.
-D6:834B head Goes on here when Ark rests at the tree: the script at C9:845C, then as before.
+D6:834B head Goes on here when Ark rests at the tree: the script at Heal_ArkByPersonPart, then as before.
 D6:835E head What Ra Tree says, by FLAG_BIRDS_BACK and FLAG_GRASS_PIN_GIVEN.
 D6:86EB head Header of Evegreen_FlowersAScript (docs/actors-spawn.md).
 D6:86F0 head Flowers with text by the parameter (1, 2, else). As long as FLAG_RA_TREE_LIT is clear they are hidden and flicker into sight when

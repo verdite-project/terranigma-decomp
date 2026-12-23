@@ -5,7 +5,8 @@ D0:BB08 head Owl at the way into the canyon, talks until FLAG_DARK_MORPH_BEATEN 
 D0:BB08 head stops Ark when he goes down at its side.
 D0:BB08 head Map $212 Canyon. Tests FLAG_CANYON_DONE ($162), $0A9, FLAG_DARK_MORPH_BEATEN ($161), $160.
 D0:BC8C head Script part (COP_CALL_SCRIPT): one hop of Leim, up 40 pixels and down 8.
-D0:BD0E head Two birds beside Leim on map $213, until FLAG_CANYON_DONE ($162): they attack like the crested birds (CE:8CBB) when Ark is
+D0:BD0E head Two birds beside Leim on map $213, until FLAG_CANYON_DONE ($162): they attack like the crested birds
+D0:BD0E head (Enemy_CrestedBird_Attack) when Ark is
 D0:BD0E head within $40 pixels.
 D0:BD0E head Map $213 (2). Tests FLAG_CANYON_DONE ($162).
 D0:BD2F head Leim on map $213 until FLAG_LEIM_213_DONE ($155). After the first talk (FLAG_LEIM_MET ($127)) he walks and hops his way through the

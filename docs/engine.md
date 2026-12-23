@@ -44,7 +44,7 @@ puts the hook that belongs to it into `script`. With `EV_LOCKED` nothing happens
 | `EV_DEATH` | no hit points left | `deathScript`, or 85:E313 |
 | `EV_BREAK` | broken | `breakScript` |
 | `EV_HURT` | hit and thrown back | 85:E0D5 (85:E191 for the player's side); the script is kept in `savedScript` |
-| `EV_HIT` | hit without harm | `onHitScript`; $FFFF = 87:CA22 |
+| `EV_HIT` | hit that it survives, with or without harm | `onHitScript`; $FFFF = 87:CA22 |
 | `EV_PARRIED` | own attack was parried | `onParried` |
 | `EV_HIT_TARGET` | own attack met | `onHitTarget` |
 | `EV_LEDGE`, `EV_SLOPE`, `EV_TILE_CD` | walked against such a tile | `onLedge`, `onSlope`, `onTileCd` |

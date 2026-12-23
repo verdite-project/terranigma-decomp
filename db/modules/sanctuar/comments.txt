@@ -1,7 +1,8 @@
 # <address> head|pre|eol <text>
 D8:8000 head Header of Sanctuar_SadBirdScript (docs/actors-spawn.md).
 D8:8005 head Bird on the dead plain (map $04E). The first talk tells what was lost (FLAG_SAD_BIRD_MET); every later one asks Ark to free the
-D8:8005 head birds and heals him (Heal_ArkByPersonPart, C9:845C). Like all birds it has nothing to say after FLAG_DARK_MORPH_BEATEN.
+D8:8005 head birds and heals him (Heal_ArkByPersonPart). Like all birds it has nothing to say after
+D8:8005 head FLAG_DARK_MORPH_BEATEN.
 D8:800D head The bird can be asked again.
 D8:8018 head Goes on here after the second talk: heals Ark, gives him his buttons back.
 D8:802A head Talk, by FLAG_SAD_BIRD_MET.

@@ -1,0 +1,9 @@
+# Operands written by name. Format: docs/database.md of the toolkit.
+C9:847F AF_NO_ATTACK | AF_NO_HIT | AF_RUN_NESTED
+C9:8485 AF2_SORT_FIRST
+C9:8569 AF2_SORT_FIRST
+C9:9272 .loword(~AF_HIDDEN)
+C9:B5AF .loword(~AF_HIDDEN)
+C9:B602 AF_OFF_SCREEN
+C9:B614 AF_OFF_SCREEN
+C9:B626 AF_OFF_SCREEN
