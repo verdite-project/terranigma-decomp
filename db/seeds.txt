@@ -557,3 +557,7 @@ seed 87:9350 m16 x16 t1 entry      # where the RTL behind the PEA of C7:9341 com
 # the bank into work RAM. So a set must keep its neighbour, or its place at the end
 unit E1:8000-E2:0000
 unit E2:8000-E3:0000
+
+# Two palettes of 15 colours that D0:8EB5 and D0:8ED0 fade into each other. The second fade counts 16 colours: the last
+# is the word behind the palette, the first of the walking paths there, and colour $E0 gets it
+unit CF:18BC-CF:18FE

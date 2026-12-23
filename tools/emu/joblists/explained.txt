@@ -1,0 +1,2 @@
+# Jobs that verdict.py calls `different` and whose cause is known: JOB ROM CHANNELS  # cause
+map_38D rot video,apu  # C7:8817 runs frames until the sound driver takes the command: two frames fewer. The NMI writes $2142 in each frame (C5:FB8A), so that write comes at another place among the 6,031 others, which are the same; pictures that also depend on frameCounter are other ones from there on

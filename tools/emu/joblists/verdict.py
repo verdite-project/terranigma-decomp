@@ -1,0 +1,220 @@
+"""verdict.py -- is a job that differs on a moved ROM only shifted in time, or does it do something else?
+
+    python tools/emu/joblists/verdict.py OUT... [--b NAME=ROM ...] [--known FILE] [--states DIR] [--ids ID,ID...]
+                                         [--explained FILE] [--tail 30] [--list]
+    python tools/emu/joblists/verdict.py --moved DIR [--jobs LIST] [--workers N] [--known FILE] [--explained FILE]
+                                         [--tail 30] [--list]
+
+OUT is a folder of `jobcmp.py run` (several: parts of one check). With --moved, movedcheck.py first builds the moved
+ROMs `rot` and `pad` in DIR and plays LIST on them (default: the profile's sample); every job must have a result.
+
+Moved code takes another number of cycles, so an interrupt meets it at another instruction, a transfer starts a frame
+later and the sound CPU sees a command earlier. `jobcmp.py` compares frame by frame and calls all that a difference. Here each job gets one of three verdicts per ROM:
+
+    identical   jobcmp.py found no difference in any channel
+    shifted     the ROM does the same things in the same order, some of them in another frame:
+                  video   the same pictures in the same order (a picture that stays counts once)
+                  map     the same places in the same order
+                  apu     the running hash of all writes to $2140-$2143 is the same again at an equal number of writes,
+                          at most --tail frames before the end. The hash can only be equal when every write before it
+                          was the same, so this says that the whole stream is the same
+                  ppu     VRAM, CGRAM and OAM are the same again at a frame at most --tail frames before the end
+                At the end one ROM may be ahead by at most --tail frames (default 30).
+    different   anything else, with the reason. Only these count: exit status 1 when there is one
+
+The sound CPU's RAM and the values it reads (spc, spcio) are not judged: it runs on its own clock, and what the game
+tells it is the apu channel. The jobs in which only they differ are `shifted`.
+
+--known FILE names bytes of picture memory whose difference is explained (the form of ppubytes.py: `vram 82D4  # why`).
+A job whose only reason is ppu is then played once more on both ROMs (this needs --b and --states), and is `shifted`
+when the rest of the picture memory is the same again.
+
+--explained FILE holds lines `JOB ROM CHANNELS  # cause`: a job that would be `different` in no other channels than
+these is printed as `explained` and does not count. A line is written when the cause was read
+in the code. --list prints every job that is not identical.
+"""
+import argparse
+import collections
+import os
+import shutil
+import sys
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+sys.path.insert(0, HERE)
+from snesdis.emu import jobcmp      # noqa: E402
+from snesdis.emu.env import P       # noqa: E402
+
+COLS = dict(jobcmp.CHANNELS)
+VERDICTS = ("identical", "shifted", "explained", "different")
+
+
+def runs(x):
+    """The values of a column in their order, one for a value that stays."""
+    return x[np.r_[True, x[1:] != x[:-1]]] if len(x) else x
+
+
+def same_order(a, b, tail):
+    """None when both columns hold the same values in the same order, else the frame of a where they part.
+    One may end before the other: the values it lacks must lie in the last `tail` frames of the other."""
+    ra, rb = runs(a), runs(b)
+    n = min(len(ra), len(rb))
+    bad = np.flatnonzero(ra[:n] != rb[:n])
+    if len(bad):
+        starts = np.flatnonzero(np.r_[True, a[1:] != a[:-1]])
+        return int(starts[bad[0]]) + 1
+    longer = a if len(ra) > n else b
+    starts = np.flatnonzero(np.r_[True, longer[1:] != longer[:-1]])
+    return None if len(starts) == n or starts[n] >= len(longer) - tail else int(starts[n]) + 1
+
+
+def last_equal(a, b, tail):
+    """None when a row of the last `tail` frames of a is also one of the last `tail` frames of b, else the last frame
+    in which both were the same (0: never)."""
+    ends = [{tuple(r) for r in x[-tail:].tolist()} for x in (a, b)]
+    if ends[0] & ends[1]:
+        return None
+    n = min(len(a), len(b))
+    eq = np.flatnonzero((a[:n] == b[:n]).all(1))
+    return int(eq[-1]) + 1 if len(eq) else 0
+
+
+def judge(a, b, tail):
+    """The reasons why b is not a only shifted: [(channel, words)]"""
+    out = []
+    for ch in ("video", "map"):
+        f = same_order(a[:, COLS[ch][0]], b[:, COLS[ch][0]], tail)
+        if f is not None:
+            out.append((ch, "%s: another order from frame %d on" % (ch, f)))
+    for ch in ("apu", "ppu"):
+        f = last_equal(a[:, list(COLS[ch])], b[:, list(COLS[ch])], tail)
+        if f is not None:
+            out.append((ch, "%s: not equal again after frame %d of %d" % (ch, f, len(a))))
+    return out
+
+
+def replay(jobs, name, rom, states, known, tail):
+    """{job id: words} for the jobs whose picture memory is not the same again apart from the known bytes; all are
+    played once more on both ROMs."""
+    import concurrent.futures as cf
+    import ppubytes
+    folder = os.path.join(ROOT, "build", "emu", "verdict-%d" % os.getpid())
+    os.makedirs(folder)
+
+    def one(j):
+        a, b = ppubytes.play(j, name, os.path.abspath(rom), states, folder)
+        for at in range(a.shape[1]):
+            if "%s %04X" % ppubytes.place(at) in known:
+                a[:, at] = b[:, at] = 0
+        fewest = min((np.flatnonzero(x != y) for x in a[-tail:] for y in b[-tail:]), key=len)
+        return " ".join("%s %04X" % ppubytes.place(int(i)) for i in fewest[:8]) + (" and %d more" % (len(fewest) - 8) if len(fewest) > 8 else "")
+    try:
+        with cf.ThreadPoolExecutor(8) as ex:            # one emulator each
+            return {j["id"]: w for j, w in zip(jobs, ex.map(one, jobs)) if w}
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
+
+
+def moved(folder, jobs, workers):
+    """movedcheck.py on a list -> (its exit status, folders of results, {ROM name: ROM})"""
+    import subprocess
+    cmd = [sys.executable, os.path.join(ROOT, "tools", "emu", "movedcheck.py"), folder] + (["--list", jobs] if jobs else ["--sample"]) + \
+        (["--workers", str(workers)] if workers else [])
+    outs = []
+    with subprocess.Popen(cmd, cwd=ROOT, stdout=subprocess.PIPE, text=True, encoding="utf-8", errors="replace") as p:
+        for line in p.stdout:
+            if line.startswith("results: "):
+                outs.append(line[9:].strip())
+            if "[EXPECTED" not in line and not line.startswith("NOT OK"):       # those are the verdicts that are given here
+                print(line, end="", flush=True)
+    return p.returncode, outs, {n: os.path.join(folder, n, P.output("sfc")) for n in ("rot", "pad")}
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("out", nargs="*")
+    ap.add_argument("--moved", metavar="DIR")
+    ap.add_argument("--jobs", metavar="LIST")
+    ap.add_argument("--workers", type=int)
+    ap.add_argument("--b", action="append", default=[], metavar="NAME=ROM", help="only these ROMs (default: all of OUT)")
+    ap.add_argument("--known")
+    ap.add_argument("--explained")
+    ap.add_argument("--states", default=os.path.join(ROOT, "build", "cmp", "states"))
+    ap.add_argument("--ids")
+    ap.add_argument("--tail", type=int, default=30)
+    ap.add_argument("--list", action="store_true")
+    a = ap.parse_args()
+    if bool(a.out) == bool(a.moved):
+        ap.error("either folders of results or --moved DIR")
+    roms = jobcmp.parse_b(a.b)
+    expected = set()
+    if a.moved:
+        rc, a.out, roms = moved(os.path.abspath(a.moved), a.jobs, a.workers)
+        if not a.out:                                   # passed before, or not even played
+            return rc
+        a.states = os.path.join(a.moved, "states")
+        expected = {j["id"] for j in jobcmp.load_list(os.path.abspath(a.jobs) if a.jobs else P.at(*P.sample.split("/")))}
+    want = jobcmp.want_ids(a.ids) if a.ids else None
+    known = set()
+    if a.known:
+        if not roms:
+            ap.error("--known needs --b NAME=ROM")
+        with open(a.known, encoding="utf-8") as f:
+            known = {" ".join(line.split("#")[0].split()) for line in f} - {""}
+
+    found = collections.defaultdict(dict)               # ROM name -> job id -> (verdict, reasons)
+    failed = []
+    for out in a.out:
+        recs = jobcmp.results(out)
+        for i, (good, errors) in recs.items():
+            if want is not None and i not in want:
+                continue
+            if not good:
+                failed.append("%s: %s" % (i, "no result"))
+            for x in good:
+                for name in [n for n in x if isinstance(x[n], dict) and "spcio" in x[n] and (not roms or n in roms)]:
+                    c = x[name]
+                    for rom, r in (("the original", x["a"]), (name, c["b"])):
+                        if r.get("unmet"):
+                            failed.append("%s on %s: %s" % (i, rom, "; ".join(r["unmet"])))
+                    if not jobcmp.differs(c):
+                        found[name][i] = ("identical", [])
+                        continue
+                    r = judge(np.load(os.path.join(out, "base", i + ".npy")), np.load(os.path.join(out, name, i + ".npy")), a.tail)
+                    found[name][i] = ("different" if r else "shifted", r)
+    if known:
+        import glob
+        jobs = {j["id"]: j for f in sorted(glob.glob(os.path.join(HERE, "*.jsonl"))) for j in jobcmp.load_list(f)}
+        for name, rom in roms.items():
+            todo = [i for i, (_v, r) in found[name].items() if [ch for ch, _w in r] == ["ppu"]]
+            left = replay([jobs[i] for i in todo], name, rom, os.path.abspath(a.states), known, a.tail)
+            for i in todo:
+                if i in left:
+                    found[name][i][1].append(("ppu", left[i]))
+                else:
+                    found[name][i] = ("shifted", [("ppu", "ppu: only known bytes differ at the end")])
+    if a.explained:
+        with open(a.explained, encoding="utf-8") as f:
+            for t in (line.split("#")[0].split() for line in f):
+                v, r = found.get(t[1], {}).get(t[0], ("", [])) if t else ("", [])
+                if v == "different" and {ch for ch, _w in r} <= set(t[2].split(",")):
+                    found[t[1]][t[0]] = ("explained", r)
+    bad = 0
+    for name in sorted(found):
+        n = collections.Counter(v for v, _r in found[name].values())
+        print("%-6s %d job(s): %s" % (name, len(found[name]), ", ".join("%d %s" % (n[v], v) for v in VERDICTS if n[v] or v != "explained")))
+        for i, (v, r) in sorted(found[name].items()):
+            if v in ("different", "explained") or a.list and v == "shifted":
+                print("    %-9s %-12s %s" % (v, i, "; ".join(w for _ch, w in r)))
+        bad += n["different"]
+    failed += ["%s on %s: not played" % (i, name) for name in roms for i in sorted(expected - set(found[name]))]
+    for x in failed:
+        print("FAILED " + x)
+    return 1 if bad or failed or not found else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

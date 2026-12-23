@@ -134,6 +134,7 @@ A `unit` holds things together that the game reaches from one address; `python t
 | header of a script and the code behind it (`db/actors/trace.txt`) | a list names the header, the task starts behind it |
 | E1:8000-E1:FFFF, E2:8000-E2:FFFF | four sets of tiles of the player, $4000 bytes each. C0:F136 copies the second row of a picture from $200 behind the first, so the last pictures of a set need what follows |
 | F1:E571-F1:EA71 | tiles of the items and the colours behind them, for the same reason |
+| CF:18BC-CF:18FD | two palettes of 15 colours and the word behind them: the fade at D0:8ED0 counts 16 colours |
 | DD:8000-DD:FBE0, DE:8000-DE:F6AB | tile animations: the tables hold offsets from the start of the bank |
 | tables of records in banks 8D, 92 and 99 | the reader takes the base of the table off an address (above) |
 
