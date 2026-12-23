@@ -1,0 +1,48 @@
+# RAM of the enemies and bosses. Format: docs/database.md of the toolkit.
+# $04A4-$04AD belong to the enemy or boss of the map: each one uses them in its own way, and sets them at its start.
+7E:04A4 2 roomLights          in=CF:8000-CF:829D note=Shadowkeeper: a bit for each lit row of the room (Boss_ShadowkeeperRoom_RowMasks)
+7E:04A4 2 parasiteFlags       in=CF:829D-CF:8EBD note=Parasite: bit 15 stops the gas
+7E:04A4 2 ghostBeaten         in=CE:E016-CE:E5BD note=miserly ghost: 1 = it has been beaten and speaks no more
+7E:04A6 2 ghostSpeech         in=CE:E016-CE:E5BD note=number of its next sentence
+7E:04A4 2 splitPartsLeft      in=CE:FA70-CE:FC64 note=unused zombie: parts under way after the split
+7E:04A4 2 swimmerDead         in=CF:A67A-CF:ACDE note=Hitoderon: 1 = the first starfish is dead, the others come down
+7E:04A6 2 starfishAttached    in=CF:A373-CF:ACDE note=1 = a starfish torments Gossie or clings to the player; the fire of Gossie sets it to 0
+7E:04AA 2 grippersLeft        in=CF:A67A-CF:ACDE note=starfish of the second part of the fight that live
+7E:04A6 2 yetiX               in=CF:ACDE-CF:B174 note=Dark Morph as a yeti: its place, for the block of ice
+7E:04A8 2 yetiY               in=CF:ACDE-CF:B174
+7E:04AA 2 yetiPhase           in=CF:ACDE-CF:B174 note=YETI_*
+7E:04A4 2 batState            in=CF:B480-CF:B7FE note=Dark Morph, third fight: 0 = whole, 1 = the bats fly, 2 = they are called back, + 1 for each that is there
+7E:04A6 2 batX                in=CF:B480-CF:B7FE note=place where it was hit
+7E:04A8 2 batY                in=CF:B480-CF:B7FE
+7E:04A4 2 gaiaPose            in=CF:B7FE-CF:DAFA note=last boss: number of the pose of the four arms, 0 = at rest, 1-$30
+7E:04A6 2 gaiaHomeX           in=CF:B7FE-CF:DAFA note=its x at the start
+7E:04A8 2 coneActive          in=CF:B7FE-CF:DAFA note=1 = the cone of light harms the player
+7E:04A4 2 attackDone          in=CF:DAFA-CF:EAD1 note=Dark Gaia, first form: 1 = the parts have ended their attack
+7E:04A6 2 bodySide            in=CF:DAFA-CF:EAD1 note=1 = mirrored
+7E:04A8 2 magirocksLie        in=CF:DAFA-CF:EAD1 note=1 = the crystals lie on the floor
+7E:04AA 2 speechNumber        in=CF:DAFA-CF:EAD1 note=next of its eight sentences
+7E:04AC 2 ballDistance        in=CF:DAFA-CF:EAD1 note=0 near, 1 middle, 2 far
+7E:04FA 2 bossesDead          note=+ 1 by Boss_ReportDeath
+# centre, radii and angle of an ellipse: arguments of the routines that place an actor on it
+7E:0000 2 orbitAngle          in=CE:9857-CE:98E5,CF:DA10-CF:DA96,CF:E092-CF:E40F,CF:EA17-CF:EA8D note=256 steps
+7E:001C 2 orbitCenterX        in=CE:9857-CE:98E5,CF:DA10-CF:DA96,CF:E092-CF:E40F,CF:EA17-CF:EA8D
+7E:001E 2 orbitRadiusX        in=CE:9857-CE:98E5,CF:DA10-CF:DA96,CF:E092-CF:E40F,CF:EA17-CF:EA8D
+7E:0022 2 orbitCenterY        in=CE:9857-CE:98E5,CF:DA10-CF:DA96,CF:E092-CF:E40F,CF:EA17-CF:EA8D
+7E:0024 2 orbitRadiusY        in=CE:9857-CE:98E5,CF:DA10-CF:DA96,CF:E092-CF:E40F,CF:EA17-CF:EA8D
+# Boss_ShadowkeeperRoom_RowsTask: the HDMA table of the rows
+7E:0000 2 rowMaskIndex        in=CF:8182-CF:8279 note=entry of Boss_ShadowkeeperRoom_RowMasks
+7E:0002 2 rowRegister         in=CF:8182-CF:8279 note=value for the register in this row
+7E:0004 2 rowTableSide        in=CF:8182-CF:8279 note=0 or 1: which of the two tables is built
+7E:000E 2 rowLines            in=CF:8182-CF:8279 note=lines of the row
+7E:0010 2 rowScreenLines      in=CF:8182-CF:8279 note=lines left on the screen
+7E:0066 3 rowTablePtr         in=CF:8182-CF:8279
+7E:003A 3 emberVelPtr         in=CF:8109-CF:8182 note=entry of the velocity table
+7E:003E 2 enemyTileUnder      in=CE:8000-CE:FE5F,CF:8000-CF:EAE4 note=answer of COP $C6: tile type below the actor
+7E:0000 2 healStep            in=CE:CE38-CE:CF07 note=Enemy_Maduu_Heal: up to 10 hit points at once
+7E:0002 2 healMissing         in=CE:CE38-CE:CF07 note=hit points that the enemy has lost
+7E:0004 2 healedActor         in=CE:CE38-CE:CF07
+7E:0012 2 pointsShown         in=CE:CE38-CE:CF07,CF:D4FA-CF:D5E9 note=argument of Math_ToBcd4
+7E:0014 2 pointsBcd           in=CE:CE38-CE:CF07,CF:D4FA-CF:D5E9 note=its result
+7E:00FB 2 gasX                in=CF:8E27-CF:8EBD note=centre of the window on the screen
+7E:00F9 2 gasY                in=CF:8E27-CF:8EBD
+7E:5C00 $20 gasPalette        note=darker copy of the palette CE:4E0C

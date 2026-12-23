@@ -1,0 +1,16 @@
+# Register contexts. Format: docs/database.md of the toolkit.
+# Scripts run with X = record of the actor; Y is the record of another actor (parent, player, a new one) wherever it is used as an index.
+CE:8000-CE:FE5F D=$0000 DB=$81 X=Actor Y=Actor
+CF:8000-CF:EAE4 D=$0000 DB=$81 X=Actor Y=Actor
+# the record of the monster in bank $8D
+CE:CE5F-CE:CE6A DB=$8D X=Monster
+# tasks
+CF:8157-CF:8228 X=Task scope=task
+CF:8D61-CF:8DD5 X=Task scope=task
+CF:8E27-CF:8EBD X=Task scope=task
+CF:AD37-CF:ADA3 X=Task scope=task
+CF:DA96-CF:DAD0 X=Task scope=task
+CF:EAB6-CF:EAD1 X=Task scope=task
+# indices of tables
+CF:82BC-CF:82C5 DB=$7F X=?
+CF:8D6D-CF:8D75 DB=$7E X=? Y=?
