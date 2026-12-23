@@ -3,7 +3,6 @@
 C9:E888 +2 words cols=1
 C9:E89E +1 bytes cols=1
 C9:E8A7 +1 bytes cols=1
-C9:E8A8 +2 words cols=1
 C9:E8AA +2 bytes cols=2
 C9:E8AE +2 words cols=1
 C9:E8B8 +2 words cols=1
@@ -16,7 +15,6 @@ C9:E8DD +4 words cols=2
 C9:E8FA +2 bytes cols=2
 C9:E915 +2 bytes cols=2
 C9:EF53 +1 bytes cols=1
-C9:EF54 +2 words cols=1
 C9:EF56 +2 bytes cols=2
 C9:EF5A +2 words cols=1
 C9:EF64 +1 bytes cols=1

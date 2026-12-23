@@ -68,7 +68,6 @@ C9:ED7E +1 bytes cols=1
 C9:ED85 +3 bytes cols=3
 C9:ED96 +2 words cols=1
 C9:EDA0 +1 bytes cols=1
-C9:EDA1 +2 words cols=1
 C9:EDAB +2 words cols=1
 C9:EDAF +3 bytes cols=3
 C9:EDBA +3 bytes cols=3

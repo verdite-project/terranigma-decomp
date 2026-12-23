@@ -97,7 +97,6 @@ CC:A30A +2 words cols=1
 CC:A30C +1 bytes cols=1
 CC:A30F +2 words cols=1
 CC:A319 +1 bytes cols=1
-CC:A31A +2 words cols=1
 CC:A320 +2 words cols=1
 CC:A324 +2 words cols=1
 CC:A328 +2 words cols=1

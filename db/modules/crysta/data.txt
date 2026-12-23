@@ -464,7 +464,6 @@ C8:B1FB +2 words cols=1
 C8:B1FF +2 words cols=1
 C8:B203 +2 bytes cols=2
 C8:B209 +1 bytes cols=1
-C8:B20A +2 words cols=1
 C8:B210 +2 words cols=1
 C8:B216 +2 words cols=1
 C8:B21A +2 bytes cols=2

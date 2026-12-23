@@ -54,7 +54,6 @@ CC:F8B3 +2 words cols=1
 CC:F8B5 +1 bytes cols=1
 CC:F8B8 +2 words cols=1
 CC:F8C2 +1 bytes cols=1
-CC:F8C3 +2 words cols=1
 CC:F8CD +2 words cols=1
 CC:F8D1 +2 words cols=1
 CC:F8D5 +2 words cols=1

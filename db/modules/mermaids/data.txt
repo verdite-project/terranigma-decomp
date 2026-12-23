@@ -25,7 +25,6 @@ CC:8072 +2 words cols=1
 CC:8074 +1 bytes cols=1
 CC:8077 +2 words cols=1
 CC:807B +1 bytes cols=1
-CC:807C +2 words cols=1
 CC:8088 +2 words cols=1
 CC:808C +2 words cols=1
 CC:8092 +1 bytes cols=1
