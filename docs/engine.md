@@ -37,18 +37,18 @@ work in tasks too. `wait` is at $0E in both as well.
 ### Events
 
 Other parts of the engine never change the script of an actor themselves; they set a bit in `ActorWork::events`. The next actor pass calls `Actor_RunEvent`, which takes the highest bit, clears all, and
-puts the hook that belongs to it into `script`. With `EV_LOCKED` nothing happens. The handlers behind `Actor_EventHandlers` are at C0:C9DF-C0:CB91:
+puts the hook that belongs to it into `script`. With `EV_LOCKED` nothing happens. The handlers are the routines `Event_On..` of the table `Actor_EventHandlers`:
 
 | Bit | Event | What starts |
 |---|---|---|
-| `EV_DEATH` | no hit points left | `deathScript`, or 85:E313 |
+| `EV_DEATH` | no hit points left | `deathScript`, or `Death_EnemyScript` |
 | `EV_BREAK` | broken | `breakScript` |
-| `EV_HURT` | hit and thrown back | 85:E0D5 (85:E191 for the player's side); the script is kept in `savedScript` |
-| `EV_HIT` | hit that it survives, with or without harm | `onHitScript`; $FFFF = 87:CA22 |
+| `EV_HURT` | hit and thrown back | `Hurt_EnemyScript` (`Hurt_PlayerSideScript` for the player's side); the script is kept in `savedScript` |
+| `EV_HIT` | hit that it survives, with or without harm | `onHitScript`; $FFFF = `Actor_TalkBreak` |
 | `EV_PARRIED` | own attack was parried | `onParried` |
 | `EV_HIT_TARGET` | own attack met | `onHitTarget` |
 | `EV_LEDGE`, `EV_SLOPE`, `EV_TILE_CD` | walked against such a tile | `onLedge`, `onSlope`, `onTileCd` |
-| `EV_MISSILE_WALL` | a missile met a wall | `onWallLeft`, or it bursts (85:E5D7) |
+| `EV_MISSILE_WALL` | a missile met a wall | `onWallLeft`, or it bursts (`Missile_BurstScript`) |
 | `EV_WALL_LEFT` .. `EV_WALL_DOWN` | way closed | `onWallLeft` .. `onWallDown`, each used once |
 
 ## One frame
