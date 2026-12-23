@@ -397,7 +397,7 @@ CD:DE18 head Floats back.
 CD:DE3D head Pose for spells 1, 3 and 9 by the facing: the arm is stretched out until the script is replaced.
 CD:DE99 head Pose for spell 5.
 CD:DEB4 head End of every pose: the player can be hit again and goes on standing in the direction of castFacing.
-CD:DEF3 head Fire ring: a stream of 64 missiles, one every 4 frames, that can be turned with the arrow keys across the
+CD:DEF3 head Fire ring: a stream of 64 missiles, one every 5 frames, that can be turned with the arrow keys across the
 CD:DEF3 head way. 16-bit A and index, X = controllerActor; the same for the scripts of all spells. They end with
 CD:DEF3 head Spell_StartReactions and ItemUse_End.
 CD:DF9F head Turns the stream by 16 pixels, at most 80. In: 16-bit A, zero flag clear = to the smaller side; helperPhase

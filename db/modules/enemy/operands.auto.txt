@@ -33,7 +33,7 @@ CE:9B89 .loword(Enemy_Basilisk_Squeeze)  # ptrimm, trace.txt:2001
 CE:9E11 .loword(Enemy_FlailKnight_StatueHit)  # ptrimm, trace.txt:114
 CE:9E6D .loword(Enemy_FlailKnight_Walk)  # ptrimm, trace.txt:2002
 CE:A30F .loword(Enemy_ShieldKnight_StatueHit)  # ptrimm, trace.txt:115
-CE:A36B .loword(Enemy_ShieldKnight_StepBack)  # ptrimm, trace.txt:2003
+CE:A36B .loword(Enemy_ShieldKnight_AfterHit)  # ptrimm, trace.txt:2003
 CE:A930 .loword(Enemy_DodgingKnight_Dodge)  # ptrimm, trace.txt:2004
 CE:AC5A .loword(Enemy_Pupila_Repel)  # ptrimm, trace.txt:2005
 CE:AC7B .loword(Enemy_Pupila_Repel)  # ptrimm, trace.txt:2006

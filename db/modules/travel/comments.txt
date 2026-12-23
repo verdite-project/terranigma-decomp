@@ -228,7 +228,7 @@ C4:EE9D head the map script goes back to map 2.
 C4:F044 head The plane one pixel up. Clobbers A, Y.
 C4:F04F head Called script part: planeHeight + 1 up to 2, in 16 frames: the floor and the shadow's gap change.
 C4:F071 head Called script part: planeHeight - 1 down to 0, in 16 frames.
-C4:F090 head Called script part: planeSpeed down to 0 by one level (3) every 4 frames.
+C4:F090 head Called script part: planeSpeed down to 0 by one level (3) every 5 frames.
 C4:F0A5 head Actor script: the shadow. Its animation is spawnParam of the plane, stepped by itself (helperPhase
 C4:F0A5 head counts), its place is planeShadowGap pixels under the plane. Seen in a run.
 C4:F0F2 head In: X = shadow. The place of playerActor, planeShadowGap higher in the picture. Clobbers A, Y.
