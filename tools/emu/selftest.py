@@ -1,6 +1,6 @@
 """Thin command: is the harness telling the truth on this machine?.
 
-The same as `python -m snesdis emu selftest` (the code: tools/snesdis/emu/selftest.py)."""
+The same as `python -m snesdis emu selftest` (the code: toolkit/snesdis/emu/selftest.py)."""
 import os
 import sys
 

@@ -1,6 +1,6 @@
 """Thin command: start states, by the same steps on any ROM.
 
-The same as `python -m snesdis emu mkstate` (the code: tools/snesdis/emu/mkstate.py)."""
+The same as `python -m snesdis emu mkstate` (the code: toolkit/snesdis/emu/mkstate.py)."""
 import os
 import sys
 

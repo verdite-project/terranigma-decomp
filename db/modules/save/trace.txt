@@ -1,0 +1,4 @@
+# Trace lines of the module save. Format: docs/database.md of the toolkit.
+
+# Pairs of address and value, up to a negative word: that is the first word of NewGame_ValuesHigh, whose list is empty (C7:CC90, C7:CCAF)
+unit C7:CCC6-C7:CD0E

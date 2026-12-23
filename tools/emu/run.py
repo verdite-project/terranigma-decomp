@@ -1,6 +1,6 @@
 """Thin command: one run with scripted input: pictures, states, trace.
 
-The same as `python -m snesdis emu run` (the code: tools/snesdis/emu/run.py)."""
+The same as `python -m snesdis emu run` (the code: toolkit/snesdis/emu/run.py)."""
 import os
 import sys
 

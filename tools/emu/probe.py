@@ -1,6 +1,6 @@
 """Thin command: one job, watched.
 
-The same as `python -m snesdis emu probe` (the code: tools/snesdis/emu/probe.py)."""
+The same as `python -m snesdis emu probe` (the code: toolkit/snesdis/emu/probe.py)."""
 import os
 import sys
 

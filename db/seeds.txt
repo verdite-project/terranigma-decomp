@@ -315,9 +315,14 @@ ptrimm C7:92D6 minus1 bank=87
 ptrimm C7:9305 minus1 bank=87
 ptrimm C7:9341 minus1 bank=87      # goes on at 87:9350
 
-# Tiles of an item and the colours behind them: C0:F136 copies a second row from $200 behind the first, and for the
-# last tiles that is past the end of the set, in the colours
-unit F1:E571-F1:EA71
+# Tile sets of GfxSet_Table. C0:F136 copies a second row of 64 bytes from $200 behind the first, and for the last tiles that is
+# past the end of the set. How far depends on the highest tile that a piece of the set's frames names: tile * 32 + $240.
+# Tiles of an item (tile $1D): in the colours behind them and in the zeros behind these
+unit F1:E571-F1:EB51
+# The first set of the player (tile $1FF): in the packed tiles of another map
+unit E0:885E-E0:CA7E
+# The set of number 7 (tile $72): in the unused bytes behind it
+unit E3:C000-E3:D080
 seed 87:9350 m16 x16 t1 entry      # where the RTL behind the PEA of C7:9341 comes back; without a name of its own the operand would stay a number
 
 # Tiles of the player: four sets of $4000 bytes that fill two half banks. C0:F136 copies a second row from $200 behind

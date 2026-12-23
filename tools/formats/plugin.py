@@ -1,4 +1,4 @@
-"""The codecs of this game for the generic tools (tools/snesdis/codec/registry.py, game.toml [plugins] codecs).
+"""The codecs of this game for the generic tools (toolkit/snesdis/codec/registry.py, game.toml [plugins] codecs).
 
 Graphics, maps, palettes, animations, sprites and load scripts share cli.py in this directory. A codec with a
 directory of its own has a cli.py there that knows `extract` and `build`, and can have a hooks.py with
@@ -33,7 +33,7 @@ def hooks(codec):
 
 class GameCodecs(registry.Codecs):
     names = tuple(sorted(SHARED + OWN))
-    sources = ("tools/formats", "tools/snesdis/codec", "tools/snesdis/spc700")
+    sources = ("tools/formats", "toolkit/snesdis/codec", "toolkit/snesdis/spc700")
     whole = ("anims", "gfx", "maps", "palettes", "sprites")     # one picture, map, ... per range
 
     def extract_command(self, codec):

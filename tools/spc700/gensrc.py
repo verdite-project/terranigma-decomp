@@ -1,6 +1,6 @@
 """Thin command: source of a sound CPU program from a map file.
 
-The same as `python -m snesdis spc700 gensrc` (the code: tools/snesdis/spc700/gensrc.py)."""
+The same as `python -m snesdis spc700 gensrc` (the code: toolkit/snesdis/spc700/gensrc.py)."""
 import os
 import sys
 

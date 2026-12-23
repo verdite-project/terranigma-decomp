@@ -1,6 +1,6 @@
 """Thin command: room for growth of every memory area.
 
-The same as `python -m snesdis modbuild` (the code: tools/snesdis/build/modbuild.py)."""
+The same as `python -m snesdis modbuild` (the code: toolkit/snesdis/build/modbuild.py)."""
 import os
 import sys
 

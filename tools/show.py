@@ -1,6 +1,6 @@
 """Thin command: a routine, its callers, the uses of an address.
 
-The same as `python -m snesdis show` (the code: tools/snesdis/show.py)."""
+The same as `python -m snesdis show` (the code: toolkit/snesdis/show.py)."""
 import os
 import sys
 

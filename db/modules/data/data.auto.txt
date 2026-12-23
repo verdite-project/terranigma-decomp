@@ -1,4 +1,4 @@
-# Pointer fields derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
+# Pointer fields derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
 # Words/longs inside data or codec ranges that the generator writes as label references.
 D0:0004 +$3 ptr24 lin=D0  # load script: tilemap
 D0:0009 +$3 ptr24 lin=D0  # load script: tilemap
@@ -243,21 +243,22 @@ D0:0ADA +$3 ptr24 lin=D0  # load script: tilemap
 D0:0AE1 +$3 ptr24 lin=D0  # load script: palette
 D0:0AED +$3 ptr24 lin=D0  # load script: tilemap
 D0:0AF4 +$3 ptr24 lin=D0  # load script: palette
-DA:004A +$2 ptr16 bank=DA  # ptrfield, trace.txt:122
-DA:0072 +$2 ptr16 bank=DA  # ptrfield, trace.txt:123
-DA:0084 +$2 ptr16 bank=DA  # ptrfield, trace.txt:124
-DA:0096 +$2 ptr16 bank=DA  # ptrfield, trace.txt:125
-DA:009A +$E ptr16 bank=DA  # ptrfield, trace.txt:126
-DA:00B0 +$C ptr16 bank=DA  # ptrfield, trace.txt:127
-DA:00C2 +$18 ptr16 bank=DA  # ptrfield, trace.txt:128
-DA:00E2 +$2 ptr16 bank=DA  # ptrfield, trace.txt:129
-DA:00E6 +$4 ptr16 bank=DA  # ptrfield, trace.txt:130
-DA:0100 +$2 ptr16 bank=DA  # ptrfield, trace.txt:131
-DA:010A +$4 ptr16 bank=DA  # ptrfield, trace.txt:132
-DA:011C +$2 ptr16 bank=DA  # ptrfield, trace.txt:133
-DA:0120 +$2 ptr16 bank=DA  # ptrfield, trace.txt:134
-DA:012C +$24 ptr16 bank=DA  # ptrfield, trace.txt:135
-DA:0158 +$4 ptr16 bank=DA  # ptrfield, trace.txt:136
+DA:0000 +$2 ptr16 bank=DA  # loaded at CD:8565, used as the index of CD:856D
+DA:004A +$2 ptr16 bank=DA  # ptrfield, trace.txt:121
+DA:0072 +$2 ptr16 bank=DA  # ptrfield, trace.txt:122
+DA:0084 +$2 ptr16 bank=DA  # ptrfield, trace.txt:123
+DA:0096 +$2 ptr16 bank=DA  # ptrfield, trace.txt:124
+DA:009A +$E ptr16 bank=DA  # ptrfield, trace.txt:125
+DA:00B0 +$C ptr16 bank=DA  # ptrfield, trace.txt:126
+DA:00C2 +$18 ptr16 bank=DA  # ptrfield, trace.txt:127
+DA:00E2 +$2 ptr16 bank=DA  # ptrfield, trace.txt:128
+DA:00E6 +$4 ptr16 bank=DA  # ptrfield, trace.txt:129
+DA:0100 +$2 ptr16 bank=DA  # ptrfield, trace.txt:130
+DA:010A +$4 ptr16 bank=DA  # ptrfield, trace.txt:131
+DA:011C +$2 ptr16 bank=DA  # ptrfield, trace.txt:132
+DA:0120 +$2 ptr16 bank=DA  # ptrfield, trace.txt:133
+DA:012C +$24 ptr16 bank=DA  # ptrfield, trace.txt:134
+DA:0158 +$4 ptr16 bank=DA  # ptrfield, trace.txt:135
 DA:0206 +$2 ptr16 bank=DA  # ptrfield, trace.txt:1189
 DA:0212 +$2 ptr16 bank=DA  # ptrfield, trace.txt:1190
 DA:021C +$2 ptr16 bank=DA  # ptrfield, trace.txt:1191

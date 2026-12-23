@@ -1,6 +1,6 @@
 """Thin command: docs/layout.md.
 
-The same as `python -m snesdis layoutdoc` (the code: tools/snesdis/source/layoutdoc.py)."""
+The same as `python -m snesdis layoutdoc` (the code: toolkit/snesdis/source/layoutdoc.py)."""
 import os
 import sys
 

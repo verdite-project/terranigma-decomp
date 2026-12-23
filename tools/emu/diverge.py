@@ -1,6 +1,6 @@
 """Thin command: the first instruction at which a moved ROM leaves the original's path.
 
-The same as `python -m snesdis emu diverge` (the code: tools/snesdis/emu/diverge.py)."""
+The same as `python -m snesdis emu diverge` (the code: toolkit/snesdis/emu/diverge.py)."""
 import os
 import sys
 

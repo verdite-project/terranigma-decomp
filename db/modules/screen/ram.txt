@@ -30,8 +30,8 @@
 7E:0842 4 newRowBuffer
 7E:091A 2 spellLoadStep        note=transfers done for the pictures of the spell
 7E:091E 2 spellFade            note=steps by which the colours of the spell are darkened, 0 = none
-7E:4508 4 spellScrollRateX     note=low byte frames, high byte pixels; BG1 and BG2
-7E:450C 4 spellScrollRateY
+7E:4508 4 spellScrollRateX     part note=low byte frames, high byte pixels; BG1 and BG2
+7E:450C 4 spellScrollRateY part
 7E:4510 4 spellScrollTimerX    in=CD:979F-CD:9FB5,CD:DEF3-CE:0000 note=frames until the next step, set to 1 with a new rate; BG1 and BG2
 7E:4514 4 spellScrollTimerY    in=CD:979F-CD:9FB5,CD:DEF3-CE:0000
 7E:451A 4 spellMapWidth        in=CD:979F-CD:9FB5 note=in pixels
@@ -49,14 +49,14 @@
 7E:450C 2 menuSavedPlayerY     in=CD:A41A-CD:A6FB
 7E:4510 $20 menuSavedScroll    in=CD:A41A-CD:A6FB note=copy of $081E-$083D
 7E:4530 $28 menuSavedMap       in=CD:A41A-CD:A6FB note=copy of $085A-$0881
-7E:46E4 2 polygonFrame         note=bit 0 picks the buffer
-7E:46E6 2 polygonCornerCount
-7E:46E8 1 polygonAngle         note=256 steps
-7E:46E9 1 polygonLastAngle     note=polygonAngle - 1 after loading; nothing reads it
-7E:46EA 2 polygonTop           note=offset of the highest corner
-7E:46EC 2 polygonLeft          note=offset of the leftmost one; nothing reads it
-7E:46EE $30 polygonCorners     of=PolygonCorner
-7E:471E $30 polygonTurned      of=PolygonCorner note=turned, smallest x and y = 0
+7E:46E4 2 polygonFrame         part note=bit 0 picks the buffer
+7E:46E6 2 polygonCornerCount part
+7E:46E8 1 polygonAngle         part note=256 steps
+7E:46E9 1 polygonLastAngle     part note=polygonAngle - 1 after loading; nothing reads it
+7E:46EA 2 polygonTop           part note=offset of the highest corner
+7E:46EC 2 polygonLeft          part note=offset of the leftmost one; nothing reads it
+7E:46EE $30 polygonCorners     of=PolygonCorner part
+7E:471E $30 polygonTurned      of=PolygonCorner part note=turned, smallest x and y = 0
 7E:5A00 $20 polygonTables      note=two HDMA tables of $10 bytes and more
 7F:0803 3 menuSavedFixed       note=fixedColors during a menu
 7F:0CB4 2 windowRowToCopy
@@ -69,5 +69,5 @@
 7E:0022 2 oldScrollY           in=CD:8071-CD:81CA
 # RAM of the world map. Format: docs/database.md of the toolkit.
 7E:0883 1 worldBank            note=bank of the first half of the map
-7E:2F00 $80 worldColumnBuffer  note=128 tiles of a new column
-7E:2F80 $80 worldRowBuffer     note=128 tiles of a new row
+7E:2F00 $80 worldColumnBuffer  part note=128 tiles of a new column
+7E:2F80 $80 worldRowBuffer     part note=128 tiles of a new row

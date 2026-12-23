@@ -1,6 +1,6 @@
 """Thin command: old module names in the documents after that.
 
-The same as `python -m snesdis relayout_text` (the code: tools/snesdis/source/relayout_text.py)."""
+The same as `python -m snesdis relayout_text` (the code: toolkit/snesdis/source/relayout_text.py)."""
 import os
 import sys
 

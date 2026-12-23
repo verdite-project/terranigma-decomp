@@ -1,6 +1,6 @@
 """Thin command: traced jobs, for coverage.
 
-The same as `python -m snesdis emu batch` (the code: tools/snesdis/emu/batch.py)."""
+The same as `python -m snesdis emu batch` (the code: toolkit/snesdis/emu/batch.py)."""
 import os
 import sys
 

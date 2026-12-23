@@ -14,7 +14,7 @@
 13100-131FF   # first differs at frame 2761
 # Single cells, each with its reason
 0099D-0099E   # text2Ptr: address of the running sprite text
-10C94-10CBD   # text2Returns: return addresses inside sprite text
+10C94-10C9F   # text2Returns: return addresses inside sprite text
 10806-10807   # placeText: address of the name of the place
 # Palette animations (CD:9331), 16 tasks: +6 address of the list of steps, +$A address of the colours
 10F06-10F07
@@ -177,3 +177,29 @@
 13F61
 11F8A-11F8B
 13FA1
+# High byte of TaskWork::animBank, 16 tasks: the bank is copied as 16 bits from behind an address, and the byte behind it means nothing
+10F05
+10F15
+10F25
+10F35
+10F45
+10F55
+10F65
+10F75
+10F85
+10F95
+10FA5
+10FB5
+10FC5
+10FD5
+10FE5
+10FF5
+# vramQueue, four transfers of 10 bytes: VramTransfer::source is an address of the ROM, and the high byte of ::bank is that of animBank
+00924-00925
+00927
+0092E-0092F
+00931
+00938-00939
+0093B
+00942-00943
+00945

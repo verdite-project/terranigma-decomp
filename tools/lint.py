@@ -1,6 +1,6 @@
 """Thin command: problems in the database.
 
-The same as `python -m snesdis lint` (the code: tools/snesdis/lint.py)."""
+The same as `python -m snesdis lint` (the code: toolkit/snesdis/lint.py)."""
 import os
 import sys
 

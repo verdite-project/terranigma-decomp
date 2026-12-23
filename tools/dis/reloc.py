@@ -1,6 +1,6 @@
 """Thin command: direct page, data bank and pointer operands for a source that can move.
 
-The same as `python -m snesdis reloc` (the code: tools/snesdis/model/reloc.py)."""
+The same as `python -m snesdis reloc` (the code: toolkit/snesdis/model/reloc.py)."""
 import os
 import sys
 

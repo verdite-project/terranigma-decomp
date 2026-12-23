@@ -1,6 +1,6 @@
 """Thin command: every sound CPU instruction there and back.
 
-The same as `python -m snesdis spc700 selftest` (the code: tools/snesdis/spc700/selftest.py)."""
+The same as `python -m snesdis spc700 selftest` (the code: toolkit/snesdis/spc700/selftest.py)."""
 import os
 import sys
 

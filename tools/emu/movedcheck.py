@@ -1,6 +1,6 @@
 """Thin command: build the moved ROMs, play the sample, say yes or no.
 
-The same as `python -m snesdis emu movedcheck` (the code: tools/snesdis/emu/movedcheck.py)."""
+The same as `python -m snesdis emu movedcheck` (the code: toolkit/snesdis/emu/movedcheck.py)."""
 import os
 import sys
 

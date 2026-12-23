@@ -79,7 +79,7 @@ The header of a map (C2/C3 lists, [../actors-spawn.md](../actors-spawn.md)) has 
 | Field | Meaning |
 |---|---|
 | `main`, `sub`, `select`, `math` | TM and TMW, TS and TSW, CGWSEL, CGADSUB |
-| `bits` | bit 0, 1: the tiles of BG1, BG2 have priority; bits 4-5: `screenFlagBits`; bit 6: height $100 instead of $E0; bit 7 clear: the priority bits are put into the blocks |
+| `bits` | bit 0, 1: the tiles of BG1, BG2 have priority; bits 4-5: priority of the coins that enemies leave (`coinPriority`); bit 6: height $100 instead of $E0; bit 7 clear: the priority bits are put into the blocks |
 | `maps` | bits 0-1, 2-3, 4-5: size of the maps of BG1, BG2, BG3; bit 6: BG2 moves by itself (`LAYER_DRIFT`); bit 7: BG1 and BG2 change places |
 | `mode` | BGMODE |
 | `moveX`, `moveY` | movement of the second layer: its share of the way of the camera, two halves of a byte as a ratio; with bit 6 of `maps` the pixels and the frames of its own movement, signed |

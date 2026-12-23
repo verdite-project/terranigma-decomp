@@ -1,6 +1,6 @@
 """Thin command: edited assets against a new extraction.
 
-The same as `python -m snesdis assettree` (the code: tools/snesdis/build/assettree.py)."""
+The same as `python -m snesdis assettree` (the code: toolkit/snesdis/build/assettree.py)."""
 import os
 import sys
 

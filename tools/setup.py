@@ -1,6 +1,6 @@
 """Thin command: fetch and build the pinned assembler and linker.
 
-The same as `python -m snesdis setup` (the code: tools/snesdis/toolchain.py)."""
+The same as `python -m snesdis setup` (the code: toolkit/snesdis/toolchain.py)."""
 import os
 import sys
 

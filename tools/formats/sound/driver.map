@@ -1,5 +1,5 @@
 # Map of the SPC700 sound driver of Terranigma (Europe): three pieces that the main CPU sends from
-# C6:AC42. Input of driver.py (syntax: tools/snesdis/spc700/gensrc.py). Names say what the code shows.
+# C6:AC42. Input of driver.py (syntax: toolkit/snesdis/spc700/gensrc.py). Names say what the code shows.
 # driver.py adds the free stretches between the pieces and the names in tcall/pcall instructions.
 
 org 01E0

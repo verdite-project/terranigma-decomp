@@ -1,6 +1,6 @@
 """Thin command: input scripts: compact, frames.
 
-The same as `python -m snesdis emu inputs` (the code: tools/snesdis/emu/inputs.py)."""
+The same as `python -m snesdis emu inputs` (the code: toolkit/snesdis/emu/inputs.py)."""
 import os
 import sys
 

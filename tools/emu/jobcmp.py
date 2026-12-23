@@ -1,6 +1,6 @@
 """Thin command: job lists on the original and on moved ROMs.
 
-The same as `python -m snesdis emu jobcmp` (the code: tools/snesdis/emu/jobcmp.py)."""
+The same as `python -m snesdis emu jobcmp` (the code: toolkit/snesdis/emu/jobcmp.py)."""
 import os
 import sys
 

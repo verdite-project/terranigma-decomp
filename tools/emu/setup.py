@@ -1,6 +1,6 @@
 """Thin command: fetch the pinned emulator.
 
-The same as `python -m snesdis emu setup` (the code: tools/snesdis/emu/setup.py)."""
+The same as `python -m snesdis emu setup` (the code: toolkit/snesdis/emu/setup.py)."""
 import os
 import sys
 

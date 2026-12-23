@@ -7,11 +7,11 @@ General knowledge of the machine was used. It is common and public; no single do
 
 | Knowledge | Where it is used | Checked by |
 |---|---|---|
-| 65816 instructions, SNES memory map, names of the hardware registers | `tools/snesdis/`, everywhere in the source | the build: every byte equals the ROM |
+| 65816 instructions, SNES memory map, names of the hardware registers | `toolkit/snesdis/`, everywhere in the source | the build: every byte equals the ROM |
 | meaning of the PPU, DMA and pad registers | [scene.md](scene.md), headers of `engine/screen` | runs under the emulator, for the effects that the page says were seen |
 | SPC700 instructions | [formats/sound.md](formats/sound.md), `tools/spc700/` | `python tools/spc700/selftest.py`; the driver assembles to the bytes of the ROM |
 | transfer protocol of the IPL ROM in the sound CPU | headers of `engine/sound` | the driver has the same protocol in its own loader |
-| BRR samples | `tools/snesdis/codec/brr.py` | `python tools/formats/sound/cli.py verify` |
+| BRR samples | `toolkit/snesdis/codec/brr.py` | `python tools/formats/sound/cli.py verify` |
 | "N-SPC family" for the driver | [formats/sound.md](formats/sound.md) | a remark only; the format was read from the driver's code |
 
 The packing ([formats/packing.md](formats/packing.md)) and all other formats were read from the routines of the game that use them. Names of people, places and items are those of the game's own English texts; where the

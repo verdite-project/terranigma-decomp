@@ -35,7 +35,9 @@ def parts(build):
 def test_classes():
     """{test class: number of its tests} of the toolkit's package, as unittest itself finds them."""
     sys.path.insert(0, str(ROOT / "tools"))
-    found, todo = {}, [unittest.defaultTestLoader.discover(str(ROOT / "tools/snesdis/tests"), top_level_dir=str(ROOT / "tools"))]
+    import snesdis
+    package = Path(snesdis.__path__[0])
+    found, todo = {}, [unittest.defaultTestLoader.discover(str(package / "tests"), top_level_dir=str(package.parent))]
     while todo:
         t = todo.pop()
         if isinstance(t, unittest.TestSuite):
@@ -47,7 +49,7 @@ def test_classes():
             name = c.__module__ + "." + c.__qualname__
             found[name] = found.get(name, 0) + 1
     if not found:
-        raise SystemExit("check: no unit test found under tools/snesdis/tests")
+        raise SystemExit("check: no unit test found under %s" % package)
     return dict(sorted(found.items()))
 
 

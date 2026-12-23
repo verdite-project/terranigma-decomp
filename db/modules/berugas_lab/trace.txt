@@ -4,3 +4,6 @@ seed 91:C29F m16 x16
 seed 91:C348 m16 x16
 seed 91:C393 m16 x16
 seed 91:C7A0 m16 x16
+
+# A table whose columns have names: one index serves all of them (D1:C3EB)
+unit D1:C44A-D1:C4D8

@@ -1,6 +1,6 @@
 """Thin command: RAM that holds addresses of the code.
 
-The same as `python -m snesdis emu wramptr` (the code: tools/snesdis/emu/wramptr.py)."""
+The same as `python -m snesdis emu wramptr` (the code: toolkit/snesdis/emu/wramptr.py)."""
 import os
 import sys
 

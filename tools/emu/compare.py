@@ -1,6 +1,6 @@
 """Thin command: two ROMs with the same input, frame by frame.
 
-The same as `python -m snesdis emu compare` (the code: tools/snesdis/emu/compare.py)."""
+The same as `python -m snesdis emu compare` (the code: toolkit/snesdis/emu/compare.py)."""
 import os
 import sys
 

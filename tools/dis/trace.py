@@ -1,6 +1,6 @@
 """Thin command: find the code from the seeds, with register widths.
 
-The same as `python -m snesdis trace` (the code: tools/snesdis/trace/run.py)."""
+The same as `python -m snesdis trace` (the code: toolkit/snesdis/trace/run.py)."""
 import os
 import sys
 
