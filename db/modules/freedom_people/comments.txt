@@ -1,0 +1,34 @@
+# <address> head|pre|eol <text>
+D6:A009 head Header of FreedomPeople_CagedBirdScript (docs/actors-spawn.md).
+D6:A00E head The big bird in its cage on the black market; gone when it is free (FLAG_KING_BIRD_FREED).
+D6:A036 head Header of FreedomPeople_BirdSellerScript (docs/actors-spawn.md).
+D6:A03B head Its seller, who looks up when Ark comes near: 5000 gems, and he lets it go. The king of the birds in Kingnest is away until then
+D6:A03B head once the market has it (Kingnest_KingScript).
+D6:A080 head Answer yes: takes 5000 gems and sets FLAG_KING_BIRD_FREED.
+D6:A0AC head Text of the seller when the bird is free.
+D6:A2DD head Header of FreedomPeople_WalkersScript (docs/actors-spawn.md).
+D6:A2E2 head Three people in the streets of Freedom, on each of its three maps; text by the parameter, the map and the flags $09D, $0A1 and
+D6:A2E2 head $0E9.
+D6:A461 head Text of the walker with parameter 1.
+D6:A565 head Parameter 2.
+D6:A5DC head Header of FreedomPeople_JoggersScript (docs/actors-spawn.md).
+D6:A5E1 head Two joggers who walk round a block, another round on map $36F. The second one is there when flag $22A or $20F is set.
+D6:A6C9 head What happens when Ark talks to the actor of FreedomPeople_JoggersScript.
+D6:A808 head Header of FreedomPeople_PubOwnerScript (docs/actors-spawn.md).
+D6:A80D head Owner of the pub who has had enough, then at home (map $386).
+D6:A8E5 head Header of FreedomPeople_ZoologistScript (docs/actors-spawn.md).
+D6:A8EA head Man who studies animals; flag $0E0 changes his text.
+D6:AAB7 head Header of FreedomPeople_NeotokioManScript (docs/actors-spawn.md).
+D6:AABC head Man from Neotokio, two texts before and two after the end of his town (flag $0B9).
+D6:AC70 head Header of FreedomPeople_ClimberScript (docs/actors-spawn.md).
+D6:AC75 head One who has come for success (map $38B).
+D6:AD11 head Header of FreedomPeople_TvWatcherScript (docs/actors-spawn.md).
+D6:AD16 head One who sits at the television; after flag $0B9 it has only news of Neotokio.
+D6:ADF3 head Header of FreedomPeople_FashionHelperScript (docs/actors-spawn.md).
+D6:ADF8 head Helper in a fashion house (map $389).
+D6:AE69 head Header of FreedomPeople_BellWorkersScript (docs/actors-spawn.md).
+D6:AE6E head Three workers of Bell's telephones, text by the parameter.
+D6:AF5A head Header of FreedomPeople_NewPubKeeperScript (docs/actors-spawn.md).
+D6:AF5F head New keeper of the pub.
+D6:AFF3 head Header of FreedomPeople_BirdScholarScript (docs/actors-spawn.md).
+D6:AFF8 head Man who studies migratory birds (map $44F).

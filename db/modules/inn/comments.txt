@@ -1,0 +1,41 @@
+# <address> head|pre|eol <text>
+D5:C4F3 head Header of Inn_OldLiottoKeeperScript.
+D5:C4F8 head Not used: an earlier innkeeper of Liotto, a girl. Like the other keepers: 10 gems, FLAG_ROOM_PAID; when Ark walks down at tile 23,
+D5:C4F8 head 28 she asks whether he stays.
+D5:C4FE head Loop of the keeper.
+D5:C521 head Where the question at the way out goes on: B button, will stay, does not matter.
+D5:C527 head Ark does not stay: the flag is cleared, the money is gone.
+D5:C52B head Ark stays.
+D5:C533 head Talk.
+D5:C545 head Ark does not take the room.
+D5:C54C head He takes it: 10 gems, FLAG_ROOM_PAID.
+D5:C566 head The room is paid: where it is.
+D5:C56D head Not enough money.
+D5:C574 head Where the talk goes on: B button, yes, no.
+D5:C70D head Header of Inn_LoireKeeperScript (docs/actors-spawn.md).
+D5:C712 head Innkeeper of Loire (maps $0DA and $0F8), 10 gems a night. All keepers work alike: the money sets FLAG_ROOM_PAID, and that closes
+D5:C712 head the way out (Inn_ExitBarrierScript). When Ark walks against it, the keeper asks whether he stays; a no clears the flag and does
+D5:C712 head not give the money back.
+D5:C8DB head Header of Inn_SuncoastKeeperScript (docs/actors-spawn.md).
+D5:C8E0 head Innkeeper of Suncoast (maps $3F4 and, grown, $401), 5 gems a night.
+D5:CC07 head Header of Inn_MosqueKeeperScript (docs/actors-spawn.md).
+D5:CC0C head Keeper of the guest house on map $40E, near the mosque: 50 gems a night; two ways out are watched.
+D5:CDB5 head Header of Inn_NeotokioKeeperScript (docs/actors-spawn.md).
+D5:CDBA head Clerk of the hotel in Neotokio, 10 gems a night; gone with the town (flag $0B9).
+D5:CFD6 head Header of Inn_YunkouKeeperScript (docs/actors-spawn.md).
+D5:CFDB head Innkeeper of Yunkou: asks first whether Ark stays, then names the price of 5 gems.
+D5:D1AF head Header of Inn_LitzKeeperScript (docs/actors-spawn.md).
+D5:D1B4 head Innkeeper of Litz, 10 gems a night.
+D5:D387 head Header of Inn_FreedomKeeperScript (docs/actors-spawn.md).
+D5:D38C head Innkeeper of Freedom on the maps $350, $361 and $376, 10 gems a night. On $350 it is a rude woman, later a friendly man; he tells
+D5:D38C head once that she was dismissed, when Ark has known her (FLAG_OLD_KEEPER_MET).
+D5:D40E head Talk of the rude innkeeper on map $350; sets FLAG_OLD_KEEPER_MET.
+D5:D55B head What happens when Ark talks to the actor of Inn_FreedomKeeperScript.
+D5:D76D head Header of Inn_NirlakeKeeperScript (docs/actors-spawn.md).
+D5:D772 head Innkeeper of Nirlake (maps $3B6 and, grown, $43B), 5 gems a night. After flag $09C she remembers a girl whom she did not know.
+D5:D9FC head Header of Inn_ExitBarrierScript (docs/actors-spawn.md).
+D5:DA01 head Invisible barrier in the way out of every inn, 13 maps: solid as long as FLAG_ROOM_PAID is set, so that nobody leaves before he
+D5:DA01 head has slept.
+D5:DA17 head Header of Inn_BedScript (docs/actors-spawn.md).
+D5:DA1C head Bed of a guest room, 13 maps; only when FLAG_ROOM_PAID is set. Ark steps to it: Sleep_NightScript, the flag is cleared, and the
+D5:DA1C head map is loaded again at the same place.

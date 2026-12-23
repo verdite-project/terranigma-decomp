@@ -1,8 +1,8 @@
 # Operand expressions derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
 D2:E352 .loword(Shop_Records)  # ptrimm, seeds.txt:174
-D2:E40D .loword(Carried_HoldStart)  # ptrimm, trace.txt:2173
-D2:E53F .loword(Shop_EndNameScript)  # ptrimm, trace.txt:2174
-D2:E54B .loword(Carried_Idle)  # ptrimm, trace.txt:2175
+D2:E40D .loword(Carried_HoldStart)  # ptrimm, trace.txt:2177
+D2:E53F .loword(Shop_EndNameScript)  # ptrimm, trace.txt:2178
+D2:E54B .loword(Carried_Idle)  # ptrimm, trace.txt:2179
 D2:E84A .loword(ItemNamesCentered)  # ptrimm, seeds.txt:175
-D2:E878 .loword(Shop_ClearWindowScript)  # ptrimm, trace.txt:2176
+D2:E878 .loword(Shop_ClearWindowScript)  # ptrimm, trace.txt:2180

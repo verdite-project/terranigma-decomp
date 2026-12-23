@@ -1,0 +1,21 @@
+# <address> <kind> <name>     (docs/database.md of the toolkit)
+D8:9B8A data Windvale_GullHeader
+D8:9B8F routine Windvale_GullScript
+D8:9B95 local stand
+D8:9BA2 entry Windvale_FlyBack
+D8:9BAC entry Windvale_GullTalk
+D8:9BC9 local talk
+D8:9BD0 local windBack
+D8:9BE8 local gullFeltWind
+D8:9BF4 local choices
+D8:9BFA local choice2
+D8:9C01 local choice1
+D8:9DDA data Windvale_WindMarkHeader
+D8:9DDF routine Windvale_WindMarkScript
+D8:9DE8 local animate
+D8:9E09 data Windvale_SpiritHeader
+D8:9E0E routine Windvale_SpiritScript
+D8:9E2B local live
+D8:9E2F entry Windvale_SpiritHit
+D8:9E57 entry Windvale_SpiritWakes
+D8:9E9F entry Windvale_GustScript

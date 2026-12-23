@@ -1,0 +1,35 @@
+# <address> head|pre|eol <text>
+D8:8000 head Header of Sanctuar_SadBirdScript (docs/actors-spawn.md).
+D8:8005 head Bird on the dead plain (map $04E). The first talk tells what was lost (FLAG_SAD_BIRD_MET); every later one asks Ark to free the
+D8:8005 head birds and heals him (Heal_ArkByPersonPart, C9:845C). Like all birds it has nothing to say after FLAG_DARK_MORPH_BEATEN.
+D8:800D head The bird can be asked again.
+D8:8018 head Goes on here after the second talk: heals Ark, gives him his buttons back.
+D8:802A head Talk, by FLAG_SAD_BIRD_MET.
+D8:8185 head Header of Sanctuar_SingingBirdsScript (docs/actors-spawn.md).
+D8:818A head Birds in Sanctuar (map $04C) that hop, sing (sound 59) and wander within the tiles 4-59; text by the parameter: 1, 2, else.
+D8:8206 head Talk, by the parameter.
+D8:82F4 head Header of Sanctuar_HoppingBirdsScript (docs/actors-spawn.md).
+D8:82F9 head Birds that hop about and say nothing; the parameter chooses where in the round they begin.
+D8:834B head Header of Sanctuar_BirdLearnsToFlyScript (docs/actors-spawn.md).
+D8:8350 head Bird that learns to fly; a second text from the second talk on.
+D8:840B head Header of Sanctuar_BirdCrossesSkyScript (docs/actors-spawn.md).
+D8:8410 head Bird that flies over the map on four ways in turn; hidden while it is set to the next start. Parameter 1 begins at the third way.
+D8:8496 head Header of Sanctuar_BirdCrossesSkyBScript (docs/actors-spawn.md).
+D8:849B head A second one with four other ways.
+D8:851F head Header of Sanctuar_BirdFliesLoopScript (docs/actors-spawn.md).
+D8:8524 head Bird that flies to and fro without end.
+D8:8548 head Header of Sanctuar_BirdWaitsForWindScript (docs/actors-spawn.md).
+D8:854D head Bird that complains of the missing wind; glad after FLAG_WIND_PIN_GIVEN.
+D8:8629 head Header of Sanctuar_BirdsWishToFlyScript (docs/actors-spawn.md).
+D8:862E head Birds that wish to fly far; glad after FLAG_WIND_BACK.
+D8:8719 head Header of Sanctuar_OwlsFriendScript (docs/actors-spawn.md).
+D8:871E head Bird on its way to the owl: walks to column 16, then to row 17, flies the last bit, and stays about there.
+D8:87AA head Header of Sanctuar_OwlScript (docs/actors-spawn.md).
+D8:87AF head Owl that hoots (sound 58); also in Evegreen (map $048), there drawn before all others.
+D8:8AB0 head Header of Sanctuar_SingerScript (docs/actors-spawn.md).
+D8:8AB5 head Migratory bird that asks whether it may sing (map $04C). Yes: as long as it is on the screen the song of the map goes faster and
+D8:8AB5 head slower in turn. No: it sighs.
+D8:8ABB head The song has its own tempo again, the bird can be asked.
+D8:8AE8 head Goes on here after no.
+D8:8B09 head Goes on here after yes: tempo +32 for 120 frames, then +224 (= -32). Off the screen: back to Sanctuar_SingerWaits.
+D8:8B34 head The question.

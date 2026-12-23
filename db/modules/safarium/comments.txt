@@ -1,0 +1,49 @@
+# <address> head|pre|eol <text>
+D8:989C head Header of Safarium_GullScript (docs/actors-spawn.md).
+D8:98A1 head Gull that has brought Ark to Safarium (map $053). First visit: it speaks of the empty land and sighs, FLAG_SAFARIUM_SEEN. Then it
+D8:98A1 head offers the flight back; when the animals are back (FLAG_ANIMALS_BACK) it sends Ark to the lions first, until FLAG_LEIM_REQUEST.
+D8:98F5 head Flight over map 5 to place 1, Sanctuar.
+D8:98FF head Talk, by FLAG_LEIM_REQUEST and FLAG_ANIMALS_BACK.
+D8:991D head Where Safarium_GullTalk goes on after its choice: B button, then the answers from the first.
+D8:9923 head Ark flies back.
+D8:9937 head Safarium_GullTalk goes on here when FLAG_ANIMALS_BACK is set.
+D8:993E head Safarium_GullTalk goes on here when FLAG_LEIM_REQUEST is set.
+D8:A50B head Header of Safarium_LionsInTheDarkScript (docs/actors-spawn.md).
+D8:A510 head Helper of the den's entrance (map $055), once, after FLAG_ANIMALS_BACK and before FLAG_LIONS_LET_ARK_IN: all is dark
+D8:A510 head (Blackout_SavePalette), three pairs of eyes light up, voices speak of a meal; flag $001 lets the eyes go, the colours come back in
+D8:A510 head 32 steps, flag $002: the lions can be seen.
+D8:A730 head A pair of eyes: opens with sound 18, flickers out after flag $001.
+D8:A770 head Header of Safarium_LionsAtEntranceScript (docs/actors-spawn.md).
+D8:A775 head The three lions of map $055. After flag $002 each steps to its place by the parameter; after flag $003 they leave one after the
+D8:A775 head other, up over row 5.
+D8:A7DB head Goes on here to leave: column 23, then row 5.
+D8:A7FE head What happens when Ark talks to the actor of Safarium_LionsAtEntranceScript.
+D8:A83D head Header of Safarium_LionGuideScript (docs/actors-spawn.md).
+D8:A842 head Lion that calls the others back and asks Ark in. Sets flag $003, then FLAG_LIONS_LET_ARK_IN, and goes ahead.
+D8:A898 head Header of Safarium_RhinosScript (docs/actors-spawn.md).
+D8:A89D head Rhinos (map $053, after FLAG_ANIMALS_BACK) that warn of the lions. The parameter turns them round.
+D8:A92F head Header of Safarium_TurtleScript (docs/actors-spawn.md).
+D8:A934 head Turtle that wants to be left alone; it draws in its head when Ark is near.
+D8:A97E head Header of Safarium_MonkeysScript (docs/actors-spawn.md).
+D8:A983 head Two monkeys: one tells how to behave before lions (parameter 1), one of picking their fleas.
+D8:AAA2 head Header of Safarium_LionsScript (docs/actors-spawn.md).
+D8:AAA7 head Lions of the den (map $054) and of the zoo (map $3FB); text by the parameter 1-3, else of the King's age. 2: Leim's trial; glad
+D8:AAA7 head after FLAG_CANYON_DONE ($162).
+D8:ACD4 head Header of Safarium_KingNeoScript (docs/actors-spawn.md).
+D8:ACD9 head King Neo, also in the zoo. After FLAG_CANYON_DONE he thanks Ark, FLAG_NEO_THANKED, and gives Neo's Fang (item $85),
+D8:ACD9 head FLAG_NEO_FANG_GIVEN; without room for it he offers it at the next talk.
+D8:ACEC head Talk of King Neo.
+D8:AF5F head Header of Safarium_LionessScript (docs/actors-spawn.md).
+D8:AF64 head Neo's wife, Leim's mother. Asks Ark to look for Leim in the canyon, FLAG_LEIM_REQUEST; thanks him after FLAG_CANYON_DONE.
+D8:B190 head Header of Safarium_LeimScript (docs/actors-spawn.md).
+D8:B195 head Leim in the den after FLAG_CANYON_DONE; gone when Neotokio is destroyed (FLAG_NEOTOKIO_DEAD, $0B9).
+D8:B217 head Header of Safarium_MonkeyScholarScript (docs/actors-spawn.md).
+D8:B21C head Tera, the monkey scholar (map $053). Wonders at a human (FLAG_TERA_MET), then offers his theory of the sealed souls
+D8:B21C head (FLAG_TERA_HEARD), and later doubts that Ark can cross the river.
+D8:B267 head Ark does not care.
+D8:B26E head Ark listens.
+D8:B4CE head Header of Safarium_RhinoBridgeScript (docs/actors-spawn.md).
+D8:B4D3 head Four rhinos that lie in the Indus as a bridge (map $38D). They look to the side from which Ark comes, and sink one pixel under
+D8:B4D3 head him.
+D8:B50A head Header of Safarium_BridgeGuideScript (docs/actors-spawn.md).
+D8:B50F head Monkey at the Indus that shows the bridge, FLAG_RHINO_BRIDGE_SHOWN.

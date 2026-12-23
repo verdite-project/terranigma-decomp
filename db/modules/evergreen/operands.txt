@@ -1,0 +1,3 @@
+# <address> <expression>
+D6:8157 ^Extra_PaletteAnimsDC8000 & $BF
+D6:8179 ^Extra_PaletteAnimsDC8000 & $BF

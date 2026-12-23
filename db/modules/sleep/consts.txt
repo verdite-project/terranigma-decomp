@@ -1,0 +1,2 @@
+# Constants of the module; FLAG_*: story flags.
+FLAG_ELLE_REFUSED        $247 StoryFlag   # Elle has told Ark through the door that she cannot see him: set by Sleep_ElleRefusesScript

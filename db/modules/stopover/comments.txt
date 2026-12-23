@@ -1,0 +1,26 @@
+# <address> head|pre|eol <text>
+D8:9FE4 head Header of Stopover_GullToSanctuarScript (docs/actors-spawn.md).
+D8:9FE9 head Gull on the island Kamiyo (map $415), flies to Sanctuar. The five gulls differ in goal and text only.
+D8:9FED head Loop of the five gulls.
+D8:A00A head Flight over map 5 to place 1.
+D8:A014 head What happens when Ark talks to the actor of Stopover_GullToSanctuarScript.
+D8:A11D head Header of Stopover_GullToGreenlandScript (docs/actors-spawn.md).
+D8:A122 head Gull in South America (map $416), flies to Greenland.
+D8:A129 head To place 8, map $418.
+D8:A133 head What happens when Ark talks to the actor of Stopover_GullToGreenlandScript.
+D8:A1E7 head Header of Stopover_GullToAlaskaScript (docs/actors-spawn.md).
+D8:A1EC head Gull in Australia (map $417), flies to Alaska.
+D8:A1F3 head To place 7, map $419.
+D8:A1FD head What happens when Ark talks to the actor of Stopover_GullToAlaskaScript.
+D8:A2A5 head Header of Stopover_GullToSouthAmericaScript (docs/actors-spawn.md).
+D8:A2AA head Gull in Greenland (map $418), flies to South America.
+D8:A2B1 head To place 6, map $416.
+D8:A2BB head What happens when Ark talks to the actor of Stopover_GullToSouthAmericaScript.
+D8:A36F head Header of Stopover_GullToAustraliaScript (docs/actors-spawn.md).
+D8:A374 head Gull in Alaska (map $419), flies to Australia.
+D8:A37B head To place 5, map $417.
+D8:A385 head What happens when Ark talks to the actor of Stopover_GullToAustraliaScript.
+D8:A43C head Talk of every gull after FLAG_DARK_MORPH_BEATEN: only dots, but the choice works as before.
+D8:A44E head Ark stays.
+D8:A455 head Ark flies.
+D8:A469 head Flight by the map Ark is on; in Kingnest by the parameter of the gull.

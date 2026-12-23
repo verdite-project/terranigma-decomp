@@ -1767,6 +1767,8 @@ codetable D5:BD15 +10 m16 x16 bank=95   # COP $1A at D5:BC5A
 codetable D5:BD1F +6 m16 x16 bank=95   # COP $1A at D5:BCFD
 codetable D5:BD25 +6 m16 x16 bank=95   # COP $1A at D5:BCA9
 codetable D5:BD2B +6 m16 x16 bank=95   # COP $1A at D5:BCD3
+codetable D5:C521 +6 m16 x16 bank=95   # COP $1A at D5:C51C
+codetable D5:C574 +6 m16 x16 bank=95   # COP $1A at D5:C53F
 codetable D5:C74A +6 m16 x16 bank=95   # COP $1A at D5:C745
 codetable D5:C7AE +6 m16 x16 bank=95   # COP $1A at D5:C768
 codetable D5:C925 +6 m16 x16 bank=95   # COP $1A at D5:C91F
@@ -1787,6 +1789,8 @@ codetable D5:D7B7 +6 m16 x16 bank=95   # COP $1A at D5:D7B1
 codetable D5:D859 +6 m16 x16 bank=95   # COP $1A at D5:D817
 codetable D5:DB9B +6 m16 x16 bank=95   # COP $1A at D5:DAA7
 codetable D5:DBA1 +8 m16 x16 bank=95   # COP $1A at D5:DB7B
+codetable D5:E963 +10 m16 x16 bank=95   # COP $1A at D5:E922
+codetable D5:EA79 +10 m16 x16 bank=95   # COP $1A at D5:EA34
 codetable D6:A073 +6 m16 x16 bank=96   # COP $1A at D6:A06D
 codetable D6:B6D0 +6 m16 x16 bank=96   # COP $1A at D6:B6CA
 codetable D6:C777 +6 m16 x16 bank=96   # COP $1A at D6:C763
@@ -2200,6 +2204,11 @@ ptrimm D8:C15F bank=98
 ptrimm D8:C259 bank=98
 ptrimm D8:C260 bank=98
 ptrimm D8:C267 bank=98
+ptrimm D8:C344 bank=98
+ptrimm D8:C40C bank=98
+ptrimm D8:C424 bank=98
+ptrimm D8:C43C bank=98
+ptrimm D8:C454 bank=98
 ptrimm D8:C5F4 bank=98
 ptrimm D8:C5FB bank=98
 ptrimm D8:C602 bank=98
@@ -2222,6 +2231,7 @@ ptrimm D8:CA02 bank=98
 ptrimm D8:CA09 bank=98
 ptrimm D8:CA10 bank=98
 ptrimm D8:CA17 bank=98
+ptrimm D8:CC9B bank=98
 ptrimm D8:CDF0 bank=98
 ptrimm D8:CE2C bank=98
 ptrimm D8:CE73 bank=98
@@ -2608,6 +2618,11 @@ seed 98:C101 m16 x16 t1 entry   # stored by D8:C0BD
 seed 98:C136 m16 x16 t1 entry   # stored by D8:C0D6
 seed 98:C154 m16 x16 t1 entry   # stored by D8:C147
 seed 98:C253 m16 x16 t1 entry   # stored by D8:C259
+seed 98:C38E m16 x16 t1 entry   # stored by D8:C344
+seed 98:C41A m16 x16 t1 entry   # stored by D8:C40C
+seed 98:C432 m16 x16 t1 entry   # stored by D8:C424
+seed 98:C44A m16 x16 t1 entry   # stored by D8:C43C
+seed 98:C462 m16 x16 t1 entry   # stored by D8:C454
 seed 98:C5F0 m16 x16 t1 entry   # stored by D8:C835
 seed 98:C666 m16 x16 t1 entry   # stored by D8:C5F4
 seed 98:C752 m16 x16 t1 entry   # stored by D8:C826
@@ -2617,6 +2632,7 @@ seed 98:CA6A m16 x16 t1 entry   # stored by D8:CA02
 seed 98:CA6C m16 x16 t1 entry   # stored by D8:C96E
 seed 98:CABB m16 x16 t1 entry   # stored by D8:C97C
 seed 98:CABD m16 x16 t1 entry   # stored by D8:C960
+seed 98:CCB0 m16 x16 t1 entry   # stored by D8:CC9B
 seed 98:CDFC m16 x16 t1 entry   # stored by D8:CDF0
 seed 98:CE41 m16 x16 t1 entry   # stored by D8:CE2C
 seed 98:CE88 m16 x16 t1 entry   # stored by D8:CE73

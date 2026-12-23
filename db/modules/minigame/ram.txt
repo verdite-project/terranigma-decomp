@@ -1,0 +1,18 @@
+# <address> <size> <name> [in=<range>] [note=<text>]
+7E:00D9 2 raceLeader        in=D5:83BB-D5:9054 note=number (1-4) of the chicken in front
+7E:00DB 2 raceLast          in=D5:83BB-D5:9054 note=number of the chicken at the end
+7E:00DD 2 raceTip           in=D5:83BB-D5:9054 note=number that the tipster names
+7E:00E5 8 raceOdds          in=D5:83BB-D5:9054 note=odds of the four chickens, words
+7E:00ED 2 raceStillRunning  in=D5:83BB-D5:9054 note=chickens that are not yet in the goal
+7E:00EF 2 raceBet           in=D5:83BB-D5:9054 note=number of the chicken Ark has bet on; then the gems won
+7E:00F1 2 raceWinnerActor   in=D5:83BB-D5:9054 note=actor record of the chicken that shall win
+7E:00F3 2 raceWinner        in=D5:83BB-D5:9054 note=its number
+7E:00F1 2 gameSeconds       in=D5:8000-D5:83BB,D5:9054-D5:9975 note=seconds left; the texts of the games show it
+7E:00F3 2 gameScore         in=D5:8000-D5:83BB,D5:9054-D5:94C6 note=beasts hit, points eaten
+7E:00ED 2 footRaceTicks     in=D5:94C6-D5:9975 note=frames left of the second
+7E:00EF 2 footRaceFrames    in=D5:94C6-D5:9975 note=frames since the start
+7E:00F3 2 footRaceMinutes   in=D5:94C6-D5:9975 note=minutes left
+7E:00ED 2 catsLeft          in=D5:9975-D5:9FBA note=cats that still stand
+7E:00ED 2 pressesLeft       in=D5:9FBA-D5:A57A note=presses of A and B until the bowl is empty
+7E:00F1 2 arkBowls          in=D5:9FBA-D5:A57A
+7E:00F3 2 rivalBowls        in=D5:9FBA-D5:A57A

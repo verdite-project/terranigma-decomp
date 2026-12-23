@@ -1,8 +1,8 @@
 # Operand expressions derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
 C5:D2BF .loword(Extra_PaletteF3DDB2)  # ptrimm, seeds.txt:155
-C5:E3DA .loword(Coin_Script)  # ptrimm, trace.txt:1952
-C5:E44A .loword(Death_FamilyScript)  # ptrimm, trace.txt:1953
+C5:E3DA .loword(Coin_Script)  # ptrimm, trace.txt:1956
+C5:E44A .loword(Death_FamilyScript)  # ptrimm, trace.txt:1957
 C5:E626 .loword(NumberSprite_DrawDigits-1)  # retaddr pushed for RTS/RTL, $E649+1 is a labelled instruction
 C5:E849 .loword(Status_BlankRow)  # mvn source of C5:E852
 C5:E852 Status_BlankRow,$7F0000  # mvn bank of C5:E852
@@ -20,14 +20,14 @@ C5:E8B7 .loword(data_CD2CF5)  # mvn source of C5:E8BE
 C5:E8BE data_CD2CF5,$7F0000  # mvn bank of C5:E8BE
 C5:E8D4 .loword(data_CD2CF5)  # mvn source of C5:E8DB
 C5:E8DB data_CD2CF5,$7F0000  # mvn bank of C5:E8DB
-C5:EB89 .loword(Carried_Drop)  # ptrimm, trace.txt:1954
+C5:EB89 .loword(Carried_Drop)  # ptrimm, trace.txt:1958
 C5:F3A3 .loword(Extra_PaletteF1E971+16)  # mvn source of C5:F3AB
 C5:F3AB Extra_PaletteF1E971+16,$7F0000  # mvn bank of C5:F3AB
 CD:B8C0 .loword(data_D9E507)  # ptrimm, trace.txt:1038
-CD:D827 .loword(Player_Slide)  # ptrimm, trace.txt:1964
-CD:D97F .loword(Carried_HoldAtPlayer)  # ptrimm, trace.txt:1965
-CD:DA1E .loword(Carried_Idle)  # ptrimm, trace.txt:1966
-CD:DA80 .loword(Carried_Idle)  # ptrimm, trace.txt:1967
+CD:D827 .loword(Player_Slide)  # ptrimm, trace.txt:1968
+CD:D97F .loword(Carried_HoldAtPlayer)  # ptrimm, trace.txt:1969
+CD:DA1E .loword(Carried_Idle)  # ptrimm, trace.txt:1970
+CD:DA80 .loword(Carried_Idle)  # ptrimm, trace.txt:1971
 CD:EB99 .loword(Overlay_Screen000)  # ptrimm, seeds.txt:196
 CD:EBD0 .loword(Overlay_Screen000+1024)  # ptrimm, seeds.txt:197
 CD:EBF1 .loword(Extra_PaletteAnimsDC8000)  # ptrimm, trace.txt:1043

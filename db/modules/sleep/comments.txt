@@ -1,0 +1,16 @@
+# <address> head|pre|eol <text>
+D6:C489 head Header of Sleep_ElleBehindDoorScript (docs/actors-spawn.md).
+D6:C48E head Elle in the back room of the weavers' house, only stands there.
+D6:C491 head Header of Sleep_ElleRefusesScript (docs/actors-spawn.md).
+D6:C496 head The curtain of that room after flag $074: solid. When Ark walks against it Elle asks him not to come in, and the first time tells
+D6:C496 head why, with the camera on her (FLAG_ELLE_REFUSED).
+D6:C678 head Subroutine for scripts (CALL_SCRIPT), used by the beds of all towns: song of the night, Ark sleeps for 240 frames, his life is
+D6:C678 head full. The caller changes the map. Buttons stay off.
+D6:C69A head Player script: Ark falls asleep and stays so.
+D6:C6BD head Header of Sleep_FireTilesScript (docs/actors-spawn.md).
+D6:C6C0 head Task: fire in a fireplace: tile animation $2A 64 times, then $29 once, without end.
+D6:C6D2 head Header of Sleep_BellTilesScript (docs/actors-spawn.md).
+D6:C6D5 head Task: tile animation $2B, and $2C once when flag $001 was set by Sleep_BellScript. On map $0C5 when Ark is at tiles 16-23, 59-64,
+D6:C6D5 head and there only once.
+D6:C710 head Header of Sleep_BellScript (docs/actors-spawn.md).
+D6:C715 head A place that sets flag $001 when Ark talks to it.

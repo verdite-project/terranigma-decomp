@@ -1,5 +1,5 @@
 # Operand expressions derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
-D1:875E .loword(Norfest_BeastADies)  # ptrimm, trace.txt:2170
-D1:8798 .loword(Norfest_BeastBDies)  # ptrimm, trace.txt:2171
-D1:87D2 .loword(Norfest_BeastCDies)  # ptrimm, trace.txt:2172
+D1:875E .loword(Norfest_BeastADies)  # ptrimm, trace.txt:2174
+D1:8798 .loword(Norfest_BeastBDies)  # ptrimm, trace.txt:2175
+D1:87D2 .loword(Norfest_BeastCDies)  # ptrimm, trace.txt:2176

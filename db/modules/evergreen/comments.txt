@@ -1,0 +1,56 @@
+# <address> head|pre|eol <text>
+D6:8000 head Header of Evergreen_VoicesScript (docs/actors-spawn.md).
+D6:8005 head Helper of map $046: a voice calls Ark twice on his way up (rows 25-27 and 16-18), and at rows 10-12 greets him; that sets
+D6:8005 head FLAG_VOICES_HEARD and ends it. Flags $001 and $002: heard already.
+D6:805F head Subroutine for scripts (CALL_SCRIPT): the text of the calling voice, buttons off meanwhile.
+D6:80A6 head Header of Evergreen_ColorsReturnScript (docs/actors-spawn.md).
+D6:80AB head Helper of map $047 as long as FLAG_RA_TREE_LIT is clear: Blackout_SavePalette takes the colours away; when light has fallen (the
+D6:80AB head flag) they come back in 32 steps. Then flag $001 lets the palette animations run and Ark has his buttons again.
+D6:80E1 head Header of Evergreen_FallingLightScript (docs/actors-spawn.md).
+D6:80E6 head The light that falls on the dark Ra Tree at the first visit: after 120 frames eight sparks at random places, then
+D6:80E6 head FLAG_RA_TREE_LIT. Flag $014 keeps the banner with the name of the map away.
+D6:811E head One spark, moved to the side at random (0-48 pixels), shown once.
+D6:8143 head Header of Evergreen_PaletteAScript (docs/actors-spawn.md).
+D6:8146 head Task: palette animation $55 without end, at once or, at the first visit, after flag $001.
+D6:8165 head Header of Evergreen_PaletteBScript (docs/actors-spawn.md).
+D6:8168 head Task: the same with animation $59.
+D6:8187 head Header of Evergreen_GuianaPlantScript (docs/actors-spawn.md).
+D6:818C head Plant in Guiana (map $208), there when the plants are back (FLAG_PLANTS_BACK). Sends Ark to Ra Tree, later (FLAG_RA_TREE_TALK,
+D6:818C head FLAG_BIRDS_BACK) wishes him luck. Like all plants it has nothing to say after FLAG_DARK_MORPH_BEATEN.
+D6:830B head Header of Evergreen_RaTreeScript (docs/actors-spawn.md).
+D6:8310 head Ra Tree in Evegreen. The first talk ends with the GrassPin (item $0B), unless there is no room for it; the next ones tell Ark to
+D6:8310 head go on. When the birds are back (FLAG_BIRDS_BACK) Ark may rest: Evergreen_RaTreeRest.
+D6:831E head Goes on here after the first talk: text, Ark holds the GrassPin up for 420 frames, FLAG_GRASS_PIN_GIVEN and FLAG_RA_TREE_TALK.
+D6:834B head Goes on here when Ark rests at the tree: the script at C9:845C, then as before.
+D6:835E head What Ra Tree says, by FLAG_BIRDS_BACK and FLAG_GRASS_PIN_GIVEN.
+D6:86EB head Header of Evergreen_FlowersAScript (docs/actors-spawn.md).
+D6:86F0 head Flowers with text by the parameter (1, 2, else). As long as FLAG_RA_TREE_LIT is clear they are hidden and flicker into sight when
+D6:86F0 head Ark comes near.
+D6:873A head Loop of a flower; also the end of Evergreen_GuianaPlantScript.
+D6:8741 head Text of the flowers, by the parameter.
+D6:890A head Header of Evergreen_FlowersBScript (docs/actors-spawn.md).
+D6:890F head Second kind of flowers, like Evergreen_FlowersAScript.
+D6:8A92 head Header of Evergreen_FlowersCScript (docs/actors-spawn.md).
+D6:8A97 head Third kind: parameter 1 speaks of the singer, the others have two texts, by the side Ark stands on.
+D6:8BCC head Header of Evergreen_FruitPlantScript (docs/actors-spawn.md).
+D6:8BD1 head Plant that throws a fruit when Ark talks to it.
+D6:8BDD head Loop of the plant.
+D6:8BE4 head Goes on here after the talk: animation, then the fruit 32 pixels to the left; after that the plant no longer answers.
+D6:8C19 head What happens when Ark talks to the actor of Evergreen_FruitPlantScript.
+D6:8C23 head The fruit: solid; Ark eats it when he talks to it.
+D6:8C48 head Goes on here when it is eaten: fills Ark's life, and deletes itself.
+D6:8C6D head Player script: Ark eats, then has his own script again.
+D6:8C7D head What happens when Ark talks to the actor of Evergreen_FruitScript.
+D6:8C83 head Header of Evergreen_SingerScript (docs/actors-spawn.md).
+D6:8C88 head The amaryllis that sings: watches Ark when he is near, and after the talk plays song $1F, once.
+D6:8D4D head Header of Evergreen_BarkingPlantScript (docs/actors-spawn.md).
+D6:8D52 head Plant that barks.
+D6:8D86 head Header of Evergreen_ShyPlantScript (docs/actors-spawn.md).
+D6:8D8B head Plant that draws in the nearer Ark comes, in four steps, and opens again when he is gone.
+D6:8DE9 head Header of Evergreen_TrampledPlantScript (docs/actors-spawn.md).
+D6:8DEE head Invisible: counts how often Ark lands on the plant after a jump without going away. The second time it cries, the third time it
+D6:8DEE head scolds. Gone with FLAG_DARK_MORPH_BEATEN.
+D6:8E6F head Header of Evergreen_BotanistSoulScript.
+D6:8E74 head Not used: the soul of a botanist who loves nature.
+D6:91DC head Subroutine for scripts (CALL_SCRIPT), also of other banks: Palette_Save, then blackens the palettes 2-7 of the background and 4-6
+D6:91DC head of the sprites in the palette buffer. The caller brings the colours back with FADE_TO_PALETTE. Buttons stay off.

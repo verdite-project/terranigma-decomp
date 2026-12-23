@@ -1,0 +1,28 @@
+# <address> head|pre|eol <text>
+D6:EEFE head Header of Advice_FortuneTellerScript (docs/actors-spawn.md).
+D6:EF03 head Fortune teller, one in Crysta, Loire, Liotto and Yunkou, each behind a desk (Advice_FortuneDesk). The text depends on how far the
+D6:EF03 head story is: all five stones found, flag $0B9, else on the map and there on one flag.
+D6:EF05 head The teller waits again.
+D6:EF44 head Goes on here after the talk, or when the desk was asked (flag $001): the ball, the fortune, buttons on.
+D6:F2B1 head Header of Advice_FortuneDeskScript (docs/actors-spawn.md).
+D6:F2B6 head The desk in front of her: talk goes to her by flag $001.
+D6:F330 head Header of Advice_BookReaderScript (docs/actors-spawn.md).
+D6:F335 head Visitor of the tourist offices who has read a book on travels; two texts, by map.
+D6:F3AE head Text on the maps $36E and $385.
+D6:F3E2 head Header of Advice_WeaponExpertScript (docs/actors-spawn.md).
+D6:F3E7 head Person on six maps who has advice on weapons, armour and poison; a text for each map.
+D6:F47B head Map $36F: of the first prize of the lottery.
+D6:F4E7 head Map $37D: of weapons and armour that raise the luck.
+D6:F572 head Map $3AE: of poison.
+D6:F636 head Map $41B: of an armour made by mermaids.
+D6:F697 head Map $40E: of the Red Armor.
+D6:F6D4 head Header of Advice_SunbatherScript (docs/actors-spawn.md).
+D6:F6D9 head Girl on the beach (map $2BC): asks Ark to lie down in the sun. When the map is loaded again (FLAG_SUNBATHED) he gets up, brown.
+D6:F713 head Goes on here after yes: song of the night, 480 frames, full life, the map again.
+D6:F731 head Player script: Ark lies still.
+D6:F73B head What happens when Ark talks to the actor of Advice_SunbatherScript.
+D6:F875 head Header of Advice_OilCanMarkScript (docs/actors-spawn.md).
+D6:F87A head Figure that points at the oil can on map $1E9 until FLAG_OIL_CAN_SEEN.
+D6:F889 head Header of Advice_OilCanVoiceScript (docs/actors-spawn.md).
+D6:F88E head Map $1E9, once: stops Ark, moves the camera to the oil can, and the voice tells that it can be turned by a kick.
+D6:F955 head Player script: Ark stands and looks.
