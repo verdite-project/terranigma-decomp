@@ -44,7 +44,7 @@ MENUS = 0x12C407
 SPEAKERS = 0x12C5CD
 BRANCH = {"bpl", "bmi", "bvc", "bvs", "bcc", "bcs", "bne", "beq"}
 END = {"rts", "rtl", "rti", "jmp", "jml", "bra", "brl", "brk", "stp"}
-ENGINE = {"system", "scene", "screen", "sound", "text", "menu", "battle", "world", "player"}
+ENGINE = {"system", "scene", "screen", "sound", "text", "menu", "battle", "player"}
 
 
 def place(text):

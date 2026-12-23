@@ -184,3 +184,50 @@ CB:BF90 head Header of BlackMarket_BigBirdScript (docs/actors-spawn.md).
 CB:BF95 head The big bird in the cage, until Ark has bought its freedom (flag $258).
 CB:BFA0 head Header of BlackMarket_EyesInCageScript (docs/actors-spawn.md).
 CB:BFA5 head Two pairs of eyes in the dark of the other cage.
+# <address> head|pre|eol <text>
+D5:DA57 head Header of Lottery_SellerScript (docs/actors-spawn.md).
+D5:DA5C head Lottery in Freedom, 20 gems a ticket. A random number of 0-63: 0 is the first prize, another one on each of the three maps the
+D5:DA5C head town has in its growth, then bulbs, a flower or nothing. Says so when the first prize is gone.
+D5:DAAD head Number 0: gives the first prize of this map and sets its flag; when it is gone, draws again.
+D5:DAFB head Draws a ticket: 0 first prize, 1-6 L.Bulb, 7-18 M.Bulb, 19-33 S.Bulb, 34-48 flower, 49-63 nothing.
+D5:DB66 head Takes 20 gems; Lottery_ChooseTicket follows.
+D5:DB75 head Lets Ark choose one of three tickets; B asks again. The choice changes nothing.
+D5:DB81 head Answer no.
+D5:DB88 head Not enough money for a ticket.
+D5:DB8F head No room for the prize: text, and the 20 gems back.
+D5:DB9B head Where Lottery_SellerScript goes on after its choice: B button, then the answers from the first.
+D5:DBA1 head Where Lottery_ChooseTicket goes on after its choice: B button, then the answers from the first.
+# <address> head|pre|eol <text>
+D6:A009 head Header of Freedom_CagedBirdScript (docs/actors-spawn.md).
+D6:A00E head The big bird in its cage on the black market; gone when it is free (FLAG_KING_BIRD_FREED).
+D6:A036 head Header of Freedom_BirdSellerScript (docs/actors-spawn.md).
+D6:A03B head Its seller, who looks up when Ark comes near: 5000 gems, and he lets it go. The king of the birds in Kingnest is away until then
+D6:A03B head once the market has it (Kingnest_KingScript).
+D6:A080 head Answer yes: takes 5000 gems and sets FLAG_KING_BIRD_FREED.
+D6:A0AC head Text of the seller when the bird is free.
+D6:A2DD head Header of Freedom_WalkersScript (docs/actors-spawn.md).
+D6:A2E2 head Three people in the streets of Freedom, on each of its three maps; text by the parameter, the map and the flags $09D, $0A1 and
+D6:A2E2 head $0E9.
+D6:A461 head Text of the walker with parameter 1.
+D6:A565 head Parameter 2.
+D6:A5DC head Header of Freedom_JoggersScript (docs/actors-spawn.md).
+D6:A5E1 head Two joggers who walk round a block, another round on map $36F. The one without parameter 1 is there only when both flags $22A and $20F are set.
+D6:A6C9 head What happens when Ark talks to the actor of Freedom_JoggersScript.
+D6:A808 head Header of Freedom_PubOwnerScript (docs/actors-spawn.md).
+D6:A80D head Owner of the pub who has had enough, then at home (map $386).
+D6:A8E5 head Header of Freedom_ZoologistScript (docs/actors-spawn.md).
+D6:A8EA head Man who studies animals; flag $0E0 changes his text.
+D6:AAB7 head Header of Freedom_NeotokioManScript (docs/actors-spawn.md).
+D6:AABC head Man from Neotokio, two texts before and two after the end of his town (flag $0B9).
+D6:AC70 head Header of Freedom_ClimberScript (docs/actors-spawn.md).
+D6:AC75 head One who has come for success (map $38B).
+D6:AD11 head Header of Freedom_TvWatcherScript (docs/actors-spawn.md).
+D6:AD16 head One who sits at the television; after flag $0B9 it has only news of Neotokio.
+D6:ADF3 head Header of Freedom_FashionHelperScript (docs/actors-spawn.md).
+D6:ADF8 head Helper in a fashion house (map $389).
+D6:AE69 head Header of Freedom_BellWorkersScript (docs/actors-spawn.md).
+D6:AE6E head Three workers of Bell's telephones, text by the parameter.
+D6:AF5A head Header of Freedom_NewPubKeeperScript (docs/actors-spawn.md).
+D6:AF5F head New keeper of the pub.
+D6:AFF3 head Header of Freedom_BirdScholarScript (docs/actors-spawn.md).
+D6:AFF8 head Man who studies migratory birds (map $44F).

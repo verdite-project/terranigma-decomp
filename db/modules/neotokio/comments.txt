@@ -1,4 +1,87 @@
 # <address> head|pre|eol <text>
+CC:81E7 head Header of Neotokio_FadesPaletteScript (docs/actors-spawn.md).
+CC:81EC head Helper of the maps of Neotokio and the lab: after FLAG_NEOTOKIO_DEAD the 192 colours from byte 64 of the palette are changed once
+CC:81EC head with COP_ADD_TO_PALETTE; deletes itself.
+CC:81FF head Header of Neotokio_CloudWindowScript (docs/actors-spawn.md).
+CC:8204 head Actor of the yellow light that spreads over Neotokio (flag $001 of the scene): yellow fixedColors, colour maths by window, a beam
+CC:8204 head window of type $904 at the middle of the screen that grows to size 255.
+CC:8242 head Header of Neotokio_AttackSceneScript (docs/actors-spawn.md).
+CC:8247 head Director of that scene on map $3D8 between flag $167 (Beruga met) and FLAG_NEOTOKIO_DEAD: hides Ark, moves the camera over the
+CC:8247 head town, gives the cues $001 to $006, waits for $008, and ends on map $094 with FLAG_NEOTOKIO_DEAD.
+CC:82D6 head Header of Neotokio_PeopleInAttackScript (docs/actors-spawn.md).
+CC:82DB head The people of the scene, one script for eight parts by parameter: they walk or stand, look round at the light and flicker until
+CC:82DB head they are gone. Parts 5 and 6 are hidden and come out of a house at cue $006; part 5 gives $007 and $008.
+CC:8322 head Part 1: looks round from cue $003 on.
+CC:834B head Part 2, sixteen frames later.
+CC:8372 head Part 3: walks left until cue $002.
+CC:83A0 head Part 4: walks right until cue $002.
+CC:83D8 head Part 5: comes out of the house, cues $007 and $008.
+CC:843A head Part 6: comes out after part 5.
+CC:8478 head Part 7: looks round when cue $008 is given.
+CC:84A3 head End of every part: flickers for 64 rounds and is deleted.
+CC:84C4 head Header of Neotokio_AttackColors1Script (docs/actors-spawn.md).
+CC:84C7 head Task: palette animation 80 again and again from cue $004 on.
+CC:84E6 head Header of Neotokio_AttackColors2Script (docs/actors-spawn.md).
+CC:84E9 head Task: palette animation 81 from eight frames after cue $004 on.
+CC:850C head Header of Neotokio_AttackColors3Script (docs/actors-spawn.md).
+CC:850F head Task: palette animation 82 from cue $007 on.
+CC:852E head Header of Neotokio_ForeignersScript (docs/actors-spawn.md).
+CC:8533 head People who wander over the square until FLAG_NEOTOKIO_DEAD; line by parameter.
+CC:85A3 head Line of parameter 1, two texts.
+CC:85FB head Line of parameter 2.
+CC:8647 head Header of Neotokio_PubGuestsScript (docs/actors-spawn.md).
+CC:864C head Three guests of the pub, line by parameter. When Ark has drunk (flag $001) COP_SET_TALK_TEXT leads to another talk: he staggers
+CC:864C head and babbles.
+CC:865C head Main loop.
+CC:8669 head Goes on behind that talk: Ark's pose, his text, buttons back.
+CC:8684 head Player script of the pose.
+CC:868F head Their lines when Ark is sober.
+CC:873E head Line of parameter 1.
+CC:8786 head Line of parameter 2.
+CC:87C6 head The other talk: buttons off, Neotokio_DrunkArkTalks goes on.
+CC:87E7 head Header of Neotokio_ManAtTrendySpotScript (docs/actors-spawn.md).
+CC:87EC head Man in the north of the town; one text.
+CC:885B head Header of Neotokio_BusyPeopleScript (docs/actors-spawn.md).
+CC:8860 head People who wander over the square; line by parameter.
+CC:889E head Line of parameter 1.
+CC:88DB head Header of Neotokio_ManAtEmptyLotScript (docs/actors-spawn.md).
+CC:88E0 head Man in front of the empty lot, until flag $2B0.
+CC:894B head Header of Neotokio_OldWomanScript (docs/actors-spawn.md).
+CC:8950 head Old woman who dislikes blond hair; one text.
+CC:89BD head Header of Neotokio_WomanOnAntiqueShopScript (docs/actors-spawn.md).
+CC:89C2 head Woman who tells of the wild animal of the antique dealer.
+CC:8A68 head Header of Neotokio_PoliceOfficerScript (docs/actors-spawn.md).
+CC:8A6D head Officer with sunglasses on map $3D9; his secret sets flag $001, at which the reporter there giggles.
+CC:8AFD head Talk after his secret.
+CC:8B22 head Header of Neotokio_InterrogatorScript (docs/actors-spawn.md).
+CC:8B27 head Officer who questions the penguin.
+CC:8B9B head Header of Neotokio_PenguinSuspectScript (docs/actors-spawn.md).
+CC:8BA0 head The penguin.
+CC:8BCD head Header of Neotokio_ReportersScript (docs/actors-spawn.md).
+CC:8BD2 head Reporter at the police (map $3D9) and the four of the news office (map $3DC); line by parameter.
+CC:8BEF head Flag $001: turns away and giggles for good.
+CC:8C04 head Their lines by map and parameter.
+CC:8C1B head Line of parameter 1.
+CC:8CAF head Line of parameter 2.
+CC:8D24 head Line of parameter 3.
+CC:8DDB head Line on map $3D9.
+CC:8E0B head Talk while she giggles.
+CC:8E28 head Header of Neotokio_NewsReceptionistScript (docs/actors-spawn.md).
+CC:8E2D head Receptionist of the news office.
+CC:8E71 head Line on map $3DD, the hotel.
+CC:8EB6 head Header of Neotokio_CabaretHostessScript (docs/actors-spawn.md).
+CC:8EBB head Woman at the door of the cabaret who sends Ark away.
+CC:8F59 head Header of Neotokio_AntiqueDealerScript (docs/actors-spawn.md).
+CC:8F5E head The dealer, who denies the lion.
+CC:8FCA head Header of Neotokio_SewerSignScript (docs/actors-spawn.md).
+CC:8FCF head Sign at the closed sewer.
+CC:902C head Header of Neotokio_VoiceFromDevRoomScript (docs/actors-spawn.md).
+CC:9031 head Voice at the north end of the town, until flag $2B0. A choice: help leads to map $3C7.
+CC:9040 head Goes on behind the yes: map $3C7.
+CC:9054 head The question.
+CC:9066 head Choice: help.
+CC:9074 head Choice: ignore.
+# <address> head|pre|eol <text>
 D3:A1BA head The drawer in the police station, from $0B9 on and until FLAG_TRANSCEIVER_FOUND ($1A8). It beeps from the moment Ark has
 D3:A1BA head control; talking to it gives the Transceiver ($47) if there is room; the voice of a girl asks for help, Yomi hears water.
 D3:A1BA head Map $3D9 Police. Tests $0B9, FLAG_TRANSCEIVER_FOUND ($1A8). Sets FLAG_TRANSCEIVER_FOUND ($1A8). Gives item $47.

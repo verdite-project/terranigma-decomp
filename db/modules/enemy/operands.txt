@@ -670,3 +670,8 @@ CF:B49C .bankbyte(Boss_DarkMorphBat_Death)
 CF:B81C .bankbyte(Boss_DarkGaiaFinal_Death)
 CF:DB8C .bankbyte(Boss_DarkGaia_Death)
 CF:E548 .bankbyte(Boss_DarkGaia_OrbSplit)
+# <address> <expression>
+D8:C820 ^Enemy_ApePair_Throws
+D8:C82F ^Enemy_ApePair_GetsThrown
+D8:D237 ^Enemy_Dungun_Explodes
+D8:E122 ^Enemy_ForestBlob_Splits

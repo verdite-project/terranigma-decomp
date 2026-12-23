@@ -67,3 +67,7 @@
 7E:0012 2 edgeBufferEnd        in=CD:81CA-CD:837A note=end of the 64 bytes of the buffer
 7E:001C 2 oldScrollX           in=CD:8071-CD:81CA note=scroll position before this frame
 7E:0022 2 oldScrollY           in=CD:8071-CD:81CA
+# RAM of the world map. Format: docs/database.md of the toolkit.
+7E:0883 1 worldBank            note=bank of the first half of the map
+7E:2F00 $80 worldColumnBuffer  note=128 tiles of a new column
+7E:2F80 $80 worldRowBuffer     note=128 tiles of a new row

@@ -1,8 +1,0 @@
-# Constants of the module; FLAG_*: story flags.
-FLAG_HOME_BOUGHT         $087 StoryFlag   # Ark has bought the room 101 of the Rococo apartments: set by Loire_HandKeyOver
-FLAG_HOME_OPEN           $0DA StoryFlag   # its door is unlocked: set by ItemUse_ApartmentKey (CD:D7BF)
-FLAG_BED_BOUGHT          $2A9 StoryFlag   # the bed stands in Ark's room: set by Loire_FurnitureScript
-FLAG_DRESSER_BOUGHT      $2AA StoryFlag   # the dresser: set there
-FLAG_DESK_BOUGHT         $2AB StoryFlag   # the desk: set there
-FLAG_SHELF_BOUGHT        $2AC StoryFlag   # the book shelf: set there
-FLAG_RUG_BOUGHT          $2C9 StoryFlag   # the rug: set by Loire_RugScript

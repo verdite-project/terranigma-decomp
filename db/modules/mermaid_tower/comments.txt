@@ -1,4 +1,11 @@
 # <address> head|pre|eol <text>
+CC:8000 head Header of MermaidTower_GiveWaterPinScript (docs/actors-spawn.md).
+CC:8005 head Two mermaids in the freed tower (map $21D, flag $169), until FLAG_WATERPIN_GIVEN. They give the WaterPin as thanks when there is
+CC:8005 head room, then leap away to both sides, each on two arcs; side by parameter.
+CC:8011 head Main loop: turns to Ark; the flag leads to the leap.
+CC:806F head Goes on behind the talk: the pose with the WaterPin, FLAG_WATERPIN_GIVEN.
+CC:8090 head The talk: with room for it the WaterPin, MermaidTower_ShowWaterPin goes on.
+# <address> head|pre|eol <text>
 D3:98A1 head Entrance of the tower, until FLAG_RING_RECEIVED ($16A). The boat is gone: down pressed at the exit brings the remark that there is
 D3:98A1 head no way back. After FLAG_MERMAIDS_FREE ($169) Yomi comes out of the box and sends Ark to the mermaids. The return places are set
 D3:98A1 head to this map.

@@ -37,6 +37,8 @@ code CD:81CA-CD:837A m16 x16 t1
 code CD:837A-CD:84B8 m8 x16 t1
 code CD:84B8-CD:84B9 m8 x16 t1
 code CD:84B9-CD:84F4 m16 x16 t1
+code CD:84F4-CD:85A3 m16 x16 t1
+code CD:85A3-CD:86F8 m8 x16 t1
 code CD:9223-CD:92E8 m8 x16 t1
 code CD:9328-CD:9331 m8 x16 t1
 code CD:9331-CD:9407 m16 x16 t1

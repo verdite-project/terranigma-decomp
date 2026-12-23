@@ -116,3 +116,4 @@ D4:E833 +$2 ptr16 bank=D4  # text: COP $1B
 D4:E846 +$2 ptr16 bank=D4  # text: COP $1B
 D4:E866 +$2 ptr16 bank=D4  # text: COP $1B
 D4:E881 +$2 ptr16 bank=D4  # text: COP $1B
+D8:BA9F +$2 ptr16 bank=D8  # text: COP $1B

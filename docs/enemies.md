@@ -79,7 +79,7 @@ The names mean the same everywhere.
 
 | Name | Meaning |
 |---|---|
-| `..Header`, `..Script` | five bytes for `COP_SPAWN` and the actor lists, and the code behind them, which runs first |
+| `..Header`, `..Script` | five bytes for the calls `COP_SPAWN_..` and the actor lists, and the code behind them, which runs first |
 | `.._Wait` | until `COP_WAIT_ON_SCREEN` and `COP_IF_PLAYER_WITHIN` hold |
 | `.._Act`, `.._NextAttack` | the loop: where is the player, then an attack or a step. Bosses choose by `randomState` |
 | `.._Hit`, `.._Death` | `onHitScript`, `deathScript` in the hooks of the actor. An ordinary enemy has none: the fight code throws it back and deletes it with coins (`Death_EnemyScript`), and most of the `deathScript`s end there too |

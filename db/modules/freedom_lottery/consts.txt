@@ -1,4 +1,0 @@
-# Constants of the module; FLAG_*: story flags.
-FLAG_LOTTERY1_WON        $24F StoryFlag   # first prize of the lottery on map $34B is gone (NiceSuit): set by Lottery_FirstPrize
-FLAG_LOTTERY2_WON        $260 StoryFlag   # first prize on map $356 is gone (ThunPike): set by Lottery_FirstPrize
-FLAG_LOTTERY3_WON        $261 StoryFlag   # first prize on map $36F is gone (X-Spear): set by Lottery_FirstPrize

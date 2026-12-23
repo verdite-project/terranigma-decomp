@@ -62,7 +62,7 @@ callers, or every use of a RAM address. The source is sorted in folders: `engine
 | ROM | byte-identical | `python tools/build.py --build-dir build/x --strict-assets` |
 | Data | 3,351 ranges rebuilt from decoded files | the same |
 | Code found | 290,746 bytes | `python tools/dis/trace.py` |
-| Names | 20,955 of 26,467 labels | `python tools/lint.py` |
+| Names | 20,962 of 26,467 labels | `python tools/lint.py` |
 
 - Without names yet: title and intro, bank D9, the lists of exits and actors in banks C1-C3.
 - Calls of the engine (`COP #n`) are one line each, by name: `COP_WAIT 60`, `COP_IF_FLAG SET | FLAG_X, @target`. The services are declared in

@@ -159,6 +159,26 @@ CD:837A head position of BG1 * low byte / high byte. A layer of one screen gets 
 CD:837A head In: 16-bit index, D = 0, DB = $81; keeps P. Clobbers A, X, Y, $3A.
 CD:84B9 head Out: A = Y * (low byte of A) / (high byte of A); the product is cut to 16 bits. In: 16-bit A and
 CD:84B9 head index, DB = a bank with the registers. Clobbers Y.
+# Header and line comments. Format: docs/database.md of the toolkit.
+CD:84F4 head Loads the 64 rows of the world map around the picture into the ring at 7E:A000, from $180 pixels
+CD:84F4 head above $22 on. 16-bit A and index, D = 0, DB = $81. Clobbers A, X, Y, $00.
+CD:850A head Copies one row of cells (one byte for 16 x 16 pixels) of the world map from ROM into its row of
+CD:850A head the ring 7E:A000, then applies the pieces that flags change (World_ApplyPieces). In: A = y in
+CD:850A head pixels, taken modulo the height of the map. The map is 256 or 128 or 64 cells wide; the half of it
+CD:850A head from offset $8000 on lies in bank $9B, the rest in the bank worldBank. 16-bit A and index, D = 0,
+CD:850A head DB = $81. Keeps Y, DB; clobbers A, X, $00.
+CD:855D head Replaces parts of a row in 7E:A000 whose flag is set. In: A = y in pixels, a multiple of 16. The
+CD:855D head words from DA:0002 on give the list of a row, 0 = none; entries of 10 bytes: map number (negative
+CD:855D head ends the list), flag (from $400 on, 12 bits), address of the cells in bank $DA, their number - 1,
+CD:855D head offset in the ring. 16-bit A and index, D = 0. DB is $7E afterwards when a piece was copied, the
+CD:855D head caller restores it. Clobbers A, X, Y, $00.
+CD:85C7 head Builds a column of 128 tiles of the mode 7 map for the pixel column $1C from the ring into
+CD:85C7 head worldColumnBuffer; newColumnVram = its VRAM address + 1 for the NMI. A cell has four tiles of one
+CD:85C7 head byte in worldBlocks: upper left, upper right, lower left, lower right. 16-bit A and index, D = 0.
+CD:85C7 head Keeps X, DB; clobbers A, Y, $00, $02, $10, $1E.
+CD:862F head The same for the row at $22: 128 tiles from pixel $1C on into worldRowBuffer, rotated as VRAM
+CD:862F head needs it, and newRowVram. 16-bit A and index, D = 0. Keeps X, DB; clobbers A, Y, $00-$04, $10,
+CD:862F head $1E, $24.
 CD:9223 head Copies $2000 bytes of VRAM from word $5000 on to 7F:B000 (sprite tiles that the menu overwrites).
 CD:9223 head For forced blank; 8-bit A, 16-bit index, DB = $81. Clobbers A, X.
 CD:924D head Copies them back. The same registers.
