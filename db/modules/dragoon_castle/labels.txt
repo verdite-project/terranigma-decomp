@@ -84,7 +84,7 @@ D4:C800 routine Dragoon_CrackedWallScript
 D4:C80C local onMap42B
 D4:C810 local skip
 D4:C827 entry Dragoon_CrackedWallWatch
-D4:C832 local heroCrashed
+D4:C832 local arkCrashed
 D4:C83C local besideWall
 D4:C846 local notHere
 D4:C847 routine Dragoon_CrackedWallHit
@@ -102,7 +102,7 @@ D4:C9E1 data Dragoon_ElleApparitionHeader
 D4:C9E6 routine Dragoon_ElleApparitionScript
 D4:CA04 local stands
 D4:CA13 local padUp
-D4:CA23 local heroNear
+D4:CA23 local arkNear
 D4:CAC0 data Dragoon_MirageRoomHeader
 D4:CAC5 routine Dragoon_MirageRoomScript
 D4:CCA8 data Dragoon_MirageElleHeader
@@ -196,7 +196,7 @@ D4:E1E8 routine Dragoon_DrainScript
 D4:E1EC local if0CBClear
 D4:E1FD local waitForArk
 D4:E20A local elleStays
-D4:E21E local heroOnGrate
+D4:E21E local arkOnGrate
 D4:E33C data Dragoon_WongJudgedHeader
 D4:E341 routine Dragoon_WongJudgedScript
 D4:E5F1 data Dragoon_WongBacksAwayHeader

@@ -31,7 +31,7 @@ D0:E141 entry Eklemata_YetiThrowsNorth
 D0:E184 entry Eklemata_YetiNorthArkHeld
 D0:E18D entry Eklemata_YetiNorthArkFliesNorth
 D0:E1D5 entry Eklemata_YetiThrowsSouth
-D0:E218 local heroFliesSouth
+D0:E218 local arkFliesSouth
 D0:E260 entry Eklemata_YetiSouthTalk
 D0:E26B table Eklemata_YetiNorthAnswers
 D0:E271 local southStay
@@ -68,9 +68,9 @@ D0:E56D routine Eklemata_AvalancheScript
 D0:E57F local where
 D0:E58B local starts
 D0:E5E7 local buried
-D0:E5FC local heroSlides
+D0:E5FC local arkSlides
 D0:E60D local slideLoop
-D0:E616 local heroHitsWall
+D0:E616 local arkHitsWall
 D0:E64C data Eklemata_GoatEveningHeader
 D0:E651 routine Eklemata_GoatEveningScript
 D0:E674 table Eklemata_GoatEveningAnswers

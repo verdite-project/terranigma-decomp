@@ -3,7 +3,7 @@ D0:8000 data Underworld_ElderAtHoleHeader
 D0:8005 routine Underworld_ElderAtHoleScript
 D0:8019 local stands
 D0:8024 local lateReturn
-D0:8043 local heroSpeaks
+D0:8043 local arkSpeaks
 D0:805F local talk
 D0:806A table Underworld_ElderAtHoleAnswers
 D0:8070 local goes
@@ -20,7 +20,7 @@ D0:86AF local lightOpens
 D0:86F9 local wider
 D0:8719 local wider2
 D0:873D local toHole
-D0:874A local heroTurns
+D0:874A local arkTurns
 D0:876C local beamTask
 D0:8799 local otherTable
 D0:879C local queue
@@ -33,7 +33,7 @@ D0:8861 local chapter1
 D0:8935 data Underworld_PortalWakeHeader
 D0:893A routine Underworld_PortalWakeScript
 D0:8948 local once
-D0:8958 local heroWakes
+D0:8958 local arkWakes
 D0:8AB8 data Underworld_YomiAtPortalHeader
 D0:8ABD routine Underworld_YomiAtPortalScript
 D0:8AEB local stands

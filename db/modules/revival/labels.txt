@@ -25,6 +25,6 @@ D0:F51A routine Revival_HuballScript
 D0:F5DC entry Revival_HuballArkInFront
 D0:F5F7 entry Revival_HuballArkVanishes
 D0:F63C entry Revival_HuballArkReturns
-D0:F686 local heroSleeps
-D0:F6C2 local heroFadeInTask
+D0:F686 local arkSleeps
+D0:F6C2 local arkFadeInTask
 D0:F6DD entry Revival_HuballArkFadeOutTask

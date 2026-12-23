@@ -31,7 +31,7 @@ D1:8825 head Yes: the two part, FLAG_STORKOLM_LEFT ($1B7), and Ark stands on the
 D1:8825 head Map $1F4 Storkolm. Tests FLAG_STORKOLM_LEFT ($1B7). Sets FLAG_STORKOLM_LEFT ($1B7). Goes to map $002.
 D1:89E9 head Sign at the bridge in front of Storkolm.
 D1:89E9 head Map $195 Bridge.
-D1:8A90 head Storkolm until FLAG_WOLVES_GONE ($19F). On the first visit Ark sees his village again (@heroSpeaks), and six wolves come
+D1:8A90 head Storkolm until FLAG_WOLVES_GONE ($19F). On the first visit Ark sees his village again (@arkSpeaks), and six wolves come
 D1:8A90 head ($001). In the middle of the lower green they close in ($003) and tear Ark down: map $19F, where he lies on the ground. The
 D1:8A90 head wolves leave when $004 is set at that moment.
 D1:8A90 head Map $1F4 Storkolm. Tests FLAG_WOLVES_GONE ($19F), FLAG_STORKOLM_ENTERED ($140). Sets FLAG_WOLVES_GONE ($19F), FLAG_STORKOLM_ENTERED

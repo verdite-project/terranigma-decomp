@@ -6,8 +6,8 @@ D0:F7C6 routine Prop_PushThingFromMiddleScript
 D0:F7D0 data Prop_ArkFallsInHeader
 D0:F7D5 routine Prop_ArkFallsInScript
 D0:F859 local delete
-D0:F85C local heroFalls
-D0:F865 local heroLands
+D0:F85C local arkFalls
+D0:F865 local arkLands
 D0:F878 local standsUp
 D0:F88D entry Prop_ArkWaitsScript
 D0:F897 entry Prop_ArkWaitsDown

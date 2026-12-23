@@ -162,10 +162,10 @@ D1:AAE1 data SylvainCastle_YomiCarriesHeader
 D1:AAE6 routine SylvainCastle_YomiCarriesScript
 D1:AAF8 local later
 D1:AB00 local starts
-D1:ABA6 local heroInAir
-D1:ABA8 local heroInAirLoop
+D1:ABA6 local arkInAir
+D1:ABA8 local arkInAirLoop
 D1:ABB0 local flight
-D1:AC21 local heroFollows
+D1:AC21 local arkFollows
 D1:AD99 data SylvainCastle_WinchTurnsHeader
 D1:AD9E routine SylvainCastle_WinchTurnsScript
 D1:ADEC local glowTask

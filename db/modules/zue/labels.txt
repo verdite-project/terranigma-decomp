@@ -42,7 +42,7 @@ D0:B2C3 routine Zue_RainBeginsScript
 D0:B316 local camera
 D0:B351 data Zue_Altar1Header
 D0:B356 routine Zue_Altar1Script
-D0:B366 local heroAtAltar
+D0:B366 local arkAtAltar
 D0:B3B9 local soulsMissing
 D0:B3C2 entry Zue_Altar1RisingLight
 D0:B46D data Zue_AltarSouls1Header
@@ -96,7 +96,7 @@ D0:B88E data Zue_StumpInRiverHeader
 D0:B893 routine Zue_StumpInRiverScript
 D0:B8AB data Zue_WeakWallHeader
 D0:B8B0 routine Zue_WeakWallScript
-D0:B8C4 local heroNear
+D0:B8C4 local arkNear
 D0:B8CD local breaks
 D0:B944 entry Zue_WeakWallDust
 D0:B954 data Zue_StumpLeftHeader

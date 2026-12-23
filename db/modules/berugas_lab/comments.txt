@@ -64,7 +64,7 @@ D1:CF01 head Map $230, once: the camera goes up to the capsule and a light goes 
 D1:CF01 head Map $230. Tests FLAG_LAB_CAPSULE_SEEN ($15C). Sets FLAG_LAB_CAPSULE_SEEN ($15C).
 D1:CF63 head Figures that float up and down in the tanks of map $22F.
 D1:CF63 head Map $22F (9).
-D1:CF8A head The trap on map $22F at $002: four sparks come down in spirals around Ark (@heroCaught), who falls; after FLAG_BERUGA_MET
+D1:CF8A head The trap on map $22F at $002: four sparks come down in spirals around Ark (@arkCaught), who falls; after FLAG_BERUGA_MET
 D1:CF8A head ($167) map $3D8.
 D1:CF8A head Map $22F. Tests FLAG_BERUGA_MET ($167). Goes to map $3D8.
 D1:D0B6 head Yomi at the computer on map $22E, once, at $008: comes out of the box and explains the machine; FLAG_LAB_COMPUTER_EXPLAINED ($1AD).

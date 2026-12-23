@@ -24,7 +24,7 @@ D0:E42E head Map $17F. Tests FLAG_EKLEMATA_ICE_RIGHT ($295). Sets FLAG_EKLEMATA_
 D0:E4F0 head Not used, no actor list names it: two ice slides as rectangles in which Ark moves 3 pixels up in each frame.
 D0:E51F head Map $17C: carries Ark up the ice slope, one pixel faster every 16 frames up to 8 pixels; not while he uses a spell.
 D0:E51F head Map $17C.
-D0:E56D head Map $178, when Ark comes in at the left: he slides into the wall (@heroSlides), the ground shakes, and an avalanche on the
+D0:E56D head Map $178, when Ark comes in at the left: he slides into the wall (@arkSlides), the ground shakes, and an avalanche on the
 D0:E56D head second layer follows him down. When it reaches him: map $187.
 D0:E56D head Map $178. Goes to map $187.
 D0:E651 head The mountain goat in the closed cave $187 until FLAG_GOAT_CAVE_NIGHT_OVER ($16C): wakes Ark, tells of her dead husband, it

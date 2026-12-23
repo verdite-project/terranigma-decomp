@@ -67,7 +67,7 @@ D3:C9AE entry Airship_ShotFlies
 D3:C9DB entry Airship_ShotFlash
 D3:CA31 data Airship_BerugaHeader
 D3:CA36 routine Airship_BerugaScript
-D3:CA4A local heroComes
+D3:CA4A local arkComes
 D3:CB01 local lastCry
 D3:CDD3 data Airship_SternPropellerHeader
 D3:CDD8 routine Airship_SternPropellerScript
@@ -109,7 +109,7 @@ D3:D4F1 local talk
 D3:D5F1 data Airship_FydaAtExitHeader
 D3:D5F6 routine Airship_FydaAtExitScript
 D3:D60F local allSet
-D3:D61B local heroHere
+D3:D61B local arkHere
 D3:D792 data Airship_WayBackClosedHeader
 D3:D797 routine Airship_WayBackClosedScript
 D3:D7A0 local close
@@ -118,7 +118,7 @@ D3:D7BC local playerThere
 D3:D7EC data Airship_RoydAtExitHeader
 D3:D7F1 routine Airship_RoydAtExitScript
 D3:D80A local allSet
-D3:D816 local heroHere
+D3:D816 local arkHere
 D3:D85D data Airship_FydaWithBombsHeader
 D3:D862 routine Airship_FydaWithBombsScript
 D3:D868 local waits

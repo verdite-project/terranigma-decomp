@@ -10,11 +10,11 @@ D0:8CD5 local tower2
 D0:8CE3 local tower3
 D0:8CF1 local tower4
 D0:8CFF local tower5
-D0:8D0D local heroSteps
+D0:8D0D local arkSteps
 D0:8D3B local lightTask
 D0:8D89 data Tower_Gate1Header
 D0:8D8E routine Tower_Gate1Script
-D0:8DA9 local heroNear
+D0:8DA9 local arkNear
 D0:8DDE table Tower_Gate1Answers
 D0:8DE4 local forFriends
 D0:8DF6 local inHurry
@@ -150,7 +150,7 @@ D0:9D51 local downStep
 D0:9D72 local backStep
 D0:9D81 data Tower3_Stairs111Header
 D0:9D86 routine Tower3_Stairs111Script
-D0:9D98 local heroAtWall
+D0:9D98 local arkAtWall
 D0:9D9C entry Tower3_Stairs111StairsComeOut
 D0:9E38 entry Tower3_Stairs111StairsAreOut
 D0:9E5F data Tower3_Stairs112Header

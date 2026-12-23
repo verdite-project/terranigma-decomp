@@ -7,7 +7,7 @@ D0:BB03 data Canyon_WatcherHeader
 D0:BB08 routine Canyon_WatcherScript
 D0:BB22 local watches
 D0:BB27 local looks
-D0:BB3D local heroAtWay
+D0:BB3D local arkAtWay
 D0:BB47 local warns
 D0:BB75 local cannotTalk
 D0:BB8C local lets
@@ -240,7 +240,7 @@ D0:D257 entry Canyon_OldLionRests
 D0:D25F routine Canyon_OldLionHit
 D0:D273 local givesUp
 D0:D307 local betrays
-D0:D360 local heroFalls
+D0:D360 local arkFalls
 D0:D37B entry Canyon_OldLionShot
 D0:D3A5 routine Canyon_LionShotParried
 D0:D530 data Canyon_FightHeardHeader

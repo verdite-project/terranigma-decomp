@@ -1,7 +1,7 @@
 # <address> head|pre|eol <text>
 D0:8C57 head Map $106: moves the starry sky slowly, one pixel right in 4 frames and one down in 8.
 D0:8C57 head Map $106.
-D0:8C77 head Map $106, the shrine on top of each tower: Ark steps to the stone (@heroSteps), which moves and shines. Then world map scene 7;
+D0:8C77 head Map $106, the shrine on top of each tower: Ark steps to the stone (@arkSteps), which moves and shines. Then world map scene 7;
 D0:8C77 head $04CC tells it which continent comes back, 0 to 4 by the map Ark comes from ($105, $10C, $113, $11A, $123).
 D0:8C77 head Map $106.
 D0:8D8E head Gate of Tower 1. The first time a face appears on it and questions Ark; any answer opens the gate (FLAG_TOWER1_GATE_SPOKE

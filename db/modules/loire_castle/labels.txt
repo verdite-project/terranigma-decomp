@@ -248,12 +248,12 @@ D4:AB0F routine LoireCastle_SleepingKingTalkScript
 D4:AB18 local talk
 D4:AB5D data LoireCastle_KingsStatueHeader
 D4:AB62 routine LoireCastle_KingsStatueScript
-D4:AB73 local heroComesOut
+D4:AB73 local arkComesOut
 D4:ABA6 entry LoireCastle_KingsStatuePlayerPose
 D4:ABB5 data LoireCastle_MeilinHeader
 D4:ABBA routine LoireCastle_MeilinScript
 D4:ABCD local ifFlags
-D4:ABDD local heroNear
+D4:ABDD local arkNear
 D4:ABFD local walk
 D4:AC08 local atArk
 D4:AC24 local stand

@@ -63,7 +63,7 @@ D3:ABD6 local talk
 D3:ABDC local talkLater
 D3:B039 data Neotokio_LeimHeader
 D3:B03E routine Neotokio_LeimScript
-D3:B06A local heroComes
+D3:B06A local arkComes
 D3:B0AD local tame
 D3:B0B3 local stand
 D3:B0BE local talk
