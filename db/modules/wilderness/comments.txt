@@ -30,7 +30,7 @@ D7:84C0 head flag $001), and a second Ark, the one of the light, stands in his p
 D7:84C0 head FLAG_ARK_KILLED_AT_GRAVE.
 D7:85E9 head The light: flies to Ark, and he falls (Wilderness_ArkStruckDownScript).
 D7:8625 head Starts song $11 and is gone.
-D7:862D head Circle of light round the grave (START_CIRCLE), behind it the background colour $3004.
+D7:862D head Circle of light round the grave (COP_START_CIRCLE), behind it the background colour $3004.
 D7:863F head Player script: Ark falls, song $3B; after 600 frames FLAG_ARK_KILLED_AT_GRAVE and map $129.
 D7:8666 head What is written on the stones.
 D7:866D head The voice; then flag $001.

@@ -12,7 +12,7 @@ D6:A2E2 head $0E9.
 D6:A461 head Text of the walker with parameter 1.
 D6:A565 head Parameter 2.
 D6:A5DC head Header of FreedomPeople_JoggersScript (docs/actors-spawn.md).
-D6:A5E1 head Two joggers who walk round a block, another round on map $36F. The second one is there when flag $22A or $20F is set.
+D6:A5E1 head Two joggers who walk round a block, another round on map $36F. The one without parameter 1 is there only when both flags $22A and $20F are set.
 D6:A6C9 head What happens when Ark talks to the actor of FreedomPeople_JoggersScript.
 D6:A808 head Header of FreedomPeople_PubOwnerScript (docs/actors-spawn.md).
 D6:A80D head Owner of the pub who has had enough, then at home (map $386).

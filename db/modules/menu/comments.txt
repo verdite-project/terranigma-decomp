@@ -332,10 +332,10 @@ C5:BF8F head Every button gets its own action again. Out: carry set. 16-bit A an
 C5:BF8F head X, Y; clobbers A.
 C5:BFBE head Pad bit of the action for each row from BUTTONROW_FIRST on.
 C5:BFC8 head In: pad1Raw. Out: carry set = exactly one of the buttons B, Y, A, X, R is down, Y = address of its
-C5:BFC8 head buttonAction cell. Carry clear: none or more than one. L is not asked for, so it always keeps its
+C5:BFC8 head cell from buttonActionA on. Carry clear: none or more than one. L is not asked for, so it always keeps its
 C5:BFC8 head action. 16-bit A and index, D = 0, DB = $81. Keeps X; clobbers A.
 C5:C001 head Gives the button at Y the action A; the button that had this action gets that of Y. In: A = pad bit
-C5:C001 head of an action, Y = a buttonAction cell. 16-bit A and index, D = 0, DB = $81. Keeps X, Y; clobbers A.
+C5:C001 head of an action, Y = a cell from buttonActionA on. 16-bit A and index, D = 0, DB = $81. Keeps X, Y; clobbers A.
 C5:C06C head Colours the chosen word of the row "buttons" in windowMap: palette bits 10-12 cleared for both
 C5:C06C head words, bit 10 set for the chosen one. 16-bit A and index, D = 0, DB = $81. Keeps X, Y; clobbers A.
 C5:C0D9 head The same for the row "memory". 16-bit A and index, D = 0, DB = $81. Keeps X, Y; clobbers A.

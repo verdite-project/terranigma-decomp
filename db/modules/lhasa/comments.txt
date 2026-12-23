@@ -103,7 +103,7 @@ C9:B081 head Header of Nomads_WifeScript (docs/actors-spawn.md).
 C9:B086 head Woman in a tent; friendly after FLAG_DESERT_WAY_TOLD.
 C9:B125 head Header of Nomads_ChijasNurseScript (docs/actors-spawn.md).
 C9:B12A head Woman in two tents. On map $089 the usual pair of texts by FLAG_DESERT_WAY_TOLD. On map $08B she looks after Chija: what she says
-C9:B12A head goes with FLAG_CHIJA_SPOKE and FLAG_CHIJA_TAKEN; the last text sets FLAG_CHIJA_HOME_HEARD, which puts Chija and her parents on map
+C9:B12A head goes with FLAG_CHIJA_SPOKE and FLAG_CHIJAS_PARENTS_TOLD; the last text sets FLAG_CHIJA_HOME_HEARD, which puts Chija and her parents on map
 C9:B12A head $3D2.
 C9:B371 head Header of Nomads_ChildrenScript (docs/actors-spawn.md).
 C9:B376 head Child on map $089 (two texts by FLAG_DESERT_WAY_TOLD) and Chija on map $08B, who does not speak. With the Pretty Flower in hand

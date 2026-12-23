@@ -243,7 +243,7 @@ CD:86F8 head (unless mapLoading+1 is set). In: 8-bit A, 16-bit index, D = 0, DB 
 CD:8756 head Is the player's tile in one of the exits of the map? Carry clear = yes. Nothing calls it, and it
 CD:8756 head expects DB = $C1.
 CD:8797 head Looks whether the player stands on an exit of the map and takes it then (Map_TakeExit). The list
-CD:8797 head Map_Exits has 12 bytes for each exit, $FF ends it; the player must be in the area by tiles and
+CD:8797 head at the word of this map in bank $81 (MapExit) has 12 bytes for each exit, $FF ends it; the player must be in the area by tiles and
 CD:8797 head also with playerMapX, playerMapY less than its size - 15 pixels from its corner. Not while a spell
 CD:8797 head is cast. In: 16-bit index, D = 0, DB = $81; 8-bit A afterwards. Clobbers all.
 CD:883E head Takes the exit X: sets nextMap, mapChangeKind, arrivalX, arrivalY, arrivalAnim, plays a sound and

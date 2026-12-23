@@ -27,7 +27,7 @@ D0:F9F0 head Script of a thing that the hero can push, first moved half a tile t
 D0:F9F4 head Script of a thing that the hero can push in four directions. It occupies its cell with attribute $05. When the hero has pushed
 D0:F9F4 head against one side for $32 frames it moves one tile, and on as long as he pushes; a wall, or a tile of type $C or $D, stops it
 D0:F9F4 head (Prop_PushBlocked). X = actor, A 16 bit.
-D0:FA74 head Wall script (EV_WALL_*, EV_TILE_CD) of a pushed thing: hero back to his pushing pose, sound, the cell occupied again.
+D0:FA74 head Wall script (EV_WALL_DOWN to EV_WALL_LEFT, EV_TILE_CD) of a pushed thing: hero back to his pushing pose, sound, the cell occupied again.
 D0:FA84 head Moves the thing up while the hero pushes. X = actor.
 D0:FAAB head The same down.
 D0:FAD2 head The same to the left.

@@ -7,8 +7,8 @@ D6:C751 head What happens when Ark talks to the actor of LoireHome_RealtorScript
 D6:CAB5 head Header of LoireHome_ClerkScript (docs/actors-spawn.md).
 D6:CABA head Clerk of the furniture shop. To a customer who has a home (FLAG_HOME_BOUGHT) he explains the prices, sets flag $001 and follows
 D6:CABA head Ark from then on.
-D6:CACB head Goes on here then: FOLLOW_ACTOR behind Ark, with the four animations at D6:CAE1.
-D6:CAE1 head Animations of the clerk for FOLLOW_ACTOR.
+D6:CACB head Goes on here then: COP_FOLLOW_ACTOR behind Ark, with the four animations at D6:CAE1.
+D6:CAE1 head Animations of the clerk for COP_FOLLOW_ACTOR.
 D6:CAED head What happens when Ark talks to the actor of LoireHome_ClerkScript.
 D6:CBC8 head Header of LoireHome_FurnitureScript (docs/actors-spawn.md).
 D6:CBCD head A piece in the furniture shop, 100 gems each: book shelf, bed (parameter 1), dresser (2) and desk (3). Can be asked for when the

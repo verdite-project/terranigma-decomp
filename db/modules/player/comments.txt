@@ -232,7 +232,7 @@ C4:9A8B head Not referenced: the same upwards.
 C4:9AC3 head Not referenced: the same to the right.
 C4:9AFB head Not referenced: the same to the left.
 C4:9B33 head Control script: attack in a jump out of the run, by playerFacing: body script
-C4:9B33 head PlayerPose_RunJumpAttack.., AF_NO_ATTACK off. Waits until playerHeight is back to 0, then stunTimer
+C4:9B33 head PlayerPose_RunJumpAttackDown .., AF_NO_ATTACK off. Waits until playerHeight is back to 0, then stunTimer
 C4:9B33 head = 30 (no hits), PlayerPose_LandingSlide from the 6th frame, and in the last 8 of 16 frames A strikes
 C4:9B33 head once more (Player_LungeFacing). Else Player_LandRunning. The test of playerMoveModes before the last
 C4:9B33 head loop has no effect.
@@ -491,7 +491,7 @@ C4:B1D8 head from frame 8 to 17 (Player_RunJumpThrowDown). Then Player_CarryLand
 C4:B217 head The same upwards.
 C4:B256 head The same to the right.
 C4:B295 head The same to the left.
-C4:B2D4 head While carrying against tile type $15 with PM_TILE_15 (Player_Blocked..): drops the thing
+C4:B2D4 head While carrying against tile type $15 with PM_TILE_15 (Player_BlockedDown ..): drops the thing
 C4:B2D4 head (Carried_DropForward) and goes to Player_StrainDown .. by playerFacing. Both ways of the test of PS
 C4:B2D4 head bit $0100 are alike.
 C4:B330 head Control script: throws while running down: 16 frames, then Player_RunDown.

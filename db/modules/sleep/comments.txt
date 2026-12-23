@@ -4,7 +4,7 @@ D6:C48E head Elle in the back room of the weavers' house, only stands there.
 D6:C491 head Header of Sleep_ElleRefusesScript (docs/actors-spawn.md).
 D6:C496 head The curtain of that room after flag $074: solid. When Ark walks against it Elle asks him not to come in, and the first time tells
 D6:C496 head why, with the camera on her (FLAG_ELLE_REFUSED).
-D6:C678 head Subroutine for scripts (CALL_SCRIPT), used by the beds of all towns: song of the night, Ark sleeps for 240 frames, his life is
+D6:C678 head Subroutine for scripts (COP_CALL_SCRIPT), used by the beds of all towns: song of the night, Ark sleeps for 240 frames, his life is
 D6:C678 head full. The caller changes the map. Buttons stay off.
 D6:C69A head Player script: Ark falls asleep and stays so.
 D6:C6BD head Header of Sleep_FireTilesScript (docs/actors-spawn.md).

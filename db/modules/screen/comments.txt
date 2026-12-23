@@ -16,7 +16,7 @@ C5:FB99 head back.
 C5:FBA0 head Copies the seven records hdmaSlots to the registers of the HDMA channels 1-7, the bank also as the
 C5:FBA0 head bank of indirect tables. In: 8-bit A, 16-bit index. Clobbers A, Y.
 C5:FC1F head Works off the two lists of tile copies that the sprite pass made for streamed actors
-C5:FC1F head (streamTopList: upper halves, streamBottomList: lower halves). An entry is bank, count, VRAM
+C5:FC1F head ($0D34: upper halves, $0D6C: lower halves). An entry is bank, count, VRAM
 C5:FC1F head address and count source addresses; each source gives one DMA of 64 bytes. A bank of 0 ends a
 C5:FC1F head list. The stack pointer is used to read the lists. Sets streamListStart back to the first list.
 C5:FC1F head In: 8-bit A, 16-bit index. Clobbers A, X, Y.
@@ -143,7 +143,7 @@ CD:8071 head the column or row that comes into view is built for the next NMI (S
 CD:8071 head Scroll_BuildRow; on the world map World_LoadRow, World_BuildColumn, World_BuildRow, with an edge
 CD:8071 head $180 pixels outside the scroll position). In: 16-bit index, DB = $81, D = 0. Keeps P; clobbers A,
 CD:8071 head X, Y.
-CD:81CA head Builds one column of 32 map words for a layer: edgeX, edgeY = map position in pixels of its upper
+CD:81CA head Builds one column of 32 map words for a layer: layerWork, layerWork+2 = map position in pixels (x, y) of its upper
 CD:81CA head end. Each map cell (16 x 16 pixels) has a block number (9 bits of its word), and the block has
 CD:81CA head four map words: upper left, upper right, lower left, lower right. The column goes to the buffer at
 CD:81CA head newColumnBuffer, rotated as VRAM needs it, its VRAM address + 1 to newColumnVram. In: D = $0800 +

@@ -10,7 +10,7 @@ D7:9946 head Header of CrystaReturn_DarknessScript (docs/actors-spawn.md).
 D7:994B head Helper of all maps of the false Crysta: takes colour out of the palettes, in eight steps when FLAG_VILLAGERS_CHANGED is set, at
 D7:994B head once when it was set before. Hits do Ark no harm meanwhile (AF2_NO_DAMAGE).
 D7:9999 head Header of CrystaReturn_ElderScript (docs/actors-spawn.md).
-D7:999E head The Elder in his room of the false Crysta: talks to Ark, sets the return place to map $128 (SET_RETURN_PLACES), walks out.
+D7:999E head The Elder in his room of the false Crysta: talks to Ark, sets the return place to map $128 (COP_SET_RETURN_PLACES), walks out.
 D7:999E head FLAG_ELDER_AT_GATE.
 D7:99B3 head Goes on here after the talk.
 D7:99D4 head What happens when Ark talks to the actor of CrystaReturn_ElderScript.

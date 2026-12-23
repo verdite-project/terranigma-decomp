@@ -17,8 +17,8 @@ C4:DF12 head Body script: walks to the right on the world map, as WorldWalkPose_
 C4:DF16 head Body script: walks to the left on the world map, as WorldWalkPose_WalkDown.
 C4:DF18 head Loop of left and right; the mirror bit is set before.
 C4:DF21 head Body scripts: after 16 frames walks once down, up, right or left on board, stands, is hidden; then
-C4:DF21 head camera and playerActor are the ship's record and the controller goes on with WorldShip_StandDown
-C4:DF21 head (.._StandUp, .._StandRight, .._StandLeft).
+C4:DF21 head camera and playerActor are the ship's record and the controller goes on with WorldShip_RestDown
+C4:DF21 head (.._RestUp, .._RestRight, .._RestLeft).
 C4:DF50 head Body script: goes on board up, as WorldWalkPose_BoardDown; the controller goes on with
 C4:DF50 head WorldShip_RestUp.
 C4:DF91 head Body script: goes on board to the right, as WorldWalkPose_BoardDown; the controller goes on with

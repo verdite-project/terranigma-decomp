@@ -114,8 +114,8 @@ CE:9131 pre The player is held (Enemy_Yeti_HeldRight, Enemy_Yeti_HeldLeft) and c
 CE:91B3 pre If the player has not got free in the meantime: lifts and throws the player (Enemy_Yeti_ThrownLeft).
 CE:9216 pre Back to Enemy_Yeti_Walk with the normal palette.
 CE:9324 head Off the screen: walks one step down and waits until it is on the screen again.
-CE:9331 head Player script: held by the yeti, drawn unmirrored; gives the control back after five rounds if nothing else
-CE:9331 head happens.
+CE:9331 head Player script: held by the yeti, drawn unmirrored; gives the control back after 180 rounds of animation 5 if nothing
+CE:9331 head else happens.
 CE:9335 head The same, mirrored.
 CE:9337 head Common part of both.
 CE:934E head Player script: thrown to the right until the player meets a wall.
@@ -167,7 +167,7 @@ CE:9AB3 head bites; at the side it lunges, and a hit starts Enemy_Basilisk_Squee
 CE:9B95 head Draws back after the lunge.
 CE:9BA9 head onHitTarget of the lunge: coils round the player and squeezes for six rounds, then lets go and goes back to
 CE:9BA9 head its place (kept in counter and startY2). Does nothing when the player is busy.
-CE:9C54 head Player script: squeezed for five rounds, then the control comes back and the player can be hit again.
+CE:9C54 head Player script: squeezed for 240 rounds of animation 5, then the control comes back and the player can be hit again.
 CE:9C77 head Helper during the squeeze, runs in every frame: keeps the actor in front of it in the list (the Basilisk)
 CE:9C77 head $2C pixels beside the player.
 CE:9CB0 head Shows the text of the squeeze, if no other text is on the screen.
@@ -551,8 +551,8 @@ CE:CF78 head Loop: flies to the place of the player. While item $35 is selected 
 CE:CF78 head starts Enemy_Maduu_GhostGrab.
 CE:CFCB head onHitTarget of the ghost, unless the player is busy: takes hold of the player, shows its message, lifts the
 CE:CFCB head player out of the screen, and brings the player to map 1A6 (entry position $100, $1F0).
-CE:D079 head Player script: held by the ghost for ten rounds; the control comes back after them if the ghost has not left
-CE:D079 head with the player.
+CE:D079 head Player script: held by the ghost for twice 240 rounds of animation 5; the control comes back after them if the ghost
+CE:D079 head has not left with the player.
 CE:D0A4 head Helper, runs in every frame: lifts the player one pixel (playerHeight).
 CE:D0AC head Spark that circles once round the Maduu; the six start at different angles.
 CE:D0C5 head Start angle $AA.
@@ -725,7 +725,7 @@ CE:EA0A head onHitTarget of the circler, unless the player is busy: clings to th
 CE:EA0A head times, but never the last one; then it vanishes.
 CE:EAB0 head Vanishes and is deleted; the managers of both kinds of ghosts send the circlers here.
 CE:EABD head Player script: held, no control.
-CE:EAC5 head The pose of it for one round.
+CE:EAC5 head The pose of it for 20 rounds of animation 1.
 CE:EACD head Player script: gives the control back.
 CE:EAE2 head Player script for each lost point: the hurt pose, then Enemy_ShipGhost_PlayerHeldPose.
 CE:EAED head Shows the text of the drain, if no other text is on the screen.
@@ -1100,7 +1100,7 @@ CF:A922 pre other one hunts from above.
 CF:A983 head The hunter comes out of the water at the x of the player and rises.
 CF:A9B7 head Floats to and fro until it is over the player (within 8 pixels).
 CF:AA09 pre Drops $60 pixels; on a miss it lies there for a moment, can be hit, and dives.
-CF:AA76 head onHitTarget of the drop, unless the player is busy: clings to the player, who cannot use B, Y, A and X...
+CF:AA76 head onHitTarget of the drop, unless the player is busy: clings to the player, who cannot use B, Select, A and X ($A0C0)
 CF:AA76 head until starfishAttached is 0 (the fire of Gossie). Then it flies up again.
 CF:AAEA head Starfish in the water: after 200 frames it starts its ways.
 CF:AB02 head Loop: jumps out of the water on the side away from the player, on the upper or the lower way, throws a

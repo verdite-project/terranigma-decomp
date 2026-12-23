@@ -2,7 +2,7 @@
 D6:8000 head Header of Evergreen_VoicesScript (docs/actors-spawn.md).
 D6:8005 head Helper of map $046: a voice calls Ark twice on his way up (rows 25-27 and 16-18), and at rows 10-12 greets him; that sets
 D6:8005 head FLAG_VOICES_HEARD and ends it. Flags $001 and $002: heard already.
-D6:805F head Subroutine for scripts (CALL_SCRIPT): the text of the calling voice, buttons off meanwhile.
+D6:805F head Subroutine for scripts (COP_CALL_SCRIPT): the text of the calling voice, buttons off meanwhile.
 D6:80A6 head Header of Evergreen_ColorsReturnScript (docs/actors-spawn.md).
 D6:80AB head Helper of map $047 as long as FLAG_RA_TREE_LIT is clear: Blackout_SavePalette takes the colours away; when light has fallen (the
 D6:80AB head flag) they come back in 32 steps. Then flag $001 lets the palette animations run and Ark has his buttons again.
@@ -52,5 +52,5 @@ D6:8DEE head Invisible: counts how often Ark lands on the plant after a jump wit
 D6:8DEE head scolds. Gone with FLAG_DARK_MORPH_BEATEN.
 D6:8E6F head Header of Evergreen_BotanistSoulScript.
 D6:8E74 head Not used: the soul of a botanist who loves nature.
-D6:91DC head Subroutine for scripts (CALL_SCRIPT), also of other banks: Palette_Save, then blackens the palettes 2-7 of the background and 4-6
-D6:91DC head of the sprites in the palette buffer. The caller brings the colours back with FADE_TO_PALETTE. Buttons stay off.
+D6:91DC head Subroutine for scripts (COP_CALL_SCRIPT), also of other banks: Palette_Save, then blackens the palettes 2-7 of the background and 4-6
+D6:91DC head of the sprites in the palette buffer. The caller brings the colours back with COP_FADE_TO_PALETTE. Buttons stay off.

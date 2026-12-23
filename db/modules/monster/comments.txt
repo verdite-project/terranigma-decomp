@@ -69,8 +69,11 @@ D8:C878 head Header of Monster_ApeScript (docs/actors-spawn.md).
 D8:C87D head Ape in the cave of Ra Tree. Hops toward Ark or looks about; when he is on its level within 80 pixels, or has hit it, it jumps to a
 D8:C87D head place 64 pixels beside and above or below him and comes at him with its claws.
 D8:C8A0 head Next hop or look.
-D8:C912 head The attack.
-D8:CA3C head Subroutine for scripts: jump to workX, workY, looking there, with animation 16 or 17.
+D8:C912 head The attack: jumps to the place 64 pixels beside Ark and 64 above or below him, on the side where it is already
+D8:C912 head (Monster_ApeJumpsToPlace), turns to him and comes at him slantwise. What ends the dash (a hit, a parry, a wall, a slope, a cell $CD)
+D8:C912 head starts Monster_ApeReboundsA or B; a ledge only Monster_ApeLooks.
+D8:CA3C head Subroutine for scripts: jump to workX, workY, looking there, with animation 16 or 17. Original bug: the choice of the animation
+D8:CA3C head compares workY with xPos instead of yPos.
 D8:CA6A head At the lower wall: turned round, then as Monster_ApeReboundsA.
 D8:CA6C head Rebound with animation 13, harmless meanwhile, then it hops on. From above it has met Ark, a parry, a slope or a cell $CD; from
 D8:CA6C head below a wall at its side.
@@ -99,8 +102,9 @@ D8:CDB7 head The rush, with a trail of dust. A parry ends it; after it the golem
 D8:CEAC head One cloud of dust behind the golem.
 D8:CED3 head Task of the rush: after 8 frames five clouds, one every four frames; stops when the golem is frozen.
 D8:CF18 head Header of Monster_LizardScript (docs/actors-spawn.md).
-D8:CF1D head Lizard in Zue. Lies hidden in the bush: its place must be free ground when the map begins (else it is deleted) and again when it
-D8:CF1D head comes. Runs 5 rounds in one of eight directions, then goes after Ark; a hit or a wall sends it off in a new direction.
+D8:CF1D head Lizard in Zue. Lies hidden in the bush: when the map begins its place must be a closed cell (tile type above 1), on free ground it
+D8:CF1D head is deleted. On the screen it waits until the cell is free ground (the bush is gone), then it comes.
+D8:CF1D head Runs 5 rounds in one of eight directions, then goes after Ark; a hit or a wall sends it off in a new direction.
 D8:CF4F head A new direction.
 D8:CFDD head Header of Monster_BladeLizardScript (docs/actors-spawn.md).
 D8:CFE2 head Lizard on two legs with a long blade, in Zue. Walks at random; when it sees Ark (32 pixels to the side, 80 ahead) or is hit,

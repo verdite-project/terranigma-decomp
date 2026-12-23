@@ -35,7 +35,7 @@ CC:F160 head Talk with FLAG_SUNCOAST_THANKS.
 CC:F54C head Header of Suncoast_CouncilmenScript (docs/actors-spawn.md).
 CC:F551 head Three men at the mayor's table; line by parameter. The second wishes for flying machines when Will's plane is ready:
 CC:F551 head FLAG_SUNCOAST_WANTS_PLANES.
-CC:F56C head Parameter 2: place and look.
+CC:F56C head Parameter 2: stands looking to the right (animation 2), turns to Ark for the talk (Suncoast_Councilman2Talk).
 CC:F57D head Parameter 1: place and look, mirrored.
 CC:F58E head His talk by FLAG_SUNCOAST_HAS_PLANS.
 CC:F614 head His talk by FLAG_SUNCOAST_HAS_PLANS and FLAG_WILLS_PLANE_READY.

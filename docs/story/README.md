@@ -16,7 +16,7 @@ One page for each region, for the scripts of the banks C8 to CC. Flags stand as 
 | [suncoast.md](suncoast.md) | `suncoast` | Suncoast and its zoo |
 | [others.md](others.md) | `shop`, `jewelbox`, `penginea`, `visions`, `mermaids`, `mapcommon` | shops, inside the box, Penginea, visions |
 
-`python tools/game/mapscripts.py map 34B` prints who stands on a map and when; `table`, `flags`, `list` and `looks` of the same tool answer the other questions (its docstring).
+`python tools/game/mapscripts.py who 34B` prints who stands on a map and when; `table`, `flags`, `list` and `looks` of the same tool answer the other questions.
 
 ## Two kinds of flags
 

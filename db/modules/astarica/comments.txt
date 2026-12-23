@@ -11,11 +11,11 @@ D7:CCDF head Header of Astarica_FigureSouthScript (docs/actors-spawn.md).
 D7:CCE4 head The four figures that circle in the dark after flag $002; this one also starts Astarica_WelcomeScript and
 D7:CCE4 head Astarica_FiguresAppearTask.
 D7:CD0B head Header of Astarica_FigureWestScript (docs/actors-spawn.md).
-D7:CD10 head Second figure.
+D7:CD10 head Second figure, in the west: hidden until flag $002, then Astarica_CircleFromWest.
 D7:CD26 head Header of Astarica_FigureNorthScript (docs/actors-spawn.md).
-D7:CD2B head Third figure.
+D7:CD2B head Third figure, in the north: hidden until flag $002, then Astarica_CircleFromNorth.
 D7:CD41 head Header of Astarica_FigureEastScript (docs/actors-spawn.md).
-D7:CD46 head Fourth figure.
+D7:CD46 head Fourth figure, in the east: hidden until flag $002, then Astarica_CircleFromEast.
 D7:CD5C head Loop of the figures: four quarters of a circle of radius 64 as arcs. Each figure enters at its own quarter.
 D7:CD68 head Second quarter.
 D7:CD74 head Third quarter.

@@ -47,7 +47,7 @@ C7:A614 head Kind 2: the same registers, then WindowCircle_Clipped.
 C7:A636 head Task (kind 3): as WindowCircle_Round, but right also when the actor is outside the screen: x and y
 C7:A636 head with 16 bits, edges cut at 1 and 255. Edges at 7E:6400 to 7E:67FF, tables at 7E:467C and 7E:4696.
 C7:A8DA head First HDMA tables (lines, address), three bytes for each part, for WH0 and WH1.
-C7:A8DB head The address words of WindowCircle_Lists.
+C7:A8DB head The address words of WindowCircle_List.
 C7:A8F8 head As WindowCircle_List, for WindowCircle_Clipped.
 C7:A8F9 head Its address words.
 C7:A916 head Task of COP_START_BEAM with type $0004: colour math everywhere but in the circle (WOBJSEL $30).
