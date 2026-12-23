@@ -15,10 +15,10 @@
 7E:0DD0 2 chosenItem          note=item under the cursor of a room of the box or of a shop, 0 = none
 7E:0DD2 2 chosenCount         note=how many of it there are; in a shop how many are bought
 7E:3F00 $100 itemIconBlocks   in=C5:CF36-C5:D0A3 note=32 blocks of the map for the icons of the items: tiles $180-$1FF, palette of the item
-7E:4500 2 planRecord          in=CD:A07F-CD:A3EE note=offset of the plan from Plan_Records; after drawing that of its list of areas
+7E:4500 2 planRecord          in=CD:A080-CD:A3EE note=offset of the plan from Plan_Records; after drawing that of its list of areas
 7E:450E 2 menuSavedFacing     in=C5:A188-C5:D197 note=playerFacing when the menu was opened
-7E:4558 2 planCursorX         in=C5:AA20-C5:ACC7,CD:A07F-CD:A3EE note=pixels on the plan
-7E:455A 2 planCursorY         in=C5:AA20-C5:ACC7,CD:A07F-CD:A3EE
+7E:4558 2 planCursorX         in=C5:AA20-C5:ACC7,CD:A080-CD:A3EE note=pixels on the plan
+7E:455A 2 planCursorY         in=C5:AA20-C5:ACC7,CD:A080-CD:A3EE
 7E:474E $6A menuSavedPolygon  note=copy of 7E:46E4-474D while the menu is open
 7E:5000 $19 waveTableA        in=C5:C4E5-C5:C675 note=indirect HDMA table for COLDATA, in frames with an odd number
 7E:5080 $19 waveTableB        in=C5:C4E5-C5:C675 note=the same for the other frames
