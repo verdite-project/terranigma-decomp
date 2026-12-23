@@ -133,8 +133,10 @@ A `unit` holds things together that the game reaches from one address; `python t
 | Unit | Why |
 |---|---|
 | header of a script and the code behind it (`db/actors/trace.txt`) | a list names the header, the task starts behind it |
-| E1:8000-E1:FFFF, E2:8000-E2:FFFF | four sets of tiles of the player, $4000 bytes each. C0:F136 copies the second row of a picture from $200 behind the first, so the last pictures of a set need what follows |
-| F1:E571-F1:EA71 | tiles of the items and the colours behind them, for the same reason |
+| E0:885E-E0:CA7D, E1:8000-E1:FFFF, E2:8000-E2:FFFF | five sets of tiles of the player, $4000 bytes each. C0:F136 copies the second row of a picture from $200 behind the first, so the last pictures of a set need what follows |
+| F1:E571-F1:EB50, E3:C000-E3:D07F | the two small sets of `GfxSet_Table`, for the same reason: a set needs `tile * 32 + $240` bytes for the highest tile that its frames name (`assets/sprites/`), and has fewer |
+| C5:E976-C5:E995 | `Status_FramePlaces`: offsets of records from the start of the table |
+| CD:B841-CD:B847 | `MapExtra_PicturesOfMap`: records of 5 bytes, read up to the word $FFFF behind them |
 | EA:E7E1-EA:F820, EB:8000-EB:903F | the two maps of spell 2: CD:9C3B builds one row more than they have, of the $40 bytes behind them |
 | CF:18BC-CF:18FD | two palettes of 15 colours and the word behind them: the fade at D0:8ED0 counts 16 colours |
 | DD:8000-DD:FBE0, DE:8000-DE:F6AB | tile animations: the tables hold offsets from the start of the bank |
@@ -145,7 +147,7 @@ So a ROM in which the font (F6:8000) has moved writes another byte to VRAM $82D4
 
 `fixed` in `db/modules.txt` are the header, D8:0000-D8:0FFF, D9:0000 and DB:8000: 8D:850A computes the address of a row of the world map from a bank and an offset. FD:8000-FD:8D37 is the end of the sample stream (below).
 
-These half banks move in none of the builds `rotate`, `rotate=256` and `pad=16,data=16`:
+These half banks move in none of the builds `rotate`, `rotate=256` and `pad=16,data=16`. `shuffle=1` moves DD:8000 and DE:8000 of them, where it exchanges the unit with what is behind it:
 
 | Half bank | Why |
 |---|---|

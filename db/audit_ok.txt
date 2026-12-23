@@ -3,3 +3,5 @@ C6:AAE0 start of the sample stream; the walk goes on in the upper halves of the 
 C6:AB46 $8000 is the first address of the upper half of a bank, where the stream goes on after a bank edge, whatever lies there
 C5:872F half of the address of a glyph, which stays in $D3-$D5; the last tiles of the player's second set are copied over the end of bank A2 (unit E2:8000) and take these cells along
 C5:93B2 the same for a glyph of the first text system
+CD:9E18 Spell_Rows has the spells 1-10; for 11-15 this reads the table behind it, and nothing uses the number: they have SpellHit_None (C5:D8BC) and actors that do not attack
+CD:9E1F the same for the elements, which nothing reads at all

@@ -2,3 +2,10 @@
 
 # Nothing reads the end of bank $CD: zeros with single bits set, as at the end of other banks.
 filler CD:FF64-CE:0000
+
+# Status_FramePlaces: four words, each the distance of a record of three words from the first of them; Status_DrawFrame
+# (C5:E89F, C5:E8A4, C5:E8AD) reads both through the address of the table.
+unit C5:E976-C5:E996
+# MapExtra_PicturesOfMap: records of 5 bytes, a word and a far address, up to a word $FFFF. MapExtra_LoadScript (CD:B84C) steps over a
+# record and reads the next word through the same address.
+unit CD:B841-CD:B848

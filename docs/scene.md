@@ -162,7 +162,7 @@ compares a BCD total with the binary number 1000, so a total from 400 on would b
 Every routine has a name. Open are:
 
 - 7E:04A2 is only cleared, by `Map_Build`; no traced code reads it.
-- `screenFlagBits`, `polygonLastAngle`, `polygonLeft` are written and never read.
+- `polygonLastAngle`, `polygonLeft` are written and never read.
 - In `LAYER_LIST` the bank of the list is what $3C holds at that moment. One script uses the mode: `MapWave_Script` on map $046, with lists of its velocity table.
 
 ## Defects of the original

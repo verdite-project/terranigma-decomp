@@ -2,11 +2,12 @@
 
     python tools/emu/joblists/verdict.py OUT... [--b NAME=ROM ...] [--known FILE] [--apart ADDR,...] [--states DIR] [--ids ID,ID...]
                                          [--explained FILE] [--tail 30] [--list]
-    python tools/emu/joblists/verdict.py --moved DIR [--jobs LIST] [--workers N] [--known FILE] [--apart ADDR,...]
+    python tools/emu/joblists/verdict.py --moved DIR [--jobs LIST] [--layout NAME=SPEC ...] [--workers N] [--known FILE] [--apart ADDR,...]
                                          [--explained FILE] [--tail 30] [--list]
 
 OUT is a folder of `jobcmp.py run` (several: parts of one check). With --moved, movedcheck.py first builds the moved
-ROMs `rot` and `pad` in DIR and plays LIST on them (default: the profile's sample); every job must have a result.
+ROMs `rot` and `pad` in DIR, or those of --layout (a name and a --shift of tools/build.py), and plays LIST on them (default: the
+profile's sample); every job must have a result.
 
 Moved code takes another number of cycles, so an interrupt meets it at another instruction, a transfer starts a frame
 later and the sound CPU sees a command earlier. `jobcmp.py` compares frame by frame and calls all that a difference. Here each job gets one of three verdicts per ROM:
@@ -186,7 +187,7 @@ def replay(found, name, rom, states, channel, reason, *args):
     folder = os.path.join(ROOT, "build", "emu", "verdict-%d" % os.getpid())
     os.makedirs(folder)
     try:
-        with cf.ThreadPoolExecutor(8) as ex:            # one emulator each
+        with cf.ThreadPoolExecutor(6) as ex:            # one emulator each
             for i, w in zip(todo, ex.map(lambda i: reason(jobs[i], name, os.path.abspath(rom), os.path.abspath(states), folder, *args), todo)):
                 rest = [x for x in found[i][1] if x[0] != channel] + ([(channel, "%s: %s" % (channel, w))] if w else [])
                 found[i] = ("different" if rest else "shifted", rest)
@@ -194,11 +195,11 @@ def replay(found, name, rom, states, channel, reason, *args):
         shutil.rmtree(folder, ignore_errors=True)
 
 
-def moved(folder, jobs, workers):
+def moved(folder, jobs, workers, layouts):
     """movedcheck.py on a list -> (its exit status, folders of results, {ROM name: ROM})"""
     import subprocess
     cmd = [sys.executable, os.path.join(ROOT, "tools", "emu", "movedcheck.py"), folder] + (["--list", jobs] if jobs else ["--sample"]) + \
-        (["--workers", str(workers)] if workers else [])
+        (["--workers", str(workers)] if workers else []) + [x for l in layouts for x in ("--layout", l)]
     outs = []
     with subprocess.Popen(cmd, cwd=ROOT, stdout=subprocess.PIPE, text=True, encoding="utf-8", errors="replace") as p:
         for line in p.stdout:
@@ -206,7 +207,7 @@ def moved(folder, jobs, workers):
                 outs.append(line[9:].strip())
             if not any(w in line for w in ("[EXPECTED", " differ: ", "no recorded results", "NOT OK,")):     # the verdict is given here
                 print(line, end="", flush=True)
-    return p.returncode, outs, {n: os.path.join(folder, n, P.output("sfc")) for n in ("rot", "pad")}
+    return p.returncode, outs, {n: os.path.join(folder, n, P.output("sfc")) for n in ([l.split("=", 1)[0] for l in layouts] or ["rot", "pad"])}
 
 
 def main():
@@ -216,6 +217,7 @@ def main():
     ap.add_argument("out", nargs="*")
     ap.add_argument("--moved", metavar="DIR")
     ap.add_argument("--jobs", metavar="LIST")
+    ap.add_argument("--layout", action="append", default=[], metavar="NAME=SPEC")
     ap.add_argument("--workers", type=int)
     ap.add_argument("--b", action="append", default=[], metavar="NAME=ROM", help="only these ROMs (default: all of OUT)")
     ap.add_argument("--known")
@@ -231,7 +233,7 @@ def main():
     roms = jobcmp.parse_b(a.b)
     expected = set()
     if a.moved:
-        rc, a.out, roms = moved(os.path.abspath(a.moved), a.jobs, a.workers)
+        rc, a.out, roms = moved(os.path.abspath(a.moved), a.jobs, a.workers, a.layout)
         if not a.out:                                   # passed before, or not even played
             return rc
         a.states = os.path.join(a.moved, "states")

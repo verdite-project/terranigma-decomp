@@ -3,3 +3,5 @@
 # bank E2 it is read from A2:0000 on, which is work RAM. $D3-$D5 lie there: the address of the glyph drawn last, in text/font.s.
 vram 82D4  # $D4 of work RAM, high byte of that address; the picture is the same (channel video)
 vram 8254  # the same
+vram 82D3  # $D3, the low byte: it differs when the font has moved by no multiple of 256 (shuffle=1)
+vram 8253  # the same

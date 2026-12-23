@@ -30,3 +30,6 @@ ptrimm C0:9DF3 bank=8D
 # Tables of the spells: six times 15 entries of address, bank, size; read by CD:983A-9A61. Corners of the polygons: address, number.
 ptrfield CD:9A61 ptr24 stride=4 count=90
 ptrfield CD:B038 ptr16 bank=8D stride=4 count=9
+
+# Nine shapes, address and number of corners: one index serves both (CD:AFFC, CD:B005)
+unit CD:B038-CD:B05C

@@ -62,7 +62,7 @@
 # --- waves (COP_WAVE_*)
 7E:6800 $400 waveRowsX        note=horizontal scroll value for each line, twice
 7E:6C00 $400 waveRowsY        note=vertical scroll value for each line, twice
-7E:46B0 7 waveHdmaX           note=indirect HDMA table for waveRowsX
-7E:46CA 7 waveHdmaY           note=indirect HDMA table for waveRowsY
-7E:4500 2 spellScrollX        note=scroll position of BG1 in spell frames (7E:4502 of BG2)
-7E:4504 2 spellScrollY
+7E:46B0 7 waveHdmaX           part note=indirect HDMA table for waveRowsX
+7E:46CA 7 waveHdmaY           part note=indirect HDMA table for waveRowsY
+7E:4500 2 spellScrollX        part note=scroll position of BG1 in spell frames (7E:4502 of BG2)
+7E:4504 2 spellScrollY part

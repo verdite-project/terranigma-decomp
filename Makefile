@@ -37,8 +37,10 @@ moved-rot:
 moved-pad:
 	$(PYTHON) tools/build.py --build-dir $(BUILD)-pad --shift pad=16,data=16
 
-# jobs on the original and on both moved ROMs: does each do the same things in the same order? (docs/emulator-runs.md)
-VERDICT = $(PYTHON) tools/emu/joblists/verdict.py --moved $(BUILD)-moved --workers 8 \
+# jobs on the original and on three moved ROMs: does each do the same things in the same order? (docs/emulator-runs.md)
+WORKERS ?= 8
+VERDICT = $(PYTHON) tools/emu/joblists/verdict.py --moved $(BUILD)-moved --workers $(WORKERS) \
+	--layout rot=rotate --layout pad=pad=16,data=16 --layout shf=shuffle=1 \
 	--known tools/emu/joblists/stray_bytes.txt --apart C5:FB8A --explained tools/emu/joblists/explained.txt
 
 # [emulator] sample in game.toml, for every day

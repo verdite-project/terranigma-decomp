@@ -35,7 +35,7 @@
 7E:084E 4 attributeTable       note=address of the attributes in bank $7F: 7F:0000, 7F:0200
 7E:088B 2 storedMapWidth       note=in screens
 7E:088D 1 storedMapHeight
-7E:0C23 1 screenFlagBits       note=bits 4-5 of the flag byte of the screen settings; nothing reads it
+7E:0C23 1 coinPriority         part note=bits 4-5 of the flag byte of the screen settings, the priority of sprites: Coin_Script takes it with coinAttr
 # --- change of the map
 7E:0486 2 mapLeaveDelay        note=frames before the screen gets dark
 7E:04F8 2 itemFull             note=item of which the player has nine already

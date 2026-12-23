@@ -32,7 +32,7 @@
 7E:049C 2 pauseBlockers       note=not 0: Start does not pause (bit 0 a song is being changed)
 7E:049E 2 mainFrame           note=address in bank $80 of the part of the main loop for frameMode
 7E:04A0 2 frameMode           note=FM_*
-7E:4518 2 spellOver           note=not 0: actors with AF2_SPELL_EFFECT and tasks with TF_SPELL are deleted
+7E:4518 2 spellOver           part note=not 0: actors with AF2_SPELL_EFFECT and tasks with TF_SPELL are deleted
 7E:0918 2 activeSpell         note=number of the spell being cast
 7E:0916 2 spellDrawMask       note=flags of the actors drawn in spell frames; bit 15 = all
 # --- pad
@@ -145,7 +145,7 @@
 7E:3000 $1000 blockTable2     note=the same for layer 2
 7E:2800 $400 worldBlocks      in=C6:8A0A-C6:8A32,CD:84F4-CD:86F8 note=world map: 256 blocks of four tile numbers
 7E:A000 $4000 mapWords1       note=map of layer 1: block number, from bit 9 on its attribute; world map: 64 rows of 256 bytes
-7E:C000 $2000 storedMap       note=map from which pieces are copied into mapWords1
+7E:C000 $2000 storedMap       part note=map from which pieces are copied into mapWords1
 7E:E000 $2000 mapWords2       note=map of layer 2
 7F:0000 $200 blockAttributes1 in=CD:8DF8-CD:8ED6,CD:8FB4-CD:9223 note=attribute of each block of layer 1
 7F:0200 $200 blockAttributes2 note=of layer 2

@@ -79,7 +79,7 @@
 7F:0CBA 2 ailmentIconSprites   note=offset in mapSprites
 7F:0CBC 2 ailmentIconTime      note=frames of the icon; bit 4 = hidden
 7E:0016 2 digitsLeft           in=C5:ECC5-C5:ED23
-7E:0C22 2 coinAttr             note=attribute word of a coin
+7E:0C22 2 coinAttr             note=attribute word of a coin; the high byte is coinPriority
 7E:0982 2 textValue            note=number that a text shows
 # --- items and spells
 7E:0DD0 2 chosenItem           note=item picked in the menu

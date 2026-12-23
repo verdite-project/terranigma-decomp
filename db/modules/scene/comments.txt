@@ -68,7 +68,7 @@ C6:8C61 head Sets the PPU for a map: A = settings byte. Bits 6-7 = layout (Scree
 C6:8C61 head of the record in the table Screen_Settings: main and sub screen, colour math, a flag byte, sizes of the BG
 C6:8C61 head maps, BG mode, movement of the second layer. All registers with a screen* copy go there too. Flag
 C6:8C61 head byte: bit 0, 1 = the tiles of BG1, BG2 have priority (layerTileBits); bits 4-5 = kept in
-C6:8C61 head screenFlagBits; bit 6 = screenHeight $100 instead of $E0; bit 7 clear = these priority bits are
+C6:8C61 head coinPriority; bit 6 = screenHeight $100 instead of $E0; bit 7 clear = these priority bits are
 C6:8C61 head put into the blocks (blockFlags). In: 8-bit A, 16-bit index, D = 0, DB = $81. Layout 2 sets
 C6:8C61 head SCROLL_WORLD. When the priority bits differ from those of the last map, the loaded blocks are
 C6:8C61 head forgotten. Keeps Y; clobbers A, X, $00.

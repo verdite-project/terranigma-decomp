@@ -1406,4 +1406,6 @@ filler F4:91F0-F5:0000
 filler FD:4452-FD:8000
 filler FE:0000-FE:8000
 filler FF:0000-FF:8000
-filler F1:EA71-F1:ED71
+filler F1:EB51-F1:ED71
+# Status_FrameCells: Status_DrawFrame (C5:E8BE) copies parts of it by offsets from the start; the names inside are single cells of the same picture
+unit CD:2CF5-CD:2FB5
