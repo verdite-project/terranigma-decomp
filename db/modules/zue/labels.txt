@@ -104,10 +104,10 @@ D0:B959 routine Zue_StumpLeftScript
 D0:B96A local restart
 D0:B973 local count
 D0:B97F local pushed
-D0:B98E entry Zue_StumpLeftStumpFalls
-D0:B9BC entry Zue_StumpLeftStumpFast
-D0:B9BF entry Zue_StumpLeftStumpTurned
-D0:B9C1 entry Zue_StumpLeftStumpFree
+D0:B98E entry Zue_StumpFalls
+D0:B9BC entry Zue_StumpFast
+D0:B9BF entry Zue_StumpTurned
+D0:B9C1 entry Zue_StumpFree
 D0:B9D1 data Zue_StumpRightHeader
 D0:B9D6 routine Zue_StumpRightScript
 D0:B9E5 local restart

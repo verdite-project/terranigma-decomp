@@ -7,6 +7,9 @@ D0:8C77 head Map $106.
 D0:8D8E head Gate of Tower 1. The first time a face appears on it and questions the hero; any answer opens the gate (FLAG_TOWER1_GATE_SPOKE
 D0:8D8E head ($115)). It is open at once for one who comes out, and closed once $196 is set.
 D0:8D8E head Map $100 Tower 1. Tests FLAG_BERUGA_DEAD ($196), FLAG_TOWER1_GATE_SPOKE ($115). Sets FLAG_TOWER1_GATE_SPOKE ($115).
+D0:8E38 head Child of the gates: the face comes up in the stone and speaks; $001 it is there, $002 its mouth moves, $003 it goes.
+D0:8EC2 head Fades the face out: $10 colours from $D1 on, one more than the fade in. The last is the word behind the palette and goes to
+D0:8EC2 head colour $E0, which is transparent: it differs when the palette lies elsewhere, and is never seen.
 D0:90EA head Left part of the gate wall of a tower, moved half a tile out.
 D0:90EA head Maps $024, $100 Tower 1, $107 Tower 2, $10E Tower 3, $115 Tower 4, $11C Tower 5.
 D0:90F6 head Right part, turned.

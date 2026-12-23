@@ -73,7 +73,7 @@ D1:C4F0 local pressed
 D1:C506 local noPower
 D1:C50D local talk
 D1:C52F local powerOff
-D1:C536 entry BerugasLab_LiftDownButtonLiftClick
+D1:C536 entry BerugasLab_LiftButtonClick
 D1:C570 data BerugasLab_LiftUpButtonHeader
 D1:C575 routine BerugasLab_LiftUpButtonScript
 D1:C582 local pressed
@@ -84,7 +84,7 @@ D1:C5CF local fromStop1
 D1:C5D7 local fromStop2
 D1:C5DF data BerugasLab_LiftHeader
 D1:C5E4 routine BerugasLab_LiftScript
-D1:C614 entry BerugasLab_UnusedLiftArrivalWaits
+D1:C614 entry BerugasLab_LiftWaits
 D1:C626 local goesOut
 D1:C64C local outAt0
 D1:C658 local outAt1
@@ -106,8 +106,8 @@ D1:C7D5 entry BerugasLab_LiftRideFrom1
 D1:C7F8 local down1To0
 D1:C80F entry BerugasLab_LiftRideFrom2
 D1:C83C local down2To1
-D1:C853 entry BerugasLab_UnusedLiftArrivalScrollDown
-D1:C865 entry BerugasLab_UnusedLiftArrivalScrollUp
+D1:C853 entry BerugasLab_LiftScrollDown
+D1:C865 entry BerugasLab_LiftScrollUp
 D1:C875 entry BerugasLab_LiftScroll
 D1:C88A local arrived
 D1:C88F data BerugasLab_LiftWheelAHeader

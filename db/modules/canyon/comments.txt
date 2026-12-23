@@ -22,7 +22,7 @@ D0:C142 head Map $214. Tests FLAG_CANYON_DONE ($162), FLAG_LEIM_214_DONE ($156),
 D0:C279 head Death script on map $214.
 D0:C279 head Goes to map $214.
 D0:C330 head Leim on map $215 between FLAG_LEIM_214_DONE ($156) and FLAG_LEIM_215_DONE ($157). He stops where he does not know the way:
-D0:C330 head Canyon_Leim215LeimMistakeTalk, the fork Canyon_Leim215LeimForkTalk with a question to the hero, and Canyon_Leim215LeimDeadEndTalk at
+D0:C330 head Canyon_Leim215MistakeTalk, the fork Canyon_Leim215ForkTalk with a question to the hero, and Canyon_Leim215DeadEndTalk at
 D0:C330 head a dead end. FLAG_LEIM_215_DONE ($157) at the end.
 D0:C330 head Map $215. Tests FLAG_CANYON_DONE ($162), FLAG_LEIM_215_DONE ($157), FLAG_LEIM_214_DONE ($156). Sets FLAG_LEIM_215_DONE ($157).
 D0:C840 head Death script on map $215.

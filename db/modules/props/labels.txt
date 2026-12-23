@@ -10,11 +10,11 @@ D0:F85C local heroFalls
 D0:F865 local heroLands
 D0:F878 local standsUp
 D0:F88D entry Prop_HeroWaitsScript
-D0:F897 entry Prop_HeroFallsInHeroWaitsDown
-D0:F8A0 entry Prop_HeroFallsInHeroWaitsUp
-D0:F8A9 entry Prop_HeroFallsInHeroWaitsLeft
-D0:F8AB entry Prop_HeroFallsInHeroWaitsSide
-D0:F8B4 entry Prop_HeroFallsInHeroWaitsRight
+D0:F897 entry Prop_HeroWaitsDown
+D0:F8A0 entry Prop_HeroWaitsUp
+D0:F8A9 entry Prop_HeroWaitsLeft
+D0:F8AB entry Prop_HeroWaitsSide
+D0:F8B4 entry Prop_HeroWaitsRight
 D0:F8B8 routine Prop_SoulFloats
 D0:F8BF routine Prop_SoulVanishes
 D0:F8D3 local bursts
@@ -46,8 +46,8 @@ D0:F9DD data Prop_SpearsLeftAlwaysHeader
 D0:F9E2 routine Prop_SpearsLeftAlwaysScript
 D0:F9F0 entry Prop_PushFromMiddleScript
 D0:F9F4 entry Prop_PushScript
-D0:FA05 entry Prop_SpearsLeftAlwaysPushRests
-D0:FA15 entry Prop_SpearsLeftAlwaysPushReset
+D0:FA05 entry Prop_PushRests
+D0:FA15 entry Prop_PushReset
 D0:FA18 local count
 D0:FA26 local test
 D0:FA3C local up
@@ -67,7 +67,7 @@ D0:FAD2 routine Prop_PushLeft
 D0:FAE0 local step
 D0:FAF9 routine Prop_PushRight
 D0:FB07 local step
-D0:FB1E entry Prop_SpearsLeftAlwaysPushEnds
+D0:FB1E entry Prop_PushEnds
 D0:FB29 routine Prop_LockHero
 D0:FB39 routine Prop_HeroLockedScript
 D0:FB41 routine Prop_UnlockHero

@@ -18,10 +18,10 @@ D0:8DA9 local heroNear
 D0:8DDE table Tower_Gate1Answers
 D0:8DE4 local forFriends
 D0:8DF6 local inHurry
-D0:8E06 entry Tower_Gate1Gate1Lets
-D0:8E18 entry Tower_Gate1Gate1Opens
-D0:8E30 entry Tower_Gate1Gate1Open
-D0:8E38 entry Tower_Gate1GateFace
+D0:8E06 entry Tower_Gate1Lets
+D0:8E18 entry Tower_Gate1Opens
+D0:8E30 entry Tower_Gate1Open
+D0:8E38 entry Tower_GateFace
 D0:8E68 local silent
 D0:8E71 local speaks
 D0:8E93 local faceGoes
@@ -40,7 +40,7 @@ D0:91DD local fromAbove
 D0:91EC local mayEnter
 D0:91FB local opens
 D0:9213 local open
-D0:921B entry Tower_GateGateClosedForGood
+D0:921B entry Tower_GateClosedForGood
 D0:9264 data Tower1_GrateHeader
 D0:9269 routine Tower1_GrateScript
 D0:9275 local opens
@@ -88,7 +88,7 @@ D0:9918 data Tower2_JewelStatueLeftHeader
 D0:991D routine Tower2_JewelStatueLeftScript
 D0:9948 local rightPlace
 D0:9952 entry Tower2_JewelStatueLeftWrongPlace
-D0:995A entry Tower2_JewelStatueLeftStatueStands
+D0:995A entry Tower2_JewelStatueStands
 D0:9982 data Tower2_JewelStatueRightHeader
 D0:9987 routine Tower2_JewelStatueRightScript
 D0:99B2 local rightPlace
@@ -163,7 +163,7 @@ D0:9EB7 routine Tower3_SwarmHuballScript
 D0:9EF7 data Tower3_FirstPlateFromRightHeader
 D0:9EFC routine Tower3_FirstPlateFromRightScript
 D0:9F01 data Tower3_PlateFromRightHeader
-D0:9F06 routine Tower3_PlateFromRightPlateWaitsRight
+D0:9F06 routine Tower3_PlateWaitsRight
 D0:9F16 local notYet
 D0:9F17 local slides
 D0:9F28 data Tower3_PlateFromLeftHeader
