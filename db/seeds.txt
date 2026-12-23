@@ -561,3 +561,8 @@ unit E2:8000-E3:0000
 # Two palettes of 15 colours that D0:8EB5 and D0:8ED0 fade into each other. The second fade counts 16 colours: the last
 # is the word behind the palette, the first of the walking paths there, and colour $E0 gets it
 unit CF:18BC-CF:18FE
+
+# The two maps of spell 2, 64 rows each. Its screen scrolls up to the end, and CD:9C3B then builds one row more, of
+# the $40 bytes behind the map. The row is not on the screen, but it is written to VRAM
+unit EA:E7E1-EA:F821
+unit EB:8000-EB:9040

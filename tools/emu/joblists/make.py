@@ -22,6 +22,7 @@ import emu                                                      # noqa: E402  (t
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONTROL, SAVED = "build/emu/states/control.mss", "build/emu/states/saved.mss"
 LIFE = [["7E065D", "E703"], ["7E0657", "E703"]]                 # 999 of 999, written every frame
+STRONG = [["7E0662", "4000"]]                                   # strength 64: with it the weapons 81, 84, 98 and 9B win with each of the seeds 0-15
 BOSSES = {0x123: 0x3C, 0x14D: 0x3E, 0x16F: 0x3F, 0x170: 0x42, 0x18B: 0x49, 0x231: 0x45, 0x24C: 0x44, 0x277: 0x43}     # map: enemy with the
 #                                                 most experience to win there (table CD:BCC3), of those the lists met
 WEAPONS, ARMOURS = range(0x80, 0x9C), range(0xA0, 0xBC)
@@ -30,6 +31,9 @@ POINTS = {0x001: (0, 0), 0x004: (296, 96), 0x022: (0, 0), 0x023: (0, 0), 0x024: 
 
 PASSES_ON = {0x15F: 0x15E, 0x1EB: 0x1EC, 0x3FB: 0x3FA}         # maps whose script asks for the next map before the change to them is over:
 #                                                 the main loop never runs there, the job has to reach the next one
+
+
+FLAGS_PASS_ON = {**PASSES_ON, 0x005: 0x002}                     # with the flags of its job map 005 does so too
 
 
 def exists(rom):
@@ -61,8 +65,8 @@ def job(i, action, frames, require, **more):
     return d
 
 
-def visit(i, m, doors, frames, seed, **more):
-    return job(i, dict(warp(m, doors), items=["10"], wear=arms(seed)), frames, [{"map": "%03X" % PASSES_ON.get(m, m)}],
+def visit(i, m, doors, frames, seed, passes_on=PASSES_ON, **more):
+    return job(i, dict(warp(m, doors), items=["10"], wear=arms(seed)), frames, [{"map": "%03X" % passes_on.get(m, m)}],
                profile="visit", seed=seed, input_after=140, repoke=LIFE, **more)
 
 
@@ -78,7 +82,7 @@ def main():
         rom = f.read()
     doors, maps = emu.doors(rom), exists(rom)
     write("maps.jsonl", [visit("map_%03X" % m, m, doors, 600, m) for m in maps])
-    write("flags.jsonl", [visit("flags_%03X" % m, m, doors, 600, m + 0x1000, mix=m) for m in maps])
+    write("flags.jsonl", [visit("flags_%03X" % m, m, doors, 600, m + 0x1000, FLAGS_PASS_ON, mix=m) for m in maps])
 
     extra = []
     bag = lambda k: ["%02X" % v for v in range(0x10 + k % 6 * 8, 0x10 + k % 6 * 8 + 8)] + \
@@ -90,10 +94,9 @@ def main():
         i = "%02X" % n
         extra.append(job("item_%s" % i, dict(warp(0x101, doors), items=[i], wear={"weapon": "81", "item": i}), 420,
                          [{"map": "101"}, {"has": i}], profile="buttons", seed=n, input_after=140, repoke=LIFE))
-    # the first number is the seed of the profile: one with which an enemy is defeated in the time there is
-    for n, name in ((2, "81"), (0x84, "84"), (0x88, "88"), (0x8C, "8C"), (0x90, "90"), (0x94, "94"), (15, "98"), (0x9B, "9B")):
-        extra.append(job("fight_%s" % name, dict(warp(0x102, doors), wear={"weapon": name, "armour": "A5"}), 900,
-                         [{"map": "102"}, {"won": True}], profile="visit", seed=n, input_after=140, repoke=LIFE))
+    for n in (0x81, 0x84, 0x88, 0x8C, 0x90, 0x94, 0x98, 0x9B):
+        extra.append(job("fight_%02X" % n, dict(warp(0x102, doors), wear={"weapon": "%02X" % n, "armour": "A5"}), 900,
+                         [{"map": "102"}, {"won": True}], profile="visit", seed=n, input_after=140, repoke=LIFE + STRONG))
     for m, e in BOSSES.items():
         extra.append(dict(visit("boss_%03X" % m, m, doors, 1800, m), require=[{"map": "%03X" % m}, {"enemy": "%02X" % e}]))
     for name, script in (("load", "load"), ("copy", "copy"), ("erase", "erase"), ("title", "title")):

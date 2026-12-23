@@ -1,0 +1,85 @@
+# Sample for everyday changes: `jobcmp.py run --sample`. Lines: LIST ID  # what the job was chosen for.
+# Chosen by `jobcmp.py sample` (docs/emulator.md, "The sample"). 83 jobs, 66847 frames per ROM, 3 of them (600 frames each) by hand.
+menu.jsonl box_item_door  # action flags+items+money, coverage set forced, field inputs, group box of menu.jsonl, input none, port 2 none, requires menu, state control
+extra.jsonl item_35  # action entry+items+warp+wear, field repoke, group item of extra.jsonl, input buttons, requires has, requires map
+flags.jsonl flags_3C7  # action at+items+warp+wear, field mix, group flags of flags.jsonl, input visit
+maps.jsonl map_44F  # group map of maps.jsonl
+flags.jsonl flags_005  # 4874 code bytes no job above runs
+flags.jsonl flags_135  # 2697 code bytes no job above runs
+flags.jsonl flags_123  # 2606 code bytes no job above runs
+flags.jsonl flags_19E  # 2174 code bytes no job above runs
+maps.jsonl map_24A  # 1907 code bytes no job above runs
+flags.jsonl flags_140  # 1851 code bytes no job above runs
+flags.jsonl flags_026  # 1745 code bytes no job above runs
+maps.jsonl map_24C  # 1597 code bytes no job above runs
+maps.jsonl map_3A1  # 1401 code bytes no job above runs
+maps.jsonl map_201  # 1365 code bytes no job above runs
+maps.jsonl map_10A  # 1324 code bytes no job above runs
+flags.jsonl flags_228  # 1247 code bytes no job above runs
+maps.jsonl map_007  # 1227 code bytes no job above runs
+maps.jsonl map_245  # 1205 code bytes no job above runs
+maps.jsonl map_170  # 1172 code bytes no job above runs
+flags.jsonl flags_022  # 1119 code bytes no job above runs
+flags.jsonl flags_21C  # 1058 code bytes no job above runs
+maps.jsonl map_281  # 983 code bytes no job above runs
+maps.jsonl map_167  # 948 code bytes no job above runs
+maps.jsonl map_2BE  # 861 code bytes no job above runs
+maps.jsonl map_23D  # 826 code bytes no job above runs
+maps.jsonl map_17B  # 802 code bytes no job above runs
+flags.jsonl flags_1DC  # 801 code bytes no job above runs
+maps.jsonl map_231  # 782 code bytes no job above runs
+maps.jsonl map_2D2  # 781 code bytes no job above runs
+maps.jsonl map_156  # 773 code bytes no job above runs
+maps.jsonl map_1A5  # 716 code bytes no job above runs
+maps.jsonl map_23F  # 677 code bytes no job above runs
+flags.jsonl flags_158  # 661 code bytes no job above runs
+flags.jsonl flags_117  # 634 code bytes no job above runs
+flags.jsonl flags_1D8  # 631 code bytes no job above runs
+maps.jsonl map_2D7  # 621 code bytes no job above runs
+maps.jsonl map_005  # 607 code bytes no job above runs
+maps.jsonl map_196  # 589 code bytes no job above runs
+flags.jsonl flags_3D8  # 587 code bytes no job above runs
+maps.jsonl map_06D  # 581 code bytes no job above runs
+flags.jsonl flags_1EF  # 568 code bytes no job above runs
+maps.jsonl map_1C1  # 545 code bytes no job above runs
+maps.jsonl map_13A  # 539 code bytes no job above runs
+maps.jsonl map_004  # 515 code bytes no job above runs
+maps.jsonl map_28B  # 506 code bytes no job above runs
+maps.jsonl map_42C  # 476 code bytes no job above runs
+maps.jsonl map_048  # 460 code bytes no job above runs
+maps.jsonl map_32F  # 451 code bytes no job above runs
+maps.jsonl map_00A  # 451 code bytes no job above runs
+flags.jsonl flags_276  # 447 code bytes no job above runs
+maps.jsonl map_04C  # 441 code bytes no job above runs
+flags.jsonl flags_1BE  # 438 code bytes no job above runs
+maps.jsonl map_23B  # 434 code bytes no job above runs
+flags.jsonl flags_18B  # 428 code bytes no job above runs
+flags.jsonl flags_12B  # 412 code bytes no job above runs
+flags.jsonl flags_1DA  # 393 code bytes no job above runs
+maps.jsonl map_12B  # 391 code bytes no job above runs
+flags.jsonl flags_11D  # 391 code bytes no job above runs
+legit.jsonl save_again  # action none, coverage set legit, requires player, state saved
+extra.jsonl fight_9B  # action entry+warp+wear, group fight of extra.jsonl, requires won
+extra.jsonl games_load  # action at+warp, requires path
+menu.jsonl box_magirock  # action entry+flags+items+money+warp
+extra.jsonl menu_9  # group menu of extra.jsonl, option start of buttons
+extra.jsonl menu_3  # 615 code bytes no job above runs
+spells.jsonl spell_15  # action entry+flags+items+warp+wear, group spell of spells.jsonl, requires exec
+spells.jsonl spell_14  # 1538 code bytes no job above runs
+spells.jsonl spell_12  # 1348 code bytes no job above runs
+spells.jsonl spell_02  # 1057 code bytes no job above runs
+spells.jsonl spell_11  # 770 code bytes no job above runs
+spells.jsonl spell_08  # 768 code bytes no job above runs
+spells.jsonl spell_10  # 670 code bytes no job above runs
+menu.jsonl box_shop  # action at+facing+flags+money+warp
+menu.jsonl box_spell_useless  # field pokes
+extra.jsonl defeat  # action entry+warp, field late_pokes, requires ram
+menu.jsonl box_trash_important  # action flags+items+money+wear
+extra.jsonl boss_277  # group boss of extra.jsonl, requires enemy
+extra.jsonl boss_123  # 1257 code bytes no job above runs
+extra.jsonl boss_18B  # 1163 code bytes no job above runs
+menu.jsonl box_options  # 2368 code bytes no job above runs
+menu.jsonl box_plan  # 1635 code bytes no job above runs
+maps.jsonl map_115  # by hand: the only job found that shows the word behind CF:18DE, which a fade reads
+maps.jsonl map_38D  # by hand: waits for the sound CPU, the line of explained.txt
+flags.jsonl flags_3D9  # by hand: a write of the NMI between other ones, --apart of verdict.py
