@@ -1,6 +1,7 @@
 # Operands written by name. Format: docs/database.md of the toolkit.
 D7:80DE .loword(~AF_HIDDEN)
 D7:810B AF_HIDDEN
+D7:82E4 AF_COLLIDES
 D7:8506 .loword(~AF_HIDDEN)
 D7:850F AF_RUN_NESTED
 D7:8578 AF_HIDDEN

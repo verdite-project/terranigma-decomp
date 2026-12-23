@@ -62,9 +62,9 @@ callers, or every use of a RAM address. The source is sorted in folders: `engine
 | ROM | byte-identical | `python tools/build.py --build-dir build/x --strict-assets` |
 | Data | 4,347 ranges rebuilt from decoded files | the same |
 | Code found | 291,234 bytes | `python tools/dis/trace.py` |
-| Names | 23,594 of 25,299 labels | `python tools/lint.py` |
+| Names | 24,025 of 25,299 labels | `python tools/lint.py` |
 
-- All code is sorted into modules with names. The labels without a name are mostly data and branch targets.
+- All code is sorted into modules with names. The labels without a name are branch targets inside routines.
 - Calls of the engine (`COP #n`) are one line each, by name: `COP_WAIT 60`, `COP_IF_FLAG SET | FLAG_X, @target`. The services are declared in
   `db/services.txt`. Maps, items, songs and sounds in them are still numbers.
 - Code and data can move. On a ROM with everything moved and on one with bytes inserted, all 911 maps, hundreds of them again with other story

@@ -1,4 +1,5 @@
 # Operands written by name. Format: docs/database.md of the toolkit.
+C9:EAAF AF_OFF_SCREEN
 C9:EBF1 .loword(~AF_HIDDEN)
 C9:EC01 AF_HIDDEN
 C9:EC15 .loword(~AF_HIDDEN)

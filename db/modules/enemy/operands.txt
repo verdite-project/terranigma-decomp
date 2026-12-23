@@ -277,6 +277,7 @@ CE:DBEF .loword(~AF_HIDDEN)
 CE:DC17 .loword(~AF_HIDDEN)
 CE:DC40 AF_HIDDEN
 CE:DC45 AF_HIDDEN
+CE:DC4A .loword(~AF_HIDDEN)
 CE:DC7E AF_OFF_SCREEN
 CE:DE71 AF2_SORT_LAST
 CE:DECB AF2_SORT_LAST
@@ -673,7 +674,9 @@ CF:E548 .bankbyte(Boss_DarkGaia_OrbSplit)
 # <address> <expression>
 D8:C820 ^Enemy_ApePair_Throws
 D8:C82F ^Enemy_ApePair_GetsThrown
+D8:CEE1 AF_FROZEN
 D8:D237 ^Enemy_Dungun_Explodes
+D8:D82C AF_OFF_SCREEN
 D8:E122 ^Enemy_ForestBlob_Splits
 D9:80F2 .loword(~AF2_NO_DAMAGE)
 D9:8174 .loword(~AF2_NO_DAMAGE)

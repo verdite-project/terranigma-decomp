@@ -91,8 +91,8 @@ C7:E0B9 head horizon and for the haze (COLDATA). This one: the haze EndFloor_Haz
 C7:E11D head Each frame: horizon floorTop = $158 - scrollY2, at most 224 (then the fixed tables
 C7:E11D head EndFloor_AllSky ..). The haze begins 21 lines higher.
 C7:E1E8 head The last picture: as the first with EndFloor_HazeB.
-C7:E1FB head The third.
-C7:E211 head The second.
+C7:E1FB head Floor of the third picture, above the clouds; the haze as in the second (EndFloor_HazeInit).
+C7:E211 head Floor of the second picture, along the railway.
 C7:E222 head Common part of the three.
 C7:E278 head The fourth: seen from straight above at first (floorStep 0), without haze.
 C7:E329 head One entry for the whole screen: BGMODE, TM, COLDATA.

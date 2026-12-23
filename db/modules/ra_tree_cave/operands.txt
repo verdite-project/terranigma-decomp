@@ -1,4 +1,6 @@
 # Operands written by name. Format: docs/database.md of the toolkit.
+D7:C14F AF_COLLIDES
+D7:C1E3 AF_OFF_SCREEN
 D7:C1FF .loword(~AF_HIDDEN)
 D7:C231 AF_HIDDEN
 D7:C245 AF2_SORT_FIRST

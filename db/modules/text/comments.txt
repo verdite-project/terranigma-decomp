@@ -74,9 +74,9 @@ C5:8C28 head $E1 b effect, b delay, b rounds: as $DE for the first line, with re
 C5:8C9D head $E2 b: b pixels from glyph to glyph; bit 7 set = the normal 12.
 C5:8CB2 head $E3 w: name of the button that stands for pad bits w (buttonActionA ..). Original bug: when no button has them
 C5:8CB2 head it goes on in stream 1 (Text1_FetchCode).
-C5:8D01 head $E4 b: word b of TextWords1. No text uses it.
-C5:8D25 head $E5 b: calls word b of TextWords1.
-C5:8D49 head $E6 b: calls word b of TextWords2.
+C5:8D01 head $E4 b: word b of Dictionary1. No text uses it.
+C5:8D25 head $E5 b: calls word b of Dictionary1.
+C5:8D49 head $E6 b: calls word b of Dictionary2.
 C5:8D6D head State for place names: 8 slots at VRAM $4B00, palette 7, silent, glyphs start outside, no wait. Clobbers A.
 C5:8DA9 head Makes the textMotions of an effect. In: text2EffectParams, $04 = delay, $02 = bytes of records (12 a glyph).
 C5:8DA9 head Effects: offsets of an x list and a y list for each in Text2_EffectPaths. Clobbers A, X, $00, $1C, $22. Sets TEXT2_EFFECT.
@@ -123,9 +123,9 @@ C5:96AF head $DF: the normal window at the top.
 C5:96EF head $DC: colour 0.
 C5:96F9 head $DD w RAM, w: adds a number to a word in RAM.
 C5:970E head $E3 w: name of the button that stands for pad bits w (buttonActionA ..); nothing when no button does.
-C5:9775 head $E4 b: word b of TextWords1. No text uses it.
-C5:9799 head $E5 b: calls word b of TextWords1.
-C5:97BD head $E6 b: calls word b of TextWords2.
+C5:9775 head $E4 b: word b of Dictionary1. No text uses it.
+C5:9799 head $E5 b: calls word b of Dictionary1.
+C5:97BD head $E6 b: calls word b of Dictionary2.
 C5:97E1 head $DB: window of 22 tiles and 4 lines for the map screen.
 C5:981A head textSound = $28; without TEXT_PLAIN draws the frame around the window and fills it. Clobbers A, X, Y.
 C5:9895 head Writes the map word A into windowWidth words behind X. Out: X = the word behind them. Clobbers Y.

@@ -70,7 +70,7 @@ C6:FBE0 head Header of Tower_IntroGateScript.
 C6:FBE5 head The gate that hangs in its chains; comes down with introStep 1.
 C6:FC0C head The face on the closed gate: 300 frames after it has appeared introStep = 2.
 C6:FC43 head Task: colours of the face by COP_CROSS_FADE, 60 pieces of time.
-C6:FC6C head The light: arcs from side to side down the tower (COP_ARC), the last ones smaller, behind the things in front;
+C6:FC6C head The light: arcs from side to side down the tower (COP_ARC_INIT), the last ones smaller, behind the things in front;
 C6:FC6C head into the gate; introStep = 1, then stays.
 C6:FD1C head Script part for COP_CALL_SCRIPT: brightness 0 to 15, one step every 4 frames, into INIDISP with
 C6:FD1C head COP_WRITE_PPU_VAR; introBrightness counts along to 16. If introBrightness is negative Prologue_SkipScript has
