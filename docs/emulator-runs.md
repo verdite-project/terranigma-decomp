@@ -7,12 +7,12 @@ Everything below works from the tracked files, the ROM (`baserom.sfc`) and `make
 ## In short
 
 ```
-make sample                     # 59 jobs on the original and on two moved ROMs, about 3 minutes (3 and a half in a clean clone, where the original has to be played too)
-make milestone                  # 452 jobs, 10 to 15 minutes
+make sample                     # 59 jobs on the original and on three moved ROMs, about 5 minutes with 6 workers
+make milestone                  # 452 jobs, 25 minutes at the speed of the sample
 python tools/emu/jobcmp.py lint tools/emu/joblists/maps.jsonl               # checks a list without an emulator
 ```
 
-Both build the ROMs `rot` and `pad`, make the start states, play the jobs with 8 emulators and end with one line per ROM: identical, shifted, explained, different
+Both build the ROMs `rot` (`rotate`), `pad` (`pad=16,data=16`) and `shf` (`shuffle=1`), make the start states, play the jobs with 8 emulators (`WORKERS=6` for fewer) and end with one line per ROM: identical, shifted, explained, different
 ([below](#three-verdicts)). Exit status 0: no job is different and each did what it has to do. A run that was stopped goes on with the same command.
 
 | list | jobs | frames per ROM | code bytes run | of those of all lists |
@@ -143,6 +143,26 @@ Five tools say why a job differs:
 
 On `rotate=256` every address keeps its low byte. What differs on `rotate` and not on `rotate=256` depends on that byte only: it is timing, not a wrong address.
 
+### Which moved ROMs
+
+| Layout | Moves | What it is for |
+|---|---|---|
+| `rotate` | 3.7 MB | each bank goes round by one file, so whole files change place |
+| `pad=16,data=16` | 0.5 MB | small distances, and hardly any timing: every job should be identical |
+| `shuffle=1` | 3.8 MB, 8,830 neighbours parted | every routine and table has another neighbour. It moves half banks that the first two leave alone (DD:8000, DE:8000), and by odd distances |
+| `rotate=256`; `shuffle=1,keep=256` | 1.2 MB; 0.8 MB | low bytes of addresses stay, and with them the timing. Most code moves, but few neighbours are parted: they tell timing from a fault and are no test of their own here. Not part of `make sample` |
+| `shuffle=2,labels` | 3.8 MB | also cuts tables at the names inside them. For a change of the names of tables |
+
+`shuffle=1` found what the others had let pass on the same jobs: a set of the player's tiles that is read $220 bytes past its end (`spell_02`, `boss_123`; [survey.md](survey.md#what-keeps-its-place)).
+
+An edited game moves as well. This one shows the longer texts, and is equal to the edited game that did not move in video, apu, spc and ppu:
+
+```
+python tools/formats/text/editproof.py
+python tools/build.py --build-dir build/text-shf --mod --assets build/text-edit/tree --shift shuffle=1
+python tools/emu/compare.py --a build/text-edit/terranigma.sfc --b build/text-shf/terranigma.sfc --inputs inputs/scout.inp --channels video,apu,spc,ppu
+```
+
 ### State
 
 The complete lists were played at commit 9607480: all of `maps.jsonl`, `extra.jsonl`, `legit.jsonl`, `menu.jsonl` and `spells.jsonl`, and 329 of the 911 jobs of `flags.jsonl` (every fourth and those of the two short lists):
@@ -169,7 +189,19 @@ Of the 136 that differ there, 133 differ at the two known bytes of VRAM only. Th
 - **flags_026**: 8 bytes of VRAM for 56 frames. CD:850A copies rows of a world map from the bank in `$0883`, and on this map that is 0: the rows come from bank 0, where work RAM and code lie, on the original too.
 - **flags_2CD**: 14 bytes in one frame that ends while the row of a world map is on its way to VRAM (C6:A66E).
 
-`start.inp`, `scout.inp` and `walk.inp` with `python tools/emu/compare.py --a baserom.sfc --b ROM --inputs inputs/NAME.inp --channels video,apu,spc,ppu,wram_safe`: no difference on the three ROMs.
+**Shuffled ROMs**, played with the facts that they found in the database (`verdict.py`, `ppubytes.py`):
+
+| List | ROM | Jobs | identical | shifted | explained |
+|---|---|---:|---:|---:|---:|
+| `sample.txt` | `rotate` / `pad` / `shuffle=1` | 59 | 25 / 59 / 22 | 33 / 0 / 37 | 1 / 0 / 0 |
+| `milestone.txt` | `shuffle=1` | 452 | 230 | 221 | 1 (flags_112) |
+| every third job of `maps.jsonl` that is not in `milestone.txt` | `shuffle=3` | 218 | 149 | 69 | |
+| the same | `shuffle=2,labels` | 218 | 148 | 70 | |
+
+In the 218 map jobs the picture memory differs at the known bytes only, but for one byte in one frame (map_10E). In `milestone.txt` seven more jobs differ in one frame, by the bytes of a transfer under way: each holds the value of the frame before or
+behind. The rest are flags_026 and flags_112 (below).
+
+`start.inp`, `scout.inp` and `walk.inp` with `python tools/emu/compare.py --a baserom.sfc --b ROM --inputs inputs/NAME.inp --channels video,apu,spc,ppu,wram_safe`: no difference on `rotate`, `rotate=256`, `pad`, `shuffle=1` and `shuffle=1,keep=256`.
 `auditjobs.py` over `maps.jsonl` and `flags.jsonl` (at commit ecaf47a) found no address that the database does not know.
 
 ### Differences that remain, and why
@@ -179,10 +211,10 @@ Of the 136 that differ there, 133 differ at the two known bytes of VRAM only. Th
   another number of rounds. The sound CPU is spoken to some cycles earlier or later, and a transfer that is under way at the end of a frame has got to another byte.
 - **map_38D on rot** (explained). C7:8817 runs frames until the sound driver takes a command, and on rot that is two frames fewer. The 6,031 writes of the others are the same. The pictures come two frames earlier; for 20 frames
   those that also depend on `frameCounter` are other ones.
-- **flags_112 on pad and rot** (explained). An actor is drawn once before its first animation has given it a list of pieces. `Oam_DrawActor` (C0:EE68) then takes the list from address $000C of work RAM, counts 256 pieces and
+- **flags_112 on pad, rot and shf** (explained). An actor is drawn once before its first animation has given it a list of pieces. `Oam_DrawActor` (C0:EE68) then takes the list from address $000C of work RAM, counts 256 pieces and
   gets into the stack, where return addresses lie: some stray sprites for one frame, on the original too, and other ones when the code has moved.
 - **flags_1EB, flags_3D9 on rot** (shifted with `--apart`). A transfer to the sound CPU begins at another place between two writes of the NMI; the picture is the same in every frame.
-- **`ppu` on r256 and rot, VRAM $82D4 and $8254 only.** One byte of the address of the last glyph, read from work RAM by a copy that runs over the end of bank A2 ([survey.md](survey.md#what-keeps-its-place)). The DMA at C5:FC7C sends it.
+- **`ppu` on r256, rot and shf, VRAM $82D3, $82D4, $8253 and $8254 only.** The address of the last glyph, read from work RAM by a copy that runs over the end of bank A2 ([survey.md](survey.md#what-keeps-its-place)). The DMA at C5:FC7C sends it.
 - **`wram_safe` in the job lists** is shown by `jobcmp.py` and not judged: `inputs/wram_exclude.txt` was learned from the scripts, and the jobs use more cells for addresses.
 
 ## Cells and tables that the plug-in relies on

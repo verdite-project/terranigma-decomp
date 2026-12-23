@@ -68,6 +68,7 @@ callers, or every use of a RAM address. The source is sorted in folders: `engine
 - Calls of the engine (`COP #n`) are one line each, by name: `COP_WAIT 60`, `COP_IF_FLAG SET | FLAG_X, @target`. The services are declared in
   `db/services.txt`. Maps, items, songs and sounds in them are still numbers.
 - Code and data can move. On a ROM with everything moved and on one with bytes inserted, all 911 maps, hundreds of them again with other story
-  flags, and the menus, items, spells, fights and saved games were compared with the original. No open fault is known: what differs is timing, or has a
-  known cause (`make sample`, `make milestone`; [docs/emulator-runs.md](docs/emulator-runs.md)).
+  flags, and the menus, items, spells, fights and saved games were compared with the original; on ROMs with the routines and tables of each bank in
+  another order, 670 of these jobs. No open fault is known: what differs is timing, or has a known cause (`make sample`, `make milestone`;
+  [docs/emulator-runs.md](docs/emulator-runs.md)).
 - Many headers rest on reading the code alone; the pages say what was seen in a run.
