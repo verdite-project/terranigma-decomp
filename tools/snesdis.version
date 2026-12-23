@@ -1,5 +1,5 @@
 # The copy of the toolkit in tools/snesdis/ (`python tools/kit.py verify`). Do not edit either.
-commit 5f02ccee1ab37860c2346b25f8d0da26b3135617
+commit 82243e5759a327a5dd8ea4577195252132db5f1c
 tree 4fb7ba03cf2c5b2cc0bf7cfbdae8540e5a1f50f2
 file ace0a2f1deb77c55c79d65692cbf0abe79bd1405 __init__.py
 file af6380379faf1341dd959f638b72d42745b6e7ff __main__.py
