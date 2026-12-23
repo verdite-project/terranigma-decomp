@@ -18,6 +18,7 @@ from snesdis.c816 import OPS, to_off, canon, fa
 from snesdis.mapping import M
 from snesdis.model import analysis
 from snesdis.model.analysis import DP_MODES, ABS_MODES, LONG_MODES, AUTO_TOKEN_RE
+from snesdis.build import shuffle
 from snesdis import expr as exprmod
 from snesdis import hardware
 
@@ -59,11 +60,11 @@ def long_form(E, V, P):
     return None
 
 
-def far_statement(base, E, V, a24):
-    """The line for a 24-bit pointer field that names a24, by the label expression E (value V); or None. base: that of a
-    packed pointer (model/packed.py), or None."""
-    if base is not None:
-        s = packed.statement(E, V, a24, base)
+def far_statement(form, E, V, a24, old=0):
+    """The line for a 24-bit pointer field that names a24, by the label expression E (value V); or None. form: that of a
+    pointer that does not hold the address itself (model/packed.py), or None; old: its value, for the flags."""
+    if form is not None:
+        s = packed.statement(E, V, a24, form, old)
         return s and "    " + s
     f = long_form(E, V, a24)
     return f and "    .faraddr " + f
@@ -97,6 +98,9 @@ class MoveError(Exception):
 
 
 class Generator:
+    block_starts = frozenset()               # offsets where a block of --shift shuffle starts
+    _raw_cuts = None                         # sorted offsets where a piece of untyped data starts
+
     def __init__(self, prog, asset_files=None, shift=None, mod=None, out=None, moves=None):
         """asset_files: {(start off, end off): include path} for asset ranges whose built file
         is usable; ranges missing from it fall back to the ROM slice. None = trust every manifest.
@@ -123,6 +127,8 @@ class Generator:
         self.fill_seen = unreadfill.load()   # {(start off, end off): True when the original never read it}
         self._emitted = set()
         self._frame_defs_done = set()        # offsets whose frame-name definitions are written
+        self.block_starts = set()            # --shift shuffle: offsets where a block starts
+        self.reach = None                    # (shuffle.py)
         self.sym_sites = set()               # instructions whose operand was written as an expression
         self.sym_data = set()                # offsets of pointer-table entries written as label references
         self.sym_data_size = {}              # their sizes where not 3
@@ -163,10 +169,7 @@ class Generator:
     def _expand(self):
         """Areas for the banks the output has and the original has not, and the files that move there."""
         size = self.out.bank_size
-        new = {}
-        for off in range(M.size, self.out.size, size):
-            a = self.out.canon(off)
-            new[a >> 16] = ["BANK_%02X" % (a >> 16), a, min(size, self.out.size - off), "rom", 0xFF, []]
+        new = {self.out.canon(off) >> 16: (off, {}) for off in range(M.size, self.out.size, size)}     # {bank: (offset, {run bank: [region]})}
         by_path = {r.path: r for r in self.p.regions}
         for path, bank in self.moves.items():
             r = by_path.get(path)
@@ -177,17 +180,34 @@ class Generator:
                     path, bank, " ".join("%02X" % b for b in new)))
             if getattr(r, "fixed", False) or r.image != "rom":
                 raise MoveError("%s cannot move: it is %s" % (path, "`fixed`" if r.image == "rom" else "no part of the ROM"))
-            if r.run != r.start >> 16:
-                raise MoveError("%s cannot move: it runs in bank $%02X, a mirror of its own; only files that are "
-                                "assembled at their canonical address can" % (path, r.run))
-            area = next(a for a in self.areas if r in a[5])
-            area[5].remove(r)
-            to = new[bank]
-            to[5].append(r)
-            r.segment = to[0]
-            if sum(x.offend - x.off for x in to[5]) > to[2]:
-                raise MoveError("%s does not fit into bank $%02X any more" % (path, bank))
-        self.all_areas += new.values()
+            # code that runs in a mirror of its bank keeps the distance: $8C for bank $CC is $B0 for bank $F0
+            run = bank ^ (r.start >> 16) ^ r.run
+            if self.out.rom_off(run << 16 | 0x8000) != self.out.rom_off(bank << 16 | 0x8000):
+                raise MoveError("%s cannot move: it runs in bank $%02X, and $%02X would be no mirror of bank $%02X" % (path, r.run, run, bank))
+            next(a for a in self.areas if r in a[5])[5].remove(r)
+            new[bank][1].setdefault(run, []).append(r)
+        names = {a[0] for a in self.areas}
+        for bank, (off, files) in new.items():
+            # an area for each half of a bank where files run in a mirror that shows the upper half alone
+            room = min(size, self.out.size - off)
+            whole = [run for run in files if self.out.whole_bank(run)] or [bank]
+            half = [run for run in files if not self.out.whole_bank(run)]
+            if len(whole) > 1 or len(half) > 1:
+                raise MoveError("bank $%02X: %s run in different mirrors of it (%s); give each its own bank" % (
+                    bank, " and ".join(rs[0].path for rs in files.values()), " ".join("$%02X" % run for run in files)))
+            for run, at, end in ([(whole[0], 0, 0x8000), (half[0], 0x8000, room)] if half else [(whole[0], 0, room)]):
+                name = "BANK_%02X" % run
+                while name in names:
+                    name += "_new"
+                names.add(name)
+                regs = files.get(run, [])
+                area = [name, run << 16 | (0x8000 if size == 0x8000 else at), end - at, "rom", 0xFF, regs]
+                for i, r in enumerate(regs):
+                    r.segment = name
+                    if sum(x.offend - x.off for x in regs[:i + 1]) > area[2]:
+                        raise MoveError("%s does not fit into bank $%02X any more%s" % (r.path, bank, ": code that runs in bank $%02X has only the "
+                                        "upper half" % half[0] if half else ""))
+                self.all_areas.append(area)
         self.areas = [a for a in self.all_areas if a[5]]
 
     def end_room(self, area):
@@ -382,6 +402,8 @@ class Generator:
         self.rot_cut = {}         # region off -> offset from which the region continues in the main segment
         self.rot_three = {}       # area name -> (b0, b1, b2): b1..b2 goes in front of b0..b1 (rotate=N)
         self.rot_whole = set()    # region offs emitted entirely into the area's _ROT segment
+        self.shuffled = {}        # area name -> what shuffle.plan() says about it
+        self.block_starts = set() # offsets where one of its blocks starts
         self.shift_report = []
         for area in self.areas:
             regs = area[5]
@@ -389,11 +411,20 @@ class Generator:
             fs = self._trailing_free(last)
             self.stop[last.off] = fs
             free = self.end_room(area)
+            crowded = False
+            if self.mod is not None:            # what got longer needs the room first
+                growth = sum(a.delta for a in self.mod.changed.values() if any(r.off <= a.o < r.offend for r in regs))
+                crowded, free = growth > free, max(0, free - max(0, growth))
             if last.offend > fs:
                 area[4] = p.img[last.offend - 1]
             if area[3] != "rom":
                 continue
             if shift.get("areas") and area[0] not in shift["areas"]:
+                continue
+            if shift.get("shuffle") is not None:
+                parts = self.shuffled[area[0]] = shuffle.plan(self, area, shift)
+                self.block_starts.update(o for x in parts for o in (x.starts if isinstance(x, shuffle.Run) else [x.off]))
+                self._note_end(area, False, any(isinstance(x, shuffle.Run) and x.movable() for x in parts))
                 continue
             # padding
             want = []
@@ -422,6 +453,9 @@ class Generator:
             # data that goes on in the next bank must stay at the end of this one
             across = [(o, z) for (o, z, _f, _l) in self._edge_units() if o < last.offend and z > regs[0].off]
             if any(z > last.offend for (_o, z) in across):
+                want = []
+            if crowded and want:                                 # (then it takes the fill runs too)
+                self.shift_report.append((area[0], "no room", len(want), sum(n for (_o, n) in want), 0))
                 want = []
             need = sum(n for (_o, n) in want)
             wanted = need > free                                 # more room than the end of the area gives
@@ -522,6 +556,11 @@ class Generator:
                 if b > r.off:
                     self._cut_at[b] = seg
         self._pieces()
+
+    def rearranged(self):
+        """True when --shift itself moves something, beside what a changed size moves."""
+        return bool(self.rot_whole or self.rot_cut or self.rot_three or set(self.pads) - set(getattr(self, "align_pads", {})) or any(
+            order != sorted(order) for a in self.shuffled for order in [shuffle.layout(self, self.shuffled[a], self.shift["shuffle"])]))
 
     def _note_end(self, area, wanted, changed):
         """Keep what area_notes() says when the layout of the area changed, or room was missing."""
@@ -772,6 +811,11 @@ class Generator:
         for area in self.areas:
             cur = area[1]
             tail = []
+            if area[0] in self.shuffled:
+                for (a, b) in shuffle.layout(self, self.shuffled[area[0]], self.shift["shuffle"]):
+                    cur = self._walk(a, b, sorted({o for o in (*self.pads, *self.shrink) if a <= o < b} | {o for o in grow if a < o <= b}), cur)
+                self.area_end[area[0]] = cur
+                continue
             if area[0] in self.rot_three:
                 b0, b1, b2 = self.rot_three[area[0]]
                 for (lo, hi) in ((0, b0), (b1, b2), (b0, b1), (b2, float("inf"))):
@@ -791,7 +835,7 @@ class Generator:
                     continue
                 if r.off in self.rot_cut:
                     c = self.rot_cut[r.off]
-                    tail.append((r.off, c, [x for x in events if x < c]))
+                    tail.append((r.off, c, [x for x in events if x < c or x == c and x in grow]))
                     cur = self._walk(c, stop, [x for x in events if x >= c], cur)
                     continue
                 cur = self._walk(r.off, stop, events, cur)
@@ -1617,13 +1661,15 @@ class Generator:
         o = reg.off
         end = self.stop.get(reg.off, reg.offend)
         self._frame_defs_done = set()
+        if o in self.block_starts:
+            out.append((o, shuffle.BLOCK))
         lab0 = p.labels.get(o)
         if lab0 is None or lab0.cheap:
             self._frame_defs(o, out)            # a scope that starts with the file, not at a label
         while o < end:
             if kind[o] == 1:
                 ins = p.insn[o]
-                self._item_start(o, out)
+                self._item_start(o, out, state)
                 self._label_lines(o, out, state)
                 # .a8/.a16/.i8/.i16 are written where the width matters (before an immediate
                 # operand) and right after the REP/SEP that changes it
@@ -1699,7 +1745,7 @@ class Generator:
         for (ms, me, what, obj) in marks:
             if ms > o:
                 self._emit_raw(reg, o, ms, out, state)
-            self._item_start(ms, out)
+            self._item_start(ms, out, state)
             if what == "table":
                 self._emit_table(ms, me, obj.entries, obj.size, out, state, jump=True, minus1=obj.minus1)
             elif what == "asset":
@@ -1883,7 +1929,7 @@ class Generator:
             if size == 2 and (V & 0xFFFF) == (a24 & 0xFFFF):
                 text = "    .addr .loword(%s)" % E
             elif size == 3:
-                text = far_statement(self.p.packed.get(o), E, V, a24)
+                text = far_statement(self.p.packed.get(o), E, V, a24, int.from_bytes(self.p.img[o:o + 3], "little"))
         if text is None:
             img = self.p.img
             text = "    .byte " + ", ".join("$%02X" % b for b in img[o:o + size])
@@ -1924,10 +1970,12 @@ class Generator:
                 self.slices[name] = (rs, re_ - rs)
 
     def _cut_at_aligns(self, segs):
-        """An `align` line can name a label in the middle of untyped data: a piece starts there, so that padding fits in front."""
+        """An `align` line can name a label in the middle of untyped data: a piece starts there, so that padding fits in front.
+        A block of --shift shuffle can start there too."""
         out = []
+        cuts = sorted(self._align_starts) if self._raw_cuts is None else self._raw_cuts
         for (a, b, fill) in segs:
-            for c in sorted(o for o in self._align_starts if a < o < b):
+            for c in cuts[bisect.bisect_right(cuts, a):bisect.bisect_left(cuts, b)]:
                 out.append((a, c, fill))
                 a = c
             out.append((a, b, fill))
@@ -1953,7 +2001,7 @@ class Generator:
         i = bisect.bisect_right(self._param_starts, s) - 1
         if i >= 0 and s < self._param_ends[i]:              # parameters of a COP or BRK that is not written as a call
             stop = min(e, self._param_ends[i])
-            self._item_start(s, out)
+            self._item_start(s, out, state)
             self._emit_bytes(s, stop, out, state)
             if stop == e:
                 return
@@ -1978,7 +2026,7 @@ class Generator:
         if nf < e:
             segs.append((nf, e, False))
         for (a, b, fill) in self._cut_at_aligns(segs):
-            self._item_start(a, out)
+            self._item_start(a, out, state)
             if fill:
                 self._emit_fill(a, b, out, state)
             elif has_code and e - s <= RAW_INLINE_MAX:
@@ -2021,14 +2069,20 @@ class Generator:
             for (co, ce), ch in self.mod.changed.items():
                 if ch.delta:
                     self.grow[ce] = self.grow.get(ce, 0) + ch.delta
+            self._pieces()
+            self.__dict__.pop("_piece_starts", None)
         self._keep_alignment()
         self._align_starts = set(to_off(s) for (s, _e, _n, _f, _l) in self.db.aligns)
+        self._raw_cuts = sorted(self._align_starts | self.block_starts)
         self.item_starts = set()
         self._align_done = set()
 
-    def _item_start(self, o, out):
-        """Hooks before the item at `o`: padding of a shifted build, and the switch back to the main
-        segment where the moved piece of a rotated area ends."""
+    def _item_start(self, o, out, state):
+        """Hooks before the item at `o`: padding of a shifted build, the switch back to the main
+        segment where the moved piece of a rotated area ends, and the start of a block that shuffle puts elsewhere."""
+        if o in self.block_starts and o != self.p.region_of(o).off:      # (emit_region writes that one)
+            out.append((o, shuffle.BLOCK))
+            state[0] = state[1] = None           # other code may come before it: say the register widths again
         reg_cut = self._cut_at.get(o)
         if reg_cut is not None:
             out.append((None, ""))
@@ -2048,12 +2102,13 @@ class Generator:
             name = self.align_marker_name(o)
             out.append((None, "    .export %s\n%s = *" % (name, name)))
 
-    def source(self, reg, body=None):
+    def source(self, reg, body=None, regs=None):
+        """regs: all the files whose lines `body` holds (a shuffled area is one file)."""
         if body is None:
             body = self.emit_region(reg)
         p = self.p
-        exports = [p.labels[o].name for o in self.lab_offs[bisect.bisect_left(self.lab_offs, reg.off):
-                                                             bisect.bisect_left(self.lab_offs, reg.offend)]
+        exports = [p.labels[o].name for r in regs or (reg,)
+                   for o in self.lab_offs[bisect.bisect_left(self.lab_offs, r.off):bisect.bisect_left(self.lab_offs, r.offend)]
                    if p.labels[o].exported]
         out = ["; %s" % reg.path,
                "; %s-%s%s" % (fa(reg.start), fa(reg.end),
@@ -2102,7 +2157,7 @@ class Generator:
             "; Shared macros.",
             ";",
             *MIRROR_NOTE[M.mode],
-            *([""] + packed.MACRO if self.p.packed or any(q.lin is not None for fs in self.db.forms.values() for f in fs for q in f.params) else []),
+            *packed.macros(set(self.p.packed.values()) | (self.mod.told_forms() if self.mod is not None else set()) | {q.lin for fs in self.db.forms.values() for f in fs for q in f.params if q.lin is not None}),
             ""])
         if self.db.forms:
             longest = {}
@@ -2245,10 +2300,25 @@ class Generator:
         """-> {path relative to the output directory: text}."""
         self._prepare()
         files = {}
+        mixed = {r.off for a in self.areas if a[0] in self.shuffled for r in a[5]}
+        bodies = {}
         for reg in self.p.regions:
             if only is not None and reg.path not in only:
                 continue
+            if reg.off in mixed:
+                bodies[reg.off] = self.emit_region(reg)
+                continue
             files["src/" + reg.path] = self.source(reg)
+        for area in self.areas:
+            if area[0] in self.shuffled:
+                first = area[5][0]
+                files.update(("src/" + r.path, "; %s: its blocks are in %s, shuffled with those of the other files of the area\n" % (r.path, first.path))
+                             for r in area[5][1:])
+                files["src/" + first.path] = self.source(first, [(None, t) for t in shuffle.assemble(self, area, bodies)], area[5])
+        if mixed:
+            self._pieces()                       # a planned place at which no line starts was taken back
+            if hasattr(self, "_piece_starts"):
+                del self._piece_starts
         if only is None:
             for o in self.lab_offs:
                 if o not in self._emitted:
