@@ -1,6 +1,6 @@
 # Evegreen and the cave of Ra Tree
 
-Modules `evergreen` (bank D6), `ra_tree_cave` and `souls` (bank D7), two unused scripts among them. Monsters of the cave: [monsters.md](monsters.md).
+Modules `evegreen` (bank D6), `ra_tree_cave` and `souls` (bank D7), two unused scripts among them. Monsters of the cave: [monsters.md](monsters.md).
 
 Plants, birds and animals talk to Ark until `$161` `FLAG_DARK_MORPH_BEATEN`; after it their texts are only dots.
 

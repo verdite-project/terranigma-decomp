@@ -1,6 +1,6 @@
 # Travel over the world map: on foot, by ship, by plane, on the bird <address> <kind> <name>
 C4:DEA5 data WorldWalker_Header
-C4:DEAA routine WorldWalker_Main
+C4:DEAA routine WorldWalker_Script
 C4:DED4 routine World_Idle
 C4:DED7 routine WorldWalkPose_StandDown
 C4:DED9 local loop
@@ -81,12 +81,12 @@ C4:E33A local pose
 C4:E33C entry WorldWalkPose_ArriveSide
 C4:E346 routine World_LockExits
 C4:E3A6 data ViewCenter_Header
-C4:E3AB routine ViewCenter_Main
+C4:E3AB routine ViewCenter_Script
 C4:E3C2 routine Debug_ToggleControllerWork
 C4:E3D0 local toggle
 C4:E3E4 local released
 C4:E3E8 data WorldShip_Header
-C4:E3ED routine WorldShip_Main
+C4:E3ED routine WorldShip_Script
 C4:E438 local wait
 C4:E448 routine WorldShipPose_RestDown
 C4:E44A local loop
@@ -171,7 +171,7 @@ C4:E87C routine WorldShip_ArriveLeft
 C4:E88A local pose
 C4:E88C entry WorldShipPose_ArriveSide
 C4:E895 data WorldPlane_Header
-C4:E89A routine WorldPlane_Main
+C4:E89A routine WorldPlane_Script
 C4:E8CE routine WorldPlanePose_HoverDown
 C4:E8D6 local loop
 C4:E8E6 local middle
@@ -263,14 +263,14 @@ C4:F106 routine WorldPlane_Horizon
 C4:F13D local left
 C4:F14F local top
 C4:F159 data WorldSmallMap_Header
-C4:F15E routine WorldSmallMap_Main
+C4:F15E routine WorldSmallMap_Script
 C4:F188 local place
 C4:F1BB local delete
 C4:F1BE local done
 C4:F1BF routine WorldSmallMap_Marker
 C4:F213 local done
 C4:F214 data WorldBird_Header
-C4:F219 routine WorldBird_Main
+C4:F219 routine WorldBird_Script
 C4:F27B local carried
 C4:F284 routine WorldBird_Heading00
 C4:F28F routine WorldBird_Heading01

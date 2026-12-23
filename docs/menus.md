@@ -144,6 +144,6 @@ one that the original seems to read past the end of bank E2.
 ## Open
 
 - C5:D197-D28F, better or worse than what is worn and the marks on it, belong here but are in module `battle`: they lie behind the end of the range.
-- Script flag $FF ("no spells here") is set by scripts that were not looked for.
+- Script flag $FF ("no spells here") is set in the fights with the bosses (Parasite, Gossie, Dark Morph, Dark Gaia, the old lion) and in some scenes, and cleared behind them: `python tools/game/mapscripts.py flags 0FF`.
 - The word at +$4FE of a slot has no known use.
 - Which story hides behind keeper numbers other than 3: they pick texts.

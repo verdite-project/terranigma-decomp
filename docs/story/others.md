@@ -8,6 +8,6 @@
 
 **Visions** (module `visions`): Kumari's call for the geniuses in the night of the King's death; the Elder's farewell after the attack on Neotokio, after which Ark wakes in Lhasa.
 
-**Mermaids** (module `mermaids`), map `$21D`: two of the freed mermaids (`$169`) give the WaterPin (`$25E`).
+**Mermaids** (module `mermaid_tower`, file `gift`), map `$21D`: two of the freed mermaids (`$169`) give the WaterPin (`$25E`).
 
 **On many maps** (module `mapcommon`): save points, and the counters of the three airports.

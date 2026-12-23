@@ -6,7 +6,7 @@ D5:E8F5 entry Leftover_ChooserAMap32F
 D5:E902 entry Leftover_ChooserAMap057
 D5:E90F entry Leftover_ChooserAMap0BD
 D5:E91C entry Leftover_ChooserATalk
-D5:E963 data Leftover_ChooserAChoices
+D5:E963 data Leftover_ChooserAAnswers
 D5:E96D entry Leftover_ChooserANo
 D5:E974 entry Leftover_ChooserAFirst
 D5:E988 entry Leftover_ChooserASecond
@@ -19,7 +19,7 @@ D5:EA07 entry Leftover_ChooserBMap399
 D5:EA14 entry Leftover_ChooserBMap356
 D5:EA21 entry Leftover_ChooserBMap36F
 D5:EA2E entry Leftover_ChooserBTalk
-D5:EA79 data Leftover_ChooserBChoices
+D5:EA79 data Leftover_ChooserBAnswers
 D5:EA83 entry Leftover_ChooserBNo
 D5:EA8A entry Leftover_ChooserBFirst
 D5:EA9E entry Leftover_ChooserBSecond

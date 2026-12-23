@@ -1,5 +1,7 @@
 # Louran as it seems
 
+The same town by night: [louran_night.md](louran_night.md).
+
 Module `louran`, bank C9. Maps `$061`-`$070`: streets `$061`, inn `$063`-`$067` (front, dining, rooms), Temjin's house `$068`, Meilin's house `$06B`-`$06D`, shop, storage. The town is a mirage of Meilin; the dead town (maps `$1A4`-`$1AD`) is another module, only Temjin's grave and the things on two tables are here.
 
 1. The old man at the gate shows the way to the inn or to Meilin's house. Her mother names the way through the chimney (`FLAG_MEILIN_ROOM_TOLD`).

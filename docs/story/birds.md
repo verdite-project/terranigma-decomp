@@ -18,7 +18,7 @@ Modules `sanctuar`, `kingnest`, `windvale`, `stopover`, bank D8.
 4. The King gives the WindPin (item `$0C`, `$043` `FLAG_WIND_PIN_GIVEN`). Without room for it: `$245` `FLAG_WIND_PIN_WAITS`.
 5. Then the three gulls have different goals: Windvale, the island Kamiyo (`$415`), Safarium (`$053`).
 
-The King is away from the first growth of Freedom (`$404`) until Ark has bought him free on the black market (`$258` `FLAG_KING_BIRD_FREED`, `freedom_people`).
+The King is away from the first growth of Freedom (`$404`) until Ark has bought him free on the black market (`$258` `FLAG_KING_BIRD_FREED`, module `freedom`).
 
 ## Flights
 

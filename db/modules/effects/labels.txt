@@ -1,6 +1,6 @@
 # Line effects: world views, waves, circles and beams by window, spells <address> <kind> <name>
 C7:98C4 data WorldView_Header
-C7:98C7 routine WorldView_Main
+C7:98C7 routine WorldView_Script
 C7:991B local under
 C7:993A local underB
 C7:994F data WorldView_FloorList
@@ -15,12 +15,12 @@ C7:9BEB data WorldView_RowsUnder
 C7:9DEB data WorldView_HazeUnderB
 C7:9E0C data WorldView_HazeUnder
 C7:9E2D data FlightView_Header
-C7:9E30 routine FlightView_Main
+C7:9E30 routine FlightView_Script
 C7:9E74 local copy
 C7:9ECD local cut
 C7:9F01 data FlightView_HazeColors
 C7:9F49 data MapWave_Header
-C7:9F4E routine MapWave_DriftMain
+C7:9F4E routine MapWave_Script
 C7:9F59 local loop
 C7:9F91 local waves
 C7:9F95 local fillTable

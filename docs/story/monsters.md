@@ -1,6 +1,6 @@
 # Monsters of bank D8, and the guards of Dragoon Castle
 
-Module `monster`. The names are ours, except Dungun and Dignal, which texts of the game use. Statistics come from the graphics record of the actor list, see [../battle.md](../battle.md).
+Module `enemy`, the files of bank D8 (`ape`, `bud`, `golem` ..); those of the banks CE and CF are in [../enemies.md](../enemies.md). The names are ours, except Dungun and Dignal, which texts of the game use. Statistics come from the graphics record of the actor list, see [../battle.md](../battle.md).
 
 | Script | Maps | What it does |
 |---|---|---|
@@ -26,4 +26,4 @@ Not used: `Enemy_LeapingFishUnusedScript`, `Enemy_BudGroupUnusedScript` (five bu
 
 ## Guards
 
-Module `dragoon_guards`, maps `$41F` (walks at random), `$420` (patrol), `$42C` (follows the wall), `$431` (stands). A guard on the screen carries a light: a polygon as colour window (`Dragoon_LanternScript`), outside of it the picture is darkened. Ark in the light, on the same level, at most 80 pixels ahead: back to map `$41E`.
+File `guards` of the module `dragoon_castle`, maps `$41F` (walks at random), `$420` (patrol), `$42C` (follows the wall), `$431` (stands). A guard on the screen carries a light: a polygon as colour window (`Dragoon_LanternScript`), outside of it the picture is darkened. Ark in the light, on the same level, at most 80 pixels ahead: back to map `$41E`.

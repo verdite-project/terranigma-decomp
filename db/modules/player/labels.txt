@@ -1344,7 +1344,7 @@ C4:DCD9 routine AilmentText_CurseKills
 C4:DCE1 local show
 C4:DCE7 local done
 C4:DD38 data Magirock_Header
-C4:DD3D routine Magirock_Main
+C4:DD3D routine Magirock_Script
 C4:DD50 routine MagirockUnused_Init
 C4:DD62 entry Magirock_Show
 C4:DD7B entry Magirock_Wait

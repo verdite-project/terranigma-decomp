@@ -1,5 +1,7 @@
 # Crysta at the end
 
+The village at the beginning: [crysta.md](crysta.md).
+
 ## The return, module `crysta_return` (bank D7), the maps of the village (`$00A`, `$00B` and the houses)
 
 1. The villagers greet Ark. After a talk with one of them he turns into a demon of light (`$197` `FLAG_VILLAGERS_CHANGED`), and all maps of the village lose their colours.

@@ -11,7 +11,7 @@ D5:A60F entry Food_RiceBrothRefusedAgain
 D5:A61A routine Food_RiceBrothDeclined
 D5:A621 entry Food_NoMoneyForBroth
 D5:A628 routine Food_PayRiceBroth
-D5:A643 data Food_RiceBrothSellerTalkChoices
+D5:A643 data Food_RiceBrothSellerTalkAnswers
 D5:A7D8 data Food_YunkouFruitSellerHeader
 D5:A7DD routine Food_YunkouFruitSellerScript
 D5:A7E7 entry Food_YunkouFruitSellerIdle
@@ -168,10 +168,10 @@ D5:BCD9 routine Food_OrderCola
 D5:BCEC routine Food_OfferBurger
 D5:BD03 routine Food_ClerkMoneyGone
 D5:BD09 entry Food_ClerkOrderComplete
-D5:BD15 data Food_MickBurgerClerkTalkChoices
-D5:BD1F data Food_OfferBurgerChoices
-D5:BD25 data Food_OfferFriesChoices
-D5:BD2B data Food_OfferColaChoices
+D5:BD15 data Food_MickBurgerClerkTalkAnswers
+D5:BD1F data Food_OfferBurgerAnswers
+D5:BD25 data Food_OfferFriesAnswers
+D5:BD2B data Food_OfferColaAnswers
 D5:BEDA entry Food_WaiterScript
 D5:BEFF local flag001Clear
 D5:BF0B local flag002Clear

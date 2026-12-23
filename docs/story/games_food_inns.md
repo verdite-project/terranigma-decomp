@@ -25,7 +25,7 @@ Every dish fills the whole life. Sellers take 5 to 15 gems; some dishes stand fr
 
 The keeper takes the money and sets `$24D` `FLAG_ROOM_PAID`. That closes the way out and opens the bed. Who walks out all the same is asked, and loses the money. The bed clears the flag, `Sleep_NightScript` plays the night. `$24E` `FLAG_OLD_KEEPER_MET` is for the rude keeper in Freedom, who is replaced later. An unused keeper of Liotto lies in front of the others.
 
-## Lottery, module `freedom_lottery`
+## Lottery, file `lottery` of the module `freedom`
 
 A ticket for 20 gems, one of 64 numbers wins. Each state of the town has another first prize: `$24F`, `$260`, `$261` (`FLAG_LOTTERY1_WON`-`3`).
 

@@ -1,7 +1,7 @@
 # <address> head|pre|eol <text>
-CC:8000 head Header of Mermaids_GiveWaterPinScript (docs/actors-spawn.md).
+CC:8000 head Header of MermaidTower_GiveWaterPinScript (docs/actors-spawn.md).
 CC:8005 head Two mermaids in the freed tower (map $21D, flag $169), until FLAG_WATERPIN_GIVEN. They give the WaterPin as thanks when there is
 CC:8005 head room, then leap away to both sides, each on two arcs; side by parameter.
 CC:8011 head Main loop: turns to Ark; the flag leads to the leap.
 CC:806F head Goes on behind the talk: the pose with the WaterPin, FLAG_WATERPIN_GIVEN.
-CC:8090 head The talk: with room for it the WaterPin, Mermaids_ShowWaterPin goes on.
+CC:8090 head The talk: with room for it the WaterPin, MermaidTower_ShowWaterPin goes on.

@@ -1,6 +1,6 @@
 # Liotto
 
-Module `liotto_people`, bank D6. Town with carnival, port, inn and Corcobad Hill (`$3BD`). Who hurts animals finds a barrier in the streets.
+Module `liotto`, bank D6. Town with carnival, port, inn and Corcobad Hill (`$3BD`). Who hurts animals finds a barrier in the streets.
 
 ## The evening at the hill
 

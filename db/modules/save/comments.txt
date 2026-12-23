@@ -1,5 +1,5 @@
 # Header and line comments. Format: docs/database.md of the toolkit.
-C7:8000 head Actor header (docs/actors-spawn.md) of SaveSelect_Main.
+C7:8000 head Actor header (docs/actors-spawn.md) of SaveSelect_Script.
 C7:8005 head Script of map 004, the list of the saved games: loads the letters, shows the list
 C7:8005 head (SaveSlots_ShowAll), the cursor and the scroll, and lets the player choose (local label choose):
 C7:8005 head entries 0 to 2 = saved games, 3 = new game, 4 = copy, 5 = erase. menuRow is the entry; it begins

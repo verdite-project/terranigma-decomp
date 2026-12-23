@@ -11,7 +11,7 @@ D3:80BD head Script of the walls (EV_WALL_DOWN to EV_WALL_LEFT, EV_TILE_CD) of a
 D3:80BD head actor.
 D3:8110 head Not used, no actor list names it: a thing to push; when it is out of the way Ark goes through to map $1C4.
 D3:8110 head Goes to map $1C4.
-D3:815C head Not used, no actor list names it: once ($131) Ark says that this must have been a shop.
+D3:815C head Not used, no actor list names it: once ($131) Ark guesses what the house was.
 D3:815C head Tests $131. Sets $131.
 D3:81C6 head Map $1C7: sets $001 when Ark comes to the middle of the room.
 D3:81C6 head Map $1C7.

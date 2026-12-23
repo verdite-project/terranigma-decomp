@@ -1,5 +1,7 @@
 # Loire Castle
 
+The town: [loire.md](loire.md).
+
 Module `loire_castle`, bank D4. Maps `$09C`-`$0BB`.
 
 1. The King looks for somebody who makes the Princess speak. The gossip of the dining hall (`$059` `FLAG_KING_GOSSIP_HEARD`) tells it, the guard in front of the lounge asks who wants to marry her (`$05A` `FLAG_GROOM_CANDIDATE`).

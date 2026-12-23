@@ -5,7 +5,7 @@ D8:98D4 local safariumSeen
 D8:98DA local stand
 D8:98F5 entry Safarium_FlyToSanctuar
 D8:98FF entry Safarium_GullTalk
-D8:991D data Safarium_GullTalkChoices
+D8:991D data Safarium_GullTalkAnswers
 D8:9923 routine Safarium_GullYes
 D8:9937 entry Safarium_GullTalkAnimalsBack
 D8:993E entry Safarium_GullTalkLeimRequest

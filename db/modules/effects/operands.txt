@@ -1,4 +1,5 @@
 # Names for the operands that are flags. Format: docs/database.md of the toolkit.
+C7:9F53 LAYER_LIST
 C7:9FB6 .loword(~AF_HIDDEN)
 C7:A087 .loword(~AF_HIDDEN)
 C7:A0B1 .loword(~AF_HIDDEN)

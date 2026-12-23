@@ -157,7 +157,7 @@ Every routine of the module has a name. Open are:
 
 - C0:8297-C0:8378 (not reached by any traced code): writes numbers into 7F:D294 and waits for 7F:0CB4. It looks like a test display of the map number; no caller was found.
 - C0:C746, C0:C8B9 and C0:C93F: three times the same 13 bytes, which clear `xStep` and `yStep`. No path leads there.
-- Bit 14 of a map word: `Cells_ReadBox` returns it as bit 5 of the type; what sets it was not looked for outside the module.
+- Bit 14 of a map word: `Cells_ReadBox` returns it as bit 5 of the type; it comes from the attribute of the block, and in the data of the maps one single block has it.
 - `Player_UpdateTerrain` loads `playerState` at C0:CCF6 and overwrites it in the next instruction.
 - `Scroll_UpdateLayers` calls 8D:837A (new rows and columns) only once, behind the first layer.
 

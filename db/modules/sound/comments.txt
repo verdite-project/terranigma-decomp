@@ -16,6 +16,9 @@ C6:ABB0 head The protocol is that of the IPL ROM of the sound CPU. The NMI is of
 C6:ABB0 head again if nmiDuringUpload is set.
 C6:AC26 head Echo delay of a song. In: 16-bit A = song number + 1, 0 = none. Out: A, 0 for none. Keeps X and P.
 C6:AC26 head It is the parameter of the host commands $F0 and $F1: the echo buffer moves before the new samples arrive.
+CD:94C5 head Actor script of COP_PLAY_SONG_B: the old song fades out slowly. In: velNumber = song number + 1. Sends host command
+CD:94C5 head $F1 with the echo delay of the new song, waits until the driver shows $F1 in port 0, takes the command back,
+CD:94C5 head waits until the port is 0 and goes on at SongChange_Init.
 CD:950A head Script of the actor that changes the song. In: $7F:2014,x = song number + 1. Stops the song, waits for
 CD:950A head silence, lets SongChange_Upload send the new one, and starts it. An actor that waits for the change looks at
 CD:950A head songRequest.

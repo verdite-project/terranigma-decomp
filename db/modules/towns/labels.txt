@@ -1,6 +1,6 @@
 # <address> <kind> <name>     (docs/database.md of the toolkit)
-D4:FC73 data Towns_GrowthHeader
-D4:FC78 routine Towns_GrowthScript
+D4:FC73 data TownGrowth_GrowthHeader
+D4:FC78 routine TownGrowth_GrowthScript
 D4:FC97 local ifFlags
 D4:FCBA local town0DA
 D4:FCE7 local town391

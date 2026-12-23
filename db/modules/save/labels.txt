@@ -1,6 +1,6 @@
 # Saved games: file select, save points, name of the player, a new game <address> <kind> <name>
 C7:8000 data SaveSelect_Header
-C7:8005 routine SaveSelect_Main
+C7:8005 routine SaveSelect_Script
 C7:80DB local chosen
 C7:80E3 local enterName
 C7:8160 local begin

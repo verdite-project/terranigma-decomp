@@ -884,7 +884,7 @@ C4:DC20 head Control script, also from the fight code: the player is beaten. pla
 C4:DC20 head sinks, falls into the hole, throws a carried thing away), song $3B, a text, then flag $0FF, full hit
 C4:DC20 head points, no ailments, and back to the return place (returnMap, returnX, returnY, returnFacing).
 C4:DCD9 head Actor script: the text for the end of AIL_DEATH_CURSE.
-C4:DD38 head Actor header (docs/actors-spawn.md) of Magirock_Main.
+C4:DD38 head Actor header (docs/actors-spawn.md) of Magirock_Script.
 C4:DD3D head Actor script: a magirock that lies in a map. Deleted when flag $900 + number (low byte of
 C4:DD3D head spawnParam) is set already; else shown (A4:C000, animation $11), solid, and lifted with the A button
 C4:DD3D head (Magirock_PickUp).

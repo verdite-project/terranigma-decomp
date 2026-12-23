@@ -26,7 +26,7 @@ D6:D95E data Liotto_SoccerBoyHeader
 D6:D963 routine Liotto_SoccerBoyScript
 D6:D969 local stand
 D6:D976 local talk
-D6:D9D6 data Liotto_SoccerBoyChoices
+D6:D9D6 data Liotto_SoccerBoyAnswers
 D6:D9DC routine Liotto_SoccerNo
 D6:D9E7 entry Liotto_SoccerRefuses
 D6:D9EE routine Liotto_SoccerYes
@@ -75,7 +75,7 @@ D6:E14E local walk
 D6:E159 local walk2
 D6:E164 local walk3
 D6:E16F local arrived
-D6:E188 data Liotto_MeilinAtHillChoices
+D6:E188 data Liotto_MeilinAtHillAnswers
 D6:E18E routine Liotto_MeilinNotBelieved
 D6:E199 routine Liotto_MeilinBelieved
 D6:E4AC data Liotto_ElleHeader

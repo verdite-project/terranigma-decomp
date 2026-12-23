@@ -21,5 +21,5 @@ D5:DB75 routine Lottery_ChooseTicket
 D5:DB81 routine Lottery_Declined
 D5:DB88 entry Lottery_NoMoney
 D5:DB8F entry Lottery_NoRoom
-D5:DB9B data Lottery_SellerChoices
-D5:DBA1 data Lottery_ChooseTicketChoices
+D5:DB9B data Lottery_SellerAnswers
+D5:DBA1 data Lottery_ChooseTicketAnswers

@@ -1,5 +1,7 @@
 # The Great Lakes and the tower of the mermaids
 
+The gift of the mermaids: [others.md](others.md).
+
 Modules `great_lakes` (bank D1, maps `$21B`, `$23A`-`$24B`) and `mermaid_tower` (bank D3, maps `$21C`-`$225`).
 
 - `$3B6`: somebody looks for the anchor under the lakes (item `$49`). Without it the current on `$23D` and `$247` carries the swimming Ark (table `GreatLakes_CurrentZones`).

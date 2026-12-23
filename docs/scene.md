@@ -7,8 +7,7 @@ The core loop, actors and walls are in [engine.md](engine.md), the services of t
 | Module | Files | Holds |
 |---|---|---|
 | `scene` | pools, unpack, loader, startup, chase_orbit, arc, map_change, map_cells, items, places, map_state, follow | loader and unpacker, change of the map, map words, first values of RAM and registers, pools of actors and tasks, money and inventory, and the moving parts of four COP services |
-| `screen` | nmi, frame, transfer, dma, sine_tables, scroll, animation, spell_screens, menu_switch, palette_fades, polygon | vertical blank, pads, PPU queue, scrolling, HDMA list, animations of colours and tiles, screens of the spells, change to a menu and back, window polygons |
-| `world` | map_rows | rows and columns of the world map |
+| `screen` | nmi, frame, transfer, dma, sine_tables, scroll, world_rows, animation, spell_screens, menu_switch, palette_fades, polygon | vertical blank, pads, PPU queue, scrolling, HDMA list, animations of colours and tiles, screens of the spells, change to a menu and back, window polygons |
 
 The code runs in the fast mirror (banks $80-$BF) with D = 0 and DB = $81. "Kind" below is `mapChangeKind`.
 
@@ -164,7 +163,7 @@ Every routine has a name. Open are:
 
 - 7E:04A2 is only cleared, by `Map_Build`; no traced code reads it.
 - `screenFlagBits`, `polygonLastAngle`, `polygonLeft` are written and never read.
-- In `LAYER_LIST` the bank of the list is what $3C holds at that moment; which script sets it was not looked for.
+- In `LAYER_LIST` the bank of the list is what $3C holds at that moment. One script uses the mode: `MapWave_Script` on map $046, with lists of its velocity table.
 
 ## Defects of the original
 

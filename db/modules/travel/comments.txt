@@ -1,5 +1,5 @@
 # Header and line comments. Format: docs/database.md of the toolkit.
-C4:DEA5 head Actor header of WorldWalker_Main.
+C4:DEA5 head Actor header of WorldWalker_Script.
 C4:DEAA head The player on foot on the world map (map 2): worldWalker = this record, palette, the control actor
 C4:DEAA head WorldWalk_Start and the actor of 87:8FDE. Hidden until flag $0F2 (on board of the ship) is clear.
 C4:DEAA head Seen in a run: the walking picture belongs to this record.
@@ -84,11 +84,11 @@ C4:E33C head Loop of the two last poses.
 C4:E346 head Called script part (COP_CALL_SCRIPT): mapIndex is 0 for 16 frames, kept in helperPhase, so no exit
 C4:E346 head works; controller, player and the actor behind the player get AF_RUN_NESTED for that time. Clobbers
 C4:E346 head A, Y, spawnParam of the controller.
-C4:E3A6 head Actor header of ViewCenter_Main.
+C4:E3A6 head Actor header of ViewCenter_Script.
 C4:E3AB head Actor script: stays in the picture at 128, 53 pixels from the corner of the camera.
 C4:E3C2 head Not used: a press on the second pad (bit 6 of 7E:0458) exchanges bit 0 of ActorWork::counter
 C4:E3C2 head of the controller's record, once a press (spawnParam of the actor waits for the release).
-C4:E3E8 head Actor header of WorldShip_Main.
+C4:E3E8 head Actor header of WorldShip_Script.
 C4:E3ED head The ship on the world map: worldShip = this record. With flag $0F2 (the map begins on board) it
 C4:E3ED head takes the player's place and arrival animation, becomes playerActor and cameraActor, and mapFlags
 C4:E3ED head bit $2000 is set. Shown while the flag is set. Seen in a run.
@@ -163,7 +163,7 @@ C4:E86A head WorldShip_RestRight.
 C4:E87C head Control script by arrival animation: the ship moves to the left, as WorldShip_ArriveDown; then
 C4:E87C head WorldShip_RestLeft.
 C4:E88C head Loop of the two last poses.
-C4:E895 head Actor header of WorldPlane_Main.
+C4:E895 head Actor header of WorldPlane_Script.
 C4:E89A head The aeroplane over the world (map 5), not when flag $0F3 (flight of the bird) is set. Spawns its
 C4:E89A head control (WorldPlane_Start), the horizon (WorldPlane_Horizon) and the shadow (WorldPlane_Shadow).
 C4:E89A head spawnParam is the animation of the shadow. Seen in a run.
@@ -234,12 +234,12 @@ C4:F0A5 head counts), its place is planeShadowGap pixels under the plane. Seen i
 C4:F0F2 head In: X = shadow. The place of playerActor, planeShadowGap higher in the picture. Clobbers A, Y.
 C4:F106 head Actor script: scrolls the sky (cameraX2, cameraY2): one pixel for every 8 of the camera, and down
 C4:F106 head with floorTop.
-C4:F159 head Actor header of WorldSmallMap_Main.
+C4:F159 head Actor header of WorldSmallMap_Script.
 C4:F15E head The small map in the corner, on the world map only on board of the ship (flag $0F2), in the plane
 C4:F15E head while planeHeight is not negative. Seen in runs of both.
 C4:F1BF head Actor script: the point on it: a quarter of the player's tile place, from the corner of the small
 C4:F1BF head map (the actor before, in spawnParam).
-C4:F214 head Actor header of WorldBird_Main.
+C4:F214 head Actor header of WorldBird_Script.
 C4:F219 head The flight on the bird (map 5, flag $0F3) to the place worldPlace5: this actor is playerActor, the
 C4:F219 head player hanging below the bird; the bird itself is WorldBird_Bird. It spawns the control
 C4:F219 head (WorldBird_Control), the horizon and the bird. Seen in a run with place 0.

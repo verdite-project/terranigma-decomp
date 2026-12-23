@@ -1,10 +1,10 @@
 # <address> <kind> <name>     (docs/database.md of the toolkit)
-CC:8000 data Mermaids_GiveWaterPinHeader
-CC:8005 routine Mermaids_GiveWaterPinScript
-CC:8011 entry Mermaids_Wait
+CC:8000 data MermaidTower_GiveWaterPinHeader
+CC:8005 routine MermaidTower_GiveWaterPinScript
+CC:8011 entry MermaidTower_Wait
 CC:8024 local pinGiven
 CC:8030 local otherParam
 CC:804E local param1
-CC:806F entry Mermaids_ShowWaterPin
-CC:8090 entry Mermaids_GiveWaterPinTalk
+CC:806F entry MermaidTower_ShowWaterPin
+CC:8090 entry MermaidTower_GiveWaterPinTalk
 CC:80AF local noRoom

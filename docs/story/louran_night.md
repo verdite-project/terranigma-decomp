@@ -1,5 +1,7 @@
 # Louran, the dead town
 
+The town as it seems before: [louran.md](louran.md).
+
 Module `louran_night`, bank D3. Maps `$1A4`-`$1D0`, from the moment when Ark wakes in the inn.
 
 1. `$1AA`: Yomi wakes Ark (`$132` `FLAG_LOURAN_NIGHT_BEGAN`). In front of the inn the walking dead (`$142` `FLAG_LOURAN_DEAD_SEEN`).

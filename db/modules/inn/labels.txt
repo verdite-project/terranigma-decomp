@@ -2,7 +2,7 @@
 D5:C4F3 data Inn_UnusedLiottoKeeperHeader
 D5:C4F8 entry Inn_UnusedLiottoKeeperScript
 D5:C4FE entry Inn_UnusedLiottoKeeperIdle
-D5:C521 data Inn_UnusedLiottoKeeperStayChoices
+D5:C521 data Inn_UnusedLiottoKeeperStayAnswers
 D5:C527 entry Inn_UnusedLiottoKeeperGoes
 D5:C52B entry Inn_UnusedLiottoKeeperStays
 D5:C533 entry Inn_UnusedLiottoKeeperTalk
@@ -10,7 +10,7 @@ D5:C545 entry Inn_UnusedLiottoKeeperNo
 D5:C54C entry Inn_UnusedLiottoKeeperYes
 D5:C566 entry Inn_UnusedLiottoKeeperPaid
 D5:C56D entry Inn_UnusedLiottoKeeperTooPoor
-D5:C574 data Inn_UnusedLiottoKeeperChoices
+D5:C574 data Inn_UnusedLiottoKeeperAnswers
 D5:C70D data Inn_LoireKeeperHeader
 D5:C712 routine Inn_LoireKeeperScript
 D5:C718 local animate

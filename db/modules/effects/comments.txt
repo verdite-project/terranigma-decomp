@@ -1,5 +1,5 @@
 # Header and line comments. Format: docs/database.md of the toolkit.
-C7:98C4 head Actor header of WorldView_Main.
+C7:98C4 head Actor header of WorldView_Script.
 C7:98C7 head Task of the world maps (002, 003, 023): the picture line by line. flags2 = 0: size of the mode 7
 C7:98C7 head floor (M7A, M7D), M7SEL, MOSAIC, CGADSUB with COLDATA, the colours of the sky (CGADD, CGDATA) and
 C7:98C7 head the layers (TM, TS). Else, for the maps under the ground, only the floor and COLDATA, by flag $15E
@@ -16,13 +16,13 @@ C7:9BE1 head HDMA table for TM and TS.
 C7:9BEB head The same for the maps under the ground, 256 words.
 C7:9DEB head COLDATA by line for the maps under the ground, when flag $15E is set.
 C7:9E0C head COLDATA by line for the maps under the ground.
-C7:9E2D head Actor header of FlightView_Main.
+C7:9E2D head Actor header of FlightView_Script.
 C7:9E30 head Task of map 005 (flights): the task Mode7Floor_Script with its first values, and each frame three
 C7:9E30 head HDMA tables by the horizon floorTop: haze over the floor (COLDATA, 7E:6100 from
 C7:9E30 head FlightView_HazeColors), BGMODE and TM above and below it. The haze begins 22 lines above the
 C7:9E30 head horizon; when it is nearer to the top the table is entered further behind.
 C7:9F01 head Lines and COLDATA values.
-C7:9F49 head Actor header of MapWave_DriftMain.
+C7:9F49 head Actor header of MapWave_Script.
 C7:9F4E head Actor script of map 046: the second layer drifts (LAYER_LIST: velocity lists $AB and $AC for 128
 C7:9F4E head frames each), and a task (local waves) shifts the lines of BG1HOFS by scrollX2 and MapWave_RowsSlow,
 C7:9F4E head at a quarter of the speed of waveCounter.

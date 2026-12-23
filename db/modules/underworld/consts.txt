@@ -17,8 +17,8 @@ FLAG_CHAPTER2_SHOWN        $06F StoryFlag   # the title of chapter 2 was shown: 
 FLAG_CHAPTER3_SHOWN        $070 StoryFlag   # the title of chapter 3 was shown: set by Underworld_ChapterTitleScript
 FLAG_MEILIN_AFTER_AUDIENCE $071 StoryFlag   # Meilin has met Ark after that audience: set by LoireCastle_MeilinScript
 FLAG_NIGHT_PRINCESS_MET    $075 StoryFlag   # Ark has met the Princess in the night corridor: set by LoireCastle_NightPrincessScript
-FLAG_LOIRE_AFTER_081       $078 StoryFlag   # Loire has changed after $081: set by Towns_GrowthScript
-FLAG_TOWN_0DA_AFTER_DEEDS  $079 StoryFlag   # the town of map $0DA has changed after five deeds there: set by Towns_GrowthScript
+FLAG_LOIRE_AFTER_081       $078 StoryFlag   # Loire has changed after $081: set by TownGrowth_GrowthScript
+FLAG_TOWN_0DA_AFTER_DEEDS  $079 StoryFlag   # the town of map $0DA has changed after five deeds there: set by TownGrowth_GrowthScript
 FLAG_MASSAGE_TIPPED        $090 StoryFlag   # the first tip for the massage has been paid: set by Quatro_MassageDancerScript, later ones are larger
 FLAG_DRAGOON_CASTLE_LEFT   $0B4 StoryFlag   # Meilin and Perel have gone after the fall of the castle: set by Dragoon_FarewellScript
 FLAG_ELLE_CAUGHT           $0BC StoryFlag   # Ark has seen Wong and Royd catch Princess Elle, and is in the pit again: set by Dragoon_CaughtElleScript
@@ -163,7 +163,7 @@ FLAG_SUNCOAST_AD_LOIRE     $250 StoryFlag   # the office in Loire advertises Sun
 FLAG_SUNCOAST_AD_FREEDOM   $251 StoryFlag   # the same for the office in Freedom
 FLAG_SUNCOAST_AD_NIRLAKE   $252 StoryFlag   # the same for the office on map $436
 FLAG_COOK_SENT_ARK_OUT    $25A StoryFlag   # the cook has thrown Ark out after the potion went into the pot: set by LoireCastle_CookScript
-FLAG_LOUIS_ERA             $25C StoryFlag   # Loire has changed after $082: set by Towns_GrowthScript
+FLAG_LOUIS_ERA             $25C StoryFlag   # Loire has changed after $082: set by TownGrowth_GrowthScript
 FLAG_TOWER1_DOOR1_OPEN     $280 StoryFlag   # the grate on map $101 is open: set by Tower1_GrateScript
 FLAG_TOWER1_DOOR2_OPEN     $282 StoryFlag   # the way on map $102 is open: set by Tower1_SoulOfDoorScript
 FLAG_TOWER2_STATUE_LEFT    $284 StoryFlag   # the left statue on map $108 is pushed aside: set by Tower2_StatueLeftScript

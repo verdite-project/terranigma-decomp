@@ -1,6 +1,6 @@
 # Enemies and bosses
 
-Module `enemy`, banks CE:8000-FFFF and CF:8000-FFFF (they run as $8E and $8F): the scripts that move the enemies and bosses, one file for each. Each entry has a header: `python tools/show.py <name>` prints it, `python tools/show.py --unnamed enemy` prints 0.
+Module `enemy`, banks CE:8000-FFFF and CF:8000-FFFF (they run as $8E and $8F), and D8:BAEA-E3B4, which [story/monsters.md](story/monsters.md) describes: the scripts that move the enemies and bosses, one file for each. Each entry has a header: `python tools/show.py <name>` prints it, `python tools/show.py --unnamed enemy` prints 0.
 How an actor and its script work is in [engine.md](engine.md) and [actors-spawn.md](actors-spawn.md), what a hit does in [battle.md](battle.md), the numbers of a monster in [formats/stats.md](formats/stats.md), the side of the player in [player.md](player.md).
 
 ```

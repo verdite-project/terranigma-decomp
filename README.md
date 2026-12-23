@@ -42,10 +42,12 @@ To change the game, edit files under `assets/` and build with `--mod`; what each
 | `tools/snesdis/` | a copy of the toolkit [snesdis](https://github.com/verdite-project/snesdis); not edited here (`python tools/kit.py verify`) |
 
 The source is generated from the ROM and `db/`: change `db/`, not the output. `python tools/show.py <address or name>` shows a routine with its
-callers, or every use of a RAM address.
+callers, or every use of a RAM address. The source is sorted in folders: `engine`, `player`, `battle`, `enemy`, `menu`, `maps/<place>` ..; [docs/tour.md](docs/tour.md) has the list.
 
 | Read | For |
 |---|---|
+| **[docs/tour.md](docs/tour.md)** | **start here:** how the game runs, in one page, and how to find a person, a monster, a map, a text |
+| [docs/README.md](docs/README.md) | every page |
 | [docs/engine.md](docs/engine.md), [docs/cop-services.md](docs/cop-services.md) | actors, scripts, and the 233 services they call with `COP #n` |
 | [docs/actors-spawn.md](docs/actors-spawn.md), [docs/scene.md](docs/scene.md) | what stands on a map, and how a map comes to the screen |
 | [docs/player.md](docs/player.md), [docs/battle.md](docs/battle.md), [docs/enemies.md](docs/enemies.md), [docs/menus.md](docs/menus.md) | the player, fights, enemies and bosses, menus |
