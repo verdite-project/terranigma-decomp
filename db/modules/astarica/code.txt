@@ -1,0 +1,522 @@
+# Code map written by tools/dis/trace.py -- do not edit by hand.
+# Change the seeds (db/seeds.txt, trace.txt in this directory) and re-run the tracer.
+# code <range> <A width> <index width> <tier>   tier 1 = reached from a vector or a
+#   hand-verified seed, tier 2/3 = heuristic (see docs/database.md)
+# jumptable <range> ...  16-bit code pointers read by the dispatch at site= (minus1: the byte before,
+#   as RTS takes it)
+# immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
+#   (minus1: of the byte before it)
+# copargs <COP or BRK> +<n> ...  n bytes of parameters behind it; addresses among them at these offsets
+code D7:CAE3-D7:CAE5 m16 x16 t1
+copargs D7:CAE3 +2 bank=97 code16=0
+code D7:CAE7-D7:CAE9 m16 x16 t1
+copargs D7:CAE7 +2 bank=97
+code D7:CAEB-D7:CAED m16 x16 t1
+copargs D7:CAEB +1 bank=97
+code D7:CAEE-D7:CAF0 m16 x16 t1
+copargs D7:CAEE +2 bank=97
+code D7:CAF2-D7:CAF4 m16 x16 t1
+copargs D7:CAF2 +1 bank=97
+code D7:CAF5-D7:CAF9 m16 x16 t1
+copargs D7:CAF7 +4 bank=97 code16=2
+code D7:CAFD-D7:CAFF m16 x16 t1
+copargs D7:CAFD +4 bank=97 code16=2
+code D7:CB03-D7:CB05 m16 x16 t1
+copargs D7:CB03 +2 bank=97 ptr16=0
+code D7:CB07-D7:CB0B m16 x16 t1
+copargs D7:CB09 +2 bank=97 code16=0
+code D7:CB0D-D7:CB0F m16 x16 t1
+copargs D7:CB0D +2 bank=97
+code D7:CB11-D7:CB1A m16 x16 t1
+copargs D7:CB18 +7 bank=97
+code D7:CB21-D7:CB23 m16 x16 t1
+copargs D7:CB21 +3 bank=97 code24=0
+code D7:CB26-D7:CB28 m16 x16 t1
+copargs D7:CB26 +2 bank=97
+code D7:CB2A-D7:CB2C m16 x16 t1
+copargs D7:CB2A +1 bank=97
+code D7:CB2D-D7:CB2F m16 x16 t1
+copargs D7:CB2D +2 bank=97
+code D7:CB31-D7:CB33 m16 x16 t1
+copargs D7:CB31 +1 bank=97
+code D7:CB34-D7:CB36 m16 x16 t1
+copargs D7:CB34 +5 bank=97 code24=0
+code D7:CB3B-D7:CB3D m16 x16 t1
+copargs D7:CB3B +2 bank=97
+code D7:CB3F-D7:CB41 m16 x16 t1
+copargs D7:CB3F +2 bank=97
+code D7:CB43-D7:CB45 m16 x16 t1
+copargs D7:CB43 +1 bank=97
+code D7:CB46-D7:CB56 m16 x16 t1
+copargs D7:CB54 +2 bank=97
+code D7:CB58-D7:CB6C m16 x16 t1
+copargs D7:CB6A +2 bank=97
+code D7:CB6E-D7:CB72 m16 x16 t1
+copargs D7:CB70 +2 bank=97
+code D7:CB74-D7:CB76 m16 x16 t1
+copargs D7:CB74 +5 bank=97
+code D7:CB7B-D7:CB7D m16 x16 t1
+copargs D7:CB7B +10 bank=97
+code D7:CB87-D7:CB92 m16 x16 t1
+copargs D7:CB90 +2 bank=97
+code D7:CB94-D7:CB96 m16 x16 t1
+copargs D7:CB94 +2 bank=97
+code D7:CB98-D7:CB9A m16 x16 t1
+copargs D7:CB98 +2 bank=97
+code D7:CB9C-D7:CB9E m16 x16 t1
+copargs D7:CB9C +2 bank=97
+code D7:CBA0-D7:CBA2 m16 x16 t1
+copargs D7:CBA0 +2 bank=97
+code D7:CBA4-D7:CBA6 m16 x16 t1
+copargs D7:CBA4 +2 bank=97
+code D7:CBA8-D7:CBAD m16 x16 t1
+copargs D7:CBAB +3 bank=97
+code D7:CBB0-D7:CBB4 m16 x16 t1
+copargs D7:CBB2 +2 bank=97
+code D7:CBB6-D7:CBB8 m16 x16 t1
+copargs D7:CBB6 +3 bank=97
+code D7:CBBB-D7:CBC1 m16 x16 t1
+copargs D7:CBBF +3 bank=97
+code D7:CBC4-D7:CBC8 m16 x16 t1
+copargs D7:CBC6 +2 bank=97
+code D7:CBCA-D7:CBD0 m16 x16 t1
+copargs D7:CBCE +2 bank=97 ptr16=0
+code D7:CBD2-D7:CBD5 m16 x16 t1
+code D7:CC7D-D7:CC7F m16 x16 t1
+copargs D7:CC7D +2 bank=97
+code D7:CC81-D7:CC83 m16 x16 t1
+copargs D7:CC81 +2 bank=97
+code D7:CC85-D7:CC87 m16 x16 t1
+copargs D7:CC85 +2 bank=97
+code D7:CC89-D7:CC8B m16 x16 t1
+copargs D7:CC89 +2 bank=97
+code D7:CC8D-D7:CC8F m16 x16 t1
+copargs D7:CC8D +2 bank=97
+code D7:CC91-D7:CC9A m16 x16 t1
+copargs D7:CC98 +2 bank=97
+code D7:CC9C-D7:CCB0 m16 x16 t1
+copargs D7:CCAE +2 bank=97
+code D7:CCB2-D7:CCB6 m16 x16 t1
+copargs D7:CCB4 +2 bank=97
+code D7:CCB8-D7:CCCC m16 x16 t1
+copargs D7:CCCA +2 bank=97
+code D7:CCCE-D7:CCD2 m16 x16 t1
+copargs D7:CCD0 +2 bank=97
+code D7:CCD4-D7:CCD6 m16 x16 t1
+copargs D7:CCD4 +2 bank=97
+code D7:CCD8-D7:CCDA m16 x16 t1
+copargs D7:CCD8 +2 bank=97
+code D7:CCDC-D7:CCDF m16 x16 t1
+code D7:CCE4-D7:CCE6 m16 x16 t1
+copargs D7:CCE4 +1 bank=97
+code D7:CCE7-D7:CCE9 m16 x16 t1
+copargs D7:CCE7 +2 bank=97
+code D7:CCEB-D7:CCED m16 x16 t1
+copargs D7:CCEB +5 bank=97
+code D7:CCF2-D7:CCF4 m16 x16 t1
+copargs D7:CCF2 +2 bank=97
+code D7:CCF6-D7:CCF8 m16 x16 t1
+copargs D7:CCF6 +3 bank=97 code24=0
+code D7:CCFB-D7:CCFD m16 x16 t1
+copargs D7:CCFB +3 bank=97 code24=0
+code D7:CD00-D7:CD0B m16 x16 t1
+code D7:CD10-D7:CD12 m16 x16 t1
+copargs D7:CD10 +1 bank=97
+code D7:CD13-D7:CD15 m16 x16 t1
+copargs D7:CD13 +2 bank=97
+code D7:CD17-D7:CD19 m16 x16 t1
+copargs D7:CD17 +2 bank=97
+code D7:CD1B-D7:CD26 m16 x16 t1
+code D7:CD2B-D7:CD2D m16 x16 t1
+copargs D7:CD2B +1 bank=97
+code D7:CD2E-D7:CD30 m16 x16 t1
+copargs D7:CD2E +2 bank=97
+code D7:CD32-D7:CD34 m16 x16 t1
+copargs D7:CD32 +2 bank=97
+code D7:CD36-D7:CD41 m16 x16 t1
+code D7:CD46-D7:CD48 m16 x16 t1
+copargs D7:CD46 +1 bank=97
+code D7:CD49-D7:CD4B m16 x16 t1
+copargs D7:CD49 +2 bank=97
+code D7:CD4D-D7:CD4F m16 x16 t1
+copargs D7:CD4D +2 bank=97
+code D7:CD51-D7:CD60 m16 x16 t1
+copargs D7:CD5E +5 bank=97
+code D7:CD65-D7:CD67 m16 x16 t1
+copargs D7:CD65 +1 bank=97
+code D7:CD68-D7:CD6C m16 x16 t1
+copargs D7:CD6A +5 bank=97
+code D7:CD71-D7:CD73 m16 x16 t1
+copargs D7:CD71 +1 bank=97
+code D7:CD74-D7:CD78 m16 x16 t1
+copargs D7:CD76 +5 bank=97
+code D7:CD7D-D7:CD7F m16 x16 t1
+copargs D7:CD7D +1 bank=97
+code D7:CD80-D7:CD84 m16 x16 t1
+copargs D7:CD82 +5 bank=97
+code D7:CD89-D7:CD8B m16 x16 t1
+copargs D7:CD89 +1 bank=97
+code D7:CD8C-D7:CD9E m16 x16 t1
+copargs D7:CD9C +8 bank=97 ptr24=0,3
+code D7:CDA6-D7:CDAB m16 x16 t1
+copargs D7:CDA9 +2 bank=97 ptr16=0
+code D7:CDAD-D7:CDB1 m16 x16 t1
+copargs D7:CDAF +2 bank=97
+code D7:CDB3-D7:CDB5 m16 x16 t1
+copargs D7:CDB3 +8 bank=97
+code D7:CDBD-D7:CDC0 m16 x16 t1
+code D7:CE4A-D7:CE4E m16 x16 t1
+copargs D7:CE4C +2 bank=97 code16=0
+code D7:CE50-D7:CE52 m16 x16 t1
+copargs D7:CE50 +2 bank=97 code16=0
+code D7:CE54-D7:CE58 m16 x16 t1
+copargs D7:CE56 +1 bank=97
+code D7:CE59-D7:CE5F m16 x16 t1
+copargs D7:CE5D +2 bank=97 ptr16=0
+code D7:CE61-D7:CE64 m16 x16 t1
+code D7:CECE-D7:CED4 m16 x16 t1
+copargs D7:CED2 +2 bank=97 code16=0
+code D7:CED6-D7:CED8 m16 x16 t1
+copargs D7:CED6 +2 bank=97 code16=0
+code D7:CEDA-D7:CEDE m16 x16 t1
+copargs D7:CEDC +1 bank=97
+code D7:CEDF-D7:CEE5 m16 x16 t1
+copargs D7:CEE3 +2 bank=97 ptr16=0
+code D7:CEE7-D7:CEEA m16 x16 t1
+code D7:CF5C-D7:CF5E m16 x16 t1
+copargs D7:CF5C +3 bank=97
+code D7:CF61-D7:CF63 m16 x16 t1
+copargs D7:CF61 +3 bank=97
+code D7:CF66-D7:CF68 m16 x16 t1
+copargs D7:CF66 +3 bank=97
+code D7:CF6B-D7:CF6D m16 x16 t1
+copargs D7:CF6B +3 bank=97
+code D7:CF70-D7:CF72 m16 x16 t1
+copargs D7:CF70 +3 bank=97
+code D7:CF75-D7:CF77 m16 x16 t1
+copargs D7:CF75 +3 bank=97
+code D7:CF7A-D7:CF7E m16 x16 t1
+copargs D7:CF7C +2 bank=97 code16=0
+code D7:CF80-D7:CF82 m16 x16 t1
+copargs D7:CF80 +2 bank=97 code16=0
+code D7:CF84-D7:CF86 m16 x16 t1
+copargs D7:CF84 +1 bank=97
+code D7:CF87-D7:CF8D m16 x16 t1
+copargs D7:CF8B +2 bank=97 ptr16=0
+code D7:CF8F-D7:CF92 m16 x16 t1
+code D7:D19E-D7:D1A0 m16 x16 t1
+copargs D7:D19E +4 bank=97 code16=2
+code D7:D1A4-D7:D1A8 m16 x16 t1
+copargs D7:D1A6 +7 bank=97 code16=5
+code D7:D1AF-D7:D1B2 m16 x16 t1
+copargs D7:D1B0 +3 bank=97 code24=0
+code D7:D1B5-D7:D1BD m16 x16 t1
+copargs D7:D1BB +1 bank=97
+code D7:D1BE-D7:D1C0 m16 x16 t1
+copargs D7:D1BE +5 bank=97
+code D7:D1C5-D7:D1C7 m16 x16 t1
+copargs D7:D1C5 +2 bank=97
+code D7:D1C9-D7:D1CB m16 x16 t1
+copargs D7:D1C9 +2 bank=97
+code D7:D1CD-D7:D1CF m16 x16 t1
+copargs D7:D1CD +2 bank=97
+code D7:D1D1-D7:D1D3 m16 x16 t1
+copargs D7:D1D1 +2 bank=97
+code D7:D1D5-D7:D1D9 m16 x16 t1
+copargs D7:D1D7 +2 bank=97
+code D7:D1DB-D7:D1DF m16 x16 t1
+copargs D7:D1DD +2 bank=97
+code D7:D1E1-D7:D1E5 m16 x16 t1
+copargs D7:D1E3 +2 bank=97
+code D7:D1E7-D7:D1EB m16 x16 t1
+copargs D7:D1E9 +2 bank=97 ptr16=0
+code D7:D1ED-D7:D1F1 m16 x16 t1
+copargs D7:D1EF +2 bank=97
+code D7:D1F3-D7:D1F7 m16 x16 t1
+copargs D7:D1F5 +1 bank=97
+code D7:D1F8-D7:D1FA m16 x16 t1
+copargs D7:D1F8 +1 bank=97
+code D7:D1FB-D7:D201 m16 x16 t1
+copargs D7:D1FF +2 bank=97 ptr16=0
+code D7:D203-D7:D207 m16 x16 t1
+copargs D7:D205 +1 bank=97
+code D7:D208-D7:D20C m16 x16 t1
+copargs D7:D20A +9 bank=97 code24=0
+code D7:D215-D7:D217 m16 x16 t1
+copargs D7:D215 +2 bank=97
+code D7:D219-D7:D21B m16 x16 t1
+copargs D7:D219 +2 bank=97
+code D7:D21D-D7:D21F m16 x16 t1
+copargs D7:D21D +2 bank=97
+code D7:D221-D7:D223 m16 x16 t1
+copargs D7:D221 +1 bank=97
+code D7:D224-D7:D228 m16 x16 t1
+copargs D7:D226 +1 bank=97
+code D7:D229-D7:D22B m16 x16 t1
+copargs D7:D229 +4 bank=97 code24=1
+code D7:D22F-D7:D233 m16 x16 t1
+copargs D7:D231 +2 bank=97 code16=0
+code D7:D235-D7:D237 m16 x16 t1
+copargs D7:D235 +3 bank=97 code24=0
+code D7:D23A-D7:D23C m16 x16 t1
+copargs D7:D23A +2 bank=97 code16=0
+code D7:D23E-D7:D240 m16 x16 t1
+copargs D7:D23E +1 bank=97
+code D7:D241-D7:D247 m16 x16 t1
+copargs D7:D245 +2 bank=97
+code D7:D249-D7:D24B m16 x16 t1
+copargs D7:D249 +1 bank=97
+code D7:D24C-D7:D24E m16 x16 t1
+copargs D7:D24C +2 bank=97
+code D7:D250-D7:D252 m16 x16 t1
+copargs D7:D250 +1 bank=97
+code D7:D253-D7:D257 m16 x16 t1
+copargs D7:D255 +3 bank=97 code24=0
+code D7:D25A-D7:D25C m16 x16 t1
+copargs D7:D25A +2 bank=97 ptr16=0
+code D7:D25E-D7:D264 m16 x16 t1
+copargs D7:D262 +1 bank=97
+code D7:D265-D7:D269 m16 x16 t1
+copargs D7:D267 +4 bank=97 code24=1
+code D7:D26D-D7:D271 m16 x16 t1
+copargs D7:D26F +3 bank=97
+code D7:D274-D7:D278 m16 x16 t1
+copargs D7:D276 +2 bank=97
+code D7:D27A-D7:D27E m16 x16 t1
+copargs D7:D27C +1 bank=97
+code D7:D27F-D7:D285 m16 x16 t1
+copargs D7:D283 +2 bank=97 code16=0
+code D7:D287-D7:D289 m16 x16 t1
+copargs D7:D287 +9 bank=97 code24=0
+code D7:D292-D7:D294 m16 x16 t1
+copargs D7:D292 +9 bank=97 code24=0
+code D7:D29D-D7:D29F m16 x16 t1
+copargs D7:D29D +9 bank=97 code24=0
+code D7:D2A8-D7:D2AA m16 x16 t1
+copargs D7:D2A8 +9 bank=97 code24=0
+code D7:D2B3-D7:D2B5 m16 x16 t1
+copargs D7:D2B3 +9 bank=97 code24=0
+code D7:D2BE-D7:D2C0 m16 x16 t1
+copargs D7:D2BE +9 bank=97 code24=0
+code D7:D2C9-D7:D2CB m16 x16 t1
+copargs D7:D2C9 +2 bank=97 code16=0
+code D7:D2CD-D7:D2CF m16 x16 t1
+copargs D7:D2CD +1 bank=97
+code D7:D2D0-D7:D2D6 m16 x16 t1
+copargs D7:D2D4 +2 bank=97 code16=0
+code D7:D2D8-D7:D2DA m16 x16 t1
+copargs D7:D2D8 +3 bank=97 code24=0
+code D7:D2DD-D7:D2E0 m16 x16 t1
+copargs D7:D2DE +2 bank=97 ptr16=0
+code D7:D2E2-D7:D2F0 m16 x16 t1
+copargs D7:D2EE +2 bank=97 code16=0
+code D7:D2F2-D7:D2F7 m16 x16 t1
+copargs D7:D2F5 +4 bank=97
+code D7:D2FB-D7:D2FD m16 x16 t1
+copargs D7:D2FB +2 bank=97
+code D7:D2FF-D7:D301 m16 x16 t1
+copargs D7:D2FF +1 bank=97
+code D7:D302-D7:D306 m16 x16 t1
+copargs D7:D304 +3 bank=97 code24=0
+code D7:D309-D7:D30B m16 x16 t1
+copargs D7:D309 +2 bank=97
+code D7:D30D-D7:D30F m16 x16 t1
+copargs D7:D30D +1 bank=97
+code D7:D310-D7:D312 m16 x16 t1
+copargs D7:D310 +2 bank=97
+code D7:D314-D7:D316 m16 x16 t1
+copargs D7:D314 +2 bank=97 ptr16=0
+code D7:D318-D7:D31C m16 x16 t1
+copargs D7:D31A +2 bank=97
+code D7:D31E-D7:D320 m16 x16 t1
+copargs D7:D31E +8 bank=97
+code D7:D328-D7:D32B m16 x16 t1
+code D7:D32B-D7:D32D m16 x16 t2
+copargs D7:D32B +3 bank=97
+code D7:D330-D7:D334 m16 x16 t2
+copargs D7:D332 +2 bank=97
+code D7:D336-D7:D338 m16 x16 t2
+copargs D7:D336 +3 bank=97
+code D7:D33B-D7:D341 m16 x16 t2
+copargs D7:D33F +3 bank=97
+code D7:D344-D7:D348 m16 x16 t2
+copargs D7:D346 +2 bank=97
+code D7:D34A-D7:D34E m16 x16 t2
+code D7:D37E-D7:D380 m16 x16 t1
+copargs D7:D37E +2 bank=97
+code D7:D382-D7:D384 m16 x16 t1
+copargs D7:D382 +2 bank=97
+code D7:D386-D7:D388 m16 x16 t1
+copargs D7:D386 +2 bank=97
+code D7:D38A-D7:D38F m16 x16 t1
+copargs D7:D38D +2 bank=97
+code D7:D391-D7:D3C9 m16 x16 t1
+copargs D7:D3C7 +3 bank=97 code24=0
+code D7:D3CC-D7:D3CE m16 x16 t1
+copargs D7:D3CC +2 bank=97
+code D7:D3D0-D7:D3D2 m16 x16 t1
+copargs D7:D3D0 +2 bank=97
+code D7:D3D4-D7:D3D6 m16 x16 t1
+copargs D7:D3D4 +2 bank=97
+code D7:D3D8-D7:D3FC m16 x16 t1
+copargs D7:D3FA +8 bank=97 ptr24=0,3
+code D7:D404-D7:D414 m16 x16 t1
+copargs D7:D412 +8 bank=97 ptr24=0,3
+code D7:D41C-D7:D41E m16 x16 t1
+copargs D7:D41C +4 bank=97 code16=2
+code D7:D422-D7:D425 m16 x16 t1
+code D7:D741-D7:D743 m16 x16 t1
+copargs D7:D741 +2 bank=97
+code D7:D745-D7:D747 m16 x16 t1
+copargs D7:D745 +2 bank=97
+code D7:D749-D7:D74B m16 x16 t1
+copargs D7:D749 +2 bank=97
+code D7:D74D-D7:D751 m16 x16 t1
+copargs D7:D74F +2 bank=97
+code D7:D753-D7:D757 m16 x16 t1
+copargs D7:D755 +2 bank=97 ptr16=0
+code D7:D759-D7:D75D m16 x16 t1
+copargs D7:D75B +2 bank=97
+code D7:D75F-D7:D761 m16 x16 t1
+copargs D7:D75F +2 bank=97
+code D7:D763-D7:D765 m16 x16 t1
+copargs D7:D763 +2 bank=97 ptr16=0
+code D7:D767-D7:D76B m16 x16 t1
+copargs D7:D769 +2 bank=97
+code D7:D76D-D7:D76F m16 x16 t1
+copargs D7:D76D +2 bank=97 ptr16=0
+code D7:D771-D7:D775 m16 x16 t1
+copargs D7:D773 +2 bank=97
+code D7:D777-D7:D77B m16 x16 t1
+copargs D7:D779 +2 bank=97
+code D7:D77D-D7:D781 m16 x16 t1
+copargs D7:D77F +2 bank=97 ptr16=0
+code D7:D783-D7:D787 m16 x16 t1
+copargs D7:D785 +2 bank=97
+code D7:D789-D7:D78B m16 x16 t1
+copargs D7:D789 +2 bank=97
+code D7:D78D-D7:D78F m16 x16 t1
+copargs D7:D78D +2 bank=97
+code D7:D791-D7:D793 m16 x16 t1
+copargs D7:D791 +2 bank=97
+code D7:D795-D7:D797 m16 x16 t1
+copargs D7:D795 +2 bank=97
+code D7:D799-D7:D79D m16 x16 t1
+copargs D7:D79B +2 bank=97
+code D7:D79F-D7:D7A1 m16 x16 t1
+copargs D7:D79F +2 bank=97 ptr16=0
+code D7:D7A3-D7:D7A7 m16 x16 t1
+copargs D7:D7A5 +2 bank=97
+code D7:D7A9-D7:D7AB m16 x16 t1
+copargs D7:D7A9 +1 bank=97
+code D7:D7AC-D7:D7AE m16 x16 t1
+copargs D7:D7AC +2 bank=97
+code D7:D7B0-D7:D7B3 m16 x16 t1
+code D7:D9A0-D7:D9A2 m16 x16 t1
+copargs D7:D9A0 +2 bank=97
+code D7:D9A4-D7:D9A6 m16 x16 t1
+copargs D7:D9A4 +2 bank=97
+code D7:D9A8-D7:D9AA m16 x16 t1
+copargs D7:D9A8 +2 bank=97
+code D7:D9AC-D7:D9B0 m16 x16 t1
+copargs D7:D9AE +2 bank=97
+code D7:D9B2-D7:D9B6 m16 x16 t1
+copargs D7:D9B4 +2 bank=97 ptr16=0
+code D7:D9B8-D7:D9BC m16 x16 t1
+copargs D7:D9BA +2 bank=97
+code D7:D9BE-D7:D9C0 m16 x16 t1
+copargs D7:D9BE +2 bank=97
+code D7:D9C2-D7:D9C4 m16 x16 t1
+copargs D7:D9C2 +2 bank=97
+code D7:D9C6-D7:D9CA m16 x16 t1
+copargs D7:D9C8 +1 bank=97
+code D7:D9CB-D7:D9CF m16 x16 t1
+copargs D7:D9CD +2 bank=97 ptr16=0
+code D7:D9D1-D7:D9D5 m16 x16 t1
+copargs D7:D9D3 +2 bank=97
+code D7:D9D7-D7:D9D9 m16 x16 t1
+copargs D7:D9D7 +2 bank=97
+code D7:D9DB-D7:D9DD m16 x16 t1
+copargs D7:D9DB +2 bank=97
+code D7:D9DF-D7:D9E1 m16 x16 t1
+copargs D7:D9DF +2 bank=97
+code D7:D9E3-D7:D9E7 m16 x16 t1
+copargs D7:D9E5 +2 bank=97
+code D7:D9E9-D7:D9EB m16 x16 t1
+copargs D7:D9E9 +1 bank=97
+code D7:D9EC-D7:D9EE m16 x16 t1
+copargs D7:D9EC +2 bank=97
+code D7:D9F0-D7:D9F2 m16 x16 t1
+copargs D7:D9F0 +2 bank=97
+code D7:D9F4-D7:D9F7 m16 x16 t1
+code D7:DAE3-D7:DAF5 m16 x16 t1
+copargs D7:DAF3 +3 bank=97 code24=0
+code D7:DAF8-D7:DAFD m16 x16 t1
+copargs D7:DAFB +2 bank=97
+code D7:DAFF-D7:DB01 m16 x16 t1
+copargs D7:DAFF +2 bank=97
+code D7:DB03-D7:DB09 m16 x16 t1
+copargs D7:DB07 +2 bank=97
+code D7:DB0B-D7:DB0D m16 x16 t1
+copargs D7:DB0B +3 bank=97
+code D7:DB10-D7:DB16 m16 x16 t1
+copargs D7:DB14 +2 bank=97 ptr16=0
+code D7:DB18-D7:DB1C m16 x16 t1
+copargs D7:DB1A +4 bank=97 code24=1
+code D7:DB20-D7:DB23 m16 x16 t1
+code D7:DB47-D7:DB49 m16 x16 t1
+copargs D7:DB47 +10 bank=97
+code D7:DB53-D7:DB55 m16 x16 t1
+copargs D7:DB53 +10 bank=97
+code D7:DB5F-D7:DB62 m16 x16 t1
+code D7:DB67-D7:DB69 m16 x16 t1
+copargs D7:DB67 +4 bank=97 code16=2
+code D7:DB6D-D7:DB6F m16 x16 t1
+copargs D7:DB6D +5 bank=97 code24=0
+code D7:DB74-D7:DB83 m16 x16 t1
+copargs D7:DB81 +2 bank=97
+code D7:DB85-D7:DB95 m16 x16 t1
+copargs D7:DB93 +3 bank=97 code16=1
+code D7:DB98-D7:DB9C m16 x16 t1
+copargs D7:DB9A +3 bank=97 code24=0
+code D7:DB9F-D7:DBA1 m16 x16 t1
+copargs D7:DB9F +2 bank=97
+code D7:DBA3-D7:DBB2 m16 x16 t1
+copargs D7:DBB0 +4 bank=97 code24=1
+code D7:DBB6-D7:DBB8 m16 x16 t1
+copargs D7:DBB6 +3 bank=97
+code D7:DBBB-D7:DBBD m16 x16 t1
+copargs D7:DBBB +3 bank=97
+code D7:DBC0-D7:DBC2 m16 x16 t1
+copargs D7:DBC0 +3 bank=97
+code D7:DBC5-D7:DBC7 m16 x16 t1
+copargs D7:DBC5 +3 bank=97
+code D7:DBCA-D7:DBCC m16 x16 t1
+copargs D7:DBCA +3 bank=97
+code D7:DBCF-D7:DBD1 m16 x16 t1
+copargs D7:DBCF +3 bank=97
+code D7:DBD4-D7:DBD6 m16 x16 t1
+copargs D7:DBD4 +3 bank=97
+code D7:DBD9-D7:DBDB m16 x16 t1
+copargs D7:DBD9 +3 bank=97
+code D7:DBDE-D7:DBE3 m16 x16 t1
+copargs D7:DBE1 +2 bank=97
+code D7:DBE5-D7:DBEA m16 x16 t1
+code D7:DBEF-D7:DBF1 m16 x16 t1
+copargs D7:DBEF +2 bank=97
+code D7:DBF3-D7:DBF5 m16 x16 t1
+copargs D7:DBF3 +3 bank=97
+code D7:DBF8-D7:DBFA m16 x16 t1
+copargs D7:DBF8 +5 bank=97 code24=0
+code D7:DBFF-D7:DC2B m16 x16 t1
+copargs D7:DC29 +3 bank=97
+code D7:DC2E-D7:DC31 m16 x16 t1
+code D7:DC36-D7:DC38 m16 x16 t1
+copargs D7:DC36 +2 bank=97
+code D7:DC3A-D7:DC3E m16 x16 t1
+copargs D7:DC3C +5 bank=97 code16=3
+code D7:DC43-D7:DC46 m16 x16 t1
+copargs D7:DC44 +2 bank=97
+code D7:DC48-D7:DC51 m16 x16 t1
+copargs D7:DC4F +7 bank=97
+code D7:DC58-D7:DC5B m16 x16 t1

@@ -1,0 +1,24 @@
+# <address> head|pre|eol <text>
+D6:BA14 head Header of TownGrowth_LoireAdviserScript (docs/actors-spawn.md).
+D6:BA19 head Economist who tells how far a town has grown; one stands in each town, all begin with the same words. Every one copies the number
+D6:BA19 head of its town from gameVars2 to 7E:04CA, which the text shows. In Loire: by the king's story on map $0BE (flags $072, $07B and $07E,
+D6:BA19 head $081, $082), on map $0D3 by what is still missing (flags $0D9, $0DC, $0E3 and $2A5; then $20F), on map $0F0 that the growth is at
+D6:BA19 head its end.
+D6:BADC head Loire, map $0BE, after flag $072.
+D6:BB6F head Loire, map $0BE, when only one of the flags $07B and $07E is set.
+D6:BC75 head Loire, map $0BE, after flag $082.
+D6:BCFC head Loire, map $0BE, after flag $081.
+D6:BD88 head Loire, map $0D3: tests what is still missing.
+D6:BE1F head Header of TownGrowth_LitzAdviserScript (docs/actors-spawn.md).
+D6:BE24 head The economist in Litz; a text for each of the two maps.
+D6:BECC head Litz, map $399.
+D6:BF5D head Header of TownGrowth_FreedomAdviserScript (docs/actors-spawn.md).
+D6:BF62 head In Freedom; map $377 is the last one.
+D6:C0D5 head Header of TownGrowth_NirlakeAdviserScript (docs/actors-spawn.md).
+D6:C0DA head In Nirlake: before flag $0EB, then by the flags $210-$218 and $20F; map $43E is the last one.
+D6:C18F head Nirlake after flag $0EB: tests what is still missing.
+D6:C1F7 head Nirlake, map $43E.
+D6:C243 head Header of TownGrowth_SuncoastAdviserScript (docs/actors-spawn.md).
+D6:C248 head In Suncoast: by the flags $20B, $20D, $250-$252 and $20F; not on map $3ED after flag $416.
+D6:C381 head Common text: the town has done its part, flag $20F is missing.
+D6:C40D head Common text: the town has reached its size.

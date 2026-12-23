@@ -1,0 +1,5 @@
+# Seeds and addresses that no traced code shows. Format: docs/database.md of the toolkit.
+seed 97:9E85 m16 x16 t2       # four scripts without a caller
+seed 97:9EB7 m16 x16 t2       # the second
+seed 97:9EE9 m16 x16 t2       # the third
+seed 97:9F1B m16 x16 t2       # the fourth

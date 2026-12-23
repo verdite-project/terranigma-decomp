@@ -1,0 +1,25 @@
+# <address> <kind> <name>     (docs/database.md of the toolkit)
+D5:DA57 data Lottery_SellerHeader
+D5:DA5C routine Lottery_SellerScript
+D5:DA66 local stand
+D5:DA73 local talk
+D5:DA87 local map34B
+D5:DA8F local map356
+D5:DA95 local tell
+D5:DAA1 local lottery3Won
+D5:DAAD entry Lottery_FirstPrize
+D5:DACF local map34B
+D5:DAE5 local map356
+D5:DAFB routine Lottery_Draw
+D5:DB24 local skip
+D5:DB36 local skip2
+D5:DB48 local skip3
+D5:DB58 local tell
+D5:DB5F local tell2
+D5:DB66 routine Lottery_PayTicket
+D5:DB75 routine Lottery_ChooseTicket
+D5:DB81 routine Lottery_Declined
+D5:DB88 entry Lottery_NoMoney
+D5:DB8F entry Lottery_NoRoom
+D5:DB9B data Lottery_SellerChoices
+D5:DBA1 data Lottery_ChooseTicketChoices

@@ -1,0 +1,8 @@
+# Constants of the module; FLAG_*: story flags.
+FLAG_LIONS_LET_ARK_IN    $0A8 StoryFlag   # the lions have taken Ark as a guest: set by Safarium_LionGuideScript
+FLAG_LEIM_REQUEST        $0A9 StoryFlag   # the lioness has asked Ark to look for Leim: set by Safarium_LionessTalk
+FLAG_TERA_MET            $225 StoryFlag   # Ark has met the monkey scholar Tera: set by Safarium_MonkeyScholarTalk
+FLAG_TERA_HEARD          $226 StoryFlag   # Tera has told his theory: set by Safarium_TheoryYes
+FLAG_RHINO_BRIDGE_SHOWN  $233 StoryFlag   # Ark has been told of the bridge over the Indus: set by Safarium_BridgeGuideTalk
+FLAG_NEO_THANKED         $234 StoryFlag   # King Neo has thanked Ark for Leim and called the animals to help: set by Safarium_KingNeoTalk
+FLAG_NEO_FANG_GIVEN      $2BE StoryFlag   # Ark has Neo's Fang: set by Safarium_KingNeoTalk

@@ -1,0 +1,5 @@
+# Constants of the module; FLAG_*: story flags.
+FLAG_VILLAGERS_CHANGED   $197 StoryFlag   # the first villager of the false Crysta has turned into a demon, all is dark: set by CrystaReturn_VillagerChanges, cleared by CrystaLastDay_ElleFarewellScript
+FLAG_ELDER_AT_GATE       $199 StoryFlag   # Ark has met the Elder in the false Crysta; he waits outside: set by CrystaReturn_ElderScript
+FLAG_ELDER_SHOWED_SKY    $19A StoryFlag   # the Elder has spoken outside in the village: set by CrystaReturn_ElderAtGateScript
+FLAG_LAST_DAY            $1AC StoryFlag   # Ark lives his last day in Crysta: set by CrystaReturn_LastTalkScript, cleared by CrystaLastDay_ElleFarewellScript

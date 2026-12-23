@@ -1,0 +1,4 @@
+# Constants of the module; FLAG_*: story flags.
+FLAG_RA_CAVE_SEEN        $121 StoryFlag   # Ark has wondered at the cave under Ra Tree: set by RaTreeCave_ArrivalScript
+FLAG_YOMI_ABOUT_SWIMMING $19C StoryFlag   # Yomi has mocked Ark who cannot swim: set by RaTreeCave_YomiTalkScript
+FLAG_RA_CAVE_137_OPEN    $29A StoryFlag   # the way on map $137 is open: set by RaTreeCave_WayOpensScript

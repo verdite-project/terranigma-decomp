@@ -1,0 +1,2 @@
+# Constants of the module; FLAG_*: story flags.
+FLAG_GHOST_GIRL_FREED    $2B0 StoryFlag   # Ark has freed the girl from the ghost on map $3C7: set by GhostGirl_GirlScript

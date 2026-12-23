@@ -1,0 +1,66 @@
+# <address> head|pre|eol <text>
+D7:8000 head Header of Wilderness_SkeletonScript (docs/actors-spawn.md).
+D7:8005 head Skeleton in the Sahara (map $27A), there after flag $0B9. Ark looks at it; Yomi (Wilderness_YomiAtSkeletonScript, by flag $002)
+D7:8005 head shows him its neck: a Starstone (item $4C), FLAG_STARSTONE_SAHARA. Without room for it everything begins again.
+D7:8011 head The skeleton can be asked again.
+D7:8015 head Loop of the skeleton: nothing more happens.
+D7:8018 head Goes on here after the talk.
+D7:806A head No room for the stone: flag $003 sends Yomi away.
+D7:8087 head What happens when Ark talks to the actor of Wilderness_SkeletonWaits.
+D7:80CE head Header of Wilderness_YomiAtSkeletonScript (docs/actors-spawn.md).
+D7:80D3 head Yomi: comes when flag $002 is set and clears it when he is there, flies until flag $003, and is gone. He comes again unless Ark
+D7:80D3 head has the stone.
+D7:82CF head Header of Wilderness_DryvaleArrivalScript (docs/actors-spawn.md).
+D7:82D4 head First visit of Dryvale (map $205): when Ark stands on the ground he wonders at the dry place; FLAG_DRYVALE_SEEN.
+D7:8392 head Header of Wilderness_Altar1Script (docs/actors-spawn.md).
+D7:8397 head First of the five altars in Dryvale; two flames when the Starstone lies on it (FLAG_ALTAR1_LIT).
+D7:83C0 head What Ark sees in an altar; common to all five.
+D7:83C7 head A flame on an altar.
+D7:8403 head Header of Wilderness_Altar2Script (docs/actors-spawn.md).
+D7:8408 head Second altar (FLAG_ALTAR2_LIT).
+D7:8431 head Header of Wilderness_Altar3Script (docs/actors-spawn.md).
+D7:8436 head Third altar (FLAG_ALTAR3_LIT).
+D7:845F head Header of Wilderness_Altar4Script (docs/actors-spawn.md).
+D7:8464 head Fourth altar (FLAG_ALTAR4_LIT).
+D7:848D head Header of Wilderness_Altar5Script (docs/actors-spawn.md).
+D7:8492 head Fifth altar (FLAG_ALTAR5_LIT).
+D7:84BB head Header of Wilderness_GraveScript (docs/actors-spawn.md).
+D7:84C0 head Grave in Dryvale. When all five altars burn a figure of light rises over it, Ark hears his own voice (Wilderness_GraveVoiceScript,
+D7:84C0 head flag $001), and a second Ark, the one of the light, stands in his place and speaks; then a light flies at Ark. Gone after
+D7:84C0 head FLAG_ARK_KILLED_AT_GRAVE.
+D7:85E9 head The light: flies to Ark, and he falls (Wilderness_ArkStruckDownScript).
+D7:8625 head Starts song $11 and is gone.
+D7:862D head Circle of light round the grave (START_CIRCLE), behind it the background colour $3004.
+D7:863F head Player script: Ark falls, song $3B; after 600 frames FLAG_ARK_KILLED_AT_GRAVE and map $129.
+D7:8666 head What is written on the stones.
+D7:866D head The voice; then flag $001.
+D7:8972 head Header of Wilderness_LostDesertScript (docs/actors-spawn.md).
+D7:8977 head Taklama (map $206), the desert without an end: its edges join (scrollMode). Before Meilin's mirage is lifted (flag $152): after
+D7:8977 head 1800 frames and three texts Ark faints and wakes with the nomads (map $088). Later: marks at three places show the way in order,
+D7:8977 head each found by the one before (flags $002-$004). Entered from the small side map, only the way out to the world map.
+D7:8A18 head Player script: Ark faints; map $088.
+D7:8AAA head Header of Wilderness_DesertRockScript (docs/actors-spawn.md).
+D7:8AAF head Rock in Taklama; solid only while Ark is near (64 pixels).
+D7:8AB3 head Loop of the rocks.
+D7:8AC9 head Goes on here at the east edge: the world map.
+D7:8AD6 head Ark is at the first mark: flag $002.
+D7:8ADB head Header of Wilderness_SecondMarkScript (docs/actors-spawn.md).
+D7:8AE0 head Rocks of the second mark, seen after flag $002.
+D7:8AF3 head Flag $003.
+D7:8AF8 head Header of Wilderness_ThirdMarkScript (docs/actors-spawn.md).
+D7:8AFD head Third mark, seen after flag $003.
+D7:8B12 head Flag $004.
+D7:8B17 head Header of Wilderness_DesertExitScript (docs/actors-spawn.md).
+D7:8B1C head The way out, seen after flag $004: at the tiles 0-9, 0-9 Ark comes to the world map, on the other side of the desert.
+D7:8B42 head Header of Wilderness_ScientistScript (docs/actors-spawn.md).
+D7:8B47 head Scientist on Airsrock (map $209), there after flag $0B9. To one who agrees with him he gives a Starstone (item $4C) after a talk,
+D7:8B47 head when there is room; FLAG_STARSTONE_AIRSROCK. After FLAG_LAST_LIGHT_FELL he tells where the light went.
+D7:8B51 head Loop of the scientist.
+D7:8B5C head Goes on here after yes.
+D7:8BB5 head What happens when Ark talks to the actor of Wilderness_ScientistScript.
+D7:900A head Header of Wilderness_AirsrockAnimalScript (docs/actors-spawn.md).
+D7:900F head Animal on Airsrock, comes with FLAG_LAST_LIGHT_FELL.
+D7:9046 head Header of Wilderness_FallingLightScript (docs/actors-spawn.md).
+D7:904B head Airsrock after Beruga's death (flag $196), once: Ark is hidden, a light flies over the sky and grows until all is white; the
+D7:904B head scientist speaks of the end. Then FLAG_LAST_LIGHT_FELL, and Ark stands there.
+D7:9153 head Holds the camera at the sky until FLAG_LAST_LIGHT_FELL, then gives Ark back.

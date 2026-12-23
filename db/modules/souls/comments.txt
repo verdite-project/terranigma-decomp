@@ -1,0 +1,14 @@
+# <address> head|pre|eol <text>
+D7:C93C head Header of Souls_SoulScript (docs/actors-spawn.md).
+D7:C941 head Light of a soul on many maps: makes a pushable partner (D0:F9F0) and is deleted.
+D7:C94B head Loop of a soul: animation 19 of the frame set of lights.
+D7:C952 head A soul after its words: twice more, animation 20, gone.
+D7:C966 head Its last animation.
+D7:C96E head A second light over the soul (animation 21), then Souls_Vanishes for the soul.
+D7:C990 head Soul that tells how the plants spread; started from a table, not from an actor list.
+D7:CA1B head Soul that asks Ark to follow and flies to 392, 112; once (FLAG_SOUL_LEADS).
+D7:CA5B head Its words.
+D7:CA83 head Header of Souls_LilySoulScript (docs/actors-spawn.md).
+D7:CA88 head Map $139 after FLAG_SOUL_LEADS, once: the figure of light jumps twice down and is gone; FLAG_LILY_SAVED.
+D7:CABB head Header of Souls_FixedLightScript (docs/actors-spawn.md).
+D7:CAC0 head Light that stays at its place, solid, on Evegreen, Kingnest and others; on map $2D7 it also sets the screen height 224.

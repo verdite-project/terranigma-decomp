@@ -1,0 +1,64 @@
+# Code map written by tools/dis/trace.py -- do not edit by hand.
+# Change the seeds (db/seeds.txt, trace.txt in this directory) and re-run the tracer.
+# code <range> <A width> <index width> <tier>   tier 1 = reached from a vector or a
+#   hand-verified seed, tier 2/3 = heuristic (see docs/database.md)
+# jumptable <range> ...  16-bit code pointers read by the dispatch at site= (minus1: the byte before,
+#   as RTS takes it)
+# immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
+#   (minus1: of the byte before it)
+# copargs <COP or BRK> +<n> ...  n bytes of parameters behind it; addresses among them at these offsets
+code D7:BBCF-D7:BBD4 m16 x16 t1
+copargs D7:BBD2 +2 bank=97
+code D7:BBD6-D7:BBD8 m16 x16 t1
+copargs D7:BBD6 +2 bank=97
+code D7:BBDA-D7:BBF4 m16 x16 t1
+copargs D7:BBF2 +2 bank=97
+code D7:BBF6-D7:BBF8 m16 x16 t1
+copargs D7:BBF6 +2 bank=97
+code D7:BBFA-D7:BC0E m16 x16 t1
+copargs D7:BC0C +2 bank=97
+code D7:BC10-D7:BC1D m16 x16 t1
+copargs D7:BC1B +2 bank=97
+code D7:BC1F-D7:BC21 m16 x16 t1
+copargs D7:BC1F +2 bank=97
+code D7:BC23-D7:BC34 m16 x16 t1
+copargs D7:BC32 +0 bank=97 end
+code D7:BC39-D7:BC44 m16 x16 t1
+copargs D7:BC42 +1 bank=97
+code D7:BC45-D7:BC47 m16 x16 t1
+copargs D7:BC45 +2 bank=97 code16=0
+code D7:BC49-D7:BC4D m16 x16 t1
+copargs D7:BC4B +2 bank=97 code16=0
+code D7:BC4F-D7:BC51 m16 x16 t1
+copargs D7:BC4F +1 bank=97
+code D7:BC52-D7:BC58 m16 x16 t1
+copargs D7:BC56 +2 bank=97 code16=0
+code D7:BC5A-D7:BC5E m16 x16 t1
+copargs D7:BC5C +2 bank=97 code16=0
+code D7:BC60-D7:BC62 m16 x16 t1
+copargs D7:BC60 +1 bank=97
+code D7:BC63-D7:BC69 m16 x16 t1
+copargs D7:BC67 +2 bank=97 code16=0
+code D7:BC6B-D7:BC6F m16 x16 t1
+copargs D7:BC6D +2 bank=97 code16=0
+code D7:BC71-D7:BC73 m16 x16 t1
+copargs D7:BC71 +1 bank=97
+code D7:BC74-D7:BC7A m16 x16 t1
+copargs D7:BC78 +2 bank=97 code16=0
+code D7:BC7C-D7:BC80 m16 x16 t1
+copargs D7:BC7E +2 bank=97 code16=0
+code D7:BC82-D7:BC84 m16 x16 t1
+copargs D7:BC82 +1 bank=97
+code D7:BC85-D7:BC89 m16 x16 t1
+code D7:BC94-D7:BC96 m16 x16 t1
+copargs D7:BC94 +4 bank=97 ptr24=0
+code D7:BC9A-D7:BC9B m16 x16 t1
+code D7:BCAD-D7:BCAF m16 x16 t1
+copargs D7:BCAD +2 bank=97
+code D7:BCB1-D7:BCB5 m16 x16 t1
+copargs D7:BCB3 +4 bank=97 ptr24=0
+code D7:BCB9-D7:BCBA m16 x16 t1
+code D7:BCFE-D7:BD00 m16 x16 t2
+copargs D7:BCFE +4 bank=97 ptr24=0
+code D7:BD04-D7:BD05 m16 x16 t2
+code D7:BD49-D7:BD55 m16 x16 t1

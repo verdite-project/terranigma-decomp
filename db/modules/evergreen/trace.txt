@@ -1,0 +1,4 @@
+# Seeds and addresses that no traced code shows. Format: docs/database.md of the toolkit.
+ptrimm D6:8150 bank=9C        # table of the palette animations, split over 7F:0104 and 7F:0106 of the task
+ptrimm D6:8172 bank=9C        # the same
+seed 96:8E74 m16 x16 t2       # script behind a header that no list names

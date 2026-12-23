@@ -1,0 +1,2 @@
+# Constants of the module; FLAG_*: story flags.
+FLAG_KING_BIRD_FREED     $258 StoryFlag   # Ark has bought the big bird on the black market so that it is set free: set by FreedomPeople_PayForBird

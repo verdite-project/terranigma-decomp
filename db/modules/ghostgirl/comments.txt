@@ -1,0 +1,8 @@
+# <address> head|pre|eol <text>
+D5:DE46 head Header of GhostGirl_RoomSetupScript (docs/actors-spawn.md).
+D5:DE4B head Task of map $3C7: half colour subtraction on both layers of the map and a window for it, and copies three pieces of the map; then
+D5:DE4B head ends.
+D5:DE8E head Header of GhostGirl_GirlScript (docs/actors-spawn.md).
+D5:DE93 head The girl whom the ghost held: hidden until flag $001 (the ghost is beaten); then a cloud, she flickers into sight and thanks Ark.
+D5:DE93 head The talk sets FLAG_GHOST_GIRL_FREED and leads to Neotokio (map $3D8).
+D5:E072 head Actor: a cloud of smoke with its sound, once.
