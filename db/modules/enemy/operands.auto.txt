@@ -166,9 +166,9 @@ CF:8D6C Extra_PaletteCE4E0C,$7E0000  # mvn bank of CF:8D6C
 CF:8EC6 .loword(Boss_DarkTwins_Death)  # ptrimm, trace.txt:2122
 CF:8EE8 .loword(Boss_DarkTwins_Hit)  # ptrimm, trace.txt:2123
 CF:9204 .loword(Boss_DarkTwins_EggHit)  # ptrimm, trace.txt:2124
-CF:92EE .loword(Boss_PaganGod_Death)  # ptrimm, trace.txt:2125
-CF:931D .loword(Boss_PaganGod_Hide)  # ptrimm, trace.txt:2126
-CF:9849 .loword(Boss_PaganGodGiant_Death)  # ptrimm, trace.txt:2127
+CF:92EE .loword(Boss_StormMaster_Death)  # ptrimm, trace.txt:2125
+CF:931D .loword(Boss_StormMaster_Hide)  # ptrimm, trace.txt:2126
+CF:9849 .loword(Boss_StormMasterGiant_Death)  # ptrimm, trace.txt:2127
 CF:9ED2 .loword(Boss_BloodyMary_Death)  # ptrimm, trace.txt:2128
 CF:A5FE .loword(Boss_Gossie_FireHit)  # ptrimm, trace.txt:2129
 CF:A960 .loword(Boss_Hitoderon_GripperDeath)  # ptrimm, trace.txt:2130
