@@ -28,7 +28,7 @@ CD:D827 .loword(Player_Slide)  # ptrimm, trace.txt:1964
 CD:D97F .loword(Carried_HoldAtPlayer)  # ptrimm, trace.txt:1965
 CD:DA1E .loword(Carried_Idle)  # ptrimm, trace.txt:1966
 CD:DA80 .loword(Carried_Idle)  # ptrimm, trace.txt:1967
-CD:EB99 .loword(Overlay_Screen000)  # ptrimm, seeds.txt:417
-CD:EBD0 .loword(Overlay_Screen000+1024)  # ptrimm, seeds.txt:418
+CD:EB99 .loword(Overlay_Screen000)  # ptrimm, seeds.txt:428
+CD:EBD0 .loword(Overlay_Screen000+1024)  # ptrimm, seeds.txt:429
 CD:EBF1 .loword(Extra_PaletteAnimsDC8000)  # ptrimm, trace.txt:1043
 CD:F3A3 .loword(Extra_PaletteAnimsDC8000)  # ptrimm, trace.txt:1047

@@ -405,6 +405,17 @@ ptrimm C5:D193 bank=92      # 92:BE51
 ptrimm C5:D22A bank=92
 ptrimm D2:E352 bank=99      # 99:CE26
 ptrimm D2:E84A bank=92      # 92:81A4
+# That index has 16 bits: a record below its table would be looked for in the next bank. So table and records stay together:
+unit D2:81A4-D2:8EA4        # names of items
+unit D2:8EA4-D2:A423        # descriptions of items
+unit D2:BE51-D2:C407        # places of the box's menus
+unit CD:BCC3-CD:C6FD        # values of enemies
+unit D9:C2AE-D9:C57A        # screen settings
+unit D9:CE26-D9:D4E7        # shops
+unit D9:D859-D9:E507        # chests
+unit D9:E507-D9:EA76        # extra sets of a map
+unit D9:F046-D9:F9EE        # plans of rooms
+unit D9:FCFA-D9:FD2C        # ways of the vehicle
 ptrimm C7:CB5A bank=92      # 92:E244, as distance between two forms of the same text
 ptrimm CE:FE42 bank=84      # 84:B7E3, a place in the player's script
 ptrimm C4:D639 bank=AA      # AA:8000 (DB=$AA)
@@ -450,6 +461,26 @@ ptrimm C6:EB99 bank=C4
 ptrimm C7:86CB bank=C8
 ptrimm C7:CFF5 bank=C3
 
+# 7F:0106 and 7F:0104 of a task: the table of palette animations 9C:8000 and its bank, for CD:9331
+ptrimm D0:8D3B bank=9C
+ptrimm D0:AECA bank=9C
+ptrimm D0:AEE8 bank=9C
+ptrimm D1:A2E3 bank=9C
+ptrimm D1:AA09 bank=9C
+ptrimm D1:C2F8 bank=9C
+ptrimm D1:C314 bank=9C
+ptrimm D1:C6F8 bank=9C
+ptrimm D1:C70E bank=9C
+ptrimm D1:C8E0 bank=9C
+ptrimm D6:8150 bank=9C
+ptrimm D6:8172 bank=9C
+# one of five sets of 16 colours by $04CC; the bank follows at C6:BF29
+ptrimm C6:BF09 bank=ED
+ptrimm C6:BF11 bank=ED
+ptrimm C6:BF17 bank=ED
+ptrimm C6:BF1D bank=ED
+ptrimm C6:BF23 bank=ED
+
 # The sine table 81:F422 and its parts (F462 and F562: a quarter and more further on), and the exits at 81:8000, read with
 # DB=$81, the data bank of all scripts. The trace does not know DB at these places.
 ptrimm C0:C56C bank=81
@@ -478,6 +509,8 @@ ptrimm C7:AD22 bank=81
 unit C1:F422-C1:F562        # 320 bytes: a sine of 256 steps and its first quarter again
 unit C1:F562-C1:FA62        # 640 words: a sine of 512 steps and its first quarter again
 
+ptrfield CD:B843 ptr24        # packed graphics of map 123, in a list of 5 bytes for each map up to $FFFF (8D:B84C)
+
 # HDMA tables for 8D:92C3 (Y: address, high half of A: bank, loaded in two bytes)
 ptrimm C7:98F9 bank=87
 ptrimm C7:9905 bank=87
@@ -486,6 +519,9 @@ ptrimm C7:B39F bank=87
 ptrimm C7:B3B0 bank=87
 ptrimm C7:B3C1 bank=87
 ptrimm C7:B3D2 bank=87
+# the tables of COP $4F at C7:98DA-C7:9942: number of lines and address of the words, up to a 0
+ptrfield C7:9950 ptr16 bank=87 stride=3 count=3
+ptrfield C7:995F ptr16 bank=87 stride=3 count=3
 
 # Texts of the menus in bank 92, passed in Y to 87:CD0E and 87:CD38, and the staff roll
 ptrimm C7:8242 bank=92
@@ -509,3 +545,15 @@ ptrimm C7:9280 minus1 bank=87
 ptrimm C7:92AF minus1 bank=87
 ptrimm C7:92D6 minus1 bank=87
 ptrimm C7:9305 minus1 bank=87
+ptrimm C7:9341 minus1 bank=87      # goes on at 87:9350
+
+# Tiles of an item and the colours behind them: C0:F136 copies a second row from $200 behind the first, and for the
+# last tiles that is past the end of the set, in the colours
+unit F1:E571-F1:EA71
+seed 87:9350 m16 x16 t1 entry      # where the RTL behind the PEA of C7:9341 comes back; without a name of its own the operand would stay a number
+
+# Tiles of the player: four sets of $4000 bytes that fill two half banks. C0:F136 copies a second row from $200 behind
+# the first: the last tiles of the first set in a bank go on in the second, and those of the second run over the end of
+# the bank into work RAM. So a set must keep its neighbour, or its place at the end
+unit E1:8000-E2:0000
+unit E2:8000-E3:0000

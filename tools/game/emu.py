@@ -66,7 +66,7 @@ PLAYER = 0x0DEA                       # the player's record
 COMPANION = 0x0DEE                    # the record that follows the player's about
 TASKS, TASK_SLOTS = 0x7C, 0x80
 EXPERIENCE = 0x0690                   # six decimal digits, low byte first
-THINGS = 0x18000                      # in 7F: items, weapons (+$48), armour (+$68)
+THINGS = 0x18000                      # in 7F: items, weapons (+$48), armour (+$68), items $01-$0F (+$80-$9C, table CD:9790)
 ENEMIES = 0xCDBCC3                    # 99 words: addresses of the enemies' records; experience is at +$0B
 ENEMY = 0x11022                       # 7F:1022 + actor: address in bank 8D of an enemy's record
 
@@ -301,7 +301,7 @@ class Has(Requirement):
         return {"item": int(v, 16)}
 
     def frame(self, it, w):
-        return any(w[a] == it["item"] and w[a + 1] for a in range(THINGS, THINGS + 0x90, 2))
+        return any(w[a] == it["item"] and w[a + 1] for a in range(THINGS, THINGS + 0x9E, 2))
 
 
 class Menu(Requirement):

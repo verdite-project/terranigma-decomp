@@ -28,6 +28,9 @@ WEAPONS, ARMOURS = range(0x80, 0x9C), range(0xA0, 0xBC)
 POINTS = {0x001: (0, 0), 0x004: (296, 96), 0x022: (0, 0), 0x023: (0, 0), 0x024: (0, 0), 0x025: (496, 752), 0x041: (128, 192), 0x094: (112, 112),
           0x11B: (128, 112), 0x129: (0, 0), 0x21A: (144, 352), 0x3C7: (416, 1136)}
 
+PASSES_ON = {0x15F: 0x15E, 0x1EB: 0x1EC, 0x3FB: 0x3FA}         # maps whose script asks for the next map before the change to them is over:
+#                                                 the main loop never runs there, the job has to reach the next one
+
 
 def exists(rom):
     w = lambda o: rom[o] | rom[o + 1] << 8
@@ -59,7 +62,7 @@ def job(i, action, frames, require, **more):
 
 
 def visit(i, m, doors, frames, seed, **more):
-    return job(i, dict(warp(m, doors), items=["10"], wear=arms(seed)), frames, [{"map": "%03X" % m}],
+    return job(i, dict(warp(m, doors), items=["10"], wear=arms(seed)), frames, [{"map": "%03X" % PASSES_ON.get(m, m)}],
                profile="visit", seed=seed, input_after=140, repoke=LIFE, **more)
 
 
@@ -87,7 +90,8 @@ def main():
         i = "%02X" % n
         extra.append(job("item_%s" % i, dict(warp(0x101, doors), items=[i], wear={"weapon": "81", "item": i}), 420,
                          [{"map": "101"}, {"has": i}], profile="buttons", seed=n, input_after=140, repoke=LIFE))
-    for n, name in ((0x81, "81"), (0x84, "84"), (0x88, "88"), (0x8C, "8C"), (0x90, "90"), (0x94, "94"), (0x98, "98"), (0x9B, "9B")):
+    # the first number is the seed of the profile: one with which an enemy is defeated in the time there is
+    for n, name in ((2, "81"), (0x84, "84"), (0x88, "88"), (0x8C, "8C"), (0x90, "90"), (0x94, "94"), (15, "98"), (0x9B, "9B")):
         extra.append(job("fight_%s" % name, dict(warp(0x102, doors), wear={"weapon": name, "armour": "A5"}), 900,
                          [{"map": "102"}, {"won": True}], profile="visit", seed=n, input_after=140, repoke=LIFE))
     for m, e in BOSSES.items():

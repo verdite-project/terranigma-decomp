@@ -12,7 +12,10 @@ C5:F497 +$2 ptr16 bank=92  # ptrfield, trace.txt:370
 C5:F497 +$2 ptr16 bank=D2  # text: COP $1C
 C5:F4A2 +$2 ptr16 bank=92  # ptrfield, trace.txt:371
 C5:F4A2 +$2 ptr16 bank=D2  # text: COP $1C
+CD:B843 +$3 ptr24  # ptrfield, seeds.txt:512
+CD:BCC5 +$92 ptr16 bank=8D  # ptrfield, trace.txt:72
 CD:BCC5 +$92 ptr16 bank=CD  # table of the monsters
+CD:BD59 +$30 ptr16 bank=8D  # ptrfield, trace.txt:73
 CD:BD59 +$30 ptr16 bank=CD  # table of the monsters
 CD:C926 +$2 ptr16 bank=CD  # text: text
 CD:C930 +$2 ptr16 bank=CD  # text: COP $1B
