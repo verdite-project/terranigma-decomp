@@ -1,2 +1,2 @@
 # Constants of the module; FLAG_*: story flags.
-FLAG_FEVER_HEALED        $238 StoryFlag   # the husband on the honeymoon is well; Ark has the WaterPin: set by SuncoastPeople_GiveMedicine
+FLAG_FEVER_HEALED        $238 StoryFlag   # the husband on the honeymoon is well; Ark has the WaterPin: set by Suncoast_GiveMedicine

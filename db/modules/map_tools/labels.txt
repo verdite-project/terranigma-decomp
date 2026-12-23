@@ -25,8 +25,8 @@ D7:BC9B data MapTools_TopShadeLines
 D7:BCAA data MapTools_TowerShadeHeader
 D7:BCAD routine MapTools_TowerShadeScript
 D7:BCBA data MapTools_TowerShadeLines
-D7:BCFB data MapTools_MiddleShadeHeader
-D7:BCFE entry MapTools_MiddleShadeScript
-D7:BD05 data MapTools_MiddleShadeLines
+D7:BCFB data MapTools_UnusedMiddleShadeHeader
+D7:BCFE entry MapTools_UnusedMiddleShadeScript
+D7:BD05 data MapTools_UnusedMiddleShadeLines
 D7:BD44 data MapTools_ScreenHeight224Header
 D7:BD49 routine MapTools_ScreenHeight224Script

@@ -33,7 +33,6 @@ D1:93CC local opens
 D1:949A data SylvainCastle_BooksHeader
 D1:949F routine SylvainCastle_BooksScript
 D1:94AC local read
-D1:94B0 table SylvainCastle_BooksParams
 D1:94C2 local journal
 D1:94C9 local poemOfFourMen
 D1:94D0 local chandelierOrder
@@ -108,7 +107,6 @@ D1:A6EB data SylvainCastle_TowerDoorHeader
 D1:A6F0 routine SylvainCastle_TowerDoorScript
 D1:A6FD entry SylvainCastle_TowerDoorOpens
 D1:A758 entry SylvainCastle_TowerDoorTalk
-D1:A75C table SylvainCastle_TowerDoorParams
 D1:A75E local rightDoor
 D1:A76B local leftDoor
 D1:A778 local unlocked

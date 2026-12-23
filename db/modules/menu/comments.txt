@@ -487,7 +487,7 @@ C5:CFE7 head = 0. Keeps Y, DB; clobbers A, X, $00.
 C5:D0A3 head Child of the cursor. In the armour and weapon rooms: marks what is worn, and shows whether the thing
 C5:D0A3 head under the cursor is better or worse than it (C5:D197). Script of an actor of its own (X); 16-bit A
 C5:D0A3 head and index.
-C5:D15F head Armor_Defence for other banks (shops).
+C5:D15F head Armor_Defense for other banks (shops).
 C5:D163 head Defence of armour A (10 bits). In: A = item from ITEM_FIRST_ARMOR on. 16-bit A and index. Keeps X,
 C5:D163 head Y.
 C5:D174 head Weapon_Attack for other banks (shops).

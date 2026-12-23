@@ -37,7 +37,6 @@
 7E:0010 2 rowScreenLines      in=CF:8182-CF:8279 note=lines left on the screen
 7E:0066 3 rowTablePtr         in=CF:8182-CF:8279
 7E:003A 3 emberVelPtr         in=CF:8109-CF:8182 note=entry of the velocity table
-7E:003E 2 enemyTileUnder      in=CE:8000-CE:FE5F,CF:8000-CF:EAE4 note=answer of COP $C6: tile type below the actor
 7E:0000 2 healStep            in=CE:CE38-CE:CF07 note=Enemy_Maduu_Heal: up to 10 hit points at once
 7E:0002 2 healMissing         in=CE:CE38-CE:CF07 note=hit points that the enemy has lost
 7E:0004 2 healedActor         in=CE:CE38-CE:CF07

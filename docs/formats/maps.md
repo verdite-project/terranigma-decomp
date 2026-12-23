@@ -108,13 +108,12 @@ A list of 12 bytes for each exit, ended by $FF. CD:8797 compares the player's bl
 `tools/formats/plans.py` describes each record in its header and proves the lengths: from D9:CE26 to D9:F9EE every list starts where another ends.
 
 - **Shops:** 61 records, 50 lists, 282 items with price.
-- **Map changes** (D9:D4E7, 110 records): pieces of the tilemap that are copied when a flag is set.
+- **Map pieces** (D9:D4E7, 110 records): pieces of the tilemap that are copied when a flag is set.
 - **Chests:** 98 lists, 132 entries.
 - **Overview plans** (D9:F046, 24): blocks and tilemap of the plan, 189 rooms with place, map and flags, and 30 names whose text is in bank D2.
+- **Ways of the vehicles:** landing places D9:FADA, ports D9:FAF3, routes D9:FCFA, flights D9:FD2C; read by the module `travel`, see [../player.md](../player.md).
 
 `python tools/formats/plans.py plan 1` prints one.
-
-Not read closely: D9:FADA, FAF3, FCFA and FD2C (places by coordinates, readers C4:F9A5, FA64, FC5D, FD34).
 
 ## A changed map
 

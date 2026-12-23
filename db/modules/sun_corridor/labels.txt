@@ -2,7 +2,6 @@
 D3:DECA data SunCorridor_LightsHeader
 D3:DECF routine SunCorridor_LightsScript
 D3:DEDC routine SunCorridor_Light
-D3:DF35 table SunCorridor_LightParams
 D3:DF45 routine SunCorridor_LightArc1
 D3:DF51 routine SunCorridor_LightArc2
 D3:DF5D routine SunCorridor_LightArc3

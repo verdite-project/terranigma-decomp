@@ -338,7 +338,7 @@ C8:BD50 local arrived2
 C8:BDA9 entry Crysta_LightClosesIn
 C8:BF66 entry Crysta_FlashWhite
 C8:BF7D local loop
-C8:BFA9 entry Crysta_MosaicFlickerScript
+C8:BFA9 entry Crysta_UnusedMosaicFlickerScript
 C8:BFD2 entry Crysta_LightBall1Script
 C8:BFEC entry Crysta_LightBall2Script
 C8:C006 entry Crysta_LightBall3Script

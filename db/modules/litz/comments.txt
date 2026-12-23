@@ -88,25 +88,25 @@ CB:E2F0 head Talk with flag $001: he has just got the Tin Sheet.
 CB:E2F7 head Talk with FLAG_TIN_GIVEN: gives one tin when there is room.
 CB:E31D head Talk with FLAG_SARDINES_GIVEN.
 CB:E324 head Talk with FLAG_SARDINES_TASTED.
-CB:E86B head Header of Harbour_LockedDoorScript (docs/actors-spawn.md).
+CB:E86B head Header of Harbor_LockedDoorScript (docs/actors-spawn.md).
 CB:E870 head Locked door of the ship; one text.
-CB:E893 head Header of Harbour_SailorsScript (docs/actors-spawn.md).
+CB:E893 head Header of Harbor_SailorsScript (docs/actors-spawn.md).
 CB:E898 head Three sailors at the harbour of Litz; text by the state of the voyage.
-CB:EA23 head Header of Harbour_SailorAtShipScript (docs/actors-spawn.md).
+CB:EA23 head Header of Harbor_SailorAtShipScript (docs/actors-spawn.md).
 CB:EA28 head Sailor in front of the ship; after flag $163 a choice, but civilians may not come along.
 CB:EA5E head Choice: no.
 CB:EA65 head Choice: yes, in vain.
 CB:EA6C head Talk with FLAG_FYDA_ASKED.
-CB:EC9A head Header of Harbour_SailorAtGangwayScript (docs/actors-spawn.md).
+CB:EC9A head Header of Harbor_SailorAtGangwayScript (docs/actors-spawn.md).
 CB:EC9F head Sailor at the gangway on the day of the voyage (FLAG_FYDA_ASKED without FLAG_SAILED, by the list).
-CB:ED31 head Header of Harbour_OfficerScript (docs/actors-spawn.md).
+CB:ED31 head Header of Harbor_OfficerScript (docs/actors-spawn.md).
 CB:ED36 head Officer who calls Ark on deck (flag $001) and walks to his post (flag $0AE).
-CB:EE2E head Header of Harbour_FydaScript (docs/actors-spawn.md).
+CB:EE2E head Header of Harbor_FydaScript (docs/actors-spawn.md).
 CB:EE33 head Fyda on that day: sends Elle on board (FLAG_ELLE_ON_BOARD). When Ark has talked to both and is on deck, the camera moves out, the
 CB:EE33 head anchor is lifted and the ship sails (COP_ENTER_WORLD_MAP2).
-CB:EE39 head Her main loop; leads to Harbour_ShipSails when FLAG_ELLE_ON_BOARD and flag $001 are set.
+CB:EE39 head Her main loop; leads to Harbor_ShipSails when FLAG_ELLE_ON_BOARD and flag $001 are set.
 CB:EE4E head Both flags are set: waits until Ark stands on tiles 10-23, 11-16 of the ship, then sails.
 CB:EE77 head Goes on behind her first text.
 CB:EE8D head Her talk.
-CB:EF86 head Header of Harbour_ElleScript (docs/actors-spawn.md).
+CB:EF86 head Header of Harbor_ElleScript (docs/actors-spawn.md).
 CB:EF8B head Elle beside her; goes on board at FLAG_ELLE_ON_BOARD.

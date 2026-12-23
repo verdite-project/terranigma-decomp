@@ -8,15 +8,12 @@
 7E:04F6 2 carriedInUse        note=1 = the hands hold something
 7E:0DF6 2 doorCoverActor      note=actor that covers the player in doors and on stairs
 7F:0CD8 8 confusedPad         note=exchanged directions of AIL_CONFUSED, one word each
-7E:001C 2 testX               in=C4:8000-C4:87C1,C4:9BC6-C4:DEA5 note=map point in pixels for the tile tests
-7E:0022 2 testY               in=C4:8000-C4:87C1,C4:9BC6-C4:DEA5
 7E:003A 3 jumpListPtr         in=C4:B94D-C4:C2B8 note=velocity list being read
 7E:006A 3 swimListPtr         in=C4:D6D0-C4:D935 note=velocity list being read, bank from SwimControl::listBank
-7E:003E 2 tileUnder           in=C4:9BC6-C4:DEA5 note=answer of COP $C6: tile type below the actor
-7E:001C 2 useX                in=C7:9160-C7:979F,C7:C740-C7:C91D note=map point in front of the player
-7E:0022 2 useY                in=C7:9160-C7:979F,C7:C740-C7:C91D
-7E:0020 2 useX2               in=C7:9160-C7:979F,C7:C740-C7:C91D note=second point, 0 = none
-7E:0026 2 useY2               in=C7:9160-C7:979F,C7:C740-C7:C91D
+7E:001C 2 testX              in=C4:8000-C4:87C1,C4:9BC6-C4:DEA5,C7:9160-C7:979F,C7:C740-C7:C91D note=map point in pixels for the tile tests; in the actions: the point in front of the player
+7E:0022 2 testY              in=C4:8000-C4:87C1,C4:9BC6-C4:DEA5,C7:9160-C7:979F,C7:C740-C7:C91D
+7E:0020 2 test2X               in=C7:9160-C7:979F,C7:C740-C7:C91D note=second point, 0 = none
+7E:0026 2 test2Y               in=C7:9160-C7:979F,C7:C740-C7:C91D
 7E:0000 2 useKind             in=C7:9160-C7:979F,C7:C740-C7:C91D note=0 to lift, 1 chest on the ground, 2 chest in front, 3 plate
 7E:0002 2 useChestFlags       in=C7:9160-C7:979F,C7:C740-C7:C91D note=high byte: bit 15 = above an edge; the flags of the chest record are added
 7E:09C9 2 chestFlag           note=flag that is set when the chest has been opened, from $8500 on

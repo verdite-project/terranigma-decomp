@@ -1,5 +1,5 @@
 # <address> head|pre|eol <text>
-D5:C4F3 head Header of Inn_OldLiottoKeeperScript.
+D5:C4F3 head Header of Inn_UnusedLiottoKeeperScript.
 D5:C4F8 head Not used: an earlier innkeeper of Liotto, a girl. Like the other keepers: 10 gems, FLAG_ROOM_PAID; when Ark walks down at tile 23,
 D5:C4F8 head 28 she asks whether he stays.
 D5:C4FE head Loop of the keeper.

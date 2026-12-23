@@ -184,14 +184,12 @@ D5:BFBB data Food_GuestsAtMicksHeader
 D5:BFC0 routine Food_GuestsAtMicksScript
 D5:BFC6 local stand
 D5:BFD3 local talk
-D5:BFD7 local byParam
 D5:BFDB local param1
 D5:BFE2 local param2
 D5:C084 data Food_HungryGuestsHeader
 D5:C089 routine Food_HungryGuestsScript
 D5:C08F local stand
 D5:C09C local talk
-D5:C0A0 local byParam
 D5:C0A4 local param1
 D5:C0B4 local param2
 D5:C122 data Food_SpoiledFoodHeader

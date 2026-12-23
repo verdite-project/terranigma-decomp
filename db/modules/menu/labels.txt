@@ -589,8 +589,8 @@ C5:D109 local markArmor
 C5:D10D local weaponRoom
 C5:D138 local showWeapon
 C5:D15B local markWeapon
-C5:D15F routine Armor_DefenceFar
-C5:D163 routine Armor_Defence
+C5:D15F routine Armor_DefenseFar
+C5:D163 routine Armor_Defense
 C5:D174 routine Weapon_AttackFar
 C5:D178 routine Weapon_Attack
 C5:D189 routine Cursor_ListOffset

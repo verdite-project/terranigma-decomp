@@ -4,5 +4,5 @@ CF:809A-CF:80AA words cols=8       # Boss_ShadowkeeperRoom_RowTops
 CF:80AA-CF:80B2 bytes cols=8       # Boss_ShadowkeeperRoom_RowMasks
 CF:8109-CF:8129 bytes cols=8       # Boss_ShadowkeeperRoom_EmberVelocities
 CF:826B-CF:8279 words cols=7       # Boss_ShadowkeeperRoom_RowHeights
-CF:8279-CF:8289 words cols=8       # Boss_ShadowkeeperRoom_Colours
+CF:8279-CF:8289 words cols=8       # Boss_ShadowkeeperRoom_Colors
 CF:8DD5-CF:8DF5 words cols=8       # Boss_Parasite_GasPalette

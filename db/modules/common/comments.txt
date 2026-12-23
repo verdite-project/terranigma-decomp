@@ -36,4 +36,4 @@ C7:F773 head Actor header of TowerStill3_Main.
 C7:F778 head Actor script: spawns the spark at its height, then StillPicture_Main.
 C7:F786 head A spark: waits 60 frames and up to 15 more, falls 208 pixels, flickers there until towerRevived, and
 C7:F786 head ends with animation 2.
-C7:F7D3 head Not referenced: rests of data between empty pieces up to the end of the bank.
+C7:F7D3 head Not used: rests of data between empty pieces up to the end of the bank.

@@ -260,7 +260,7 @@ CD:8911 head index; keeps P but carry. Clobbers A.
 CD:895B head Scripts with which the player leaves the map, three bytes each, for the numbers 1-14.
 CD:8985 head Shift in x and y for the numbers 0-14.
 CD:89C1 head Frames for the player's script before the screen gets dark, for each mapChangeKind.
-CD:89C9 head Makes the screen dark in the way of mapChangeKind (MAPCHANGE_*), after mapLeaveDelay frames; each
+CD:89C9 head Makes the screen dark in the way of mapChangeKind (CHANGE_*), after mapLeaveDelay frames; each
 CD:89C9 head frame runs in Frame_RunNested. In: 8-bit A, 16-bit index, DB = $81. Clobbers A.
 CD:8A01 head Kind 1: five frames for each step of brightness.
 CD:8A15 head Kinds 2 and 3.

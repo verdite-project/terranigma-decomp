@@ -26,5 +26,5 @@ Boards and signs in the streets change after the death of the king (`$072`).
 
 ## Sleep and advice
 
-- `sleep`: `Sleep_NightScript` is the night of all beds. Elle behind the curtain asks the hero not to come in (`$247` `FLAG_ELLE_REFUSED`). Fires and a bell.
+- `sleep`: `Sleep_NightScript` is the night of all beds. Elle behind the curtain asks Ark not to come in (`$247` `FLAG_ELLE_REFUSED`). Fires and a bell.
 - `advice`: fortune tellers in four towns, whose words follow the story; an expert for weapons on six maps; a reader in the tourist offices; the oil can on `$1E9` (`$264` `FLAG_OIL_CAN_SEEN`).

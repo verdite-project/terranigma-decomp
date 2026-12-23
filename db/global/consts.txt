@@ -113,3 +113,9 @@ LAYER_SWAPPED          $0080 LayerMove   # layer 1 of the map is shown by BG2, l
 DMA_VRAM_WORDS         $1801 DmaMode
 DMA_VRAM_LOW           $1800 DmaMode     # low bytes of VRAM: map of mode 7
 DMA_VRAM_HIGH          $1900 DmaMode     # high bytes: tiles of mode 7
+# number of an item (itemNumber, chosenItem, first byte of a pair in inventory)
+ITEM_FIRST_USABLE      $10 ItemKind      # below: spells
+ITEM_FIRST_HELD        $30 ItemKind      # equipped only
+ITEM_FIRST_PASSIVE     $7C ItemKind      # work without being equipped
+ITEM_FIRST_WEAPON      $80 ItemKind
+ITEM_FIRST_ARMOR       $A0 ItemKind

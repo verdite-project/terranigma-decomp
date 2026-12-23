@@ -25,7 +25,7 @@ D3:810B data LouranNight_UnusedDoorStoneHeader
 D3:8110 routine LouranNight_UnusedDoorStoneScript
 D3:8120 local wait
 D3:812C local heroAtDoor
-D3:8135 routine LouranNight_UnusedDoorStoneHeroGoes
+D3:8135 routine LouranNight_UnusedDoorStoneArkGoes
 D3:8157 data LouranNight_UnusedShopRemarkHeader
 D3:815C routine LouranNight_UnusedShopRemarkScript
 D3:816F local speaks

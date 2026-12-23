@@ -2,7 +2,6 @@
 D4:B097 data Dragoon_InscriptionHeader
 D4:B09C routine Dragoon_InscriptionScript
 D4:B0A5 local talk
-D4:B0A9 table Dragoon_InscriptionParams
 D4:B0AB routine Dragoon_InscriptionSixLights
 D4:B0F8 routine Dragoon_InscriptionClosedPaths
 D4:B168 data Dragoon_GateGuardHeader
@@ -108,16 +107,13 @@ D4:CAC0 data Dragoon_MirageRoomHeader
 D4:CAC5 routine Dragoon_MirageRoomScript
 D4:CCA8 data Dragoon_MirageElleHeader
 D4:CCAD routine Dragoon_MirageElleScript
-D4:CCB5 table Dragoon_MirageElleParams
 D4:CCB7 local standsThere
 D4:CCBD local stand
 D4:CCCA entry Dragoon_MirageElleBeginsCircle
 D4:CCD8 routine Dragoon_MirageElleWaitsForTrap
-D4:CD14 table Dragoon_MirageElleParams2
 D4:CD16 routine Dragoon_MirageElleCircleUpper
 D4:CD3A routine Dragoon_MirageElleCircleLower
 D4:CD60 entry Dragoon_MirageElleFliesApart
-D4:CD64 table Dragoon_MirageElleParams3
 D4:CD66 local upperLeaves
 D4:CD73 routine Dragoon_MirageElleLowerLeaves
 D4:CD80 entry Dragoon_MirageElleTalk
@@ -198,7 +194,7 @@ D4:E195 local hurry
 D4:E1E3 data Dragoon_DrainHeader
 D4:E1E8 routine Dragoon_DrainScript
 D4:E1EC local if0CBClear
-D4:E1FD local waitForHero
+D4:E1FD local waitForArk
 D4:E20A local elleStays
 D4:E21E local heroOnGrate
 D4:E33C data Dragoon_WongJudgedHeader

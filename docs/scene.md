@@ -154,8 +154,8 @@ for the NMI (`Nmi_CopyWorldEdges`), $180 pixels outside the scroll position. `Wo
 
 ## Not used by the game
 
-No traced path leads to these: `Actor_Free`, `Map_NextRightOld` and the three beside it, `Map_SetBlockAtActor`, `Actor_StepFarVelLists`, `Mode7_SetMatrixByZoom`. They are named by what
-their code does. C5:FE12-FE41 (`SpellScreens_OldTail`) is the rest of an older table. `Counter_Add` is not called either: its limit
+No traced path leads to these: `Actor_Free`, `Map_NextRightUnused` and the three beside it, `Map_SetBlockAtActor`, `Actor_StepFarVelLists`, `Mode7_SetMatrixByZoom`. They are named by what
+their code does. C5:FE12-FE41 (`SpellScreens_UnusedTail`) is the rest of an older table. `Counter_Add` is not called either: its limit
 compares a BCD total with the binary number 1000, so a total from 400 on would become $03E7.
 
 ## Not understood

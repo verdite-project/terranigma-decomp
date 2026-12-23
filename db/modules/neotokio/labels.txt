@@ -39,7 +39,7 @@ D3:A97E local skip
 D3:A99D local walk
 D3:A9A8 local inRoom
 D3:A9B2 local walk2
-D3:A9BD local atHero
+D3:A9BD local atArk
 D3:A9E2 local walk3
 D3:A9ED local walk4
 D3:A9F8 local gone
@@ -48,7 +48,7 @@ D3:AA86 routine Neotokio_LionRunsScript
 D3:AA97 local walk
 D3:AAA2 local inRoom
 D3:AAA6 local walk2
-D3:AAB1 local atHero
+D3:AAB1 local atArk
 D3:AABF local walk3
 D3:AACA local walk4
 D3:AAD5 local gone

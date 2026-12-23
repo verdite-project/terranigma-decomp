@@ -61,7 +61,7 @@ D1:EDC4 routine Rebirth_EvilYomiScript
 D1:F05A data Rebirth_BabyGrowsUpHeader
 D1:F05F routine Rebirth_BabyGrowsUpScript
 D1:F162 local babyToWhiteTask
-D1:F17D local whiteToHeroTask
+D1:F17D local whiteToArkTask
 D1:F198 data Rebirth_WhitePalette
 D1:F1B8 entry Rebirth_BabyGrowsUpSparkle
 D1:F704 data Rebirth_OpenHouseDoorHeader

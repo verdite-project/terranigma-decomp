@@ -1,18 +1,18 @@
 # <address> head|pre|eol <text>
-D1:8005 head Maps $190-$195 of the wood, with the Protect Bell (item $36) selected: when the hero arrives in the area of his map, that is by the
+D1:8005 head Maps $190-$195 of the wood, with the Protect Bell (item $36) selected: when Ark arrives in the area of his map, that is by the
 D1:8005 head right way, the bell rings once he has control. On map $191 it is silent for one who comes from $192.
 D1:8005 head Maps $190, $191, $192, $193, $194, $195 Bridge.
-D1:80E6 head Map $198, once: when the hero reaches the top of the map he walks on by himself, and a figure with the sprite of Meilin comes out
+D1:80E6 head Map $198, once: when Ark reaches the top of the map he walks on by himself, and a figure with the sprite of Meilin comes out
 D1:80E6 head below, stops and goes on after him; FLAG_NORFEST_FIGURE_SEEN ($13F), then map $199.
 D1:80E6 head Map $198. Tests FLAG_NORFEST_FIGURE_SEEN ($13F). Sets FLAG_NORFEST_FIGURE_SEEN ($13F). Goes to map $199.
-D1:81C1 head Map $19A, once: at the entry the hero says that somebody is behind him, and may turn round; both answers end with nobody there.
+D1:81C1 head Map $19A, once: at the entry Ark says that somebody is behind him, and may turn round; both answers end with nobody there.
 D1:81C1 head FLAG_NORFEST_FOLLOWED ($299).
 D1:81C1 head Map $19A. Tests FLAG_NORFEST_FOLLOWED ($299). Sets FLAG_NORFEST_FOLLOWED ($299).
-D1:837B head Meilin on map $19B, once. When the hero comes near she screams, closes the ways with occupied cells and lets three beasts come
-D1:837B head ($001). When all three are dead ($002-$004) she waits to be talked to; FLAG_MEILIN_JOINED ($141), and from then on she follows the
-D1:837B head hero.
+D1:837B head Meilin on map $19B, once. When Ark comes near she screams, closes the ways with occupied cells and lets three beasts come
+D1:837B head ($001). When all three are dead ($002-$004) she waits to be talked to; FLAG_MEILIN_JOINED ($141), and from then on she follows
+D1:837B head Ark.
 D1:837B head Map $19B. Tests FLAG_MEILIN_JOINED ($141). Sets FLAG_MEILIN_JOINED ($141).
-D1:85D9 head House $1F5 in Storkolm: as soon as the hero has the portrait (item $3B) Meilin speaks about it, once; FLAG_PORTRAIT_FOUND ($148).
+D1:85D9 head House $1F5 in Storkolm: as soon as Ark has the portrait (item $3B) Meilin speaks about it, once; FLAG_PORTRAIT_FOUND ($148).
 D1:85D9 head Map $1F5. Tests FLAG_PORTRAIT_FOUND ($148). Sets FLAG_PORTRAIT_FOUND ($148).
 D1:8747 head First of the three beasts around Meilin: waits for $001; its death script sets $002.
 D1:8747 head Map $19B. Tests FLAG_MEILIN_JOINED ($141).
@@ -23,24 +23,24 @@ D1:87AD head Death script: $003.
 D1:87BB head Third beast; its death script sets $004.
 D1:87BB head Map $19B. Tests FLAG_MEILIN_JOINED ($141).
 D1:87E7 head Death script: $004.
-D1:87F5 head Meilin behind the hero on every map of Norfest and Storkolm between FLAG_MEILIN_JOINED ($141) and FLAG_STORKOLM_LEFT ($1B7).
+D1:87F5 head Meilin behind Ark on every map of Norfest and Storkolm between FLAG_MEILIN_JOINED ($141) and FLAG_STORKOLM_LEFT ($1B7).
 D1:87F5 head Maps $190, $191, $192, $193, $194, $195 Bridge, $196, $197, $198, $199, $19A, $19B, $19C, $19D, $19E, $19F, $1A0, $1F4 Storkolm,
 D1:87F5 head $1F5, $1F6, $1F7 Elle's, $1F9, $1FA, $1FB, $1FC, $1FD, $1FE, $1FF, $200. Tests FLAG_STORKOLM_LEFT ($1B7), FLAG_MEILIN_JOINED ($141).
-D1:8825 head Lower edge of Storkolm, when the hero has the portrait (item $3B): the edge is closed, and down pressed there asks whether to leave.
-D1:8825 head Yes: the two part, FLAG_STORKOLM_LEFT ($1B7), and the hero stands on the world map.
+D1:8825 head Lower edge of Storkolm, when Ark has the portrait (item $3B): the edge is closed, and down pressed there asks whether to leave.
+D1:8825 head Yes: the two part, FLAG_STORKOLM_LEFT ($1B7), and Ark stands on the world map.
 D1:8825 head Map $1F4 Storkolm. Tests FLAG_STORKOLM_LEFT ($1B7). Sets FLAG_STORKOLM_LEFT ($1B7). Goes to map $002.
 D1:89E9 head Sign at the bridge in front of Storkolm.
 D1:89E9 head Map $195 Bridge.
-D1:8A90 head Storkolm until FLAG_WOLVES_GONE ($19F). On the first visit the hero sees his village again (@heroSpeaks), and six wolves come
-D1:8A90 head ($001). In the middle of the lower green they close in ($003) and tear the hero down: map $19F, where he lies on the ground. The
+D1:8A90 head Storkolm until FLAG_WOLVES_GONE ($19F). On the first visit Ark sees his village again (@heroSpeaks), and six wolves come
+D1:8A90 head ($001). In the middle of the lower green they close in ($003) and tear Ark down: map $19F, where he lies on the ground. The
 D1:8A90 head wolves leave when $004 is set at that moment.
 D1:8A90 head Map $1F4 Storkolm. Tests FLAG_WOLVES_GONE ($19F), FLAG_STORKOLM_ENTERED ($140). Sets FLAG_WOLVES_GONE ($19F), FLAG_STORKOLM_ENTERED
 D1:8A90 head ($140). Goes to map $19F.
-D1:8DB4 head Map $19F: when the hero stands on the place of this helper he lies there, until control comes back.
+D1:8DB4 head Map $19F: when Ark stands on the place of this helper he lies there, until control comes back.
 D1:8DB4 head Map $19F.
 D1:8E09 head One of nine white goats on the green of Storkolm; talked to it bleats.
 D1:8E09 head Map $1F4 Storkolm (9).
-D1:8E28 head First of six wolves of Storkolm, all alike: comes at $001 to its place around the green, goes for the hero at $003, and runs away
+D1:8E28 head First of six wolves of Storkolm, all alike: comes at $001 to its place around the green, goes for Ark at $003, and runs away
 D1:8E28 head once FLAG_WOLVES_GONE ($19F) is set. This one also lets Meilin say that they leave.
 D1:8E28 head Map $1F4 Storkolm. Tests FLAG_WOLVES_GONE ($19F).
 D1:8EE4 head Second wolf.
@@ -53,12 +53,12 @@ D1:9048 head Fifth wolf.
 D1:9048 head Map $1F4 Storkolm. Tests FLAG_WOLVES_GONE ($19F).
 D1:90C0 head Sixth wolf.
 D1:90C0 head Map $1F4 Storkolm. Tests FLAG_WOLVES_GONE ($19F).
-D1:D854 head Bird in Storkolm after $186, with a letter of Meihou: read as soon as the hero has control, once (FLAG_MEIHOU_LETTER_READ ($1B0));
+D1:D854 head Bird in Storkolm after $186, with a letter of Meihou: read as soon as Ark has control, once (FLAG_MEIHOU_LETTER_READ ($1B0));
 D1:D854 head then it sits there until the map is left, and never comes again.
 D1:D854 head Map $1F4 Storkolm. Tests FLAG_MEIHOU_LETTER_READ ($1B0). Sets FLAG_MEIHOU_LETTER_READ ($1B0).
 D1:DB71 head Broken doors of the houses of Storkolm, and of Crysta late in the story.
 D1:DB71 head Maps $00A Crysta (3), $1F4 Storkolm (10).
-D1:DBB6 head Door of the house in Storkolm that would be the weavers' in Crysta. Until FLAG_STORKOLM_LEFT ($1B7) the hero thinks of home there,
+D1:DBB6 head Door of the house in Storkolm that would be the weavers' in Crysta. Until FLAG_STORKOLM_LEFT ($1B7) Ark thinks of home there,
 D1:DBB6 head and Meilin answers; later only a closed cell.
 D1:DBB6 head Map $1F4 Storkolm (2). Tests FLAG_STORKOLM_LEFT ($1B7).
 D1:DD9F head Rooms of Storkolm: makes the colours of the map bluer and darker once, so that the houses of Crysta look dead.
@@ -66,4 +66,4 @@ D1:DD9F head Maps $1F5, $1F6, $1F7 Elle's (2), $1F9, $1FA, $1FB.
 D1:DDB3 head The same for the green of Storkolm.
 D1:DDB3 head Map $1F4 Storkolm (2).
 D1:815C head $30 black colours. Many scenes of the game copy them into the palette or fade to and from them.
-D1:8483 head Animations of Meilin behind the hero by direction, for COP_FOLLOW_ACTOR.
+D1:8483 head Animations of Meilin behind Ark by direction, for COP_FOLLOW_ACTOR.

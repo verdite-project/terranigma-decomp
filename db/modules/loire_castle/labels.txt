@@ -36,7 +36,7 @@ D4:84F8 routine LoireCastle_LoungeGuardScript
 D4:8524 entry LoireCastle_LoungeGuardStandAndWatch
 D4:854E local atLeftSide
 D4:8556 local atRightSide
-D4:855C local correctHero
+D4:855C local correctArk
 D4:856A local wrongSide
 D4:8572 entry LoireCastle_LoungeGuardCallCandidates
 D4:857A local walk
@@ -68,7 +68,6 @@ D4:8A51 local loop
 D4:8A5A local talk
 D4:8A72 data LoireCastle_ThroneGuardHeader
 D4:8A77 routine LoireCastle_ThroneGuardScript
-D4:8A89 table LoireCastle_ThroneGuardParams
 D4:8A8B local stand
 D4:8A98 routine LoireCastle_ThroneGuardRightOnes
 D4:8AA5 entry LoireCastle_ThroneGuardTalk
@@ -82,7 +81,6 @@ D4:8B15 routine LoireCastle_LibrarianNoReason
 D4:8C06 data LoireCastle_BookHeader
 D4:8C0B routine LoireCastle_BookScript
 D4:8C14 local talk
-D4:8C18 table LoireCastle_BookParams
 D4:8C1E routine LoireCastle_BookCampaign
 D4:8D4E routine LoireCastle_BookIllness
 D4:8DE4 routine LoireCastle_BookThief
@@ -116,7 +114,7 @@ D4:9302 local stand
 D4:930F local walk2
 D4:931A local backToPot
 D4:931C entry LoireCastle_CookGossipScene
-D4:9338 entry LoireCastle_CookHeroAtPot
+D4:9338 entry LoireCastle_CookArkAtPot
 D4:9355 local dinnerReady
 D4:9378 entry LoireCastle_CookTalk
 D4:942F data LoireCastle_GuestRoomMaidHeader
@@ -232,7 +230,7 @@ D4:A857 local askButler
 D4:A944 data LoireCastle_NightPrincessHeader
 D4:A949 routine LoireCastle_NightPrincessScript
 D4:A972 local walk
-D4:A97D local facesHero
+D4:A97D local facesArk
 D4:A997 local walk2
 D4:A9A2 local goneRight
 D4:A9A4 entry LoireCastle_NightPrincessGoesLeft
@@ -257,7 +255,7 @@ D4:ABBA routine LoireCastle_MeilinScript
 D4:ABCD local ifFlags
 D4:ABDD local heroNear
 D4:ABFD local walk
-D4:AC08 local atHero
+D4:AC08 local atArk
 D4:AC24 local stand
 D4:AC2F entry LoireCastle_MeilinAfterAudience
 D4:AC69 entry LoireCastle_MeilinTalk

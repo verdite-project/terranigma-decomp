@@ -12,7 +12,7 @@ C9:CC3F local animate5
 C9:CC59 local animate6
 C9:CC73 local animate7
 C9:CC92 entry JewelBox_YomiInWeaponRoom
-C9:CC97 entry JewelBox_YomiInArmourRoom
+C9:CC97 entry JewelBox_YomiInArmorRoom
 C9:CC9C entry JewelBox_YomiInItemRoom
 C9:CCA1 data JewelBox_TourHeader
 C9:CCA6 routine JewelBox_TourScript
@@ -20,7 +20,7 @@ C9:CCC2 local map041
 C9:CD73 entry JewelBox_TourEnds
 C9:CD8C entry JewelBox_TourItems
 C9:CDB1 entry JewelBox_TourWeapons
-C9:CDD6 entry JewelBox_TourArmour
+C9:CDD6 entry JewelBox_TourArmor
 C9:D3FC data JewelBox_SpearLightHeader
 C9:D401 routine JewelBox_SpearLightScript
 C9:D40A local animate
@@ -32,14 +32,14 @@ C9:D475 local heardBefore
 C9:D487 routine JewelBox_SpearIsRefused
 C9:D48E routine JewelBox_SpearIsAccepted
 C9:D499 entry JewelBox_SpearTalkAccepted
-C9:D731 data JewelBox_DoorToCentreHeader
-C9:D736 routine JewelBox_DoorToCentreScript
+C9:D731 data JewelBox_DoorToCenterHeader
+C9:D736 routine JewelBox_DoorToCenterScript
 C9:D741 local tileIs
 C9:D756 data JewelBox_DoorToWeaponsHeader
 C9:D75B routine JewelBox_DoorToWeaponsScript
 C9:D766 local tileIs
-C9:D77B data JewelBox_DoorToArmourHeader
-C9:D780 routine JewelBox_DoorToArmourScript
+C9:D77B data JewelBox_DoorToArmorHeader
+C9:D780 routine JewelBox_DoorToArmorScript
 C9:D78B local tileIs
 C9:D7A0 data JewelBox_DoorToItemsHeader
 C9:D7A5 routine JewelBox_DoorToItemsScript

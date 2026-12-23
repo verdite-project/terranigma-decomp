@@ -73,7 +73,7 @@ places of `weaponPlaces` and `armorPlaces` belong to $9C-$9F and $BC-$BF and are
 
 ## Shops
 
-The shops are a module of their own, `shop` (D2:E2F3-EB09). They use `chosenItem`, `chosenCount`, `Armor_DefenceFar` and `Weapon_AttackFar`, and the tables of [formats/menus.md](formats/menus.md):
+The shops are a module of their own, `shop` (D2:E2F3-EB09). They use `chosenItem`, `chosenCount`, `Armor_DefenseFar` and `Weapon_AttackFar`, and the tables of [formats/menus.md](formats/menus.md):
 
 | Address | What it does |
 |---|---|

@@ -43,7 +43,7 @@ D0:BE7E local waits
 D0:BE94 local climbs
 D0:BEF1 local walk12
 D0:BEFC local onTop
-D0:BF0D local runsAhead
+D0:BF0D entry Canyon_Leim213RunsAhead
 D0:BF3E routine Canyon_LeimCaught213
 D0:BF51 entry Canyon_Leim213FirstTalk
 D0:BF61 entry Canyon_LeimCommonTalk
@@ -160,7 +160,7 @@ D0:C7E1 local walk28
 D0:C7EC local arrived6
 D0:C7F3 local walk29
 D0:C7FE local atEnd
-D0:C826 local goesOn
+D0:C826 entry Canyon_Leim215GoesOn
 D0:C832 local walk30
 D0:C83D local gone
 D0:C840 routine Canyon_LeimCaught215
@@ -187,7 +187,7 @@ D0:CBB6 local walk
 D0:CBC1 local walk2
 D0:CBCC local walk3
 D0:CBD7 local atEnd
-D0:CBE6 local goesOn
+D0:CBE6 entry Canyon_Leim216GoesOn
 D0:CBF0 local walk4
 D0:CBFB local gone
 D0:CC0A entry Canyon_Leim216BridgeTalk
@@ -204,7 +204,7 @@ D0:CD53 entry Canyon_Leim217Race
 D0:CEBC entry Canyon_Leim217LeavesTop
 D0:CEC0 local walk
 D0:CECB local atEnd
-D0:CEDA local goesOn
+D0:CEDA entry Canyon_Leim217GoesOn
 D0:CEE0 local walk2
 D0:CEEB local gone
 D0:CEEE entry Canyon_Leim217CliffTalk

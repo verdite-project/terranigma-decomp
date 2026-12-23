@@ -1,12 +1,12 @@
 # <address> head|pre|eol <text>
 D3:98A1 head Entrance of the tower, until FLAG_RING_RECEIVED ($16A). The boat is gone: down pressed at the exit brings the remark that there is
-D3:98A1 head no way back. After FLAG_MERMAIDS_FREE ($169) Yomi comes out of the box and sends the hero to the mermaids. The return places are set
+D3:98A1 head no way back. After FLAG_MERMAIDS_FREE ($169) Yomi comes out of the box and sends Ark to the mermaids. The return places are set
 D3:98A1 head to this map.
 D3:98A1 head Map $21C Tower. Tests FLAG_RING_RECEIVED ($16A), FLAG_MERMAIDS_FREE ($169).
 D3:99EB head Task for the maps under water, also for $18B: makes an HDMA table in textTiles ($7E:4580, 14 entries of sixteen lines) and sixteen
 D3:99EB head scroll positions at $7E:5400 for BG1HOFS, and moves the wave every fourth frame.
 D3:99EB head Maps $18B, $21D, $21E, $21F, $220.
-D3:9AA0 head Task for the maps under water: a window in the shape of a circle around the hero, made anew every frame in one of two tables.
+D3:9AA0 head Task for the maps under water: a window in the shape of a circle around Ark, made anew every frame in one of two tables.
 D3:9AA0 head Maps $21D, $21E, $21F, $220.
 D3:9B06 head Room $220: when monstersLeft is 0 ailments are cured and the text tells that the mermaids are free; FLAG_MERMAIDS_FREE ($169), $2C6.
 D3:9B06 head Map $220. Tests FLAG_MERMAIDS_FREE ($169). Sets FLAG_MERMAIDS_FREE ($169), $2C6.

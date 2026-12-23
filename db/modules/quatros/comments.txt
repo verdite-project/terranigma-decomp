@@ -17,7 +17,7 @@ D4:F114 head Man on map $08E; after $408 (a tip earned) he says that the Quatros
 D4:F114 head Map $08E. Tests $408.
 D4:F1FE head Two old men in the tent who ask for a game: parameter 1 looks left, 2 right.
 D4:F1FE head Map $08C Quatro's (2).
-D4:F311 head The dancer on map $08F who wants a massage. After a yes she lies down and the hero has to stand above her and walk down against her:
+D4:F311 head The dancer on map $08F who wants a massage. After a yes she lies down and Ark has to stand above her and walk down against her:
 D4:F311 head Word 0 of gameVars counts the frames in which he does so with the walking animation of set 1, and starts anew when he stops. At 100 she is
 D4:F311 head pleased, at 400 she pays: 1 G the first time (FLAG_MASSAGE_TIPPED ($090), $408), 5 G later. From below she only complains.
 D4:F311 head Map $08F. Tests FLAG_MASSAGE_TIPPED ($090). Sets FLAG_MASSAGE_TIPPED ($090), $408.

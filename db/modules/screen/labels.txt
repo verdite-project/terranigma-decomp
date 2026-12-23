@@ -33,7 +33,7 @@ C5:FCF3 routine Nmi_SwitchSpellScreen
 C5:FCF9 local change
 C5:FD6A local spellScreen
 C5:FDBA data SpellScreens
-C5:FE12 data SpellScreens_OldTail
+C5:FE12 data SpellScreens_UnusedTail
 C6:8000 routine Frame_WaitVblank
 C6:8009 local waitBlank
 C6:8023 local pad2

@@ -205,7 +205,7 @@ D0:A4AF local waits
 D0:A4F3 entry Tower5_GuardianOrbFlies
 D0:A54A local reflected
 D0:A59B local message
-D0:A5D5 routine Tower5_OrbHitsHero
+D0:A5D5 routine Tower5_OrbHitsArk
 D0:A5EB entry Tower5_GuardianOrbTrail
 D0:A606 local oneMore
 D0:A612 local trailLight

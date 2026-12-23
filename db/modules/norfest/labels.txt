@@ -77,8 +77,8 @@ D1:8AC7 local laterVisit
 D1:8ACD local tornDown
 D1:8B11 local wolvesLeave
 D1:8B1B local heroSpeaks
-D1:8DAF data Norfest_HeroLiesHeader
-D1:8DB4 routine Norfest_HeroLiesScript
+D1:8DAF data Norfest_ArkLiesHeader
+D1:8DB4 routine Norfest_ArkLiesScript
 D1:8DCC local delete
 D1:8DCF local lies
 D1:8E04 data Norfest_GoatHeader

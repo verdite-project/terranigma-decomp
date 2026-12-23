@@ -1,5 +1,5 @@
 # <address> head|pre|eol <text>
-D3:A1BA head The drawer in the police station, from $0B9 on and until FLAG_TRANSCEIVER_FOUND ($1A8). It beeps from the moment the hero has
+D3:A1BA head The drawer in the police station, from $0B9 on and until FLAG_TRANSCEIVER_FOUND ($1A8). It beeps from the moment Ark has
 D3:A1BA head control; talking to it gives the Transceiver ($47) if there is room; the voice of a girl asks for help, Yomi hears water.
 D3:A1BA head Map $3D9 Police. Tests $0B9, FLAG_TRANSCEIVER_FOUND ($1A8). Sets FLAG_TRANSCEIVER_FOUND ($1A8). Gives item $47.
 D3:A41A head Yomi in that scene: out of the box at $001, back at $002.
@@ -10,7 +10,7 @@ D3:A5E4 head finds it open and the two tiles change.
 D3:A5E4 head Map $3E0. Tests $0B9, FLAG_SEWER_ENTRY_OPEN ($1AB), FLAG_TRANSCEIVER_FOUND ($1A8). Sets FLAG_SEWER_ENTRY_OPEN ($1AB).
 D3:A690 head Control room $252, once: the girl calls again; FLAG_SECOND_CALL ($1A9), ailments cured.
 D3:A690 head Map $252 Control. Tests FLAG_SECOND_CALL ($1A9). Sets FLAG_SECOND_CALL ($1A9).
-D3:A747 head Map $24F, once, when the hero has the Sewer Key ($4B): the girl calls that a lion is after her; FLAG_THIRD_CALL ($1AA). The hero
+D3:A747 head Map $24F, once, when Ark has the Sewer Key ($4B): the girl calls that a lion is after her; FLAG_THIRD_CALL ($1AA). Ark
 D3:A747 head cannot be hit meanwhile.
 D3:A747 head Map $24F. Tests FLAG_THIRD_CALL ($1AA). Sets FLAG_THIRD_CALL ($1AA).
 D3:A83F head Sewer, once: remark about the smell; FLAG_SEWER_SMELL ($16F).
@@ -25,7 +25,7 @@ D3:AA86 head Map $253. Tests FLAG_LION_CHASE_SEEN ($170).
 D3:AAF1 head The girl in the corner of map $256, until FLAG_STARSTONE_FROM_GIRL ($172). On the first visit the camera shows her and the lion.
 D3:AAF1 head After FLAG_LEIM_RECOGNIZED ($171) she gives the Starstone ($4C) and the transceiver calls: help is on the way.
 D3:AAF1 head Map $256. Tests FLAG_STARSTONE_FROM_GIRL ($172), FLAG_LEIM_RECOGNIZED ($171). Sets FLAG_STARSTONE_FROM_GIRL ($172). Gives item $4C.
-D3:B03E head The lion on map $256, until FLAG_STARSTONE_FROM_GIRL ($172): comes up to the girl; when the hero steps between them he roars, then
+D3:B03E head The lion on map $256, until FLAG_STARSTONE_FROM_GIRL ($172): comes up to the girl; when Ark steps between them he roars, then
 D3:B03E head purrs. Yomi knows him: Leim (FLAG_LEIM_RECOGNIZED ($171)). Talk before and after the Starstone.
 D3:B03E head Map $256. Tests FLAG_STARSTONE_FROM_GIRL ($172), FLAG_LEIM_RECOGNIZED ($171). Sets FLAG_LEIM_RECOGNIZED ($171).
 D3:B2CC head Yomi in that scene: out of the box at $003, back at FLAG_LEIM_RECOGNIZED ($171).

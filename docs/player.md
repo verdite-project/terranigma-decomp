@@ -116,7 +116,7 @@ Map 2 is the world on foot and by ship, map 5 the flights. Flags say what is und
 
 `World_FindPort` could send the ship to a map of its own for each port. In this ROM all sixteen records name map 0, so it never does.
 
-In a flight the ground is a mode 7 picture with a size for each line. `worldFloorStep`, `worldFloorDistance`, `worldFloorTop` and `worldFloorAngle` are its four values; the ending uses the same ones.
+In a flight the ground is a mode 7 picture with a size for each line. `floorStep`, `floorDistance`, `floorTop` and `floorAngle` are its four values; the ending uses the same ones.
 
 ## Bank C7 besides the player
 
@@ -157,7 +157,7 @@ Not seen: rapid thrusts and lunge in all four directions, teetering, pushing, th
 - On the way down a passage the test of the next cell is jumped over; on the way up it is made.
 - Tests that never hold or change nothing: `playerFacing` = 8 in `PlayerWatch_Main`, a mask of 0 in `Player_ConfusePad`, `playerMoveModes` in `Player_RunJumpAttack`, equal ways in `Player_DropAtWall`.
 - `SpellFx_StretchBg1` copies 256 bytes of a curve of 128; the rest is the code behind it.
-- Left over from development: `PlayerDebug_Pad2` (second pad: full hit points, walk through walls), an older run jump over walls (`PlayerOld_RunJumpDown` ..), older scripts of carried things.
+- Left over from development: `PlayerDebug_Pad2` (second pad: full hit points, walk through walls), an older run jump over walls (`PlayerUnused_RunJumpDown` ..), older scripts of carried things.
 
 ## Open
 

@@ -119,22 +119,18 @@ C4:8D22 head held with it, runs (Player_RunDown). Each frame: A = 87:9199 or, wi
 C4:8D22 head attack; L = 87:9199; X = menu; B = jump; when the way is free the speed follows the pad with one of
 C4:8D22 head three velocities (straight, with left, with right). Another direction walks there, none stands.
 C4:8D48 head Loop of Player_WalkDown.
-C4:8D78 head Parameter of the service call before it: where to go on when the way is blocked.
 C4:8D7A head The way is free: with Y held Player_RunDown.
 C4:8D80 head Sets the velocity by the pad and goes round again; without DOWN another direction, or stands.
 C4:8D9D head As Player_WalkDown, upwards.
 C4:8DC3 head Loop of Player_WalkUp.
-C4:8DF3 head As PlayerWalkDown_BlockedTarget.
 C4:8DF5 head As Player_WalkDownTryRun.
 C4:8DFB head As Player_WalkDownSteer.
 C4:8E18 head As Player_WalkDown, to the right.
 C4:8E3E head Loop of Player_WalkRight.
-C4:8E6E head As PlayerWalkDown_BlockedTarget.
 C4:8E70 head As Player_WalkDownTryRun.
 C4:8E76 head As Player_WalkDownSteer.
 C4:8E93 head As Player_WalkDown, to the left.
 C4:8EB9 head Loop of Player_WalkLeft.
-C4:8EE9 head As PlayerWalkDown_BlockedTarget.
 C4:8EEB head As Player_WalkDownTryRun.
 C4:8EF1 head As Player_WalkDownSteer.
 C4:8F0E head Lands from a run jump, by playerFacing: 8 frames on the ground with the speed of running, in which B
@@ -226,11 +222,11 @@ C4:99FE head The jump out of the run: Player_BeginRunJump, then 24 frames withou
 C4:99FE head action map in the 8th to 20th frame = Player_RunJumpAttack. Then Player_LandRunning.
 C4:9A39 head As the end of Player_BeginJump, with the y list of velocity $3A; B is ignored until released. The
 C4:9A39 head caller sets PS_JUMPING.
-C4:9A53 head Not referenced: an earlier jump out of the run, facing down: AF_COLLIDES off for the 24 frames, so
+C4:9A53 head Not used: an earlier jump out of the run, facing down: AF_COLLIDES off for the 24 frames, so
 C4:9A53 head it goes over walls, no attack, and then Player_RunDown.
-C4:9A8B head Not referenced: the same upwards.
-C4:9AC3 head Not referenced: the same to the right.
-C4:9AFB head Not referenced: the same to the left.
+C4:9A8B head Not used: the same upwards.
+C4:9AC3 head Not used: the same to the right.
+C4:9AFB head Not used: the same to the left.
 C4:9B33 head Control script: attack in a jump out of the run, by playerFacing: body script
 C4:9B33 head PlayerPose_RunJumpAttackDown .., AF_NO_ATTACK off. Waits until playerHeight is back to 0, then stunTimer
 C4:9B33 head = 30 (no hits), PlayerPose_LandingSlide from the 6th frame, and in the last 8 of 16 frames A strikes
@@ -280,8 +276,8 @@ C4:A064 head In: X = map offset. Out: A = entry of PlayerBlocked_Table for the t
 C4:A064 head and index; keeps X.
 C4:A077 head One byte for each tile type: 0 = the player can stand there. Read for the short thrust and for the
 C4:A077 head safe place.
-C4:A097 head Not referenced: Player_ProtectShort with 15 frames.
-C4:A09C head Not referenced: Player_ProtectShort with 30 frames.
+C4:A097 head Not used: Player_ProtectShort with 15 frames.
+C4:A09C head Not used: Player_ProtectShort with 30 frames.
 C4:A0A1 head stunTimer = -60: no hits for 60 frames after a fall. Clobbers A.
 C4:A0A6 head In: A = value for stunTimer of the player. Keeps X.
 C4:A0B0 head Before climbing: makes the controller the camera and moves it, at most 4 pixels a frame, until the
@@ -432,7 +428,7 @@ C4:AA22 head In: 16-bit A and index. Keeps X. Original fault: the class of the c
 C4:AA22 head tested with 16 bits, so the next entry of the table counts too.
 C4:AAC9 head One byte for each of the 32 tile types: not 0 = a wall over which the player can stand higher than
 C4:AAC9 head the ground.
-C4:AAE9 head Not referenced: a tool of the developers on the second pad, for a script of an actor: B = full hit
+C4:AAE9 head Not used: a tool of the developers on the second pad, for a script of an actor: B = full hit
 C4:AAE9 head points, A = text without delay, X = switches AF_COLLIDES of the player, so it walks through walls;
 C4:AAE9 head ActorWork::counter of the actor waits for the release of X.
 C4:AB32 head Control while carrying when the way down is closed (C0: Player_BlockedDown): stands
@@ -703,10 +699,10 @@ C4:C3BF head The thing over the head of the standing player who looks down (anim
 C4:C3C9 head The same looking left (animation $1A, mirrored).
 C4:C3CD head The same looking up or right (animation $1A).
 C4:C3CF head Loop of the two.
-C4:C3D7 head Not referenced: an earlier Carried_RunDown that does not look at playerFacing again.
-C4:C3E0 head Not referenced: the same for Carried_RunUp.
-C4:C3E9 head Not referenced: the same for running to the left.
-C4:C3ED head Not referenced: the same for running to the right.
+C4:C3D7 head Not used: an earlier Carried_RunDown that does not look at playerFacing again.
+C4:C3E0 head Not used: the same for Carried_RunUp.
+C4:C3E9 head Not used: the same for running to the left.
+C4:C3ED head Not used: the same for running to the right.
 C4:C3EF head Loop of the two.
 C4:C3F6 head The thing in a jump or fall of the player who looks down (animation $25), repeated.
 C4:C3FF head The same looking up (animation $26).
@@ -717,9 +713,9 @@ C4:C423 head The same to the left and right by playerFacing (animation $1E).
 C4:C43D head The thing while the player runs up (animation $23), repeated.
 C4:C446 head The same down (animation $22).
 C4:C44F head The same to the left and right by playerFacing (animation $24).
-C4:C469 head Not referenced: animation $1B, repeated.
-C4:C472 head Not referenced: animation $1C mirrored, repeated.
-C4:C476 head Not referenced: animation $1C, repeated.
+C4:C469 head Not used: animation $1B, repeated.
+C4:C472 head Not used: animation $1C mirrored, repeated.
+C4:C476 head Not used: animation $1C, repeated.
 C4:C478 head Loop of the two.
 C4:C47F head Thrown by the standing or walking player, by playerFacing: leaves the hands with an animation, then
 C4:C47F head Carried_FlyShort.
@@ -819,7 +815,7 @@ C4:D3AC head A thing in use (carriedInUse) falls down: Carried_Drop. Keeps Y; cl
 C4:D3BB head One frame more, then AilmentText_AttackBack.
 C4:D3BD head Actor script: waits until no other text is shown (textBank), shows that AIL_WEAK has ended, then is
 C4:D3BD head deleted.
-C4:D3E6 head One frame more, then AilmentText_DefenceBack.
+C4:D3E6 head One frame more, then AilmentText_DefenseBack.
 C4:D3E8 head The same for AIL_DEFENSELESS.
 C4:D411 head Actor script: the text for AIL_POISON, when no other text is shown; then deleted.
 C4:D436 head The same for AIL_STRONG_POISON.
@@ -892,7 +888,7 @@ C4:DD38 head Actor header (docs/actors-spawn.md) of Magirock_Main.
 C4:DD3D head Actor script: a magirock that lies in a map. Deleted when flag $900 + number (low byte of
 C4:DD3D head spawnParam) is set already; else shown (A4:C000, animation $11), solid, and lifted with the A button
 C4:DD3D head (Magirock_PickUp).
-C4:DD50 head Not referenced: sets level 0, flags2 bit 9 and flags bit 8, then goes on at Magirock_Show.
+C4:DD50 head Not used: sets level 0, flags2 bit 9 and flags bit 8, then goes on at Magirock_Show.
 C4:DD62 head The picture, and the wait for the player.
 C4:DD7B head Turns its picture and waits.
 C4:DD82 head Talk script of the magirock: not with a busy or carrying player. Parks the controller in

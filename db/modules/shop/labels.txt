@@ -118,8 +118,8 @@ D2:EAA0 local cleared
 D2:EAAA local queued
 D2:EAAF routine Shop_CompareWithWorn
 D2:EADB local weaponsRead
-D2:EADD local armour
-D2:EAF5 local armourRead
+D2:EADD local armor
+D2:EAF5 local armorRead
 D2:EAF7 local nothing
 D2:EAF9 routine Shop_DrawDifference
 D2:EB4D local better

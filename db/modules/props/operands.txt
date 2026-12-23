@@ -7,7 +7,7 @@ D0:F853 PS_LOCKED
 D0:F87E .loword(~(AF_NO_ATTACK | AF_NO_HIT))
 D0:F8E3 .loword(~AF_HIDDEN)
 D0:F9FA .loword(~AF_HIDDEN)
-D0:FB32 ^Prop_HeroLockedScript & $BF
+D0:FB32 ^Prop_ArkLockedScript & $BF
 D0:FB68 ^Player_PushDown & $BF
 D0:FB81 ^Player_PushUp & $BF
 D0:FB9A ^Player_PushLeft & $BF

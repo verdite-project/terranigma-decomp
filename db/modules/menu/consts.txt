@@ -46,12 +46,6 @@ OPTION_GAUGE           5 OptionRow
 BUTTONROW_NO           0 ButtonRow       # button setup: "No", leaves it
 BUTTONROW_YES          1 ButtonRow
 BUTTONROW_FIRST        2 ButtonRow       # first of the five actions
-# number of an item (itemNumber, chosenItem, first byte of a pair in inventory)
-ITEM_FIRST_USABLE      $10 ItemKind      # below: spells
-ITEM_FIRST_HELD        $30 ItemKind      # equipped only
-ITEM_FIRST_PASSIVE     $7C ItemKind      # work without being equipped
-ITEM_FIRST_WEAPON      $80 ItemKind
-ITEM_FIRST_ARMOR       $A0 ItemKind
 # parameter of DoorLeaf_Draw: one of these + 0 left, 1 middle, 2 right
 LEAF_HALF_OPEN          0 DoorLeaf
 LEAF_OPEN               3 DoorLeaf

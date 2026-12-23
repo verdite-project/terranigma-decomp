@@ -1,7 +1,7 @@
 # <address> head|pre|eol <text>
 D1:9138 head Left of three chandeliers over the gap of map $1E2, with a second actor for its other half. They hang high; once the winches of map
 D1:9138 head $1E9 show the right number (FLAG_WINCH1_RIGHT ($13C), FLAG_WINCH2_RIGHT ($13D), FLAG_WINCH3_RIGHT ($13E)) they hang $30 pixels
-D1:9138 head lower, the cell under them is free, and the hero can walk over them.
+D1:9138 head lower, the cell under them is free, and Ark can walk over them.
 D1:9138 head Map $1E2. Tests FLAG_WINCH1_RIGHT ($13C), FLAG_WINCH2_RIGHT ($13D), FLAG_WINCH3_RIGHT ($13E).
 D1:91A8 head The middle one.
 D1:91A8 head Map $1E2. Tests FLAG_WINCH1_RIGHT ($13C), FLAG_WINCH2_RIGHT ($13D), FLAG_WINCH3_RIGHT ($13E).
@@ -21,17 +21,17 @@ D1:949F head lore.
 D1:949F head Map $1DC Library (9).
 D1:9CB4 head The King's diary in the royal room.
 D1:9CB4 head Map $1E3 Royalty.
-D1:9DCE head Chapel until FLAG_SYLVAIN_GHOST_JOINED ($149): when the hero is at the altar four skeletons wake ($002). After the fight a ghost
+D1:9DCE head Chapel until FLAG_SYLVAIN_GHOST_JOINED ($149): when Ark is at the altar four skeletons wake ($002). After the fight a ghost
 D1:9DCE head appears and asks to come along. Yes: FLAG_SYLVAIN_GHOST_JOINED ($149), and it follows him.
 D1:9DCE head Map $1EA Chapel. Tests FLAG_SYLVAIN_GHOST_JOINED ($149). Sets FLAG_SYLVAIN_GHOST_JOINED ($149).
 D1:9F19 head The four skeletons of the chapel until FLAG_SYLVAIN_GHOST_JOINED ($149): they lie as pictures until $002, then they fight (CE:B76A).
 D1:9F19 head Map $1EA Chapel (4). Tests FLAG_SYLVAIN_GHOST_JOINED ($149).
 D1:9F3A head Task: fades a row of sprite colours to those of the skeletons, in $3C frames.
-D1:9F5A head The ghost behind the hero in the whole castle, between FLAG_SYLVAIN_GHOST_JOINED ($149) and FLAG_SYLVAIN_KNIGHT_BEATEN ($298). On
-D1:9F5A head map $1DB, near the armor, it speaks and flies into it; $002 wakes SylvainCastle_KnightScript.
+D1:9F5A head The ghost behind Ark in the whole castle, between FLAG_SYLVAIN_GHOST_JOINED ($149) and FLAG_SYLVAIN_KNIGHT_BEATEN ($298). On
+D1:9F5A head map $1DB, near the armour, it speaks and flies into it; $002 wakes SylvainCastle_KnightScript.
 D1:9F5A head Maps $1D6 Castle, $1D8 Hall, $1D9, $1DA, $1DB, $1DC Library, $1E2, $1E3 Royalty, $1E4 Chapel, $1E5, $1E6 Chamber, $1E7, $1EA Chapel,
 D1:9F5A head $1EB. Tests FLAG_SYLVAIN_KNIGHT_BEATEN ($298), FLAG_SYLVAIN_GHOST_JOINED ($149).
-D1:A05C head Chamber $1E6: in the middle of the room it grows dark around the hero and a woman's voice asks for her children.
+D1:A05C head Chamber $1E6: in the middle of the room it grows dark around Ark and a woman's voice asks for her children.
 D1:A05C head Map $1E6 Chamber.
 D1:A13B head Soul of an attendant to the Queen, set free from the left thing in the chamber; talks and vanishes.
 D1:A13B head Map $1E6 Chamber.
@@ -39,7 +39,7 @@ D1:A1C0 head The same on the right.
 D1:A1C0 head Map $1E6 Chamber.
 D1:A26D head The two heads left and right of the statue: acid runs out until FLAG_SYLVAIN_ACID_GONE ($153).
 D1:A26D head Map $1ED (2). Tests FLAG_SYLVAIN_ACID_GONE ($153).
-D1:A287 head Statue of a serpent with a switch in its mouth, map $1ED. When the hero puts his hand in, the earth shakes and the acid becomes
+D1:A287 head Statue of a serpent with a switch in its mouth, map $1ED. When Ark puts his hand in, the earth shakes and the acid becomes
 D1:A287 head water; FLAG_SYLVAIN_ACID_GONE ($153).
 D1:A287 head Map $1ED. Tests FLAG_SYLVAIN_ACID_GONE ($153). Sets FLAG_SYLVAIN_ACID_GONE ($153).
 D1:A2E3 head Task: the moving colours of the liquid on map $1ED, acid before FLAG_SYLVAIN_ACID_GONE ($153), water after it; still while the
@@ -57,7 +57,7 @@ D1:A66C head Resume point after a jewel was given: fanfare, then the song of the
 D1:A692 head Where COP_GIVE_ITEM goes when the pack is full: says so.
 D1:A6C5 head Map $1EF, once: opens the door when no monster is left; FLAG_SYLVAIN_1EF_OPEN ($2C7).
 D1:A6C5 head Map $1EF. Tests FLAG_SYLVAIN_1EF_OPEN ($2C7). Sets FLAG_SYLVAIN_1EF_OPEN ($2C7).
-D1:A6F0 head The two doors on the wall $1D7, by parameter: locked until the Tower Key was used there ($266 left, $267 right). Then the hero
+D1:A6F0 head The two doors on the wall $1D7, by parameter: locked until the Tower Key was used there ($266 left, $267 right). Then Ark
 D1:A6F0 head pushes the door open and steps in.
 D1:A6F0 head Map $1D7 (2). Tests $267, $266.
 D1:A7A1 head Lever of the first winch on map $1E9: up held for $1E frames in front of it turns the winch one number on ($001). Without effect
@@ -88,11 +88,11 @@ D1:AA09 head Maps $1D6 Castle, $1D7. Tests FLAG_SYLVAIN_ACID_GONE ($153).
 D1:AA3D head Castle $1D6 until FLAG_SYLVAIN_ACID_GONE ($153): closes four cells at the moat; up pressed there makes Yomi warn of the acid.
 D1:AA3D head Map $1D6 Castle. Tests FLAG_SYLVAIN_ACID_GONE ($153).
 D1:AAE6 head Tower wall $1D7 until FLAG_TOPAZ_TAKEN ($13B): at the left tower Yomi comes out of the box, shows the serpent on the wall with its
-D1:AAE6 head jewel, and throws the hero across. Later a free cell only.
+D1:AAE6 head jewel, and throws Ark across. Later a free cell only.
 D1:AAE6 head Map $1D7. Tests FLAG_TOPAZ_TAKEN ($13B).
 D1:AD9E head Map $1D5: a winch with its chain comes out of the dark, turns, and fades again; then $001.
 D1:AD9E head Map $1D5.
-D1:AE27 head Hall until FLAG_SYLVAIN_JEWELS_SET ($16E): when the hero stands at the four portraits with all four jewels ($37-$3A) they fly one
+D1:AE27 head Hall until FLAG_SYLVAIN_JEWELS_SET ($16E): when Ark stands at the four portraits with all four jewels ($37-$3A) they fly one
 D1:AE27 head after another out of his hands into the eyes, in the order of the poem. Then map $1D5.
 D1:AE27 head Map $1D8 Hall. Tests FLAG_SYLVAIN_JEWELS_SET ($16E). Takes item $37, $38, $39, $3A.
 D1:B16A head Map $1D5 after the winch: the hall with its big chandelier, which comes down while the camera goes down with it; the picture grows
@@ -100,7 +100,7 @@ D1:B16A head dark, FLAG_SYLVAIN_JEWELS_SET ($16E), $29D; back to the hall.
 D1:B16A head Map $1D5. Sets FLAG_SYLVAIN_JEWELS_SET ($16E), $29D. Goes to map $1D8.
 D1:B20A head Map $277, once, when no monster is left: fanfare, FLAG_BLOODY_MARY_BEATEN ($163), back to $1EC.
 D1:B20A head Map $277. Tests FLAG_BLOODY_MARY_BEATEN ($163). Sets FLAG_BLOODY_MARY_BEATEN ($163). Goes to map $1EC.
-D1:B2A1 head Columbus in the torture room $1EC, when no monster is left. Before FLAG_BLOODY_MARY_BEATEN ($163) a voice bids the hero welcome and
+D1:B2A1 head Columbus in the torture room $1EC, when no monster is left. Before FLAG_BLOODY_MARY_BEATEN ($163) a voice bids Ark welcome and
 D1:B2A1 head the fight begins on map $276. After it Columbus thanks him, answers questions, and both go to map $396.
 D1:B2A1 head Map $1EC. Tests FLAG_BLOODY_MARY_BEATEN ($163). Clears $29D. Goes to map $396.
 D1:B82C head The four portraits of the hall until FLAG_SYLVAIN_JEWELS_SET ($16E): one eye is missing in each.

@@ -228,7 +228,7 @@ D5:9AF6 entry CreamACat_AfterWonRound
 D5:9B03 local catPrizeTaken
 D5:9B2F entry CreamACat_HostTalk
 D5:9B41 local catsWon
-D5:9B4D routine CreamACat_HostTalkCancelled
+D5:9B4D routine CreamACat_HostTalkCanceled
 D5:9B54 routine CreamACat_HostTalkChoice2
 D5:9B5B entry CreamACat_AfterPrizeTalk
 D5:9B62 routine CreamACat_ExplainRule

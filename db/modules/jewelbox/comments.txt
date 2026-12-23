@@ -28,12 +28,12 @@ C9:D459 head What happens when Ark talks to the actor of JewelBox_SpearScript.
 C9:D487 head Choice: no.
 C9:D48E head Choice: yes, FLAG_CRYSPEAR_ACCEPTED.
 C9:D499 head JewelBox_SpearTalk goes on here when FLAG_CRYSPEAR_ACCEPTED is set.
-C9:D731 head Header of JewelBox_DoorToCentreScript (docs/actors-spawn.md).
+C9:D731 head Header of JewelBox_DoorToCenterScript (docs/actors-spawn.md).
 C9:D736 head Door of the box rooms: when an actor cell of value $F7 is at its place (Ark has walked into the open door) the buttons go off and
 C9:D736 head the map changes to the central room.
 C9:D756 head Header of JewelBox_DoorToWeaponsScript (docs/actors-spawn.md).
 C9:D75B head The same, to the room of weapons.
-C9:D77B head Header of JewelBox_DoorToArmourScript (docs/actors-spawn.md).
+C9:D77B head Header of JewelBox_DoorToArmorScript (docs/actors-spawn.md).
 C9:D780 head The same, to the room of armour.
 C9:D7A0 head Header of JewelBox_DoorToItemsScript (docs/actors-spawn.md).
 C9:D7A5 head The same, to the room of items.

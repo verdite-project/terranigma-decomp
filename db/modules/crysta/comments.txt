@@ -191,7 +191,7 @@ C8:BCF8 head $002). With FLAG_CRYSTA_FROZEN she stands there frozen, until FLAG_
 C8:BDA9 head Part of a script (COP_CALL_SCRIPT): six balls of light that circle in on this actor.
 C8:BF66 head Part of a script (COP_CALL_SCRIPT): the picture goes to white in $25 steps while the other actors rest, stays so for a second and
 C8:BF66 head comes back at once.
-C8:BFA9 head Not referenced: switches the mosaic of layer 1 between two sizes and off, for ever.
+C8:BFA9 head Not used: switches the mosaic of layer 1 between two sizes and off, for ever.
 C8:BFD2 head Ball of light that circles in from 128 pixels on its parent and is gone in the middle. The six scripts differ in the angle at
 C8:BFD2 head which they start.
 C8:BFEC head The same, a sixth of a circle further.

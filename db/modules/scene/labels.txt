@@ -409,12 +409,12 @@ CD:8D55 routine Map_NextUp
 CD:8D63 local wrapped
 CD:8D6D routine World_CellOffset
 CD:8DA5 local done
-CD:8DA6 routine Map_NextRightOld
+CD:8DA6 routine Map_NextRightUnused
 CD:8DB3 local lastColumn
-CD:8DC0 routine Map_NextLeftOld
+CD:8DC0 routine Map_NextLeftUnused
 CD:8DCD local firstColumn
-CD:8DDA routine Map_NextDownOld
-CD:8DE9 routine Map_NextUpOld
+CD:8DDA routine Map_NextDownUnused
+CD:8DE9 routine Map_NextUpUnused
 CD:8DF8 routine Map_PutBlock1
 CD:8E3A local leftHalfX
 CD:8E3F local leftHalfY
@@ -447,7 +447,7 @@ CD:902A local groupDone
 CD:9033 local done
 CD:9036 local oneBlock
 CD:906F local oneBlock2
-CD:908D routine Map_LayerOfChange
+CD:908D routine Map_LayerOfPiece
 CD:90A0 local done
 CD:90A1 routine Map_CopyBlocks
 CD:90CF local nextRow

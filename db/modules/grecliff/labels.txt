@@ -31,8 +31,8 @@ D0:AA23 local breaks
 D0:AA3F data Grecliff_UnusedIceHeader
 D0:AA44 routine Grecliff_UnusedIceScript
 D0:AA61 local broken
-D0:AA8C data Grecliff_HeroFallsHeader
-D0:AA91 routine Grecliff_HeroFallsScript
+D0:AA8C data Grecliff_ArkFallsHeader
+D0:AA91 routine Grecliff_ArkFallsScript
 D0:AAB7 local faster
 D0:AAC4 local fullSpeed
 D0:AAE4 local left

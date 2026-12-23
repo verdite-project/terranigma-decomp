@@ -381,7 +381,7 @@ CA:B5E8 routine Loire_BallotBoxScript
 CA:B5FD local talk
 CA:B60F routine Loire_VoteForJean
 CA:B622 routine Loire_VoteForLouis
-CA:B635 routine Loire_VoteCancelled
+CA:B635 routine Loire_VoteCanceled
 CA:B6F1 data Bounty_FydaHeader
 CA:B6F6 routine Bounty_FydaScript
 CA:B707 local walk
@@ -498,7 +498,7 @@ CA:C9AE entry Loire_MatisIsGlad
 CA:C9B5 entry Loire_MatisIsDetermined
 CA:C9BC entry Loire_MatisOnKingsDeath
 CA:C9C9 local louisEra
-CA:C9D0 entry Loire_MatisAsksFavour
+CA:C9D0 entry Loire_MatisAsksFavor
 CA:C9E2 routine Loire_ArkTakesPainting
 CA:CA07 local noRoom
 CA:CA0E routine Loire_ArkLeavesPainting

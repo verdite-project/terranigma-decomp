@@ -11,7 +11,7 @@ D3:E321 data Debug_PlaceManHeader
 D3:E326 routine Debug_PlaceManScript
 D3:E32C local stands
 D3:E337 routine Debug_PlaceManStays
-D3:E33A local talk
+D3:E33A entry Debug_PlaceManTalk
 D3:E34D routine Debug_PlaceManNothing
 D3:E358 routine Debug_PlaceManLoire
 D3:E379 routine Debug_PlaceManCave

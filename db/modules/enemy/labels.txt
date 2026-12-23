@@ -1892,7 +1892,7 @@ CF:817B local   loop
 CF:8182 entry   Boss_ShadowkeeperRoom_RowsTask
 CF:8198 local   countRows
 CF:81A1 local   lastRow
-CF:81A5 local   setColour
+CF:81A5 local   setColor
 CF:81B7 local   findFirst
 CF:81C7 local   firstInside
 CF:81D1 local   firstAbove
@@ -1908,7 +1908,7 @@ CF:824B local   write
 CF:8261 routine Boss_ShadowkeeperRoom_TestRow
 CF:8266 local   shift
 CF:826B data    Boss_ShadowkeeperRoom_RowHeights
-CF:8279 data    Boss_ShadowkeeperRoom_Colours
+CF:8279 data    Boss_ShadowkeeperRoom_Colors
 CF:8289 routine Boss_ShadowkeeperRoom_ClearMap
 CF:8295 local   fill
 
@@ -2801,7 +2801,7 @@ CF:D4CE entry   Boss_DarkGaiaFinal_MoveLayer
 CF:D4FA entry   Boss_DarkGaiaFinal_ConeDamage
 CF:D502 local   return
 CF:D503 local   act
-CF:D50B local   testDefence
+CF:D50B local   testDefense
 CF:D515 local   looksUp
 CF:D52E local   halve
 CF:D546 local   show
@@ -2941,7 +2941,7 @@ CF:E355 local   unchanged
 CF:E35D local   larger
 CF:E36E local   store
 CF:E376 routine Boss_DarkGaia_ClassifyDistance
-CF:E384 local   useY
+CF:E384 local   testY
 CF:E387 local   compare
 CF:E397 local   near
 CF:E39C local   middle

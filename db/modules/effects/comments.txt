@@ -18,8 +18,8 @@ C7:9DEB head COLDATA by line for the maps under the ground, when flag $15E is se
 C7:9E0C head COLDATA by line for the maps under the ground.
 C7:9E2D head Actor header of FlightView_Main.
 C7:9E30 head Task of map 005 (flights): the task Mode7Floor_Script with its first values, and each frame three
-C7:9E30 head HDMA tables by the horizon worldFloorTop: haze over the floor (COLDATA, 7E:6100 from
-C7:9E30 head FlightView_HazeColours), BGMODE and TM above and below it. The haze begins 22 lines above the
+C7:9E30 head HDMA tables by the horizon floorTop: haze over the floor (COLDATA, 7E:6100 from
+C7:9E30 head FlightView_HazeColors), BGMODE and TM above and below it. The haze begins 22 lines above the
 C7:9E30 head horizon; when it is nearer to the top the table is entered further behind.
 C7:9F01 head Lines and COLDATA values.
 C7:9F49 head Actor header of MapWave_DriftMain.
@@ -116,7 +116,7 @@ C7:B940 head BG2HOFS of all lines in a sine (words at C1:F563) that moves with t
 C7:B9B8 head After 192 frames BG1 scrolls down 2 pixels a frame (spellScrollRateY) and window 1 opens with it
 C7:B9B8 head from the top to the bottom, 2 lines a frame.
 C7:BA3F head The same for BG2 and window 2 after 224 frames, one pixel and one line a frame.
-C7:BAC4 head COLDATA of the lines: a ribbon of colours (SpellFx_RibbonColours, each step dithered in lines) comes
+C7:BAC4 head COLDATA of the lines: a ribbon of colours (SpellFx_RibbonColors, each step dithered in lines) comes
 C7:BAC4 head down from the top after 224 frames, runs through the picture for 96, and leaves at the bottom.
 C7:BAC4 head flags2 = place in the ribbon.
 C7:BCC2 head COLDATA values, in the order of the ribbon.

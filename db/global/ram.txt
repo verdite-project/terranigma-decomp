@@ -24,6 +24,7 @@
 7E:0DF4 2 carriedActor        note=companion record that follows the player (84:D6C1 gives it a script)
 7E:0DF8 2 spellActor          note=attacker of the spell collision test 85:D42B
 # --- frame
+7E:003E 2 tileUnder          in=C4:9BC6-C4:DEA5,CE:8000-CE:FE5F,CF:8000-CF:EAE4,C4:DEA5-C4:F214,D8:BAEA-D8:E3B4 note=answer of COP $C6 (COP_TEST_CELLS): tile type below the actor
 7E:0042 2 frameCounter        note=counted up by the NMI
 7E:0044 2 waveCounter         note=counted up by the NMI, kept over the pause; drives the wave tables
 7E:0488 2 mapLoading          note=map change in progress: no text and no poison steps

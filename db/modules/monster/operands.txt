@@ -1,5 +1,5 @@
 # <address> <expression>
-D8:C820 ^Monster_ApeThrows
-D8:C82F ^Monster_ApeGetsThrown
-D8:D237 ^Monster_DungunExplodes
-D8:E122 ^Monster_ForestBlobSplits
+D8:C820 ^Enemy_ApePair_Throws
+D8:C82F ^Enemy_ApePair_GetsThrown
+D8:D237 ^Enemy_Dungun_Explodes
+D8:E122 ^Enemy_ForestBlob_Splits

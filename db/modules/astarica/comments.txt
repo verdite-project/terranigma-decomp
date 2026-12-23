@@ -31,7 +31,7 @@ D7:CF5C head The Lord of Astarica: tells of the six goblets and asks Ark to look
 D7:CF5C head behind him.
 D7:D199 head Header of Astarica_ElleScript (docs/actors-spawn.md).
 D7:D19E head The one who drank the right goblet a year ago (map $27D). When Ark comes near: camera, Roy and Fyla come (flags $001-$003), she
-D7:D19E head calls people pathetic, light (Astarica_JudgementLightScript), Roy and Fyla go under (flags $004-$007); FLAG_ASTARICA_GODDESS.
+D7:D19E head calls people pathetic, light (Astarica_JudgmentLightScript), Roy and Fyla go under (flags $004-$007); FLAG_ASTARICA_GODDESS.
 D7:D19E head Later talk: Astarica_ElleOffers.
 D7:D22F head After the scene: she stands and can be talked to, with a sound now and then (Astarica_CandleSoundScript).
 D7:D245 head Sound $46 now and then.

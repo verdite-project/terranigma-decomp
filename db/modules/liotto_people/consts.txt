@@ -1,11 +1,11 @@
 # Constants of the module; FLAG_*: story flags.
-FLAG_SOCCER_FAILED       $231 StoryFlag   # Ark does not know soccer, the boy no longer talks to him: set by LiottoPeople_SoccerBoyScript
-FLAG_LIOTTO_NIGHT_FREE   $0A0 StoryFlag   # Ark has slept in Liotto after the talk at Corcobad Hill, Elle waits there: set by LiottoPeople_InnBedScript, cleared by LiottoPeople_ElleScript
-FLAG_MEILIN_FOLLOWS      $0A1 StoryFlag   # Meilin goes with Ark through Liotto: set by LiottoPeople_MeilinScript
-FLAG_HILL_VISITED        $0A2 StoryFlag   # Ark was at Corcobad Hill with Meilin: set by LiottoPeople_MeilinAtHillScript
-FLAG_ELLE_SEEN_AT_HILL   $0A3 StoryFlag   # Ark has met the false Elle at the hill at night: set by LiottoPeople_ElleScript
-FLAG_SAILORS_ASSEMBLY    $0A4 StoryFlag   # Ark has seen the boss talk to his sailors: set by LiottoPeople_BossScript
-FLAG_SEA_HUNT_OFFERED    $0A5 StoryFlag   # Ark has offered to fight the monsters of the sea: set by LiottoPeople_BossScript
-FLAG_SEA_CALM            $0A6 StoryFlag   # the boss has thanked Ark, the fishers go out again: set by LiottoPeople_BossThanks
-FLAG_SEA_HUNT_READY      $0AC StoryFlag   # Ark is ready, the ship can leave: set by LiottoPeople_BossScript
-FLAG_HAS_SHIP            $0F4 StoryFlag   # Ark may use the ship: set by LiottoPeople_BossThanks
+FLAG_SOCCER_FAILED       $231 StoryFlag   # Ark does not know soccer, the boy no longer talks to him: set by Liotto_SoccerBoyScript
+FLAG_LIOTTO_NIGHT_FREE   $0A0 StoryFlag   # Ark has slept in Liotto after the talk at Corcobad Hill, Elle waits there: set by Liotto_InnBedScript, cleared by Liotto_ElleScript
+FLAG_MEILIN_FOLLOWS      $0A1 StoryFlag   # Meilin goes with Ark through Liotto: set by Liotto_MeilinScript
+FLAG_HILL_VISITED        $0A2 StoryFlag   # Ark was at Corcobad Hill with Meilin: set by Liotto_MeilinAtHillScript
+FLAG_ELLE_SEEN_AT_HILL   $0A3 StoryFlag   # Ark has met the false Elle at the hill at night: set by Liotto_ElleScript
+FLAG_SAILORS_ASSEMBLY    $0A4 StoryFlag   # Ark has seen the boss talk to his sailors: set by Liotto_BossScript
+FLAG_SEA_HUNT_OFFERED    $0A5 StoryFlag   # Ark has offered to fight the monsters of the sea: set by Liotto_BossScript
+FLAG_SEA_CALM            $0A6 StoryFlag   # the boss has thanked Ark, the fishers go out again: set by Liotto_BossThanks
+FLAG_SEA_HUNT_READY      $0AC StoryFlag   # Ark is ready, the ship can leave: set by Liotto_BossScript
+FLAG_HAS_SHIP            $0F4 StoryFlag   # Ark may use the ship: set by Liotto_BossThanks

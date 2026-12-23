@@ -28,8 +28,8 @@ D0:E126 routine Eklemata_YetiSouthScript
 D0:E133 data Eklemata_YetiNorthHeader
 D0:E138 routine Eklemata_YetiNorthScript
 D0:E141 entry Eklemata_YetiThrowsNorth
-D0:E184 entry Eklemata_YetiNorthHeroHeld
-D0:E18D entry Eklemata_YetiNorthHeroFliesNorth
+D0:E184 entry Eklemata_YetiNorthArkHeld
+D0:E18D entry Eklemata_YetiNorthArkFliesNorth
 D0:E1D5 entry Eklemata_YetiThrowsSouth
 D0:E218 local heroFliesSouth
 D0:E260 entry Eklemata_YetiSouthTalk
@@ -44,7 +44,7 @@ D0:E334 data Eklemata_SlideLeftHeader
 D0:E339 routine Eklemata_SlideLeftScript
 D0:E34F local slides
 D0:E3B6 local again
-D0:E3BB entry Eklemata_SlideLeftHeroSlides
+D0:E3BB entry Eklemata_SlideLeftArkSlides
 D0:E3D7 local slideLoop
 D0:E3E0 local hitsWall
 D0:E41D local shake
@@ -89,7 +89,7 @@ D0:E6F4 entry Eklemata_GoatEveningNightEnds
 D0:E710 entry Eklemata_GoatEveningNightTask
 D0:E78B entry Eklemata_GoatEveningHusbandTalk
 D0:E79B entry Eklemata_GoatEveningColdTalk
-D0:E7A2 entry Eklemata_GoatEveningHeroSleeps
+D0:E7A2 entry Eklemata_GoatEveningArkSleeps
 D0:EBC3 data Eklemata_GoatMorningHeader
 D0:EBC8 routine Eklemata_GoatMorningScript
 D0:EBFC entry Eklemata_GoatMorningToHusband
