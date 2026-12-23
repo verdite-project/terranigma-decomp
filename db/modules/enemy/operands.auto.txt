@@ -282,8 +282,8 @@ D8:D5F5 .loword(Enemy_IceCrystal_PicksCircle)  # ptrimm, trace.txt:2269
 D8:D5FC .loword(Enemy_IceCrystal_PicksCircle)  # ptrimm, trace.txt:2270
 D8:D603 .loword(Enemy_IceCrystal_PicksCircle)  # ptrimm, trace.txt:2271
 D8:D621 .loword(Enemy_IceCrystal_LeaderScript)  # ptrimm, trace.txt:2272
-D8:D6E2 .loword(data_C1F663)  # ptrimm, seeds.txt:267
-D8:D71E .loword(data_C1F563)  # ptrimm, seeds.txt:268
+D8:D6E2 .loword(CosineWordsHigh)  # ptrimm, seeds.txt:267
+D8:D71E .loword(SineWordsHigh)  # ptrimm, seeds.txt:268
 D8:DD7F .loword(Enemy_MortarSoldier_Fires)  # ptrimm, trace.txt:2273
 D8:DE5C .loword(Enemy_MortarSoldier_ShellMeets)  # ptrimm, trace.txt:2274
 D8:DE9E .loword(Enemy_MortarSoldier_ShellMeets)  # ptrimm, trace.txt:2275

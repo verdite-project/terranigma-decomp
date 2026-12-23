@@ -29,6 +29,7 @@ C9:D41A routine JewelBox_SpearScript
 C9:D423 entry JewelBox_ArkTakesSpear
 C9:D459 entry JewelBox_SpearTalk
 C9:D475 local heardBefore
+C9:D481 data    JewelBox_SpearAnswers
 C9:D487 routine JewelBox_SpearIsRefused
 C9:D48E routine JewelBox_SpearIsAccepted
 C9:D499 entry JewelBox_SpearTalkAccepted

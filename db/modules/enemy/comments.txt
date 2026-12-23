@@ -106,7 +106,7 @@ CE:8FF0 head The same with the second set of animations.
 CE:9031 head What the second one drops.
 CE:9042 head Header of Enemy_YetiScript (docs/actors-spawn.md).
 CE:9047 head Yeti (monster 26) of map 189; the yeti of map 18B is Boss_DarkMorphYetiScript. Waits until the player is
-CE:9047 head within $20 pixels.
+CE:9047 head within $20 pixels. When it wanders up it asks for a wall below (COP_IF_BLOCKED_DOWN), not above.
 CE:905B head Loop: walks at random and turns at walls, without looking for the player. A hit starts Enemy_Yeti_Rage.
 CE:90E7 head onHitScript: takes sprite palette 1 (PALETTE_1), shows its message, and hunts the player.
 CE:9104 head Loop: runs to the player. Within $1E pixels in both directions it grabs the player, unless the player is
@@ -161,7 +161,8 @@ CE:9A2F head Circles round the flame. Attack 1.
 CE:9A5F head onHitScript: lies on the ground for 120 frames, can neither hit nor be hit, and gets up again.
 CE:9A9B head No caller: does nothing for ever.
 CE:9A9E head Header of Enemy_BasiliskScript (docs/actors-spawn.md).
-CE:9AA3 head Basilisk, a large lizard (monster 13; entry $0C of the values, $0D while it bites).
+CE:9AA3 head Basilisk, a large lizard (monster 13; entry $0C of the values, $0D while it bites). When it wanders up
+CE:9AA3 head it asks for a wall below (COP_IF_BLOCKED_DOWN), not above.
 CE:9AA6 head Waits until it is on the screen and the player is within $80 pixels.
 CE:9AB3 head Loop: walks at random and turns at walls. With the player in line (within $12 pixels) above or below it
 CE:9AB3 head bites; at the side it lunges, and a hit starts Enemy_Basilisk_Squeeze.
@@ -1720,7 +1721,7 @@ D9:8672 head Hidden until the player is on its level and within $60 pixels.
 D9:8688 head As Enemy_Flare_Act.
 D9:86B5 head Flies at the player; within $40 pixels it shoots. A hit starts it again.
 D9:8722 head As Enemy_Flare_MoveHidden.
-D9:8758 head Helper that stays with its parent: a shot up, left, down and right, 10 frames apart. The first time it finds the
+D9:8758 head Helper that stays with its parent: a shot up, left, down and right, 11 frames apart. The first time it finds the
 D9:8758 head parent in ActorMotion::parent, then in the link prev: it stands right behind the parent in the list.
 D9:87E4 head Header of Enemy_CadetScript (docs/actors-spawn.md).
 D9:87E9 head Cadet, a mage with a pointed hat (monster 3; Tower 2 to 4). Starts when it is on the screen.
@@ -1914,7 +1915,7 @@ D9:A850 head steps of the angle. In: helperPhase = links and sting (11).
 D9:A8BD head In: Y = record in front of the next link, $00 = angle * 256, $04 = step, $06 = side (sign), $0E = links left.
 D9:A8BD head Clobbers A, Y.
 D9:A8E7 head In: X. Goal (workX, workY) 32 pixels above the point of the body. Clobbers A, Y.
-D9:A8FF head In: X. Goal 24 pixels above the player. Clobbers A.
+D9:A8FF head In: X. Goal 24 pixels above the place of the player on firm ground (safeX, safeY). Clobbers A.
 D9:A912 head In: X, $1C, $22 = centre of the swing. Carry clear = the sting is at the angle $DC (5 steps), the player is
 D9:A912 head right of the centre and in reach. Clobbers A.
 D9:A933 head The same at the angle $5C for a player left of the centre.

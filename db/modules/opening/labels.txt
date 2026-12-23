@@ -109,6 +109,7 @@ C7:9813 local shineDone
 C7:9826 local shine1
 C7:9849 local shine2
 C7:9869 local wrongConsole
+C7:F357 data    DemoPlay_Header
 C7:F35C routine DemoPlay_Main
 C7:F416 local countJumps
 C7:F421 local inAir

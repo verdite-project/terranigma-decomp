@@ -22,6 +22,7 @@ CB:829B local flagsMatch
 CB:82A2 local flagsMatch2
 CB:82A9 local itemSelected
 CB:82B9 local itemSelected2
+CB:82C5 data    Freedom_StomaAnswers
 CB:82CB routine Freedom_StomaRefused
 CB:82D6 routine Freedom_StomaMayTaste
 CB:82F8 local flag001Set
@@ -34,6 +35,7 @@ CB:87DB entry Freedom_GirlsShowClothes
 CB:8805 entry Freedom_ArkIsDazedScript
 CB:8810 entry Freedom_GirlsTalk
 CB:883B local itemSelected
+CB:8847 data    Freedom_GirlsAnswers
 CB:884D routine Freedom_ClothesRefused
 CB:8854 routine Freedom_ClothesGiven
 CB:8868 entry Freedom_GirlsThankArk
@@ -64,6 +66,7 @@ CB:8DEE local talk
 CB:8E0C local takenForKidsgart
 CB:8E13 local strangerKnown
 CB:8E1A local planeFlown
+CB:8E21 data    Freedom_LandladyOfKidsgartAnswers
 CB:8E27 routine Freedom_ArkIsOfKidsgart
 CB:8E32 routine Freedom_ArkIsNotOfKidsgart
 CB:8FFD data Freedom_WomanAtStomasHeader
@@ -94,8 +97,10 @@ CB:9313 local arrived2
 CB:9318 entry Freedom_PerelTurnTaskScript
 CB:9328 entry Freedom_PerelTalk
 CB:933C entry Freedom_PerelAsksOpinion
+CB:9348 data    Freedom_PerelAsksOpinionAnswers
 CB:934E routine Freedom_PerelIsCriticized
 CB:935A routine Freedom_PerelIsPraised
+CB:9366 data    Freedom_PerelIsCriticizedAnswers
 CB:936C routine Freedom_PerelIsRefused
 CB:937C routine Freedom_PerelIsFollowed
 CB:938C entry Freedom_PerelTalkAfterRefusal
@@ -155,6 +160,7 @@ CB:9EDA entry Freedom_EddyHasIdea
 CB:9F01 entry Freedom_EddyTalk
 CB:9F13 entry Freedom_EddyWaitsForPush
 CB:9F1A entry Freedom_EddyTalkOfIdea
+CB:9F21 data    Freedom_EddyAnswers
 CB:9F27 routine Freedom_EddyRefused
 CB:9F2E routine Freedom_EddyAccepted
 CB:A15C data Freedom_EddyLaterHeader
@@ -168,6 +174,7 @@ CB:A229 local map371
 CB:A234 local letterRead
 CB:A23B local itemSelected
 CB:A252 local talk
+CB:A259 data    Freedom_EddyLaterAnswers
 CB:A25F routine Freedom_SwitchAccepted
 CB:A26A routine Freedom_SwitchRefused
 CB:A79C entry Freedom_LampScript
@@ -223,11 +230,14 @@ CB:ABD3 local arrived4
 CB:ABDF local walk7
 CB:ABEA local arrived5
 CB:AC35 entry Freedom_BellTalk
+CB:AC6D data    Freedom_BellAnswers
 CB:AC73 routine Freedom_BellRefused
 CB:AC7A routine Freedom_BellAccepted
 CB:AC85 entry Freedom_BellWaitsForNews
 CB:AC8C entry Freedom_BellHearsNews
+CB:AC98 data    Freedom_BellHearsNewsAnswers
 CB:AC9E routine Freedom_BellIsLiedTo
+CB:ACAA data    Freedom_BellIsLiedToAnswers
 CB:ACB0 routine Freedom_BellBelievesLie
 CB:ACC0 routine Freedom_BellHearsTruth
 CB:ACD8 entry Freedom_BellIsHappy
@@ -278,6 +288,7 @@ CB:BA88 local stand
 CB:BA95 local stand2
 CB:BAA2 local talk
 CB:BAB4 local itemSelected
+CB:BAC0 data    Pub_LadyWithTasteAnswers
 CB:BAC6 routine Pub_WineRefused
 CB:BACD routine Pub_WineTasted
 CB:BAE0 entry Pub_LadyPraisesWine

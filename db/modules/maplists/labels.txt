@@ -3,6 +3,14 @@
 
 # --- map_tables.s
 D9:E507 data    MapExtra_ValuesOfMap
+D9:E509 data    MapExtra_ValuesByte2
+D9:E50A data    MapExtra_ValuesByte3
+D9:E50C data    MapExtra_ValuesByte5
+D9:E50E data    MapExtra_ValuesByte7
+D9:E50F data    MapExtra_ValuesByte8
+D9:E511 data    MapExtra_ValuesByte10
+D9:E513 data    MapExtra_ValuesByte12
+D9:E514 data    MapExtra_ValuesByte13
 D9:E8E1 data    MapExtra_Values
 D9:FD98 data    World_FlightsUnused
 D9:FDE0 data    MapTables_Unused

@@ -9,6 +9,8 @@ C0:8043 head mainFrame to the part for the current frameMode, which jumps back h
 C0:805D head Normal frame, NMI off: all actors, drawing order, both fight tests (Hits_TestPlayerSide player's side attacks,
 C0:805D head Hits_TestEnemies enemies attack), scrolling, late tasks, sprite list, status display, song request, choice of the
 C0:805D head next mode; NMI on again.
+C0:808D head Main loop while a spell runs (FM_SPELL): only the actors of the spell, colours of the picture darkened.
+C0:80BE head Main loop while a menu is open (FM_MENU): actors with AF_RUN_IN_MENU, tasks with TF_RUN_IN_MENU, no hits.
 C0:80DF head One frame inside a script that keeps the CPU (map change, COP_RUN_TEXT, pause ..): A (both halves), X, Y
 C0:80DF head and DB are kept. Runs only actors with AF_RUN_NESTED, drawing, scrolling, late tasks, the sprite list,
 C0:80DF head waits for the vertical blank and runs the early tasks. In spell frames (FM_SPELL) the actors of the
@@ -24,7 +26,7 @@ C0:81BF head SCROLL_OFF is set. In: 8-bit A, 16-bit index. Clobbers A, X. The se
 C0:81BF head Scroll_MoveSecondLayer behind it.
 C0:81DA head Scrolling in spell frames: with FM_SPELL_SCROLL as usual, else Spell_ScrollLayer for both layers. In: 8-bit A,
 C0:81DA head 16-bit index.
-C0:81EF head mainFrame = part of the main loop for frameMode: spell frames (80:808D), menu frames (80:80BE) or
+C0:81EF head mainFrame = part of the main loop for frameMode: Main_FrameSpell, Main_FrameMenu or
 C0:81EF head Main_FrameNormal. In: 8-bit A, 16-bit index. Clobbers A, X.
 C0:820C head Pause: when Start is down, pauseBlockers is 0, the normal frame runs and the player is not PS_LOCKED,
 C0:820C head darkens the screen to $0A and stays here, turning the status display with Status_ChangeLayout, until Start is
@@ -347,6 +349,7 @@ C0:9EAF head COP_WAIT_TEXT for stream 2. Repeats itself, one try a frame, until 
 C0:9ED9 head COP #$6F (0 bytes)
 C0:9ED9 head Shakes both layers for 7F:201A frames (adds 1, 0, 2, 0 to the camera targets in turn). Repeats itself,
 C0:9ED9 head one try a frame, until done; then goes on in the same frame.
+C0:9F15 head Camera offsets of COP_SHAKE_SCREEN, by the lowest two bits of the frames left.
 C0:9F21 head COP #$70 w cell, w anims (4 bytes)
 C0:9F21 head Moves the actor one step after the actor whose record number stands in the word at cell, on its trail;
 C0:9F21 head anims = table of animation numbers by direction. Its own address stays the resume address, so it runs
@@ -745,7 +748,9 @@ C0:C6F0 head be reached.
 C0:C76E head Pass for the spell frames: while actorsFrozen is set only actors with AF2_SPELL; actors with
 C0:C76E head AF2_SPELL_EFFECT are deleted when spellOver is set. Hidden actors move as well here.
 C0:C7E8 head Pass for the menu frames: only actors with AF_RUN_IN_MENU.
+C0:C843 head Where the script of a hidden actor returns to.
 C0:C85E head Pass for nested frames: only actors with AF_RUN_NESTED.
+C0:C8C6 head Where the script of a hidden actor returns to.
 C0:C8E1 head Pass for the frames run by the NMI during a song upload: all actors without AF2_NOT_WHILE_LOADING.
 C0:C8E1 head Actors that are not yet due rest completely when they are hidden.
 C0:C94C head Where the script of a hidden actor returns to.
@@ -753,6 +758,26 @@ C0:C967 head Takes the event of the highest bit in events and clears all: jumps 
 C0:C967 head actor. The handlers point script and scriptBank to the hook that belongs to the event. In: A = events,
 C0:C967 head not 0. With EV_LOCKED nothing happens. Clobbers A, Y.
 C0:C9C1 head Address - 1 for each event from EV_DEATH down to bit 0, and one more for no bit.
+C0:C9DF head EV_DEATH: deathScript, or Death_EnemyScript without one. The player only loses its hooks.
+C0:CA1A head EV_BREAK: breakScript.
+C0:CA29 head EV_HURT: keeps the script in savedScript and starts Hurt_EnemyScript or, on the side of the player,
+C0:CA29 head Hurt_PlayerSideScript. Nothing for the player.
+C0:CA6D head EV_HIT: onHitScript; $FFFF there = Actor_TalkBreak.
+C0:CA8E head EV_PARRIED: onParried. A missile (AF_MISSILE) gets inactive before, and bursts (Missile_BurstScript) when
+C0:CA8E head it has no script for it.
+C0:CAD5 head EV_HIT_TARGET: onHitTarget.
+C0:CAE5 head EV_LEDGE: onLedge.
+C0:CAF5 head EV_SLOPE: onSlope.
+C0:CAFE head EV_TILE_CD: onTileCd.
+C0:CB07 head EV_MISSILE_WALL: onWallLeft, once; without one the missile bursts (Event_BurstMissile).
+C0:CB1C head EV_WALL_LEFT: onWallLeft, once.
+C0:CB2C head EV_WALL_RIGHT: onWallRight, once.
+C0:CB3C head EV_WALL_UP: onWallUp, once.
+C0:CB4C head EV_WALL_DOWN: onWallDown, once.
+C0:CB5C head Bit 0, which has no meaning, and no bit at all.
+C0:CB5D head Common end: scriptBank = ownBank.
+C0:CB65 head The missile gets inactive, passes through walls and starts Missile_BurstScript. For an actor without
+C0:CB65 head AF_MISSILE: a write to the ROM address FF:8000, which does nothing on the console, as in Brk_Handler.
 C0:CB91 head What the player stands on; returns at once for every other actor. Moves the two status bits of
 C0:CB91 head playerStatus on, reads the tile types under the four corners of the body box and starts the controller
 C0:CB91 head scripts that follow from them: ledge ($08, $1F), hole ($14), water ($13), landing after a ledge drop,
@@ -817,7 +842,7 @@ C0:D3E6 head Closed, but moves the actor one pixel to the right when its left ed
 C0:D3F1 head The same to the left when the edge is in the left half.
 C0:D3FD head Closed: player reaction (Player_BlockedUp), y back to the cell border or to the place before the step.
 C0:D422 head Diagonal wall of type 6 (runs from lower left to upper right) met on the way up: the actor slides to the
-C0:D422 head right by the depth it is inside. Entered at D424 for one cell.
+C0:D422 head right by the depth it is inside. Collide_UpDiagonal6One: with one cell.
 C0:D440 head Left cell of type 6.
 C0:D486 head Diagonal wall of type 7 (upper left to lower right): slides to the left.
 C0:D4A0 head Left cell of type 7: slides when it is the only one. With a wall other than type $1A to the right it

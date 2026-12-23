@@ -18,6 +18,7 @@ CB:C194 routine Litz_CraftsmanScript
 CB:C19A local stand
 CB:C1A7 local talk
 CB:C1BF local itemSelected
+CB:C1CB data    Litz_CraftsmanAnswers
 CB:C1D1 routine Litz_CrystalRefused
 CB:C1D8 routine Litz_CrystalGiven
 CB:C1EB entry Litz_CraftsmanMakesWindows
@@ -83,6 +84,7 @@ CB:D04D entry Litz_NurseGivesMedicine
 CB:D06F entry Litz_NurseTalk
 CB:D07C local columbusRests
 CB:D08D local hasItem
+CB:D094 data    Litz_NurseAnswers
 CB:D09A routine Litz_MedicineRefused
 CB:D0A1 routine Litz_MedicineTaken
 CB:D0C0 local noRoom
@@ -95,6 +97,7 @@ CB:D2E4 entry Litz_InnMasterMakesWay
 CB:D2EF local arrived
 CB:D2F5 entry Litz_InnMasterTalk
 CB:D313 local masterNew
+CB:D323 data    Litz_InnMasterAnswers
 CB:D329 routine Litz_BedPaid
 CB:D350 routine Litz_BedRefused
 CB:D357 entry Litz_BedTooDear
@@ -123,6 +126,7 @@ CB:D92F data Litz_FydaAsksArkHeader
 CB:D934 routine Litz_FydaAsksArkScript
 CB:D938 local walk
 CB:D943 local arrived
+CB:D97A data    Litz_FydaAsksArkAnswers
 CB:D980 routine Litz_FydaRefused
 CB:D996 local flag002Set
 CB:D9A6 routine Litz_FydaAccepted
@@ -153,6 +157,7 @@ CB:E26E local stand
 CB:E27B entry Litz_FishermanGivesTin
 CB:E2A1 entry Litz_FishermanTalk
 CB:E2C5 local itemSelected
+CB:E2D1 data    Litz_FishermanAnswers
 CB:E2D7 routine Litz_TinSheetRefused
 CB:E2DE routine Litz_TinSheetGiven
 CB:E2F0 entry Litz_FishermanStartsWork
@@ -177,6 +182,7 @@ CB:EA28 routine Harbor_SailorAtShipScript
 CB:EA2E local stand
 CB:EA39 local talk
 CB:EA4C local columbusBack
+CB:EA58 data    Harbor_SailorAtShipAnswers
 CB:EA5E routine Harbor_VoyageNotWanted
 CB:EA65 routine Harbor_VoyageWanted
 CB:EA6C entry Harbor_SailorIsReady

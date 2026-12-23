@@ -60,7 +60,7 @@ puts the hook that belongs to it into `script`. With `EV_LOCKED` nothing happens
 3. Map change when `nextMap` is not 0 (`CD:86F8`), exits of the map (`CD:8797`).
 4. Then, with the NMI off:
 
-| | `Main_FrameNormal` | spell (C0:808D) | menu (C0:80BE) |
+| | `Main_FrameNormal` | `Main_FrameSpell` | `Main_FrameMenu` |
 |---|---|---|---|
 | actors | `Actor_RunAll` | `Actor_RunSpellFrame` | `Actor_RunMenuFrame` |
 | drawing order | `Draw_Collect` | `Draw_CollectSpellFrame` | `Draw_CollectMenuFrame` |

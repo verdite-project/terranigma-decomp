@@ -55,6 +55,7 @@ C9:E383 local paintingSold
 C9:E38A local matisKnown
 C9:E391 local flagsMatch
 C9:E398 local itemSelected
+C9:E3A4 data    Rich_RichAnswers
 C9:E3AA routine Rich_BuysPainting
 C9:E3BD routine Rich_IsRefused
 C9:E3C4 entry Rich_ReadsLetter
@@ -65,6 +66,7 @@ CA:8014 local stand
 CA:8022 entry Loire_AccordionPlays
 CA:803A local animate
 CA:8048 entry Loire_AccordionPlayerTalk
+CA:8054 data    Loire_AccordionPlayerAnswers
 CA:805A routine Loire_AccordionRefused
 CA:8061 routine Loire_AccordionPaid
 CA:8084 local tooPoor
@@ -127,8 +129,10 @@ CA:86CF local kingDead
 CA:86D3 local stand3
 CA:86E0 local talk
 CA:86F9 local talk2
+CA:8705 data    Loire_LouisAnswers
 CA:870B routine Loire_LouisAsksAgain
 CA:8717 routine Loire_LouisIsRefused
+CA:871E data    Loire_LouisAsksAgainAnswers
 CA:8724 routine Loire_LouisConfesses
 CA:8733 routine Loire_LouisIsLeft
 CA:873A entry Loire_LouisTellsOfBell
@@ -322,6 +326,7 @@ CA:A4BD local stand
 CA:A4DC entry Loire_ArkEatsBread
 CA:A50C entry Loire_BreadSellerTalk
 CA:A51E local flag002Set
+CA:A525 data    Loire_BreadSellerAnswers
 CA:A52B routine Loire_BreadPaid
 CA:A54E routine Loire_BreadRefused
 CA:A555 entry Loire_BreadPaidTooPoor
@@ -345,7 +350,9 @@ CA:A7B7 local arrived4
 CA:A7BD local stand9
 CA:A7CE local stand10
 CA:A7DC local talk
+CA:A7E8 data    Loire_FlowerGirlAnswers
 CA:A7EE routine Loire_FlowerBought
+CA:A80D data    Loire_FlowerBoughtAnswers
 CA:A813 routine Loire_FlowerRefused
 CA:A81A routine Loire_FlowerEnough
 CA:A821 entry Loire_FlowerTooDear
@@ -379,6 +386,7 @@ CA:B3A4 local jeanWon
 CA:B5E3 data Loire_BallotBoxHeader
 CA:B5E8 routine Loire_BallotBoxScript
 CA:B5FD local talk
+CA:B609 data    Loire_BallotBoxAnswers
 CA:B60F routine Loire_VoteForJean
 CA:B622 routine Loire_VoteForLouis
 CA:B635 routine Loire_VoteCanceled
@@ -423,6 +431,7 @@ CA:BD6E local walk4
 CA:BD79 local arrived3
 CA:BD85 local walk5
 CA:BD90 local arrived4
+CA:BDC5 data    Bounty_BountyGreetsAnswers
 CA:BDCB routine Bounty_ArkCannotPay
 CA:BDDE routine Bounty_ArkWillNotPay
 CA:BDF1 entry Bounty_FydaCalls
@@ -449,6 +458,7 @@ CA:C272 routine Cafe_NoMoney
 CA:C279 routine Cafe_NothingOrdered
 CA:C280 routine Cafe_CoffeePaid
 CA:C29B routine Cafe_SandwichPaid
+CA:C2BD data    Cafe_WaiterAnswers
 CA:C3B8 entry Cafe_ArkDrinksScript
 CA:C3C8 entry Cafe_ArkEatsScript
 CA:C3D8 data Cafe_GuestHeader
@@ -489,6 +499,7 @@ CA:C8F1 local stand
 CA:C8FE entry Loire_MatisGavePainting
 CA:C91A entry Loire_MatisTalk
 CA:C961 local flag001Set
+CA:C96C data    Loire_MatisAnswers
 CA:C972 routine Loire_MatisIsPraised
 CA:C97D routine Loire_MatisIsCriticized
 CA:C988 entry Loire_MatisOffersDrink
@@ -499,6 +510,7 @@ CA:C9B5 entry Loire_MatisIsDetermined
 CA:C9BC entry Loire_MatisOnKingsDeath
 CA:C9C9 local louisEra
 CA:C9D0 entry Loire_MatisAsksFavor
+CA:C9DC data    Loire_MatisAsksFavorAnswers
 CA:C9E2 routine Loire_ArkTakesPainting
 CA:CA07 local noRoom
 CA:CA0E routine Loire_ArkLeavesPainting
@@ -536,6 +548,7 @@ CA:D4B3 entry Bounty_ChemistGivesPotion
 CA:D4D8 entry Bounty_ChemistTalk
 CA:D500 local flag002Set
 CA:D507 local itemSelected
+CA:D513 data    Bounty_ChemistAnswers
 CA:D519 routine Bounty_MushroomRefused
 CA:D524 routine Bounty_MushroomGiven
 CA:D536 entry Bounty_ChemistAsksAgain
@@ -579,6 +592,7 @@ CA:DFF3 local noRoom
 CA:DFFA entry Winery_BossIsRich
 CA:E005 local letterRead
 CA:E00C entry Winery_BossReminds
+CA:E013 data    Winery_BossAnswers
 CA:E019 routine Winery_ArkTries
 CA:E02F local varMatches
 CA:E03A routine Winery_ArkDeclines
@@ -610,8 +624,10 @@ CA:E883 entry Papilo_MarilyGaveClothes
 CA:E8A6 entry Papilo_MarilyTalk
 CA:E8B3 entry Papilo_MarilyStandsTalk
 CA:E8C5 local clothesGiven
+CA:E8CC data    Papilo_MarilyStandsAnswers
 CA:E8D2 routine Papilo_MarilyAsks
 CA:E8DE routine Papilo_MarilyNotHeard
+CA:E8E5 data    Papilo_MarilyAsksAnswers
 CA:E8EB routine Papilo_MarilyRefused
 CA:E8F2 routine Papilo_ClothesTaken
 CA:E917 entry Papilo_MarilyTalkLouisEra
@@ -669,6 +685,7 @@ CA:F60C entry Loire_ArkBlackenedScript
 CA:F615 entry Loire_PierreTalk
 CA:F639 entry Loire_PierreReadsLetter
 CA:F650 local talk
+CA:F657 data    Loire_PierreAnswers
 CA:F65D routine Loire_PierreRefused
 CA:F664 routine Loire_PierreAccepted
 CA:F678 entry Loire_PierreThanks

@@ -88,8 +88,8 @@ C7:97A4 head (animation 1) shows and fades out (Script_FadeOutScreen), then the 
 C7:97A4 head colours shine (Extra_PaletteAnimsDC8000, 0 to 2 and 3 to 5); logoShineDone ends it, and the map
 C7:97A4 head changes to $022. Seen in a run.
 C7:F35C head Script of map 025: plays recorded buttons (Extra_InputCE057D, padRecordMode 2) while the names of
-C7:F35C head the makers come and go; then song 1 fades and the map changes to 001, the first sign. Its actor
-C7:F35C head header begins at C7:F357. Spawns the local countJumps, which counts the landings of the player in
+C7:F35C head the makers come and go; then song 1 fades and the map changes to 001, the first sign.
+C7:F35C head Spawns the local countJumps, which counts the landings of the player in
 C7:F35C head jumpsSeen. Seen in a run.
 C7:F431 head Actor header of DemoStander_Script.
 C7:F436 head A person of map 025 that stands: spawnParam 0 = seen from the front, 1 = back, 2 = left, 3 = right,

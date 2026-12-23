@@ -14,6 +14,7 @@ CC:BD28 local talk
 CC:BD34 local otherParam
 CC:BD9E routine Mosque_BelieverOnSavior
 CC:BDF1 entry Mosque_BelieverAsksArk
+CC:BDFD data    Mosque_BelieverAsksArkAnswers
 CC:BE03 routine Mosque_WordWanted
 CC:BE0A routine Mosque_WordRefused
 CC:BE9F data Mosque_MotherOnDisciplesHeader

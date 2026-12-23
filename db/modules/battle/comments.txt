@@ -239,7 +239,7 @@ C5:F33A head again later. 16-bit A and index. Keeps X; clobbers A.
 C5:F388 head Copies the palette of the active item to palette 1 of the sprites in savedPalette: the menu is open. 16-bit
 C5:F388 head A and index. Keeps X, DB; clobbers A, Y.
 C5:F38E head The same to paletteBuffer.
-C5:F392 head Y = destination in bank $7F. F3:DFB2 has the number of the palette for each item.
+C5:F392 head Y = destination in bank $7F. Item_PaletteNumbers has the number of the palette for each item.
 C5:F3B1 head Adds the experience of the enemy X (Monster::experience, BCD), at most 999999. In: 16-bit A and index. Keeps
 C5:F3B1 head X, DB; clobbers A, Y.
 C5:F3E4 head Script of the player while the level rises: stands still.
@@ -438,7 +438,7 @@ CD:EFAF head Elec ring: balls of light fly from all sides to the player, then a 
 CD:EFAF head steps, with rings that burst in it.
 CD:F107 head Next step of the window. 16-bit A and index. Keeps X; clobbers A.
 CD:F11B head Size of the window for the 24 steps.
-CD:F133 head Actor of the balls: every 2 frames one flies to the middle from one of 32 directions; after effectStep 1 the
+CD:F133 head Actor of the balls: every 3 frames one flies to the middle from one of 32 directions; after effectStep 1 the
 CD:F133 head actor itself is seen there, and at step $18 come six bursts, one after another.
 CD:F251 head Place, attributes and velocity number for each of the 32 directions.
 CD:F351 head Order of the directions.

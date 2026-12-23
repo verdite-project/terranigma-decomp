@@ -2,6 +2,8 @@
 C1:F422 head Sine, 127 = 1, one signed byte for each of 256 steps, and a quarter more, so that the cosine is at
 C1:F422 head CosineBytes.
 C1:F562 head Sine, 32767 = 1, one word for each of 512 steps, and a quarter more.
+C1:F563 head The high bytes of SineWords: the table as signed bytes with a step of 2.
+C1:F663 head The high bytes of CosineWords.
 C5:FA27 head Vertical blank. In order: HDMA off, scroll registers (Scroll_WriteRegisters), colours from
 C5:FA27 head paletteBuffer, fixedColors, sprites, mode 7 matrix, new map columns and rows, tiles of streamed
 C5:FA27 head sprites, screen of a spell, VRAM queue; then, while the beam has not left the blank, the metatile

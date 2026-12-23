@@ -118,6 +118,7 @@ CC:902C data Neotokio_VoiceFromDevRoomHeader
 CC:9031 routine Neotokio_VoiceFromDevRoomScript
 CC:9040 entry Neotokio_ArkFollowsVoice
 CC:9054 entry Neotokio_VoiceAsksForHelp
+CC:9060 data    Neotokio_VoiceAsksForHelpAnswers
 CC:9066 routine Neotokio_VoiceIsHelped
 CC:9074 routine Neotokio_VoiceIsIgnored
 # <address> <kind> <name>     (docs/database.md of the toolkit)

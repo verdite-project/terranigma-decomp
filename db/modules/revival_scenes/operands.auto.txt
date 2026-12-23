@@ -12,11 +12,11 @@ C6:BDAE .loword(Extra_PaletteED0616)  # ptrimm, trace.txt:753
 C6:BE46 .loword(Extra_Mode7TilesE30000)  # ptrimm, trace.txt:754
 C6:BEB5 .loword(Extra_PaletteED174E)  # ptrimm, trace.txt:755
 C6:BED9 .loword(Extra_TilesE75756)  # ptrimm, trace.txt:756
-C6:BF09 .loword(data_ED5F70)  # ptrimm, seeds.txt:246
-C6:BF11 .loword(data_ED5F10)  # ptrimm, seeds.txt:247
-C6:BF17 .loword(data_ED5F30)  # ptrimm, seeds.txt:248
-C6:BF1D .loword(data_ED5F90)  # ptrimm, seeds.txt:249
-C6:BF23 .loword(data_ED5F50)  # ptrimm, seeds.txt:250
+C6:BF09 .loword(Revival_ColorsEurasia)  # ptrimm, seeds.txt:246
+C6:BF11 .loword(Revival_ColorsSouthAmerica)  # ptrimm, seeds.txt:247
+C6:BF17 .loword(Revival_ColorsAfrica)  # ptrimm, seeds.txt:248
+C6:BF1D .loword(Revival_ColorsNorthAmerica)  # ptrimm, seeds.txt:249
+C6:BF23 .loword(Revival_ColorsAustralia)  # ptrimm, seeds.txt:250
 C6:C01A .loword(Extra_TilesE6413F)  # ptrimm, trace.txt:757
 C6:C04A .loword(Extra_PaletteED3C92)  # ptrimm, trace.txt:758
 C6:C0BA .loword(Extra_PaletteED3D92)  # ptrimm, trace.txt:759

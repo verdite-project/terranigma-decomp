@@ -74,6 +74,6 @@ A word of DD with bit 15 means the list is in DE. Offsets count from the start o
 
 ## Not decoded
 
-- F2:E26C-F2:E4F4: two paths for each of 13 kinds, words counted from the start, read at C5:8DB2; it moves as one piece.
+- `Text2_EffectPaths` (F2:E26C-F2:E4F4): two paths for each of 13 kinds, words counted from the start, read by `Text2_StartEffect`; it moves as one piece.
 - F7:8000-F7:FFFF and F8:8000-F8:FFFF are the font of the Japanese edition, 16 by 16 pixels, 2 bits a pixel; no reader was found. F6:8000 is the font in use (4 colours, sent by C7:8067).
 - `python tools/formats/cli.py list | grep "no use"`: assets that are in the format of their kind but that nothing found so far names.

@@ -685,7 +685,7 @@ C4:C224 pre Not reached: goes on at the address in the list behind its end mark,
 C4:C23D head The same for the thing: yVelList and yVelTimer of its record. In: X = thing, though it is called
 C4:C23D head with the helper's X and Y = thing; see the code. Out: A = change; at the end carriedHeight = 0.
 C4:C25E pre Not reached, as above.
-C4:C278 head In: A = item number. Copies 16 bytes of colours, chosen by the table F3:DFB2, to colours $F8 to $FF
+C4:C278 head In: A = item number. Copies 16 bytes of colours, chosen by Item_PaletteNumbers, to colours $F8 to $FF
 C4:C278 head of paletteBuffer; colour $F1 = 0. Keeps X; clobbers A, Y.
 C4:C29F head Halves the colours $F8 to $FF. Keeps X; clobbers A.
 C4:C2B8 head A pot, stone or the like comes up over the player's head: script of the carried thing from 87:9646.

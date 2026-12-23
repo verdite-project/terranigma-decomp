@@ -10,6 +10,7 @@ CC:91B6 local otherParam
 CC:91BA local stand
 CC:91C7 entry Yunkou_TourAgentTalk
 CC:91CD local otherParam
+CC:91F1 data    Yunkou_TourAgentAnswers
 CC:91F7 routine Yunkou_CastleNotWanted
 CC:91FE routine Yunkou_CastleWanted
 CC:9205 entry Yunkou_AgentOnStrangers
@@ -43,6 +44,7 @@ CC:98A3 local itemSelected
 CC:98AA entry Yunkou_NightmareAgain
 CC:98BE entry Yunkou_FydaHealedTalk
 CC:98C5 entry Yunkou_GinsengQuestion
+CC:98D1 data    Yunkou_GinsengQuestionAnswers
 CC:98D7 routine Yunkou_GinsengKept
 CC:98DE routine Yunkou_GinsengGiven
 CC:9AF8 data Yunkou_FydaInBedHeader
@@ -57,6 +59,7 @@ CC:9B5D entry Yunkou_PerelLeaves
 CC:9B6E entry Yunkou_PerelTrickScript
 CC:9B7E entry Yunkou_PerelTalk
 CC:9B90 local perelMet
+CC:9B9C data    Yunkou_PerelAnswers
 CC:9BA2 routine Yunkou_PerelIsTold
 CC:9BBA routine Yunkou_PerelIsNotTold
 CC:9FDD data Yunkou_InsectAroundArkHeader
@@ -66,6 +69,7 @@ CC:9FFB data Yunkou_ShopkeeperHeader
 CC:A000 routine Yunkou_ShopkeeperScript
 CC:A006 local stand
 CC:A013 local talk
+CC:A025 data    Yunkou_ShopkeeperAnswers
 CC:A02B routine Yunkou_ShopkeeperOnGoods
 CC:A032 routine Yunkou_ShopkeeperOnLon
 CC:A1BA data Yunkou_LonsServantHeader
@@ -83,10 +87,13 @@ CC:A307 entry Yunkou_LonGivesGinseng
 CC:A330 entry Yunkou_LonTalk
 CC:A353 entry Yunkou_LonAsksAgain
 CC:A35F entry Yunkou_LonAsksWish
+CC:A36B data    Yunkou_LonAsksWishAnswers
 CC:A371 routine Yunkou_NothingFromLon
 CC:A378 routine Yunkou_GinsengFromLon
+CC:A384 data    Yunkou_GinsengFromLonAnswers
 CC:A38A routine Yunkou_DealAccepted
 CC:A39E routine Yunkou_DealRefused
+CC:A3A5 data    Yunkou_LonEndsStoryAnswers
 CC:A3AB routine Yunkou_PromiseGiven
 CC:A3CA routine Yunkou_PromiseRefused
 CC:A3DE entry Yunkou_LonCountsOnArk
@@ -108,6 +115,7 @@ CC:AACD data Yunkou_GossipHeader
 CC:AAD2 routine Yunkou_GossipScript
 CC:AAD8 local stand
 CC:AAE5 local talk
+CC:AAF1 data    Yunkou_GossipAnswers
 CC:AAF7 routine Yunkou_GossipHeard
 CC:AAFE routine Yunkou_GossipRefused
 CC:AC2B data Yunkou_PatientAtDoctorHeader
@@ -160,6 +168,7 @@ CC:B4FC local walk2
 CC:B507 local arrived2
 CC:B50B local walk3
 CC:B516 local arrived3
+CC:B549 data    Nightmare_FydaKillsAnswers
 CC:B54F routine Nightmare_FydaIsComforted
 CC:B55F routine Nightmare_ArkIsSilent
 CC:B56B entry Nightmare_ArkWakes

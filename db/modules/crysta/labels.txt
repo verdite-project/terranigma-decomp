@@ -116,6 +116,7 @@ C8:8D0B routine Crysta_ElderAtEntranceScript
 C8:8D1B local stand
 C8:8D26 entry Crysta_ElderWalksAway
 C8:8D32 entry Crysta_ElderAtEntranceTalk
+C8:8D42 data    Crysta_ElderAtEntranceAnswers
 C8:8D48 routine Crysta_ElderSendsArk
 C8:8D5C routine Crysta_ElderIsRefused
 C8:9022 data Crysta_ElderHeader
@@ -129,16 +130,20 @@ C8:908D entry Crysta_ElderHealsArk
 C8:90A5 entry Crysta_ElderLeavesScript
 C8:90B5 entry Crysta_ElderTalk
 C8:90C1 local flag03BSet
+C8:90E8 data    Crysta_ElderAnswers
 C8:90EE routine Crysta_ElderHearsExcuse
 C8:90F4 routine Crysta_ElderHearsApology
 C8:90FA entry Crysta_ElderTalkScolded
+C8:9105 data    Crysta_ElderTalkScoldedAnswers
 C8:910B routine Crysta_ElderShowsWay
 C8:9112 routine Crysta_ElderSendsAway
 C8:9119 entry Crysta_ElderTalkApologized
 C8:9120 entry Crysta_ElderTalkAfterFreeze
+C8:912C data    Crysta_ElderTalkAfterFreezeAnswers
 C8:9132 routine Crysta_ElderAgreedTalk
 C8:913D routine Crysta_ElderRefusedTalk
 C8:9144 entry Crysta_ElderMenu
+C8:9150 data    Crysta_ElderMenuAnswers
 C8:9158 routine Crysta_ElderEndsTalk
 C8:9163 routine Crysta_ElderTellsOfBox
 C8:916A routine Crysta_ElderTellsOfTowers
@@ -214,7 +219,9 @@ C8:A239 entry Crysta_BoyLeaderTalk
 C8:A246 entry Crysta_BoyTeasesTalk
 C8:A251 local talk
 C8:A25C entry Crysta_BoyLeaderTalkAfterTower4
+C8:A263 data    Crysta_BoyLeaderAnswers
 C8:A269 routine Crysta_BoysFirstRefusal
+C8:A275 data    Crysta_BoysFirstRefusalAnswers
 C8:A27B routine Crysta_BoysSecondRefusal
 C8:A28C routine Crysta_BoysAgreement
 C8:A299 routine Crysta_BoysLateAgreement
@@ -352,6 +359,7 @@ C8:C09A local awake
 C8:C0A5 local live
 C8:C0B2 local talk
 C8:C0DE local flag001Set
+C8:C0EA data    Crysta_WeaverForewomanAnswers
 C8:C0F0 routine Crysta_WeaverHearsExcuse
 C8:C0FB routine Crysta_WeaverHearsApology
 C8:C10A entry Crysta_ForewomanForgivingTalk
@@ -398,6 +406,7 @@ C8:C8AF local prayerHeard
 C8:C8B9 local beforeNight
 C8:C8BD entry Crysta_ElleWeavesOn
 C8:C8CC entry Crysta_ElleNightTalk
+C8:C8E5 data    Crysta_ElleNightAnswers
 C8:C8EB routine Crysta_ElleAnsweredHonestly
 C8:C8FC routine Crysta_ElleAnsweredKindly
 C8:C90D entry Crysta_ElleAfterCape

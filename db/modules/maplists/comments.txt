@@ -2,6 +2,8 @@
 # <address> head|pre|eol <text>
 D9:E507 head Sets of 15 bytes for the maps: map, address of the set in MapExtra_Values; a negative map ends the list.
 D9:E507 head Copied to mapExtraValues by MapExtra_LoadScript; no reader of that copy is known.
+D9:E509 head MapExtra_LoadScript copies a set with the offsets 0, 2, 3, 5 .. of this table as base; so the labels
+D9:E509 head stand for bytes of a set, not for these entries.
 D9:E8E1 head 27 sets of 15 bytes, meaning unknown (see MapExtra_ValuesOfMap).
 D9:FD98 head Left over: the last 71 bytes of World_Flights (flights 3-8) as they were when an entry stood one byte further on.
 D9:FD98 head Flights 9 and higher would read here; no script asks for them.

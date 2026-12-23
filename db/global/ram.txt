@@ -157,7 +157,7 @@
 7E:0952 2 playerLeft          note=player x - 8
 7E:0954 2 playerTop           note=player y - 16
 7E:0956 2 playerFacing        note=copy of the player's facing
-7E:0958 2 safeX               note=last place on firm ground
+7E:0958 2 safeX               note=place of the player, kept while he is over a hole or cliff
 7E:095A 2 safeY
 7E:095C 2 safeFacing
 7E:0962 2 playerTileX

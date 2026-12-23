@@ -57,6 +57,7 @@ D3:86F6 local wait
 D3:8706 local arkSeen
 D3:8708 local walks
 D3:8713 local talk
+D3:8723 data    LouranNight_UnusedMeilinAnswers
 D3:8729 routine LouranNight_UnusedMeilinBringsDog
 D3:888D data LouranNight_TurboAtGraveHeader
 D3:8892 routine LouranNight_TurboAtGraveScript

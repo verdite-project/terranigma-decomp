@@ -3,6 +3,7 @@ D3:E1DE data Debug_TestManHeader
 D3:E1E3 routine Debug_TestManScript
 D3:E1ED routine Debug_TestManStays
 D3:E1F0 routine Debug_TestManTalk
+D3:E1FB data    Debug_TestManAnswers
 D3:E203 routine Debug_TestManNothing
 D3:E20E routine Debug_TestManFlightScene
 D3:E230 routine Debug_TestManEnding
@@ -12,6 +13,7 @@ D3:E326 routine Debug_PlaceManScript
 D3:E32C local stands
 D3:E337 routine Debug_PlaceManStays
 D3:E33A entry Debug_PlaceManTalk
+D3:E345 data    Debug_PlaceManAnswers
 D3:E34D routine Debug_PlaceManNothing
 D3:E358 routine Debug_PlaceManLoire
 D3:E379 routine Debug_PlaceManCave

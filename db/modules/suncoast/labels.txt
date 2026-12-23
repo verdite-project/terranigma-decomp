@@ -39,6 +39,7 @@ CC:F0D2 local talk
 CC:F0F0 local itemSelected
 CC:F0FC local plansHere
 CC:F103 local airfieldBuilt
+CC:F10A data    Suncoast_MayorAnswers
 CC:F110 routine Suncoast_PlansRefused
 CC:F117 routine Suncoast_PlansGiven
 CC:F12A entry Suncoast_MayorInTown
@@ -71,6 +72,7 @@ CC:F8DD entry Suncoast_RancherTalk
 CC:F903 local meatGiven
 CC:F90A local meatTasted
 CC:F911 entry Suncoast_RancherOnPlanes
+CC:F918 data    Suncoast_RancherAnswers
 CC:F91E routine Suncoast_MeatRefused
 CC:F925 routine Suncoast_MeatAccepted
 CC:F94A local noRoom
