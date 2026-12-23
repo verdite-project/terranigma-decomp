@@ -1,6 +1,6 @@
 # Comments of the module revival_scenes.
 # <address> head|pre|eol <text>
-C6:BB4A head Header of Revival_Main (docs/actors-spawn.md), entry $FE in the list of map 007.
+C6:BB4A head Header of Revival_Script (docs/actors-spawn.md), entry $FE in the list of map 007.
 C6:BB4F head Main script of map 007: the pictures after a step of the revival of the world. revivalScene says which: 0-4 the
 C6:BB4F head five continents after the towers, 5 the plants, 6 the birds, 7 the animals. For a continent: its coast from near
 C6:BB4F head above, from which the view moves away until all is white, the earth from space in the same way, the continent

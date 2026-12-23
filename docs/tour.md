@@ -44,8 +44,9 @@ Tables in `..Answers` say where it goes on after a question. What a person says 
 | `menu`, `shop` | the box behind Select; shops | [menus.md](menus.md) |
 | `maps/<place>` | the scripts of one place: people, doors, scenes | [story/README.md](story/README.md) |
 | `maps/shared` | what stands in many places: inns, food, games, things to push, save points | [story/games_food_inns.md](story/games_food_inns.md), [story/small_places.md](story/small_places.md) |
-| `opening`, `ending` | demo and signs of the makers; the pictures behind the names | [player.md](player.md) |
-| `data`, `leftover`, `unsorted` | assets; code and data that nothing uses; what has no name yet | [formats/README.md](formats/README.md) |
+| `opening`, `revival_scenes`, `ending` | signs of the makers, prologue, title, demo; the pictures of map 007; the pictures behind the names | [opening.md](opening.md), [player.md](player.md) |
+| `maps/lists` | exits, actors, limits, chests of all maps, by map number | [formats/maplists.md](formats/maplists.md), [formats/mapdata.md](formats/mapdata.md) |
+| `data`, `leftover` | assets; code and data that nothing uses | [formats/README.md](formats/README.md) |
 
 The database has one folder for each module, without the groups: `engine/scene/loader.s` is described in `db/modules/scene/`. `db/modules.txt` says which file holds an address.
 

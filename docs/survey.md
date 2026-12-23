@@ -75,7 +75,7 @@ All of it is tier 1: `trace.py` reports 0 bytes of tier 2 and 3 and 0 operand-wi
 | CE, CF | packed data | scripts of the enemies and bosses ([enemies.md](enemies.md)) |
 | D0, D1, D3-D8 | packed data | scripts of the maps with their texts |
 | D2 | data | tables of texts (92:81A4, 8EA4, C5CD, C793, D2BB), map regions with their names (92:BC4B), the menus (92:C407), little code |
-| D9 | data | enemies and bosses of the towers (`foes`), tables by map number (`maplists`: D9:C2AE), song table (D9:F9EE) |
+| D9 | data | enemies and bosses of the towers (`enemy`), tables by map number (`maplists`: D9:C2AE), song table (D9:F9EE) |
 | DA-FF | packed data, songs, samples | the same |
 
 "Packed data" means that graphics sets of the actors or scene data name addresses there; `python tools/game/survey.py --packed` prints the range for each bank. What each piece holds is the business of the format documents.

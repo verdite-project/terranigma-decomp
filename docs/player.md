@@ -123,7 +123,7 @@ In a flight the ground is a mode 7 picture with a size for each line. `floorStep
 - **Saved games.** `SaveSelect_Script` is the script of map 004, `SaveRecord_Main` the save point of the maps. Both use `menuRow`. `NameEntry_Main` enters the name; `NewGame_InitRam` writes the first values of a new game.
 - **Camera.** `Camera_FollowPlayer` is an actor of every map with a player: it keeps the scroll values at `cameraActor`, so scripts move the camera by changing that cell.
 - **Demo.** `DemoPlay_Main` plays a recorded pad on map 025; the persons there wait for landings of the player (`jumpsSeen`).
-- **Ending.** `Ending_Main` loads one picture after the other, and `endingStep` tells the bird, train, airship and names what they may do. The bird is two records too, as the player.
+- **Ending.** `Ending_Script` loads one picture after the other, and `endingStep` tells the bird, train, airship and names what they may do. The bird is two records too, as the player.
 - **Effects.** Most are tasks that write a table for each line of the screen and put it on the HDMA list in every frame. The spells (`SpellFx_..`) share `effectStep` with their script in bank CD.
 
 ## Seen in runs

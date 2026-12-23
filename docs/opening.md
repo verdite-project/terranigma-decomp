@@ -13,17 +13,17 @@ Two modules in bank C6 (they run as $86), and the first signs and the demo in C7
 
 | Map | Script | What is seen | Goes to |
 |---|---|---|---|
-| 001 | `GameLogo_Main` | signs of the makers; a warning on a console with 60 pictures a second | 022 |
-| 022 | `Prologue_Main` | sun behind the red planet, desert, a watch in front of the ages of man, the city in flames, the earth, the title, a whirl with five lights | 023 |
-| 023 | `Descent_Main` | five lights fly over the world below | 024 |
-| 024 | `Tower_IntroMain` | the tower from the front, a light flies into its gate | 025 |
+| 001 | `GameLogo_Script` | signs of the makers; a warning on a console with 60 pictures a second | 022 |
+| 022 | `Prologue_Script` | sun behind the red planet, desert, a watch in front of the ages of man, the city in flames, the earth, the title, a whirl with five lights | 023 |
+| 023 | `Descent_Script` | five lights fly over the world below | 024 |
+| 024 | `Tower_IntroScript` | the tower from the front, a light flies into its gate | 025 |
 | 025 | `DemoPlay_Main` | recorded buttons are played, with the names of the makers | 001 |
 
 `Prologue_SkipScript` stands in the lists of 022 to 025: after 64 frames Start, A, B, X or Y ends the story and leads to map 004.
 
 ## How the prologue is driven
 
-`introStep` ($04CA) is the number of the picture; `Prologue_Main` counts it up, and helpers and tasks wait for it. $00-$0B are the pictures with the watch, $0C the earth, $32 and $33 the title, $3C the whirl, $3D the end. `introWatch` ($04BC) holds orders for the watch.
+`introStep` ($04CA) is the number of the picture; `Prologue_Script` counts it up, and helpers and tasks wait for it. $00-$0B are the pictures with the watch, $0C the earth, $32 and $33 the title, $3C the whirl, $3D the end. `introWatch` ($04BC) holds orders for the watch.
 All fades are `Prologue_FadeIn` and `Prologue_FadeOut`, which count `introBrightness` ($04BE) along. The skip makes that cell negative: from then on they never return, and the skip owns the brightness.
 
 The same cell $04CA is `revivalStep` in map 007; the two never run together.
@@ -43,7 +43,7 @@ The same cell $04CA is `revivalStep` in map 007; the two never run together.
 | 6 | `Revival_Birds` | an egg cracks, an eagle, birds in front of the sun | bank D0 | 04C |
 | 7 | `Revival_Animals` | cells under a microscope, animals in front of the sun | bank D0 | 053 |
 
-The five continents begin with a common part (`Revival_Main`: the coast and the earth, each zoomed away into white) and end with a common one (`Revival_ShowMap`: an old map of the world in four sprites, the bare continent in mode 7 in front of it, and its name).
+The five continents begin with a common part (`Revival_Script`: the coast and the earth, each zoomed away into white) and end with a common one (`Revival_ShowMap`: an old map of the world in four sprites, the bare continent in mode 7 in front of it, and its name).
 Scenes 5 to 7 set the flags of the plants ($15E), birds ($15F) and animals ($160, and $401, for which no reader was found).
 
 Parts that other modules use: `Script_FadeInScreen`, `Script_FadeOutScreen`, `Script_ClearOthers`, `Colors_CopyLimited`, `Colors_Clear`, `Revival_ReloadText`. Several effects are HDMA tables that a task builds in work RAM: the header of the task says which register and where.

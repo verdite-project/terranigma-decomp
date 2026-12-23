@@ -2,7 +2,7 @@
 C6:E932 head As VramQueue_Add with bit 15 of the size set: only the low bytes of VRAM (the map of a mode 7 picture). In: A =
 C6:E932 head bytes, $66 long source, $68 its bank, dmaMode2 = mode, $EF = VRAM address; D = 0, A16, X16. $66 and $EF go on
 C6:E932 head behind the transfer, so a loop sends a picture in parts. Changes A.
-C6:E96F head Header of Prologue_Main (docs/actors-spawn.md), entry $FE in the list of map 022.
+C6:E96F head Header of Prologue_Script (docs/actors-spawn.md), entry $FE in the list of map 022.
 C6:E974 head Main script of map 022, the story before the title, with the texts of the second text stream. introStep and
 C6:E974 head pictures: 0 the sun rises behind the red planet; 1 a red desert under clouds; 2 a pocket watch goes past a cave
 C6:E974 head painting, a sailing ship, a first aeroplane, and stops in front of a city that burns ($0A); $0B that picture is
@@ -44,10 +44,10 @@ C6:F891 head black in 31 steps of 3 frames; introLightGone = 1.
 C6:F8EF head In: A = colour, A16. Out: A = the colour one step darker in each part, not below 0. Changes Y (= the old
 C6:F8EF head colour), $00, $02.
 C6:F919 head Helper: the mode 7 picture gets larger, faster and faster: mode7A, mode7D - n each frame, n + 1 every 16 frames,
-C6:F919 head until they would be negative; then 0. Starts frameCounter at 0. Also used by Descent_Main.
+C6:F919 head until they would be negative; then 0. Starts frameCounter at 0. Also used by Descent_Script.
 C6:F948 head Helper: turns the whirl by 16 of 512 steps each frame (mode7Angle, low byte only: 0-255) and makes the matrix
 C6:F948 head with Mode7_SetMatrix.
-C6:F961 head Header of Descent_Main, entry in the list of map 023.
+C6:F961 head Header of Descent_Script, entry in the list of map 023.
 C6:F966 head Main script of map 023: five lights fly over the world below. The actor is the player for the camera, invisible,
 C6:F966 head and moves 8 pixels down each frame with the lights (Descent_MoveLights). introStep: 1 the lights part, 2 dark;
 C6:F966 head then the tower from above with one light around it, zoomed in; map $024.
@@ -62,11 +62,11 @@ C6:FA85 head Descent_Light with number 4.
 C6:FA88 head In: A = number of the light, X = actor. Appears after 0-7 frames, floats, then introStep = 1 and the lights
 C6:FA88 head part: 0 stays, 1 and 3 go to the left, 2 and 4 to the right, all but the first downwards.
 C6:FB67 head Light that circles around the player in a narrowing circle, then stays.
-C6:FB9C head Header of Tower_IntroMain.
+C6:FB9C head Header of Tower_IntroScript.
 C6:FBA1 head Main script of map 024: the tower from the front. The camera follows this invisible actor down to y $360, one
 C6:FBA1 head pixel a frame, while a light (Tower_IntroLight) flies around the tower and into its gate; introStep 1 the light
 C6:FBA1 head is inside, 2 the gate is closed; then map $025 (the demo, DemoPlay_Main) at (496, 752).
-C6:FBE0 head Header of Tower_IntroGate.
+C6:FBE0 head Header of Tower_IntroGateScript.
 C6:FBE5 head The gate that hangs in its chains; comes down with introStep 1.
 C6:FC0C head The face on the closed gate: 300 frames after it has appeared introStep = 2.
 C6:FC43 head Task: colours of the face by COP_CROSS_FADE, 60 pieces of time.
@@ -81,7 +81,7 @@ C6:FD82 head In the lists of maps 022-025: after 64 frames any of the buttons St
 C6:FD82 head introBrightness = $FFF8 stops the fades of the others, dark from the present brightness, Revival_ReloadText,
 C6:FD82 head then map $004 at (296, 96), the choice of the saved games. Ends the recorded input of the demo.
 C6:FDF2 head Not read by anything: zeros with single bits set.
-C7:979F head Actor header of GameLogo_Main.
+C7:979F head Actor header of GameLogo_Script.
 C7:97A4 head First script of map 001. A console with 60 pictures a second (STAT78 bit 4 clear) gets only the text
 C7:97A4 head of a warning (local wrongConsole) and stops there. Else no pause (pauseBlockers $80); the first sign
 C7:97A4 head (animation 1) shows and fades out (86:E488), then the second (animation 0) while two tasks let its
@@ -91,18 +91,18 @@ C7:F35C head Script of map 025: plays recorded buttons (Extra_InputCE057D, padRe
 C7:F35C head the makers come and go; then song 1 fades and the map changes to 001, the first sign. Its actor
 C7:F35C head header begins at C7:F357. Spawns the local countJumps, which counts the landings of the player in
 C7:F35C head jumpsSeen. Seen in a run.
-C7:F431 head Actor header of DemoStander_Main.
+C7:F431 head Actor header of DemoStander_Script.
 C7:F436 head A person of map 025 that stands: spawnParam 0 = seen from the front, 1 = back, 2 = left, 3 = right,
 C7:F436 head else animation 6; repeated.
-C7:F43F head The four of them, by spawnParam (parameters of the COP call in front).
+C7:F43B eol by spawnParam
 C7:F44E head Stands, seen from the front, repeated.
 C7:F455 head Stands, seen from the back, repeated.
 C7:F45C head Stands, seen from the left, repeated.
 C7:F465 head Stands, seen from the right, repeated.
-C7:F46C head Actor header of StillPicture_Main.
+C7:F46C head Actor header of StillPicture_Script.
 C7:F471 head An actor that is one picture of animation spawnParam (0 to 7: 0, 1, 2 mirrored, 2, 6, 9, 14
 C7:F471 head mirrored, 14) and rests. Maps 025 and, after a GOTO, 03C to 040.
-C7:F47A head The eight of them, by spawnParam.
+C7:F476 eol by spawnParam
 C7:F48A head spawnParam 0: one animation of the set, its first step only.
 C7:F496 head spawnParam 1: one animation of the set, its first step only.
 C7:F4A2 head spawnParam 2: one animation of the set, its first step only.
@@ -117,15 +117,15 @@ C7:F4F3 head player has jumped three or five times (jumpsSeen), come nearer and 
 C7:F4F8 head Waits for three landings, walks to the player and applauds (DemoPerson_Applaud).
 C7:F529 head Common end of four of them: eight times animation 9, then looks around for ever.
 C7:F552 head Actor header of the person behind it.
-C7:F557 head The second person, as DemoPerson1_Main.
+C7:F557 head The second person, as DemoPerson1_Script.
 C7:F588 head Actor header of the person behind it.
 C7:F58D head This one goes away at the end.
 C7:F5BE head Actor header of the person behind it.
 C7:F5C3 head Waits for five landings and applauds where it stands.
 C7:F5D3 head Actor header of the person behind it.
 C7:F5D8 head This one jumps down 32 pixels (COP_ARC_INIT).
-C7:F5F8 head Actor header of DemoWalker_Main.
+C7:F5F8 head Actor header of DemoWalker_Script.
 C7:F5FD head A figure of map 025 that waits, turns four times and walks on, for ever; spawnParam not 0 = 16
 C7:F5FD head frames later.
-C7:F638 head Actor header of DemoWanderer_Main.
+C7:F638 head Actor header of DemoWanderer_Script.
 C7:F63D head A figure that wanders in a small field of cells, only while it is on the screen.

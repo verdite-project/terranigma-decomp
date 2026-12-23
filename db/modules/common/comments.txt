@@ -28,12 +28,12 @@ C7:F653 head colours return in 31 rounds (COP_FADE_TO_PALETTE); towerRevived = 1
 C7:F653 head flag of the tower ($101, $103, $105, $107, $109) is set and the map changes to its place on map 003.
 C7:F653 head Seen in a run (map 03C).
 C7:F74D head Actor headers and scripts of the people on these maps: a spark falls on each (TowerSpark_Main, from
-C7:F74D head 224, 220 or 216 pixels above), then StillPicture_Main.
-C7:F752 head Actor script: spawns the spark at its height, then StillPicture_Main.
+C7:F74D head 224, 220 or 216 pixels above), then StillPicture_Script.
+C7:F752 head Actor script: spawns the spark at its height, then StillPicture_Script.
 C7:F760 head Actor header of TowerStill2_Script.
-C7:F765 head Actor script: spawns the spark at its height, then StillPicture_Main.
+C7:F765 head Actor script: spawns the spark at its height, then StillPicture_Script.
 C7:F773 head Actor header of TowerStill3_Script.
-C7:F778 head Actor script: spawns the spark at its height, then StillPicture_Main.
+C7:F778 head Actor script: spawns the spark at its height, then StillPicture_Script.
 C7:F786 head A spark: waits 60 frames and up to 15 more, falls 208 pixels, flickers there until towerRevived, and
 C7:F786 head ends with animation 2.
 C7:F7D3 head Not used: rests of data between empty pieces up to the end of the bank.

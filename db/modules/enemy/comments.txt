@@ -1794,9 +1794,9 @@ D9:999D head fewer than three two.
 D9:99D7 head Hit and death script of the golden ones: spawnParam of the manager - 1, and a golden Huball with 10 hit points
 D9:99D7 head that acts by itself (Enemy_RedHuball_Start) takes its place, thrown back at once (stunTimer = -60).
 D9:9A1F head Shows the message if no other text is on the screen.
-D9:9A97 head Header of Foe_GuardianScript (docs/actors-spawn.md).
+D9:9A97 head Header of Enemy_GuardianScript (docs/actors-spawn.md).
 D9:9A9C head The Guardian on map 122, who sends the player to the last fight of Tower 5. Hidden at (382, 108) until the
-D9:9A9C head player's x is 297 or more; then the player walks up to him (Foe_Guardian_PlayerWalks), he appears, speaks, and
+D9:9A9C head player's x is 297 or more; then the player walks up to him (Enemy_Guardian_PlayerWalks), he appears, speaks, and
 D9:9A9C head FLAG_GUARDIAN_MET keeps him away from then on. No enemy: he takes no hits and does no harm.
 D9:9B36 head Player script: runs, stops with sound $0D, looks up; guardianScene = 0 at the end.
 D9:9B59 head Header of Boss_ShadowkeeperScript (docs/actors-spawn.md).
@@ -1830,13 +1830,13 @@ D9:9EAC head right under the mouth (16 pixels), a swipe with the claw on the pla
 D9:9F02 head COP_CALL_SCRIPT: the tail goes in behind the body and is hidden.
 D9:9F1B head Loop of the legs: stays at the body and turns keeperOrder into a picture (Boss_Shadowkeeper_LegsStep and
 D9:9F1B head following). facing holds the record of the legs.
-D9:9F2D head Script of the legs for keeperOrder 1 to 17.
+D9:9F29 pre Script of the legs for keeperOrder 1 to 17.
 D9:9F76 head Two explosions, one by the legs' actor, one by this one.
 D9:9F92 head Sound $0C and a large explosion, then deleted.
 D9:9FAE head The tail: makes ten links and the sting. They stand behind it in the list, the sting first, so the links are
 D9:9FAE head reached through the field next.
 D9:9FEC head Its loop: places the links (Boss_Shadowkeeper_PlaceTail) and answers to keeperOrder.
-D9:9FFE head The same for the tail.
+D9:9FFA pre Script of the tail for keeperOrder.
 D9:A020 head KEEPER_SEEN: all links lose their sprite priority.
 D9:A038 head KEEPER_TAIL_IN: Boss_Shadowkeeper_StingIn for the sting.
 D9:A045 head KEEPER_TAIL_HIDE.
@@ -1860,7 +1860,7 @@ D9:A2E0 head Helper: where the sting hits the ground, sound $38.
 D9:A30D head Makes the two claws; their records are in level (right) and facing (left).
 D9:A323 head Loop of the claws: places them at the body, takes keeperOrder (all but KEEPER_TAIL_STRIKES are cleared here) and
 D9:A323 head gives the claws their scripts.
-D9:A34C head The same for the claws.
+D9:A348 pre Script of the claws for keeperOrder.
 D9:A36E head KEEPER_SEEN: both lose their sprite priority.
 D9:A383 head Default: both at rest, the right one two frames later.
 D9:A39A head KEEPER_STAB.

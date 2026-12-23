@@ -1,13 +1,13 @@
 # Header and line comments. Format: docs/database.md of the toolkit.
-C7:CEB1 head Actor header of Ending_Main.
+C7:CEB1 head Actor header of Ending_Script.
 C7:CEB6 head Main script of map 026, the pictures behind the names at the end: loads tiles, floor and colours of
 C7:CEB6 head each picture and says by endingStep what the others may do: 0 forest, scrolls in; 1 names 1; 2 done;
 C7:CEB6 head 3 railway, scrolls in; 4 names 2; 5 the train; 6 the train may go; 7, 8 it goes; 9 above the clouds
 C7:CEB6 head with the airship, names 3; $A the ship leaves; $B dark; $C city at night, names 4; $D, $E upwards;
 C7:CEB6 head $F, $10 turned away from the ground, white; $11 forest again; $12 names 5; $13 the end: map $1F7.
-C7:CEB6 head The bird is EndBird_Main, the flight of each picture has a script of its own (EndFlight_..). Times
+C7:CEB6 head The bird is EndBird_Script, the flight of each picture has a script of its own (EndFlight_..). Times
 C7:CEB6 head of day are COP_FADE_TO_PALETTE. Seen in a run up to $D.
-C7:DAEB head Actor header of EndBird_Main.
+C7:DAEB head Actor header of EndBird_Script.
 C7:DAF0 head The bird of map 026. Two records, as for the player: this one (playerActor, cameraActor) flies and
 C7:DAF0 head is not seen, its velocity is the heading (EndBird_Heading00 to 31, set from outside); the second
 C7:DAF0 head (EndBird_Pose, controllerActor) is the picture. Spawns EndBird_Steer and EndBird_Camera.
@@ -123,7 +123,7 @@ C7:EA36 head All 256 colours of paletteBuffer white. Keeps X; 16-bit A.
 C7:EA6A head Script part, end of a picture: scrollY2 falls by 256 in six stages, from 1 to 8 pixels a frame, so
 C7:EA6A head the floor goes away downwards.
 C7:EAD8 head Begin of a picture: scrollY2 rises by 256, from 8 to 1 pixels a frame.
-C7:EB46 head Actor header of EndNames_Main.
+C7:EB46 head Actor header of EndNames_Script.
 C7:EB4B head The names: five times it waits for its endingStep (1, 4, 9, $C, $12) and shows pages until
 C7:EB4B head StaffRoll_DrawPage reports the end of a part: 100 frames the lines come together from both sides,
 C7:EB4B head 240 frames they stand, 100 frames they go apart. Seen in a run.

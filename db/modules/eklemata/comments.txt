@@ -47,6 +47,6 @@ D0:F147 head Map $18B. Tests FLAG_DARK_MORPH_BEATEN ($161). Sets FLAG_DARK_MORPH
 D0:F725 head Map $174, once: Ark says that the avalanche has filled the place; from the north side the camera shows it.
 D0:F725 head FLAG_EKLEMATA_LAKE_FILLED ($1B8).
 D0:F725 head Map $174. Tests FLAG_EKLEMATA_LAKE_FILLED ($1B8). Sets FLAG_EKLEMATA_LAKE_FILLED ($1B8).
-D9:C213 head Header of Map173_LayerSplitTask (docs/actors-spawn.md).
+D9:C213 head Header of Eklemata_LayerSplitTask (docs/actors-spawn.md).
 D9:C216 head Task of map 173: layer 1 is shown only above the line y = $E0 of the map (main screen $17 above, $16 below), by
 D9:C216 head an HDMA table for $212C that is built anew in each frame, in two buffers in turn (7E:5000, 7E:5100).

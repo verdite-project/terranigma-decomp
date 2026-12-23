@@ -3909,11 +3909,11 @@ D9:9A27 local   show
 D9:9A2D entry   Enemy_HuballTroupe_DeleteHelper
 D9:9A30 entry   Enemy_HuballTroupe_LastMessage
 D9:9A38 local   show
-D9:9A97 data    Foe_GuardianHeader
-D9:9A9C routine Foe_GuardianScript
+D9:9A97 data    Enemy_GuardianHeader
+D9:9A9C routine Enemy_GuardianScript
 D9:9ABA local   appear
 D9:9AE8 local   speak
-D9:9B36 entry   Foe_Guardian_PlayerWalks
+D9:9B36 entry   Enemy_Guardian_PlayerWalks
 D9:9B59 data    Boss_ShadowkeeperHeader
 D9:9B5E routine Boss_ShadowkeeperScript
 D9:9BA9 local   appear
@@ -3956,7 +3956,6 @@ D9:9F02 entry   Boss_Shadowkeeper_HideTail
 D9:9F13 local   in
 D9:9F1B routine Boss_Shadowkeeper_Legs
 D9:9F26 local   newOrder
-D9:9F2D table   Boss_Shadowkeeper_LegsOrders
 D9:9F4F routine Boss_Shadowkeeper_LegsStep
 D9:9F5C routine Boss_Shadowkeeper_LegsWalkBack
 D9:9F69 routine Boss_Shadowkeeper_LegsStand
@@ -3966,7 +3965,6 @@ D9:9F92 entry   Boss_Shadowkeeper_Explode
 D9:9FAE entry   Boss_Shadowkeeper_TailScript
 D9:9FEC routine Boss_Shadowkeeper_Tail
 D9:9FF7 local   newOrder
-D9:9FFE table   Boss_Shadowkeeper_TailOrders
 D9:A020 routine Boss_Shadowkeeper_TailLower
 D9:A026 local   next
 D9:A038 routine Boss_Shadowkeeper_TailIn
@@ -3993,7 +3991,6 @@ D9:A30D entry   Boss_Shadowkeeper_ClawsScript
 D9:A323 routine Boss_Shadowkeeper_Claws
 D9:A33D local   newOrder
 D9:A345 local   switch
-D9:A34C table   Boss_Shadowkeeper_ClawOrders
 D9:A36E routine Boss_Shadowkeeper_ClawsSeen
 D9:A383 routine Boss_Shadowkeeper_ClawsRest
 D9:A39A routine Boss_Shadowkeeper_ClawsStab
@@ -4064,7 +4061,6 @@ D9:A809 routine Boss_Shadowkeeper_BreakLamp5
 D9:A819 routine Boss_Shadowkeeper_LampDone
 D9:A81C data    Boss_Shadowkeeper_LampMasks
 D9:A823 routine Boss_Shadowkeeper_PlaceTail
-D9:A843 table   Boss_Shadowkeeper_TailShapes
 D9:A84F routine Boss_Shadowkeeper_TailShape0
 D9:A850 routine Boss_Shadowkeeper_TailShape1
 D9:A867 local   xDistance

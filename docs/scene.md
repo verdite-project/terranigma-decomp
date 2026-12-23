@@ -77,7 +77,7 @@ only the word.
 
 ## Changing the map
 
-`Map_CheckExits` (once a frame) compares the player's block and pixel place with the list of `MapExit` records of the map; C1:8000 has one word for each map, the address of its list. With bit 15 in `map` the exit has a list of `MapGoal` records, and flags choose
+`Map_CheckExits` (once a frame) compares the player's block and pixel place with the list of `MapExit` records of the map in `Map_Exits` (C1:8000: one word for each map, the address of its list). With bit 15 in `map` the exit has a list of `MapGoal` records, and flags choose
 (`Map_ChooseExit`). `Map_TakeExit` sets `nextMap`, the arrival and the kind, and lets the player walk out by one of the scripts `Map_LeaveScripts` for `mapLeaveDelay` frames. `Map_ChangeIfWanted` sees `nextMap`,
 makes the screen dark, calls `Map_Build` and lights it again. A script can do both fades itself (`mapLoading`).
 

@@ -3,6 +3,8 @@
 # <address> <kind> <name>
 
 # Scripts, routines and records of the game that nothing uses: the name says it, or the header.
+C1:F3EE  raw    MapRecords_Unused
+C1:FA62  raw    SineWords_Unused
 C4:9A53  code   PlayerUnused_RunJumpDown
 C4:9A8B  code   PlayerUnused_RunJumpUp
 C4:9AC3  code   PlayerUnused_RunJumpRight
@@ -23,6 +25,14 @@ C4:DD50  code   MagirockUnused_Init
 C4:E3C2  code   Debug_ToggleControllerWork
 C6:834B  code   Actor_Free
 C6:AA08  code   Mode7_SetMatrixByZoom
+C6:C362  code   Revival_NextSceneUnused
+C6:D56D  code   Revival_AddLinesUnused
+C6:E0DA  code   Revival_MoveCells3Unused
+C6:E69A  code   Frames_FindUnused
+C6:E6CD  code   Frames_SendUnused
+C6:E713  code   Tilemap_DrawPictureUnused
+C6:E752  code   Tilemap_CopyBlockUnused
+C6:E7EC  code   Tilemap_DrawPictureA8
 C7:DEA0  code   EndBird_Pose6
 CD:8DA6  code   Map_NextRightUnused
 CD:8DC0  code   Map_NextLeftUnused
@@ -215,6 +225,8 @@ D8:C2EE  code   Enemy_BudGroupUnusedScript
 D8:C742  code   Enemy_ApePair_UnusedRelease
 D8:CC8F  raw    Enemy_GolemStatueUnusedHeader
 D8:CC94  code   Enemy_GolemStatueUnusedScript
+D9:B29F  code   Boss_WarMachine_ArmsIdleUnused
+D9:FD98  typed  World_FlightsUnused
 
 # Entered by falling out of a service call (COP #n and its parameters), which the check does not follow.
 C4:8D7A  code   Player_WalkDownTryRun
@@ -224,9 +236,14 @@ C4:8EEB  code   Player_WalkLeftTryRun
 C8:834C  code   Crysta_JumpingChildAScript
 
 # Fill and remains behind the last used byte of a bank.
+C1:FC93  raw    ExitsBank_Unused
+C2:F978  raw    GfxSets1_Unused
+C3:F941  raw    GfxSets2_Rest
+C3:F94B  raw    GfxSets2_Unused
 C4:FF71  raw    WorldBird_ReturnRest
 C4:FFC4  raw    BankC4_Rest
 C5:FE12  raw    SpellScreens_UnusedTail
+C6:FDF2  raw    Opening_Unused
 C7:F7D3  raw    BankC7_Rest
 CE:FE5F  raw    Enemy_LinkRemainsA
 CF:EAE4  raw    Enemy_LinkRemainsB
@@ -235,6 +252,7 @@ D5:EB01  raw    Leftover_BankD5End
 D6:F95E  codec  Leftover_BankD6End
 D7:DCD9  raw    Leftover_GermanScripts
 D8:E3B4  raw    Leftover_BankD8End
+D9:FDE0  raw    MapTables_Unused
 E3:D000  codec  Sound_Spare
 
 # Texts and decoded data without a reader: parts of the game that were left in.
@@ -252,6 +270,8 @@ D3:CA06  codec  Map28B_Text1
 DA:5C20  codec  Extra_PathsDA5C20
 DA:5CB6  codec  Extra_PathsDA5CB6
 DA:5D06  codec  Extra_PathsDA5D06
+F7:8000  raw    Font_Kanji1
+F8:8000  raw    Font_Kanji2
 FC:6A3A  codec  Extra_FramesFC6A3A
 FC:7C4E  codec  Extra_FramesFC7C4E
 FD:3EB8  codec  Extra_FramesFD3EB8
@@ -264,3 +284,61 @@ FD:4444  codec  Extra_PathsFD4444
 # The samples are one stream over four banks; the song loader walks through it from Sound_Samples (FA:8000).
 FB:8000  codec  Sound_Samples_FB
 FC:8000  codec  Sound_Samples_FC
+
+# The parameters of COP_SWITCH_PARAM at D9:A79D: a call that is written as bytes, because code begins inside its table.
+D9:A7A1  table  Boss_Shadowkeeper_LampScripts
+
+# Graphics sets that no actor list names; the sets lie one behind the other (ActorGfx_000).
+C2:EB4E  raw    ActorGfx_032
+C2:EB9A  raw    ActorGfx_037
+C2:ED55  raw    ActorGfx_065
+C2:EE2F  raw    ActorGfx_078
+C2:EE85  raw    ActorGfx_084
+C2:EEE5  raw    ActorGfx_090
+C2:EF15  raw    ActorGfx_093
+C2:EFA1  raw    ActorGfx_102
+C2:EFCF  raw    ActorGfx_105
+C2:F0AF  raw    ActorGfx_119
+C2:F0BD  raw    ActorGfx_120
+C2:F0CD  raw    ActorGfx_121
+C2:F0ED  raw    ActorGfx_123
+C2:F12D  raw    ActorGfx_127
+C2:F13B  raw    ActorGfx_128
+C2:F19C  raw    ActorGfx_133
+C2:F298  raw    ActorGfx_145
+C2:F327  raw    ActorGfx_Empty
+C2:F353  raw    ActorGfx_154
+C2:F436  raw    ActorGfx_165
+C2:F4F3  raw    ActorGfx_174
+C2:F508  raw    ActorGfx_175
+C2:F519  raw    ActorGfx_176
+C2:F554  raw    ActorGfx_179
+C2:F57E  raw    ActorGfx_181
+C2:F5FC  raw    ActorGfx_187
+C2:F67A  raw    ActorGfx_193
+C2:F6A4  raw    ActorGfx_195
+C2:F6B9  raw    ActorGfx_196
+C2:F70D  raw    ActorGfx_200
+C2:F7BB  raw    ActorGfx_209
+C2:F835  raw    ActorGfx_218
+C2:F8F3  raw    ActorGfx_233
+C2:F923  raw    ActorGfx_237
+C3:EC19  raw    ActorGfx_255
+C3:EC3E  raw    ActorGfx_258
+C3:EC63  raw    ActorGfx_261
+C3:ED37  raw    ActorGfx_278
+C3:EE57  raw    ActorGfx_301
+C3:EF44  raw    ActorGfx_320
+C3:EF52  raw    ActorGfx_321
+C3:EF6C  raw    ActorGfx_323
+C3:EFD5  raw    ActorGfx_332
+C3:F0F3  raw    ActorGfx_355
+C3:F10D  raw    ActorGfx_357
+C3:F2C9  raw    ActorGfx_393
+C3:F2D6  raw    ActorGfx_394
+C3:F2FB  raw    ActorGfx_397
+C3:F433  raw    ActorGfx_423
+C3:F54D  raw    ActorGfx_446
+C3:F5FC  raw    ActorGfx_460
+C3:F6D9  raw    ActorGfx_477
+C3:F81E  raw    ActorGfx_502

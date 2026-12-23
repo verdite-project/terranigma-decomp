@@ -102,5 +102,5 @@ in work RAM with what the two sets of text files say, and fails when a value was
 
 ## What is left over in the original
 
-- D9:FD98-FDDF is a second copy of the end of the flights, one byte off (`World_FlightsOld`). No script asks for a flight above 8.
+- D9:FD98-FDDF is a second copy of the end of the flights, one byte off (`World_FlightsUnused`). No script asks for a flight above 8.
 - The sets of 15 bytes at D9:E507-EA76 (`MapExtra_ValuesOfMap`) are copied to RAM for 246 maps, and nothing reads the copy.

@@ -1,5 +1,4 @@
 # <range, end exclusive>  <module>  <source file>  [run=BB] [fixed]     (docs/database.md of the toolkit)
-# A first cut: split and name the files as the subsystems become known.
 C0:0000-C0:8000  data  data/bank_c0_lo.s
 C0:8000-C0:8017  system  engine/system/entry.s  run=00
 C0:8017-C0:FFB0  system  engine/system/bank_c0_hi.s  run=80
@@ -117,7 +116,7 @@ C7:E993-C7:EBFD  ending  ending/scroll_names.s  run=87
 C7:EBFD-C7:F357  text  engine/text/staff.s  run=87
 C7:F357-C7:F64E  opening  opening/demo.s  run=87
 C7:F64E-C8:0000  common  engine/common/towers.s  run=87
-C8:0000-C8:8000  unsorted  unsorted/bank_c8_lo.s
+C8:0000-C8:8000  data  data/bank_c8_lo.s
 C8:8000-C8:8BCE  crysta  maps/crysta/village.s  run=88
 C8:8BCE-C8:8D06  crysta  maps/crysta/sleep.s  run=88
 C8:8D06-C8:9B7C  crysta  maps/crysta/elder.s  run=88
@@ -326,7 +325,7 @@ CF:B7FE-CF:DAFA  enemy  enemy/dark_gaia_final.s  run=8F
 CF:DAFA-CF:EAD1  enemy  enemy/dark_gaia.s  run=8F
 CF:EAD1-CF:EAE4  enemy  enemy/boss_report.s  run=8F
 CF:EAE4-D0:0000  enemy  enemy/link_remains.s  run=8F
-D0:0000-D0:8000  unsorted  unsorted/bank_d0_lo.s
+D0:0000-D0:8000  data  data/bank_d0_lo.s
 D0:8000-D0:8935  underworld  maps/underworld/hole.s  run=90
 D0:8935-D0:8C52  underworld  maps/underworld/portal.s  run=90
 D0:8C52-D0:8D89  towers  maps/towers/star_shrine.s  run=90
