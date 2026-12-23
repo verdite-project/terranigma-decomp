@@ -1,3 +1,5 @@
 # Findings of tools/emu/audit.py that were looked at and need nothing: <address> <reason>
 C6:AAE0 start of the sample stream; the walk goes on in the upper halves of the banks behind it, so the same number serves in each
 C6:AB46 $8000 is the first address of the upper half of a bank, where the stream goes on after a bank edge, whatever lies there
+C5:872F half of the address of a glyph, which stays in $D3-$D5; the last tiles of the player's second set are copied over the end of bank A2 (unit E2:8000) and take these cells along
+C5:93B2 the same for a glyph of the first text system

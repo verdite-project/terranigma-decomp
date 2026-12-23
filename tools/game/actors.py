@@ -252,7 +252,7 @@ def text(L, sets):
     for a, h in sorted(L.scripts.items()):
         out.append("seed %02X:%04X m16 x16 t1   # by %s" % (a >> 16, (a & 0xFFFF) + h, name(L.users[a][0])))
         if h:
-            out.append("unit %s +%d" % (name(off(a)), h + 1))
+            out.append("unit %s-%s" % (name(off(a)), name(off(a) + h + 1)))
     out += ["", "# Addresses in the tables, the lists and the graphics sets."]
     out += runs(L.fields)
     out += ["", "# A graphics set is read from start to end."]
