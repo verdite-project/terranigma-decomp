@@ -10,7 +10,7 @@ D0:8811 +$2 ptr16 bank=D0  # text: COP $1B
 D0:883C +$2 ptr16 bank=D0  # text: COP $1B
 D0:8867 +$2 ptr16 bank=D0  # text: COP $1B
 D0:8888 +$2 ptr16 bank=D6  # text: text
-D0:8888 +$3 ptr24  # ptrfield, seeds.txt:376
+D0:8888 +$3 ptr24  # ptrfield, seeds.txt:144
 D0:88AE +$2 ptr16 bank=D6  # text: text
 D0:88DF +$2 ptr16 bank=D6  # text: text
 D0:8911 +$2 ptr16 bank=D6  # text: text

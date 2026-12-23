@@ -102,4 +102,4 @@ C7:C48E +$2 ptr16 bank=87  # ptrfield, trace.txt:25
 C7:C492 +$2 ptr16 bank=87  # ptrfield, trace.txt:25
 C7:C496 +$2 ptr16 bank=87  # ptrfield, trace.txt:25
 C7:C49A +$2 ptr16 bank=87  # ptrfield, trace.txt:25
-CD:895B +$2A ptr24  # ptrfield, seeds.txt:284
+CD:895B +$2A ptr24  # ptrfield, seeds.txt:52

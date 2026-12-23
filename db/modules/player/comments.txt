@@ -922,8 +922,8 @@ C7:930D head was called.
 C7:9313 head In: X = actor in front of the player, Y = way back - 1 if it has nothing to say, the controller on
 C7:9313 head the stack. An actor with a talkRoutine runs it: at once with AF2_TURNED, with AF2_TALK_ANY only when
 C7:9313 head it looks at the player. With talkFlag set, talkChoice decides: from $8000 on it is the address of
-C7:9313 head another talk routine in the actor's bank, else one of the short refusals comes (bank 92). The talk routine ends with RTL and comes back to
-C7:9313 head local talked (the pushed address).
+C7:9313 head another talk routine in the actor's bank, else one of the short refusals comes (bank 92). The talk
+C7:9313 head routine ends with RTL and comes back to local talked (the pushed address).
 C7:939A head The chest cannot be opened (its first flag is clear), or a thing is already lifted: back to
 C7:939A head Player_ReturnControl.
 C7:939E head In: X = record of the chest (offset at D9:D859), $00 = kind from Cell_FindUsable: 0 = a thing to

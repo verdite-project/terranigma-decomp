@@ -153,7 +153,7 @@ CE:F9C5 .loword(Enemy_Zombie_HeadBurst)  # ptrimm, trace.txt:2115
 CE:FA7F .loword(Enemy_ZombieSplitUnused_Death)  # ptrimm, trace.txt:116
 CE:FBAA .loword(Enemy_ZombieExploding_LoseHead)  # ptrimm, trace.txt:2116
 CE:FBB1 .loword(Enemy_ZombieExploding_LoseHead)  # ptrimm, trace.txt:2117
-CE:FE42 .loword(Player_ControlParked)  # ptrimm, seeds.txt:420
+CE:FE42 .loword(Player_ControlParked)  # ptrimm, seeds.txt:188
 CF:816D .loword(Extra_PaletteAnimsDC8000)  # ptrimm, trace.txt:1054
 CF:82B5 .loword(Boss_Parasite_GasPalette)  # mvn source of CF:82BE
 CF:82BE Boss_Parasite_GasPalette,$7F0000  # mvn bank of CF:82BE
@@ -192,12 +192,12 @@ CF:B495 .loword(Boss_DarkMorphBat_Death)  # ptrimm, trace.txt:2147
 CF:B4C3 .loword(Boss_DarkMorphBat_Scatter)  # ptrimm, trace.txt:2148
 CF:B5CA .loword(Boss_DarkMorphBat_Scatter)  # ptrimm, trace.txt:2149
 CF:B815 .loword(Boss_DarkGaiaFinal_Death)  # ptrimm, trace.txt:2150
-CF:DA41 .loword(CosineBytes)  # ptrimm, seeds.txt:495
-CF:DA6F .loword(SineBytes)  # ptrimm, seeds.txt:496
+CF:DA41 .loword(CosineBytes)  # ptrimm, seeds.txt:263
+CF:DA6F .loword(SineBytes)  # ptrimm, seeds.txt:264
 CF:DB85 .loword(Boss_DarkGaia_Death)  # ptrimm, trace.txt:2151
 CF:E08B .loword(Boss_DarkGaia_BallHit)  # ptrimm, trace.txt:2152
 CF:E411 .loword(Boss_DarkGaia_HitWhileThrowing)  # ptrimm, trace.txt:2153
 CF:E53A .loword(Boss_DarkGaia_OrbSplit)  # ptrimm, trace.txt:2154
 CF:E541 .loword(Boss_DarkGaia_OrbSplit)  # ptrimm, trace.txt:2155
-CF:EA25 .loword(CosineBytes)  # ptrimm, seeds.txt:497
-CF:EA59 .loword(SineBytes)  # ptrimm, seeds.txt:498
+CF:EA25 .loword(CosineBytes)  # ptrimm, seeds.txt:265
+CF:EA59 .loword(SineBytes)  # ptrimm, seeds.txt:266

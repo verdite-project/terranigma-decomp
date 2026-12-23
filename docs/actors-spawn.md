@@ -63,7 +63,7 @@ An actor names a graphics set. For an address in a bank below $90 it is a record
 
 ## Scripts that the lists do not name
 
-A script starts others. The addresses are operands of COP services (`cop` lines of `db/seeds.txt`), or a constant that is stored in a field of a record. `tools/game/cops.py` finds the second kind:
+A script starts others. The addresses are operands of COP services (`db/services.txt`), or a constant that is stored in a field of a record. `tools/game/cops.py` finds the second kind:
 
 - `script` of an actor whose record another cell names ($0DEA, $0DEE, $0DF4, $0DF6, $04BC and others), or through three small routines: 84:D6C1 (actor in $0DF4), 84:BD83 ($0DF6), 99:A9EB (Y);
 - the hooks +$7F1000 to +$7F1016 that events start, +$7F0000 (loop), +$7F0004 (return), +$7F001C.
