@@ -1,6 +1,6 @@
 # The copy of the toolkit in tools/snesdis/ (`python tools/kit.py verify`). Do not edit either.
-commit 82243e5759a327a5dd8ea4577195252132db5f1c
-tree 4fb7ba03cf2c5b2cc0bf7cfbdae8540e5a1f50f2
+commit 1718adb885eb76d86d3f23fecdd4231f45de77ea
+tree 57e15d19919fa26a3c88e179be3a4b37fab4c240
 file ace0a2f1deb77c55c79d65692cbf0abe79bd1405 __init__.py
 file af6380379faf1341dd959f638b72d42745b6e7ff __main__.py
 file da39a3ee5e6b4b0d3255bfef95601890afd80709 build/__init__.py
@@ -38,7 +38,7 @@ file e13e294ad44366ea36d775a1974720a0ff295c0b emu/jobcmp.py
 file 71b621e41d1cb2f85f5b321524d3886bcf0b0de2 emu/jobs.py
 file 70d9691a5b98a38a5d43ac5d0ea34dde0cc163da emu/lua/framehash.lua
 file bf3497dd9966befdca2d38b5f242f1a13d69729d emu/lua/spcio.lua
-file c0800a9c3d9c475021c95b5ca872fdc7c44e2037 emu/mesen.py
+file d21ec09cab2eeb518f037a45d60942f9f13b9e30 emu/mesen.py
 file 0689d4f60e7c59d50f2735ac88a46012176b64ed emu/mkpatch.py
 file f24cee3ecc8fa78c7b8074c1112ca923438f45ba emu/mkstate.py
 file 30c70f8dd7672af29fcb562ae6ce008a4ba06be7 emu/movedcheck.py
@@ -71,7 +71,7 @@ file fe006eb45ffd62618c54058ab74ef38c4b241a99 model/ptrs.py
 file 88c5b0aadf91ef041c64fb1708c5ea29dde77807 model/regs.py
 file 3c1784ff75211a95c41ee8a9f00ed16582fcc14a model/reloc.py
 file 3ab641deab7fd154273ce692c83752f156155bbc model/services.py
-file 50f26482c88f1d4af19c441cd0748a535e15eb9a profile.py
+file 4db15a486503314124fa9fe77104c64ce6ed2de9 profile.py
 file d6f72ed98cc5f32ee3d1ae54309d944fa5328412 show.py
 file da39a3ee5e6b4b0d3255bfef95601890afd80709 source/__init__.py
 file 621043bb5b11b1989fb765bd0627feb2979fec4a source/gen.py
@@ -100,6 +100,7 @@ file fb3f6deef94d1f89cc11b7151194708523e72ebd tests/test_modbuild.py
 file aed41f022132d301909938f7acf82c2acdcaa50c tests/test_names.py
 file c026878f366529f1a5ace0060a96af4fde309b69 tests/test_open.py
 file 36462901ef3cd02d912c0ad46ed701c47ed9ea27 tests/test_packed.py
+file e9f4958221a701e8241329f2f85e61045e11b3a4 tests/test_plugin.py
 file 4159db061d8937dc93900444df534b73ba72852a tests/test_pointers.py
 file ce631c86340552e93c80f2bd726e04ec36f1af88 tests/test_selftests.py
 file 6319ad5463991908da521061f75655c20e2dd861 tests/test_services.py

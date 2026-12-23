@@ -13,6 +13,8 @@ Data that a codec knows is not in git. `tools/build.py` takes it from the ROM in
 | `sound` | driver, songs, effects, samples | [sound.md](sound.md) |
 | `stats` | levels, weapons, armour, spells, ailments, monsters: text | [stats.md](stats.md) |
 | `menus` | shops, prices of the spells, places of the menu cursor, plans of the dungeons: text | [menus.md](menus.md) |
+| `maplists` | exits and actor lists: one text file for each map | [maplists.md](maplists.md) |
+| `mapdata` | chests, camera limits, changes by flags, screen settings, places of the vehicles: text | [mapdata.md](mapdata.md) |
 
 Packing: [packing.md](packing.md).
 

@@ -672,3 +672,6 @@ D8:E2F5 +2 words cols=1
 D8:E2FF +2 bytes cols=2
 D8:E307 +2 bytes cols=2
 D8:E335 +5 bytes cols=5
+D9:A42F-D9:A43B words cols=6       # Boss_Shadowkeeper_LampRows
+D9:A81C-D9:A823 bytes cols=7       # Boss_Shadowkeeper_LampMasks
+D9:B7C9-D9:B7CF words cols=3       # Boss_WarMachine_FootBits

@@ -94,4 +94,4 @@
 7E:4532 2 castFacing           in=CD:DCFE-CD:DEF3
 # --- map_extras
 7E:0451 3 mapExtraPictures     note=address of the pictures at 7F:E000
-7E:098A $F mapExtraValues      note=copy of the values of the map from D9:E507; nothing found reads them
+7E:098A $F mapExtraValues      note=copy of the values of the map from MapExtra_ValuesOfMap; nothing found reads them

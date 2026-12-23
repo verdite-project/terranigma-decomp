@@ -16,7 +16,7 @@ $0480 holds the map number times 2, $047E the number. All tables below are index
 | C6:959C | 1104 of 3 bytes | address of the load script; bank 0: none | C6:9010 |
 | C6:A28C | 211 of 3 bytes | load scripts by number, for `goto`, `then`, `call`, `if` | C6:902C, C6:9035 |
 | C2:8000, C3:8000 | 1110 words each | header, actor list and name of the map, in the bank of the table; one of the two is 0 | C6:955C, C0:F3F1 |
-| C1:8000 | 1110 words | exits, in bank C1; 0: none | CD:87B2 |
+| `Map_Exits` C1:8000 | 1110 words | exits, in bank C1; 0: none ([maplists.md](maplists.md)) | CD:87B2 |
 | D9:C57A | 1110 of 2 bytes | camera limits | C6:9371 |
 | D9:CE26 | 61 of 9 bytes | shops: `Shop_Records` | D2:E300 (`Shop_SpawnerScript`) |
 | D9:D859 | 1110 words | chests | CD:912B, C7:93B8, C7:C869 |
@@ -86,22 +86,14 @@ The actor lists at C3:88C0, C3:893A, C3:88FF and C3:92D2 name D9:0000 and D8:000
 
 ## Header
 
-Two bytes in front of the actor list. The first goes to $048B. Bits 6-7 of the second pick one of four sets of 16 bytes at C6:8E5B (OBSEL, places of the layers in VRAM, windows);
-bits 0-5 one of the 70 words at D9:C2AE, each the address of 9 bytes: TM, TS, CGWSEL, CGADSUB, a flag byte, and four for the layers.
+Two bytes in front of the actor list. The first goes to the high byte of `mapFlags` ($048B). Bits 6-7 of the second pick one of four sets of 16 bytes at C6:8E5B (OBSEL, places of the layers in VRAM, windows);
+bits 0-5 a record of `Screen_Settings` (D9:C2AE, [mapdata.md](mapdata.md)).
 
 Camera limits (D9:C57A): first byte left (low half) and width (high half), second byte top and height, in screens. $FF in the first byte: the whole map.
 
-## Exits (C1:8000)
+## Exits and actor lists
 
-A list of 12 bytes for each exit, ended by $FF. CD:8797 compares the player's block and then the pixel place; CD:883E takes the exit.
-
-| Byte | |
-|---|---|
-| 0-3 | x, y, width, height in blocks |
-| 4-5 | the new map; with bit 15 the address of a list in bank C1 that flags choose from (CD:8911): flag, map, and bytes 6-11 of this table for it, 10 bytes each; flag 0 always, $FFFF no exit |
-| 6 | to $0484; its low 3 bits pick a byte of the table CD:89C1 |
-| 7 | to $0490: low half the player's script on the way out (CD:895B), high half the shift of the new place (CD:8985) |
-| 8-11 | x and y in the new map, pixels |
+Text files, one for each map: [maplists.md](maplists.md).
 
 ## Tables in bank D9
 
@@ -114,6 +106,8 @@ A list of 12 bytes for each exit, ended by $FF. CD:8797 compares the player's bl
 - **Ways of the vehicles:** landing places D9:FADA, ports D9:FAF3, routes D9:FCFA, flights D9:FD2C; read by the module `travel`, see [../player.md](../player.md).
 
 `python tools/formats/plans.py plan 1` prints one.
+
+Screen settings, camera limits, map changes, chests and the places of the vehicles (D9:FADA-FD98) are text files: [mapdata.md](mapdata.md).
 
 ## A changed map
 

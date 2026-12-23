@@ -131,3 +131,16 @@ D0:F720 data Eklemata_FilledLakeHeader
 D0:F725 routine Eklemata_FilledLakeScript
 D0:F745 local starts
 D0:F776 local fromBelow
+D9:C213 data    Map173_LayerSplitHeader
+D9:C216 routine Map173_LayerSplitTask
+D9:C236 local   firstBuffer
+D9:C243 local   above
+D9:C24F local   build
+D9:C256 local   aboveLoop
+D9:C266 local   aboveLast
+D9:C268 local   aboveEntry
+D9:C278 local   below
+D9:C27C local   belowLoop
+D9:C28C local   belowLast
+D9:C28E local   belowEntry
+D9:C29E local   start

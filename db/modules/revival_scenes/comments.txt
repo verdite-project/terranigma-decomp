@@ -1,0 +1,173 @@
+# Comments of the module revival_scenes.
+# <address> head|pre|eol <text>
+C6:BB4A head Header of Revival_Main (docs/actors-spawn.md), entry $FE in the list of map 007.
+C6:BB4F head Main script of map 007: the pictures after a step of the revival of the world. revivalScene says which: 0-4 the
+C6:BB4F head five continents after the towers, 5 the plants, 6 the birds, 7 the animals. For a continent: its coast from near
+C6:BB4F head above, from which the view moves away until all is white, the earth from space in the same way, the continent
+C6:BB4F head lies in the middle of a white spiral that turns (600 frames), then the picture of the scene (Revival_Eurasia
+C6:BB4F head ..), then Revival_ShowMap. Scenes 5-7 begin with their own pictures at once and end by themselves. While it
+C6:BB4F head waits for its helpers it looks at revivalStep.
+C6:BF85 pre Every scene comes here; the branches go to the script of the scene, in the order of revivalScene.
+C6:BFCD head Common end of the five continents, by JMP from their scripts: song 2, an old map of the world. The sheet is four
+C6:BFCD head sprites (Revival_MapPart1Script ..), the bare continent BG1 in mode 7, zoomed out onto its place (revivalStep
+C6:BFCD head $14, then $15 by Revival_ZoomOutMap). Its colours go up to white (Revival_BrightenColors), revivalScene is
+C6:BFCD head counted up, so the sheet has the living continent, and the bare one, now added to the sheet, goes down to black
+C6:BFCD head (Revival_DarkenColors). Then the message that the continent is resurrected, dark, Revival_ReloadText, and
+C6:BFCD head nextMap = $3C-$40. In: X = actor, A16, X16.
+C6:C362 head No caller: revivalScene from 9 on back to 0, then map 007 again: all pictures in a circle.
+C6:C376 head Script part for COP_CALL_SCRIPT, also of the opening (Intro_SkipScript): the pictures have overwritten the
+C6:C376 head letters of the text windows and their colours; waits for the vertical blank, turns screen and HDMA off, loads
+C6:C376 head the tiles to VRAM $4000 and the colours of the text (palettes 9, 10), and sets mapLoading so that the next map
+C6:C376 head fades in. Leaves the screen dark.
+C6:C3DD head Picture of scene 0: snow over mountains. First only the flakes in front of the dark, then the colours of the
+C6:C3DD head mountains come up in 32 steps (Colors_CopyLimited), 480 frames, dark, Revival_ShowMap. BG1 is the picture with
+C6:C3DD head 256 colours, BG2 the far snow, the near flakes are actors.
+C6:C588 head Helper: BG2 goes right by one pixel each 4 frames and up by one each 2 frames.
+C6:C59A head Task: colours of the snow, palette animation 0 without end.
+C6:C5AF head Helper: one flake (Revival_Snowflake) every 9-24 frames.
+C6:C5C7 head A flake: begins at the upper or at the right edge (one half of the flakes each) at a random place, falls in one
+C6:C5C7 head of four ways, then deletes itself.
+C6:C633 head Picture of scene 1: a storm. Lightning three times (BG2 alone, the three pictures of the flash lie one behind
+C6:C633 head the other at 7E:5000, the task Revival_Flash.. colours each), then the third one grows down the screen: 64
+C6:C633 head frames, each time the screen from $80 bytes further on. Then rain over a river between rocks: colours in 32
+C6:C633 head steps, 600 frames, dark, Revival_ShowMap.
+C6:C94C head Helper: BG2 goes 2 pixels right and 6 up each frame.
+C6:C965 head Task: palette animation 1 once.
+C6:C97B head Task: palette animation 2 once.
+C6:C991 head Task: palette animation 3 once, for the last flash.
+C6:C9A7 head Task: palette animation 5 without end.
+C6:C9BC head Picture of scene 2: the moon rises behind a plain. BG2, the moon, goes up by one pixel every 10 frames, 192
+C6:C9BC head times; Revival_BlueGlowTask lights the sky. Then dark and Revival_ShowMap.
+C6:CB24 head Task: line of blue light above the plain by HDMA on COLDATA. The table at 7E:6000 is a copy of
+C6:CB24 head Revival_BlueGlowLines, the lines themselves are at 7E:6100: 64 lines, first all $80 (no light). The line with
+C6:CB24 head the full 31 goes up from the plain, one line every 32 frames, 25 times (cell $08 of the task = its number); the
+C6:CB24 head ones above it get one less each.
+C6:CB97 head Indirect HDMA table of Revival_BlueGlowTask, copied to 7E:6000: byte lines, word address in bank $7E. 127 and 6
+C6:CB97 head lines $6140 (black), 64 lines from $6100 on, then $6140 again; 0 ends.
+C6:CBA4 head Picture of scene 3: rocks at night, the stars turn above. The sky is BG1 in mode 7 (Revival_TurnSky), the rocks
+C6:CBA4 head are one sprite. 1800 frames, dark, Revival_ShowMap.
+C6:CCEF head The rocks in front of the stars, one sprite at (128, 112).
+C6:CD20 head Helper: turns the mode 7 picture by one of 512 steps every 4 frames: mode7A = mode7D = cosine / 128, mode7B =
+C6:CD20 head sine / 128, mode7C = -mode7B. Changes A, Y no.
+C6:CD6A head Picture of scene 4: clouds over a table mountain, day and night. The clouds are mode 7 above line 129 with a
+C6:CD6A head table for the perspective, the land is BG1 of mode 3 below. 1800 frames, dark, Revival_ShowMap.
+C6:CECC head Task: clouds 12 pixels nearer each frame; splits the screen by HDMA on BGMODE, COLDATA and M7VOFS with the three
+C6:CECC head tables behind it.
+C6:CF09 head HDMA table for BGMODE: 129 lines mode 7, then mode 3.
+C6:CF10 head Indirect HDMA table for M7Y: 129 lines the cell $0060 (mode7Y), then the word $090E (nothing writes it: 0).
+C6:CF1A head Indirect HDMA table for BG1VOFS: 129 lines the cell $0822 (scrollY), then the word $090E (nothing writes it: 0).
+C6:CF24 head Task: HDMA table at 7E:6000 for M7A and M7D, one word for two lines, 66 entries. Every frame the values are made
+C6:CF24 head anew: the first $80, the following ones grow by an amount that itself grows by the 64th part of the value. The
+C6:CF24 head result is always the same.
+C6:CF94 head Task: colours of day and night, palette animation 4 without end.
+C6:CFA9 head Scene 5, the plants: a sprout in the light of a lamp on dry earth. Rain (BG2 and BG3), it grows into a
+C6:CFA9 head dandelion; the rain ends; wind with dust takes the petals; the seeds fly. revivalStep: 1 rain is there, 2 the
+C6:CFA9 head flower is open, 3 rain gone, 4 the dust is loaded, 5 it is there, 6 the petals are gone, 7 the dust is gone, 8
+C6:CFA9 head seeds ready. Then the flight of one seed over a red burnt plain; revivalStep 1: the green comes from the horizon
+C6:CFA9 head to the front (Revival_GreenTask). At the end the view goes down to the ground. Sets flag $15E, map $047.
+C6:D496 head Task of the flight: the floor of mode 7 moves 2 pixels forward each frame and sideways with floorAngle
+C6:D496 head ($54), which also turns it; sky in mode 1 above line 71 by HDMA on BGMODE, BG1VOFS by the second table.
+C6:D4D8 head HDMA table for BGMODE: 71 lines mode 1, then mode 7.
+C6:D4DD head Indirect HDMA table for BG1VOFS: 71 lines the word $090E (nothing writes it: 0), then the cell $0822 (scrollY).
+C6:D4E4 head Task: colours of the ground in the flight. An HDMA table for COLDATA at 7E:6000 takes green and blue light away
+C6:D4E4 head (CGADSUB $81), so the ground is red; from revivalStep 1 on the amount, $18 at the horizon, falls by one every 2
+C6:D4E4 head frames (cell $08 of the task, to $B0) and the border to the full colours comes to the front, one more line for
+C6:D4E4 head each amount.
+C6:D56D head No caller: adds A8 lines ($02) with the light in $00 to the table of Revival_GreenTask at 7E:6000 + Y, more than
+C6:D56D head 127 in two parts. In: A8, X16, DB = $7E.
+C6:D57B head One part of it: A = lines, $00 = light; Y + 2.
+C6:D588 head The seed that flies over the plain; Revival_FollowScreen keeps it in the middle.
+C6:D5A8 head Helper of Revival_FlyingSeed: puts the actor in front of it in the list at (scrollX + $80, scrollY + $70).
+C6:D5C0 head The plant at (128, 152): sprout, and by revivalStep 1 it grows (sets 2), 5 loses its petals (sets 6), 7 becomes
+C6:D5C0 head a ball of seeds (sets 8).
+C6:D645 head Helper: a splash of the rain every 5-8 frames until revivalStep is 3.
+C6:D66E head Splash at a random place: x $50-$AF, y $80-$AF.
+C6:D6B0 head Helper: after 60 frames a petal every 33-64 frames until revivalStep is 6.
+C6:D6D9 head A petal, blown from the flower out of the screen.
+C6:D70F head Helper: a seed every 3-34 frames, in turn one for each of the six ways (spawnParam).
+C6:D73E head A seed with its parachute from (128, 128); spawnParam of its maker (Y) = 0-5 picks picture and velocity $12-$0D.
+C6:D73E head It stays in the list when it has left the screen (Revival_Petal deletes itself).
+C6:D7C9 head Helper: BG2 as rain, 6 pixels down each frame and one sideways every 2 frames; from revivalStep 4 on as dust, 5
+C6:D7C9 head pixels sideways each frame and one down every 2 frames.
+C6:D811 head Helper: BG3 in the same way, slower.
+C6:D83A head Task: palette animation 6 once (rain or dust becomes visible), then revivalStep + 1.
+C6:D853 head Task: palette animation 7 once (it fades), then revivalStep + 1.
+C6:D86C head Scene 6, the birds: an egg, sound $1A each time it cracks further (five more screens of the picture, unpacked to
+C6:D86C head 7E:5000 and sent from there). Then the sun in the blue sky, a big eagle flies away in front of it (mode 7); then
+C6:D86C head silhouettes of birds over mountains, the view goes up from them (song $21). Sets flag $15F, then map $04C at
+C6:D86C head (624, 704).
+C6:DC81 head Helper: the eagle, mode 7: gets smaller (mode7A, mode7D + 4 each frame up to $400) and goes to the right by one
+C6:DC81 head pixel every 2 frames. 30 frames later revivalStep = 1.
+C6:DCAE head The sun, a sprite at (160, 96) of the screen; goes up by one pixel every 2 frames from revivalStep 1 on.
+C6:DCFF head Helper: BG1 goes down by 128 pixels, one each frame.
+C6:DD0B head Helper: a bird every 9-24 frames.
+C6:DD23 head Silhouette of a bird: from the right edge at y $130-$16F, of a near, a middle (2 of 4) or a far bird, each with
+C6:DD23 head its own velocity. The four random cases use three branches.
+C6:DD74 head Scene 7, the animals: cells under a microscope, seen in two sizes through a slit that closes and opens
+C6:DD74 head (Revival_CloseSlit, Revival_OpenSlit), then as a floor that is tilted back until it is flat; then the savanna
+C6:DD74 head before the sun, in front of it animals walk by. revivalStep: 0, 1 the two sizes, 2 the floor. Sets flags $160
+C6:DD74 head and $401, then map $053 at (248, 960). Song $2E.
+C6:E056 head Row of animals in front of the sun, picture and velocity $10/0; walks without end.
+C6:E061 head As Revival_AnimalA with velocity 1.
+C6:E06C head As Revival_AnimalA with velocity 2.
+C6:E077 head First values of an animal: Extra_FramesF2B849, velocities, priority 2, place (256, 124). In: X = actor, A16,
+C6:E077 head X16. Changes A.
+C6:E09E head Helper: moves the cells of the first pictures. revivalStep 0: up to the right, size $20; 1: to the left, size
+C6:E09E head $40; both with Revival_PulseCells. 2: puts the scroll and the centre for the floor and ends.
+C6:E0DA head No caller: a third part of Revival_MoveCells for a revivalStep 3 that is never set; stands still for 60 frames,
+C6:E0DA head then gets smaller faster and faster.
+C6:E114 head Size + 0-3 and back over 8 frames, mosaic 0-3 with it; centre of mode 7 in the middle of the screen. In: mode7A
+C6:E114 head = size.
+C6:E13D head The rest of Revival_PulseCells: centre only.
+C6:E150 head Task: the floor of cells is seen below its horizon (floorTop) only, by HDMA on TM, table at 7E:45E4; its
+C6:E150 head lines wave up and down (BG1VOFS, 14 times 16 lines from 7E:5C00, table at 7E:4616, waves from Revival_CellWave).
+C6:E1E1 head Added to the vertical scroll: one wave of 16 lines, -1 to 1, twice.
+C6:E221 head Helper: the mode 7 picture gets smaller, faster and faster: mode7A, mode7D + n each frame, n + 1 every 8 frames;
+C6:E221 head until revivalStep is 2. Starts frameCounter at 0.
+C6:E249 head Helper: waits for revivalStep 1, then adds white light (fixedColors) in 32 steps, one every 2 frames, and sets
+C6:E249 head revivalStep 2.
+C6:E278 head The same code as Revival_ZoomAwayCoast, for the second picture.
+C6:E2A0 head As Revival_WhitenCoast, one step each frame.
+C6:E2CD head Helper of Revival_ShowMap: 256 frames mode7A, mode7D + 1, then revivalStep = $15.
+C6:E2E0 head The continent in the middle of the spiral: one still picture, animation number = revivalScene.
+C6:E30E head Helper: turns the mode 7 picture by one of 512 steps every 4 frames, scale 3/1024 of the table (3/4 of full size
+C6:E30E head inverted: larger than the picture). Ends when revivalStep is $0D, which nothing sets; Revival_ClearScripts
+C6:E30E head deletes it.
+C6:E377 head Colours 1-127 of paletteBuffer one step brighter, each part up to 31. In: A16, X16. Changes A, $00, $02; keeps
+C6:E377 head X.
+C6:E3C0 head Colours 1-127 of paletteBuffer one step darker, each part down to 0: with the new continent as addition the
+C6:E3C0 head white goes back. In: A16, X16. Changes A, $00, $02; keeps X.
+C6:E400 head Copies colours and limits each part. In: A = limit 0-31, $66 long source, $6A long target, $6E = number of
+C6:E400 head colours; A16, X16. Changes A, Y, $00, $02, $6E (0 at the end); keeps X.
+C6:E447 head Sets all 256 colours of paletteBuffer to black. In: A16, X16. Changes A; keeps X.
+C6:E459 head Deletes all actors behind this one in the list and all tasks; the caller waits a frame before and after it. In:
+C6:E459 head X = actor, A16, X16. Changes A, Y; keeps X.
+C6:E46C head Script part for COP_CALL_SCRIPT: brightness 0 to 15, one step every 4 frames, straight into INIDISP. Changes
+C6:E46C head spawnParam.
+C6:E488 head Script part for COP_CALL_SCRIPT: brightness 15 to 0, one step every 4 frames. Changes spawnParam.
+C6:E4A7 head Script part for COP_CALL_SCRIPT: closes the picture from above and below to a line in 14 frames, 8 lines each:
+C6:E4A7 head HDMA on WH1 with a table at 7E:4580 that makes the window empty outside.
+C6:E4FE head Script part for COP_CALL_SCRIPT: opens the picture in the same way, then WH1 = 255 (window over the whole line).
+C6:E55E head Header of Revival_MapPart1Script (docs/actors-spawn.md); the frame set is that of the map.
+C6:E563 head Left upper quarter of the old map of Revival_ShowMap: the sheet with the continents that live already is four
+C6:E563 head sprites, the bare continent in front of it is BG1. Hidden until revivalStep is $14, then at (80, 72) of the
+C6:E563 head screen. Picture revivalScene * 4, read anew each frame: when Revival_ShowMap counts the scene up, the new
+C6:E563 head continent is on the sheet.
+C6:E5AA head Header of Revival_MapPart2Script.
+C6:E5AF head As Revival_MapPart1Script at (176, 72), picture revivalScene * 4 + 1.
+C6:E5FA head Header of Revival_MapPart3Script.
+C6:E5FF head As Revival_MapPart1Script at (80, 168), picture revivalScene * 4 + 2.
+C6:E64A head Header of Revival_MapPart4Script.
+C6:E64F head As Revival_MapPart1Script at (176, 168), picture revivalScene * 4 + 3.
+C6:E69A head No caller; reader of a list of pictures of an older kind. In: spawnParam of the actor X = number, $E9 long list
+C6:E69A head of places, $E5 long list of offsets, $E1, $E3 place on the map. Out: carry set = end of the list, else $DD long
+C6:E69A head = entry, $D9, $DB = place.
+C6:E6CD head No caller: puts the transfers of an entry into the VRAM queue. $DD long: words size, address (+ $ED), until a
+C6:E6CD head negative size; $66 long = source, goes on behind each part; $F1 = mode.
+C6:E713 head No caller: fills a screen of $800 bytes at $6A long with the word $00, then draws tiles 0, 1, 2 .. as a
+C6:E713 head rectangle at column $1C, row $22, $1E wide, $24 high. As Tilemap_DrawPicture, with words. Changes A, Y, $04,
+C6:E713 head $0E, $10.
+C6:E752 head No caller: copies a rectangle inside a screen of words at $6A (bank $6C): from column $1C, row $22 to column
+C6:E752 head $1E, row $24, $20 wide, $26 high. $00 = $4000 mirrors it to the sides (the bits of $00 are exchanged in each
+C6:E752 head word). Changes A, Y, $0E, $10; keeps X, DB.
+C6:E7EC head No caller: REP #$20 in front of Tilemap_DrawPicture.

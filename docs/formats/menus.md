@@ -18,8 +18,8 @@ python tools/formats/menus/editproof.py       # edits in four files, a --mod bui
 
 A `;` starts a comment. Numbers of maps, flags and items are hexadecimal, places and counts decimal, prices the digits that the game shows.
 
-Records can be added and removed; the pointers follow. A bank that is full is an error of the `--mod` build with the number of bytes that are missing. Bank D9 has no byte free: what makes a shop or a plan longer has to be taken from
-another one. `Menu_PlaceLists` and `Shop_SpellCosts` lie in bank D2.
+Records can be added and removed; the pointers follow. A bank that is full is an error of the `--mod` build with the number of bytes that are missing. Bank D9 has only the zeros at its end (D9:FDE0-DA:0000, a few hundred bytes):
+what makes a shop or a plan longer than that has to be taken from another one. `Menu_PlaceLists` and `Shop_SpellCosts` lie in bank D2.
 
 ## shops.txt
 

@@ -143,7 +143,7 @@ C4:E748 head One tile to the side around a corner, then on.
 C4:E75A head One tile to the side around a corner, then on.
 C4:E76C head Landing tile: World_FindPort (it leaves this script when the port has a map); without a port the
 C4:E76C head ship rests, else World_LeaveShip and the player walks ashore.
-C4:E798 head Control script: the ship sails the route worldPlace2 (table D9:FCFA) by itself; rests by the arrival
+C4:E798 head Control script: the ship sails the route worldPlace2 (table World_Routes) by itself; rests by the arrival
 C4:E798 head animation (WorldShip_RouteRestTable), then follows the steps. Seen in a run with route 2.
 C4:E7BA head Scripts that rest, by arrival animation 0 to 4.
 C4:E7C4 head Scripts that sail, by the direction of a step: down, up, left, right.
@@ -336,27 +336,27 @@ C4:F91D head WorldPlane_SpeedTable. In: X = plane. Clobbers A, Y, $3A.
 C4:F94E head Velocity numbers, three for each speed.
 C4:F95D head Every 17 frames: Y held = planeSpeed + 3 up to 12, B held = - 3 down to 0. In: X = controller.
 C4:F95D head Clobbers A.
-C4:F997 head Is the plane at planeHeight 0 over a landing place of the table D9:FADA (records of 8 bytes: tile x,
+C4:F997 head Is the plane at planeHeight 0 over a landing place of the table World_Landings (records of 8 bytes: tile x,
 C4:F997 head y, width, height; four more)? Out: carry clear = yes: work2 = its record, workX, workY = where the
 C4:F997 head landing begins; carry set = no. In: X = controller. Clobbers A, Y, $00-$07.
-C4:FA52 head With flag $0F4 (ship to be had): looks for the port at the player's tile in the table D9:FAF3
+C4:FA52 head With flag $0F4 (ship to be had): looks for the port at the player's tile in the table World_Ports
 C4:FA52 head (records of 14 bytes: tile x, y, width, height, pad bits, map, kind, arrival, x, y); pad and
 C4:FA52 head playerFacing must match. A port with a map requests the map change, takes flag $0F2 back and ends
 C4:FA52 head the calling script. Out: carry clear = arrivalX, arrivalY = 16 pixels on in that direction,
 C4:FA52 head arrivalAnim = facing; carry set = no port. Clobbers A, Y, $00-$07; keeps X.
-C4:FA52 head In the ROM all sixteen records have the map 0.
+C4:FA52 head In the ROM three of the 37 records have a map ($3A9-$3AB), the others 0.
 C4:FBD5 head The walker appears at the ship's place and is playerActor and cameraActor; flag $0F2 clear, mapFlags
 C4:FBD5 head bit $2000 off. Clobbers A, Y; keeps X.
 C4:FC03 head The ship appears at arrivalX, arrivalY with the pose for arrivalAnim (WorldShip_BoardPoses); flag
 C4:FC03 head $0F2 set, mapFlags bit $2000 on. Clobbers A, Y; keeps X.
 C4:FC46 head Pose of the ship by facing, 3 bytes each; WorldShip_BoardPoseBanks is the bank byte of the first.
-C4:FC52 head At the start: the record of route worldPlace2 (table D9:FCFA: pairs of tiles and direction, end mark
+C4:FC52 head At the start: the record of route worldPlace2 (table World_Routes: pairs of tiles and direction, end mark
 C4:FC52 head $FFFF, then map, kind, arrival, x, y), routeSteps = tiles of the first pair, script by direction.
 C4:FC52 head When routeSteps is negative the route is over: the map change of the record is requested,
 C4:FC52 head worldPlace2 = 0, and the calling script ends. In: X = controller. Clobbers A.
 C4:FCCF head One tile done: at the end of a pair goes to the script of the next one (the return address is
 C4:FCCF head dropped), at the end mark to the script that rests. In: X = controller. Clobbers A.
-C4:FD10 head Compares the way to the goal (table D9:FD2C, records of 12 bytes: goal x, y; map, kind, arrival, x,
+C4:FD10 head Compares the way to the goal (table World_Flights, records of 12 bytes: goal x, y; map, kind, arrival, x,
 C4:FD10 head y) with birdHeading; the world is round, so on each axis the shorter way counts. Out: birdTurn = 1
 C4:FD10 head clockwise, $FFFF against it, 0 = course is right. Clobbers A, Y, $00-$03, $1C-$27; keeps X.
 C4:FD94 head The two distances for the angle, by quarter: along the axis where the quarter begins, and across it.

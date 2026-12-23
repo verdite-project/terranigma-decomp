@@ -1,4 +1,86 @@
 # Header and line comments. Format: docs/database.md of the toolkit.
+C6:E932 head As VramQueue_Add with bit 15 of the size set: only the low bytes of VRAM (the map of a mode 7 picture). In: A =
+C6:E932 head bytes, $66 long source, $68 its bank, dmaMode2 = mode, $EF = VRAM address; D = 0, A16, X16. $66 and $EF go on
+C6:E932 head behind the transfer, so a loop sends a picture in parts. Changes A.
+C6:E96F head Header of Prologue_Main (docs/actors-spawn.md), entry $FE in the list of map 022.
+C6:E974 head Main script of map 022, the story before the title, with the texts of the second text stream. introStep and
+C6:E974 head pictures: 0 the sun rises behind the red planet; 1 a red desert under clouds; 2 a pocket watch goes past a cave
+C6:E974 head painting, a sailing ship, a first aeroplane, and stops in front of a city that burns ($0A); $0B that picture is
+C6:E974 head dark, the watch falls apart; $0C the earth in its place, it comes nearer; $32 the title: letters alone, $33 with
+C6:E974 head the picture behind; $3C a whirl with five lights one after the other; $3D the end: map $023. introWatch: orders
+C6:E974 head for the watch, see Prologue_WatchMover. All fades by Prologue_FadeIn and Prologue_FadeOut, so that
+C6:E974 head Prologue_SkipScript can stop them.
+C6:F3CC head Task: after 32 frames colours 16-255 go to those of the picture in 31 steps of 5 frames.
+C6:F3E3 head Task: after 32 frames cross fade (COP_CROSS_FADE) from savedPalette to Extra_PaletteFC3957.
+C6:F402 head Helper: BG1 and BG2 go 128 pixels to the right, one every 4 frames.
+C6:F415 head Helper: BG2, the clouds, one pixel every 2 frames, without end.
+C6:F41E head Helper: BG2, the flames, 5 pixels each frame until introStep is $0B; then BG2 back to 0.
+C6:F438 head Task: the lines of BG1 wave to the sides (heat of the fire): indirect HDMA on BG1HOFS, 7 times 32 lines from
+C6:F438 head 7E:5000 (table at 7E:4580), offsets from Prologue_FlameWave, one line further every 4 frames. Ends with
+C6:F438 head introStep $0B.
+C6:F4B5 head Added to the horizontal scroll: 32 lines, -2 to 2, twice.
+C6:F535 head Task: HDMA on CGADSUB for the title: 140 lines $81 (colours go down with COLDATA), the lines below $91 (the
+C6:F535 head sprites too).
+C6:F56D head The pocket watch: enters from the left, moved by Prologue_WatchMover. With introStep $0B it falls apart: hands
+C6:F56D head fly off (Prologue_WatchPart1-3), palette animation 8 dims the rest, introStep = $0C.
+C6:F5DF head Helper: moves the watch. introWatch: 0 puts it out of the picture on the left and waits, 1 it goes across, one
+C6:F5DF head pixel every 2 frames, and introWatch = $FFFF when it is out on the right; 2 it stops in the middle, introStep =
+C6:F5DF head $0A, and this helper ends.
+C6:F663 head A part of the watch, picture and velocity 3; deletes itself at the end.
+C6:F677 head A part of the watch, picture and velocity 4.
+C6:F68B head A part of the watch, picture and velocity 5.
+C6:F69F head Task: palette animation 8 once.
+C6:F6B5 head Task: palette animation 9, the light of the fire, until introStep is $0B; then the three fixedColors to 0.
+C6:F6E2 head The letters of the title in the middle, with the lines below (Prologue_Copyright, Prologue_PushStart). Colours
+C6:F6E2 head come in 31 steps, change to a second and back to a third set, introStep = $33, then the letters go to (88, 48).
+C6:F781 head The lines of the makers, picture 3.
+C6:F795 head "Push start button", picture 2: 32 frames visible, 16 not.
+C6:F7C2 head The lights in the whirl: five times one light (Extra_FramesF2CD04) from outside in a narrowing circle to the
+C6:F7C2 head middle, at angles 0, 410, 820, 204, 614 of 1024, its colours fresh each time (Prologue_LightColors). introStep =
+C6:F7C2 head $3D; then the whirl gets larger.
+C6:F885 head Script part for COP_CALL_SCRIPT: the light stays in the middle until introLightGone.
+C6:F891 head Helper: palettes 9 and 10 from Extra_PaletteF4909B, then the four colours of the light ($A1, $AD-$AF) down to
+C6:F891 head black in 31 steps of 3 frames; introLightGone = 1.
+C6:F8EF head In: A = colour, A16. Out: A = the colour one step darker in each part, not below 0. Changes Y (= the old
+C6:F8EF head colour), $00, $02.
+C6:F919 head Helper: the mode 7 picture gets larger, faster and faster: mode7A, mode7D - n each frame, n + 1 every 16 frames,
+C6:F919 head until they would be negative; then 0. Starts frameCounter at 0. Also used by Descent_Main.
+C6:F948 head Helper: turns the whirl by 16 of 512 steps each frame (mode7Angle, low byte only: 0-255) and makes the matrix
+C6:F948 head with Mode7_SetMatrix.
+C6:F961 head Header of Descent_Main, entry in the list of map 023.
+C6:F966 head Main script of map 023: five lights fly over the world below. The actor is the player for the camera, invisible,
+C6:F966 head and moves 8 pixels down each frame with the lights (Descent_MoveLights). introStep: 1 the lights part, 2 dark;
+C6:F966 head then the tower from above with one light around it, zoomed in; map $024.
+C6:FA28 head Moves the five lights, the next five actors behind this one, 8 pixels down as well. In: X = actor, A16, X16.
+C6:FA28 head Changes A, Y; keeps X.
+C6:FA42 head Helper: from introStep 1 on waits until the camera is less than 256 pixels from y $A0, fades out, introStep = 2.
+C6:FA71 head Light 1, the middle one: Descent_Light with number 0.
+C6:FA76 head Descent_Light with number 1.
+C6:FA7B head Descent_Light with number 2.
+C6:FA80 head Descent_Light with number 3.
+C6:FA85 head Descent_Light with number 4.
+C6:FA88 head In: A = number of the light, X = actor. Appears after 0-7 frames, floats, then introStep = 1 and the lights
+C6:FA88 head part: 0 stays, 1 and 3 go to the left, 2 and 4 to the right, all but the first downwards.
+C6:FB67 head Light that circles around the player in a narrowing circle, then stays.
+C6:FB9C head Header of Tower_IntroMain.
+C6:FBA1 head Main script of map 024: the tower from the front. The camera follows this invisible actor down to y $360, one
+C6:FBA1 head pixel a frame, while a light (Tower_IntroLight) flies around the tower and into its gate; introStep 1 the light
+C6:FBA1 head is inside, 2 the gate is closed; then map $025 (the demo, DemoPlay_Main) at (496, 752).
+C6:FBE0 head Header of Tower_IntroGate.
+C6:FBE5 head The gate that hangs in its chains; comes down with introStep 1.
+C6:FC0C head The face on the closed gate: 300 frames after it has appeared introStep = 2.
+C6:FC43 head Task: colours of the face by COP_CROSS_FADE, 60 pieces of time.
+C6:FC6C head The light: arcs from side to side down the tower (COP_ARC), the last ones smaller, behind the things in front;
+C6:FC6C head into the gate; introStep = 1, then stays.
+C6:FD1C head Script part for COP_CALL_SCRIPT: brightness 0 to 15, one step every 4 frames, into INIDISP with
+C6:FD1C head COP_WRITE_PPU_VAR; introBrightness counts along to 16. If introBrightness is negative Prologue_SkipScript has
+C6:FD1C head taken over: never returns.
+C6:FD4B head Script part for COP_CALL_SCRIPT: brightness 15 to 0 in the same way.
+C6:FD7D head Header of Prologue_SkipScript.
+C6:FD82 head In the lists of maps 022-025: after 64 frames any of the buttons Start, A, B, X, Y ends the prologue:
+C6:FD82 head introBrightness = $FFF8 stops the fades of the others, dark from the present brightness, Revival_ReloadText,
+C6:FD82 head then map $004 at (296, 96), the choice of the saved games. Ends the recorded input of the demo.
+C6:FDF2 head Not read by anything: zeros with single bits set.
 C7:979F head Actor header of GameLogo_Main.
 C7:97A4 head First script of map 001. A console with 60 pictures a second (STAT78 bit 4 clear) gets only the text
 C7:97A4 head of a warning (local wrongConsole) and stops there. Else no pause (pauseBlockers $80); the first sign

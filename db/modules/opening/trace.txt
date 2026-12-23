@@ -1,0 +1,2 @@
+# Unused end of bank C6: its runs of zeros are room for growth in a modified build.
+filler C6:FDF2-C7:0000

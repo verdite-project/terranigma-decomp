@@ -1,0 +1,3 @@
+# RAM of the revival module. Format: docs/database.md of the toolkit.
+7E:04CA 2 revivalStep         in=C6:BB4A-C6:E7EE note=what the scripts of a picture may do: meaning in the header of each picture
+7E:04CC 2 revivalScene        in=C6:BB4A-C6:E7EE,D0:8000-D1:0000,D7:8000-D8:0000 note=picture of map 007: 0-4 Eurasia, South America, Africa, North America, Australia, 5 plants, 6 birds, 7 animals; set by the scripts that lead there

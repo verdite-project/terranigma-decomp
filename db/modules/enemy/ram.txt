@@ -45,3 +45,19 @@
 7E:00FB 2 gasX                in=CF:8E27-CF:8EBD note=centre of the window on the screen
 7E:00F9 2 gasY                in=CF:8E27-CF:8EBD
 7E:5C00 $20 gasPalette        note=darker copy of the palette CE:4E0C
+7E:04A4 2 guardianScene     in=D9:9A97-D9:9B59 note=1 = the player walks up to the Guardian, 0 = there
+7E:04A4 2 keeperLamps       in=D9:9B59-D9:ABA5 note=Shadowkeeper: a bit for each lit row of the room (Boss_Shadowkeeper_LampMasks)
+7E:04A6 2 keeperOrder       in=D9:9B59-D9:ABA5 note=KEEPER_*: what the parts shall do; 0 = taken
+7E:04A8 2 tailBusy          in=D9:9B59-D9:ABA5 note=not 0 = the tail is under way
+7E:04AA 2 tailShape         in=D9:9B59-D9:ABA5 note=how Boss_Shadowkeeper_PlaceTail places the links; always 1
+7E:04A4 2 machineBurner     in=D9:ABA5-D9:C213 note=record of the burner's fire
+7E:04A6 2 machineBusy       in=D9:ABA5-D9:C213 note=1 = the machine or its feet move; in the last trick the bombs that are left
+7E:04A8 2 feetDead          in=D9:ABA5-D9:C213 note=bit 0 left, 1 right, 2 middle foot
+7E:04AA 2 machineShoulders  in=D9:ABA5-D9:C213 note=records of the three managers
+7E:04AC 2 machineFeet       in=D9:ABA5-D9:C213
+7E:04AE 2 machineArms       in=D9:ABA5-D9:C213
+7E:001C 2 centerX           in=D9:A068-D9:A0A8,D9:A116-D9:A172,D9:A236-D9:A277,D9:A323-D9:A33D,D9:A823-D9:A8DB,D9:A912-D9:A969,D9:A9FD-D9:AA34,D9:AA56-D9:ABA5,D9:B246-D9:B258,D9:B399-D9:B3BD,D9:B49F-D9:B4EF,D9:BEF5-D9:BFCE note=place of the root actor, centre of the ellipse
+7E:0022 2 centerY           in=D9:A068-D9:A0A8,D9:A116-D9:A172,D9:A236-D9:A277,D9:A323-D9:A33D,D9:A823-D9:A8DB,D9:A912-D9:A969,D9:A9FD-D9:AA34,D9:AA56-D9:ABA5,D9:B246-D9:B258,D9:B399-D9:B3BD,D9:B49F-D9:B4EF,D9:B511-D9:B546,D9:B56A-D9:B586,D9:BEF5-D9:BFCE
+7E:001E 2 radiusX           in=D9:A116-D9:A172,D9:A236-D9:A277,D9:A823-D9:A8DB,D9:AA56-D9:ABA5
+7E:0024 2 radiusY           in=D9:A116-D9:A172,D9:A236-D9:A277,D9:A823-D9:A8DB,D9:AA56-D9:ABA5
+7E:0008 2 footStretch       in=D9:B399-D9:B3BD,D9:B49F-D9:B4EF,D9:BEF5-D9:BF4C note=pixels between the trunk and the feet

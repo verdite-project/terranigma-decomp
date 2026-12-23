@@ -15,3 +15,23 @@ MARY_READY             1 MarySignal   # the helper is back
 MARY_HUNTS             2 MarySignal   # the triangle hunts the player
 PARASITE_GAS_STOPS $8000 ParasiteFlag
 MARY_HUNT_MOVES       60              # short moves of the triangle in one hunt
+KEEPER_SEEN            1 KeeperOrder  # the opening is over: sprites lose their priority
+KEEPER_WINDOW_CLOSES   2 KeeperOrder
+KEEPER_STEP            3 KeeperOrder  # the legs walk forward
+KEEPER_REST            4 KeeperOrder
+KEEPER_STAB            5 KeeperOrder  # both claws
+KEEPER_SWIPE           6 KeeperOrder  # one claw
+KEEPER_BREAK_LAMP      7 KeeperOrder
+KEEPER_SPIT            8 KeeperOrder
+KEEPER_TAIL_IN         9 KeeperOrder  # the tail goes behind the body
+KEEPER_TAIL_HIDE      10 KeeperOrder
+KEEPER_TAIL_SHOW      11 KeeperOrder
+KEEPER_TAIL_RAISE     12 KeeperOrder  # over the head
+KEEPER_SWIPE_NEAR     13 KeeperOrder  # the claw on the player's side
+KEEPER_TAIL_SWING     14 KeeperOrder
+KEEPER_WALK_BACK      15 KeeperOrder
+KEEPER_TAIL_STRIKES   16 KeeperOrder  # given by the tail: the body stands still
+KEEPER_DIES           17 KeeperOrder
+# Flags of the story
+FLAG_WAR_MACHINE_DEAD  $1A5 StoryFlag   # the war machine of map $231 is destroyed: set by Boss_WarMachine_BombBay
+FLAG_GUARDIAN_MET      $1A6 StoryFlag   # the Guardian of map $122 has spoken: he does not come again

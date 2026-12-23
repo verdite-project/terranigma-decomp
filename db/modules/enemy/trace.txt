@@ -119,3 +119,9 @@ seed 98:C742 m16 x16 t2       # code that nothing reaches, before Enemy_ApePair_
 seed 98:BAEF m16 x16 t2       # script behind a header that no list names
 seed 98:C2EE m16 x16 t2       # script behind a header that no list names
 seed 98:CC94 m16 x16 t2       # script behind a header that no list names
+seed 99:90C0 m16 x16 t2       # message of the Guardner, waits for the text before
+unit D9:8F4F +1
+seed 99:8F4F m16 x16 t2       # RTL behind COP_GOTO_WAIT
+seed 99:ADAA m16 x16 t2       # third place of the war machine
+seed 99:B29F m16 x16 t2
+seed 99:B6C3 m16 x16 t2       # end behind the text

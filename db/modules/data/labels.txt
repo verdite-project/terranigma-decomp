@@ -1,2 +1,5 @@
 # Data. <address> <kind> <name>
 DA:0000 data World_PieceLists
+CD:2CF5 data Status_FrameCells
+F7:8000 data Font_Kanji1
+F8:8000 data Font_Kanji2
