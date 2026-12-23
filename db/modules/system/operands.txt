@@ -201,3 +201,4 @@ C0:CAA8 AF_INACTIVE | AF_RUN_NESTED
 C0:CAB1 .loword(~AF_PARRYABLE)
 C0:CB70 AF_INACTIVE
 C0:CB79 .loword(~AF_COLLIDES)
+C0:CB8C $FF8000   # a write to ROM: does nothing on the console
