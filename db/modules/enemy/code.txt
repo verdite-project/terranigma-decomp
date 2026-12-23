@@ -245,6 +245,7 @@ code CE:8576-CE:8581 m16 x16 t1
 copargs CE:857F +3 bank=8E code16=1
 code CE:8584-CE:8586 m16 x16 t1
 copargs CE:8584 +3 bank=8E code24=0 end
+code CE:8589-CE:8590 m16 x16 t2
 code CE:8590-CE:85A4 m16 x16 t1
 copargs CE:85A2 +1 bank=8E
 code CE:85A5-CE:85C5 m16 x16 t1
@@ -308,15 +309,19 @@ copargs CE:870F +3 bank=8E code16=1
 code CE:8714-CE:8729 m16 x16 t1
 copargs CE:8727 +3 bank=8E
 code CE:872C-CE:8731 m16 x16 t1
+code CE:8731-CE:8733 m16 x16 t2
 code CE:8733-CE:8735 m16 x16 t1
 copargs CE:8733 +3 bank=8E
 code CE:8738-CE:873D m16 x16 t1
+code CE:873D-CE:873F m16 x16 t2
 code CE:873F-CE:8741 m16 x16 t1
 copargs CE:873F +3 bank=8E
 code CE:8744-CE:8749 m16 x16 t1
+code CE:8749-CE:874B m16 x16 t2
 code CE:874B-CE:874D m16 x16 t1
 copargs CE:874B +3 bank=8E
 code CE:8750-CE:8755 m16 x16 t1
+code CE:8755-CE:8757 m16 x16 t2
 code CE:8757-CE:8769 m16 x16 t1
 copargs CE:8767 +1 bank=8E
 code CE:876A-CE:876C m16 x16 t1
@@ -456,6 +461,49 @@ copargs CE:8AAC +1 bank=8E
 code CE:8AAF-CE:8AB3 m16 x16 t1
 copargs CE:8AB1 +9 bank=8E
 code CE:8ABC-CE:8ACD m16 x16 t1
+code CE:8AD2-CE:8AD4 m16 x16 t2
+copargs CE:8AD2 +1 bank=8E
+code CE:8AD5-CE:8AD7 m16 x16 t2
+copargs CE:8AD5 +3 bank=8E code16=1
+code CE:8ADA-CE:8ADC m16 x16 t2
+copargs CE:8ADA +3 bank=8E code24=0 end
+code CE:8ADF-CE:8AEA m16 x16 t2
+copargs CE:8AE8 +1 bank=8E
+code CE:8AEB-CE:8AEF m16 x16 t2
+copargs CE:8AED +9 bank=8E code24=0
+code CE:8AF8-CE:8AFA m16 x16 t2
+copargs CE:8AF8 +2 bank=8E
+code CE:8AFC-CE:8B03 m16 x16 t2
+copargs CE:8B01 +2 bank=8E
+code CE:8B05-CE:8B0E m16 x16 t2
+copargs CE:8B0C +3 bank=8E code24=0
+code CE:8B11-CE:8B13 m16 x16 t2
+copargs CE:8B11 +1 bank=8E
+code CE:8B14-CE:8B18 m16 x16 t2
+copargs CE:8B16 +1 bank=8E
+code CE:8B19-CE:8B26 m16 x16 t2
+copargs CE:8B24 +1 bank=8E
+code CE:8B27-CE:8B33 m16 x16 t2
+copargs CE:8B31 +1 bank=8E
+code CE:8B34-CE:8B36 m16 x16 t2
+copargs CE:8B34 +3 bank=8E code16=1
+code CE:8B39-CE:8B3B m16 x16 t2
+copargs CE:8B39 +3 bank=8E code24=0 end
+code CE:8B3E-CE:8B45 m16 x16 t2
+copargs CE:8B43 +1 bank=8E
+code CE:8B46-CE:8B4A m16 x16 t2
+copargs CE:8B48 +3 bank=8E code24=0
+code CE:8B4D-CE:8B4F m16 x16 t2
+copargs CE:8B4D +1 bank=8E
+code CE:8B50-CE:8B54 m16 x16 t2
+copargs CE:8B52 +1 bank=8E
+code CE:8B55-CE:8B59 m16 x16 t2
+copargs CE:8B57 +2 bank=8E
+code CE:8B5B-CE:8B61 m16 x16 t2
+copargs CE:8B5F +2 bank=8E
+code CE:8B63-CE:8B72 m16 x16 t2
+copargs CE:8B70 +2 bank=8E ptr16=0
+code CE:8B74-CE:8B79 m16 x16 t2
 code CE:8CA1-CE:8CAC m16 x16 t1
 copargs CE:8CAA +2 bank=8E
 code CE:8CAE-CE:8CB0 m16 x16 t1
@@ -577,6 +625,39 @@ copargs CE:8F54 +2 bank=8E
 code CE:8F58-CE:8F80 m16 x16 t1
 copargs CE:8F7E +2 bank=8E
 code CE:8F82-CE:8F8F m16 x16 t1
+code CE:8F94-CE:8FA2 m16 x16 t2
+copargs CE:8FA0 +1 bank=8E
+code CE:8FA3-CE:8FA7 m16 x16 t2
+copargs CE:8FA5 +8 bank=8E code16=2,4,6 end
+code CE:8FAF-CE:8FB2 m16 x16 t2
+copargs CE:8FB0 +8 bank=8E code16=2,4,6 end
+code CE:8FBA-CE:8FBC m16 x16 t2
+copargs CE:8FBA +1 bank=8E
+code CE:8FBD-CE:8FC1 m16 x16 t2
+copargs CE:8FBF +3 bank=8E code24=0 end
+code CE:8FC4-CE:8FC6 m16 x16 t2
+copargs CE:8FC4 +9 bank=8E code24=0
+code CE:8FCF-CE:8FD1 m16 x16 t2
+copargs CE:8FCF +1 bank=8E
+code CE:8FD2-CE:8FEA m16 x16 t2
+copargs CE:8FE8 +1 bank=8E
+code CE:8FEB-CE:8FF4 m16 x16 t2
+copargs CE:8FF2 +1 bank=8E
+code CE:8FF5-CE:8FF9 m16 x16 t2
+copargs CE:8FF7 +8 bank=8E code16=2,4,6 end
+code CE:9001-CE:9004 m16 x16 t2
+copargs CE:9002 +8 bank=8E code16=2,4,6 end
+code CE:900C-CE:900E m16 x16 t2
+copargs CE:900C +1 bank=8E
+code CE:900F-CE:9013 m16 x16 t2
+copargs CE:9011 +3 bank=8E code24=0 end
+code CE:9016-CE:9018 m16 x16 t2
+copargs CE:9016 +9 bank=8E code24=0
+code CE:9021-CE:9023 m16 x16 t2
+copargs CE:9021 +1 bank=8E
+code CE:9024-CE:903C m16 x16 t2
+copargs CE:903A +1 bank=8E
+code CE:903D-CE:9042 m16 x16 t2
 code CE:9047-CE:9050 m16 x16 t1
 copargs CE:904E +1 bank=8E
 code CE:9051-CE:9053 m16 x16 t1
@@ -853,6 +934,52 @@ copargs CE:9689 +1 bank=8E
 code CE:968C-CE:96A2 m16 x16 t1
 copargs CE:96A0 +2 bank=8E ptr16=0
 code CE:96A4-CE:96A9 m16 x16 t1
+code CE:96C6-CE:96C9 m16 x16 t2
+code CE:96CE-CE:96D9 m16 x16 t2
+copargs CE:96D7 +9 bank=8E code24=0
+code CE:96E2-CE:96E4 m16 x16 t2
+copargs CE:96E2 +9 bank=8E code24=0
+code CE:96ED-CE:96EF m16 x16 t2
+copargs CE:96ED +9 bank=8E code24=0
+code CE:96F8-CE:96FA m16 x16 t2
+copargs CE:96F8 +9 bank=8E code24=0
+code CE:9703-CE:9705 m16 x16 t2
+copargs CE:9703 +9 bank=8E code24=0
+code CE:970E-CE:9710 m16 x16 t2
+copargs CE:970E +9 bank=8E code24=0
+code CE:9719-CE:971B m16 x16 t2
+copargs CE:9719 +9 bank=8E code24=0
+code CE:9724-CE:9726 m16 x16 t2
+copargs CE:9724 +9 bank=8E code24=0
+code CE:972F-CE:9739 m16 x16 t2
+copargs CE:9737 +1 bank=8E
+code CE:973A-CE:973E m16 x16 t2
+copargs CE:973C +3 bank=8E code16=1
+code CE:9741-CE:9743 m16 x16 t2
+copargs CE:9741 +3 bank=8E code24=0 end
+code CE:9746-CE:9748 m16 x16 t2
+copargs CE:9746 +8 bank=8E code16=2,4,6 end
+code CE:9750-CE:9771 m16 x16 t2
+copargs CE:976F +5 bank=8E
+code CE:9776-CE:97C4 m16 x16 t2
+copargs CE:97C2 +3 bank=8E code24=0 end
+code CE:97C7-CE:97D6 m16 x16 t2
+copargs CE:97D4 +3 bank=8E code16=1
+code CE:97D9-CE:97F9 m16 x16 t2
+copargs CE:97F7 +2 bank=8E
+code CE:97FB-CE:97FF m16 x16 t2
+copargs CE:97FD +5 bank=8E
+code CE:9804-CE:9808 m16 x16 t2
+copargs CE:9806 +2 bank=8E
+code CE:980A-CE:981D m16 x16 t2
+copargs CE:981B +5 bank=8E
+code CE:9822-CE:9829 m16 x16 t2
+copargs CE:9827 +1 bank=8E
+code CE:982A-CE:9854 m16 x16 t2
+copargs CE:9852 +3 bank=8E code24=0 end
+code CE:9857-CE:9859 m16 x16 t2
+copargs CE:9857 +1 bank=8E
+code CE:985A-CE:98E5 m16 x16 t2
 code CE:98EA-CE:98F4 m16 x16 t1
 code CE:98F9-CE:9904 m16 x16 t1
 copargs CE:9902 +3 bank=8E code16=1
@@ -923,6 +1050,7 @@ copargs CE:9A76 +2 bank=8E
 code CE:9A7A-CE:9A85 m16 x16 t1
 copargs CE:9A83 +1 bank=8E
 code CE:9A86-CE:9A9B m16 x16 t1
+code CE:9A9B-CE:9A9E m16 x16 t2
 code CE:9AA3-CE:9AA5 m16 x16 t1
 copargs CE:9AA3 +1 bank=8E
 code CE:9AA6-CE:9AA8 m16 x16 t1
@@ -1065,6 +1193,16 @@ copargs CE:9DDB +1 bank=8E
 code CE:9DDE-CE:9DE7 m16 x16 t1
 copargs CE:9DE5 +1 bank=8E
 code CE:9DE8-CE:9DEF m16 x16 t1
+code CE:9DF4-CE:9DF6 m16 x16 t2
+code CE:9DFB-CE:9DFD m16 x16 t2
+code CE:9E02-CE:9E06 m16 x16 t2
+code CE:9E0B-CE:9E31 m16 x16 t2
+code CE:9E36-CE:9E38 m16 x16 t2
+code CE:9E3D-CE:9E3F m16 x16 t2
+code CE:9E44-CE:9E48 m16 x16 t2
+code CE:9E4D-CE:9E57 m16 x16 t2
+copargs CE:9E55 +3 bank=8E code16=1
+code CE:9E5A-CE:9E68 m16 x16 t2
 code CE:9E6D-CE:9E76 m16 x16 t1
 copargs CE:9E74 +1 bank=8E
 code CE:9E77-CE:9E79 m16 x16 t1
@@ -1161,6 +1299,7 @@ code CE:A0E9-CE:A0EB m16 x16 t1
 copargs CE:A0E9 +9 bank=8E code24=0
 code CE:A0F4-CE:A1A3 m16 x16 t1
 copargs CE:A1A1 +3 bank=8E code24=0 end
+code CE:A1A6-CE:A1A7 m16 x16 t2
 code CE:A1A7-CE:A1AC m16 x16 t1
 copargs CE:A1AA +2 bank=8E code16=0
 code CE:A1AE-CE:A1B0 m16 x16 t1
@@ -1192,6 +1331,16 @@ copargs CE:A2C3 +1 bank=8E
 code CE:A2C6-CE:A2DA m16 x16 t1
 copargs CE:A2D8 +1 bank=8E
 code CE:A2DB-CE:A2ED m16 x16 t1
+code CE:A2F2-CE:A2F4 m16 x16 t2
+code CE:A2F9-CE:A2FB m16 x16 t2
+code CE:A300-CE:A304 m16 x16 t2
+code CE:A309-CE:A32F m16 x16 t2
+code CE:A334-CE:A336 m16 x16 t2
+code CE:A33B-CE:A33D m16 x16 t2
+code CE:A342-CE:A346 m16 x16 t2
+code CE:A34B-CE:A355 m16 x16 t2
+copargs CE:A353 +3 bank=8E code16=1
+code CE:A358-CE:A366 m16 x16 t2
 code CE:A36B-CE:A374 m16 x16 t1
 copargs CE:A372 +1 bank=8E
 code CE:A375-CE:A377 m16 x16 t1
@@ -1294,6 +1443,7 @@ code CE:A5F3-CE:A5F5 m16 x16 t1
 copargs CE:A5F3 +9 bank=8E code24=0
 code CE:A5FE-CE:A6AD m16 x16 t1
 copargs CE:A6AB +3 bank=8E code24=0 end
+code CE:A6B0-CE:A6B1 m16 x16 t2
 code CE:A6B1-CE:A6B6 m16 x16 t1
 copargs CE:A6B4 +2 bank=8E code16=0
 code CE:A6B8-CE:A6D5 m16 x16 t1
@@ -1313,6 +1463,11 @@ copargs CE:A775 +1 bank=8E
 code CE:A778-CE:A78C m16 x16 t1
 copargs CE:A78A +1 bank=8E
 code CE:A78D-CE:A79F m16 x16 t1
+code CE:A7A4-CE:A7A6 m16 x16 t2
+copargs CE:A7A4 +2 bank=8E
+code CE:A7A8-CE:A7AA m16 x16 t2
+copargs CE:A7A8 +1 bank=8E
+code CE:A7AB-CE:A7AF m16 x16 t2
 code CE:A7B4-CE:A7B6 m16 x16 t1
 copargs CE:A7B4 +2 bank=8E
 code CE:A7B8-CE:A7BA m16 x16 t1
@@ -1879,6 +2034,9 @@ copargs CE:B69C +3 bank=8E code24=0
 code CE:B6A1-CE:B6F7 m16 x16 t1
 copargs CE:B6F5 +5 bank=8E
 code CE:B6FC-CE:B703 m16 x16 t1
+code CE:B703-CE:B70D m16 x16 t2
+copargs CE:B70B +2 bank=8E ptr16=0
+code CE:B70F-CE:B714 m16 x16 t2
 code CE:B714-CE:B71E m16 x16 t1
 copargs CE:B71C +2 bank=8E ptr16=0
 code CE:B720-CE:B725 m16 x16 t1
@@ -2134,6 +2292,7 @@ code CE:BDC6-CE:BDC8 m16 x16 t1
 copargs CE:BDC6 +1 bank=8E
 code CE:BDC9-CE:BDCD m16 x16 t1
 copargs CE:BDCB +8 bank=8E code16=2,4,6 end
+code CE:BDD5-CE:BDD7 m16 x16 t2
 code CE:BDD7-CE:BDD9 m16 x16 t1
 copargs CE:BDD7 +1 bank=8E
 code CE:BDDA-CE:BDDE m16 x16 t1
@@ -2142,6 +2301,7 @@ code CE:BDE6-CE:BDEA m16 x16 t1
 copargs CE:BDE8 +1 bank=8E
 code CE:BDEB-CE:BDEF m16 x16 t1
 copargs CE:BDED +8 bank=8E code16=2,4,6 end
+code CE:BDF7-CE:BDF9 m16 x16 t2
 code CE:BDF9-CE:BDFB m16 x16 t1
 copargs CE:BDF9 +1 bank=8E
 code CE:BDFC-CE:BE00 m16 x16 t1
@@ -2249,6 +2409,7 @@ code CE:BFF1-CE:BFF3 m16 x16 t1
 copargs CE:BFF1 +1 bank=8E
 code CE:BFF4-CE:BFF8 m16 x16 t1
 copargs CE:BFF6 +8 bank=8E code16=2,4,6 end
+code CE:C000-CE:C002 m16 x16 t2
 code CE:C002-CE:C004 m16 x16 t1
 copargs CE:C002 +1 bank=8E
 code CE:C005-CE:C009 m16 x16 t1
@@ -2257,6 +2418,7 @@ code CE:C011-CE:C015 m16 x16 t1
 copargs CE:C013 +1 bank=8E
 code CE:C016-CE:C01A m16 x16 t1
 copargs CE:C018 +8 bank=8E code16=2,4,6 end
+code CE:C022-CE:C024 m16 x16 t2
 code CE:C024-CE:C026 m16 x16 t1
 copargs CE:C024 +1 bank=8E
 code CE:C027-CE:C02B m16 x16 t1
@@ -2922,6 +3084,8 @@ code CE:D26E-CE:D271 m16 x16 t1
 code CE:D28E-CE:D290 m16 x16 t1
 copargs CE:D28E +2 bank=8E
 code CE:D292-CE:D294 m16 x16 t1
+code CE:D299-CE:D29B m16 x16 t2
+copargs CE:D299 +2 bank=8E
 code CE:D29D-CE:D29F m16 x16 t1
 copargs CE:D29D +1 bank=8E
 code CE:D2A0-CE:D2A4 m16 x16 t1
@@ -2993,6 +3157,9 @@ copargs CE:D35D +1 bank=8E
 code CE:D360-CE:D367 m16 x16 t1
 copargs CE:D365 +1 bank=8E
 code CE:D368-CE:D36D m16 x16 t1
+code CE:D372-CE:D374 m16 x16 t2
+copargs CE:D372 +2 bank=8E
+code CE:D376-CE:D378 m16 x16 t2
 code CE:D37D-CE:D37F m16 x16 t1
 copargs CE:D37D +2 bank=8E
 code CE:D381-CE:D383 m16 x16 t1
@@ -3210,6 +3377,7 @@ copargs CE:D7DA +1 bank=8E
 code CE:D7DD-CE:D803 m16 x16 t1
 copargs CE:D801 +1 bank=8E
 code CE:D804-CE:D807 m16 x16 t1
+code CE:D807-CE:D80A m16 x16 t2
 code CE:D80A-CE:D814 m16 x16 t1
 copargs CE:D812 +2 bank=8E ptr16=0
 code CE:D816-CE:D81B m16 x16 t1
@@ -3462,6 +3630,7 @@ copargs CE:DCFE +1 bank=8E
 code CE:DD01-CE:DD03 m16 x16 t1
 copargs CE:DD01 +1 bank=8E
 code CE:DD04-CE:DD0F m16 x16 t1
+code CE:DD0F-CE:DD12 m16 x16 t2
 code CE:DD12-CE:DD1C m16 x16 t1
 copargs CE:DD1A +2 bank=8E ptr16=0
 code CE:DD1E-CE:DD23 m16 x16 t1
@@ -3518,6 +3687,8 @@ copargs CE:E02D +3 bank=8E code16=1
 code CE:E032-CE:E04E m16 x16 t1
 copargs CE:E04C +9 bank=8E code24=0
 code CE:E057-CE:E05A m16 x16 t1
+code CE:E05A-CE:E05C m16 x16 t2
+copargs CE:E05A +2 bank=8E
 code CE:E05E-CE:E071 m16 x16 t1
 copargs CE:E06F +5 bank=8E code24=0
 code CE:E076-CE:E078 m16 x16 t1
@@ -3611,6 +3782,11 @@ copargs CE:E402 +2 bank=8E ptr16=0
 code CE:E406-CE:E40F m16 x16 t1
 copargs CE:E40D +2 bank=8E ptr16=0
 code CE:E411-CE:E41B m16 x16 t1
+code CE:E53D-CE:E547 m16 x16 t2
+copargs CE:E545 +2 bank=8E
+code CE:E549-CE:E54D m16 x16 t2
+copargs CE:E54B +2 bank=8E ptr16=0
+code CE:E54F-CE:E554 m16 x16 t2
 code CE:E57F-CE:E589 m16 x16 t1
 copargs CE:E587 +2 bank=8E
 code CE:E58B-CE:E58F m16 x16 t1
@@ -4175,6 +4351,41 @@ copargs CE:FA63 +3 bank=8E ptr24=0
 code CE:FA68-CE:FA6A m16 x16 t1
 copargs CE:FA68 +1 bank=8E
 code CE:FA6B-CE:FA70 m16 x16 t1
+code CE:FA75-CE:FAA0 m16 x16 t2
+copargs CE:FA9E +9 bank=8E code24=0
+code CE:FAA9-CE:FAAB m16 x16 t2
+copargs CE:FAA9 +9 bank=8E code24=0
+code CE:FAB4-CE:FAB6 m16 x16 t2
+copargs CE:FAB4 +9 bank=8E code24=0
+code CE:FABF-CE:FAC1 m16 x16 t2
+copargs CE:FABF +9 bank=8E code24=0
+code CE:FACA-CE:FACC m16 x16 t2
+copargs CE:FACA +3 bank=8E code24=0 end
+code CE:FACF-CE:FB1E m16 x16 t2
+copargs CE:FB1C +5 bank=8E
+code CE:FB23-CE:FB29 m16 x16 t2
+copargs CE:FB27 +5 bank=8E
+code CE:FB2E-CE:FB3D m16 x16 t2
+copargs CE:FB3B +3 bank=8E code24=0 end
+code CE:FB40-CE:FB44 m16 x16 t2
+copargs CE:FB42 +2 bank=8E
+code CE:FB46-CE:FB48 m16 x16 t2
+copargs CE:FB46 +2 bank=8E
+code CE:FB4A-CE:FB50 m16 x16 t2
+copargs CE:FB4E +2 bank=8E
+code CE:FB52-CE:FB58 m16 x16 t2
+copargs CE:FB56 +1 bank=8E
+code CE:FB59-CE:FB5D m16 x16 t2
+copargs CE:FB5B +1 bank=8E
+code CE:FB5E-CE:FB64 m16 x16 t2
+copargs CE:FB62 +1 bank=8E
+code CE:FB65-CE:FB69 m16 x16 t2
+copargs CE:FB67 +1 bank=8E
+code CE:FB6A-CE:FB86 m16 x16 t2
+copargs CE:FB84 +5 bank=8E
+code CE:FB8B-CE:FB91 m16 x16 t2
+copargs CE:FB8F +5 bank=8E
+code CE:FB96-CE:FB9E m16 x16 t2
 code CE:FBA3-CE:FBC1 m16 x16 t1
 copargs CE:FBBF +4 bank=8E code16=0,2 end
 code CE:FBC5-CE:FBC9 m16 x16 t1
@@ -4210,11 +4421,30 @@ copargs CE:FC69 +1 bank=8E
 code CE:FC6C-CE:FC6E m16 x16 t1
 copargs CE:FC6C +1 bank=8E
 code CE:FC6F-CE:FC74 m16 x16 t1
+code CE:FC79-CE:FC80 m16 x16 t2
 code CE:FC80-CE:FC82 m16 x16 t1
 copargs CE:FC80 +1 bank=8E
 code CE:FC83-CE:FC87 m16 x16 t1
 copargs CE:FC85 +3 bank=8E code16=1
 code CE:FC8A-CE:FC8C m16 x16 t1
+code CE:FC91-CE:FC93 m16 x16 t2
+copargs CE:FC91 +1 bank=8E
+code CE:FC94-CE:FC98 m16 x16 t2
+copargs CE:FC96 +3 bank=8E code16=1
+code CE:FC9B-CE:FC9D m16 x16 t2
+code CE:FCA2-CE:FCA6 m16 x16 t2
+copargs CE:FCA4 +1 bank=8E
+code CE:FCA7-CE:FCAB m16 x16 t2
+copargs CE:FCA9 +3 bank=8E code16=1
+code CE:FCAE-CE:FCB0 m16 x16 t2
+code CE:FCB5-CE:FCB9 m16 x16 t2
+copargs CE:FCB7 +1 bank=8E
+code CE:FCBA-CE:FCBE m16 x16 t2
+copargs CE:FCBC +3 bank=8E code16=1
+code CE:FCC1-CE:FCC3 m16 x16 t2
+code CE:FCC8-CE:FCCA m16 x16 t2
+copargs CE:FCC8 +2 bank=8E
+code CE:FCCC-CE:FCE0 m16 x16 t2
 code CE:FCE5-CE:FCE7 m16 x16 t1
 copargs CE:FCE5 +4 bank=8E code16=0,2 end
 code CE:FCEB-CE:FCED m16 x16 t1
@@ -4309,7 +4539,8 @@ code CE:FE2E-CE:FE30 m16 x16 t1
 copargs CE:FE2E +2 bank=8E code16=0
 code CE:FE32-CE:FE37 m16 x16 t1
 copargs CE:FE35 +2 bank=8E code16=0
-code CE:FE39-CE:FE5F m16 x16 t1
+code CE:FE39-CE:FE3B m16 x16 t1
+code CE:FE3B-CE:FE5F m16 x16 t1
 code CF:8005-CF:8007 m16 x16 t1
 copargs CF:8005 +2 bank=8F
 code CF:8009-CF:800E m16 x16 t1
@@ -4747,7 +4978,8 @@ code CF:8C58-CF:8C6C m16 x16 t1
 copargs CF:8C6A +3 bank=8F ptr24=0
 code CF:8C6F-CF:8C71 m16 x16 t1
 copargs CF:8C6F +1 bank=8F
-code CF:8C72-CF:8CB1 m16 x16 t1
+code CF:8C72-CF:8C77 m16 x16 t1
+code CF:8C77-CF:8CB1 m16 x16 t1
 copargs CF:8CAF +3 bank=8F ptr24=0
 code CF:8CB4-CF:8CB6 m16 x16 t1
 copargs CF:8CB4 +1 bank=8F
@@ -4767,7 +4999,8 @@ code CF:8D48-CF:8D4A m16 x16 t1
 copargs CF:8D48 +1 bank=8F
 code CF:8D4B-CF:8D4D m16 x16 t1
 copargs CF:8D4B +1 bank=8F
-code CF:8D4E-CF:8D55 m16 x16 t1
+code CF:8D4E-CF:8D53 m16 x16 t1
+code CF:8D53-CF:8D55 m16 x16 t1
 copargs CF:8D53 +3 bank=8F code24=0
 code CF:8D58-CF:8D97 m16 x16 t1
 copargs CF:8D95 +8 bank=8F ptr24=0,3
@@ -4954,6 +5187,7 @@ copargs CF:9300 +2 bank=8F
 code CF:9304-CF:9316 m16 x16 t1
 copargs CF:9314 +1 bank=8F
 code CF:9317-CF:933D m16 x16 t1
+code CF:933D-CF:9357 m16 x16 t2
 code CF:9357-CF:9359 m16 x16 t1
 copargs CF:9357 +1 bank=8F
 code CF:935A-CF:9369 m16 x16 t1
@@ -5306,6 +5540,9 @@ copargs CF:9D7E +2 bank=8F
 code CF:9D82-CF:9D99 m16 x16 t1
 copargs CF:9D97 +2 bank=8F
 code CF:9D9B-CF:9D9D m16 x16 t1
+code CF:9D9D-CF:9DBB m16 x16 t2
+copargs CF:9DB9 +1 bank=8F
+code CF:9DBC-CF:9DBE m16 x16 t2
 code CF:9DBE-CF:9DC0 m16 x16 t1
 copargs CF:9DBE +1 bank=8F
 code CF:9DC1-CF:9DC3 m16 x16 t1
@@ -5733,6 +5970,9 @@ copargs CF:AB89 +9 bank=8F code24=0
 code CF:AB94-CF:ABA7 m16 x16 t1
 copargs CF:ABA5 +2 bank=8F
 code CF:ABA9-CF:ABDC m16 x16 t1
+code CF:ABDC-CF:ABDE m16 x16 t2
+copargs CF:ABDC +2 bank=8F
+code CF:ABE0-CF:ABE3 m16 x16 t2
 code CF:ABE3-CF:ABEE m16 x16 t1
 copargs CF:ABEC +1 bank=8F
 code CF:ABEF-CF:ABFF m16 x16 t1
@@ -5943,6 +6183,11 @@ copargs CF:B15C +1 bank=8F
 code CF:B15F-CF:B161 m16 x16 t1
 copargs CF:B15F +1 bank=8F
 code CF:B162-CF:B167 m16 x16 t1
+code CF:B167-CF:B169 m16 x16 t2
+copargs CF:B167 +3 bank=8F ptr24=0
+code CF:B16C-CF:B16E m16 x16 t2
+copargs CF:B16C +1 bank=8F
+code CF:B16F-CF:B174 m16 x16 t2
 code CF:B179-CF:B17B m16 x16 t1
 copargs CF:B179 +2 bank=8F
 code CF:B17D-CF:B17F m16 x16 t1
@@ -6538,6 +6783,15 @@ copargs CF:C01D +9 bank=8F code24=0
 code CF:C028-CF:C02A m16 x16 t1
 copargs CF:C028 +9 bank=8F code24=0
 code CF:C033-CF:C036 m16 x16 t1
+code CF:C036-CF:C04B m16 x16 t2
+copargs CF:C049 +1 bank=8F
+code CF:C04C-CF:C04E m16 x16 t2
+copargs CF:C04C +2 bank=8F
+code CF:C050-CF:C060 m16 x16 t2
+copargs CF:C05E +9 bank=8F code24=0
+code CF:C069-CF:C06D m16 x16 t2
+copargs CF:C06B +9 bank=8F code24=0
+code CF:C076-CF:C079 m16 x16 t2
 code CF:C079-CF:C08E m16 x16 t1
 copargs CF:C08C +1 bank=8F
 code CF:C08F-CF:C091 m16 x16 t1
@@ -6579,6 +6833,39 @@ copargs CF:C193 +9 bank=8F code24=0
 code CF:C19E-CF:C1A2 m16 x16 t1
 copargs CF:C1A0 +1 bank=8F
 code CF:C1A3-CF:C1A8 m16 x16 t1
+code CF:C1A8-CF:C1BD m16 x16 t2
+copargs CF:C1BB +1 bank=8F
+code CF:C1BE-CF:C1C0 m16 x16 t2
+copargs CF:C1BE +2 bank=8F
+code CF:C1C2-CF:C1D0 m16 x16 t2
+copargs CF:C1CE +9 bank=8F code24=0
+code CF:C1D9-CF:C1DD m16 x16 t2
+copargs CF:C1DB +1 bank=8F
+code CF:C1DE-CF:C1F8 m16 x16 t2
+copargs CF:C1F6 +1 bank=8F
+code CF:C1F9-CF:C1FB m16 x16 t2
+copargs CF:C1F9 +2 bank=8F
+code CF:C1FD-CF:C20B m16 x16 t2
+copargs CF:C209 +9 bank=8F code24=0
+code CF:C214-CF:C218 m16 x16 t2
+copargs CF:C216 +1 bank=8F
+code CF:C219-CF:C233 m16 x16 t2
+copargs CF:C231 +1 bank=8F
+code CF:C234-CF:C236 m16 x16 t2
+copargs CF:C234 +2 bank=8F
+code CF:C238-CF:C246 m16 x16 t2
+copargs CF:C244 +9 bank=8F code24=0
+code CF:C24F-CF:C253 m16 x16 t2
+copargs CF:C251 +1 bank=8F
+code CF:C254-CF:C26E m16 x16 t2
+copargs CF:C26C +1 bank=8F
+code CF:C26F-CF:C271 m16 x16 t2
+copargs CF:C26F +2 bank=8F
+code CF:C273-CF:C281 m16 x16 t2
+copargs CF:C27F +9 bank=8F code24=0
+code CF:C28A-CF:C28E m16 x16 t2
+copargs CF:C28C +1 bank=8F
+code CF:C28F-CF:C294 m16 x16 t2
 code CF:C294-CF:C2A9 m16 x16 t1
 copargs CF:C2A7 +1 bank=8F
 code CF:C2AA-CF:C2AC m16 x16 t1
@@ -6612,6 +6899,23 @@ copargs CF:C36B +9 bank=8F code24=0
 code CF:C376-CF:C37A m16 x16 t1
 copargs CF:C378 +1 bank=8F
 code CF:C37B-CF:C380 m16 x16 t1
+code CF:C380-CF:C395 m16 x16 t2
+copargs CF:C393 +1 bank=8F
+code CF:C396-CF:C398 m16 x16 t2
+copargs CF:C396 +2 bank=8F
+code CF:C39A-CF:C3A8 m16 x16 t2
+copargs CF:C3A6 +9 bank=8F code24=0
+code CF:C3B1-CF:C3B5 m16 x16 t2
+copargs CF:C3B3 +1 bank=8F
+code CF:C3B6-CF:C3D0 m16 x16 t2
+copargs CF:C3CE +1 bank=8F
+code CF:C3D1-CF:C3D3 m16 x16 t2
+copargs CF:C3D1 +2 bank=8F
+code CF:C3D5-CF:C3E3 m16 x16 t2
+copargs CF:C3E1 +9 bank=8F code24=0
+code CF:C3EC-CF:C3F0 m16 x16 t2
+copargs CF:C3EE +1 bank=8F
+code CF:C3F1-CF:C3F6 m16 x16 t2
 code CF:C3F6-CF:C40B m16 x16 t1
 copargs CF:C409 +1 bank=8F
 code CF:C40C-CF:C40E m16 x16 t1
@@ -6645,6 +6949,23 @@ copargs CF:C4CD +9 bank=8F code24=0
 code CF:C4D8-CF:C4DC m16 x16 t1
 copargs CF:C4DA +1 bank=8F
 code CF:C4DD-CF:C4E2 m16 x16 t1
+code CF:C4E2-CF:C4F7 m16 x16 t2
+copargs CF:C4F5 +1 bank=8F
+code CF:C4F8-CF:C4FA m16 x16 t2
+copargs CF:C4F8 +2 bank=8F
+code CF:C4FC-CF:C50A m16 x16 t2
+copargs CF:C508 +9 bank=8F code24=0
+code CF:C513-CF:C517 m16 x16 t2
+copargs CF:C515 +1 bank=8F
+code CF:C518-CF:C532 m16 x16 t2
+copargs CF:C530 +1 bank=8F
+code CF:C533-CF:C535 m16 x16 t2
+copargs CF:C533 +2 bank=8F
+code CF:C537-CF:C545 m16 x16 t2
+copargs CF:C543 +9 bank=8F code24=0
+code CF:C54E-CF:C552 m16 x16 t2
+copargs CF:C550 +1 bank=8F
+code CF:C553-CF:C558 m16 x16 t2
 code CF:C558-CF:C55A m16 x16 t1
 copargs CF:C558 +2 bank=8F
 code CF:C55C-CF:C55E m16 x16 t1
@@ -6757,6 +7078,9 @@ copargs CF:CAD3 +1 bank=8F
 code CF:CAD6-CF:CADD m16 x16 t1
 copargs CF:CADB +1 bank=8F
 code CF:CADE-CF:CAE3 m16 x16 t1
+code CF:CAE3-CF:CAE5 m16 x16 t2
+copargs CF:CAE3 +1 bank=8F
+code CF:CAE6-CF:CAEB m16 x16 t2
 code CF:CAEB-CF:CAED m16 x16 t1
 copargs CF:CAEB +1 bank=8F
 code CF:CAEE-CF:CAF5 m16 x16 t1
@@ -6766,10 +7090,16 @@ copargs CF:CAFB +1 bank=8F
 code CF:CAFE-CF:CB05 m16 x16 t1
 copargs CF:CB03 +1 bank=8F
 code CF:CB06-CF:CB0B m16 x16 t1
+code CF:CB0B-CF:CB0D m16 x16 t2
+copargs CF:CB0B +1 bank=8F
+code CF:CB0E-CF:CB13 m16 x16 t2
 code CF:CB13-CF:CCAB m16 x16 t1
 copargs CF:CCA9 +1 bank=8F
 code CF:CCAC-CF:CCBD m16 x16 t1
 copargs CF:CCBB +3 bank=8F code24=0 end
+code CF:CCC0-CF:CCCB m16 x16 t2
+copargs CF:CCC9 +2 bank=8F
+code CF:CCCD-CF:CCD9 m16 x16 t2
 code CF:CCD9-CF:CCDB m16 x16 t1
 copargs CF:CCD9 +1 bank=8F
 code CF:CCDC-CF:CCE3 m16 x16 t1
@@ -6777,6 +7107,9 @@ copargs CF:CCE1 +1 bank=8F
 code CF:CCE4-CF:CCEB m16 x16 t1
 copargs CF:CCE9 +1 bank=8F
 code CF:CCEC-CF:CCF1 m16 x16 t1
+code CF:CCF1-CF:CCF3 m16 x16 t2
+copargs CF:CCF1 +1 bank=8F
+code CF:CCF4-CF:CCF9 m16 x16 t2
 code CF:CCF9-CF:CCFB m16 x16 t1
 copargs CF:CCF9 +1 bank=8F
 code CF:CCFC-CF:CD03 m16 x16 t1
@@ -6784,6 +7117,9 @@ copargs CF:CD01 +1 bank=8F
 code CF:CD04-CF:CD0B m16 x16 t1
 copargs CF:CD09 +1 bank=8F
 code CF:CD0C-CF:CD11 m16 x16 t1
+code CF:CD11-CF:CD13 m16 x16 t2
+copargs CF:CD11 +1 bank=8F
+code CF:CD14-CF:CD19 m16 x16 t2
 code CF:CD19-CF:CEB1 m16 x16 t1
 copargs CF:CEAF +1 bank=8F
 code CF:CEB2-CF:CEC2 m16 x16 t1
@@ -6795,6 +7131,9 @@ copargs CF:CECD +1 bank=8F
 code CF:CED0-CF:CED7 m16 x16 t1
 copargs CF:CED5 +1 bank=8F
 code CF:CED8-CF:CEDD m16 x16 t1
+code CF:CEDD-CF:CEDF m16 x16 t2
+copargs CF:CEDD +1 bank=8F
+code CF:CEE0-CF:CEE5 m16 x16 t2
 code CF:CEE5-CF:CEE7 m16 x16 t1
 copargs CF:CEE5 +1 bank=8F
 code CF:CEE8-CF:CEEF m16 x16 t1
@@ -6812,6 +7151,9 @@ copargs CF:D0B2 +1 bank=8F
 code CF:D0B5-CF:D0BC m16 x16 t1
 copargs CF:D0BA +1 bank=8F
 code CF:D0BD-CF:D0C2 m16 x16 t1
+code CF:D0C2-CF:D0C4 m16 x16 t2
+copargs CF:D0C2 +1 bank=8F
+code CF:D0C5-CF:D0CA m16 x16 t2
 code CF:D0CA-CF:D0CC m16 x16 t1
 copargs CF:D0CA +1 bank=8F
 code CF:D0CD-CF:D0D4 m16 x16 t1
@@ -7041,6 +7383,9 @@ copargs CF:D87C +1 bank=8F
 code CF:D87F-CF:D88F m16 x16 t1
 copargs CF:D88D +1 bank=8F
 code CF:D890-CF:D895 m16 x16 t1
+code CF:D895-CF:D897 m16 x16 t2
+copargs CF:D895 +1 bank=8F
+code CF:D898-CF:D89D m16 x16 t2
 code CF:D89D-CF:D89F m16 x16 t1
 copargs CF:D89D +2 bank=8F
 code CF:D8A1-CF:D8A3 m16 x16 t1
@@ -7086,6 +7431,7 @@ code CF:D9F9-CF:D9FB m16 x16 t1
 copargs CF:D9F9 +1 bank=8F
 code CF:D9FC-CF:DA96 m16 x16 t1
 copargs CF:D9FC +0 bank=8F end
+code CF:DA96-CF:DAD0 m16 x16 t2
 code CF:DAD0-CF:DAD2 m16 x16 t1
 copargs CF:DAD0 +2 bank=8F
 code CF:DAD4-CF:DAD6 m16 x16 t1
@@ -7569,7 +7915,8 @@ code CF:EAAD-CF:EAB1 m16 x16 t1
 copargs CF:EAAF +2 bank=8F
 code CF:EAB3-CF:EAC6 m16 x16 t1
 copargs CF:EAC4 +8 bank=8F ptr24=0,3
-code CF:EACE-CF:EAD3 m16 x16 t1
+code CF:EACE-CF:EAD1 m16 x16 t1
+code CF:EAD1-CF:EAD3 m16 x16 t1
 copargs CF:EAD1 +2 bank=8F
 code CF:EAD5-CF:EADD m16 x16 t1
 copargs CF:EADB +2 bank=8F

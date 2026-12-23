@@ -71,7 +71,7 @@ All of it is tier 1: `trace.py` reports 0 bytes of tier 2 and 3 and 0 operand-wi
 | C7 | packed data | window effects, travel, scripts for all maps |
 | C8-CC | packed data | scripts of the maps, each with its texts |
 | CD | packed data | map change (8D:86F8), exits (8D:8797), scrolling (8D:9BC9), menus of the player |
-| CE, CF | packed data | scripts, enemies |
+| CE, CF | packed data | scripts of the enemies and bosses ([enemies.md](enemies.md)) |
 | D0, D1, D3-D8 | packed data | scripts of the maps with their texts |
 | D2 | data | tables of texts (92:81A4, 8EA4, C5CD, C793, D2BB), map regions with their names (92:BC4B), the menus (92:C407), little code |
 | D9 | data | a few long scripts, data of the scene (99:C2AE, 99:F046), song table (D9:F9EE) |
