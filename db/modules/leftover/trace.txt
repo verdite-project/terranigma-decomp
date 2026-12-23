@@ -10,3 +10,7 @@ seed 95:E9FA m16 x16 t2       # target of COP_GOTO_YIELD in an answer
 seed 95:EA07 m16 x16 t2       # the same
 seed 95:EA14 m16 x16 t2       # the same
 seed 95:EA21 m16 x16 t2       # the same
+filler D5:EB01-D6:0000        # unused end of the bank, not one run of one byte
+filler D6:FA80-D7:0000        # the same
+filler D7:E6A0-D8:0000        # the same
+filler D8:E3C0-D9:0000        # the same

@@ -5,7 +5,7 @@ D7:CAE3 head (Astarica_ArkDrinksScript), light, the screen fades; flag $002 lets
 D7:CAE3 head now and then.
 D7:CAF7 head Talk at the goblet.
 D7:CBAB head Player script: Ark drinks, stands for 180 frames, falls and lies.
-D7:CBCE head Astarica_GobletTalk goes on here when FLAG_ASTARICA_GODDESS is set.
+D7:CBCE head Nothing is in the goblet: before flag $0B9 and after FLAG_ASTARICA_GODDESS.
 D7:CC7D head The light round him: the fixed colour seven steps up and down through a window; then flag $001.
 D7:CCDF head Header of Astarica_FigureSouthScript (docs/actors-spawn.md).
 D7:CCE4 head The four figures that circle in the dark after flag $002; this one also starts Astarica_WelcomeScript and

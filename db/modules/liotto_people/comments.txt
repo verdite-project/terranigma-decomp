@@ -64,7 +64,7 @@ D6:E974 head Boss of the sailors. Before the assembly he sends Ark away. Assembl
 D6:E974 head asks for one with courage (FLAG_SAILORS_ASSEMBLY). Ark offers himself (FLAG_SEA_HUNT_OFFERED), says that he is ready
 D6:E974 head (FLAG_SEA_HUNT_READY), and when he goes to the pier the ship leaves for the sea of the world map. When the monsters are beaten
 D6:E974 head (flag $169): LiottoPeople_BossThanks.
-D6:E9D4 head The boss between the assembly and the start; ENTER_WORLD_MAP2 when Ark is ready and at the tiles 10-29, 10-12.
+D6:E9D4 head The boss between the assembly and the start; ENTER_WORLD_MAP2 when Ark is ready and at the tiles 9-29, 10-12.
 D6:EA05 head The boss gives Ark a ship: text, song, FLAG_SEA_CALM and FLAG_HAS_SHIP; the place where the ship lies is stored with
 D6:EA05 head SET_RETURN_PLACES.
 D6:EA6C head Talk before the assembly.

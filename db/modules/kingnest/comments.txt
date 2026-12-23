@@ -20,7 +20,7 @@ D8:8EA4 head Header of Kingnest_HungryChickScript (docs/actors-spawn.md).
 D8:8EA9 head Chick that waits for its mother.
 D8:8F10 head Header of Kingnest_GullsScript (docs/actors-spawn.md).
 D8:8F15 head Three gulls that fly far. FLAG_SENT_TO_WINDVALE: each offers the flight to Windvale. FLAG_WIND_BACK: they send Ark to the King.
-D8:8F15 head FLAG_WIND_PIN_GIVEN: by the parameter to the island Kamiyo (1), to Safarium (2), or to Windvale again. FLAG_DARK_MORPH_BEATEN:
+D8:8F15 head FLAG_WIND_PIN_GIVEN: by the parameter to Safarium (1), to the island Kamiyo (2), or to Windvale again. FLAG_DARK_MORPH_BEATEN:
 D8:8F15 head Stopover_GullTalkWithoutWords.
 D8:8F36 head Flight over map 5 to place 0, Windvale.
 D8:8F40 head To place 2, Safarium.
@@ -33,7 +33,7 @@ D8:8FA7 head Kingnest_GullTalk goes on here when FLAG_WIND_PIN_GIVEN is set.
 D8:8FD3 head Ark flies to the island.
 D8:8FE7 head Ark flies to Windvale another time.
 D8:8FFB head Not now.
-D8:9002 head Parameter 2: offers the flight to Safarium.
+D8:9002 head Parameter 1: offers the flight to Safarium.
 D8:9014 head Ark flies to Safarium.
 D8:9028 head Not now; also for the gull in Safarium.
 D8:943B head Header of Kingnest_KingScript (docs/actors-spawn.md).

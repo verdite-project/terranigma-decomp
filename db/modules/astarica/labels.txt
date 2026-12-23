@@ -5,7 +5,7 @@ D7:CAE7 local loop
 D7:CAF7 entry Astarica_GobletTalk
 D7:CBAB entry Astarica_ArkDrinksScript
 D7:CBC6 local animate
-D7:CBCE entry Astarica_GobletTalkAstaricaGoddess
+D7:CBCE entry Astarica_GobletEmpty
 D7:CC7D entry Astarica_FlashScript
 D7:CCDF data Astarica_FigureSouthHeader
 D7:CCE4 routine Astarica_FigureSouthScript

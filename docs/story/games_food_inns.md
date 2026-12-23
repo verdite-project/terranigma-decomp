@@ -10,7 +10,7 @@ Bank D5, apart from the towns they stand in.
 | speed eating | `$0BD` Loire | 25 points | `$249` `FLAG_CAKES_WON` | `$95E` |
 | foot race of the animals | `$049` | goal in less than 1500 frames | `$24A` `FLAG_FOOT_RACE_WON` | `$95F` |
 | Cream-a-Cat | `$3BC` Liotto | twelve cats with eight throws | `$24B` `FLAG_CATS_WON` | `$95C` |
-| noodles | Neotokio | as many bowls as the rival in 1800 frames | `$24C` `FLAG_NOODLE_KING`, can be lost again | `$95B` |
+| noodles | `$3E1` Neotokio | as many bowls as the rival in 1800 frames | `$24C` `FLAG_NOODLE_KING`, can be lost again | `$95B` |
 | chicken race | `$32F` | bets of 50 gems, odds drawn for each race | - | - |
 
 A guard nobody sees stands before each prize until the flag is set; the chest itself sets the last flag. Prizes that are won and still lie there stop most hosts from another round.
