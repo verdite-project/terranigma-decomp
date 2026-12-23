@@ -82,13 +82,13 @@ Without `--b` only the original is played; `maps` and `flags` take 7 to 8 minute
 
 | Modules | Share |
 |---|---|
-| `world`, `sound`, `menu` | 95 to 100 % |
-| `common`, `effects`, `system`, `scene`, `screen` | 86 to 87 % |
+| `sound`, `menu` | 95 % |
+| `shop`, `common`, `scene`, `effects`, `system`, `screen` | 86 to 90 % |
 | `text`, `save`, `battle` | 77 to 80 % |
 | `player` | 66 % |
-| `enemy`, `foes` | 44 % |
-| `travel`, `opening`, `ending` | 21 to 28 % |
-| scripts of the maps | from 5 % (`canyon`) to 100 % (`loire_people`); what they lack are mostly scenes that start at one point of the story |
+| `enemy` | 48 % |
+| `travel`, `opening`, `ending`, `revival_scenes` | 13 to 28 % |
+| the maps (`src/maps/`) | from 5 % (`canyon`) to 93 % (`mosque`); what they lack are mostly scenes that start at one point of the story |
 
 One executed byte is not in the code map, C5:D26F: the second byte of the `BRK` at C5:D26E, a trap for a weapon that is worn and in no place of the bag. `flags_015` runs into it because the job
 puts the weapon on without having it.
@@ -163,7 +163,7 @@ No job is `different`. The two short lists were played again at commit c722060, 
 | `sample.txt` | 59 | 59 | | 25 | 33 | 1 |
 | `milestone.txt` | 452 | 451 | 1 | 164 | 286 | 2 |
 
-The other 582 jobs of `flags.jsonl` have been played on the original only. On `rotate=256` (9607480) the 452 jobs of `milestone.txt`: 316 identical, 135 shifted, 1 explained (flags_112).
+The other 582 jobs of `flags.jsonl` were compared after the merge of all modules (c722060): pad 582 identical; rot 156 identical, 425 shifted, 1 explained (flags_38C). On `rotate=256` (9607480) the 452 jobs of `milestone.txt`: 316 identical, 135 shifted, 1 explained (flags_112).
 Of the 136 that differ there, 133 differ at the two known bytes of VRAM only. The others are flags_112 and two that are never seen in the picture:
 
 - **flags_026**: 8 bytes of VRAM for 56 frames. CD:850A copies rows of a world map from the bank in `$0883`, and on this map that is 0: the rows come from bank 0, where work RAM and code lie, on the original too.
@@ -179,7 +179,7 @@ Of the 136 that differ there, 133 differ at the two known bytes of VRAM only. Th
   another number of rounds. The sound CPU is spoken to some cycles earlier or later, and a transfer that is under way at the end of a frame has got to another byte.
 - **map_38D on rot** (explained). C7:8817 runs frames until the sound driver takes a command, and on rot that is two frames fewer. The 6,031 writes of the others are the same. The pictures come two frames earlier; for 20 frames
   those that also depend on `frameCounter` are other ones.
-- **flags_112 on pad and rot** (explained). An actor is drawn once before its first animation has given it a list of pieces. `Oam_Build` (C0:EE68) then takes the list from address $000C of work RAM, counts 256 pieces and
+- **flags_112 on pad and rot** (explained). An actor is drawn once before its first animation has given it a list of pieces. `Oam_DrawActor` (C0:EE68) then takes the list from address $000C of work RAM, counts 256 pieces and
   gets into the stack, where return addresses lie: some stray sprites for one frame, on the original too, and other ones when the code has moved.
 - **flags_1EB, flags_3D9 on rot** (shifted with `--apart`). A transfer to the sound CPU begins at another place between two writes of the NMI; the picture is the same in every frame.
 - **`ppu` on r256 and rot, VRAM $82D4 and $8254 only.** One byte of the address of the last glyph, read from work RAM by a copy that runs over the end of bank A2 ([survey.md](survey.md#what-keeps-its-place)). The DMA at C5:FC7C sends it.

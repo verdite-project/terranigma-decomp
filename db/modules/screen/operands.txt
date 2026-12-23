@@ -6,6 +6,8 @@ CD:8388 LAYER_DRIFT
 CD:838D LAYER_LIST
 CD:8425 LAYER_DRIFT
 CD:842A LAYER_LIST
+# <address of the instruction> <expression>
+CD:8565 World_PieceLists
 CD:9D51 AF2_SPELL_EFFECT
 CD:9DAA .loword(~AF2_SPELL_EFFECT)
 CD:9F60 AF_ENEMY
@@ -50,3 +52,4 @@ C6:A8A2 floorCosine-2
 CD:8254 $0002
 CD:8326 $0002
 CD:8329 $0002
+C5:FB9B $FF8000   # a write to ROM: does nothing on the console

@@ -1,0 +1,9 @@
+# Operands written by name. Format: docs/database.md of the toolkit.
+D7:CD03 .loword(~AF_HIDDEN)
+D7:CD1E .loword(~AF_HIDDEN)
+D7:CD39 .loword(~AF_HIDDEN)
+D7:CD54 .loword(~AF_HIDDEN)
+D7:D2E8 AF2_TURNED
+D7:DB7B AF_HIDDEN
+D7:DB8D AF_COLLIDES
+D7:DC06 AF_HIDDEN

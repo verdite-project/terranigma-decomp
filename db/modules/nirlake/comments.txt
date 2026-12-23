@@ -1,6 +1,7 @@
 # <address> head|pre|eol <text>
 CC:C0C5 head Header of Nirlake_WorkshopPushableScript (docs/actors-spawn.md).
-CC:C0CA head Spawner in the workshop (map $3B9): makes the actor of D0:F9F0, a thing that Ark can push up and down, and deletes itself.
+CC:C0CA head Spawner in the workshop (map $3B9): makes the actor of Prop_PushFromMiddleScript, a thing that Ark can push up and down, and
+CC:C0CA head deletes itself.
 CC:C16D head Header of Nirlake_OldManScript (docs/actors-spawn.md).
 CC:C172 head Old man of the village; tells of Will, after flag $09C of Anita; a third text after the fire (map $3BA).
 CC:C2DC head Header of Nirlake_CornFarmerScript (docs/actors-spawn.md).
@@ -114,3 +115,15 @@ CC:FD59 head Parameter 3.
 CC:FD6B head Parameter 2.
 CC:FD82 head Parameter 1.
 CC:FD99 head Their text.
+# <address> head|pre|eol <text>
+D6:9BD8 head Header of Nirlake_AfterFireScript (docs/actors-spawn.md).
+D6:9BDD head Two people of Nirlake after the fire (map $3BA): one stays, one tells who has left.
+D6:9CA9 head Header of Nirlake_WalkersScript (docs/actors-spawn.md).
+D6:9CAE head People in the streets of the grown Nirlake (map $435), text by the parameter 1-6.
+D6:9D14 head Text of the walker with parameter 5.
+D6:9D97 head Parameter 4.
+D6:9DDA head Parameter 3.
+D6:9E1F head Parameter 2.
+D6:9E9D head Parameter 1.
+D6:9EE6 head Header of Nirlake_FiremenScript (docs/actors-spawn.md).
+D6:9EEB head Firemen (map $437) and people of the city hall (map $438), text by the parameter.

@@ -3,8 +3,16 @@
 
 # --- map_tables.s
 D9:E507 data    MapExtra_ValuesOfMap
+D9:E509 data    MapExtra_ValuesByte2
+D9:E50A data    MapExtra_ValuesByte3
+D9:E50C data    MapExtra_ValuesByte5
+D9:E50E data    MapExtra_ValuesByte7
+D9:E50F data    MapExtra_ValuesByte8
+D9:E511 data    MapExtra_ValuesByte10
+D9:E513 data    MapExtra_ValuesByte12
+D9:E514 data    MapExtra_ValuesByte13
 D9:E8E1 data    MapExtra_Values
-D9:FD98 data    World_FlightsOld
+D9:FD98 data    World_FlightsUnused
 D9:FDE0 data    MapTables_Unused
 
 # --- exits.s: Map_Exits is a range of the codec maplists
@@ -13,7 +21,7 @@ C1:F3FC data    MapRecords_UnusedMap01E
 C1:F415 data    MapRecords_UnusedMap04D
 
 # --- bank_c1_unused.s
-C1:FA62 data    SineWords_Old
+C1:FA62 data    SineWords_Unused
 C1:FC93 data    ExitsBank_Unused
 
 # --- actors_1.s to actors_4.s: the lists themselves are ranges of the codec maplists

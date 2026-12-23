@@ -1,3 +1,8 @@
 # <address> <expression>
 D7:BDED ^Extra_TilesE6413F
 D7:BE1D ^Extra_PaletteED3C92
+D7:BDC5 AF_HIDDEN
+D7:BF9D .loword(~AF_HIDDEN)
+D7:BFD6 .loword(~AF_HIDDEN)
+D7:C013 .loword(~AF_HIDDEN)
+D7:C050 .loword(~AF_HIDDEN)

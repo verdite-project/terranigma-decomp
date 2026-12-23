@@ -1,5 +1,5 @@
 # Header and line comments of the text module. Format: docs/database.md of the toolkit.
-C5:8008 head Script of a helper actor that Map_AddStartActor (C0:F4AC) puts on every map: waits two frames, then becomes the
+C5:8008 head Script of a helper actor that Map_AddStartActor puts on every map: waits two frames, then becomes the
 C5:8008 head script for the map's place name; first starts a second helper with TextBackground_Script. In: X = actor.
 C5:800C head Second step of MapHelper_Script.
 C5:8019 head With the flag of COP_IF_FLAG here no name is shown.
@@ -16,8 +16,10 @@ C5:8075 head The second world map helper: sets two colours, then shows placeText
 C5:8075 head stream 2 a frame, and the second text of BannerTexts when the name has been shown. In: X = actor, whose fields
 C5:8075 head $24 and $26 keep the name on the screen.
 C5:80D3 head Script of the second helper of every map: while a framed window of stream 1 is open, or mapFlags & $0500, adds
-C5:80D3 head two HDMA lists for this frame (8D:B7C2) that write colours 3 and 7, the background of the window, line by line.
+C5:80D3 head two HDMA lists for this frame (Hdma_AddIndirectB) that write colours 3 and 7, the background of the window, line by line.
 C5:80D3 head windowColorSetting chooses one of three colour runs. In: X = actor. The frame script runs in menus too.
+C5:81E4 head The lines for the HDMA tables above, 32 of 4 bytes each: the colour number twice (CGADD), then the
+C5:81E4 head colour. Colour 3 here, colour 7 in the sets with b.
 C5:84E4 head Out: carry clear when fields $24 and $26 of the actor equal placeText. In: X = actor. Clobbers A.
 C5:84FA head Finds the name of the place at 7E:095E/0960 (place of the player on the world map) in PlaceRecords, on map 3 in
 C5:84FA head PlaceRecordsMap3 (an empty list). Goes from a matching record to the smaller areas inside it and keeps the last
@@ -72,12 +74,12 @@ C5:8C28 head $E1 b effect, b delay, b rounds: as $DE for the first line, with re
 C5:8C9D head $E2 b: b pixels from glyph to glyph; bit 7 set = the normal 12.
 C5:8CB2 head $E3 w: name of the button that stands for pad bits w (buttonActionA ..). Original bug: when no button has them
 C5:8CB2 head it goes on in stream 1 (Text1_FetchCode).
-C5:8D01 head $E4 b: word b of TextWords1. No text uses it.
-C5:8D25 head $E5 b: calls word b of TextWords1.
-C5:8D49 head $E6 b: calls word b of TextWords2.
+C5:8D01 head $E4 b: word b of Dictionary1. No text uses it.
+C5:8D25 head $E5 b: calls word b of Dictionary1.
+C5:8D49 head $E6 b: calls word b of Dictionary2.
 C5:8D6D head State for place names: 8 slots at VRAM $4B00, palette 7, silent, glyphs start outside, no wait. Clobbers A.
 C5:8DA9 head Makes the textMotions of an effect. In: text2EffectParams, $04 = delay, $02 = bytes of records (12 a glyph).
-C5:8DA9 head Effects: offsets of an x list and a y list for each at B2:E26C. Clobbers A, X, $00, $1C, $22. Sets TEXT2_EFFECT.
+C5:8DA9 head Effects: offsets of an x list and a y list for each in Text2_EffectPaths. Clobbers A, X, $00, $1C, $22. Sets TEXT2_EFFECT.
 C5:8E0A head Moves the sprites of the effect by one frame. In: $02 = bytes of records, text2EffectStart. Out: carry set = the
 C5:8E0A head effect is over. Clobbers A, X, Y, $00, $1C, $22, $6A-$6C, glyphPtr.
 C5:8F04 head Appends a sprite at the cursor for the page mark, with the tiles of the current slot. Clobbers A, X, $00-$03.
@@ -121,9 +123,9 @@ C5:96AF head $DF: the normal window at the top.
 C5:96EF head $DC: colour 0.
 C5:96F9 head $DD w RAM, w: adds a number to a word in RAM.
 C5:970E head $E3 w: name of the button that stands for pad bits w (buttonActionA ..); nothing when no button does.
-C5:9775 head $E4 b: word b of TextWords1. No text uses it.
-C5:9799 head $E5 b: calls word b of TextWords1.
-C5:97BD head $E6 b: calls word b of TextWords2.
+C5:9775 head $E4 b: word b of Dictionary1. No text uses it.
+C5:9799 head $E5 b: calls word b of Dictionary1.
+C5:97BD head $E6 b: calls word b of Dictionary2.
 C5:97E1 head $DB: window of 22 tiles and 4 lines for the map screen.
 C5:981A head textSound = $28; without TEXT_PLAIN draws the frame around the window and fills it. Clobbers A, X, Y.
 C5:9895 head Writes the map word A into windowWidth words behind X. Out: X = the word behind them. Clobbers Y.
@@ -196,3 +198,7 @@ C7:EBFD head DB; clobbers A, $00-$03, $0E, $1C, $1E, $22.
 C7:ECB9 head Letter A at staffX, staffY; moves staffX by 8 pixels. In: X = bytes in mapSprites. Out: X behind the letter.
 C7:ECB9 head Characters below $30 draw nothing, and only the space moves on. Clobbers A.
 C7:ECF0 head Writes three colours each for sprite palettes 4, 5 and 6 to paletteBuffer. Clobbers A.
+D2:C41F head The menus of ChoiceMenus, one entry a line of the text, 10 bytes each: row (bit 7: from the window),
+D2:C41F head column, entry above, below, left, right.
+D2:C4BF head A second column of menu 3.
+D2:C591 head A second column of menu 9.

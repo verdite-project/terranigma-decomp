@@ -1,52 +1,52 @@
 # Story flags whose meaning the code shows. Format: docs/database.md of the toolkit.
 FLAG_KING_GOSSIP_HEARD     $059 StoryFlag   # the talk about King and Princess in the dining hall is over: set by LoireCastle_DinerScript
-FLAG_GROOM_CANDIDATE       $05A StoryFlag   # the hero has said that he wants to marry the Princess; the way right in the lounge is free: set by LoireCastle_LoungeGuardScript
+FLAG_GROOM_CANDIDATE       $05A StoryFlag   # Ark has said that he wants to marry the Princess; the way right in the lounge is free: set by LoireCastle_LoungeGuardScript
 FLAG_CANDIDATES_CALLED     $060 StoryFlag   # the guard of the lounge fetches the candidates to the audience: set by LoireCastle_RoydScript
-FLAG_GROOM_TASK_TAKEN      $061 StoryFlag   # the hero has heard the rules: find out why the Princess does not speak: set by LoireCastle_ButlerScript
+FLAG_GROOM_TASK_TAKEN      $061 StoryFlag   # Ark has heard the rules: find out why the Princess does not speak: set by LoireCastle_ButlerScript
 FLAG_FYDA_MET_AT_COURT     $062 StoryFlag   # first talk to the attendant of the Princess: set by LoireCastle_FydaScript
 FLAG_PRINCESS_MET          $063 StoryFlag   # the Princess did not answer; the butler explains only after this and $0E8: set by LoireCastle_PrincessScript
 FLAG_CASTLE_DRUGGED        $065 StoryFlag   # the Sleep Potion is in the pot of the cook; the castle sleeps until $148: set by the item (CD:CF33)
-FLAG_JAIL_KEY_PROMISED     $066 StoryFlag   # the hero will fetch the key for the thief; the sleeping guard can be searched: set by LoireCastle_ThiefScript
-FLAG_THIEF_REFUSED         $067 StoryFlag   # the hero has once said no to the thief: set by LoireCastle_ThiefScript
+FLAG_JAIL_KEY_PROMISED     $066 StoryFlag   # Ark will fetch the key for the thief; the sleeping guard can be searched: set by LoireCastle_ThiefScript
+FLAG_THIEF_REFUSED         $067 StoryFlag   # Ark has once said no to the thief: set by LoireCastle_ThiefScript
 FLAG_JAIL_KEY_TAKEN        $068 StoryFlag   # the key of the jail is out of the pocket of the guard: set by LoireCastle_SearchGuard
 FLAG_THIEF_FREED           $069 StoryFlag   # the thief has left the cell: set by LoireCastle_ThiefScript
-FLAG_NIGHT_PRINCESS_LEFT   $06A StoryFlag   # the Princess has walked away from the hero in the night corridor: set by LoireCastle_NightPrincessScript
+FLAG_NIGHT_PRINCESS_LEFT   $06A StoryFlag   # the Princess has walked away from Ark in the night corridor: set by LoireCastle_NightPrincessScript
 FLAG_MEILIN_HAS_PORTRAIT   $06B StoryFlag   # Meilin has taken the portrait back: set by LoireCastle_MeilinScript
 FLAG_AUDIENCE_OVER         $06E StoryFlag   # the Princess has remembered her home and the King has ended the audience: set by LoireCastle_KingScript
 FLAG_CHAPTER2_SHOWN        $06F StoryFlag   # the title of chapter 2 was shown: set by Underworld_ChapterTitleScript
 FLAG_CHAPTER3_SHOWN        $070 StoryFlag   # the title of chapter 3 was shown: set by Underworld_ChapterTitleScript
-FLAG_MEILIN_AFTER_AUDIENCE $071 StoryFlag   # Meilin has met the hero after that audience: set by LoireCastle_MeilinScript
-FLAG_NIGHT_PRINCESS_MET    $075 StoryFlag   # the hero has met the Princess in the night corridor: set by LoireCastle_NightPrincessScript
-FLAG_LOIRE_AFTER_081       $078 StoryFlag   # Loire has changed after $081: set by Towns_GrowthScript
-FLAG_TOWN_0DA_AFTER_DEEDS  $079 StoryFlag   # the town of map $0DA has changed after five deeds there: set by Towns_GrowthScript
+FLAG_MEILIN_AFTER_AUDIENCE $071 StoryFlag   # Meilin has met Ark after that audience: set by LoireCastle_MeilinScript
+FLAG_NIGHT_PRINCESS_MET    $075 StoryFlag   # Ark has met the Princess in the night corridor: set by LoireCastle_NightPrincessScript
+FLAG_LOIRE_AFTER_081       $078 StoryFlag   # Loire has changed after $081: set by TownGrowth_GrowthScript
+FLAG_TOWN_0DA_AFTER_DEEDS  $079 StoryFlag   # the town of map $0DA has changed after five deeds there: set by TownGrowth_GrowthScript
 FLAG_MASSAGE_TIPPED        $090 StoryFlag   # the first tip for the massage has been paid: set by Quatro_MassageDancerScript, later ones are larger
 FLAG_DRAGOON_CASTLE_LEFT   $0B4 StoryFlag   # Meilin and Perel have gone after the fall of the castle: set by Dragoon_FarewellScript
-FLAG_ELLE_CAUGHT           $0BC StoryFlag   # the hero has seen Wong and Royd catch Princess Elle, and is in the pit again: set by Dragoon_CaughtElleScript
+FLAG_ELLE_CAUGHT           $0BC StoryFlag   # Ark has seen Wong and Royd catch Princess Elle, and is in the pit again: set by Dragoon_CaughtElleScript
 FLAG_PIT_CHAIN_DOWN        $0BD StoryFlag   # Fyda has let a chain down into the pit: set by Dragoon_VoiceAbovePitScript
 FLAG_MIRAGES_BROKEN        $0BE StoryFlag   # the trap with the two mirages of Elle is over: set by Dragoon_MirageRoomScript
 FLAG_FYDA_WENT_AHEAD       $0BF StoryFlag   # Fyda has left the sealed hall through the wall that Perel broke: set by Dragoon_FydaAtHoleScript
-FLAG_FYDA_AFTER_PIT        $0C2 StoryFlag   # Fyda has talked to the hero after pulling him up: set by Dragoon_FydaAfterPitScript
-FLAG_MEILIN_LEFT_PIT       $0C3 StoryFlag   # Meilin has mocked the hero in the pit and gone: set by Dragoon_MeilinAtPitScript
+FLAG_FYDA_AFTER_PIT        $0C2 StoryFlag   # Fyda has talked to Ark after pulling him up: set by Dragoon_FydaAfterPitScript
+FLAG_MEILIN_LEFT_PIT       $0C3 StoryFlag   # Meilin has mocked Ark in the pit and gone: set by Dragoon_MeilinAtPitScript
 FLAG_SECRET_WALL_TOLD      $0C4 StoryFlag   # Meilin has told of the wall opposite the statue without a partner; its switch works: set by Dragoon_MeilinInHallScript
-FLAG_FYDA_FIGHTS_ROYD      $0C5 StoryFlag   # Fyda holds Royd back while the hero leaves with the Princess: set by Dragoon_FydaAgainstRoydScript
+FLAG_FYDA_FIGHTS_ROYD      $0C5 StoryFlag   # Fyda holds Royd back while Ark leaves with the Princess: set by Dragoon_FydaAgainstRoydScript
 FLAG_DRAIN_OPEN            $0C6 StoryFlag   # Meilin has opened the way to the drain: set by Dragoon_MeilinAtDrainScript
 FLAG_ROYD_GAVE_WAY         $0C7 StoryFlag   # Royd lets them go: set by Dragoon_RoydGivesWayScript
 FLAG_GATE_GUARD_LURED      $0C8 StoryFlag   # Perel has led the guard of the gate away: set by Dragoon_GateSceneScript
-FLAG_HERO_LEFT_BY_DRAIN    $0C9 StoryFlag   # the hero is in the drain without the Princess: set by Dragoon_DrainScript
+FLAG_ARK_LEFT_BY_DRAIN    $0C9 StoryFlag   # Ark is in the drain without the Princess: set by Dragoon_DrainScript
 FLAG_WONG_JUDGED           $0CA StoryFlag   # Royd and Elle have turned on Wong: set by Dragoon_WongJudgedScript
 FLAG_ELLE_STAYS            $0CB StoryFlag   # Elle waits at the drain for Fyda: set by Dragoon_DrainScript
 FLAG_DRAGOON_FALLS         $0CC StoryFlag   # the castle begins to fall: set by Dragoon_MirageFooledGuardsScript
 FLAG_ELLE_VOICE_HEARD      $0CD StoryFlag   # the apparition at the locked cell has asked for help and is gone: set by Dragoon_ElleApparitionScript
-FLAG_KING_GREETED          $0E8 StoryFlag   # the King has welcomed the hero: set by LoireCastle_KingTalkScript
+FLAG_KING_GREETED          $0E8 StoryFlag   # the King has welcomed Ark: set by LoireCastle_KingTalkScript
 FLAG_TOWER1_LOOK           $100 StoryFlag   # the first look up at Tower 1: set by Tower_FirstLookScript
 FLAG_TOWER1_SOUL1_MET      $10B StoryFlag   # the soul on map $102 has spoken: set by Tower1_SoulOfDoorScript
 FLAG_TOWER3_STAIRS_111     $111 StoryFlag   # the stairs on map $111 are out: set by Tower3_Stairs111Script
 FLAG_TOWER3_STAIRS_112     $112 StoryFlag   # the stairs on map $112 are out: set by Tower3_Stairs112Script
 FLAG_TOWER1_SOUL2_MET      $113 StoryFlag   # the soul on map $103 has spoken: set by Tower1_SoulScript
 FLAG_TOWER1_TRIAL_DONE     $114 StoryFlag   # the four Huballs of Tower 1 are beaten: set by Tower1_ShrineDoorScript
-FLAG_TOWER1_GATE_SPOKE     $115 StoryFlag   # the face on the gate of Tower 1 has let the hero in: set by Tower_Gate1Script
+FLAG_TOWER1_GATE_SPOKE     $115 StoryFlag   # the face on the gate of Tower 1 has let Ark in: set by Tower_Gate1Script
 FLAG_TOWER2_SOUL1_MET      $116 StoryFlag   # the soul on map $108 has spoken: set by Tower2_Soul108Script
-FLAG_TOWER2_GUARDIAN_MET   $117 StoryFlag   # the guardian of Tower 2 has let the hero pass: set by Tower2_GuardianScript
+FLAG_TOWER2_GUARDIAN_MET   $117 StoryFlag   # the guardian of Tower 2 has let Ark pass: set by Tower2_GuardianScript
 FLAG_TOWER2_SOUL2_MET      $118 StoryFlag   # the soul on map $109 has spoken: set by Tower2_Soul109Script
 FLAG_TOWER3_TRIAL_DONE     $11A StoryFlag   # the guardian's trial of Tower 3 is over: set by Tower3_TrialScript
 FLAG_TOWER4_SOUL_MET       $11B StoryFlag   # the soul on map $118 has spoken: set by Tower4_SoulScript
@@ -55,33 +55,33 @@ FLAG_TOWER4_SHOW_SEEN      $11D StoryFlag   # the guardian's show on map $11B is
 FLAG_LEIM_MET              $127 StoryFlag   # the lion cub Leim was met on map $213 and is under way: set by Canyon_Leim213Script
 FLAG_LEIM_218_DONE         $128 StoryFlag   # Leim has gone ahead to the old lion: set by Canyon_Leim218Script
 FLAG_LAKE_CAPTIVE_SAVED    $12B StoryFlag   # the captive on map $24B is back in town: set by GreatLakes_CaptiveScript
-FLAG_YETI_HEALED           $12F StoryFlag   # the Yeti has got the Snowgrass Leaf ($33) and carries the hero over the gap: set by the use of the item (CD:CEA8)
+FLAG_YETI_HEALED           $12F StoryFlag   # the Yeti has got the Snowgrass Leaf ($33) and carries Ark over the gap: set by the use of the item (CD:CEA8)
 FLAG_ZUE_RAIN              $130 StoryFlag   # it rains in Zue: set and cleared by Zue_WeatherScript
-FLAG_LOURAN_NIGHT_BEGAN    $132 StoryFlag   # the hero has woken in the inn of the dead town: set by LouranNight_WakeUpScript
+FLAG_LOURAN_NIGHT_BEGAN    $132 StoryFlag   # Ark has woken in the inn of the dead town: set by LouranNight_WakeUpScript
 FLAG_MEILIN_LEFT_LOURAN    $133 StoryFlag   # Meilin has learned the truth and run away; Louran is a ruin: set by LouranNight_MeilinSceneScript
 FLAG_TURBO_HAS_SCARF       $134 StoryFlag   # Meilin's dog has got the scarf and shows the way: set by LouranNight_TurboAtGraveScript
-FLAG_SYLVAIN_PORTRAITS_SEEN $135 StoryFlag   # the hero has looked at the portraits without eyes: set by SylvainCastle_PortraitLookScript
+FLAG_SYLVAIN_PORTRAITS_SEEN $135 StoryFlag   # Ark has looked at the portraits without eyes: set by SylvainCastle_PortraitLookScript
 FLAG_SAPPHIRE_TAKEN        $138 StoryFlag   # the Sapphire ($37) is out of the fountain: set by SylvainCastle_SapphireScript
 FLAG_BLACK_OPAL_TAKEN      $139 StoryFlag   # the Black Opal ($38) is out of the fireplace: set by SylvainCastle_BlackOpalScript
 FLAG_TOPAZ_TAKEN           $13B StoryFlag   # the Topaz ($3A) is out of the serpent's eye on the tower wall: set by SylvainCastle_TopazScript
 FLAG_WINCH1_RIGHT          $13C StoryFlag   # the first winch shows its right number: set and cleared by SylvainCastle_Winch1Script
 FLAG_WINCH2_RIGHT          $13D StoryFlag   # the second winch shows its right number: set and cleared by SylvainCastle_Winch2Script
 FLAG_WINCH3_RIGHT          $13E StoryFlag   # the third winch shows its right number: set and cleared by SylvainCastle_Winch3Script
-FLAG_NORFEST_FIGURE_SEEN   $13F StoryFlag   # a figure has run after the hero in Norfest: set by Norfest_FigureCrossesScript
-FLAG_STORKOLM_ENTERED      $140 StoryFlag   # the hero has seen that Storkolm looks like his village: set by Norfest_WolvesAttackScript
-FLAG_MEILIN_JOINED         $141 StoryFlag   # Meilin is saved from the beasts in Norfest and follows the hero: set by Norfest_MeilinScript
+FLAG_NORFEST_FIGURE_SEEN   $13F StoryFlag   # a figure has run after Ark in Norfest: set by Norfest_FigureCrossesScript
+FLAG_STORKOLM_ENTERED      $140 StoryFlag   # Ark has seen that Storkolm looks like his village: set by Norfest_WolvesAttackScript
+FLAG_MEILIN_JOINED         $141 StoryFlag   # Meilin is saved from the beasts in Norfest and follows Ark: set by Norfest_MeilinScript
 FLAG_LOURAN_DEAD_SEEN      $142 StoryFlag   # the first look at the walking dead in front of the inn: set by LouranNight_FirstLookScript
 FLAG_SCARF_TALK            $143 StoryFlag   # Yomi has spoken about the scarf: set by LouranNight_YomiScarfScript
-FLAG_TURBO_CALLED          $144 StoryFlag   # the dog has asked the hero to follow: set by LouranNight_TurboLeadsScript
+FLAG_TURBO_CALLED          $144 StoryFlag   # the dog has asked Ark to follow: set by LouranNight_TurboLeadsScript
 FLAG_TURBO_REACHED_DOOR    $145 StoryFlag   # the dog has gone into the house of the mage in the north: set by LouranNight_TurboLeadsScript
 FLAG_TURBO_WENT_UP         $146 StoryFlag   # the dog has run on through map $1CF: set by LouranNight_TurboOnStairsScript
 FLAG_TURBO_AT_MEILIN       $147 StoryFlag   # the dog is in Meilin's hiding place: set by LouranNight_TurboFindsMeilinScript
-FLAG_PORTRAIT_FOUND        $148 StoryFlag   # the hero has the portrait ($3B) of the Princess's family; the drugged night in Loire Castle is over: set by Norfest_PortraitTalkScript
-FLAG_SYLVAIN_GHOST_JOINED  $149 StoryFlag   # the ghost of the chapel follows the hero to its body: set by SylvainCastle_GhostScript
+FLAG_PORTRAIT_FOUND        $148 StoryFlag   # Ark has the portrait ($3B) of the Princess's family; the drugged night in Loire Castle is over: set by Norfest_PortraitTalkScript
+FLAG_SYLVAIN_GHOST_JOINED  $149 StoryFlag   # the ghost of the chapel follows Ark to its body: set by SylvainCastle_GhostScript
 FLAG_ZUE_ALTAR1_DONE       $14A StoryFlag   # the ritual at Altar 1 is done; the rain has made the first part of Zue green: set by Zue_Altar1Script
 FLAG_ZUE_ALTAR2_DONE       $14B StoryFlag   # the ritual at Altar 2 is done: set by Zue_Altar2Script
 FLAG_ZUE_ALTAR3_DONE       $14C StoryFlag   # the ritual at Altar 3 is done: set by Zue_Altar3Script
-FLAG_ZUE_GREEN_SEEN        $150 StoryFlag   # the hero has seen the plants come back on map $162: set by Zue_GreenAgainScript
+FLAG_ZUE_GREEN_SEEN        $150 StoryFlag   # Ark has seen the plants come back on map $162: set by Zue_GreenAgainScript
 FLAG_MIRAGE_LIFTED         $152 StoryFlag   # Meihou has apologized; Louran is over: set by LouranNight_MeihouScript
 FLAG_SYLVAIN_ACID_GONE     $153 StoryFlag   # the acid in moat and sewer is clean water: set by SylvainCastle_SerpentStatueScript
 FLAG_LEIM_213_DONE         $155 StoryFlag   # Leim has reached the end of map $213: set by Canyon_Leim213Script
@@ -92,13 +92,13 @@ FLAG_LEIM_217_DONE         $159 StoryFlag   # the race on map $217 is over: set 
 FLAG_LAB_LIGHT_ON          $15A StoryFlag   # the light on the first floor of Beruga's lab is on; the shutters open: set by BerugasLab_LightSwitchScript
 FLAG_LAB_POWER_ON          $15B StoryFlag   # the machines and the lift of the lab have power: set by BerugasLab_PowerSwitchScript
 FLAG_LAB_CAPSULE_SEEN      $15C StoryFlag   # the capsule on map $230 was seen and lights up: set by BerugasLab_CapsuleScript
-FLAG_PORTAL_WAKE_SHOWN     $15D StoryFlag   # the hero has woken on the surface: set by Underworld_PortalWakeScript
+FLAG_PORTAL_WAKE_SHOWN     $15D StoryFlag   # Ark has woken on the surface: set by Underworld_PortalWakeScript
 FLAG_DARK_MORPH_BEATEN     $161 StoryFlag   # Dark Morph is beaten and mankind comes back; plants and animals no longer talk: set by Eklemata_DarkMorphBeatenScript
 FLAG_CANYON_DONE           $162 StoryFlag   # Leim has beaten the old lion and left to call the gull: set by Canyon_LeimComesDownScript
 FLAG_BLOODY_MARY_BEATEN    $163 StoryFlag   # the Queen Bloody Mary is beaten: set by SylvainCastle_BloodyMaryBeatenScript
 FLAG_BERUGA_AWAKE          $164 StoryFlag   # Beruga has left the capsule on map $230: set by BerugasLab_BerugaWakesScript
 FLAG_LAKE_WALL_BROKEN      $165 StoryFlag   # the wall on map $243 is broken: set by GreatLakes_CrackedWallScript
-FLAG_BERUGA_MET            $167 StoryFlag   # Beruga has shown his work to the hero and gone: set by BerugasLab_BerugaScript
+FLAG_BERUGA_MET            $167 StoryFlag   # Beruga has shown his work to Ark and gone: set by BerugasLab_BerugaScript
 FLAG_LAKE_SHADOW_SEEN      $168 StoryFlag   # the shadow in the water was seen and a voice heard: set by GreatLakes_ShadowScript
 FLAG_MERMAIDS_FREE         $169 StoryFlag   # the monsters of the last room are beaten, the mermaids are back: set by MermaidTower_LastRoomScript
 FLAG_RING_RECEIVED         $16A StoryFlag   # Nana has given the Engagement Ring for Servas: set by MermaidTower_NanaScript
@@ -106,8 +106,8 @@ FLAG_SERVAS_GOT_RING       $16B StoryFlag   # Servas has the ring ($4A) of Nana 
 FLAG_GOAT_CAVE_NIGHT_OVER  $16C StoryFlag   # the night in the cave with the mountain goat is over: set by Eklemata_GoatEveningScript
 FLAG_GOAT_FAREWELL         $16D StoryFlag   # the mountain goat has said farewell on map $188: set by Eklemata_GoatFarewellScript
 FLAG_SYLVAIN_JEWELS_SET    $16E StoryFlag   # the four jewels are in the eyes of the portraits and the big chandelier of the hall is down: set by SylvainCastle_ChandelierComesDownScript
-FLAG_SEWER_SMELL           $16F StoryFlag   # the hero has noticed the smell of the sewer: set by Neotokio_SewerSmellScript
-FLAG_LION_CHASE_SEEN       $170 StoryFlag   # the lion has chased the girl past the hero: set by Neotokio_GirlRunsScript
+FLAG_SEWER_SMELL           $16F StoryFlag   # Ark has noticed the smell of the sewer: set by Neotokio_SewerSmellScript
+FLAG_LION_CHASE_SEEN       $170 StoryFlag   # the lion has chased the girl past Ark: set by Neotokio_GirlRunsScript
 FLAG_LEIM_RECOGNIZED       $171 StoryFlag   # the lion of the sewer has turned out to be Leim: set by Neotokio_LeimScript
 FLAG_STARSTONE_FROM_GIRL   $172 StoryFlag   # the girl has given the Starstone: set by Neotokio_GirlScript
 FLAG_LAB_TOWER_BEGUN       $173 StoryFlag   # the friends have gone in by other doors: set by LabTower_MeihouScript
@@ -117,10 +117,10 @@ FLAG_ROBOT_MIRAGE          $176 StoryFlag   # Meilin has made the mirage against
 FLAG_CRANE_JOKE            $177 StoryFlag   # Perel has owned up to the crane: set by LabTower_PerelAtCraneScript
 FLAG_LAB_LIFT_TO_2         $181 StoryFlag   # the lift also goes from stop 1 to stop 2: set by BerugasLab_LiftSwitchScript
 FLAG_LAB_LIFT_TO_3         $182 StoryFlag   # the lift also goes up to its last stop: set by BerugasLab_ComputerScript
-FLAG_BABY_CARRIED_OFF      $183 StoryFlag   # the reborn hero is gone from the cradle in Storkolm: set by Rebirth_SurfaceElleAtHomeScript
+FLAG_BABY_CARRIED_OFF      $183 StoryFlag   # the reborn Ark is gone from the cradle in Storkolm: set by Rebirth_SurfaceElleAtHomeScript
 FLAG_CRYSTA_ELLE_GONE      $184 StoryFlag   # Elle of Crysta has given her life to stop Yomi: set by Rebirth_CrystaElleScript
-FLAG_HERO_ARMS_TAKEN       $185 StoryFlag   # the hero has the Hero Pike and the Hero Armor and the box again: set by Rebirth_BoxOfArmsScript
-FLAG_BOMBS_RECEIVED        $187 StoryFlag   # the hero has the bombs and Fyda and Royd have left the first room: set by Airship_RoydScript
+FLAG_HERO_ARMS_TAKEN       $185 StoryFlag   # Ark has the Hero Pike and the Hero Armor and the box again: set by Rebirth_BoxOfArmsScript
+FLAG_BOMBS_RECEIVED        $187 StoryFlag   # Ark has the bombs and Fyda and Royd have left the first room: set by Airship_RoydScript
 FLAG_BOMB_1_SET            $188 StoryFlag   # bomb at the machine of map $292: set by the item (CD:D38B)
 FLAG_BOMB_2_SET            $189 StoryFlag   # bomb on map $293: CD:D3A3
 FLAG_BOMB_3_SET            $18A StoryFlag   # first bomb on map $294: CD:D3BB
@@ -132,38 +132,38 @@ FLAG_ROYD_AT_BOMB_2        $190 StoryFlag   # second talk to Royd in the ship: s
 FLAG_FYDA_AT_BOMB_3        $191 StoryFlag   # second talk to Fyda in the ship: set by Airship_FydaAtEngineScript
 FLAG_LASER_BROKEN          $192 StoryFlag   # Perel has broken the laser: set by LabTower_PerelAtLaserScript
 FLAG_FYDA_AT_LEVER         $193 StoryFlag   # Fyda stands at the second lever: set by LabTower_FydaAtLeverScript
-FLAG_AIRSHIP_BOARDED       $194 StoryFlag   # the hero is on the deck for the first time: set by Airship_ArrivalScript
+FLAG_AIRSHIP_BOARDED       $194 StoryFlag   # Ark is on the deck for the first time: set by Airship_ArrivalScript
 FLAG_BOMBS_LIT             $195 StoryFlag   # all seven bombs burn; Beruga has spoken: set by Airship_FydaAtExitScript
 FLAG_BERUGA_DEAD           $196 StoryFlag   # Beruga has fallen into the propeller: set by Airship_BerugaScript
-FLAG_HOLE_LATE_RETURN      $198 StoryFlag   # the hero is back at the Hole after the long time: set by Underworld_ElderAtHoleScript
+FLAG_HOLE_LATE_RETURN      $198 StoryFlag   # Ark is back at the Hole after the long time: set by Underworld_ElderAtHoleScript
 FLAG_TOWER5_ORB_REFLECTED  $19B StoryFlag   # Elle's Cape has thrown back the orb of the guardian: set by Tower5_OrbFlies
 FLAG_PORTAL_YOMI_SPOKE     $19D StoryFlag   # Yomi has explained the surface world: set by Underworld_YomiAtPortalScript
-FLAG_GRECLIFF_BOULDER_BROKEN $19E StoryFlag   # the boulder that fell behind the hero on map $157 is broken: set by Grecliff_FallingBoulderScript
-FLAG_WOLVES_GONE           $19F StoryFlag   # the hero stood still and the wolves have left Storkolm: set by Norfest_WolvesAttackScript
+FLAG_GRECLIFF_BOULDER_BROKEN $19E StoryFlag   # the boulder that fell behind Ark on map $157 is broken: set by Grecliff_FallingBoulderScript
+FLAG_WOLVES_GONE           $19F StoryFlag   # Ark stood still and the wolves have left Storkolm: set by Norfest_WolvesAttackScript
 FLAG_HEDYN_AFTER_LOURAN    $1A2 StoryFlag   # last talk with Hedyn: set by LouranNight_HedynAfterScript
 FLAG_ZUE_WALL_HINT         $1A3 StoryFlag   # the remark about the weak wall on map $167 was made: set by Zue_WeakWallHintScript
 FLAG_HOT_SPRING_FOUND      $1A7 StoryFlag   # the hot spring on map $18A is found: set by Eklemata_HotSpringScript
-FLAG_TRANSCEIVER_FOUND     $1A8 StoryFlag   # the hero has the transceiver and has heard the girl: set by Neotokio_DrawerScript
+FLAG_TRANSCEIVER_FOUND     $1A8 StoryFlag   # Ark has the transceiver and has heard the girl: set by Neotokio_DrawerScript
 FLAG_SECOND_CALL           $1A9 StoryFlag   # second call of the girl: set by Neotokio_SecondCallScript
 FLAG_THIRD_CALL            $1AA StoryFlag   # third call, with the lion; with the second and the Sewer Key it opens the way down: set by Neotokio_ThirdCallScript
-FLAG_SEWER_ENTRY_OPEN      $1AB StoryFlag   # the hero has found the door of map $3E0 open: set by Neotokio_SewerEntryScript
+FLAG_SEWER_ENTRY_OPEN      $1AB StoryFlag   # Ark has found the door of map $3E0 open: set by Neotokio_SewerEntryScript
 FLAG_LAB_COMPUTER_EXPLAINED $1AD StoryFlag   # Yomi has said what the computer on map $22E is: set by BerugasLab_YomiAtComputerScript
 FLAG_LAB_PASSWORD_GIVEN    $1AE StoryFlag   # the password of the computer is entered: set by BerugasLab_ComputerScript
 FLAG_ELDER_AT_PORTAL_MET   $1AF StoryFlag   # first talk to the Elder at the portal: set by Portal_ElderScript
-FLAG_MEIHOU_LETTER_READ    $1B0 StoryFlag   # the hero has read the letter that the bird brought: set by Norfest_LetterBirdScript
+FLAG_MEIHOU_LETTER_READ    $1B0 StoryFlag   # Ark has read the letter that the bird brought: set by Norfest_LetterBirdScript
 FLAG_HEDYN_MET             $1B5 StoryFlag   # Hedyn has been met in the dead town: set by LouranNight_HedynScript
-FLAG_STORKOLM_LEFT         $1B7 StoryFlag   # the hero and Meilin have parted at the edge of Norfest: set by Norfest_LeaveStorkolmScript
-FLAG_EKLEMATA_LAKE_FILLED  $1B8 StoryFlag   # the hero has seen that the avalanche filled the hole on map $174: set by Eklemata_FilledLakeScript
+FLAG_STORKOLM_LEFT         $1B7 StoryFlag   # Ark and Meilin have parted at the edge of Norfest: set by Norfest_LeaveStorkolmScript
+FLAG_EKLEMATA_LAKE_FILLED  $1B8 StoryFlag   # Ark has seen that the avalanche filled the hole on map $174: set by Eklemata_FilledLakeScript
 FLAG_LOIRE_PHOTO           $220 StoryFlag   # a photo of Loire has been taken: set by the item at CD:D65D
 FLAG_LITZ_PHOTO            $221 StoryFlag   # photo of Litz: CD:D681
 FLAG_FREEDOM_PHOTO         $222 StoryFlag   # photo of Freedom: CD:D66F
 FLAG_NIRLAKE_PHOTO         $223 StoryFlag   # photo of Nirlake: CD:D693
 FLAG_SUNCOAST_PHOTO        $224 StoryFlag   # photo of Suncoast: CD:D6A5
-FLAG_SUNCOAST_AD_LOIRE     $250 StoryFlag   # the office in Loire advertises Suncoast: set by TouristOffice_ClerkScript; the first time gameVar $8A grows by $20
+FLAG_SUNCOAST_AD_LOIRE     $250 StoryFlag   # the office in Loire advertises Suncoast: set by TouristOffice_ClerkScript; the first time word 10 of gameVars2 grows by 20
 FLAG_SUNCOAST_AD_FREEDOM   $251 StoryFlag   # the same for the office in Freedom
 FLAG_SUNCOAST_AD_NIRLAKE   $252 StoryFlag   # the same for the office on map $436
-FLAG_COOK_SENT_HERO_OUT    $25A StoryFlag   # the cook has thrown the hero out after the potion went into the pot: set by LoireCastle_CookScript
-FLAG_LOUIS_ERA             $25C StoryFlag   # Loire has changed after $082: set by Towns_GrowthScript
+FLAG_COOK_SENT_ARK_OUT    $25A StoryFlag   # the cook has thrown Ark out after the potion went into the pot: set by LoireCastle_CookScript
+FLAG_LOUIS_ERA             $25C StoryFlag   # Loire has changed after $082: set by TownGrowth_GrowthScript
 FLAG_TOWER1_DOOR1_OPEN     $280 StoryFlag   # the grate on map $101 is open: set by Tower1_GrateScript
 FLAG_TOWER1_DOOR2_OPEN     $282 StoryFlag   # the way on map $102 is open: set by Tower1_SoulOfDoorScript
 FLAG_TOWER2_STATUE_LEFT    $284 StoryFlag   # the left statue on map $108 is pushed aside: set by Tower2_StatueLeftScript
@@ -179,9 +179,9 @@ FLAG_TOWER2_10A_OPEN       $28E StoryFlag   # the way on map $10A is open: set b
 FLAG_TOWER2_10B_OPEN       $290 StoryFlag   # the way on map $10B is open: set by Tower2_Opens10BScript
 FLAG_EKLEMATA_ICE_LEFT     $294 StoryFlag   # the ice above the left slide on map $17F is broken: set by Eklemata_SlideLeftScript
 FLAG_EKLEMATA_ICE_RIGHT    $295 StoryFlag   # the ice above the right slide on map $17F is broken: set by Eklemata_SlideRightScript
-FLAG_GOAT_CAVE_TALKED      $297 StoryFlag   # the hero has talked to the mountain goat after waking: set by Eklemata_GoatEveningScript
+FLAG_GOAT_CAVE_TALKED      $297 StoryFlag   # Ark has talked to the mountain goat after waking: set by Eklemata_GoatEveningScript
 FLAG_SYLVAIN_KNIGHT_BEATEN $298 StoryFlag   # the ghost's knight is beaten; the stairs behind him are open: set by SylvainCastle_KnightBeatenScript
-FLAG_NORFEST_FOLLOWED      $299 StoryFlag   # the hero has said that somebody follows him: set by Norfest_FeelsFollowedScript
+FLAG_NORFEST_FOLLOWED      $299 StoryFlag   # Ark has said that somebody follows him: set by Norfest_FeelsFollowedScript
 FLAG_GOAT_CAVE_OPEN        $29C StoryFlag   # the goat has broken the ice of the cave: set by Eklemata_GoatMorningScript
 FLAG_TWO_LEVERS_DONE       $2A6 StoryFlag   # both levers are down, the way is open: set by LabTower_LeverScript
 FLAG_ROYD_SHOT_WALL        $2A7 StoryFlag   # Royd's guns have opened the wall: set by LabTower_ShellLastScript

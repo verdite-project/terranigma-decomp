@@ -41,5 +41,4 @@ D8:A448 local choices
 D8:A44E routine Stopover_GullTalkNo
 D8:A455 routine Stopover_GullTalkYes
 D8:A469 entry Stopover_FlyByMap
-D8:A497 local byParam
 D8:A49B local otherParam

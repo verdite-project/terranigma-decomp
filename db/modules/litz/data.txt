@@ -193,3 +193,23 @@ CB:EF93 +2 words cols=1
 CB:EF9F +1 bytes cols=1
 CB:EFA6 +3 bytes cols=3
 CB:EFB9 +1 bytes cols=1
+# <range> <type>
+# parameters of COP
+D6:9461 +1 bytes cols=1
+D6:9468 +2 bytes cols=2
+D6:946E +2 words cols=1
+D6:9474 +2 words cols=1
+D6:9484 +2 words cols=1
+D6:9595 +1 bytes cols=1
+D6:9629 +1 bytes cols=1
+D6:9688 +1 bytes cols=1
+D6:970A +1 bytes cols=1
+D6:975B +1 bytes cols=1
+D6:97E3 +1 bytes cols=1
+D6:9845 +1 bytes cols=1
+D6:9881 +1 bytes cols=1
+D6:98FD +1 bytes cols=1
+D6:998E +1 bytes cols=1
+D6:9995 +2 bytes cols=2
+D6:9B5D +1 bytes cols=1
+D6:9B94 +2 words cols=1

@@ -1,5 +1,0 @@
-# Seeds and addresses that no traced code shows. Format: docs/database.md of the toolkit.
-seed 98:C742 m16 x16 t2       # code that nothing reaches, before Monster_ApeThrows
-seed 98:BAEF m16 x16 t2       # script behind a header that no list names
-seed 98:C2EE m16 x16 t2       # script behind a header that no list names
-seed 98:CC94 m16 x16 t2       # script behind a header that no list names

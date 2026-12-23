@@ -7,8 +7,7 @@ The core loop, actors and walls are in [engine.md](engine.md), the services of t
 | Module | Files | Holds |
 |---|---|---|
 | `scene` | pools, unpack, loader, startup, chase_orbit, arc, map_change, map_cells, items, places, map_state, follow | loader and unpacker, change of the map, map words, first values of RAM and registers, pools of actors and tasks, money and inventory, and the moving parts of four COP services |
-| `screen` | nmi, frame, transfer, dma, sine_tables, scroll, animation, spell_screens, menu_switch, palette_fades, polygon | vertical blank, pads, PPU queue, scrolling, HDMA list, animations of colours and tiles, screens of the spells, change to a menu and back, window polygons |
-| `world` | map_rows | rows and columns of the world map |
+| `screen` | nmi, frame, transfer, dma, sine_tables, scroll, world_rows, animation, spell_screens, menu_switch, palette_fades, polygon | vertical blank, pads, PPU queue, scrolling, HDMA list, animations of colours and tiles, screens of the spells, change to a menu and back, window polygons |
 
 The code runs in the fast mirror (banks $80-$BF) with D = 0 and DB = $81. "Kind" below is `mapChangeKind`.
 
@@ -78,7 +77,7 @@ only the word.
 
 ## Changing the map
 
-`Map_CheckExits` (once a frame) compares the player's block and pixel place with the list of the map in `Map_Exits` (C1:8000, `MapExit`). With bit 15 in `map` the exit has a list of `MapGoal` records, and flags choose
+`Map_CheckExits` (once a frame) compares the player's block and pixel place with the list of `MapExit` records of the map in `Map_Exits` (C1:8000: one word for each map, the address of its list). With bit 15 in `map` the exit has a list of `MapGoal` records, and flags choose
 (`Map_ChooseExit`). `Map_TakeExit` sets `nextMap`, the arrival and the kind, and lets the player walk out by one of the scripts `Map_LeaveScripts` for `mapLeaveDelay` frames. `Map_ChangeIfWanted` sees `nextMap`,
 makes the screen dark, calls `Map_Build` and lights it again. A script can do both fades itself (`mapLoading`).
 
@@ -154,17 +153,17 @@ for the NMI (`Nmi_CopyWorldEdges`), $180 pixels outside the scroll position. `Wo
 
 ## Not used by the game
 
-No traced path leads to these: `Actor_Free`, the four `Map_Next..Old`, `Map_SetBlockAtActor`, `Actor_StepFarVelLists`, `Mode7_SetMatrixByZoom`. They are named by what
-their code does. C5:FE12-FE41 (`SpellScreens_OldTail`) is the rest of an older table.
+No traced path leads to these: `Actor_Free`, `Map_NextRightUnused` and the three beside it, `Map_SetBlockAtActor`, `Actor_StepFarVelLists`, `Mode7_SetMatrixByZoom`. They are named by what
+their code does. C5:FE12-FE41 (`SpellScreens_UnusedTail`) is the rest of an older table. `Counter_Add` is not called either: its limit
+compares a BCD total with the binary number 1000, so a total from 400 on would become $03E7.
 
 ## Not understood
 
 Every routine has a name. Open are:
 
-- `SongChangeB_Script` (CD:94C5-950A) stands as data. It is the actor script behind `COP_PLAY_SONG_B`, runs on into `SongChange_Init` and belongs to the sound module.
-- 7E:04A2, 7E:04F6, 7E:04FA, 7E:0972 and 7E:0046-004D are only cleared here; their users are in the player and actor scripts.
+- 7E:04A2 is only cleared, by `Map_Build`; no traced code reads it.
 - `screenFlagBits`, `polygonLastAngle`, `polygonLeft` are written and never read.
-- In `LAYER_LIST` the bank of the list is what $3C holds at that moment; which script sets it was not looked for.
+- In `LAYER_LIST` the bank of the list is what $3C holds at that moment. One script uses the mode: `MapWave_Script` on map $046, with lists of its velocity table.
 
 ## Defects of the original
 
@@ -174,7 +173,6 @@ Every routine has a name. Open are:
 - `Load_Picture` has `and #$00`, so the picture with an address of its own always goes to address 0; and when its first byte is 0, the second is read as a command.
 - `Text_ClearLayer` reads VMAIN where it should set it.
 - `Spell_ScrollLayer` keeps the timer for y only when a tile edge is crossed: the layer moves every frame until then.
-- `Counter_Add` compares a BCD number with 1000 in binary.
 - The entry for $210B in `PpuQueue_Copies` cannot be reached.
 - `Task_Allocate` never gives out record 0.
 - `Map_SetSize` (layer 2 too large) and `TileAnim_QueueTiles` (too many bytes) stop in an endless loop.

@@ -679,3 +679,4 @@ copargs D0:F77A +2 bank=90 ptr16=0
 code D0:F77E-D0:F782 m16 x16 t1
 copargs D0:F780 +2 bank=90
 code D0:F784-D0:F787 m16 x16 t1
+code D9:C216-D9:C2AE m16 x16 t1

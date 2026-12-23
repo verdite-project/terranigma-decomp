@@ -1,6 +1,6 @@
 # Pictures behind the names at the end <address> <kind> <name>
 C7:CEB1 data Ending_Header
-C7:CEB6 routine Ending_Main
+C7:CEB6 routine Ending_Script
 C7:D0DC local forestDone
 C7:D1AE local railway
 C7:D343 local railwayDone
@@ -13,7 +13,7 @@ C7:D856 local slower2
 C7:D85A local dark
 C7:DAC5 local end
 C7:DAEB data EndBird_Header
-C7:DAF0 routine EndBird_Main
+C7:DAF0 routine EndBird_Script
 C7:DB32 routine EndBird_Heading00
 C7:DB3D routine EndBird_Heading01
 C7:DB4A routine EndBird_Heading02
@@ -162,7 +162,7 @@ C7:EA3A local loop
 C7:EA6A routine EndScroll_Out
 C7:EAD8 entry EndScroll_In
 C7:EB46 data EndNames_Header
-C7:EB4B routine EndNames_Main
+C7:EB4B routine EndNames_Script
 C7:EB5C local part1
 C7:EB6F local part2
 C7:EB82 local part3

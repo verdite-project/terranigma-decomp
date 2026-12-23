@@ -6,3 +6,5 @@ D4:C70F-D4:C9E1 X=Actor Y=Actor
 D4:C9E1-D4:D0D9 X=Actor Y=Actor
 D4:D0D9-D4:D847 X=Actor Y=Actor
 D4:D847-D4:ECA7 X=Actor Y=Actor
+# Scripts run with X = record of the actor; Y is the record of another actor wherever it is used as an index.
+D8:B5DB-D8:BAEA X=Actor Y=Actor

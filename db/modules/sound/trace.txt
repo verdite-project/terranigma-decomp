@@ -9,4 +9,4 @@ ptrfield DA:8005 ptr24 lin=9A stride=6 count=59
 align FA:8000-FB:0000 $10000
 align FB:8000-FC:0000 $10000
 align FC:8000-FD:0000 $10000
-align FD:8000-FD:8D38 $10000
+# The last pack, FD:8000-FD:8D38, stands in a file that is `fixed` and needs no line.

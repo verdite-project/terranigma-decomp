@@ -1,0 +1,3 @@
+# Operands written by name. Format: docs/database.md of the toolkit.
+D5:BEE0 .loword(~(AF2_TALK_ANY | AF2_TURNED))
+D5:BF34 AF_HIDDEN

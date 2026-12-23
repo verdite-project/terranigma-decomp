@@ -155,7 +155,6 @@ CD:9BC1 +$3 ptr24  # ptrfield, trace.txt:1036
 CD:9BC1 +$3 ptr24  # ptrfield, trace.txt:31
 CD:9BC5 +$3 ptr24  # ptrfield, trace.txt:1036
 CD:9BC5 +$3 ptr24  # ptrfield, trace.txt:31
-CD:9DC2 +$2 ptr16 bank=CA  # text: COP $1C
 CD:B038 +$2 ptr16 bank=8D  # loaded at CD:B005, used as the index of CD:B00C
 CD:B038 +$2 ptr16 bank=8D  # ptrfield, trace.txt:32
 CD:B03C +$2 ptr16 bank=8D  # ptrfield, trace.txt:32

@@ -10,7 +10,6 @@ D7:9536 data BerugaCult_DisciplesHeader
 D7:953B routine BerugaCult_DisciplesScript
 D7:9541 local stand
 D7:954C local talk
-D7:9550 local byParam
 D7:955C local param1
 D7:9563 local param2
 D7:956A local param3

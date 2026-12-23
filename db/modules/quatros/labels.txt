@@ -1,7 +1,6 @@
 # <address> <kind> <name>     (docs/database.md of the toolkit)
 D4:ECA7 data Caravan_CamelHeader
 D4:ECAC routine Caravan_CamelScript
-D4:ECB2 table Caravan_CamelParams
 D4:ECB4 local left
 D4:ECC0 routine Caravan_CamelRight
 D4:ECCC data Caravan_LeaderHeader
@@ -42,7 +41,6 @@ D4:F127 local talk
 D4:F134 local if408
 D4:F1F9 data Quatro_OldManHeader
 D4:F1FE routine Quatro_OldManScript
-D4:F208 table Quatro_OldManParams
 D4:F20A local left
 D4:F217 routine Quatro_OldManRight
 D4:F224 entry Quatro_OldManTalk
@@ -54,8 +52,8 @@ D4:F311 routine Quatro_MassageDancerScript
 D4:F31A entry Quatro_MassageDancerStand
 D4:F327 entry Quatro_MassageDancerLiesDown
 D4:F339 local massageLoop
-D4:F34E local heroBelow
-D4:F373 local heroAbove
+D4:F34E local arkBelow
+D4:F373 local arkAbove
 D4:F3A5 local feelsGood
 D4:F3B7 local stopped
 D4:F3C0 local pays

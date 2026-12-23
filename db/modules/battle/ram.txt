@@ -89,10 +89,6 @@
 7E:0000 2 givesBack            in=CD:D83B-CD:D8FB
 7E:04C2 2 effectStep           note=counter that the parts of a spell or of another scene share
 7E:003A 3 velTablePtr          in=CD:F133-CD:F249,CD:FCF1-CD:FD6C
-7E:4510 2 spellStepXBg1        in=CD:DEF3-CE:0000 note=frames until the next step of the spell screen, set to 1 with a new rate
-7E:4512 2 spellStepXBg2        in=CD:DEF3-CE:0000
-7E:4514 2 spellStepYBg1        in=CD:DEF3-CE:0000
-7E:4516 2 spellStepYBg2        in=CD:DEF3-CE:0000
 7E:452E 2 castFromX            in=CD:DCFE-CD:DEF3 note=place and facing of the player before the spell
 7E:4530 2 castFromY            in=CD:DCFE-CD:DEF3
 7E:4532 2 castFacing           in=CD:DCFE-CD:DEF3

@@ -1,0 +1,3 @@
+# Register contexts. Format: docs/database.md of the toolkit.
+# Scripts run with X = record of the actor; Y is the record of another actor wherever it is used as an index.
+D6:D5DD-D6:EEFE X=Actor Y=Actor

@@ -3,3 +3,4 @@ map_38D rot video  # C7:8817 runs frames until the sound driver takes the comman
 flags_112 pad video  # an actor (record $1540) is drawn once before its first animation has given it a list of pieces: Oam_Build (C0:EE68) takes the list from address $000C, work RAM, counts 256 pieces and gets into the stack, where return addresses lie. One frame
 flags_112 rot video,ppu  # the same; the high bits of sprites that are hidden again stay in OAM
 flags_112 r256 ppu  # the same
+flags_38C rot video  # the wait of map_38D (it parts at the same frame and the same exchange with the sound CPU), here one frame fewer: from frame 440 on all sound writes are those of the original one frame earlier, and so are the pictures but for those that also depend on frameCounter

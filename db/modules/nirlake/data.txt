@@ -158,3 +158,11 @@ CC:FD86 +1 bytes cols=1
 CC:FD89 +1 bytes cols=1
 CC:FD8E +1 bytes cols=1
 CC:FD93 +2 bytes cols=2
+# <range> <type>
+# parameters of COP
+D6:9BEB +1 bytes cols=1
+D6:9BF2 +2 bytes cols=2
+D6:9CBC +4 bytes cols=4
+D6:9CC8 +2 bytes cols=2
+D6:9EF9 +1 bytes cols=1
+D6:9F00 +2 bytes cols=2

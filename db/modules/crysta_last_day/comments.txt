@@ -37,7 +37,7 @@ D7:B004 head Header of CrystaLastDay_ArkBedScript (docs/actors-spawn.md).
 D7:B009 head Ark's bed (map $00F): he lies down, the screen gets dark (Fade_OutScript), after 600 frames only the sprites come back: flag $001.
 D7:B060 head Player script: Ark sleeps.
 D7:B07D head Header of CrystaLastDay_ElleFarewellScript (docs/actors-spawn.md).
-D7:B082 head Elle in the dream after flag $001: comes out of the dark (CROSS_FADE), speaks, fades. Clears FLAG_LAST_DAY, FLAG_VILLAGERS_CHANGED
+D7:B082 head Elle in the dream after flag $001: comes out of the dark (COP_CROSS_FADE), speaks, fades. Clears FLAG_LAST_DAY, FLAG_VILLAGERS_CHANGED
 D7:B082 head and the flags of the night of the cape so that Crysta is as at the start; FLAG_LAST_DREAM; map $026, the ending.
 D7:B0ED head Task: her palette from black, in 180 frames.
 D7:B108 head Task: back to black in 240 frames.

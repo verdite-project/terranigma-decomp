@@ -3,7 +3,7 @@
 
 # --- world.s
 C6:BB4A data    Revival_Header
-C6:BB4F routine Revival_Main
+C6:BB4F routine Revival_Script
 C6:BBD3 local   notEurasia
 C6:BBE6 local   australia
 C6:BC0B local   northAmerica

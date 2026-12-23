@@ -38,8 +38,10 @@ CB:F4B8 routine Voyage_ElleAfterFightScript
 CB:F4CD local monsterBeaten
 CB:F4D3 local stand
 CB:F4E0 local talk
+CB:F4F6 data    Voyage_ElleAfterFightAnswers
 CB:F4FC routine Voyage_ForFydasSake
 CB:F508 routine Voyage_ElleLooksFamiliar
+CB:F514 data    Voyage_ForFydasSakeAnswers
 CB:F51A routine Voyage_ArkIsUnsure
 CB:F521 routine Voyage_NotLikeElle
 CB:F528 entry Voyage_ElleTalkAfterwards

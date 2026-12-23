@@ -50,7 +50,7 @@ four banks. There is no table: `Sound_UploadPack` walks over all samples in fron
 | `Sound_UploadPack` C6:AAA9 | sends the blocks of a pack, then the samples it lists |
 | `Sound_SendBlocks` C6:ABB0 | the upload protocol |
 | `Sound_GetEchoDelay` C6:AC26 | reads the last byte of a song table entry |
-| `SongChange_Init`, `SongChange_Run` CD:950A | actor script: stop, wait, send, start |
+| `SongChange_Init` CD:950A, `SongChange_Run` CD:9514 | actor script: stop, wait, send, start |
 | `SongChange_Upload` CD:956E | runs in each frame; sends the song in `songRequest` |
 
 A song arrives in one of two ways. A scene names it with load command 2 (C6:8F37), which follows the packed pointer.

@@ -1,7 +1,7 @@
 # Operand expressions derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
 D0:FA09 .loword(Prop_PushBlocked)  # ptrimm, trace.txt:2168
-D0:FB2C .loword(Prop_HeroLockedScript)  # ptrimm, trace.txt:2169
+D0:FB2C .loword(Prop_ArkLockedScript)  # ptrimm, trace.txt:2169
 D0:FB62 .loword(Player_PushDown)  # ptrimm, trace.txt:2170
 D0:FB7B .loword(Player_PushUp)  # ptrimm, trace.txt:2171
 D0:FB94 .loword(Player_PushLeft)  # ptrimm, trace.txt:2172

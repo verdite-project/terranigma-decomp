@@ -134,7 +134,7 @@ C5:AE8F local step
 C5:AE9C local buttons
 C5:AEB2 local moved
 C5:AEB7 local chosen
-C5:AECD data ItemRoom_TrashChoice
+C5:AECD data ItemRoom_TrashAnswers
 C5:AED3 entry ItemRoom_ThrowAway
 C5:AF00 local again
 C5:AF05 entry ItemRoom_TrashImportant
@@ -193,7 +193,7 @@ C5:B194 local buttons
 C5:B1A1 local move
 C5:B1AD local moved
 C5:B1B2 local chosen
-C5:B1CD data ArmorRoom_TrashChoice
+C5:B1CD data ArmorRoom_TrashAnswers
 C5:B1D3 entry ArmorRoom_ThrowAway
 C5:B1FA local again
 C5:B1FF entry ArmorRoom_TrashImportant
@@ -218,7 +218,7 @@ C5:B2E6 local buttons
 C5:B2F3 local move
 C5:B2FF local moved
 C5:B304 local chosen
-C5:B31F data WeaponRoom_TrashChoice
+C5:B31F data WeaponRoom_TrashAnswers
 C5:B325 entry WeaponRoom_ThrowAway
 C5:B34C local again
 C5:B351 entry WeaponRoom_TrashImportant
@@ -239,7 +239,7 @@ C5:B3F0 entry SpellPage_WaitHelp
 C5:B3FD local held
 C5:B3FE entry SpellPage_LeaveScript
 C5:B418 entry SpellPage_UseSpell
-C5:B440 data SpellPage_UseChoice
+C5:B440 data SpellPage_UseAnswers
 C5:B446 entry SpellPage_Cast
 C5:B462 entry SpellPage_SayUseless
 C5:B46C entry SpellPage_SayForbidden
@@ -589,8 +589,8 @@ C5:D109 local markArmor
 C5:D10D local weaponRoom
 C5:D138 local showWeapon
 C5:D15B local markWeapon
-C5:D15F routine Armor_DefenceFar
-C5:D163 routine Armor_Defence
+C5:D15F routine Armor_DefenseFar
+C5:D163 routine Armor_Defense
 C5:D174 routine Weapon_AttackFar
 C5:D178 routine Weapon_Attack
 C5:D189 routine Cursor_ListOffset

@@ -213,6 +213,7 @@ C9:B37C local stand
 C9:B387 local talk
 C9:B3A3 local itemSelected
 C9:B3AF local chijaSpoke
+C9:B3B6 data    Nomads_ChildrenAnswers
 C9:B3BC routine Nomads_ChijaGetsFlower
 C9:B3CA routine Nomads_ChijaIsRefused
 C9:B523 entry Nomads_ChildTalk

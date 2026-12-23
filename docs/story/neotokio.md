@@ -1,6 +1,6 @@
 # Neotokio and Mosque
 
-Modules `neotokio_town` and `mosque`, bank CC. The hunt for the lion, the sewer and the lab are in other modules.
+Modules `neotokio` and `mosque`, bank CC. The hunt for the lion, the sewer and the lab are in other modules.
 
 **Neotokio**, square `$3D8`, police `$3D9`-`$3DA`, news `$3DB`-`$3DC`, hotel `$3DD`, cabaret `$3DF`, pub `$3E2`, antiques `$3EA`: people of a big town, each with a line or two. A voice at the north end calls for help and leads to the room of the makers, map `$3C7` (`$2B0`). When Ark has drunk in the pub, the guests hear him babble (`COP_SET_TALK_TEXT`).
 

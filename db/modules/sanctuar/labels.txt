@@ -12,13 +12,11 @@ D8:8196 local wander
 D8:81B8 local stand
 D8:81EF local stand2
 D8:8206 entry Sanctuar_SingingBirdsTalk
-D8:820A local byParam
 D8:820E local otherParam
 D8:8215 local param2
 D8:821C local param1
 D8:82F4 data Sanctuar_HoppingBirdsHeader
 D8:82F9 routine Sanctuar_HoppingBirdsScript
-D8:8301 local byParam
 D8:8305 local wander
 D8:8317 local param1
 D8:8327 local param2
@@ -29,12 +27,10 @@ D8:8377 local talk
 D8:8382 local talk2
 D8:840B data Sanctuar_BirdCrossesSkyHeader
 D8:8410 routine Sanctuar_BirdCrossesSkyScript
-D8:8414 local byParam
 D8:8416 local animate
 D8:8454 local param1
 D8:8496 data Sanctuar_BirdCrossesSkyBHeader
 D8:849B routine Sanctuar_BirdCrossesSkyBScript
-D8:849F local byParam
 D8:84A1 local animate
 D8:84FD local param1
 D8:851F data Sanctuar_BirdFliesLoopHeader

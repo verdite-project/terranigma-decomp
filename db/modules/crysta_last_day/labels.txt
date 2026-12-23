@@ -143,9 +143,8 @@ D7:B853 routine CrystaLastDay_ShopKeepersScript
 D7:B859 local animate
 D7:B869 local animate2
 D7:B879 local talk
-D7:B87D local byParam
 D7:B87F local otherParam
-D7:B8FD routine CrystaLastDay_ArmourKeeperTalk
+D7:B8FD routine CrystaLastDay_ArmorKeeperTalk
 D7:B948 data CrystaLastDay_FortuneDeskHeader
 D7:B94D routine CrystaLastDay_FortuneDeskScript
 D7:B94F data CrystaLastDay_FortuneTellerHeader

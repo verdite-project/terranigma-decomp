@@ -13,7 +13,7 @@ D3:C5CD head Propeller on the decks: animation without end.
 D3:C5CD head Maps $28A (2), $28B (5), $28C (4).
 D3:C5DD head Propeller of $28B, turned upside down.
 D3:C5DD head Map $28B (4).
-D3:C5EF head Gun turret at the right side of deck $28B, below. While on the screen waits up to 31 frames; when the hero is within $30 pixels
+D3:C5EF head Gun turret at the right side of deck $28B, below. While on the screen waits up to 31 frames; when Ark is within $30 pixels
 D3:C5EF head sideways it fires two shots up, when he is up to $88 pixels to the right two shots up and to the right; half the time at twice the
 D3:C5EF head distance.
 D3:C5EF head Map $28B.
@@ -40,7 +40,7 @@ D3:C9AE head Common end of the twelve shots: adds A to ActorWork::workX and Y to
 D3:C9AE head X = actor; A and index 16 bit.
 D3:C9DB head Script part of the shots: drawn in front, common frame set, flash (animation $35), keeps the place in workX and workY. Goes back
 D3:C9DB head with COP_RETURN.
-D3:CA36 head Beruga at the stern of $28C, between FLAG_BOMBS_LIT ($195) and FLAG_BERUGA_DEAD ($196): speaks when the hero comes, the propeller
+D3:CA36 head Beruga at the stern of $28C, between FLAG_BOMBS_LIT ($195) and FLAG_BERUGA_DEAD ($196): speaks when Ark comes, the propeller
 D3:CA36 head behind him starts again, he is pulled in; explosions; FLAG_BERUGA_DEAD ($196), and the map begins anew.
 D3:CA36 head Map $28C. Tests FLAG_BOMBS_LIT ($195). Sets FLAG_BERUGA_DEAD ($196). Goes to map $28C.
 D3:CDD8 head The propeller at the stern: stands until $001, starts slowly, from $002 at full speed.
@@ -59,7 +59,7 @@ D3:D387 head Royd on $293 between FLAG_BOMBS_RECEIVED ($187) and FLAG_ROYD_AT_BO
 D3:D387 head Map $293. Tests FLAG_ROYD_AT_BOMB_2 ($190), FLAG_BOMBS_RECEIVED ($187). Sets FLAG_ROYD_AT_BOMB_2 ($190).
 D3:D4B2 head Fyda on $294 between FLAG_BOMBS_RECEIVED ($187) and FLAG_FYDA_AT_BOMB_3 ($191): the same; tells of Beruga's flight.
 D3:D4B2 head Map $294. Tests FLAG_FYDA_AT_BOMB_3 ($191), FLAG_BOMBS_RECEIVED ($187). Sets FLAG_FYDA_AT_BOMB_3 ($191).
-D3:D5F6 head Fyda in the corridor $296, once all seven bombs are set: comes down to the hero; the bombs are lit, Beruga's voice answers;
+D3:D5F6 head Fyda in the corridor $296, once all seven bombs are set: comes down to Ark; the bombs are lit, Beruga's voice answers;
 D3:D5F6 head FLAG_BOMBS_LIT ($195); she and Royd run to the deck.
 D3:D5F6 head Map $296. Tests FLAG_BOMBS_LIT ($195), FLAG_BOMB_1_SET ($188), FLAG_BOMB_2_SET ($189), FLAG_BOMB_3_SET ($18A), FLAG_BOMB_4_SET
 D3:D5F6 head ($18B), FLAG_BOMB_5_SET ($18C), FLAG_BOMB_6_SET ($18D), FLAG_BOMB_7_SET ($18E). Sets $0FF, FLAG_BOMBS_LIT ($195).

@@ -127,8 +127,8 @@ D1:C8EE local loop
 D1:C8F5 data BerugasLab_BerugaWakesHeader
 D1:C8FA routine BerugasLab_BerugaWakesScript
 D1:C929 local starts
-D1:C940 local toHero
-D1:C94B local heroTurns
+D1:C940 local toArk
+D1:C94B local arkTurns
 D1:C950 local goesOut
 D1:C95B local gone
 D1:CA59 data BerugasLab_BerugaHeader
@@ -137,7 +137,7 @@ D1:CA6A local walksDown
 D1:CA75 local walksLeft
 D1:CA80 local atTank
 D1:CA8D local stands
-D1:CA98 entry BerugasLab_BerugaHeroObjects
+D1:CA98 entry BerugasLab_BerugaArkObjects
 D1:CAC4 local trap
 D1:CAE0 local leaves
 D1:CAEB local gone
@@ -163,7 +163,7 @@ D1:D01C local spark3
 D1:D035 local spark3Circles
 D1:D04B local spark4
 D1:D064 local spark4Circles
-D1:D07A local heroCaught
+D1:D07A local arkCaught
 D1:D0B1 data BerugasLab_YomiAtComputerHeader
 D1:D0B6 routine BerugasLab_YomiAtComputerScript
 D1:D0E6 local stands

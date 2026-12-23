@@ -7,7 +7,6 @@ D7:9778 local villagersChanged
 D7:97A0 local animate
 D7:97B5 routine CrystaReturn_VillagerDiesScript
 D7:97BA entry CrystaReturn_VillagersTalk
-D7:97BE local byParam
 D7:97C8 local otherParam
 D7:97D1 local param5
 D7:97DD local param4
@@ -32,13 +31,13 @@ D7:9DCC data CrystaReturn_LastTalkHeader
 D7:9DD1 routine CrystaReturn_LastTalkScript
 D7:9E0C local flag002Clear
 D7:9E74 entry CrystaReturn_YomiTalkScript
-D7:9E85 entry CrystaReturn_OldLight1Script
+D7:9E85 entry CrystaReturn_UnusedLight1Script
 D7:9EA1 local loop
-D7:9EB7 entry CrystaReturn_OldLight2Script
+D7:9EB7 entry CrystaReturn_UnusedLight2Script
 D7:9ED3 local loop
-D7:9EE9 entry CrystaReturn_OldLight3Script
+D7:9EE9 entry CrystaReturn_UnusedLight3Script
 D7:9F05 local loop
-D7:9F1B entry CrystaReturn_OldLight4Script
+D7:9F1B entry CrystaReturn_UnusedLight4Script
 D7:9F37 local loop
 D7:9F4D entry CrystaReturn_Light1Script
 D7:9F69 local loop

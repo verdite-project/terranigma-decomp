@@ -5,7 +5,7 @@ D8:98D4 local safariumSeen
 D8:98DA local stand
 D8:98F5 entry Safarium_FlyToSanctuar
 D8:98FF entry Safarium_GullTalk
-D8:991D data Safarium_GullTalkChoices
+D8:991D data Safarium_GullTalkAnswers
 D8:9923 routine Safarium_GullYes
 D8:9937 entry Safarium_GullTalkAnimalsBack
 D8:993E entry Safarium_GullTalkLeimRequest
@@ -14,7 +14,6 @@ D8:A510 routine Safarium_LionsInTheDarkScript
 D8:A730 entry Safarium_EyesInTheDarkScript
 D8:A770 data Safarium_LionsAtEntranceHeader
 D8:A775 routine Safarium_LionsAtEntranceScript
-D8:A78F local byParam
 D8:A793 local step1
 D8:A79E local arrived
 D8:A7AD local step2
@@ -37,7 +36,6 @@ D8:A880 local walk3
 D8:A88B local arrived3
 D8:A898 data Safarium_RhinosHeader
 D8:A89D routine Safarium_RhinosScript
-D8:A8B1 local byParam
 D8:A8B3 local animate
 D8:A8C7 local animate2
 D8:A8DB local talk
@@ -50,14 +48,12 @@ D8:A97E data Safarium_MonkeysHeader
 D8:A983 routine Safarium_MonkeysScript
 D8:A993 local stand
 D8:A99E local talk
-D8:A9A2 local byParam
 D8:A9A4 local otherParam
 D8:A9AB local param1
 D8:AAA2 data Safarium_LionsHeader
 D8:AAA7 routine Safarium_LionsScript
 D8:AAB3 local wander
 D8:AAC3 local talk
-D8:AAC7 local byParam
 D8:AACD local otherParam
 D8:AAD4 local param1
 D8:AADB local param2

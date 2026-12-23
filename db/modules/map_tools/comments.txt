@@ -1,7 +1,7 @@
 # <address> head|pre|eol <text>
-D7:BBCF head Actor script: brightness from 0 to 15, one step every two frames; then gone.
-D7:BBEC head Actor script: brightness from 15 to 0, one step every two frames; then gone. Called by scenes of many banks.
-D7:BC0C head Subroutine for scripts (CALL_SCRIPT): waits 120 frames, then until bit $10 of playerState is clear, then 60 frames and at most 600
+D7:BBCF head Actor script: brightness from 0 to 15, one step every four frames; then gone.
+D7:BBEC head Actor script: brightness from 15 to 0, one step every four frames; then gone. Called by scenes of many banks.
+D7:BC0C head Subroutine for scripts (COP_CALL_SCRIPT): waits 120 frames, then until bit $10 of playerState is clear, then 60 frames and at most 600
 D7:BC0C head more, until playerState is 0 and 7E:04FA is not.
 D7:BC34 head Header of MapTools_WallCrawlerScript (docs/actors-spawn.md).
 D7:BC39 head Enemy on map $11A (statistics 4) that crawls along the walls, always keeping them at one side: it turns when the way on is

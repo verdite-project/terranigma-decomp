@@ -1,5 +1,7 @@
 # Crysta
 
+The village at the end of the game: [crysta_return_end.md](crysta_return_end.md).
+
 Module `crysta`, bank C8. Maps `$00A`-`$022`: `$00A` village, `$00C`-`$00E` the Elder's house, `$00F` Ark's room, `$010`, `$011` houses, `$013`-`$015` the weavers, `$017` mill, `$01B`-`$01C` domicile, `$01D` Magishop, `$01E` merchant, `$01F` fortunes, `$021` cellar with the box.
 
 ## Events in order

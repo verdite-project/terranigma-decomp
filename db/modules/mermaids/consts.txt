@@ -1,2 +1,0 @@
-# Constants of the module; FLAG_*: story flags.
-FLAG_WATERPIN_GIVEN         $25E StoryFlag   # the two mermaids have given the WaterPin: set by Mermaids_ShowWaterPin
