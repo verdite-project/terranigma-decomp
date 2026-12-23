@@ -1,28 +1,69 @@
-# Terranigma (Europe): disassembly
+# Terranigma (SNES, Europe): disassembly
 
-A disassembly that builds back into the original ROM, byte for byte. The ROM is not here and is not
-derivable from what is: you need your own copy of `Terranigma (Europe)`, SHA-1
-`911239b4b21106ae4a284454d345c55554985525`, as `baserom.sfc` in this directory.
+A disassembly of *Terranigma* for the Super NES, European release in English, as ca65 assembly source. Assembled and
+linked from your own copy of the ROM it gives a file that is byte-identical to that ROM. Work in progress: see
+[Where it stands](#where-it-stands).
+
+- **You need your own ROM.** This repository contains no ROM and no game data. Graphics, texts, maps, music and tables are
+  extracted from your ROM into the gitignored `assets/` on the first build.
+- **It is assembly, not C.** The game was written in 65816 assembly by hand, so there is no C to recover.
+- **It is not a patch, a translation or a port.**
+- **Licence:** [MIT](LICENSE) for the project's own work (tools, database, documentation, names and comments). It grants
+  no rights to the game.
+
+## Requirements
+
+- `Terranigma (Europe)`, headerless, 4,194,304 bytes, SHA-1 `911239b4b21106ae4a284454d345c55554985525`. Other releases are not supported.
+- Python 3.11 or newer and a C compiler (`gcc` or `clang`), which builds the assembler once. `make` is optional.
+- Only for runs under the emulator ([docs/emulator-runs.md](docs/emulator-runs.md)): Windows, the .NET 8 desktop runtime, `numpy`, and
+  Mesen, which `python tools/emu/setup.py` fetches.
+
+## Build
 
 ```
-python tools/setup.py                          # once: the pinned assembler and linker
-python tools/build.py --build-dir build/x      # must print MATCH
-make check                                     # everything that has to stay true, once the code map is traced
+cp /path/to/your/rom.sfc baserom.sfc
+python tools/setup.py                                          # once: the pinned assembler and linker
+python tools/build.py --build-dir build/x --strict-assets      # must print MATCH
+make check                                                     # everything that has to stay true
 ```
 
-Needs Python 3.11 or newer and a C compiler (gcc, clang) for `setup.py`.
+`MATCH` means that every byte equals your ROM. `--strict-assets` makes it an error when a range cannot be rebuilt from `assets/`.
+To change the game, edit files under `assets/` and build with `--mod`; what each file holds is in [docs/formats/README.md](docs/formats/README.md).
+
+## How it is made
 
 | Place | Holds |
 |---|---|
-| `game.toml` | what the tools are told about this cartridge |
-| `db/` | everything known about the game, as text: module map, seeds, names, comments, types |
-| `build/` | generated source and ROMs; never committed |
-| `tools/snesdis/` | a copy of the toolkit; not edited here (`python tools/kit.py verify`) |
-| the other files in `tools/` | thin commands that call it |
+| `db/` | everything known about the game, as text: module map, names, comments, types |
+| `build/` | generated source (`build/x/src`) and ROMs; never committed |
+| `assets/` | the decoded data; never committed |
+| `docs/` | how the game works |
+| `tools/formats/` | the codecs: packing, graphics, maps, sound, text, menus, numbers of the fights |
+| `tools/snesdis/` | a copy of the toolkit [snesdis](https://github.com/verdite-project/snesdis); not edited here (`python tools/kit.py verify`) |
 
-The source is generated from the ROM and `db/`: change `db/`, not the output.
+The source is generated from the ROM and `db/`: change `db/`, not the output. `python tools/show.py <address or name>` shows a routine with its
+callers, or every use of a RAM address.
+
+| Read | For |
+|---|---|
+| [docs/engine.md](docs/engine.md), [docs/cop-services.md](docs/cop-services.md) | actors, scripts, and the 233 services they call with `COP #n` |
+| [docs/actors-spawn.md](docs/actors-spawn.md), [docs/scene.md](docs/scene.md) | what stands on a map, and how a map comes to the screen |
+| [docs/player.md](docs/player.md), [docs/battle.md](docs/battle.md), [docs/enemies.md](docs/enemies.md), [docs/menus.md](docs/menus.md) | the player, fights, enemies and bosses, menus |
+| [docs/story/README.md](docs/story/README.md) | places, people and events |
+| [docs/formats/README.md](docs/formats/README.md) | the data formats |
+| [docs/survey.md](docs/survey.md), [docs/emulator-runs.md](docs/emulator-runs.md) | the state of relocation, and the runs that test it |
 
 ## Where it stands
 
-Fill this in, and keep it true: code bytes traced, routines named, what no run has executed, what the
-moved ROMs did. Every number with the command that prints it.
+| | | Printed by |
+|---|---|---|
+| ROM | byte-identical | `python tools/build.py --build-dir build/x --strict-assets` |
+| Data | 3,351 ranges rebuilt from decoded files | the same |
+| Code found | 290,746 bytes | `python tools/dis/trace.py` |
+| Names | 21,037 of 26,596 labels | `python tools/lint.py` |
+
+- Without names yet: title and intro, bank D9, the lists of exits and actors in banks C1-C3.
+- Calls of the engine (`COP #n`) still stand as bytes in the generated source, not by name.
+- Code and data can move. ROMs with everything moved play the test scripts like the original. Of the 911 maps a part has been compared so far; three
+  maps ($115, $18B, $38D) still show a fault in one of the moved ROMs.
+- Many headers rest on reading the code alone; the pages say what was seen in a run.
