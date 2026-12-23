@@ -15,7 +15,8 @@ The trace starts at the five vectors and at the scripts, and follows calls, bran
 
 | File | Made by | Holds |
 |---|---|---|
-| `db/seeds.txt` | hand | vectors, `cop` lines, tables of code addresses, jumps through RAM, single constants |
+| `db/services.txt` | hand | the COP services: number, name, parameters |
+| `db/seeds.txt` | hand | vectors, tables of code addresses, jumps through RAM, single constants |
 | `db/actors/trace.txt` | `tools/game/actors.py --write` | all actor lists of the maps ([actors-spawn.md](actors-spawn.md)) |
 | `db/cops/trace.txt` | `tools/game/cops.py all` | COP calls with parameters of variable length or form, code addresses stored in actor fields |
 | `db/tables/trace.txt` | `tools/game/tables.py --write` | tables of data addresses that end where their first target starts; the exits of the maps |

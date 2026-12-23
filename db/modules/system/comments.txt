@@ -368,8 +368,9 @@ C0:A0F2 head COP #$74 b spell, w action (3 bytes)
 C0:A0F2 head What happens to this actor when spell number spell is cast: action below $8000 = script flag to set,
 C0:A0F2 head else script in the actor's bank.
 C0:A10D head COP #$75 w flag, w choice (4 bytes)
-C0:A10D head Other answer when talked to: with flag set, one of the common answers choice (0-3) instead of
-C0:A10D head talkRoutine; negative = talkRoutine all the same.
+C0:A10D head Other answer when talked to while flag is set (0 = no flag, always talkRoutine): choice 0-3 = one of
+C0:A10D head the common short answers, choice $8000 and up = the address of another talk routine in the actor's
+C0:A10D head bank. Actor_Talk reads both.
 C0:A127 head COP #$76 b register, b value (2 bytes)
 C0:A127 head Queues value for PPU register $21xx; counted in ppuQueueLost when 16 entries are waiting.
 C0:A14B head COP #$78 b register (1 byte)

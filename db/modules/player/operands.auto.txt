@@ -57,38 +57,38 @@ C4:BF2C .loword(Player_Stand)  # ptrimm, trace.txt:1932
 C4:BF3E .loword(Carried_LiftItem)  # ptrimm, trace.txt:1933
 C4:BF56 .loword(Carried_LiftItem)  # ptrimm, trace.txt:1934
 C4:BF8F .loword(Carried_HoldItem)  # ptrimm, trace.txt:1935
-C4:C0EB .loword(Extra_FramesEA8000)  # ptrimm, seeds.txt:454
-C4:C105 .loword(Extra_FramesEA8000)  # ptrimm, seeds.txt:455
-C4:C11A .loword(Extra_FramesEA8000)  # ptrimm, seeds.txt:456
+C4:C0EB .loword(Extra_FramesEA8000)  # ptrimm, seeds.txt:222
+C4:C105 .loword(Extra_FramesEA8000)  # ptrimm, seeds.txt:223
+C4:C11A .loword(Extra_FramesEA8000)  # ptrimm, seeds.txt:224
 C4:C287 .loword(Extra_PaletteF1E971+16)  # mvn source of C4:C292
 C4:C292 Extra_PaletteF1E971+16,$7F0000  # mvn bank of C4:C292
 C4:C80E .loword(Carried_DropWaterUp)  # ptrimm, trace.txt:1936
 C4:C817 .loword(Carried_Drop)  # ptrimm, trace.txt:1937
 C4:C820 .loword(Carried_DropWaterLeft)  # ptrimm, trace.txt:1938
 C4:C829 .loword(Carried_DropWaterRight)  # ptrimm, trace.txt:1939
-C4:D00B .loword(Extra_TilesE78000)  # ptrimm, seeds.txt:426
+C4:D00B .loword(Extra_TilesE78000)  # ptrimm, seeds.txt:194
 C4:D3B2 .loword(Carried_Drop)  # ptrimm, trace.txt:1940
 C4:D55C .loword(ConfusedPad_Table)  # mvn source of C4:D566
 C4:D566 ConfusedPad_Table,$7F0000  # mvn bank of C4:D566
 C4:D629 .loword(Extra_FramesEA8000)  # xptr adc base, then the index of C4:D62D
 C4:D631 .loword(Extra_FramesEA8000)  # xptr adc base, then the index of C4:D635
-C4:D639 .loword(Extra_FramesEA8000)  # ptrimm, seeds.txt:421
-C4:D665 .loword(Extra_TilesE48000)  # ptrimm, seeds.txt:427
-C4:D7FC .loword(SwimSpeed_Table)  # ptrimm, seeds.txt:436
-C4:D817 .loword(SwimSpeed_Table)  # ptrimm, seeds.txt:437
-C4:D832 .loword(SwimSpeed_Table)  # ptrimm, seeds.txt:438
-C4:D851 .loword(SwimSpeed_Table)  # ptrimm, seeds.txt:439
+C4:D639 .loword(Extra_FramesEA8000)  # ptrimm, seeds.txt:189
+C4:D665 .loword(Extra_TilesE48000)  # ptrimm, seeds.txt:195
+C4:D7FC .loword(SwimSpeed_Table)  # ptrimm, seeds.txt:204
+C4:D817 .loword(SwimSpeed_Table)  # ptrimm, seeds.txt:205
+C4:D832 .loword(SwimSpeed_Table)  # ptrimm, seeds.txt:206
+C4:D851 .loword(SwimSpeed_Table)  # ptrimm, seeds.txt:207
 C4:DC83 .loword(Carried_ThrowDown)  # ptrimm, trace.txt:1941
 C4:DD9E .loword(Magirock_HoldControl)  # ptrimm, trace.txt:1942
-C7:91DC .loword(Player_UseRightEnd-1)  # ptrimm, seeds.txt:540
-C7:920A .loword(Player_UseRightEnd-1)  # ptrimm, seeds.txt:541
-C7:922E .loword(Player_UseLeftEnd-1)  # ptrimm, seeds.txt:542
-C7:925C .loword(Player_UseLeftEnd-1)  # ptrimm, seeds.txt:543
-C7:9280 .loword(Player_UseDownEnd-1)  # ptrimm, seeds.txt:544
-C7:92AF .loword(Player_UseDownEnd-1)  # ptrimm, seeds.txt:545
-C7:92D6 .loword(Player_UseUpEnd-1)  # ptrimm, seeds.txt:546
-C7:9305 .loword(Player_UseUpEnd-1)  # ptrimm, seeds.txt:547
-C7:9341 .loword(loc_C79350-1)  # ptrimm, seeds.txt:548
+C7:91DC .loword(Player_UseRightEnd-1)  # ptrimm, seeds.txt:308
+C7:920A .loword(Player_UseRightEnd-1)  # ptrimm, seeds.txt:309
+C7:922E .loword(Player_UseLeftEnd-1)  # ptrimm, seeds.txt:310
+C7:925C .loword(Player_UseLeftEnd-1)  # ptrimm, seeds.txt:311
+C7:9280 .loword(Player_UseDownEnd-1)  # ptrimm, seeds.txt:312
+C7:92AF .loword(Player_UseDownEnd-1)  # ptrimm, seeds.txt:313
+C7:92D6 .loword(Player_UseUpEnd-1)  # ptrimm, seeds.txt:314
+C7:9305 .loword(Player_UseUpEnd-1)  # ptrimm, seeds.txt:315
+C7:9341 .loword(loc_C79350-1)  # ptrimm, seeds.txt:316
 C7:9520 .loword(Carried_Idle)  # ptrimm, trace.txt:1959
 C7:9646 .loword(Carried_LiftObject)  # ptrimm, trace.txt:1960
 C7:96CD .loword(Extra_FramesF287D9)  # ptrimm, trace.txt:912
