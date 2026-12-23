@@ -7,7 +7,7 @@ Everything below works from the tracked files, the ROM (`baserom.sfc`) and `make
 ## In short
 
 ```
-make sample                     # 59 jobs on the original and on two moved ROMs, about 3 minutes (@S2@ in a clean clone)
+make sample                     # 59 jobs on the original and on two moved ROMs, about 3 minutes (3 and a half in a clean clone, where the original has to be played too)
 make milestone                  # 452 jobs, 10 to 15 minutes
 python tools/emu/jobcmp.py lint tools/emu/joblists/maps.jsonl               # checks a list without an emulator
 ```
@@ -78,16 +78,16 @@ for l in maps flags extra legit menu spells; do
 python tools/emu/joblists/coderun.py build/cmp/base/*
 ```
 
-Without `--b` only the original is played; `maps` and `flags` take 7 to 8 minutes each. Of the 290,746 bytes of code in the code map 166,240 ran (57.2 %). `coderun.py` prints the share of each module; the large ones:
+Without `--b` only the original is played; `maps` and `flags` take 7 to 8 minutes each. Of the 291,234 bytes of code in the code map 166,240 ran (57.1 %). `coderun.py` prints the share of each module; the large ones:
 
 | Modules | Share |
 |---|---|
 | `world`, `sound`, `menu` | 95 to 100 % |
 | `common`, `effects`, `system`, `scene`, `screen` | 86 to 87 % |
 | `text`, `save`, `battle` | 77 to 80 % |
-| `player`, `opening` | 62 to 66 % |
-| `enemy` | 44 % |
-| `travel`, `unsorted`, `ending` | 21 to 28 % |
+| `player` | 66 % |
+| `enemy`, `foes` | 44 % |
+| `travel`, `opening`, `ending` | 21 to 28 % |
 | scripts of the maps | from 5 % (`canyon`) to 100 % (`loire_people`); what they lack are mostly scenes that start at one point of the story |
 
 One executed byte is not in the code map, C5:D26F: the second byte of the `BRK` at C5:D26E, a trap for a weapon that is worn and in no place of the bag. `flags_015` runs into it because the job
@@ -129,7 +129,7 @@ One thing the rule lets pass: bytes of picture memory that differ for a while, a
 ever differs, and that check finds them.
 
 The rule finds real faults. A fade that read the word behind a palette (`map_115` on pad) and a row built from the bytes behind a map (`spell_02` on rot) were `different` by their picture memory alone, with the same picture in every frame.
-Both ranges are units now ([survey.md](survey.md#what-keeps-its-place)).
+Both ranges are units now ([survey.md](survey.md#what-keeps-its-place)). In `map_38D` on pad the sound CPU got another song: C7:883D reads the table of songs from 4 bytes in front of it, and the database took that address for the end of the table before.
 
 Five tools say why a job differs:
 
@@ -145,7 +145,7 @@ On `rotate=256` every address keeps its low byte. What differs on `rotate` and n
 
 ### State
 
-All of `maps.jsonl`, `extra.jsonl`, `legit.jsonl`, `menu.jsonl` and `spells.jsonl`, and 329 of the 911 jobs of `flags.jsonl` (every fourth and those of the two short lists):
+The complete lists were played at commit 9607480: all of `maps.jsonl`, `extra.jsonl`, `legit.jsonl`, `menu.jsonl` and `spells.jsonl`, and 329 of the 911 jobs of `flags.jsonl` (every fourth and those of the two short lists):
 
 | List | Jobs | pad: identical | explained | rot: identical | shifted | explained |
 |---|---:|---:|---:|---:|---:|---:|
@@ -156,14 +156,21 @@ All of `maps.jsonl`, `extra.jsonl`, `legit.jsonl`, `menu.jsonl` and `spells.json
 | `menu.jsonl` | 27 | 27 | | 26 | 1 | |
 | `spells.jsonl` | 15 | 15 | | 15 | | |
 
-No job is `different`. The other 582 jobs of `flags.jsonl` have been played on the original only. On `rotate=256` the 452 jobs of `milestone.txt`: 316 identical, 135 shifted, 1 explained (flags_112).
+No job is `different`. The two short lists were played again at commit c722060, whose moved ROMs lay the files out differently (`make sample`, `make milestone`):
+
+| List | Jobs | pad: identical | explained | rot: identical | shifted | explained |
+|---|---:|---:|---:|---:|---:|---:|
+| `sample.txt` | 59 | 59 | | 25 | 33 | 1 |
+| `milestone.txt` | 452 | 451 | 1 | 164 | 286 | 2 |
+
+The other 582 jobs of `flags.jsonl` have been played on the original only. On `rotate=256` (9607480) the 452 jobs of `milestone.txt`: 316 identical, 135 shifted, 1 explained (flags_112).
 Of the 136 that differ there, 133 differ at the two known bytes of VRAM only. The others are flags_112 and two that are never seen in the picture:
 
-- **flags_026**: 8 bytes of VRAM for 56 frames. The job goes to a map that has no world map in the ROM, and CD:850A then copies the rows of the world map from bank 0 (`$0883` is 0), among them code. The original shows the same rubbish.
+- **flags_026**: 8 bytes of VRAM for 56 frames. CD:850A copies rows of a world map from the bank in `$0883`, and on this map that is 0: the rows come from bank 0, where work RAM and code lie, on the original too.
 - **flags_2CD**: 14 bytes in one frame that ends while the row of a world map is on its way to VRAM (C6:A66E).
 
 `start.inp`, `scout.inp` and `walk.inp` with `python tools/emu/compare.py --a baserom.sfc --b ROM --inputs inputs/NAME.inp --channels video,apu,spc,ppu,wram_safe`: no difference on the three ROMs.
-`auditjobs.py` over `maps.jsonl` and `flags.jsonl` finds no address that the database does not know.
+`auditjobs.py` over `maps.jsonl` and `flags.jsonl` (at commit ecaf47a) found no address that the database does not know.
 
 ### Differences that remain, and why
 
