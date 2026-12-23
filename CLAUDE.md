@@ -19,11 +19,11 @@ Base ROM: `baserom.sfc` in the root (gitignored), 4,194,304 bytes, HiROM, FastRO
 4. **Evidence before names.** Name behaviour, not position, and only what the code shows. What is not understood keeps its
    automatic name. Read every use of an address before naming it. No wording about the work process in tracked files.
 5. **Stay in your lane.** Edit only the files your brief gives you; list other changes you need in the report.
-6. **No pushes, no uploads.** Never send ROM bytes or anything derived from them to an outside service.
-7. **Own worktree, own build directory**, on E:. Stop only processes you started, by PID.
+6. **Agents do not push.** Changes come as pull requests against `main`. Never send ROM bytes or anything derived from them to an outside service.
+7. **Own worktree, own build directory.** Stop only processes you started, by PID.
 8. **Emulator runs are headless and silent.**
 9. **Every proof runs from tracked files.** A number in a document stands next to the command that prints it.
-10. `tools/snesdis/` is a copy of the toolkit (`E:\code\snes-decomp-kit`): do not edit it here. Report toolkit faults with a smallest case.
+10. `tools/snesdis/` is a copy of the toolkit (github.com/verdite-project/snesdis): do not edit it here. Report toolkit faults with a smallest case.
 
 ## Speed
 
