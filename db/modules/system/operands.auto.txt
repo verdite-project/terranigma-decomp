@@ -1,9 +1,9 @@
 # Operand expressions derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
-C0:81F4 .loword(sub_C0808D)  # ptrimm, seeds.txt:324
-C0:81FE .loword(sub_C080BE)  # ptrimm, seeds.txt:325
-C0:8205 .loword(Main_FrameNormal)  # ptrimm, seeds.txt:379
-C0:821D .loword(Main_FrameNormal)  # ptrimm, seeds.txt:380
+C0:81F4 .loword(sub_C0808D)  # ptrimm, seeds.txt:92
+C0:81FE .loword(sub_C080BE)  # ptrimm, seeds.txt:93
+C0:8205 .loword(Main_FrameNormal)  # ptrimm, seeds.txt:147
+C0:821D .loword(Main_FrameNormal)  # ptrimm, seeds.txt:148
 C0:90DA .loword(SongChange_Init)  # ptrimm, trace.txt:1826
 C0:910D .loword(SongChangeB_Script)  # ptrimm, trace.txt:1827
 C0:9142 .loword(SongChange_Init)  # ptrimm, trace.txt:1828
@@ -21,16 +21,16 @@ C0:9DF3 .loword(Polygon_Script)  # ptrimm, trace.txt:1837
 C0:A079 .loword(BeamWindow_MainInverted)  # ptrimm, trace.txt:1838
 C0:A07E .loword(BeamWindow_MainInside)  # ptrimm, trace.txt:1839
 C0:A083 .loword(BeamWindow_Main)  # ptrimm, trace.txt:1840
-C0:B0CB .loword(Chase_Aim)  # ptrimm, seeds.txt:312
+C0:B0CB .loword(Chase_Aim)  # ptrimm, seeds.txt:80
 C0:B3E1 .loword(NumberPop_Main)  # ptrimm, trace.txt:1841
 C0:B451 .loword(NumberPop_MainB)  # ptrimm, trace.txt:1842
-C0:B51E .loword(Monster_Records)  # ptrimm, seeds.txt:401
+C0:B51E .loword(Monster_Records)  # ptrimm, seeds.txt:169
 C0:B6AE .loword(Camera_FlyScroll)  # ptrimm, trace.txt:1843
 C0:B755 .loword(Camera_FlyActor)  # ptrimm, trace.txt:1844
 C0:B85B .loword(Player_ControlParked)  # ptrimm, trace.txt:1845
 C0:B86F .loword(Carried_Drop)  # ptrimm, trace.txt:1846
-C0:C56C .loword(SineBytes)  # ptrimm, seeds.txt:486
-C0:C5E7 .loword(SineBytes)  # ptrimm, seeds.txt:487
+C0:C56C .loword(SineBytes)  # ptrimm, seeds.txt:254
+C0:C5E7 .loword(SineBytes)  # ptrimm, seeds.txt:255
 C0:C716 .loword(loc_C0C753-1)  # retaddr pushed for RTS/RTL, $C752+1 is a labelled instruction
 C0:C735 .loword(loc_C0C75D-1)  # retaddr pushed for RTS/RTL, $C75C+1 is a labelled instruction
 C0:C7A8 .loword(loc_C0C7D7-1)  # retaddr pushed for RTS/RTL, $C7D6+1 is a labelled instruction
@@ -48,7 +48,7 @@ C0:CA87 .loword(Actor_TalkBreak)  # ptrimm, trace.txt:1850
 C0:CAC8 .loword(Missile_BurstScript)  # ptrimm, trace.txt:1851
 C0:CB7F .loword(Missile_BurstScript)  # ptrimm, trace.txt:1852
 C0:CCDC .loword(Player_BalanceOnEdge)  # ptrimm, trace.txt:1853
-C0:D116 .loword(TileRules)  # ptrimm, seeds.txt:452
+C0:D116 .loword(TileRules)  # ptrimm, seeds.txt:220
 C0:E261 .loword(Player_DropAtWall)  # ptrimm, trace.txt:1854
 C0:E272 .loword(Player_StrainUp)  # ptrimm, trace.txt:1855
 C0:E2A9 .loword(Player_PushUp)  # ptrimm, trace.txt:1856
@@ -79,6 +79,6 @@ C0:E957 .loword(loc_C0E968-1)  # retaddr pushed for RTS/RTL, $E967+1 is a labell
 C0:E98A .loword(loc_C0E99B-1)  # retaddr pushed for RTS/RTL, $E99A+1 is a labelled instruction
 C0:F132 .loword(Oam_DrawStreamedOwnPriority-1)  # retaddr pushed for RTS/RTL, $EFFC+1 is a labelled instruction
 C0:F4D1 .loword(MapHelper_Script)  # ptrimm, trace.txt:1878
-C0:F66A .loword(Extra_FramesDCD000)  # ptrimm, seeds.txt:381
-C0:F964 .loword(Monster_Records)  # ptrimm, seeds.txt:402
-C0:F9CF .loword(Extra_FramesE4C000)  # ptrimm, seeds.txt:453
+C0:F66A .loword(Extra_FramesDCD000)  # ptrimm, seeds.txt:149
+C0:F964 .loword(Monster_Records)  # ptrimm, seeds.txt:170
+C0:F9CF .loword(Extra_FramesE4C000)  # ptrimm, seeds.txt:221

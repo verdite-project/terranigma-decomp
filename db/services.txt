@@ -1,0 +1,283 @@
+# The services of the engine: COP #n goes through Cop_Dispatch (80:8378) and the table Cop_Handlers (80:83B2). What each one does:
+# docs/cop-services.md, whose columns for number, name, parameters and bytes come from here (tools/game/cops.py doc).
+# Format: docs/database.md of the toolkit, "Service calls". The trace takes lengths and code addresses from here; the `cop` lines
+# of db/seeds.txt marked `partial` are the calls whose rest tools/game/cops.py finds. Groups (of=, bits=): consts.txt of system and global.
+# Numbers: decimal for places, counts and times; hexadecimal for masks, BCD and the numbers of pictures, songs, items, maps.
+
+# Script flow, flags, maps
+cop $00 COP_CALL_SCRIPT            script:code24
+cop $01 COP_RETURN                 end
+cop $02 COP_LOOP_BEGIN             count:word,dec
+cop $03 COP_LOOP_END_YIELD
+cop $04 COP_LOOP_END
+cop $05 COP_WAIT_FLAG              flag:word,hex3,bits=FlagWait,of=StoryFlag
+cop $06 COP_GOTO                   end script:code24
+cop $07 COP_SET_FLAG               flag:word,hex3,bits=FlagState,of=StoryFlag
+cop $08 COP_IF_FLAG                flag:word,hex3,bits=FlagState,of=StoryFlag target:code16
+cop $09 COP_IF_FLAGS               flag:word,hex3,list=$7000,of=StoryFlag,bits=FlagJoin target:code16
+cop $0A COP_IF_MAP                 map:word,hex3,bits=MapTest,of=Map target:code16
+cop $0B COP_IF_RETURN_MAP          map:word,hex3,bits=MapTest,of=Map target:code16
+
+# Where the player and other actors are
+cop $0C COP_IF_PLAYER_IN_TILES     facing:byte,bits=AreaTest,of=Facing x1:sbyte y1:sbyte x2:sbyte y2:sbyte target:code16
+cop $0D COP_IF_PLAYER_NEAR         facing:byte,bits=AreaTest,of=Facing x1:sbyte y1:sbyte x2:sbyte y2:sbyte target:code16
+cop $0E COP_IF_PLAYER_IN_PIXELS    facing:byte,bits=AreaTest,of=Facing x1:word,dec y1:word,dec x2:word,dec y2:word,dec target:code16
+cop $0F COP_IF_PLAYER_AT_TILE      facing:byte,bits=AreaTest,of=Facing x:sbyte y:sbyte target:code16
+cop $10 COP_IF_PLAYER_AT_OFFSET    facing:byte,bits=AreaTest,of=Facing dx:sbyte dy:sbyte target:code16
+cop $11 COP_IF_ACTOR_IN_TILES      actor:byte,dec facing:byte,bits=AreaTest,of=Facing x1:sbyte y1:sbyte x2:sbyte y2:sbyte target:code16
+cop $12 COP_IF_ACTOR_NEAR          actor:byte,dec facing:byte,bits=AreaTest,of=Facing x1:sbyte y1:sbyte x2:sbyte y2:sbyte target:code16
+cop $13 COP_PLACE_AT_TILE          x:byte,dec y:byte,dec facing:byte,of=Facing
+
+# Map change
+cop $14 COP_CHANGE_MAP             map:word,hex3,of=Map kind:byte,of=MapChangeKind arrival:byte x:word,dec y:word,dec
+cop $15 COP_CHANGE_MAP_BY_TABLE
+cop $16 COP_SET_RETURN_PLACE2      map:word,hex3,of=Map facing:byte,of=Facing x:word,dec y:word,dec
+cop $17 COP_ENTER_WORLD_MAP5       place:byte x:word,dec y:word,dec
+cop $18 COP_ENTER_WORLD_MAP2       place:byte arrival:byte x:word,dec y:word,dec
+cop $19 COP_SET_RETURN_PLACES      map:word,hex3,of=Map facing:byte,of=Facing x:word,dec y:word,dec map2:word,hex3,of=Map facing2:byte,of=Facing x2:word,dec y2:word,dec
+
+# Text, talk
+cop $1A COP_CHOICE                 end menu:byte,dec table:ptr16
+cop $1B COP_SHOW_TEXT              text:ptr16
+cop $1C COP_SHOW_TEXT_FAR          bank:byte text:ptr16,bankat=bank
+cop $1D COP_START_TEXT             text:ptr16
+cop $1E COP_START_TEXT_FAR         bank:byte text:ptr16,bankat=bank
+cop $1F COP_RUN_TEXT
+cop $20 COP_WAIT_TEXT
+cop $21 COP_SET_TALK_SCRIPT        code:code16
+cop $22 COP_SWITCH_PARAM           first:byte,dec last:byte,dec target:code16,table
+cop $23 COP_FACE_TALKING_PLAYER    target:code16
+cop $24 COP_FACE_TALKING_PLAYER_ANIM  anim:byte target:code16
+cop $25 COP_RANDOM
+
+# Walking about
+cop $26 COP_WANDER                 xmin:byte,dec xmax:byte,dec ymin:byte,dec ymax:byte,dec
+cop $27 COP_WANDER_ANIM            walk:byte idle:byte xmin:byte,dec xmax:byte,dec ymin:byte,dec ymax:byte,dec
+cop $28 COP_SET_WANDER_STYLE       style:byte
+
+# Buttons
+cop $29 COP_ENABLE_BUTTONS         mask:word,bits=Pad
+cop $2A COP_DISABLE_BUTTONS        mask:word,bits=Pad
+cop $2B COP_IF_PAD_ALL             mask:word,bits=PadTest,bits=Pad target:code16
+cop $2C COP_IF_PAD_NONE            mask:word,bits=PadTest,bits=Pad target:code16
+cop $2D COP_IF_PAD_ALL_CALL        mask:word,bits=Pad return:code16 script:code24
+cop $2E COP_IF_PAD_ANY             mask:word,bits=Pad target:code16
+cop $2F COP_IF_PAD_NOT_ANY         mask:word,bits=Pad target:code16
+
+# Sound
+cop $30 COP_PLAY_SONG              song:byte,of=Song
+cop $31 COP_PLAY_SONG_B            song:byte,of=Song
+cop $32 COP_PLAY_MAP_SONG          song:byte,of=MapSong
+cop $33 COP_WAIT_SONG
+cop $34 COP_APU_COMMAND_F5         value:byte
+cop $35 COP_APU_COMMAND_F6         value:byte
+cop $36 COP_PLAY_SFX               sound:byte,of=Sound
+cop $37 COP_PLAY_SFX2              sound:byte,of=Sound
+cop $38 COP_PLAY_SFX_BOTH          sound2:byte,of=Sound sound3:byte,of=Sound
+
+# Walks, cells and tiles of the map
+cop $39 COP_WALK_TO_COLUMN         anim:byte vel:byte x:byte,dec
+cop $3A COP_WALK_TO_ROW            anim:byte vel:byte y:byte,dec
+cop $3B COP_OCCUPY_CELLS
+cop $3C COP_FREE_CELLS
+cop $3D COP_OCCUPY_CELLS_AT        absolute:byte,of=PlaceMode x:sbyte y:sbyte
+cop $3E COP_FREE_CELLS_AT          absolute:byte,of=PlaceMode x:sbyte y:sbyte
+cop $3F COP_SET_CELL_ATTR          attr:byte,bits=CellPlace,of=TileType x:sbyte y:sbyte
+cop $40 COP_CLEAR_CELL_ATTR        absolute:byte,of=PlaceMode x:sbyte y:sbyte
+cop $41 COP_IF_TILE_HERE           tile:word,hex3 target:code16
+cop $42 COP_IF_TILE_AT             dx:sbyte dy:sbyte tile:word,hex3 target:code16
+cop $43 COP_SET_TILE               x:byte,dec y:byte,dec tile:word,bits=TileLayer
+cop $44 COP_SET_TILE_AT            dx:sbyte dy:sbyte tile:word,bits=TileLayer
+cop $45 COP_RESTORE_TILE
+cop $46 COP_COPY_TILE_BLOCK        lastColumn:byte,dec lastRow:byte sx:byte,dec sy:byte,dec dx:byte,dec dy:byte,dec wait:byte,dec
+
+# Deleting by flags and map; variables
+cop $47 COP_DELETE_IF_FLAGS        flag:word,hex3,list=$7000,of=StoryFlag,bits=FlagJoin
+cop $48 COP_DELETE_IF_FLAG         flag:word,hex3,bits=FlagState,of=StoryFlag
+cop $49 COP_DELETE_IF_MAP          map:word,hex3,bits=MapTest,of=Map
+cop $4A COP_IF_VAR                 var:byte,bits=Compare,of=GameVar bcd:word target:code16
+cop $4B COP_CHANGE_VAR             var:byte,bits=VarChange,of=GameVar bcd:word
+cop $4C COP_IF_VAR2                var:byte,bits=Compare,of=GameVar bcd:word target:code16
+cop $4D COP_CHANGE_VAR2            var:byte,bits=VarChange,of=GameVar bcd:word
+
+# HDMA and waves
+cop $4E COP_ADD_HDMA               table:ptr24 register:byte,page=$21
+cop $4F COP_ADD_HDMA_INDIRECT      table:ptr24 register:byte,page=$21
+cop $50 COP_WAVE_INIT              buffer:ptr16,bank=7E lines:byte,dec
+cop $51 COP_WAVE_ROWS_X            layer:byte,of=WaveLayer
+cop $52 COP_WAVE_ROWS_Y            layer:byte,of=WaveLayer
+cop $53 COP_WAVE_STEP              frames:byte,dec layer:byte,of=WaveLayer
+
+# Items, money
+cop $54 COP_GIVE_ITEM              item:byte,of=ItemNumber target:code16
+cop $55 COP_TAKE_ITEM              item:byte,of=ItemNumber
+cop $56 COP_IF_NO_ROOM_FOR_ITEM    item:byte,of=ItemNumber target:code16
+cop $57 COP_IF_HAS_ITEM            item:byte,of=ItemNumber target:code16
+cop $58 COP_IF_ITEM_SELECTED       item:byte,of=ItemNumber target:code16
+cop $59 COP_WAIT_ON_SCREEN         frames:byte,dec
+cop $5A COP_COPY_PALETTE           bank:byte source:ptr16,bankat=bank color:byte count:byte,dec
+cop $5B COP_DECOMPRESS             source:ptr24 dest:ptr16,bank=7E
+cop $5C COP_ADD_MONEY              bcd:long
+cop $5D COP_PAY_MONEY              bcd:long target:code16
+cop $5E COP_IF_MONEY               bcd:long cond:byte,of=Compare target:code16
+cop $5F COP_SWITCH_PLAYER_FACING   down:code16 up:code16 left:code16 right:code16
+cop $60 COP_GIVE_ITEM_POSE         item:byte,of=ItemNumber hideTime:word,dec song:byte,of=Song
+
+# The player and the actor in front of others
+cop $61 COP_IF_PAD_DIR_MOVE_PLAYER dir:byte,of=Facing straight:byte minus:byte plus:byte target:code16
+cop $62 COP_SET_STUN_TIMER         frames:byte,dec
+cop $63 COP_WINDOW_EFFECT_ACTOR    kind:byte size:byte,dec
+cop $64 COP_WINDOW_EFFECT          kind:byte size:byte,dec
+cop $65 COP_SET_HIT_SCRIPTS        onHit:code16,none=$FFFF onBreak:code24
+cop $66 COP_RUN_BREAK_SCRIPT       end
+cop $67 COP_LOAD_CIRCLE            shape:byte
+cop $68 COP_CIRCLE_AT_ACTOR_LOOP   end
+cop $69 COP_CIRCLE_AT_ACTOR
+cop $6A COP_START_CIRCLE           shape:byte growth:sbyte
+cop $6B COP_SHOW_TEXT2             text:ptr16
+cop $6C COP_SHOW_TEXT2_FAR         bank:byte text:ptr16,bankat=bank
+cop $6D COP_RUN_TEXT2
+cop $6E COP_WAIT_TEXT2
+cop $6F COP_SHAKE_SCREEN
+cop $70 COP_FOLLOW_ACTOR           cell:ptr16,bank=7E anims:ptr16
+cop $71 COP_IF_PLAYER_BUSY         requests:word states:word,bits=PlayerState target:code16
+cop $72 COP_START_BEAM             type:word size:byte,dec
+cop $73 COP_RAMP_BEAM              delta:sbyte limit:word,dec
+cop $74 COP_SET_SPELL_REACTION     spell:byte,of=Spell action:code16,hex3,of=StoryFlag,none=0-$7FFF
+cop $75 COP_SET_TALK_TEXT          flag:word,hex3,of=StoryFlag choice:code16
+cop $76 COP_WRITE_PPU              register:byte,page=$21 value:byte
+cop $77 COP_SHOW_NUMBER2
+cop $78 COP_WRITE_PPU_VAR          register:byte,page=$21
+
+# Animation: loops first, then the number of the animation, the velocity and the graphics set
+cop $80 COP_ANIM                   anim:byte
+cop $81 COP_ANIM_VEL               anim:byte
+cop $82 COP_ANIM_VEL2              anim:byte vel:byte
+cop $83 COP_ANIM_GFX               anim:byte set:byte
+cop $84 COP_ANIM_VEL_GFX           anim:byte vel:byte set:byte
+cop $85 COP_ANIM_LOOP              loops:byte,dec anim:byte
+cop $86 COP_ANIM_VEL_LOOP          loops:byte,dec anim:byte
+cop $87 COP_ANIM_VEL2_LOOP         loops:byte,dec anim:byte vel:byte
+cop $88 COP_ANIM_GFX_LOOP          loops:byte,dec anim:byte set:byte
+cop $89 COP_ANIM_VEL_GFX_LOOP      loops:byte,dec anim:byte vel:byte set:byte
+cop $8A COP_PAL_ANIM               anim:byte
+cop $8B COP_PAL_ANIM_LOOP          loops:byte,dec anim:byte
+cop $8C COP_TILE_ANIM              anim:byte
+cop $8D COP_TILE_ANIM_LOOP         loops:byte,dec anim:byte
+cop $8E COP_ANIM_WAIT
+cop $8F COP_ANIM_LOOP_WAIT
+cop $90 COP_MOVE_WAIT
+cop $91 COP_ANIM_FOREVER           end
+cop $92 COP_ANIM_UNTIL_OFF_SCREEN  end
+cop $93 COP_PAL_ANIM_WAIT
+cop $94 COP_PAL_ANIM_LOOP_WAIT
+cop $95 COP_TILE_ANIM_WAIT
+cop $96 COP_TILE_ANIM_LOOP_WAIT
+cop $97 COP_FADE_TO_PALETTE        palette:ptr24 bytes:word offset:word wait:byte,dec
+cop $98 COP_ADD_TO_PALETTE         red:word green:word blue:word bytes:word offset:word
+
+# New actors and tasks
+cop $99 COP_SPAWN_FIRST            script:code24 flags:word,bits=ActorFlag
+cop $9A COP_SPAWN_BEFORE           script:code24
+cop $9B COP_SPAWN_BEFORE_FLAGS     script:code24 flags:word,bits=ActorFlag
+cop $9C COP_SPAWN_BEFORE_AT        script:code24 dx:sword dy:sword
+cop $9D COP_SPAWN_BEFORE_AT_FLAGS  script:code24 dx:sword dy:sword flags:word,bits=ActorFlag
+cop $9E COP_SPAWN_BEFORE_POS       script:code24 x:word,dec y:word,dec
+cop $9F COP_SPAWN_BEFORE_POS_FLAGS script:code24 x:word,dec y:word,dec flags:word,bits=ActorFlag
+cop $A0 COP_SPAWN_LAST             script:code24 flags:word,bits=ActorFlag
+cop $A1 COP_SPAWN_AFTER            script:code24
+cop $A2 COP_SPAWN_AFTER_FLAGS      script:code24 flags:word,bits=ActorFlag
+cop $A3 COP_SPAWN_AFTER_AT         script:code24 dx:sword dy:sword
+cop $A4 COP_SPAWN_AFTER_AT_FLAGS   script:code24 dx:sword dy:sword flags:word,bits=ActorFlag
+cop $A5 COP_SPAWN_AFTER_POS        script:code24 x:word,dec y:word,dec
+cop $A6 COP_SPAWN_AFTER_POS_FLAGS  script:code24 x:word,dec y:word,dec flags:word,bits=ActorFlag
+cop $A7 COP_DELETE
+cop $A8 COP_DELETE_CHILDREN        keepSelf:byte,of=DeleteChildren
+cop $A9 COP_TASK_FIRST             script:code24
+cop $AA COP_TASK                   script:code24
+cop $AB COP_TASK_FLAGS             script:code24 flags:word,bits=TaskFlag
+cop $AC COP_TASK_PARAM             param:byte script:code24
+cop $AD COP_TASK_PARAM_FLAGS       param:byte script:code24 flags:word,bits=TaskFlag
+cop $AE COP_DELETE_TASK
+
+# Movement and look
+cop $AF COP_SET_VELOCITY           vel:byte
+cop $B0 COP_SET_VELOCITY_TABLE     table:byte
+cop $B0 COP_SET_VELOCITY_TABLE     when8=$FF table:byte,of=VelocityTable lists:ptr24
+cop $B1 COP_MOVE_X                 dx:sword
+cop $B2 COP_MOVE_Y                 dy:sword
+cop $B3 COP_MOVE_XY                dx:sword dy:sword
+cop $B4 COP_FLIP_VON
+cop $B5 COP_FLIP_VOFF
+cop $B6 COP_FLIP_HOFF
+cop $B7 COP_FLIP_HON
+cop $B8 COP_TOGGLE_FLIP_H
+cop $B9 COP_TOGGLE_FLIP_V
+cop $BA COP_SET_PRIORITY           bits:byte,of=SpritePriority
+cop $BB COP_SET_PALETTE            bits:byte,of=SpritePalette
+
+# Where the script goes on
+cop $BC COP_LABEL
+cop $BD COP_YIELD
+cop $BE COP_GOTO_WAIT              end script:code24 frames:word,dec
+cop $BF COP_GOTO_YIELD             end script:code24
+cop $C0 COP_SET_RESUME             script:code24
+cop $C1 COP_WAIT                   frames:word,dec
+
+# Closed ways. The four of the player have three more words in scripts of the world map; one word when the next COP follows at once
+cop $C2 COP_IF_BLOCKED_UP          target:code16
+cop $C3 COP_IF_BLOCKED_DOWN        target:code16
+cop $C4 COP_IF_BLOCKED_LEFT        target:code16
+cop $C5 COP_IF_BLOCKED_RIGHT       target:code16
+cop $C6 COP_TEST_CELLS
+cop $C7 COP_IF_PLAYER_BLOCKED_UP   target:code16 left:code16 right:code16 landing:code16
+cop $C7 COP_IF_PLAYER_BLOCKED_UP   when8@2=$02 target:code16
+cop $C8 COP_IF_PLAYER_BLOCKED_DOWN target:code16 left:code16 right:code16 landing:code16
+cop $C8 COP_IF_PLAYER_BLOCKED_DOWN when8@2=$02 target:code16
+cop $C9 COP_IF_PLAYER_BLOCKED_LEFT target:code16 up:code16 down:code16 landing:code16
+cop $C9 COP_IF_PLAYER_BLOCKED_LEFT when8@2=$02 target:code16
+cop $CA COP_IF_PLAYER_BLOCKED_RIGHT target:code16 up:code16 down:code16 landing:code16
+cop $CA COP_IF_PLAYER_BLOCKED_RIGHT when8@2=$02 target:code16
+cop $CB COP_SET_PLAYER_SCRIPT      mode:byte,bits=PlayerScript,bits=PlayerMove script:code24
+
+# Moves over several frames
+cop $CC COP_MOVE_TO_INIT           more:byte,dec anim:byte speed:byte,dec limit:byte,dec,of=MoveLimit vel:byte,of=Velocity
+cop $CD COP_MOVE_TO_STEP
+cop $CE COP_CHASE_INIT             frames:word,dec unused:word cell:ptr16,bank=7E turnTime:byte,dec speed:word
+cop $CE COP_CHASE_INIT             when16=0 again:word,dec frames:word,dec speed:word
+cop $CF COP_CHASE_STEP
+cop $D0 COP_ORBIT_INIT             anim:word cell:ptr16,bank=7E dx:sword dy:sword angle:word radius:word,dec angleStep:sbyte radiusStep:sbyte until:word,dec,bits=OrbitEnd
+cop $D1 COP_ORBIT_STEP
+cop $D2 COP_IF_PLAYER_IN_SIGHT     beside:byte,dec ahead:byte,dec facing:byte,of=Sight target:code16
+cop $D3 COP_SWITCH_PLAYER_X        end near:word,dec left:code16 middle:code16 right:code16
+cop $D4 COP_SWITCH_PLAYER_Y        end near:word,dec above:code16 middle:code16 below:code16
+cop $D5 COP_SHOW_NUMBER            dy:sbyte attr:byte
+cop $D6 COP_IF_PLAYER_WITHIN       distance:byte,dec target:code16
+cop $D7 COP_SWITCH_PLAYER_AXIS     end horizontal:code16 vertical:code16
+cop $D8 COP_SET_FRAME_SET          frames:ptr24
+cop $D9 COP_SET_STATS              monster:byte,bits=StatsMode
+cop $DA COP_SET_WALL_SCRIPTS       script:code16
+cop $DB COP_STEP_TO_PLAYER         walk:byte idle:byte vel:byte flag:word,hex3,of=StoryFlag target:code16
+cop $DC COP_MOVE_CAMERA            again:byte,of=CameraMove absolute:byte,of=PlaceMode x:sbyte y:sbyte vel:byte
+cop $DD COP_MOVE_CAMERA_TARGET     again:byte,of=CameraMove absolute:byte,of=PlaceMode x:sbyte y:sbyte vel:byte
+cop $DD COP_MOVE_CAMERA_TARGET     when8=0 again:byte,of=CameraMove absolute:byte,of=PlaceMode x0:sbyte y0:sbyte x:sbyte y:sbyte vel:byte
+cop $DE COP_END_CAMERA_MOVE        vel:byte
+cop $DF COP_START_PLAYER_SCRIPT    script:code24
+cop $E0 COP_TILE_ANIM_HIGH         anim:byte
+cop $E1 COP_TILE_ANIM_HIGH_LOOP    loops:byte,dec anim:byte
+cop $E2 COP_TILE_ANIM_HIGH_WAIT
+cop $E3 COP_TILE_ANIM_HIGH_LOOP_WAIT
+cop $E4 COP_ANIM_WAIT_LIVE
+cop $E5 COP_ANIM_LOOP_WAIT_LIVE
+
+# Families, colours, arcs
+cop $E6 COP_SPAWN_FAMILY           script:code24
+cop $E7 COP_SPAWN_FAMILY_FLAGS     script:code24 flags:word,bits=ActorFlag
+cop $E8 COP_SPAWN_FAMILY_AT_FLAGS  script:code24 dx:sword dy:sword flags:word,bits=ActorFlag
+cop $E9 COP_SPAWN_FAMILY_POS_FLAGS script:code24 x:word,dec y:word,dec flags:word,bits=ActorFlag
+cop $EA COP_SPAWN_FAMILY_BEFORE    script:code24
+cop $EB COP_DELETE_FAMILY
+cop $EC COP_CROSS_FADE             from:ptr24 to:ptr24 count:byte,dec color:byte
+cop $ED COP_ARC_INIT               anim:byte dx:sword dy:sword
+cop $EE COP_ARC_STEP               step:byte,dec
+cop $EF COP_DELETE_IF_SPELL_OVER   spell:byte,of=Spell

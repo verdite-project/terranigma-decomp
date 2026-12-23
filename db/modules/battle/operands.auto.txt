@@ -1,6 +1,6 @@
 # Operand expressions derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
-C5:D2BF .loword(Extra_PaletteF3DDB2)  # ptrimm, seeds.txt:387
+C5:D2BF .loword(Extra_PaletteF3DDB2)  # ptrimm, seeds.txt:155
 C5:E3DA .loword(Coin_Script)  # ptrimm, trace.txt:1956
 C5:E44A .loword(Death_FamilyScript)  # ptrimm, trace.txt:1957
 C5:E626 .loword(NumberSprite_DrawDigits-1)  # retaddr pushed for RTS/RTL, $E649+1 is a labelled instruction
@@ -28,7 +28,7 @@ CD:D827 .loword(Player_Slide)  # ptrimm, trace.txt:1968
 CD:D97F .loword(Carried_HoldAtPlayer)  # ptrimm, trace.txt:1969
 CD:DA1E .loword(Carried_Idle)  # ptrimm, trace.txt:1970
 CD:DA80 .loword(Carried_Idle)  # ptrimm, trace.txt:1971
-CD:EB99 .loword(Overlay_Screen000)  # ptrimm, seeds.txt:428
-CD:EBD0 .loword(Overlay_Screen000+1024)  # ptrimm, seeds.txt:429
+CD:EB99 .loword(Overlay_Screen000)  # ptrimm, seeds.txt:196
+CD:EBD0 .loword(Overlay_Screen000+1024)  # ptrimm, seeds.txt:197
 CD:EBF1 .loword(Extra_PaletteAnimsDC8000)  # ptrimm, trace.txt:1043
 CD:F3A3 .loword(Extra_PaletteAnimsDC8000)  # ptrimm, trace.txt:1047

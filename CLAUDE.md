@@ -47,4 +47,4 @@ use at most 4 worker processes each.
     make check BUILD=build/<you>                                 before every commit
 
 `COP #n` is the game's system call: 80:8378 takes n through the table at 80:83B2, parameters follow the instruction
-(`cop` lines in `db/seeds.txt`; lengths derived by `tools/game/cops.py`).
+(names and parameters in `db/services.txt`; `tools/game/cops.py` checks them against the code).

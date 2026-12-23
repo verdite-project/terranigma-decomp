@@ -25,6 +25,7 @@ def parts(build):
     yield "kit", [py, "tools/kit.py", "verify"]
     yield "trace", [py, "tools/dis/trace.py", "--check"]
     yield "lint", [py, "tools/lint.py"]
+    yield "cop-doc", [py, "tools/game/cops.py", "doc", "--check"]
     yield "shiftcheck", [py, "tools/dis/shiftcheck.py", "selftest"]
     yield "build", [py, "tools/build.py", "--build-dir", build]
     for name in test_classes():

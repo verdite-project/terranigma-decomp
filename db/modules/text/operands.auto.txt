@@ -1,9 +1,9 @@
 # Operand expressions derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
-C5:80B9 .loword(BannerTexts+4)  # ptrimm, seeds.txt:457
-C5:80FA .loword(WindowColors1)  # ptrimm, seeds.txt:382
+C5:80B9 .loword(BannerTexts+4)  # ptrimm, seeds.txt:225
+C5:80FA .loword(WindowColors1)  # ptrimm, seeds.txt:150
 C5:8102 ^WindowColors1  # ptrarg bank of the call at C5:8106
-C5:810A .loword(WindowColors1b)  # ptrimm, seeds.txt:383
+C5:810A .loword(WindowColors1b)  # ptrimm, seeds.txt:151
 C5:8112 ^WindowColors1b  # ptrarg bank of the call at C5:8116
 C5:811E .loword(WindowColors2)  # ptrimm, trace.txt:10
 C5:8126 ^WindowColors2  # ptrarg bank of the call at C5:812A
@@ -13,20 +13,20 @@ C5:813F .loword(WindowColors3)  # ptrimm, trace.txt:12
 C5:8147 ^WindowColors3  # ptrarg bank of the call at C5:814B
 C5:814F .loword(WindowColors3b)  # ptrimm, trace.txt:13
 C5:8157 ^WindowColors3b  # ptrarg bank of the call at C5:815B
-C5:850A .loword(PlaceRecords)  # ptrimm, seeds.txt:360
-C5:8515 .loword(PlaceRecordsMap3)  # ptrimm, seeds.txt:361
-C5:85B0 .loword(TextCodeLengths)  # ptrimm, seeds.txt:458
+C5:850A .loword(PlaceRecords)  # ptrimm, seeds.txt:128
+C5:8515 .loword(PlaceRecordsMap3)  # ptrimm, seeds.txt:129
+C5:85B0 .loword(TextCodeLengths)  # ptrimm, seeds.txt:226
 C5:85B5 ^TextCodeLengths  # ptr24 bank byte of the pointer at C5:85B0
-C5:86DD .loword(Font)  # ptrimm, seeds.txt:430
-C5:872F .loword(Font)  # ptrimm, seeds.txt:384
-C5:8A58 .loword(TextCursor)  # ptrimm, seeds.txt:431
+C5:86DD .loword(Font)  # ptrimm, seeds.txt:198
+C5:872F .loword(Font)  # ptrimm, seeds.txt:152
+C5:8A58 .loword(TextCursor)  # ptrimm, seeds.txt:199
 C5:8DB9 .loword(data_F2E26C)  # ptrimm, trace.txt:680
 C5:8DC7 .loword(data_F2E26C)  # ptrimm, trace.txt:681
 C5:8E56 .loword(data_F2E26C)  # ptrimm, trace.txt:682
 C5:8EAB .loword(data_F2E26C)  # ptrimm, trace.txt:683
-C5:936B .loword(Font)  # ptrimm, seeds.txt:432
-C5:93B2 .loword(Font)  # ptrimm, seeds.txt:385
-C5:9EF3 .loword(TextCursor)  # ptrimm, seeds.txt:386
-C5:9FC8 .loword(ChoiceMenus)  # ptrimm, seeds.txt:362
-C5:A027 .loword(ChoiceMenus)  # ptrimm, seeds.txt:363
-C5:A051 .loword(ChoiceMenus)  # ptrimm, seeds.txt:364
+C5:936B .loword(Font)  # ptrimm, seeds.txt:200
+C5:93B2 .loword(Font)  # ptrimm, seeds.txt:153
+C5:9EF3 .loword(TextCursor)  # ptrimm, seeds.txt:154
+C5:9FC8 .loword(ChoiceMenus)  # ptrimm, seeds.txt:130
+C5:A027 .loword(ChoiceMenus)  # ptrimm, seeds.txt:131
+C5:A051 .loword(ChoiceMenus)  # ptrimm, seeds.txt:132

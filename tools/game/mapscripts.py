@@ -379,7 +379,7 @@ class Reader:
             elif field == "item":
                 facts.append(({0x54: "give", 0x60: "give", 0x55: "take"}.get(n, "has"), v))
                 out.append("%02X %s" % (v, self.items.get(v, "")))
-            elif field == "map":
+            elif field in ("map", "map2"):
                 facts.append(({0x14: "go"}.get(n, "map"), v & 0x7FFF))
                 out.append("%s%03X" % ("not " if v & 0x8000 else "", v & 0x7FFF))
             elif field == "mask":

@@ -1,12 +1,12 @@
 # Operand expressions derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
-C7:98F9 .loword(WorldView_Haze)  # ptrimm, seeds.txt:515
-C7:9905 .loword(WorldView_Sky)  # ptrimm, seeds.txt:516
-C7:9911 .loword(WorldView_Layers)  # ptrimm, seeds.txt:517
-C7:AC16 .loword(SineBytes)  # ptrimm, seeds.txt:507
-C7:AD22 .loword(SineBytes)  # ptrimm, seeds.txt:508
-C7:B39F .loword(SpellFx_Window2)  # ptrimm, seeds.txt:518
-C7:B3B0 .loword(SpellFx_Window0)  # ptrimm, seeds.txt:519
-C7:B3C1 .loword(SpellFx_Window1)  # ptrimm, seeds.txt:520
-C7:B3D2 .loword(SpellFx_WindowClosed)  # ptrimm, seeds.txt:521
+C7:98F9 .loword(WorldView_Haze)  # ptrimm, seeds.txt:283
+C7:9905 .loword(WorldView_Sky)  # ptrimm, seeds.txt:284
+C7:9911 .loword(WorldView_Layers)  # ptrimm, seeds.txt:285
+C7:AC16 .loword(SineBytes)  # ptrimm, seeds.txt:275
+C7:AD22 .loword(SineBytes)  # ptrimm, seeds.txt:276
+C7:B39F .loword(SpellFx_Window2)  # ptrimm, seeds.txt:286
+C7:B3B0 .loword(SpellFx_Window0)  # ptrimm, seeds.txt:287
+C7:B3C1 .loword(SpellFx_Window1)  # ptrimm, seeds.txt:288
+C7:B3D2 .loword(SpellFx_WindowClosed)  # ptrimm, seeds.txt:289
 C7:B79A .loword(SpellFx_StretchShow)  # ptrimm, trace.txt:1961
