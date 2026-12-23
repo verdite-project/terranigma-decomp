@@ -1,0 +1,597 @@
+# Code map written by tools/dis/trace.py -- do not edit by hand.
+# Change the seeds (db/seeds.txt, trace.txt in this directory) and re-run the tracer.
+# code <range> <A width> <index width> <tier>   tier 1 = reached from a vector or a
+#   hand-verified seed, tier 2/3 = heuristic (see docs/database.md)
+# jumptable <range> ...  16-bit code pointers read by the dispatch at site= (minus1: the byte before,
+#   as RTS takes it)
+# immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
+#   (minus1: of the byte before it)
+# copargs <COP or BRK> +<n> ...  n bytes of parameters behind it; addresses among them at these offsets
+code D3:8003-D3:800F m16 x16 t1
+copargs D3:800D +3 bank=93
+code D3:8012-D3:8014 m16 x16 t1
+copargs D3:8012 +2 bank=93
+code D3:8016-D3:8018 m16 x16 t1
+copargs D3:8016 +4 bank=93 ptr24=0
+code D3:801C-D3:801E m16 x16 t1
+copargs D3:801C +4 bank=93 ptr24=0
+code D3:8022-D3:8023 m16 x16 t1
+code D3:8028-D3:802A m16 x16 t1
+copargs D3:8028 +2 bank=93
+code D3:802C-D3:803B m16 x16 t1
+copargs D3:8039 +8 bank=93 code16=2,4,6 end
+code D3:8043-D3:8048 m16 x16 t1
+copargs D3:8046 +1 bank=93
+code D3:8049-D3:804D m16 x16 t1
+copargs D3:804B +2 bank=93 code16=0
+code D3:804F-D3:8058 m16 x16 t1
+copargs D3:8056 +8 bank=93 code16=2,4,6 end
+code D3:8060-D3:8064 m16 x16 t1
+copargs D3:8062 +1 bank=93
+code D3:8065-D3:806D m16 x16 t1
+copargs D3:806B +1 bank=93
+code D3:806E-D3:8072 m16 x16 t1
+code D3:8077-D3:8079 m16 x16 t1
+copargs D3:8077 +2 bank=93
+code D3:807B-D3:808A m16 x16 t1
+copargs D3:8088 +8 bank=93 code16=2,4,6 end
+code D3:8092-D3:8097 m16 x16 t1
+copargs D3:8095 +1 bank=93
+code D3:8098-D3:809C m16 x16 t1
+copargs D3:809A +2 bank=93 code16=0
+code D3:809E-D3:80A7 m16 x16 t1
+copargs D3:80A5 +8 bank=93 code16=2,4,6 end
+code D3:80AF-D3:80B1 m16 x16 t1
+copargs D3:80AF +1 bank=93
+code D3:80B2-D3:80B8 m16 x16 t1
+copargs D3:80B6 +1 bank=93
+code D3:80B9-D3:80BF m16 x16 t1
+copargs D3:80BD +1 bank=93
+code D3:80C0-D3:80C2 m16 x16 t1
+copargs D3:80C0 +1 bank=93
+code D3:80C3-D3:80CE m16 x16 t1
+copargs D3:80CC +5 bank=93 code24=0
+code D3:80D3-D3:80D5 m16 x16 t1
+copargs D3:80D3 +5 bank=93 code24=0
+code D3:80DA-D3:80DC m16 x16 t1
+copargs D3:80DA +5 bank=93 code24=0
+code D3:80E1-D3:80E3 m16 x16 t1
+copargs D3:80E1 +5 bank=93 code24=0
+code D3:80E8-D3:80ED m16 x16 t1
+copargs D3:80EB +1 bank=93
+code D3:80EE-D3:80F5 m16 x16 t1
+copargs D3:80F3 +1 bank=93
+code D3:80F6-D3:80FD m16 x16 t1
+copargs D3:80FB +1 bank=93
+code D3:80FE-D3:8105 m16 x16 t1
+copargs D3:8103 +1 bank=93
+code D3:8106-D3:810B m16 x16 t1
+code D3:8110-D3:8112 m16 x16 t1
+copargs D3:8110 +5 bank=93 code24=0
+code D3:8117-D3:8124 m16 x16 t1
+copargs D3:8122 +7 bank=93 code16=5
+code D3:812B-D3:812E m16 x16 t1
+copargs D3:812C +3 bank=93 code24=0
+code D3:8131-D3:8139 m16 x16 t1
+copargs D3:8137 +3 bank=93
+code D3:813C-D3:814C m16 x16 t1
+copargs D3:814A +8 bank=93
+code D3:8154-D3:8157 m16 x16 t1
+code D3:815C-D3:815E m16 x16 t1
+copargs D3:815C +2 bank=93
+code D3:8160-D3:8162 m16 x16 t1
+copargs D3:8160 +2 bank=93
+code D3:8164-D3:8171 m16 x16 t1
+copargs D3:816F +3 bank=93 code24=0
+code D3:8174-D3:8176 m16 x16 t1
+copargs D3:8174 +2 bank=93
+code D3:8178-D3:817A m16 x16 t1
+copargs D3:8178 +2 bank=93 ptr16=0
+code D3:817C-D3:8180 m16 x16 t1
+copargs D3:817E +4 bank=93 code24=1
+code D3:8184-D3:8187 m16 x16 t1
+code D3:81C6-D3:81CA m16 x16 t1
+copargs D3:81C8 +7 bank=93 code16=5
+code D3:81D1-D3:81D4 m16 x16 t1
+copargs D3:81D2 +2 bank=93
+code D3:81D6-D3:81D9 m16 x16 t1
+code D3:81DE-D3:81E0 m16 x16 t1
+copargs D3:81DE +2 bank=93
+code D3:81E2-D3:81E6 m16 x16 t1
+copargs D3:81E4 +7 bank=93 code16=5
+code D3:81ED-D3:81F0 m16 x16 t1
+copargs D3:81EE +2 bank=93 ptr16=0
+code D3:81F2-D3:81F6 m16 x16 t1
+copargs D3:81F4 +3 bank=93
+code D3:81F9-D3:81FB m16 x16 t1
+copargs D3:81F9 +3 bank=93
+code D3:81FE-D3:8202 m16 x16 t1
+copargs D3:8200 +7 bank=93 code16=5
+code D3:8209-D3:820B m16 x16 t1
+copargs D3:8209 +7 bank=93 code16=5
+code D3:8212-D3:8215 m16 x16 t1
+copargs D3:8213 +4 bank=93 code16=2
+code D3:8219-D3:821C m16 x16 t1
+copargs D3:821A +2 bank=93 ptr16=0
+code D3:821E-D3:8223 m16 x16 t1
+copargs D3:8221 +2 bank=93
+code D3:8225-D3:8227 m16 x16 t1
+copargs D3:8225 +2 bank=93
+code D3:8229-D3:822B m16 x16 t1
+copargs D3:8229 +2 bank=93
+code D3:822D-D3:822F m16 x16 t1
+copargs D3:822D +2 bank=93
+code D3:8231-D3:8233 m16 x16 t1
+copargs D3:8231 +2 bank=93 ptr16=0
+code D3:8235-D3:8239 m16 x16 t1
+copargs D3:8237 +3 bank=93
+code D3:823C-D3:823E m16 x16 t1
+copargs D3:823C +3 bank=93
+code D3:8241-D3:8243 m16 x16 t1
+copargs D3:8241 +2 bank=93
+code D3:8245-D3:8248 m16 x16 t1
+code D3:824D-D3:824F m16 x16 t1
+copargs D3:824D +2 bank=93
+code D3:8251-D3:825C m16 x16 t1
+copargs D3:825A +1 bank=93
+code D3:825D-D3:825F m16 x16 t1
+copargs D3:825D +1 bank=93
+code D3:8260-D3:8266 m16 x16 t1
+copargs D3:8264 +2 bank=93
+code D3:8268-D3:826C m16 x16 t1
+copargs D3:826A +2 bank=93
+code D3:826E-D3:8274 m16 x16 t1
+copargs D3:8272 +1 bank=93
+code D3:8275-D3:8279 m16 x16 t1
+copargs D3:8277 +2 bank=93 ptr16=0
+code D3:827B-D3:827F m16 x16 t1
+copargs D3:827D +2 bank=93
+code D3:8281-D3:8283 m16 x16 t1
+copargs D3:8281 +2 bank=93
+code D3:8285-D3:828B m16 x16 t1
+copargs D3:8289 +2 bank=93
+code D3:828D-D3:8291 m16 x16 t1
+copargs D3:828F +1 bank=93
+code D3:8292-D3:8296 m16 x16 t1
+copargs D3:8294 +2 bank=93
+code D3:8298-D3:829B m16 x16 t1
+code D3:82A0-D3:82A2 m16 x16 t1
+copargs D3:82A0 +2 bank=93
+code D3:82A4-D3:82AF m16 x16 t1
+copargs D3:82AD +2 bank=93
+code D3:82B1-D3:82B3 m16 x16 t1
+copargs D3:82B1 +1 bank=93
+code D3:82B4-D3:82B6 m16 x16 t1
+copargs D3:82B4 +1 bank=93
+code D3:82B7-D3:82BB m16 x16 t1
+copargs D3:82B9 +1 bank=93
+code D3:82BC-D3:82C0 m16 x16 t1
+copargs D3:82BE +2 bank=93
+code D3:82C2-D3:82C4 m16 x16 t1
+copargs D3:82C2 +1 bank=93
+code D3:82C5-D3:82CA m16 x16 t1
+code D3:8496-D3:8498 m16 x16 t1
+copargs D3:8496 +2 bank=93
+code D3:849A-D3:849C m16 x16 t1
+copargs D3:849A +2 bank=93
+code D3:849E-D3:84A0 m16 x16 t1
+copargs D3:849E +14 bank=93
+code D3:84AE-D3:84B0 m16 x16 t1
+copargs D3:84AE +3 bank=93 code24=0
+code D3:84B3-D3:84B5 m16 x16 t1
+copargs D3:84B3 +2 bank=93
+code D3:84B7-D3:84B9 m16 x16 t1
+copargs D3:84B7 +2 bank=93 ptr16=0
+code D3:84BB-D3:84BF m16 x16 t1
+copargs D3:84BD +4 bank=93 code24=1
+code D3:84C3-D3:84C7 m16 x16 t1
+copargs D3:84C5 +7 bank=93 code16=5
+code D3:84CE-D3:84D1 m16 x16 t1
+copargs D3:84CF +2 bank=93 ptr16=0
+code D3:84D3-D3:84DA m16 x16 t1
+copargs D3:84D8 +3 bank=93
+code D3:84DD-D3:84E1 m16 x16 t1
+code D3:8543-D3:8545 m16 x16 t1
+copargs D3:8543 +2 bank=93
+code D3:8547-D3:8549 m16 x16 t1
+copargs D3:8547 +2 bank=93
+code D3:854B-D3:854D m16 x16 t1
+copargs D3:854B +2 bank=93 ptr16=0
+code D3:854F-D3:8553 m16 x16 t1
+copargs D3:8551 +2 bank=93
+code D3:8555-D3:8558 m16 x16 t1
+code D3:8608-D3:860A m16 x16 t1
+copargs D3:8608 +2 bank=93
+code D3:860C-D3:8610 m16 x16 t1
+copargs D3:860E +3 bank=93 code16=1
+code D3:8613-D3:8616 m16 x16 t1
+copargs D3:8614 +2 bank=93
+code D3:8618-D3:861A m16 x16 t1
+copargs D3:8618 +2 bank=93
+code D3:861C-D3:863A m16 x16 t1
+copargs D3:8638 +1 bank=93
+code D3:863B-D3:863F m16 x16 t1
+copargs D3:863D +1 bank=93
+code D3:8640-D3:8644 m16 x16 t1
+copargs D3:8642 +2 bank=93 ptr16=0
+code D3:8646-D3:864A m16 x16 t1
+copargs D3:8648 +1 bank=93
+code D3:864B-D3:864F m16 x16 t1
+copargs D3:864D +2 bank=93
+code D3:8651-D3:8654 m16 x16 t1
+code D3:86F1-D3:86F3 m16 x16 t1
+copargs D3:86F1 +3 bank=93
+code D3:86F6-D3:86F8 m16 x16 t1
+copargs D3:86F6 +7 bank=93 code16=5
+code D3:86FF-D3:8701 m16 x16 t1
+copargs D3:86FF +1 bank=93
+code D3:8702-D3:870A m16 x16 t1
+copargs D3:8708 +3 bank=93
+code D3:870D-D3:8715 m16 x16 t1
+copargs D3:8713 +1 bank=93
+code D3:8716-D3:871A m16 x16 t1
+copargs D3:8718 +2 bank=93 ptr16=0
+code D3:871C-D3:8720 m16 x16 t1
+copargs D3:871E +3 bank=93 ptr16=1 end
+jumptable D3:8723-D3:8729 bank=93 m16 x16
+code D3:8729-D3:872B m16 x16 t1
+copargs D3:8729 +2 bank=93 ptr16=0
+code D3:872D-D3:8733 m16 x16 t1
+copargs D3:8731 +1 bank=93
+code D3:8734-D3:8737 m16 x16 t1
+code D3:8892-D3:8894 m16 x16 t1
+copargs D3:8892 +2 bank=93
+code D3:8896-D3:889A m16 x16 t1
+copargs D3:8898 +2 bank=93 code16=0
+code D3:889C-D3:889E m16 x16 t1
+copargs D3:889C +2 bank=93 code16=0
+code D3:88A0-D3:88A2 m16 x16 t1
+copargs D3:88A0 +1 bank=93
+code D3:88A3-D3:88A9 m16 x16 t1
+copargs D3:88A7 +2 bank=93 code16=0
+code D3:88AB-D3:88C5 m16 x16 t1
+copargs D3:88C3 +4 bank=93 ptr16=2
+code D3:88C9-D3:88CC m16 x16 t1
+copargs D3:88CA +3 bank=93 code16=1
+code D3:88CF-D3:88D1 m16 x16 t1
+copargs D3:88CF +2 bank=93 ptr16=0
+code D3:88D3-D3:88D8 m16 x16 t1
+copargs D3:88D6 +2 bank=93 ptr16=0
+code D3:88DA-D3:88DE m16 x16 t1
+copargs D3:88DC +1 bank=93
+code D3:88DF-D3:88E1 m16 x16 t1
+copargs D3:88DF +2 bank=93
+code D3:88E3-D3:88E5 m16 x16 t1
+copargs D3:88E3 +3 bank=93 code24=0
+code D3:88E8-D3:88E9 m16 x16 t1
+code D3:8A63-D3:8A65 m16 x16 t1
+copargs D3:8A63 +2 bank=93
+code D3:8A67-D3:8A69 m16 x16 t1
+copargs D3:8A67 +2 bank=93
+code D3:8A6B-D3:8A6D m16 x16 t1
+copargs D3:8A6B +4 bank=93 code16=2
+code D3:8A71-D3:8A73 m16 x16 t1
+copargs D3:8A71 +2 bank=93
+code D3:8A75-D3:8A7F m16 x16 t1
+copargs D3:8A7D +2 bank=93
+code D3:8A81-D3:8A83 m16 x16 t1
+copargs D3:8A81 +3 bank=93 code24=0
+code D3:8A86-D3:8A8A m16 x16 t1
+copargs D3:8A88 +2 bank=93
+code D3:8A8C-D3:8A92 m16 x16 t1
+copargs D3:8A90 +2 bank=93
+code D3:8A94-D3:8A98 m16 x16 t1
+copargs D3:8A96 +2 bank=93 ptr16=0
+code D3:8A9A-D3:8A9E m16 x16 t1
+copargs D3:8A9C +4 bank=93 code24=1
+code D3:8AA2-D3:8AA4 m16 x16 t1
+copargs D3:8AA2 +2 bank=93 code16=0
+code D3:8AA6-D3:8AA8 m16 x16 t1
+copargs D3:8AA6 +3 bank=93
+code D3:8AAB-D3:8AB1 m16 x16 t1
+copargs D3:8AAF +2 bank=93 code16=0
+code D3:8AB3-D3:8AB7 m16 x16 t1
+copargs D3:8AB5 +3 bank=93
+code D3:8ABA-D3:8AC0 m16 x16 t1
+copargs D3:8ABE +2 bank=93 code16=0
+code D3:8AC2-D3:8AC6 m16 x16 t1
+copargs D3:8AC4 +3 bank=93
+code D3:8AC9-D3:8ACF m16 x16 t1
+copargs D3:8ACD +2 bank=93 code16=0
+code D3:8AD1-D3:8AD5 m16 x16 t1
+copargs D3:8AD3 +3 bank=93
+code D3:8AD8-D3:8ADE m16 x16 t1
+copargs D3:8ADC +2 bank=93 code16=0
+code D3:8AE0-D3:8AE4 m16 x16 t1
+copargs D3:8AE2 +3 bank=93
+code D3:8AE7-D3:8AED m16 x16 t1
+copargs D3:8AEB +2 bank=93 code16=0
+code D3:8AEF-D3:8AF3 m16 x16 t1
+copargs D3:8AF1 +3 bank=93
+code D3:8AF6-D3:8AFC m16 x16 t1
+copargs D3:8AFA +2 bank=93 code16=0
+code D3:8AFE-D3:8B02 m16 x16 t1
+copargs D3:8B00 +3 bank=93
+code D3:8B05-D3:8B0B m16 x16 t1
+copargs D3:8B09 +2 bank=93 code16=0
+code D3:8B0D-D3:8B11 m16 x16 t1
+copargs D3:8B0F +3 bank=93 code16=1
+code D3:8B14-D3:8B16 m16 x16 t1
+copargs D3:8B14 +1 bank=93
+code D3:8B17-D3:8B1D m16 x16 t1
+copargs D3:8B1B +3 bank=93
+code D3:8B20-D3:8B22 m16 x16 t1
+copargs D3:8B20 +3 bank=93 code24=0
+code D3:8B25-D3:8B27 m16 x16 t1
+copargs D3:8B25 +2 bank=93 ptr16=0
+code D3:8B29-D3:8B2F m16 x16 t1
+copargs D3:8B2D +3 bank=93
+code D3:8B32-D3:8B36 m16 x16 t1
+copargs D3:8B34 +2 bank=93
+code D3:8B38-D3:8B3A m16 x16 t1
+copargs D3:8B38 +4 bank=93 code24=1
+code D3:8B3E-D3:8B43 m16 x16 t1
+copargs D3:8B41 +2 bank=93 ptr16=0
+code D3:8B45-D3:8B48 m16 x16 t1
+code D3:8BC6-D3:8BC8 m16 x16 t1
+copargs D3:8BC6 +2 bank=93
+code D3:8BCA-D3:8BCC m16 x16 t1
+copargs D3:8BCA +2 bank=93
+code D3:8BCE-D3:8BD0 m16 x16 t1
+copargs D3:8BCE +2 bank=93
+code D3:8BD2-D3:8BD4 m16 x16 t1
+copargs D3:8BD2 +2 bank=93
+code D3:8BD6-D3:8BDB m16 x16 t1
+code D3:8BE0-D3:8BE2 m16 x16 t1
+copargs D3:8BE0 +2 bank=93
+code D3:8BE4-D3:8BE6 m16 x16 t1
+copargs D3:8BE4 +4 bank=93 code16=2
+code D3:8BEA-D3:8BEC m16 x16 t1
+copargs D3:8BEA +2 bank=93
+code D3:8BEE-D3:8BF0 m16 x16 t1
+copargs D3:8BEE +3 bank=93
+code D3:8BF3-D3:8C06 m16 x16 t1
+copargs D3:8C04 +1 bank=93
+code D3:8C07-D3:8C09 m16 x16 t1
+copargs D3:8C07 +3 bank=93
+code D3:8C0C-D3:8C19 m16 x16 t1
+copargs D3:8C17 +3 bank=93
+code D3:8C1C-D3:8C26 m16 x16 t1
+copargs D3:8C24 +3 bank=93 code16=1
+code D3:8C29-D3:8C2C m16 x16 t1
+copargs D3:8C2A +3 bank=93
+code D3:8C2F-D3:8C31 m16 x16 t1
+copargs D3:8C2F +2 bank=93
+code D3:8C33-D3:8C35 m16 x16 t1
+copargs D3:8C33 +2 bank=93
+code D3:8C37-D3:8C3B m16 x16 t1
+copargs D3:8C39 +2 bank=93
+code D3:8C3D-D3:8C41 m16 x16 t1
+copargs D3:8C3F +2 bank=93
+code D3:8C43-D3:8C47 m16 x16 t1
+copargs D3:8C45 +1 bank=93
+code D3:8C48-D3:8C4C m16 x16 t1
+copargs D3:8C4A +2 bank=93
+code D3:8C4E-D3:8C50 m16 x16 t1
+copargs D3:8C4E +2 bank=93
+code D3:8C52-D3:8C58 m16 x16 t1
+copargs D3:8C56 +2 bank=93
+code D3:8C5A-D3:8C5E m16 x16 t1
+copargs D3:8C5C +3 bank=93
+code D3:8C61-D3:8C66 m16 x16 t1
+code D3:8C6B-D3:8C6D m16 x16 t1
+copargs D3:8C6B +2 bank=93
+code D3:8C6F-D3:8C73 m16 x16 t1
+copargs D3:8C71 +1 bank=93
+code D3:8C74-D3:8C78 m16 x16 t1
+copargs D3:8C76 +4 bank=93 code16=2
+code D3:8C7C-D3:8C80 m16 x16 t1
+copargs D3:8C7E +3 bank=93 code24=0
+code D3:8C83-D3:8C85 m16 x16 t1
+copargs D3:8C83 +2 bank=93
+code D3:8C87-D3:8C89 m16 x16 t1
+copargs D3:8C87 +2 bank=93
+code D3:8C8B-D3:8C8D m16 x16 t1
+copargs D3:8C8B +2 bank=93
+code D3:8C8F-D3:8CB8 m16 x16 t1
+copargs D3:8CB6 +8 bank=93 ptr24=0,3
+code D3:8CC0-D3:8CD3 m16 x16 t1
+copargs D3:8CD1 +8 bank=93 ptr24=0,3
+code D3:8CDB-D3:8CDE m16 x16 t1
+code D3:8D03-D3:8D05 m16 x16 t1
+copargs D3:8D03 +2 bank=93
+code D3:8D07-D3:8D09 m16 x16 t1
+copargs D3:8D07 +2 bank=93
+code D3:8D0B-D3:8D13 m16 x16 t1
+copargs D3:8D11 +2 bank=93 ptr16=0
+code D3:8D15-D3:8D19 m16 x16 t1
+copargs D3:8D17 +2 bank=93
+code D3:8D1B-D3:8D1D m16 x16 t1
+copargs D3:8D1B +3 bank=93 code24=0
+code D3:8D20-D3:8D22 m16 x16 t1
+copargs D3:8D20 +2 bank=93
+code D3:8D24-D3:8D26 m16 x16 t1
+copargs D3:8D24 +2 bank=93
+code D3:8D28-D3:8D49 m16 x16 t1
+copargs D3:8D47 +2 bank=93
+code D3:8D4B-D3:8D4D m16 x16 t1
+copargs D3:8D4B +2 bank=93
+code D3:8D4F-D3:8D51 m16 x16 t1
+copargs D3:8D4F +3 bank=93 code24=0
+code D3:8D54-D3:8D56 m16 x16 t1
+copargs D3:8D54 +2 bank=93
+code D3:8D58-D3:8D5A m16 x16 t1
+copargs D3:8D58 +2 bank=93
+code D3:8D5C-D3:8D60 m16 x16 t1
+copargs D3:8D5E +2 bank=93 ptr16=0
+code D3:8D62-D3:8D66 m16 x16 t1
+copargs D3:8D64 +2 bank=93
+code D3:8D68-D3:8D6A m16 x16 t1
+copargs D3:8D68 +2 bank=93
+code D3:8D6C-D3:8D6E m16 x16 t1
+copargs D3:8D6C +1 bank=93
+code D3:8D6F-D3:8D73 m16 x16 t1
+copargs D3:8D71 +2 bank=93 ptr16=0
+code D3:8D75-D3:8D79 m16 x16 t1
+copargs D3:8D77 +2 bank=93
+code D3:8D7B-D3:8D7F m16 x16 t1
+copargs D3:8D7D +2 bank=93 ptr16=0
+code D3:8D81-D3:8D85 m16 x16 t1
+copargs D3:8D83 +1 bank=93
+code D3:8D86-D3:8D8A m16 x16 t1
+copargs D3:8D88 +1 bank=93
+code D3:8D8B-D3:8D8D m16 x16 t1
+copargs D3:8D8B +2 bank=93
+code D3:8D8F-D3:8D98 m16 x16 t1
+copargs D3:8D96 +2 bank=93
+code D3:8D9A-D3:8DAF m16 x16 t1
+copargs D3:8DAD +2 bank=93
+code D3:8DB1-D3:8DB5 m16 x16 t1
+copargs D3:8DB3 +2 bank=93 ptr16=0
+code D3:8DB7-D3:8DBD m16 x16 t1
+copargs D3:8DBB +2 bank=93
+code D3:8DBF-D3:8DC3 m16 x16 t1
+copargs D3:8DC1 +2 bank=93
+code D3:8DC5-D3:8DCB m16 x16 t1
+copargs D3:8DC9 +2 bank=93
+code D3:8DCD-D3:8DD1 m16 x16 t1
+copargs D3:8DCF +2 bank=93
+code D3:8DD3-D3:8DD7 m16 x16 t1
+copargs D3:8DD5 +2 bank=93 ptr16=0
+code D3:8DD9-D3:8DDD m16 x16 t1
+copargs D3:8DDB +2 bank=93
+code D3:8DDF-D3:8DE1 m16 x16 t1
+copargs D3:8DDF +2 bank=93 ptr16=0
+code D3:8DE3-D3:8DEE m16 x16 t1
+copargs D3:8DEC +2 bank=93
+code D3:8DF0-D3:8E05 m16 x16 t1
+copargs D3:8E03 +2 bank=93
+code D3:8E07-D3:8E0B m16 x16 t1
+copargs D3:8E09 +1 bank=93
+code D3:8E0C-D3:8E12 m16 x16 t1
+copargs D3:8E10 +3 bank=93
+code D3:8E15-D3:8E19 m16 x16 t1
+copargs D3:8E17 +2 bank=93
+code D3:8E1B-D3:8E1F m16 x16 t1
+copargs D3:8E1D +2 bank=93
+code D3:8E21-D3:8E25 m16 x16 t1
+copargs D3:8E23 +2 bank=93
+code D3:8E27-D3:8E2B m16 x16 t1
+copargs D3:8E29 +2 bank=93 ptr16=0
+code D3:8E2D-D3:8E31 m16 x16 t1
+copargs D3:8E2F +2 bank=93
+code D3:8E33-D3:8E35 m16 x16 t1
+copargs D3:8E33 +3 bank=93
+code D3:8E38-D3:8E3C m16 x16 t1
+copargs D3:8E3A +3 bank=93
+code D3:8E3F-D3:8E41 m16 x16 t1
+copargs D3:8E3F +2 bank=93
+code D3:8E43-D3:8E45 m16 x16 t1
+copargs D3:8E43 +2 bank=93
+code D3:8E47-D3:8E49 m16 x16 t1
+copargs D3:8E47 +2 bank=93
+code D3:8E4B-D3:8E4D m16 x16 t1
+copargs D3:8E4B +4 bank=93 code24=1
+code D3:8E51-D3:8E54 m16 x16 t1
+code D3:90F1-D3:90F3 m16 x16 t1
+copargs D3:90F1 +2 bank=93
+code D3:90F5-D3:90F7 m16 x16 t1
+copargs D3:90F5 +2 bank=93
+code D3:90F9-D3:90FB m16 x16 t1
+copargs D3:90F9 +2 bank=93
+code D3:90FD-D3:90FF m16 x16 t1
+copargs D3:90FD +2 bank=93
+code D3:9101-D3:9111 m16 x16 t1
+copargs D3:910F +2 bank=93
+code D3:9113-D3:9115 m16 x16 t1
+copargs D3:9113 +2 bank=93
+code D3:9117-D3:9119 m16 x16 t1
+copargs D3:9117 +3 bank=93 code24=0
+code D3:911C-D3:9120 m16 x16 t1
+copargs D3:911E +2 bank=93
+code D3:9122-D3:9126 m16 x16 t1
+copargs D3:9124 +2 bank=93
+code D3:9128-D3:912A m16 x16 t1
+copargs D3:9128 +2 bank=93 ptr16=0
+code D3:912C-D3:9132 m16 x16 t1
+copargs D3:9130 +2 bank=93
+code D3:9134-D3:9138 m16 x16 t1
+copargs D3:9136 +3 bank=93
+code D3:913B-D3:913F m16 x16 t1
+copargs D3:913D +4 bank=93 code24=1
+code D3:9143-D3:9145 m16 x16 t1
+copargs D3:9143 +8 bank=93
+code D3:914D-D3:9150 m16 x16 t1
+code D3:928A-D3:928C m16 x16 t1
+copargs D3:928A +2 bank=93
+code D3:928E-D3:9290 m16 x16 t1
+copargs D3:928E +2 bank=93
+code D3:9292-D3:9296 m16 x16 t1
+copargs D3:9294 +2 bank=93 code16=0
+code D3:9298-D3:929A m16 x16 t1
+copargs D3:9298 +2 bank=93 code16=0
+code D3:929C-D3:929E m16 x16 t1
+copargs D3:929C +1 bank=93
+code D3:929F-D3:92A5 m16 x16 t1
+copargs D3:92A3 +2 bank=93
+code D3:92A7-D3:92A9 m16 x16 t1
+copargs D3:92A7 +2 bank=93 ptr16=0
+code D3:92AB-D3:92AE m16 x16 t1
+code D3:9373-D3:9375 m16 x16 t1
+copargs D3:9373 +2 bank=93
+code D3:9377-D3:9379 m16 x16 t1
+copargs D3:9377 +2 bank=93
+code D3:937B-D3:937F m16 x16 t1
+copargs D3:937D +2 bank=93 code16=0
+code D3:9381-D3:9383 m16 x16 t1
+copargs D3:9381 +2 bank=93 code16=0
+code D3:9385-D3:9387 m16 x16 t1
+copargs D3:9385 +1 bank=93
+code D3:9388-D3:938E m16 x16 t1
+copargs D3:938C +2 bank=93 ptr16=0
+code D3:9390-D3:9393 m16 x16 t1
+code D3:9455-D3:9457 m16 x16 t1
+copargs D3:9455 +7 bank=93 code16=5
+code D3:945E-D3:9462 m16 x16 t1
+copargs D3:9460 +7 bank=93 code16=5
+code D3:9469-D3:9472 m16 x16 t1
+copargs D3:9470 +3 bank=93 code24=0
+code D3:9475-D3:9477 m16 x16 t1
+copargs D3:9475 +8 bank=93
+code D3:947F-D3:9482 m16 x16 t1
+code D3:9487-D3:9489 m16 x16 t1
+copargs D3:9487 +2 bank=93
+code D3:948B-D3:948F m16 x16 t1
+copargs D3:948D +2 bank=93 code16=0
+code D3:9491-D3:9496 m16 x16 t1
+copargs D3:9494 +2 bank=93 ptr16=0
+code D3:9498-D3:949B m16 x16 t1
+code D3:9550-D3:9552 m16 x16 t1
+copargs D3:9550 +2 bank=93
+code D3:9554-D3:9558 m16 x16 t1
+copargs D3:9556 +2 bank=93 code16=0
+code D3:955A-D3:955F m16 x16 t1
+copargs D3:955D +2 bank=93 ptr16=0
+code D3:9561-D3:9564 m16 x16 t1
+code D3:96DD-D3:96DF m16 x16 t1
+copargs D3:96DD +2 bank=93
+code D3:96E1-D3:96E3 m16 x16 t1
+copargs D3:96E1 +2 bank=93
+code D3:96E5-D3:96E9 m16 x16 t1
+copargs D3:96E7 +2 bank=93 code16=0
+code D3:96EB-D3:96ED m16 x16 t1
+copargs D3:96EB +2 bank=93 code16=0
+code D3:96EF-D3:96F1 m16 x16 t1
+copargs D3:96EF +1 bank=93
+code D3:96F2-D3:96F8 m16 x16 t1
+copargs D3:96F6 +2 bank=93
+code D3:96FA-D3:96FC m16 x16 t1
+copargs D3:96FA +2 bank=93 ptr16=0
+code D3:96FE-D3:9701 m16 x16 t1
+code D3:9878-D3:987A m16 x16 t1
+copargs D3:9878 +3 bank=93 code16=1
+code D3:987D-D3:9891 m16 x16 t1
+copargs D3:988F +2 bank=93
+code D3:9893-D3:9895 m16 x16 t1
+copargs D3:9893 +2 bank=93
+code D3:9897-D3:989C m16 x16 t1

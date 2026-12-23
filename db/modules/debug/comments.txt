@@ -1,0 +1,8 @@
+# <address> head|pre|eol <text>
+D3:E1E3 head Not used, no actor list names it: a person for tests. While they are on the map weapons heal. Four answers: nothing, the flight
+D3:E1E3 head scene, the ending, or experience and nearly all magic and arms.
+D3:E1E3 head Sets $0FE. Clears $0F3. Gives item $80, $A0, $A1, $A2, $A3, $A4, $A5, $A6, $A8, $81, $82, $83, $84, $85, $86, $01, $02, $03, $04,
+D3:E1E3 head $05, $06, $07, $08, $09, $0A, $0B, $0C, $0D, $0E, $0F. Goes to map $005.
+D3:E326 head Not used, no actor list names it: a second person for tests, who sends the hero with the flags for it to one of three places: Loire
+D3:E326 head ($0BE), the cave $12C, or the later Loire ($0F0).
+D3:E326 head Sets $15E, $08D, $07A, FLAG_TOWN_0DA_AFTER_DEEDS ($079), $407, $40B, $40C, $40D, $40E. Goes to map $0BE, $0F0.

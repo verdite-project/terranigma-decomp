@@ -1,0 +1,19 @@
+# <address> <kind> <name>     (docs/database.md of the toolkit)
+D3:DECA data SunCorridor_LightsHeader
+D3:DECF routine SunCorridor_LightsScript
+D3:DEDC routine SunCorridor_Light
+D3:DF35 table SunCorridor_LightParams
+D3:DF45 routine SunCorridor_LightArc1
+D3:DF51 routine SunCorridor_LightArc2
+D3:DF5D routine SunCorridor_LightArc3
+D3:DF69 routine SunCorridor_LightArc4
+D3:DF75 routine SunCorridor_LightArc5
+D3:DF81 routine SunCorridor_LightArc6
+D3:DF8D routine SunCorridor_LightArc7
+D3:DF99 routine SunCorridor_LightArc8
+D3:DFA5 routine SunCorridor_LightEnds
+D3:DFB6 data SunCorridor_VoiceHeader
+D3:DFBB routine SunCorridor_VoiceScript
+D3:E1C6 data SunCorridor_UnusedMonstersGoneHeader
+D3:E1CB routine SunCorridor_UnusedMonstersGoneScript
+D3:E1D7 local beaten

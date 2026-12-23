@@ -1,0 +1,13 @@
+# <address> head|pre|eol <text>
+D0:F292 head Map $094, the wall of writing on which life passes by: a flower comes up beside the lying hero, looks and waits ($001), flickers out
+D0:F292 head at $002.
+D0:F292 head Map $094.
+D0:F343 head Second: a yak, from $001; comes to the middle ($002, $003), goes at $004.
+D0:F343 head Map $094.
+D0:F3E7 head Third: a large bird, from $003; $005 calls the next, turns at $007, goes at $008.
+D0:F3E7 head Map $094.
+D0:F49F head Fourth: a small white animal, from $005; $006, goes at $007.
+D0:F49F head Map $094.
+D0:F51A head Fifth: a Huball, from $006, drives the others off ($007, $008) and stays in the middle; then the hero comes
+D0:F51A head (Revival_HuballHeroReturns), and it goes at $009.
+D0:F51A head Map $094. Goes to map $129.

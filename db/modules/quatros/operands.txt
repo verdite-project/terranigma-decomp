@@ -1,0 +1,5 @@
+# Operand expressions. Format: docs/database.md of the toolkit.
+# <address of the instruction> <expression>
+D4:EDC6 .loword(~AF_NO_TOUCH_ATTACK)
+D4:F32F AF2_TURNED
+D4:F3C8 .loword(~AF_ENEMY)

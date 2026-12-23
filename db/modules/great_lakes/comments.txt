@@ -1,0 +1,22 @@
+# <address> head|pre|eol <text>
+D1:B875 head Person on map $3B6 who walks about and looks for the anchor (item $49) under the Great Lakes.
+D1:B875 head Map $3B6.
+D1:B97E head Servas in the cavern $21B until FLAG_SERVAS_GOT_RING ($16B). With the ring ($4A) selected he takes it and fades away.
+D1:B97E head Map $21B Cavern. Tests FLAG_SERVAS_GOT_RING ($16B). Sets FLAG_SERVAS_GOT_RING ($16B). Takes item $4A.
+D1:BB55 head Map $23D, once: the camera shows the shadow in the water, and a voice calls for help; FLAG_LAKE_SHADOW_SEEN ($168).
+D1:BB55 head Map $23D. Tests FLAG_LAKE_SHADOW_SEEN ($168). Sets FLAG_LAKE_SHADOW_SEEN ($168).
+D1:BC35 head The shadow itself: swims away when FLAG_LAKE_SHADOW_SEEN ($168) is set.
+D1:BC35 head Map $23D. Tests FLAG_LAKE_SHADOW_SEEN ($168).
+D1:BC56 head Large air bubbles in pairs on maps $23A, $241 and $247. A pressed on one with item $7E carries the hero in it to the place that
+D1:BC56 head GreatLakes_BubbleTargets has for the parameter.
+D1:BC56 head Maps $23A (2), $241 (2), $247 (2).
+D1:BDA3 head Maps $23D and $247: carries the swimming hero (PS_SWIMMING) with the current of the water (table GreatLakes_CurrentZones) in every
+D1:BDA3 head frame, unless he has the anchor (item $49).
+D1:BDA3 head Maps $23D, $247.
+D1:BE3A head Wall on map $243 until FLAG_LAKE_WALL_BROKEN ($165): a hit breaks it, with splinters, and opens the way.
+D1:BE3A head Map $243. Tests FLAG_LAKE_WALL_BROKEN ($165). Sets FLAG_LAKE_WALL_BROKEN ($165), $29B.
+D1:BEE8 head The captive in the cave $24B behind the water, only between $1A1 and FLAG_LAKE_CAPTIVE_SAVED ($12B): thanks the hero, and both go to
+D1:BEE8 head map $3B9.
+D1:BEE8 head Map $24B. Tests FLAG_LAKE_CAPTIVE_SAVED ($12B), $1A1. Sets FLAG_LAKE_CAPTIVE_SAVED ($12B), $2C5. Goes to map $3B9.
+D1:BD86 head Where the bubble with parameter n takes the hero: x and y in pixels, two words each.
+D1:BE17 head Zones of the currents, seven words each: map, left, top, right, bottom in pixels, step in x and y. $FFFF ends the table.

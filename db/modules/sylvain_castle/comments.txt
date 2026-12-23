@@ -1,0 +1,108 @@
+# <address> head|pre|eol <text>
+D1:9138 head Left of three chandeliers over the gap of map $1E2, with a second actor for its other half. They hang high; once the winches of map
+D1:9138 head $1E9 show the right number (FLAG_WINCH1_RIGHT ($13C), FLAG_WINCH2_RIGHT ($13D), FLAG_WINCH3_RIGHT ($13E)) they hang $30 pixels
+D1:9138 head lower, the cell under them is free, and the hero can walk over them.
+D1:9138 head Map $1E2. Tests FLAG_WINCH1_RIGHT ($13C), FLAG_WINCH2_RIGHT ($13D), FLAG_WINCH3_RIGHT ($13E).
+D1:91A8 head The middle one.
+D1:91A8 head Map $1E2. Tests FLAG_WINCH1_RIGHT ($13C), FLAG_WINCH2_RIGHT ($13D), FLAG_WINCH3_RIGHT ($13E).
+D1:9218 head The right one.
+D1:9218 head Map $1E2. Tests FLAG_WINCH1_RIGHT ($13C), FLAG_WINCH2_RIGHT ($13D), FLAG_WINCH3_RIGHT ($13E).
+D1:9283 head Sets the attribute of the cell under the actor to 0. X = actor.
+D1:928E head Hall, once: in front of the portraits the camera goes up to the faces without eyes; FLAG_SYLVAIN_PORTRAITS_SEEN ($135).
+D1:928E head Map $1D8 Hall. Tests FLAG_SYLVAIN_PORTRAITS_SEEN ($135). Sets FLAG_SYLVAIN_PORTRAITS_SEEN ($135).
+D1:9368 head Armor on map $1DB until FLAG_SYLVAIN_KNIGHT_BEATEN ($298). It stands still until the ghost has gone into it ($002): palette fade,
+D1:9368 head song, and it fights as a monster (CE:A927).
+D1:9368 head Map $1DB. Tests FLAG_SYLVAIN_KNIGHT_BEATEN ($298).
+D1:93C0 head Map $1DB, once, when no monster is left: FLAG_SYLVAIN_KNIGHT_BEATEN ($298), and the stairs behind the knight appear step by step.
+D1:93C0 head Map $1DB. Tests FLAG_SYLVAIN_KNIGHT_BEATEN ($298). Sets FLAG_SYLVAIN_KNIGHT_BEATEN ($298).
+D1:949F head The nine books of the library by parameter: Columbus, a poem about four men (order of the jewels), work on the chandeliers and on
+D1:949F head the sewer (the two puzzles), two diaries of soldiers, Columbus's departure and return with the year that the winches want, an old
+D1:949F head lore.
+D1:949F head Map $1DC Library (9).
+D1:9CB4 head The King's diary in the royal room.
+D1:9CB4 head Map $1E3 Royalty.
+D1:9DCE head Chapel until FLAG_SYLVAIN_GHOST_JOINED ($149): when the hero is at the altar four skeletons wake ($002). After the fight a ghost
+D1:9DCE head appears and asks to come along. Yes: FLAG_SYLVAIN_GHOST_JOINED ($149), and it follows him.
+D1:9DCE head Map $1EA Chapel. Tests FLAG_SYLVAIN_GHOST_JOINED ($149). Sets FLAG_SYLVAIN_GHOST_JOINED ($149).
+D1:9F19 head The four skeletons of the chapel until FLAG_SYLVAIN_GHOST_JOINED ($149): they lie as pictures until $002, then they fight (CE:B76A).
+D1:9F19 head Map $1EA Chapel (4). Tests FLAG_SYLVAIN_GHOST_JOINED ($149).
+D1:9F3A head Task: fades a row of sprite colours to those of the skeletons, in $3C frames.
+D1:9F5A head The ghost behind the hero in the whole castle, between FLAG_SYLVAIN_GHOST_JOINED ($149) and FLAG_SYLVAIN_KNIGHT_BEATEN ($298). On
+D1:9F5A head map $1DB, near the armor, it speaks and flies into it; $002 wakes SylvainCastle_KnightScript.
+D1:9F5A head Maps $1D6 Castle, $1D8 Hall, $1D9, $1DA, $1DB, $1DC Library, $1E2, $1E3 Royalty, $1E4 Chapel, $1E5, $1E6 Chamber, $1E7, $1EA Chapel,
+D1:9F5A head $1EB. Tests FLAG_SYLVAIN_KNIGHT_BEATEN ($298), FLAG_SYLVAIN_GHOST_JOINED ($149).
+D1:A05C head Chamber $1E6: in the middle of the room it grows dark around the hero and a woman's voice asks for her children.
+D1:A05C head Map $1E6 Chamber.
+D1:A13B head Soul of an attendant to the Queen, set free from the left thing in the chamber; talks and vanishes.
+D1:A13B head Map $1E6 Chamber.
+D1:A1C0 head The same on the right.
+D1:A1C0 head Map $1E6 Chamber.
+D1:A26D head The two heads left and right of the statue: acid runs out until FLAG_SYLVAIN_ACID_GONE ($153).
+D1:A26D head Map $1ED (2). Tests FLAG_SYLVAIN_ACID_GONE ($153).
+D1:A287 head Statue of a serpent with a switch in its mouth, map $1ED. When the hero puts his hand in, the earth shakes and the acid becomes
+D1:A287 head water; FLAG_SYLVAIN_ACID_GONE ($153).
+D1:A287 head Map $1ED. Tests FLAG_SYLVAIN_ACID_GONE ($153). Sets FLAG_SYLVAIN_ACID_GONE ($153).
+D1:A2E3 head Task: the moving colours of the liquid on map $1ED, acid before FLAG_SYLVAIN_ACID_GONE ($153), water after it; still while the
+D1:A2E3 head statue works ($002).
+D1:A2E3 head Tests FLAG_SYLVAIN_ACID_GONE ($153).
+D1:A414 head Castle $1D6: the Sapphire in the fountain, once.
+D1:A414 head Map $1D6 Castle. Tests FLAG_SAPPHIRE_TAKEN ($138). Sets FLAG_SAPPHIRE_TAKEN ($138). Gives item $37.
+D1:A4B8 head Kitchen: the Black Opal in the soot of the fireplace, once.
+D1:A4B8 head Map $1E1 Kitchen. Tests FLAG_BLACK_OPAL_TAKEN ($139). Sets FLAG_BLACK_OPAL_TAKEN ($139). Gives item $38.
+D1:A556 head Not used, no actor list names it: the Ruby ($39) as the other three jewels, with $13A. In the game it lies in a chest on map $1E2.
+D1:A556 head Tests $13A. Sets $13A. Gives item $39.
+D1:A5DB head Tower wall $1D7: the Topaz in the eye of the serpent, once.
+D1:A5DB head Map $1D7. Tests FLAG_TOPAZ_TAKEN ($13B). Sets FLAG_TOPAZ_TAKEN ($13B). Gives item $3A.
+D1:A66C head Resume point after a jewel was given: fanfare, then the song of the map and control back; deletes the helper.
+D1:A692 head Where COP_GIVE_ITEM goes when the pack is full: says so.
+D1:A6C5 head Map $1EF, once: opens the door when no monster is left; FLAG_SYLVAIN_1EF_OPEN ($2C7).
+D1:A6C5 head Map $1EF. Tests FLAG_SYLVAIN_1EF_OPEN ($2C7). Sets FLAG_SYLVAIN_1EF_OPEN ($2C7).
+D1:A6F0 head The two doors on the wall $1D7, by parameter: locked until the Tower Key was used there ($266 left, $267 right). Then the hero
+D1:A6F0 head pushes the door open and steps in.
+D1:A6F0 head Map $1D7 (2). Tests $267, $266.
+D1:A7A1 head Lever of the first winch on map $1E9: up held for $1E frames in front of it turns the winch one number on ($001). Without effect
+D1:A7A1 head once all three are right.
+D1:A7A1 head Map $1E9. Tests FLAG_WINCH1_RIGHT ($13C), FLAG_WINCH2_RIGHT ($13D), FLAG_WINCH3_RIGHT ($13E).
+D1:A7E9 head Lever of the second winch ($002).
+D1:A7E9 head Map $1E9. Tests FLAG_WINCH1_RIGHT ($13C), FLAG_WINCH2_RIGHT ($13D), FLAG_WINCH3_RIGHT ($13E).
+D1:A82E head Lever of the third winch ($003).
+D1:A82E head Map $1E9. Tests FLAG_WINCH1_RIGHT ($13C), FLAG_WINCH2_RIGHT ($13D), FLAG_WINCH3_RIGHT ($13E).
+D1:A873 head Chain under the first winch: runs once for each turn.
+D1:A873 head Map $1E9.
+D1:A889 head Chain under the second winch.
+D1:A889 head Map $1E9.
+D1:A89F head Chain under the third winch.
+D1:A89F head Map $1E9.
+D1:A8B5 head Number on the first winch, three in a ring; FLAG_WINCH1_RIGHT ($13C) is set while the second of them shows. A child reports when all
+D1:A8B5 head three winches are right.
+D1:A8B5 head Map $1E9. Tests FLAG_WINCH1_RIGHT ($13C), FLAG_WINCH2_RIGHT ($13D), FLAG_WINCH3_RIGHT ($13E). Sets FLAG_WINCH1_RIGHT ($13C). Clears
+D1:A8B5 head FLAG_WINCH1_RIGHT ($13C).
+D1:A959 head Number on the second winch; FLAG_WINCH2_RIGHT ($13D) is set while the third shows.
+D1:A959 head Map $1E9. Tests FLAG_WINCH1_RIGHT ($13C), FLAG_WINCH2_RIGHT ($13D), FLAG_WINCH3_RIGHT ($13E). Sets FLAG_WINCH2_RIGHT ($13D). Clears
+D1:A959 head FLAG_WINCH2_RIGHT ($13D).
+D1:A9B2 head Number on the third winch; FLAG_WINCH3_RIGHT ($13E) is set while the third shows.
+D1:A9B2 head Map $1E9. Tests FLAG_WINCH1_RIGHT ($13C), FLAG_WINCH2_RIGHT ($13D), FLAG_WINCH3_RIGHT ($13E). Sets FLAG_WINCH3_RIGHT ($13E). Clears
+D1:A9B2 head FLAG_WINCH3_RIGHT ($13E).
+D1:AA09 head Task: the moving colours of the moat on maps $1D6 and $1D7, acid before FLAG_SYLVAIN_ACID_GONE ($153), water after it.
+D1:AA09 head Maps $1D6 Castle, $1D7. Tests FLAG_SYLVAIN_ACID_GONE ($153).
+D1:AA3D head Castle $1D6 until FLAG_SYLVAIN_ACID_GONE ($153): closes four cells at the moat; up pressed there makes Yomi warn of the acid.
+D1:AA3D head Map $1D6 Castle. Tests FLAG_SYLVAIN_ACID_GONE ($153).
+D1:AAE6 head Tower wall $1D7 until FLAG_TOPAZ_TAKEN ($13B): at the left tower Yomi comes out of the box, shows the serpent on the wall with its
+D1:AAE6 head jewel, and throws the hero across. Later a free cell only.
+D1:AAE6 head Map $1D7. Tests FLAG_TOPAZ_TAKEN ($13B).
+D1:AD9E head Map $1D5: a winch with its chain comes out of the dark, turns, and fades again; then $001.
+D1:AD9E head Map $1D5.
+D1:AE27 head Hall until FLAG_SYLVAIN_JEWELS_SET ($16E): when the hero stands at the four portraits with all four jewels ($37-$3A) they fly one
+D1:AE27 head after another out of his hands into the eyes, in the order of the poem. Then map $1D5.
+D1:AE27 head Map $1D8 Hall. Tests FLAG_SYLVAIN_JEWELS_SET ($16E). Takes item $37, $38, $39, $3A.
+D1:B16A head Map $1D5 after the winch: the hall with its big chandelier, which comes down while the camera goes down with it; the picture grows
+D1:B16A head dark, FLAG_SYLVAIN_JEWELS_SET ($16E), $29D; back to the hall.
+D1:B16A head Map $1D5. Sets FLAG_SYLVAIN_JEWELS_SET ($16E), $29D. Goes to map $1D8.
+D1:B20A head Map $277, once, when no monster is left: fanfare, FLAG_BLOODY_MARY_BEATEN ($163), back to $1EC.
+D1:B20A head Map $277. Tests FLAG_BLOODY_MARY_BEATEN ($163). Sets FLAG_BLOODY_MARY_BEATEN ($163). Goes to map $1EC.
+D1:B2A1 head Columbus in the torture room $1EC, when no monster is left. Before FLAG_BLOODY_MARY_BEATEN ($163) a voice bids the hero welcome and
+D1:B2A1 head the fight begins on map $276. After it Columbus thanks him, answers questions, and both go to map $396.
+D1:B2A1 head Map $1EC. Tests FLAG_BLOODY_MARY_BEATEN ($163). Clears $29D. Goes to map $396.
+D1:B82C head The four portraits of the hall until FLAG_SYLVAIN_JEWELS_SET ($16E): one eye is missing in each.
+D1:B82C head Map $1D8 Hall (4). Tests FLAG_SYLVAIN_JEWELS_SET ($16E).
+D1:9E6E head Animations of the ghost by direction, for COP_FOLLOW_ACTOR.

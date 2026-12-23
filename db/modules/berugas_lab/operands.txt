@@ -1,0 +1,14 @@
+# Operand expressions. Format: docs/database.md of the toolkit.
+# <address of the instruction> <expression>
+D1:C3E1 PS_JUMPING | PS_SPELL | PS_LOCKED
+D1:C674 AF2_SORT_LAST
+D1:C686 AF_HIDDEN
+D1:C693 .loword(~AF_HIDDEN)
+D1:C6A1 AF2_SORT_LAST
+D1:C6CB AF_HIDDEN
+D1:C6E6 .loword(~AF_HIDDEN)
+D1:C727 AF2_SORT_LAST
+D1:C744 AF_HIDDEN
+D1:C751 .loword(~AF_HIDDEN)
+D1:CF11 AF_COLLIDES
+D1:D0CA .loword(~AF_HIDDEN)

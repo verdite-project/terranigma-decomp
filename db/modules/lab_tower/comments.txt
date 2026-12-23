@@ -1,0 +1,49 @@
+# <address> head|pre|eol <text>
+D3:B2F6 head Two robots on map $25A that walk to and fro between two walls.
+D3:B2F6 head Map $25A (2).
+D3:B30F head Meilin in front of the tower, until FLAG_MEILIN_WENT_IN ($174): when the hero stands at the door she follows, runs in first and
+D3:B30F head calls him.
+D3:B30F head Map $258 Labtower. Tests FLAG_MEILIN_WENT_IN ($174). Sets FLAG_MEILIN_WENT_IN ($174).
+D3:B49B head Meilin on map $259, once: speaks about the camera and goes ahead; FLAG_MEILIN_PAST_CAMERA ($175).
+D3:B49B head Map $259. Tests FLAG_MEILIN_PAST_CAMERA ($175). Sets FLAG_MEILIN_PAST_CAMERA ($175).
+D3:B577 head Meilin on map $25A, until FLAG_BERUGA_DEAD ($196): warns of the robots (FLAG_ROBOT_MIRAGE ($176)), walks to her place and makes a
+D3:B577 head circle of light, inside which the hero is safe.
+D3:B577 head Map $25A. Tests FLAG_BERUGA_DEAD ($196), FLAG_ROBOT_MIRAGE ($176). Sets FLAG_ROBOT_MIRAGE ($176).
+D3:B5D8 head Child of LabTower_MeilinMirageScript: window colour math, and COLDATA goes up to 7 in steps of four frames.
+D3:B69B head Meilin at the first of four switches ($26E); other text after FLAG_SHUTTERS_OPEN ($2A8).
+D3:B69B head Map $26E. Tests FLAG_SHUTTERS_OPEN ($2A8).
+D3:B755 head Meihou in front of the tower: explains who goes in where; after the talk she walks to her door. FLAG_LAB_TOWER_BEGUN ($173), $001
+D3:B755 head for Perel.
+D3:B755 head Map $258 Labtower. Tests FLAG_LAB_TOWER_BEGUN ($173). Sets FLAG_LAB_TOWER_BEGUN ($173).
+D3:B98A head Meihou at the second switch ($26D); other text after FLAG_SHUTTERS_OPEN ($2A8).
+D3:B98A head Map $26D. Tests FLAG_SHUTTERS_OPEN ($2A8).
+D3:BA6A head Perel in front of the tower: follows Meihou at $001 and gives the hero his control back.
+D3:BA6A head Map $258 Labtower. Tests FLAG_LAB_TOWER_BEGUN ($173).
+D3:BB49 head Perel at the third switch ($270); other text after FLAG_SHUTTERS_OPEN ($2A8).
+D3:BB49 head Map $270. Tests FLAG_SHUTTERS_OPEN ($2A8).
+D3:BC10 head The fourth switch ($26F), until FLAG_SHUTTERS_OPEN ($2A8): talking to it lets all four press at the same time and the shutters open.
+D3:BC10 head Map $26F. Tests FLAG_SHUTTERS_OPEN ($2A8). Sets FLAG_SHUTTERS_OPEN ($2A8).
+D3:BCBA head The crane on map $25B, until FLAG_BERUGA_DEAD ($196): comes down over the hero when he steps on the belt, takes him up
+D3:BCBA head (LabTower_CarriedByCrane moves him with it until $001), carries him to the other side and lets him go.
+D3:BCBA head Map $25B. Tests FLAG_BERUGA_DEAD ($196).
+D3:BDB0 head Child of the crane: keeps the hero $1C pixels under it until $001.
+D3:BDDF head Child of the crane: the cry of the hero, if no other text stands.
+D3:BE10 head Royd on map $26A, until FLAG_ROYD_SHOT_WALL ($2A7): when the hero comes he goes to the guns, speaks, the camera shows the wall, $001
+D3:BE10 head fires. After it he sends the hero on.
+D3:BE10 head Map $26A. Tests FLAG_ROYD_SHOT_WALL ($2A7).
+D3:BF2F head A second gun on map $26A, only a picture.
+D3:BF2F head Map $26A.
+D3:BF37 head The gun: at $001 it turns, then throws seven shells and one more that opens the wall.
+D3:BF37 head Map $26A.
+D3:BFA5 head Child of the gun: flies to the wall, bursts, tile block, FLAG_ROYD_SHOT_WALL ($2A7).
+D3:BFA5 head Sets FLAG_ROYD_SHOT_WALL ($2A7).
+D3:BFE5 head Child of the gun: flies to the wall and bursts.
+D3:C016 head Fyda on map $25F, until FLAG_TWO_LEVERS_DONE ($2A6): explains the two levers and walks to hers (FLAG_FYDA_AT_LEVER ($193)); when it
+D3:C016 head is done she goes.
+D3:C016 head Map $25F. Tests FLAG_TWO_LEVERS_DONE ($2A6), FLAG_FYDA_AT_LEVER ($193). Sets FLAG_FYDA_AT_LEVER ($193).
+D3:C189 head The other lever of $25F: the talk opens the way with a tile block; FLAG_TWO_LEVERS_DONE ($2A6).
+D3:C189 head Map $25F. Tests FLAG_TWO_LEVERS_DONE ($2A6). Sets FLAG_TWO_LEVERS_DONE ($2A6).
+D3:C1E3 head Perel behind the crane on $25B, once: it was he who drove it; FLAG_CRANE_JOKE ($177).
+D3:C1E3 head Map $25B. Tests FLAG_CRANE_JOKE ($177). Sets FLAG_CRANE_JOKE ($177).
+D3:C2FE head Perel on map $25C: runs ahead once and breaks the laser out of sight (FLAG_LASER_BROKEN ($192)); then stands near the door.
+D3:C2FE head Map $25C. Tests FLAG_LASER_BROKEN ($192). Sets FLAG_LASER_BROKEN ($192).

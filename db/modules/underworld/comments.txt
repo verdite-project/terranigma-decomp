@@ -1,0 +1,19 @@
+# <address> head|pre|eol <text>
+D0:8005 head The Elder of Crysta at the Hole, until $2AF. A yes to his question opens the edge (five cells), if the hero has said farewell to
+D0:8005 head Elle ($247). After $2AF the Elder is not there, and the hero wonders once how much time has passed (FLAG_HOLE_LATE_RETURN ($198)).
+D0:8005 head Map $127 Hole. Tests $2AF, FLAG_HOLE_LATE_RETURN ($198), $247. Sets FLAG_HOLE_LATE_RETURN ($198).
+D0:8504 head Map $201, the way between the two worlds: sets the screen to mode 7 with a swirl picture, the hero (@heroTurns) turns in a spiral
+D0:8504 head towards its middle, a light opens and takes the picture. Then map $129, or the Hole ($127) when $1AF is set.
+D0:8504 head Map $201. Tests FLAG_ELDER_AT_PORTAL_MET ($1AF). Goes to map $129, $127.
+D0:87B0 head Map $129, the black picture with the titles. By $020, $186 and FLAG_CHAPTER2_SHOWN ($06F) it shows chapter 1, 2, 3 or 4, sets the
+D0:87B0 head return places of that chapter and goes to its first map.
+D0:87B0 head Map $129. Tests $020, $186, FLAG_CHAPTER2_SHOWN ($06F). Sets FLAG_CHAPTER2_SHOWN ($06F), FLAG_CHAPTER3_SHOWN ($070). Goes to map
+D0:87B0 head $128, $07E, $1F9, $00F.
+D0:893A head Portal, once: the hero lies on the red desert, stands up and looks around (@heroWakes); FLAG_PORTAL_WAKE_SHOWN ($15D), $001. Until
+D0:893A head $15E the haze of the dead world lies over the map.
+D0:893A head Map $128 Portal. Tests $15E, FLAG_PORTAL_WAKE_SHOWN ($15D). Sets FLAG_PORTAL_WAKE_SHOWN ($15D).
+D0:8ABD head Portal after $001, once: Yomi comes out of the box and tells what is to do; FLAG_PORTAL_YOMI_SPOKE ($19D).
+D0:8ABD head Map $128 Portal. Tests FLAG_PORTAL_YOMI_SPOKE ($19D). Sets FLAG_PORTAL_YOMI_SPOKE ($19D).
+D3:DB87 head The Elder at the portal after $2AF: clears $199 and $19A; the first talk sets FLAG_ELDER_AT_PORTAL_MET ($1AF). When the hero wants
+D3:DB87 head to finish what he began, the six cells of the way down are opened.
+D3:DB87 head Map $128 Portal. Tests $2AF, FLAG_ELDER_AT_PORTAL_MET ($1AF). Sets FLAG_ELDER_AT_PORTAL_MET ($1AF). Clears $199, $19A.

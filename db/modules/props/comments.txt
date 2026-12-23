@@ -1,0 +1,44 @@
+# <address> head|pre|eol <text>
+D0:F7B7 head Things to push that stand on a tile (lily pads on map $049, boxes on map $1BE): starts Prop_PushScript as a child and deletes
+D0:F7B7 head itself.
+D0:F7B7 head Maps $049 (3), $1BE Storage (13), $1C0 (3).
+D0:F7C6 head Things to push that stand between two tiles: starts Prop_PushFromMiddleScript.
+D0:F7C6 head Maps $1AF (2), $1C4.
+D0:F7D5 head Where a hero who came through a hole lands: if he starts at the place of this helper, he falls from $100 pixels above, lands with a
+D0:F7D5 head sound (not on tile type $13) and gets control back.
+D0:F7D5 head Maps $114, $116 (4), $117, $118, $132 (2), $155, $182, $184, $185, $188, $1B1, $1C4, $1D8 Hall, $1EB, $1EC, $21A, $242, $24C, $28B.
+D0:F88D head Player script: stands still in the direction he has (COP_SWITCH_PLAYER_FACING), without control. The usual script for the hero in
+D0:F88D head scenes.
+D0:F8B8 head End of the break scripts of souls: the soul floats on its place for ever. X = actor.
+D0:F8BF head Resume point after a soul has spoken: it no longer talks, a second light (@secondLight) runs beside it, it bursts and is gone. When
+D0:F8BF head no slot for a child is free ($1FC0) it goes at once.
+D0:F902 head Not used, no actor list names it: a switch that works once; talking sets the flag of its parameter and makes the tile $FF.
+D0:F93A head Switch on a pedestal: A sets flag number parameter, A again clears it, and the button moves. On map $112 it works only once.
+D0:F93A head Maps $110 (8), $112 (2).
+D0:F999 head Row of spears in the right wall on map $110: they shoot out when the hero is within $60 pixels.
+D0:F999 head Map $110 (4).
+D0:F9B4 head The same in the left wall.
+D0:F9B4 head Map $110 (6).
+D0:F9D1 head Spears on map $111 that move in and out all the time, right wall.
+D0:F9D1 head Map $111 (2).
+D0:F9E2 head The same in the left wall.
+D0:F9E2 head Map $111 (2).
+D0:F9F0 head Script of a thing that the hero can push, first moved half a tile to the right; else as Prop_PushScript.
+D0:F9F4 head Script of a thing that the hero can push in four directions. It occupies its cell with attribute $05. When the hero has pushed
+D0:F9F4 head against one side for $32 frames it moves one tile, and on as long as he pushes; a wall, or a tile of type $C or $D, stops it
+D0:F9F4 head (Prop_PushBlocked). X = actor, A 16 bit.
+D0:FA74 head Wall script (EV_WALL_*, EV_TILE_CD) of a pushed thing: hero back to his pushing pose, sound, the cell occupied again.
+D0:FA84 head Moves the thing up while the hero pushes. X = actor.
+D0:FAAB head The same down.
+D0:FAD2 head The same to the left.
+D0:FAF9 head The same to the right.
+D0:FB29 head Replaces the control script by Prop_HeroLockedScript, which gives no control: the hero is moved by the push. A 16 bit; clobbers A,
+D0:FB29 head Y.
+D0:FB39 head Control script during a push: waits, and gives control back after $400 frames in any case.
+D0:FB41 head Gives control back to the hero in the pushing pose of his direction (Player_PushDown, Up, Left, Right as control script). Not when
+D0:FB41 head he is busy or ill. Returns carry set when it did nothing. A, X, Y 16 bit; clobbers A, Y.
+D0:FBBF head Does the hero push the thing X upwards? Carry set: yes. He looks up, holds up, has no state in playerState and no ailment of $00E0,
+D0:FBBF head stands within 2 pixels of its lower edge and between its sides. A, X 16 bit; clobbers A, Y.
+D0:FC2E head The same downwards, at the upper edge.
+D0:FC94 head The same to the left, at the right edge.
+D0:FD07 head The same to the right, at the left edge.
