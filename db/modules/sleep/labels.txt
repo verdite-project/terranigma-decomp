@@ -1,0 +1,20 @@
+# <address> <kind> <name>     (docs/database.md of the toolkit)
+D6:C489 data Sleep_ElleBehindDoorHeader
+D6:C48E routine Sleep_ElleBehindDoorScript
+D6:C491 data Sleep_ElleRefusesHeader
+D6:C496 routine Sleep_ElleRefusesScript
+D6:C4A1 local loop
+D6:C4AE local playerNear
+D6:C678 entry Sleep_NightScript
+D6:C69A entry Sleep_ArkLiesScript
+D6:C6BD data Sleep_FireTilesHeader
+D6:C6C0 routine Sleep_FireTilesScript
+D6:C6D2 data Sleep_BellTilesHeader
+D6:C6D5 routine Sleep_BellTilesScript
+D6:C6DB local animate
+D6:C6EB local playerThere
+D6:C6F8 local animate2
+D6:C705 local flag001Set
+D6:C710 data Sleep_BellHeader
+D6:C715 routine Sleep_BellScript
+D6:C71C local talk

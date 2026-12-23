@@ -1,0 +1,2 @@
+# Constants of the module; FLAG_*: story flags.
+FLAG_NEOTOKIO_DEAD          $0B9 StoryFlag   # the yellow light has gone over Neotokio, nobody is left: set by Neotokio_AttackSceneScript

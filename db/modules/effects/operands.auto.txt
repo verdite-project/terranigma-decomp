@@ -9,4 +9,4 @@ C7:B39F .loword(SpellFx_Window2)  # ptrimm, seeds.txt:518
 C7:B3B0 .loword(SpellFx_Window0)  # ptrimm, seeds.txt:519
 C7:B3C1 .loword(SpellFx_Window1)  # ptrimm, seeds.txt:520
 C7:B3D2 .loword(SpellFx_WindowClosed)  # ptrimm, seeds.txt:521
-C7:B79A .loword(SpellFx_StretchShow)  # ptrimm, trace.txt:1957
+C7:B79A .loword(SpellFx_StretchShow)  # ptrimm, trace.txt:1961

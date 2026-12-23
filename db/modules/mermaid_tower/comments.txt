@@ -1,0 +1,34 @@
+# <address> head|pre|eol <text>
+D3:98A1 head Entrance of the tower, until FLAG_RING_RECEIVED ($16A). The boat is gone: down pressed at the exit brings the remark that there is
+D3:98A1 head no way back. After FLAG_MERMAIDS_FREE ($169) Yomi comes out of the box and sends the hero to the mermaids. The return places are set
+D3:98A1 head to this map.
+D3:98A1 head Map $21C Tower. Tests FLAG_RING_RECEIVED ($16A), FLAG_MERMAIDS_FREE ($169).
+D3:99EB head Task for the maps under water, also for $18B: makes an HDMA table in textTiles ($7E:4580, 14 entries of sixteen lines) and sixteen
+D3:99EB head scroll positions at $7E:5400 for BG1HOFS, and moves the wave every fourth frame.
+D3:99EB head Maps $18B, $21D, $21E, $21F, $220.
+D3:9AA0 head Task for the maps under water: a window in the shape of a circle around the hero, made anew every frame in one of two tables.
+D3:9AA0 head Maps $21D, $21E, $21F, $220.
+D3:9B06 head Room $220: when monstersLeft is 0 ailments are cured and the text tells that the mermaids are free; FLAG_MERMAIDS_FREE ($169), $2C6.
+D3:9B06 head Map $220. Tests FLAG_MERMAIDS_FREE ($169). Sets FLAG_MERMAIDS_FREE ($169), $2C6.
+D3:9BA0 head Fish of the tower after FLAG_MERMAIDS_FREE ($169): swim to the right, and begin again at the left edge.
+D3:9BA0 head Map $21D (4). Tests FLAG_MERMAIDS_FREE ($169).
+D3:9BC0 head Not used, no actor list names it: a picture after FLAG_MERMAIDS_FREE ($169).
+D3:9BC0 head Tests FLAG_MERMAIDS_FREE ($169).
+D3:9BCC head Not used, no actor list names it: the same.
+D3:9BCC head Tests FLAG_MERMAIDS_FREE ($169).
+D3:9BD8 head Not used, no actor list names it: the same.
+D3:9BD8 head Tests FLAG_MERMAIDS_FREE ($169).
+D3:9BE4 head Mermaid at the entrance after FLAG_MERMAIDS_FREE ($169): leaps in an arc from one side to the other and back.
+D3:9BE4 head Map $21D. Tests FLAG_MERMAIDS_FREE ($169).
+D3:9CF0 head Mermaid after FLAG_MERMAIDS_FREE ($169): wishes a safe voyage. Swims about near her place while on the screen.
+D3:9CF0 head Map $21D. Tests FLAG_MERMAIDS_FREE ($169).
+D3:9D5B head Mermaid after FLAG_MERMAIDS_FREE ($169): the tower as a light for sailors.
+D3:9D5B head Map $21D. Tests FLAG_MERMAIDS_FREE ($169).
+D3:9E26 head Mermaid after FLAG_MERMAIDS_FREE ($169): the sixth continent in the south.
+D3:9E26 head Map $21D. Tests FLAG_MERMAIDS_FREE ($169).
+D3:9ED2 head Mermaid after FLAG_MERMAIDS_FREE ($169): life came from the sea.
+D3:9ED2 head Map $21D. Tests FLAG_MERMAIDS_FREE ($169).
+D3:9F5B head Nana after FLAG_MERMAIDS_FREE ($169): tells who she was and gives the Engagement Ring for Servas (FLAG_RING_RECEIVED ($16A)), if
+D3:9F5B head there is room for it; later reminds.
+D3:9F5B head Map $21D. Tests FLAG_MERMAIDS_FREE ($169), FLAG_RING_RECEIVED ($16A). Sets FLAG_RING_RECEIVED ($16A). Gives item $4A.
+D3:9A5D head The wave: words that are added to the scroll position.

@@ -1,0 +1,62 @@
+# <address> head|pre|eol <text>
+C9:B6A8 head Header of Louran_MeilinScript (docs/actors-spawn.md).
+C9:B6AD head Meilin in her room in the Louran that she herself conjures up. Sends Ark away (FLAG_MEILIN_MET), also when he pushes past her, and
+C9:B6AD head calls her dog back when Turbo has followed him near enough (flags $001 and $002 between the two scripts).
+C9:B816 head Header of Louran_TurboScript (docs/actors-spawn.md).
+C9:B81B head Turbo in that room: wanders; after Ark has touched him he runs after him (flag $002) until Meilin calls (flag $001), then goes
+C9:B81B head back to his place before her.
+C9:B821 head Turbo wanders over tiles 8-12, 19-23; also where Louran_TurboFollowsArk ends at a wall.
+C9:B831 head Turbo runs after Ark, one COP_STEP_TO_PLAYER after the other. A wall or an edge ends it: both hooks point to the wandering.
+C9:B84D head Meilin has called: Turbo walks to his place and begins again.
+C9:B876 head What happens when Ark talks to the actor of Louran_TurboScript.
+C9:B88E head Header of Louran_MeilinsMotherScript (docs/actors-spawn.md).
+C9:B893 head Meilin's mother. A choice: looking for Meilin (she tells of the way through the chimney, FLAG_MEILIN_ROOM_TOLD) or just passing by
+C9:B893 head (FLAG_MEILINS_MOTHER_MET). Apologizes for her daughter after FLAG_MEILIN_MET.
+C9:B8D3 head First choice "just passing": she names the family; FLAG_MEILINS_MOTHER_MET.
+C9:B8DE head Choice "Meilin": FLAG_MEILIN_ROOM_TOLD.
+C9:B8E9 head "Just passing" at the second talk.
+C9:B8F0 head FLAG_MEILIN_ROOM_TOLD is set.
+C9:B903 head FLAG_MEILIN_MET is set.
+C9:BBA9 head Header of Louran_MeilinsFatherScript (docs/actors-spawn.md).
+C9:BBAE head Meilin's father; three texts one after the other, the last one stays.
+C9:BCED head Header of Louran_InnkeeperScript (docs/actors-spawn.md).
+C9:BCF2 head Woman at the desk of the inn. Too early to sleep until Ark has met Meilin; then she speaks to him when he comes in and the bed is
+C9:BCF2 head ready (FLAG_LOURAN_BED_READY).
+C9:BE20 head Header of Louran_HedynScript (docs/actors-spawn.md).
+C9:BE25 head Hedyn, guest of the inn; two texts.
+C9:BF07 head Header of Louran_InnBedScript (docs/actors-spawn.md).
+C9:BF0C head The front bed of the inn: with FLAG_LOURAN_BED_READY Ark falls asleep in it, FLAG_SLEPT_IN_LOURAN is set, and he goes on on map
+C9:BF0C head $1AA, the same room in the dead town.
+C9:BF36 head Header of Louran_ManInDiningRoomScript (docs/actors-spawn.md).
+C9:BF3B head Man in the dining room; two texts.
+C9:C065 head Header of Louran_PeopleOutsideScript (docs/actors-spawn.md).
+C9:C06A head Four people who wander in the streets, among them the children; one line each by the parameter (0, 1, 2).
+C9:C14D head Header of Louran_ManAtWallScript (docs/actors-spawn.md).
+C9:C152 head Man who wants to break a door into a wall; one text.
+C9:C1B2 head Header of Louran_OldManAtGateScript (docs/actors-spawn.md).
+C9:C1B7 head Old man near the entrance who gives directions: to the inn or to Meilin's house, by choice.
+C9:C1DC head Choice: the way to Meilin's house.
+C9:C1E3 head Choice: the way to the inn.
+C9:C39B head Header of Louran_MonkScript (docs/actors-spawn.md).
+C9:C3A0 head Monk who stays because he fears for the town; two texts. Sets flag $047 when he appears, which nothing in the game tests.
+C9:C508 head Header of Louran_TemjinScript (docs/actors-spawn.md).
+C9:C50D head Temjin, the rich man, who asks what to do with his wealth. To the grave: FLAG_TEMJIN_TAKES_MONEY, which puts it into his grave
+C9:C50D head (Louran_TemjinsGraveScript). To Ark: FLAG_TEMJIN_ANGRY. Either answer is final.
+C9:C53C head First choice: Ark hears him out; second question.
+C9:C548 head Ark has no time.
+C9:C555 head "Take it with you": FLAG_TEMJIN_TAKES_MONEY.
+C9:C560 head "Give it to me" (or cancelled): FLAG_TEMJIN_ANGRY.
+C9:C56B head FLAG_TEMJIN_TAKES_MONEY is set.
+C9:C572 head FLAG_TEMJIN_ANGRY is set.
+C9:C879 head Header of Louran_TemjinsServantsScript (docs/actors-spawn.md).
+C9:C87E head Two servants in Temjin's kitchen; one line each by the parameter.
+C9:C982 head Header of Louran_TemjinsGraveScript (docs/actors-spawn.md).
+C9:C987 head Temjin's grave in the cemetery of the dead town, there only with FLAG_TEMJIN_TAKES_MONEY: 500 gems once (FLAG_TEMJIN_GRAVE_EMPTY).
+C9:CA22 head Header of Louran_ManInStorageScript (docs/actors-spawn.md).
+C9:CA27 head Man in the storage room; one text about weapons and what they are good against.
+C9:CB05 head Header of Louran_ThingInGuestRoomScript (docs/actors-spawn.md).
+C9:CB0A head Thing on the table of the guest room in the dead town that twitches until flag $132 is set (D3:8491), shows its last animation and
+C9:CB0A head is gone.
+C9:CB1D head End of both things on the tables: last animation, deleted.
+C9:CB25 head Header of Louran_ThingOnFrontDeskScript (docs/actors-spawn.md).
+C9:CB2A head The same kind of thing on the desk of the inn, until flag $142 (D3:853E).

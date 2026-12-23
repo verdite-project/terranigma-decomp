@@ -1,0 +1,2 @@
+# Constants of the module; FLAG_*: story flags.
+FLAG_BY_PLANE               $0F2 StoryFlag   # Ark goes to the world map from an airport: set by Airport_CounterScript, cleared by the travel code (C4:FB5C, C4:FBFD, C4:FCB4)

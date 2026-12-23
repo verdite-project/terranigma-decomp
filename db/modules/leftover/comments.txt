@@ -1,0 +1,35 @@
+# <address> head|pre|eol <text>
+D5:E8DA head Header of Leftover_ChooserAScript.
+D5:E8DF head Not used: a person of the programmers who asks what Ark wants to see and sends him to one of four maps.
+D5:E8E8 head Goes on here after the first answer.
+D5:E8F5 head After the second answer.
+D5:E902 head After the third.
+D5:E90F head After the fourth.
+D5:E91C head Talk: the question.
+D5:E963 head Where Leftover_ChooserATalk goes on: B button, then the answers.
+D5:E96D head Answer: nothing.
+D5:E974 head First answer.
+D5:E988 head Second answer.
+D5:E99C head Third answer.
+D5:E9B0 head Fourth answer.
+D5:E9EC head Header of Leftover_ChooserBScript.
+D5:E9F1 head Not used: a second one with four other maps.
+D5:E9FA head Goes on here after the first answer.
+D5:EA07 head After the second answer.
+D5:EA14 head After the third.
+D5:EA21 head After the fourth.
+D5:EA2E head Talk: the question.
+D5:EA79 head Where Leftover_ChooserBTalk goes on: B button, then the answers.
+D5:EA83 head Answer: nothing.
+D5:EA8A head First answer.
+D5:EA9E head Second answer.
+D5:EAB2 head Third answer.
+D5:EAC6 head Fourth answer.
+D5:EB01 head Not used: filler up to the end of the bank.
+D6:F95E head Not used: rest of an older, German state of a script (fortune teller), and filler.
+D7:DC5B head Header of Leftover_TextViewerScript.
+D7:DC60 head Not used: a script of the programmers that looks through the banks from $80 on for COP_SHOW_TEXT and shows each text.
+D7:DCD0 head In: A.w. Out: carry clear when A >= $8000. All sizes 16 bits.
+D7:DCD9 head Not used: scripts of the German state that lie elsewhere in the game (people at the lakes and others) with their texts, and
+D7:DCD9 head filler. Not traced.
+D8:E3B4 head Not used: filler up to the end of the bank.

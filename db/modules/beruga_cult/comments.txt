@@ -1,0 +1,10 @@
+# <address> head|pre|eol <text>
+D7:91ED head Header of BerugaCult_PreacherScript (docs/actors-spawn.md).
+D7:91F2 head Preacher of Beruga's disciples (map $411), asks Ark to line up. When Ark stands at the tile before him the room gets dark and
+D7:91F2 head Beruga's words are read (BerugaCult_SermonScript), once (flag $001).
+D7:91F8 head Loop of the preacher: once per map (flag $001) he waits for Ark at the tile 25, 56.
+D7:9212 head Ark is at his place.
+D7:9228 head The sermon: window of colour round the actor, 20 steps darker, text, 20 steps lighter; flag $001.
+D7:92B2 head What happens when Ark talks to the actor of BerugaCult_PreacherScript.
+D7:9536 head Header of BerugaCult_DisciplesScript (docs/actors-spawn.md).
+D7:953B head The disciples, text by the parameter 1-6.

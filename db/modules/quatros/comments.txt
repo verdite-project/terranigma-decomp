@@ -1,0 +1,27 @@
+# <address> head|pre|eol <text>
+D4:ECAC head The camels of the caravan, a step of animation only while they are on the screen: parameter 1 looks left, 2 right.
+D4:ECAC head Map $090 Caravan (5).
+D4:ECD1 head Merchant of the caravan $090 who warns of the desert.
+D4:ECD1 head Map $090 Caravan.
+D4:ED6A head Two merchants of the caravan, one text.
+D4:ED6A head Map $090 Caravan (2).
+D4:EDB0 head Two merchants who sell: yes opens the shop, after which the buttons are given back.
+D4:EDB0 head Map $090 Caravan (2).
+D4:EEBC head The head of the Quatros in the tent $08C.
+D4:EEBC head Map $08C Quatro's.
+D4:EF41 head Dancer of the Quatros, in the tent and on maps $365 and $378, one text for each place; dances without a break.
+D4:EF41 head Maps $08C Quatro's, $365, $378.
+D4:F067 head Guitar player beside the dancer, other text in the tent.
+D4:F067 head Maps $08C Quatro's, $365, $378.
+D4:F114 head Man on map $08E; after $408 (a tip earned) he says that the Quatros may move on.
+D4:F114 head Map $08E. Tests $408.
+D4:F1FE head Two old men in the tent who ask for a game: parameter 1 looks left, 2 right.
+D4:F1FE head Map $08C Quatro's (2).
+D4:F311 head The dancer on map $08F who wants a massage. After a yes she lies down and the hero has to stand above her and walk down against her:
+D4:F311 head gameVar $00 counts the frames in which he does so with the walking animation of set 1, and starts anew when he stops. At 100 she is
+D4:F311 head pleased, at 400 she pays: 1 G the first time (FLAG_MASSAGE_TIPPED ($090), $408), 5 G later. From below she only complains.
+D4:F311 head Map $08F. Tests FLAG_MASSAGE_TIPPED ($090). Sets FLAG_MASSAGE_TIPPED ($090), $408.
+D4:F619 head Not used, no actor list names it: one of the Quatros, one text.
+D4:F664 head Not used, no actor list names it: the same, one text.
+D4:F6C4 head Not used, no actor list names it: the same, one text.
+D4:F34E pre the same push from below: a complaint

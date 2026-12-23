@@ -1,0 +1,89 @@
+# <address> head|pre|eol <text>
+D3:C4FD head Deck $28B, once: the picture comes out of white, the return places are set to the deck; FLAG_AIRSHIP_BOARDED ($194).
+D3:C4FD head Map $28B. Tests FLAG_AIRSHIP_BOARDED ($194). Sets FLAG_AIRSHIP_BOARDED ($194).
+D3:C54A head Not used: task that fades from black to the palette at ED:5926 in steps of $20.
+D3:C565 head Not used: the same at once.
+D3:C585 head Shakes the screen without end on every map of the ship.
+D3:C585 head Maps $28A, $28B, $28C (2), $28D, $28E, $28F, $290, $291, $292, $293, $294, $295, $296.
+D3:C595 head Colour math and scrolling of layer 2 (the sky; layer2MoveY) on the decks.
+D3:C595 head Maps $28A, $28B, $28C (2).
+D3:C5B5 head Colour math and a red tint of the palette in the rooms.
+D3:C5B5 head Maps $28D, $28E, $28F, $290, $291, $292, $293, $294, $295, $296.
+D3:C5CD head Propeller on the decks: animation without end.
+D3:C5CD head Maps $28A (2), $28B (5), $28C (4).
+D3:C5DD head Propeller of $28B, turned upside down.
+D3:C5DD head Map $28B (4).
+D3:C5EF head Gun turret at the right side of deck $28B, below. While on the screen waits up to 31 frames; when the hero is within $30 pixels
+D3:C5EF head sideways it fires two shots up, when he is up to $88 pixels to the right two shots up and to the right; half the time at twice the
+D3:C5EF head distance.
+D3:C5EF head Map $28B.
+D3:C6B6 head The same for the turret above: fires down, or down and to the right.
+D3:C6B6 head Map $28B.
+D3:C77D head The same for the left side, below: up, or up and to the left.
+D3:C77D head Map $28B.
+D3:C84A head The same for the left side, above: down, or down and to the left.
+D3:C84A head Map $28B.
+D3:C912 head Children of the turrets, twelve kinds: a flash, then the shot flies A pixels to the side and Y pixels down (negative: left, up) to a
+D3:C912 head point $20 or $40 away and bursts. This one: straight down $20.
+D3:C920 head Shot straight down $40.
+D3:C92E head Shot straight up $20.
+D3:C93B head Shot straight up $40.
+D3:C948 head Shot up and right, $20 each.
+D3:C955 head Shot up and right, $40 each.
+D3:C962 head Shot down and right, $20 each.
+D3:C96F head Shot down and right, $40 each.
+D3:C97C head Shot down and left, $20 each.
+D3:C989 head Shot down and left, $40 each.
+D3:C996 head Shot up and left, $20 each.
+D3:C9A3 head Shot up and left, $40 each.
+D3:C9AE head Common end of the twelve shots: adds A to ActorWork::workX and Y to workY, flies there, bursts, deletes itself. In: A, Y distances,
+D3:C9AE head X = actor; A and index 16 bit.
+D3:C9DB head Script part of the shots: drawn in front, common frame set, flash (animation $35), keeps the place in workX and workY. Goes back
+D3:C9DB head with COP_RETURN.
+D3:CA36 head Beruga at the stern of $28C, between FLAG_BOMBS_LIT ($195) and FLAG_BERUGA_DEAD ($196): speaks when the hero comes, the propeller
+D3:CA36 head behind him starts again, he is pulled in; explosions; FLAG_BERUGA_DEAD ($196), and the map begins anew.
+D3:CA36 head Map $28C. Tests FLAG_BOMBS_LIT ($195). Sets FLAG_BERUGA_DEAD ($196). Goes to map $28C.
+D3:CDD8 head The propeller at the stern: stands until $001, starts slowly, from $002 at full speed.
+D3:CDD8 head Map $28C (2).
+D3:CE02 head Fyda on $28C. In Beruga's scene she only looks; after FLAG_BERUGA_DEAD ($196) she talks with Royd about him, they see the gull, and
+D3:CE02 head she goes to the side. $001-$003 for Airship_RoydAtSternScript.
+D3:CE02 head Map $28C (2). Tests FLAG_BERUGA_DEAD ($196).
+D3:D199 head Royd on $28C, with the same course.
+D3:D199 head Map $28C (2). Tests FLAG_BERUGA_DEAD ($196).
+D3:D233 head The gull that waits at the stern after FLAG_BERUGA_DEAD ($196): yes flies to map $209, clears $0FF.
+D3:D233 head Map $28C. Clears $0FF. Goes to map $209.
+D3:D2B3 head Royd in the first room $292, until FLAG_BOMBS_RECEIVED ($187): when he ($002) and Fyda ($001) have both spoken they leave to
+D3:D2B3 head different sides; FLAG_BOMBS_RECEIVED ($187).
+D3:D2B3 head Map $292. Tests FLAG_BOMBS_RECEIVED ($187). Sets FLAG_BOMBS_RECEIVED ($187).
+D3:D387 head Royd on $293 between FLAG_BOMBS_RECEIVED ($187) and FLAG_ROYD_AT_BOMB_2 ($190): shows the next place for a bomb, then leaves.
+D3:D387 head Map $293. Tests FLAG_ROYD_AT_BOMB_2 ($190), FLAG_BOMBS_RECEIVED ($187). Sets FLAG_ROYD_AT_BOMB_2 ($190).
+D3:D4B2 head Fyda on $294 between FLAG_BOMBS_RECEIVED ($187) and FLAG_FYDA_AT_BOMB_3 ($191): the same; tells of Beruga's flight.
+D3:D4B2 head Map $294. Tests FLAG_FYDA_AT_BOMB_3 ($191), FLAG_BOMBS_RECEIVED ($187). Sets FLAG_FYDA_AT_BOMB_3 ($191).
+D3:D5F6 head Fyda in the corridor $296, once all seven bombs are set: comes down to the hero; the bombs are lit, Beruga's voice answers;
+D3:D5F6 head FLAG_BOMBS_LIT ($195); she and Royd run to the deck.
+D3:D5F6 head Map $296. Tests FLAG_BOMBS_LIT ($195), FLAG_BOMB_1_SET ($188), FLAG_BOMB_2_SET ($189), FLAG_BOMB_3_SET ($18A), FLAG_BOMB_4_SET
+D3:D5F6 head ($18B), FLAG_BOMB_5_SET ($18C), FLAG_BOMB_6_SET ($18D), FLAG_BOMB_7_SET ($18E). Sets $0FF, FLAG_BOMBS_LIT ($195).
+D3:D797 head Corridor $296 after FLAG_BOMBS_LIT ($195): the way up is closed, up pressed there brings Fyda's call.
+D3:D797 head Map $296. Tests FLAG_BOMBS_LIT ($195).
+D3:D7F1 head Royd in that scene; runs at FLAG_BOMBS_LIT ($195).
+D3:D7F1 head Map $296. Tests FLAG_BOMBS_LIT ($195), FLAG_BOMB_1_SET ($188), FLAG_BOMB_2_SET ($189), FLAG_BOMB_3_SET ($18A), FLAG_BOMB_4_SET
+D3:D7F1 head ($18B), FLAG_BOMB_5_SET ($18C), FLAG_BOMB_6_SET ($18D), FLAG_BOMB_7_SET ($18E).
+D3:D862 head Fyda in the first room $292, until FLAG_BOMBS_RECEIVED ($187): explains the computer and gives seven Time Bombs ($48) if there is
+D3:D862 head room; without room she waits.
+D3:D862 head Map $292. Tests FLAG_BOMBS_RECEIVED ($187). Gives item $48.
+D3:DB13 head The bomb that burns at the machine on $292, from FLAG_BOMB_1_SET ($188) on.
+D3:DB13 head Map $292. Tests FLAG_BOMB_1_SET ($188).
+D3:DB17 head Common part of the seven bombs: starts the ticking, moves the actor to the middle of the machine, shows the burning fuse without
+D3:DB17 head end.
+D3:DB45 head The same on $293, FLAG_BOMB_2_SET ($189).
+D3:DB45 head Map $293. Tests FLAG_BOMB_2_SET ($189).
+D3:DB50 head The same on $294, left machine, FLAG_BOMB_3_SET ($18A).
+D3:DB50 head Map $294. Tests FLAG_BOMB_3_SET ($18A).
+D3:DB5B head The same on $294, right machine, FLAG_BOMB_4_SET ($18B).
+D3:DB5B head Map $294. Tests FLAG_BOMB_4_SET ($18B).
+D3:DB66 head The same on $28E, left machine, FLAG_BOMB_5_SET ($18C).
+D3:DB66 head Map $28E. Tests FLAG_BOMB_5_SET ($18C).
+D3:DB71 head The same on $28E, right machine, FLAG_BOMB_6_SET ($18D).
+D3:DB71 head Map $28E. Tests FLAG_BOMB_6_SET ($18D).
+D3:DB7C head The same on $28D, FLAG_BOMB_7_SET ($18E).
+D3:DB7C head Map $28D. Tests FLAG_BOMB_7_SET ($18E).

@@ -1,0 +1,116 @@
+# <address> head|pre|eol <text>
+C9:8000 head Header of Lhasa_TwoVillagersScript (docs/actors-spawn.md).
+C9:8005 head Two villagers who wander about. Before Kumari was met they explain Lhasa, afterwards they talk of Meihou, the first one of the
+C9:8005 head west once FLAG_MIRAGE_LIFTED is set. Parameter 1: Lhasa_CliffVillagerTalk.
+C9:8042 head Talk of the villager with parameter 1; FLAG_KUMARI_MET changes it.
+C9:81B4 head Header of Lhasa_VillagerAtTempleScript (docs/actors-spawn.md).
+C9:81B9 head Villager in front of the temple; talks of Meihou once he was announced (FLAG_MEIHOU_ANNOUNCED), of the west after
+C9:81B9 head FLAG_MIRAGE_LIFTED.
+C9:832E head Header of Lhasa_MeihouReturnsScript (docs/actors-spawn.md).
+C9:8333 head Meihou comes home: stands at the south edge of the village after Ark met Kumari (FLAG_KUMARI_MET), until Ark talks to him. Then he
+C9:8333 head walks up to the temple, FLAG_MEIHOU_BACK is set, and Lhasa_MeihouScript takes his place there.
+C9:8402 head Header of Lhasa_KumariLightScript (docs/actors-spawn.md).
+C9:8407 head Light behind Kumari's seat, in front of everything; only animates.
+C9:8411 head Header of Lhasa_KumariScript (docs/actors-spawn.md).
+C9:8416 head Lord Kumari in the temple. Invisible himself, he is part of the background and answers when Ark talks to his seat. The first talk
+C9:8416 head gives the Bone Pin (FLAG_KUMARI_MET); without room for it he waits (FLAG_BONE_PIN_WAITS). Later: help for Meihou, thanks for
+C9:8416 head Meilin (FLAG_MIRAGE_LIFTED), full life for Ark after the night in Loire (flag $06E), the Starstones after Beruga
+C9:8416 head (FLAG_STARSTONES_KNOWN).
+C9:8416 head After the first talk the resume address stands in the script so that the actor goes on with handing over the pin while the
+C9:8416 head player's buttons are off; he takes talks again when the monk has announced Meihou.
+C9:8418 head Kumari takes talks (again); waits for ever.
+C9:841F head Waits until FLAG_MEIHOU_ANNOUNCED is set, then takes talks again.
+C9:8429 head Goes on behind the talk: Ark holds the Bone Pin up for eight seconds, then FLAG_KUMARI_MET.
+C9:844A head Goes on behind the talk of the time after flag $06E: Heal_ArkByPersonPart, then the buttons are given back.
+C9:845C head Script part (COP_CALL_SCRIPT, ends with COP_RETURN): a person heals Ark. Waits, plays the sound, starts Heal_LightScript on him,
+C9:845C head sets playerHp to maxHp and shows the text of the full recovery. Used by Kumari and by the Elder of Crysta.
+C9:847F head Actor of that light: stands at Ark's place, 8 pixels lower, shows its animation once from the common effect set and deletes
+C9:847F head itself.
+C9:84CA head First of six lights that run round Ark in a circle that grows, while Kumari fetches him (Visions_ElderBetraysArkScript). They
+C9:84CA head differ in the angle only, 170 of 1024 apart. Deletes itself at the end of the circle.
+C9:84E4 head Second light, see Heal_Orb1Script.
+C9:84FE head Third light.
+C9:8518 head Fourth light.
+C9:8532 head Fifth light.
+C9:854C head Sixth light.
+C9:8566 head jsr by the six orb scripts. In: X = actor. Sets bit $4000 of its flags2 and gives it the common effect set as graphics. A is
+C9:8566 head changed; 16-bit A, X, Y.
+C9:8575 head What Kumari says; the flags are tested from the latest to the earliest.
+C9:8D38 head Header of Lhasa_PrayingMonksScript (docs/actors-spawn.md).
+C9:8D3D head Four monks on map $085, one line each by the parameter; a second set of lines about the golden child when FLAG_MEILIN_TOLD_ALL is
+C9:8D3D head set.
+C9:8D7A head The second set of lines, about the golden child.
+C9:90E4 head Header of Lhasa_TempleMonksScript (docs/actors-spawn.md).
+C9:90E9 head Two monks beside the carpet in Kumari's temple. The first tells of the Starstones after FLAG_STARSTONES_KNOWN.
+C9:925D head Header of Lhasa_MonkAnnouncesMeihouScript (docs/actors-spawn.md).
+C9:9262 head Monk who waits outside until FLAG_KUMARI_MET is set, walks up to Kumari, reports that Meihou has come, sets FLAG_MEIHOU_ANNOUNCED,
+C9:9262 head gives the player his buttons back and leaves.
+C9:9307 head Header of Lhasa_MeihouScript (docs/actors-spawn.md).
+C9:930C head Meihou before Kumari, from FLAG_MEIHOU_BACK until Beruga was woken (FLAG_BERUGA_MET). On the first visit the camera moves up and
+C9:930C head both talk about his granddaughter (FLAG_MEIHOU_OVERHEARD). When Ark asks him he tells of Louran (FLAG_LOURAN_KNOWN).
+C9:9763 head Header of Lhasa_TurboScript (docs/actors-spawn.md).
+C9:9768 head Meilin's dog Turbo, in Meihou's house after FLAG_MIRAGE_LIFTED.
+C9:979F head Header of Lhasa_ManAtBurialPlaceScript (docs/actors-spawn.md).
+C9:97A4 head Man at the burial place in the snow; one text.
+C9:98DF head Header of Lhasa_ChildWhoWillBeMonkScript (docs/actors-spawn.md).
+C9:98E4 head Child indoors; one text.
+C9:9939 head Header of Lhasa_TalkativeChildScript (docs/actors-spawn.md).
+C9:993E head Child who wanders in the village and, a second one, in a house (map $07C). FLAG_KUMARI_MET changes both texts.
+C9:9A81 head Header of Lhasa_LukiScript (docs/actors-spawn.md).
+C9:9A86 head Luki, who nursed Ark, at the fire. Introduces herself (FLAG_LUKI_MET), worries when he is about to look for Louran
+C9:9A86 head (FLAG_LUKI_WORRIED), and has a text for the time after FLAG_MIRAGE_LIFTED and one for the time after flag $05E.
+C9:9DE9 head Header of Lhasa_LukiSeesArkAwakeScript (docs/actors-spawn.md).
+C9:9DEE head Luki at Ark's bed: he wakes for the first time in the world of men. She notices it, walks to the bed and back and runs out to tell
+C9:9DEE head Kumari. Sets FLAG_ARK_AWAKE_IN_LHASA and fills Ark's life; deletes itself when that is set.
+C9:9F0B head Header of Lhasa_BedScript (docs/actors-spawn.md).
+C9:9F10 head Ark's bed in Lhasa: when he steps into it he sleeps and the map is loaded again. If he lies in it already when the map begins, the
+C9:9F10 head script ends.
+C9:9F3A head Header of Lhasa_WomanAtHomeScript (docs/actors-spawn.md).
+C9:9F3F head Woman indoors; tells how long Ark slept, after FLAG_KUMARI_MET of Meihou.
+C9:A0BE head Header of Lhasa_LukisMotherScript (docs/actors-spawn.md).
+C9:A0C3 head Woman beside Luki who found Ark. The second text, about Luki, needs FLAG_LUKI_MET and FLAG_FINDER_MET (which the first one sets).
+C9:A258 head Header of Lhasa_OldWomanScript (docs/actors-spawn.md).
+C9:A25D head Old woman in the village; FLAG_KUMARI_MET changes what she says. The first of her three texts can never come: both values of the
+C9:A25D head flag are tested in front of it.
+C9:A3E0 head Header of Lhasa_OldManIndoorsScript (docs/actors-spawn.md).
+C9:A3E5 head Old man indoors; one text.
+C9:A476 head Header of Lhasa_YakHerderScript (docs/actors-spawn.md).
+C9:A47B head Old man in the stable; one text about yaks.
+C9:A50E head Header of Lhasa_YakScript (docs/actors-spawn.md).
+C9:A513 head Yak that stands in the village, the stable or the camp of the nomads. Talking to it gives its call.
+C9:A522 head What happens when Ark talks to the actor of Lhasa_YakScript.
+C9:A53C head Header of Lhasa_YakWithHeadLowScript (docs/actors-spawn.md).
+C9:A541 head Yak with its second animation; else like Lhasa_YakScript, whose talk it uses.
+C9:A54E head Header of Lhasa_YakWithHeadLowMirroredScript (docs/actors-spawn.md).
+C9:A553 head The same, mirrored.
+C9:A557 head Header of Lhasa_MeihouAtBedScript (docs/actors-spawn.md).
+C9:A55C head Meihou when Ark wakes in Lhasa after Beruga: tells what happened to the world (FLAG_WOKE_AFTER_BERUGA), sends him to Kumari, and
+C9:A55C head after that names the five places of the Starstones (FLAG_STAR_PLACES_TOLD). Gone once his letter has reached Ark
+C9:A55C head (FLAG_MEIHOU_LETTER_READ).
+C9:A967 head Header of Lhasa_MeilinInTrainingScript (docs/actors-spawn.md).
+C9:A96C head Meilin on the hill of the burial place, from flag $0B4 (she and Ark are friends again) until FLAG_MEIHOU_LETTER_READ. Before
+C9:A96C head Beruga she sets FLAG_MEILIN_TRAINS, after him FLAG_MEILIN_TOLD_ALL; the third text comes when the text of the time has been heard.
+C9:AB8A head Header of Nomads_LeaderScript (docs/actors-spawn.md).
+C9:AB8F head Man at the fire of the nomads' camp. Turns Ark away until FLAG_MIRAGE_LIFTED; then he describes the way through the Lost Desert
+C9:AB8F head (FLAG_DESERT_WAY_TOLD), which changes what the others of the camp say, and repeats it.
+C9:ABB3 head His second refusal.
+C9:ABBA head FLAG_MIRAGE_LIFTED is set: the way through the Lost Desert, at length the first time (FLAG_DESERT_WAY_TOLD), then in short.
+C9:AECC head Header of Nomads_GuardScript (docs/actors-spawn.md).
+C9:AED1 head Man at the fire; friendly after FLAG_DESERT_WAY_TOLD.
+C9:AFBF head Header of Nomads_ManAtFireScript (docs/actors-spawn.md).
+C9:AFC4 head Third man at the fire; friendly after FLAG_DESERT_WAY_TOLD.
+C9:B081 head Header of Nomads_WifeScript (docs/actors-spawn.md).
+C9:B086 head Woman in a tent; friendly after FLAG_DESERT_WAY_TOLD.
+C9:B125 head Header of Nomads_ChijasNurseScript (docs/actors-spawn.md).
+C9:B12A head Woman in two tents. On map $089 the usual pair of texts by FLAG_DESERT_WAY_TOLD. On map $08B she looks after Chija: what she says
+C9:B12A head goes with FLAG_CHIJA_SPOKE and FLAG_CHIJA_TAKEN; the last text sets FLAG_CHIJA_HOME_HEARD, which puts Chija and her parents on map
+C9:B12A head $3D2.
+C9:B371 head Header of Nomads_ChildrenScript (docs/actors-spawn.md).
+C9:B376 head Child on map $089 (two texts by FLAG_DESERT_WAY_TOLD) and Chija on map $08B, who does not speak. With the Pretty Flower in hand
+C9:B376 head Ark is asked for it; giving it sets FLAG_CHIJA_SPOKE.
+C9:B3BC head Choice 1: takes the Pretty Flower, FLAG_CHIJA_SPOKE.
+C9:B3CA head The other choices: Ark keeps the flower.
+C9:B523 head Talk of the child on map $089.
+C9:B57F head Header of Gobi_MeilinPassesByScript (docs/actors-spawn.md).
+C9:B584 head Meilin runs into Ark in the sand storm of the Gobi: she comes, starts back, and hops away over the edge. On from FLAG_LOURAN_KNOWN
+C9:B584 head until FLAG_GOBI_MEILIN_FLED; FLAG_GOBI_STORM_SEEN leaves out the first text when the scene comes again.

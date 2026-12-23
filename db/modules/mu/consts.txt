@@ -1,0 +1,4 @@
+# Constants of the module; FLAG_*: story flags.
+FLAG_RESURRECTION_SHOWN  $11E StoryFlag   # the map is loaded again for the picture of the land: set and cleared by Mu_ResurrectionScript
+FLAG_MU_BACK             $11F StoryFlag   # Mu has risen: set by Mu_ResurrectionScript on map $12A
+FLAG_POLYNESE_BACK       $120 StoryFlag   # Polynese has risen: set by Mu_ResurrectionScript on map $12B

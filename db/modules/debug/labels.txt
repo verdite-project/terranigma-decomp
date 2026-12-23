@@ -1,0 +1,18 @@
+# <address> <kind> <name>     (docs/database.md of the toolkit)
+D3:E1DE data Debug_TestManHeader
+D3:E1E3 routine Debug_TestManScript
+D3:E1ED routine Debug_TestManStays
+D3:E1F0 routine Debug_TestManTalk
+D3:E203 routine Debug_TestManNothing
+D3:E20E routine Debug_TestManFlightScene
+D3:E230 routine Debug_TestManEnding
+D3:E241 routine Debug_TestManEverything
+D3:E321 data Debug_PlaceManHeader
+D3:E326 routine Debug_PlaceManScript
+D3:E32C local stands
+D3:E337 routine Debug_PlaceManStays
+D3:E33A local talk
+D3:E34D routine Debug_PlaceManNothing
+D3:E358 routine Debug_PlaceManLoire
+D3:E379 routine Debug_PlaceManCave
+D3:E38A routine Debug_PlaceManLoireLater

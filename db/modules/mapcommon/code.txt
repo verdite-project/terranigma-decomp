@@ -1,0 +1,52 @@
+# Code map written by tools/dis/trace.py -- do not edit by hand.
+# Change the seeds (db/seeds.txt, trace.txt in this directory) and re-run the tracer.
+# code <range> <A width> <index width> <tier>   tier 1 = reached from a vector or a
+#   hand-verified seed, tier 2/3 = heuristic (see docs/database.md)
+# jumptable <range> ...  16-bit code pointers read by the dispatch at site= (minus1: the byte before,
+#   as RTS takes it)
+# immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
+#   (minus1: of the byte before it)
+# copargs <COP or BRK> +<n> ...  n bytes of parameters behind it; addresses among them at these offsets
+code C8:E414-C8:E418 m16 x16 t1
+copargs C8:E416 +2 bank=88 code16=0
+code C8:E41A-C8:E41C m16 x16 t1
+copargs C8:E41A +7 bank=88 code24=0
+code C8:E423-C8:E426 m16 x16 t1
+code C8:E42B-C8:E42F m16 x16 t1
+copargs C8:E42D +2 bank=88 code16=0
+code C8:E431-C8:E433 m16 x16 t1
+copargs C8:E431 +7 bank=88 code24=0
+code C8:E43A-C8:E43F m16 x16 t1
+copargs C8:E43D +3 bank=88 code24=0
+code C8:E442-C8:E451 m16 x16 t1
+copargs C8:E44F +3 bank=88 ptr24=0
+code C8:E454-C8:E456 m16 x16 t1
+copargs C8:E454 +1 bank=88
+code C8:E457-C8:E45B m16 x16 t1
+code C9:D7CA-C9:D7CC m16 x16 t1
+copargs C9:D7CA +2 bank=89
+code C9:D7CE-C9:D7D0 m16 x16 t1
+copargs C9:D7CE +4 bank=89 code16=2
+code C9:D7D4-C9:D7D6 m16 x16 t1
+copargs C9:D7D4 +4 bank=89 code16=2
+code C9:D7DA-C9:D7DC m16 x16 t1
+copargs C9:D7DA +4 bank=89 code16=2
+code C9:D7E0-C9:D7E7 m16 x16 t1
+copargs C9:D7E5 +7 bank=89 code16=5
+code C9:D7EE-C9:D7F1 m16 x16 t1
+copargs C9:D7EF +2 bank=89
+code C9:D7F3-C9:D7F5 m16 x16 t1
+copargs C9:D7F3 +8 bank=89
+code C9:D7FD-C9:D804 m16 x16 t1
+copargs C9:D802 +7 bank=89 code16=5
+code C9:D80B-C9:D80E m16 x16 t1
+copargs C9:D80C +2 bank=89
+code C9:D810-C9:D812 m16 x16 t1
+copargs C9:D810 +8 bank=89
+code C9:D81A-C9:D821 m16 x16 t1
+copargs C9:D81F +7 bank=89 code16=5
+code C9:D828-C9:D82B m16 x16 t1
+copargs C9:D829 +2 bank=89
+code C9:D82D-C9:D82F m16 x16 t1
+copargs C9:D82D +8 bank=89
+code C9:D837-C9:D83A m16 x16 t1

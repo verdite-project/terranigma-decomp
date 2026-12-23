@@ -1,0 +1,21 @@
+# <address> head|pre|eol <text>
+D7:BD55 head Header of Mu_ResurrectionScript (docs/actors-spawn.md).
+D7:BD5A head Stone on the maps $12A (Mu) and $12B (Polynese). When all monsters are beaten and Ark steps to it: before the fifth tower (flag
+D7:BD5A head $109) a voice sends him away; after it FLAG_RESURRECTION_SHOWN is set and the map loaded again, which gives the picture
+D7:BD5A head (Mu_ShowPicture).
+D7:BDBE head With FLAG_RESURRECTION_SHOWN: unpacks the tiles of the picture to VRAM $4000, sets PPU and palettes, song 2; flag $001 shows the
+D7:BDBE head picture (Mu_Picture…Script), text; sets the flag of the land and $40E (Mu) or $40D (Polynese) and goes to the world view (map
+D7:BDBE head $003).
+D7:BEC2 head Before the fifth tower: the voice sends Ark away.
+D7:BF91 head Header of Mu_PictureTopLeftScript (docs/actors-spawn.md).
+D7:BF96 head A quarter of the picture, shown after flag $001 at a fixed place of the screen (80, 72), animation 20.
+D7:BFCA head Header of Mu_PictureTopRightScript (docs/actors-spawn.md).
+D7:BFCF head Quarter at 176, 72, animation 21.
+D7:C007 head Header of Mu_PictureBottomLeftScript (docs/actors-spawn.md).
+D7:C00C head Quarter at 80, 168, animation 22.
+D7:C044 head Header of Mu_PictureBottomRightScript (docs/actors-spawn.md).
+D7:C049 head Quarter at 176, 168, animation 23.
+D7:C081 head Header of Mu_PolyneseManScript (docs/actors-spawn.md).
+D7:C086 head Man on Polynese (map $2BC): no fancy place for holidays.
+D7:C110 head Header of Mu_PolyneseDogScript (docs/actors-spawn.md).
+D7:C115 head His dog.

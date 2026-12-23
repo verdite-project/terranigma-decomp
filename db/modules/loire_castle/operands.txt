@@ -1,0 +1,9 @@
+# Operand expressions. Format: docs/database.md of the toolkit.
+# <address of the instruction> <expression>
+D4:AAD2 .loword(~AF_HIDDEN)
+D4:AB7A AF2_SORT_FIRST
+D4:AB99 .loword(~AF2_SORT_FIRST)
+D4:AEDD AF2_TURNED
+D4:AEF3 AF2_TURNED
+D4:AF06 AF2_TURNED
+D4:AF1E AF2_TURNED

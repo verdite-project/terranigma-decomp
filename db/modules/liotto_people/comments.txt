@@ -1,0 +1,72 @@
+# <address> head|pre|eol <text>
+D6:D5DD head Header of LiottoPeople_BarrierScript (docs/actors-spawn.md).
+D6:D5E2 head A place in Liotto that is closed to those who hurt animals (the actor list has the condition).
+D6:D617 head Header of LiottoPeople_WatchersAScript (docs/actors-spawn.md).
+D6:D61C head Two people at the carnival; parameter 1 tells of the lovers' hill.
+D6:D632 head What happens when Ark talks to the actor of LiottoPeople_WatchersAScript.
+D6:D6E6 head Header of LiottoPeople_WatchersBScript (docs/actors-spawn.md).
+D6:D6EB head Two more with the same texts, turned the other way.
+D6:D701 head Header of LiottoPeople_WalkersScript (docs/actors-spawn.md).
+D6:D706 head People in the streets of Liotto, text by the parameter 1-5. On map $3C3 it is the father of the boy who loves soccer
+D6:D706 head (FLAG_SOCCER_FAILED).
+D6:D773 head Text of the walker with parameter 1.
+D6:D7B6 head Parameter 2.
+D6:D7E4 head Parameter 3.
+D6:D821 head Parameter 4.
+D6:D8A9 head Map $3C3: the father speaks of his son.
+D6:D924 head The father after FLAG_SOCCER_FAILED.
+D6:D95E head Header of LiottoPeople_SoccerBoyScript (docs/actors-spawn.md).
+D6:D963 head Boy (map $3C4) who asks whether Ark likes soccer. Yes gives three answers in turn (flags $001, $002), all wrong; no ends it for
+D6:D963 head good (FLAG_SOCCER_FAILED).
+D6:D9D6 head Where LiottoPeople_SoccerBoyScript goes on after its choice: B button, then the answers from the first.
+D6:D9DC head Answer no: FLAG_SOCCER_FAILED.
+D6:D9E7 head The boy after FLAG_SOCCER_FAILED.
+D6:D9EE head Answer yes: the first, second and third wrong answer, counted by the flags $001 and $002; after the third it begins again.
+D6:DB8F head Header of LiottoPeople_FisherWifeScript (docs/actors-spawn.md).
+D6:DB94 head Wife of a fisherman (map $3C6), glad after FLAG_SEA_CALM.
+D6:DCA5 head Header of LiottoPeople_InnChildScript (docs/actors-spawn.md).
+D6:DCAA head Child at the desk of the inn who is alone; a second text after FLAG_SEA_CALM.
+D6:DD2B head Header of LiottoPeople_InnBedScript (docs/actors-spawn.md).
+D6:DD30 head Bed of the inn: Ark sleeps when he steps on it. The night after the hill (FLAG_HILL_VISITED, not FLAG_ELLE_SEEN_AT_HILL) sets
+D6:DD30 head FLAG_LIOTTO_NIGHT_FREE.
+D6:DD6A head Header of LiottoPeople_MeilinScript (docs/actors-spawn.md).
+D6:DD6F head Meilin catches up with Ark; after her question, whatever the answer, she follows him (FLAG_MEILIN_FOLLOWS). Gone after the hill
+D6:DD6F head (FLAG_HILL_VISITED).
+D6:DD9E head Goes on here then: FOLLOW_ACTOR behind Ark, with the four animations at D6:DDB7.
+D6:DDB7 head Animations of Meilin for FOLLOW_ACTOR.
+D6:DDC3 head What happens when Ark talks to the actor of LiottoPeople_MeilinScript.
+D6:DF86 head Header of LiottoPeople_KeepsArkInTownScript (docs/actors-spawn.md).
+D6:DF8B head While Meilin follows and until the hill was visited: closes the exits of Liotto and the doors; when Ark walks against one Meilin
+D6:DF8B head asks him to look at the carnival first.
+D6:E0B2 head Header of LiottoPeople_MeilinAtHillScript (docs/actors-spawn.md).
+D6:E0B7 head Corcobad Hill (map $3BD). First visit with Meilin: she tells of the hill, asks, and says what she feels; FLAG_HILL_VISITED. At
+D6:E0B7 head night (FLAG_LIOTTO_NIGHT_FREE) she waits at the side until Elle is gone, walks up to Ark and goes.
+D6:E0FE head Goes on here after both answers to her question.
+D6:E141 head The hill at night: Meilin stands above, waits for FLAG_ELLE_SEEN_AT_HILL, comes to Ark, and goes when flag $001 is set.
+D6:E188 head Where LiottoPeople_MeilinAtHillScript goes on after its choice: B button, then the answers from the first.
+D6:E18E head Answer: it is only superstition.
+D6:E199 head Answer: a nice story.
+D6:E4AC head Header of LiottoPeople_ElleScript (docs/actors-spawn.md).
+D6:E4B1 head Corcobad Hill at night: Elle comes to Ark, speaks of Crysta, flickers and is gone: it was not she. Sets FLAG_ELLE_SEEN_AT_HILL and
+D6:E4B1 head flag $001 (Meilin may come), clears FLAG_LIOTTO_NIGHT_FREE.
+D6:E6FC head Header of LiottoPeople_SailorAScript (docs/actors-spawn.md).
+D6:E701 head Sailor at the port; texts by FLAG_SEA_HUNT_OFFERED and FLAG_HAS_SHIP. After FLAG_ELLE_SEEN_AT_HILL the sailors stand together
+D6:E701 head before the boss.
+D6:E734 head Common texts of the sailors after FLAG_SEA_HUNT_OFFERED: before and after FLAG_HAS_SHIP.
+D6:E827 head Header of LiottoPeople_SailorsBScript (docs/actors-spawn.md).
+D6:E82C head Four sailors who tell of the tower and the monsters, then as sailor A.
+D6:E845 head Loop of a sailor in the assembly.
+D6:E852 head What happens when Ark talks to the actor of LiottoPeople_SailorsBScript.
+D6:E898 head Header of LiottoPeople_SailorsCScript (docs/actors-spawn.md).
+D6:E89D head Four sailors; texts by FLAG_ELLE_SEEN_AT_HILL and FLAG_HAS_SHIP.
+D6:E96F head Header of LiottoPeople_BossScript (docs/actors-spawn.md).
+D6:E974 head Boss of the sailors. Before the assembly he sends Ark away. Assembly (after FLAG_ELLE_SEEN_AT_HILL): the camera goes to him, he
+D6:E974 head asks for one with courage (FLAG_SAILORS_ASSEMBLY). Ark offers himself (FLAG_SEA_HUNT_OFFERED), says that he is ready
+D6:E974 head (FLAG_SEA_HUNT_READY), and when he goes to the pier the ship leaves for the sea of the world map. When the monsters are beaten
+D6:E974 head (flag $169): LiottoPeople_BossThanks.
+D6:E9D4 head The boss between the assembly and the start; ENTER_WORLD_MAP2 when Ark is ready and at the tiles 9-29, 10-12.
+D6:EA05 head The boss gives Ark a ship: text, song, FLAG_SEA_CALM and FLAG_HAS_SHIP; the place where the ship lies is stored with
+D6:EA05 head SET_RETURN_PLACES.
+D6:EA6C head Talk before the assembly.
+D6:EA79 head Talk after it: the offer, then the question whether Ark is ready.
+D6:EAC7 head Talk at the end: how to use the ship.

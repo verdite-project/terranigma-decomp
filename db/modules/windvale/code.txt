@@ -1,0 +1,126 @@
+# Code map written by tools/dis/trace.py -- do not edit by hand.
+# Change the seeds (db/seeds.txt, trace.txt in this directory) and re-run the tracer.
+# code <range> <A width> <index width> <tier>   tier 1 = reached from a vector or a
+#   hand-verified seed, tier 2/3 = heuristic (see docs/database.md)
+# jumptable <range> ...  16-bit code pointers read by the dispatch at site= (minus1: the byte before,
+#   as RTS takes it)
+# immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
+#   (minus1: of the byte before it)
+# copargs <COP or BRK> +<n> ...  n bytes of parameters behind it; addresses among them at these offsets
+code D8:9B8F-D8:9B93 m16 x16 t1
+copargs D8:9B91 +2 bank=98 code16=0
+code D8:9B95-D8:9B97 m16 x16 t1
+copargs D8:9B95 +2 bank=98 code16=0
+code D8:9B99-D8:9B9D m16 x16 t1
+copargs D8:9B9B +1 bank=98
+code D8:9B9E-D8:9BA4 m16 x16 t1
+copargs D8:9BA2 +5 bank=98
+code D8:9BA9-D8:9BAE m16 x16 t1
+copargs D8:9BAC +4 bank=98 code16=2
+code D8:9BB2-D8:9BB4 m16 x16 t1
+copargs D8:9BB2 +4 bank=98 code16=2
+code D8:9BB8-D8:9BBA m16 x16 t1
+copargs D8:9BB8 +4 bank=98 code16=2
+code D8:9BBE-D8:9BC0 m16 x16 t1
+copargs D8:9BBE +2 bank=98 ptr16=0
+code D8:9BC2-D8:9BC6 m16 x16 t1
+copargs D8:9BC4 +2 bank=98 code16=0
+code D8:9BC8-D8:9BCB m16 x16 t1
+copargs D8:9BC9 +2 bank=98 ptr16=0
+code D8:9BCD-D8:9BD2 m16 x16 t1
+copargs D8:9BD0 +2 bank=98
+code D8:9BD4-D8:9BD6 m16 x16 t1
+copargs D8:9BD4 +2 bank=98 ptr16=0
+code D8:9BD8-D8:9BDC m16 x16 t1
+copargs D8:9BDA +2 bank=98 code16=0
+code D8:9BDE-D8:9BE0 m16 x16 t1
+copargs D8:9BDE +2 bank=98
+code D8:9BE2-D8:9BE4 m16 x16 t1
+copargs D8:9BE2 +3 bank=98 code24=0
+code D8:9BE7-D8:9BEA m16 x16 t1
+copargs D8:9BE8 +2 bank=98 ptr16=0
+code D8:9BEC-D8:9BF0 m16 x16 t1
+copargs D8:9BEE +3 bank=98 ptr16=1 end
+jumptable D8:9BF4-D8:9BFA bank=98 m16 x16
+code D8:9BFA-D8:9BFC m16 x16 t1
+copargs D8:9BFA +2 bank=98 ptr16=0
+code D8:9BFE-D8:9C03 m16 x16 t1
+copargs D8:9C01 +2 bank=98 ptr16=0
+code D8:9C05-D8:9C09 m16 x16 t1
+copargs D8:9C07 +2 bank=98 code16=0
+code D8:9C0B-D8:9C0D m16 x16 t1
+copargs D8:9C0B +2 bank=98
+code D8:9C0F-D8:9C11 m16 x16 t1
+copargs D8:9C0F +3 bank=98 code24=0
+code D8:9C14-D8:9C15 m16 x16 t1
+code D8:9DDF-D8:9DE1 m16 x16 t1
+copargs D8:9DDF +2 bank=98
+code D8:9DE3-D8:9DE5 m16 x16 t1
+copargs D8:9DE3 +3 bank=98 ptr24=0
+code D8:9DE8-D8:9DEA m16 x16 t1
+copargs D8:9DE8 +2 bank=98
+code D8:9DEC-D8:9DEE m16 x16 t1
+copargs D8:9DEC +1 bank=98
+code D8:9DEF-D8:9DFC m16 x16 t1
+copargs D8:9DFA +2 bank=98
+code D8:9DFE-D8:9E09 m16 x16 t1
+code D8:9E0E-D8:9E10 m16 x16 t1
+copargs D8:9E0E +2 bank=98
+code D8:9E12-D8:9E14 m16 x16 t1
+copargs D8:9E12 +1 bank=98
+code D8:9E15-D8:9E17 m16 x16 t1
+copargs D8:9E15 +3 bank=98 ptr24=0
+code D8:9E1A-D8:9E1C m16 x16 t1
+copargs D8:9E1A +1 bank=98
+code D8:9E1D-D8:9E21 m16 x16 t1
+copargs D8:9E1F +5 bank=98 code16=0 code24=2
+code D8:9E26-D8:9E28 m16 x16 t1
+copargs D8:9E26 +3 bank=98
+code D8:9E2B-D8:9E31 m16 x16 t1
+copargs D8:9E2F +2 bank=98
+code D8:9E33-D8:9E41 m16 x16 t1
+copargs D8:9E3F +1 bank=98
+code D8:9E42-D8:9E44 m16 x16 t1
+copargs D8:9E42 +3 bank=98
+code D8:9E47-D8:9E49 m16 x16 t1
+copargs D8:9E47 +5 bank=98 code16=3
+code D8:9E4E-D8:9E50 m16 x16 t1
+copargs D8:9E4E +5 bank=98 code16=3
+code D8:9E55-D8:9E59 m16 x16 t1
+copargs D8:9E55 +0 bank=98 end
+copargs D8:9E57 +2 bank=98
+code D8:9E5B-D8:9E5D m16 x16 t1
+copargs D8:9E5B +5 bank=98
+code D8:9E62-D8:9E64 m16 x16 t1
+copargs D8:9E62 +2 bank=98
+code D8:9E66-D8:9E68 m16 x16 t1
+copargs D8:9E66 +2 bank=98 ptr16=0
+code D8:9E6A-D8:9E6E m16 x16 t1
+copargs D8:9E6C +2 bank=98
+code D8:9E70-D8:9E72 m16 x16 t1
+copargs D8:9E70 +2 bank=98
+code D8:9E74-D8:9E76 m16 x16 t1
+copargs D8:9E74 +1 bank=98
+code D8:9E77-D8:9E79 m16 x16 t1
+copargs D8:9E77 +2 bank=98
+code D8:9E7B-D8:9E7D m16 x16 t1
+copargs D8:9E7B +5 bank=98 code24=0
+code D8:9E82-D8:9E84 m16 x16 t1
+copargs D8:9E82 +2 bank=98
+code D8:9E86-D8:9E8A m16 x16 t1
+copargs D8:9E88 +2 bank=98
+code D8:9E8C-D8:9E8E m16 x16 t1
+copargs D8:9E8C +1 bank=98
+code D8:9E8F-D8:9E93 m16 x16 t1
+copargs D8:9E91 +2 bank=98
+code D8:9E95-D8:9E97 m16 x16 t1
+copargs D8:9E95 +1 bank=98
+code D8:9E98-D8:9E9A m16 x16 t1
+copargs D8:9E98 +2 bank=98
+code D8:9E9C-D8:9EB6 m16 x16 t1
+copargs D8:9EB4 +3 bank=98 ptr24=0
+code D8:9EB9-D8:9EBB m16 x16 t1
+copargs D8:9EB9 +1 bank=98
+code D8:9EBC-D8:9EBE m16 x16 t1
+copargs D8:9EBC +3 bank=98
+code D8:9EC1-D8:9EC6 m16 x16 t1

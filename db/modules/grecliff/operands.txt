@@ -1,0 +1,9 @@
+# Operand expressions. Format: docs/database.md of the toolkit.
+# <address of the instruction> <expression>
+D0:A824 AF_NO_HIT
+D0:A82A PS_LOCKED
+D0:A85E PS_LOCKED
+D0:A86A .loword(~AF_NO_HIT)
+D0:A9B4 .loword(~AF_HIDDEN)
+D0:AA05 .loword(~AF2_SORT_FIRST)
+D0:AB1F AIL_ANY_LASTING

@@ -1,0 +1,104 @@
+# Code map written by tools/dis/trace.py -- do not edit by hand.
+# Change the seeds (db/seeds.txt, trace.txt in this directory) and re-run the tracer.
+# code <range> <A width> <index width> <tier>   tier 1 = reached from a vector or a
+#   hand-verified seed, tier 2/3 = heuristic (see docs/database.md)
+# jumptable <range> ...  16-bit code pointers read by the dispatch at site= (minus1: the byte before,
+#   as RTS takes it)
+# immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
+#   (minus1: of the byte before it)
+# copargs <COP or BRK> +<n> ...  n bytes of parameters behind it; addresses among them at these offsets
+code D5:DA5C-D5:DA5E m16 x16 t1
+copargs D5:DA5C +2 bank=95
+code D5:DA60-D5:DA64 m16 x16 t1
+copargs D5:DA62 +2 bank=95 code16=0
+code D5:DA66-D5:DA68 m16 x16 t1
+copargs D5:DA66 +2 bank=95 code16=0
+code D5:DA6A-D5:DA6E m16 x16 t1
+copargs D5:DA6C +1 bank=95
+code D5:DA6F-D5:DA75 m16 x16 t1
+copargs D5:DA73 +4 bank=95 code16=2
+code D5:DA79-D5:DA7B m16 x16 t1
+copargs D5:DA79 +4 bank=95 code16=2
+code D5:DA7F-D5:DA81 m16 x16 t1
+copargs D5:DA7F +4 bank=95 code16=2
+code D5:DA85-D5:DA89 m16 x16 t1
+copargs D5:DA87 +4 bank=95 code16=2
+code D5:DA8D-D5:DA91 m16 x16 t1
+copargs D5:DA8F +4 bank=95 code16=2
+code D5:DA95-D5:DA97 m16 x16 t1
+copargs D5:DA95 +2 bank=95 ptr16=0
+code D5:DA99-D5:DA9D m16 x16 t1
+copargs D5:DA9B +3 bank=95 ptr16=1 end
+code D5:DAA1-D5:DAA3 m16 x16 t1
+copargs D5:DAA1 +2 bank=95 ptr16=0
+code D5:DAA5-D5:DAA9 m16 x16 t1
+copargs D5:DAA7 +3 bank=95 ptr16=1 end
+code D5:DAAD-D5:DAAF m16 x16 t1
+copargs D5:DAAD +4 bank=95 code16=2
+code D5:DAB3-D5:DAB5 m16 x16 t1
+copargs D5:DAB3 +4 bank=95 code16=2
+code D5:DAB9-D5:DABB m16 x16 t1
+copargs D5:DAB9 +4 bank=95 code16=2
+code D5:DABF-D5:DAC1 m16 x16 t1
+copargs D5:DABF +3 bank=95 code16=1
+code D5:DAC4-D5:DAC6 m16 x16 t1
+copargs D5:DAC4 +2 bank=95
+code D5:DAC8-D5:DACA m16 x16 t1
+copargs D5:DAC8 +2 bank=95 ptr16=0
+code D5:DACC-D5:DAD1 m16 x16 t1
+copargs D5:DACF +4 bank=95 code16=2
+code D5:DAD5-D5:DAD7 m16 x16 t1
+copargs D5:DAD5 +3 bank=95 code16=1
+code D5:DADA-D5:DADC m16 x16 t1
+copargs D5:DADA +2 bank=95
+code D5:DADE-D5:DAE0 m16 x16 t1
+copargs D5:DADE +2 bank=95 ptr16=0
+code D5:DAE2-D5:DAE7 m16 x16 t1
+copargs D5:DAE5 +4 bank=95 code16=2
+code D5:DAEB-D5:DAED m16 x16 t1
+copargs D5:DAEB +3 bank=95 code16=1
+code D5:DAF0-D5:DAF2 m16 x16 t1
+copargs D5:DAF0 +2 bank=95
+code D5:DAF4-D5:DAF6 m16 x16 t1
+copargs D5:DAF4 +2 bank=95 ptr16=0
+code D5:DAF8-D5:DB0B m16 x16 t1
+copargs D5:DB09 +2 bank=95 ptr16=0
+code D5:DB0D-D5:DB19 m16 x16 t1
+copargs D5:DB17 +3 bank=95 code16=1
+code D5:DB1C-D5:DB1E m16 x16 t1
+copargs D5:DB1C +2 bank=95 ptr16=0
+code D5:DB20-D5:DB2B m16 x16 t1
+copargs D5:DB29 +3 bank=95 code16=1
+code D5:DB2E-D5:DB30 m16 x16 t1
+copargs D5:DB2E +2 bank=95 ptr16=0
+code D5:DB32-D5:DB3D m16 x16 t1
+copargs D5:DB3B +3 bank=95 code16=1
+code D5:DB40-D5:DB42 m16 x16 t1
+copargs D5:DB40 +2 bank=95 ptr16=0
+code D5:DB44-D5:DB4F m16 x16 t1
+copargs D5:DB4D +3 bank=95 code16=1
+code D5:DB52-D5:DB54 m16 x16 t1
+copargs D5:DB52 +2 bank=95 ptr16=0
+code D5:DB56-D5:DB5A m16 x16 t1
+copargs D5:DB58 +2 bank=95 ptr16=0
+code D5:DB5C-D5:DB61 m16 x16 t1
+copargs D5:DB5F +2 bank=95 ptr16=0
+code D5:DB63-D5:DB68 m16 x16 t1
+copargs D5:DB66 +6 bank=95 code16=4
+code D5:DB6E-D5:DB70 m16 x16 t1
+copargs D5:DB6E +5 bank=95 code16=3
+code D5:DB75-D5:DB77 m16 x16 t1
+copargs D5:DB75 +2 bank=95 ptr16=0
+code D5:DB79-D5:DB7D m16 x16 t1
+copargs D5:DB7B +3 bank=95 ptr16=1 end
+code D5:DB81-D5:DB83 m16 x16 t1
+copargs D5:DB81 +2 bank=95 ptr16=0
+code D5:DB85-D5:DB8A m16 x16 t1
+copargs D5:DB88 +2 bank=95 ptr16=0
+code D5:DB8C-D5:DB91 m16 x16 t1
+copargs D5:DB8F +2 bank=95 ptr16=0
+code D5:DB93-D5:DB97 m16 x16 t1
+copargs D5:DB95 +3 bank=95
+code D5:DB9A-D5:DB9B m16 x16 t1
+jumptable D5:DB9B-D5:DBA1 bank=95 m16 x16
+jumptable D5:DBA1-D5:DBA9 bank=95 m16 x16

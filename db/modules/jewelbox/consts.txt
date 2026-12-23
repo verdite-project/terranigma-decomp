@@ -1,0 +1,6 @@
+# Constants of the module; FLAG_*: story flags.
+FLAG_CRYSPEAR_HEARD         $240 StoryFlag   # the spear has made its speech: set by JewelBox_SpearScript
+FLAG_CRYSPEAR_ACCEPTED      $241 StoryFlag   # Ark wants the spear: set by JewelBox_SpearIsAccepted
+FLAG_CRYSPEAR_TAKEN         $242 StoryFlag   # Ark has the spear: set by JewelBox_SpearScript
+FLAG_BOX_ROOMS_SEEN         $243 StoryFlag   # the tour of the box has been in all rooms: set by JewelBox_TourArmour
+FLAG_BOX_TOUR_DONE          $244 StoryFlag   # the tour is over: set by JewelBox_TourEnds

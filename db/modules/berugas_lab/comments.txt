@@ -1,0 +1,76 @@
+# <address> head|pre|eol <text>
+D1:C0EF head Maps $227 and $228 until FLAG_LAB_LIGHT_ON ($15A): the rooms are dark except for a circle of light around the hero (window effect
+D1:C0EF head that follows this helper).
+D1:C0EF head Maps $227 Lab 1F, $228. Tests FLAG_LAB_LIGHT_ON ($15A).
+D1:C14B head Switch in the north-west of map $228: light, FLAG_LAB_LIGHT_ON ($15A).
+D1:C14B head Map $228. Tests FLAG_LAB_LIGHT_ON ($15A). Sets FLAG_LAB_LIGHT_ON ($15A).
+D1:C1A4 head Switch in the south of map $228: power, FLAG_LAB_POWER_ON ($15B).
+D1:C1A4 head Map $228. Tests FLAG_LAB_POWER_ON ($15B). Sets FLAG_LAB_POWER_ON ($15B).
+D1:C1FD head Switch between two statues on map $22D: lets the lift go on to its third stop, FLAG_LAB_LIFT_TO_2 ($181).
+D1:C1FD head Map $22D. Tests FLAG_LAB_LIFT_TO_2 ($181). Sets FLAG_LAB_LIFT_TO_2 ($181).
+D1:C256 head Shutters on maps $228 and $22C: closed until FLAG_LAB_LIGHT_ON ($15A), then they open when the hero comes within $20 pixels.
+D1:C256 head Maps $228 (3), $22C. Tests FLAG_LAB_LIGHT_ON ($15A).
+D1:C27A head The two red and white devices on the wall of map $259; no action.
+D1:C27A head Map $259 (2).
+D1:C280 head Not used: the device of BerugasLab_WallDeviceScript with two pictures in turn once there is power (FLAG_LAB_POWER_ON ($15B)).
+D1:C280 head Tests FLAG_LAB_POWER_ON ($15B).
+D1:C29F head Not used, no actor list names it: the same for the other device.
+D1:C29F head Tests FLAG_LAB_POWER_ON ($15B).
+D1:C2C1 head Cabinets on map $22C that the hero can push: starts Prop_PushFromMiddleScript as a child and deletes itself.
+D1:C2C1 head Map $22C (3).
+D1:C2D1 head Task: tile animation $30 of the machines, once there is power (FLAG_LAB_POWER_ON ($15B)).
+D1:C2D1 head Maps $227 Lab 1F, $228. Tests FLAG_LAB_POWER_ON ($15B).
+D1:C2F4 head Task: palette animation $44 of the machines, once there is power.
+D1:C2F4 head Maps $227 Lab 1F, $228. Tests FLAG_LAB_POWER_ON ($15B).
+D1:C310 head Task: palette animation $45, once there is power.
+D1:C310 head Maps $227 Lab 1F, $228. Tests FLAG_LAB_POWER_ON ($15B).
+D1:C32E head Robots on the assembly belts of map $228: they stand still without power and move their arms after FLAG_LAB_POWER_ON ($15B).
+D1:C32E head Map $228 (4). Tests FLAG_LAB_POWER_ON ($15B).
+D1:C348 head Not used, no actor list names it: with power (FLAG_LAB_POWER_ON ($15B)) throws a spark every 128 frames in one of three ways.
+D1:C348 head Tests FLAG_LAB_POWER_ON ($15B).
+D1:C393 head Not used, no actor list names it: the same with other animations.
+D1:C393 head Tests FLAG_LAB_POWER_ON ($15B).
+D1:C3DE head Maps $22B and $22E: moves the hero with the belt he stands on (table BerugasLab_BeltZones) in every frame; not while he jumps, uses
+D1:C3DE head a spell or is locked.
+D1:C3DE head Maps $22B, $22E.
+D1:C4DD head Left panel in the lift: down. It needs FLAG_LAB_POWER_ON ($15B); $001 starts the lift, $002 clear means down.
+D1:C4DD head Map $226 Elevator. Tests FLAG_LAB_POWER_ON ($15B).
+D1:C575 head Right panel in the lift: up ($002 set). It needs FLAG_LAB_POWER_ON ($15B), from stop 1 also FLAG_LAB_LIFT_TO_2 ($181), from stop 2
+D1:C575 head also FLAG_LAB_LIFT_TO_3 ($182); without them it only clicks.
+D1:C575 head Map $226 Elevator. Tests FLAG_LAB_POWER_ON ($15B), FLAG_LAB_LIFT_TO_2 ($181), FLAG_LAB_LIFT_TO_3 ($182).
+D1:C5E4 head The lift itself, map $226. Game variable 6 is its stop, 0 to 3. The way out in the north leads to map $227, $229, $22E or $231 by
+D1:C5E4 head the stop; with $003 (doors closed) the ride begins: the picture scrolls until the next stop and the variable changes.
+D1:C5E4 head Map $226 Elevator. Goes to map $231, $227, $229, $22E.
+D1:C7A0 head Not used: a second end of the ride of the lift, only with a sound.
+D1:C7A0 head Tests FLAG_LAB_LIFT_TO_2 ($181).
+D1:C894 head Machine part at the left of the lift, turns while it rides ($003).
+D1:C894 head Map $226 Elevator.
+D1:C8B0 head Machine part at the right of the lift, turns while it rides.
+D1:C8B0 head Map $226 Elevator.
+D1:C8C8 head Task: tile animation $38 while the lift rides ($003).
+D1:C8C8 head Map $226 Elevator.
+D1:C8DC head Task: palette animation $48, once there is power.
+D1:C8DC head Map $226 Elevator. Tests FLAG_LAB_POWER_ON ($15B).
+D1:C8FA head Beruga in the capsule on map $230, between FLAG_LAB_CAPSULE_SEEN ($15C) and FLAG_BERUGA_AWAKE ($164). When the hero comes near he
+D1:C8FA head steps out, thanks him and walks away to the south.
+D1:C8FA head Map $230. Tests FLAG_BERUGA_AWAKE ($164), FLAG_LAB_CAPSULE_SEEN ($15C). Sets FLAG_BERUGA_AWAKE ($164).
+D1:CA5E head Beruga between the tanks on map $22F, after FLAG_BERUGA_AWAKE ($164), until FLAG_BERUGA_MET ($167); never with $166, which no script
+D1:CA5E head sets. He walks to a tank and speaks about his work. When the hero has looked at the zombie in the tank ($001) and comes near again,
+D1:CA5E head Beruga lets the trap close ($002, $003) and goes; FLAG_BERUGA_MET ($167).
+D1:CA5E head Map $22F. Tests FLAG_BERUGA_MET ($167), $166, FLAG_BERUGA_AWAKE ($164). Sets FLAG_BERUGA_MET ($167).
+D1:CEBD head The zombie in the tank beside Beruga: talked to, once, it looks at the hero; $001.
+D1:CEBD head Map $22F.
+D1:CF01 head Map $230, once: the camera goes up to the capsule and a light goes on in it; FLAG_LAB_CAPSULE_SEEN ($15C).
+D1:CF01 head Map $230. Tests FLAG_LAB_CAPSULE_SEEN ($15C). Sets FLAG_LAB_CAPSULE_SEEN ($15C).
+D1:CF63 head Figures that float up and down in the tanks of map $22F.
+D1:CF63 head Map $22F (9).
+D1:CF8A head The trap on map $22F at $002: four sparks come down in spirals around the hero (@heroCaught), who falls; after FLAG_BERUGA_MET
+D1:CF8A head ($167) map $3D8.
+D1:CF8A head Map $22F. Tests FLAG_BERUGA_MET ($167). Goes to map $3D8.
+D1:D0B6 head Yomi at the computer on map $22E, once, at $008: comes out of the box and explains the machine; FLAG_LAB_COMPUTER_EXPLAINED ($1AD).
+D1:D0B6 head Map $22E. Tests FLAG_LAB_COMPUTER_EXPLAINED ($1AD). Sets FLAG_LAB_COMPUTER_EXPLAINED ($1AD).
+D1:D1DF head The computer on map $22E. At first it asks for a password, and Yomi comes ($008). After FLAG_LAB_COMPUTER_EXPLAINED ($1AD) the hero
+D1:D1DF head enters it: FLAG_LAB_LIFT_TO_3 ($182) and FLAG_LAB_PASSWORD_GIVEN ($1AE). From then on a menu with two lists of three entries.
+D1:D1DF head Map $22E. Tests FLAG_LAB_PASSWORD_GIVEN ($1AE), FLAG_LAB_COMPUTER_EXPLAINED ($1AD). Sets FLAG_LAB_LIFT_TO_3 ($182),
+D1:D1DF head FLAG_LAB_PASSWORD_GIVEN ($1AE).
+D1:C44A head Zones of the belts, seven words each: map, left, top, right, bottom in pixels, step in x and y. $FFFF ends the table.

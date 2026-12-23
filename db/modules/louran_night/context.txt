@@ -1,0 +1,9 @@
+# Register contexts. Format: docs/database.md of the toolkit.
+D3:8000-D3:8491 X=Actor Y=Actor
+D3:8003-D3:8004 X=Task Y=Actor scope=task
+D3:8004-D3:8023 X=Task Y=Actor scope=task
+D3:8491-D3:888D X=Actor Y=Actor
+D3:888D-D3:8C66 X=Actor Y=Actor
+D3:8C66-D3:989C X=Actor Y=Actor
+D3:8CA8-D3:8CC3 X=Task Y=Actor scope=task
+D3:8CC3-D3:8CFE X=Task Y=Actor scope=task

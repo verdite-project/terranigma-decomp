@@ -1,0 +1,6 @@
+# Constants of the module; FLAG_*: story flags.
+FLAG_SUNCOAST_WANTS_PLANES  $0E4 StoryFlag   # a man of Suncoast has wished for flying machines: set by Suncoast_Councilman2Talk; Will asks his favour
+FLAG_MEAT_GIVEN             $20A StoryFlag   # the rancher has given the Tasty Meat: set by Suncoast_RancherGivesMeat
+FLAG_SUNCOAST_HAS_PLANS     $20D StoryFlag   # the mayor has the Airfield Plans: set by Suncoast_PlansGiven
+FLAG_SUNCOAST_THANKS        $230 StoryFlag   # the mayor has thanked Ark in the grown town: set by Suncoast_MayorInTown
+FLAG_MONKEY_HIT             $232 StoryFlag   # Ark has hit a monkey: set by Zoo_MonkeyIsHit

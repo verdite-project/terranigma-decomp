@@ -1,0 +1,11 @@
+# Constants of the module; FLAG_*: story flags.
+FLAG_STARSTONE_SAHARA    $180 StoryFlag   # the Starstone of the Sahara is found: set by Wilderness_SkeletonScript
+FLAG_STARSTONE_AIRSROCK  $178 StoryFlag   # the scientist on Airsrock has given his Starstone: set by Wilderness_ScientistGives
+FLAG_DRYVALE_SEEN        $17E StoryFlag   # Ark has wondered at Dryvale: set by Wilderness_DryvaleArrivalScript
+FLAG_ALTAR1_LIT          $179 StoryFlag   # a Starstone lies on the first altar in Dryvale: set by ItemUse_Starstone (CD:D532)
+FLAG_ALTAR2_LIT          $17A StoryFlag   # on the second altar: CD:D53E
+FLAG_ALTAR3_LIT          $17B StoryFlag   # on the third: ItemUse_Starstone
+FLAG_ALTAR4_LIT          $17C StoryFlag   # on the fourth: ItemUse_Starstone
+FLAG_ALTAR5_LIT          $17D StoryFlag   # on the fifth: CD:D562
+FLAG_ARK_KILLED_AT_GRAVE $186 StoryFlag   # the light at the grave in Dryvale has struck Ark down: set by Wilderness_ArkStruckDownScript
+FLAG_LAST_LIGHT_FELL     $2AF StoryFlag   # the light of the end has fallen past Airsrock: set by Wilderness_FallingLightScript

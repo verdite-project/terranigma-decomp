@@ -1,0 +1,10 @@
+# Operand expressions. Format: docs/database.md of the toolkit.
+# <address of the instruction> <expression>
+D3:98F9 .loword(~AF_HIDDEN)
+D3:9920 AF_HIDDEN
+D3:99EF .loword(~AF_HIDDEN)
+D3:9B12 AIL_ANY_LASTING
+D3:9BEF AF2_TURNED
+D3:9C04 .loword(~AF2_TURNED)
+D3:9C20 AF2_TURNED
+D3:9C35 .loword(~AF2_TURNED)

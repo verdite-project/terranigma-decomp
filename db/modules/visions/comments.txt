@@ -1,0 +1,11 @@
+# <address> head|pre|eol <text>
+C9:E881 head Header of Visions_CallForGeniusesScript (docs/actors-spawn.md).
+C9:E886 head Kumari's voice in a dream after the night in Loire (flag $071): shows himself and tells of the geniuses that mankind needs. Sets
+C9:E886 head FLAG_GENIUS_CALL_HEARD; Ark wakes on map $0C6.
+C9:E8E4 head Task: fades the 16 colours of the figure in, from black palette 91:815C to CE:2B0C, at colour $D0.
+C9:E8FF head Task: the same back to black.
+C9:EF47 head Header of Visions_ElderBetraysArkScript (docs/actors-spawn.md).
+C9:EF4C head Ark dies: after the scene in Neotokio (flag $0B9) the Elder appears to him, tells him that his duty is done, and fades. Ark's
+C9:EF4C head thoughts, then the voice of Kumari, who fetches him: six lights round Ark, FLAG_ELDER_BETRAYED_ARK, and he wakes in Lhasa (map
+C9:EF4C head $07E).
+C9:F002 head Player script: Ark lies on the ground.

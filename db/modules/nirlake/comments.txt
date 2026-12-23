@@ -1,0 +1,116 @@
+# <address> head|pre|eol <text>
+CC:C0C5 head Header of Nirlake_WorkshopPushableScript (docs/actors-spawn.md).
+CC:C0CA head Spawner in the workshop (map $3B9): makes the actor of D0:F9F0, a thing that Ark can push up and down, and deletes itself.
+CC:C16D head Header of Nirlake_OldManScript (docs/actors-spawn.md).
+CC:C172 head Old man of the village; tells of Will, after flag $09C of Anita; a third text after the fire (map $3BA).
+CC:C2DC head Header of Nirlake_CornFarmerScript (docs/actors-spawn.md).
+CC:C2E1 head Farmer; after FLAG_BURGER_MADE praises Mick's food; a third text on map $448.
+CC:C3C5 head Line on map $448.
+CC:C438 head Header of Nirlake_FarmerSawPlaneScript (docs/actors-spawn.md).
+CC:C43D head Farmer who saw something fall from the sky; two texts by turns once.
+CC:C509 head Header of Nirlake_MotherOfServasScript (docs/actors-spawn.md).
+CC:C50E head Mother of Servas, in the village and on map $449.
+CC:C5AB head Line on map $449.
+CC:C605 head Header of Nirlake_HardWorkerScript (docs/actors-spawn.md).
+CC:C60A head Man who loves to work; one text.
+CC:C80A head Header of Nirlake_WidowScript (docs/actors-spawn.md).
+CC:C80F head Widow who tells of the animal in the lake.
+CC:C8B5 head Header of Nirlake_GrandmotherAsleepScript (docs/actors-spawn.md).
+CC:C8BA head Old woman who sleeps and talks in her dream.
+CC:C901 head Header of Nirlake_WomanOnLakeGodScript (docs/actors-spawn.md).
+CC:C906 head Woman who fears the lake; another text on map $448.
+CC:C9A2 head Line on map $448.
+CC:C9F9 head Header of Nirlake_GirlOnMermaidsScript (docs/actors-spawn.md).
+CC:C9FE head Girl whose mother died at sea; another text on map $443.
+CC:CAC3 head Header of Nirlake_WillScript (docs/actors-spawn.md).
+CC:CAC8 head Will, back from flag $12B on. At first he tells why he gives up (FLAG_WILL_GAVE_UP). After flag $0B4 the plane is ready:
+CC:CAC8 head FLAG_WILLS_PLANE_READY, 20 for word 4 of gameVars2. When Suncoast wants an airfield (FLAG_SUNCOAST_WANTS_PLANES) he gives the
+CC:CAC8 head Airfield Plans (FLAG_AIRFIELD_PLANS_GIVEN). After the fire (flag $0EB) the letter in hand: FLAG_WILL_PAYS_NIRLAKE, 10 for word 6.
+CC:CAC8 head In the city (flag $0EC) he lives by himself.
+CC:CAE8 head His place, talk on.
+CC:CAFB head The pose with the plans.
+CC:CB20 head The talk by the flags.
+CC:CB51 head Second talk; if the tile under him is 22 he does not speak.
+CC:CB65 head Flag $0B4: the plane.
+CC:CB79 head How to fly.
+CC:CB80 head FLAG_SUNCOAST_WANTS_PLANES: the question.
+CC:CB8C head Talk with FLAG_AIRFIELD_PLANS_GIVEN.
+CC:CB99 head Choice: yes, with room.
+CC:CBB8 head Choice: no.
+CC:CBBF head No room.
+CC:CBC6 head Flag $0EB without $0EC: the letter.
+CC:CD33 head Flag $0EC.
+CC:D459 head Header of Nirlake_AnitaScript (docs/actors-spawn.md).
+CC:D45E head Anita, who waits for Will from flag $09C on. FLAG_ANITA_FOUND; stays with him later.
+CC:D46F head Her place, talk on.
+CC:D667 head Header of Nirlake_WillsDiaryScript (docs/actors-spawn.md).
+CC:D66C head Will's diary.
+CC:D75C head Header of Nirlake_MickScript (docs/actors-spawn.md).
+CC:D761 head Mick the cook, who looks for a cheap dish of beef; the answers lead to it: ground (FLAG_BEEF_GROUND), then in a bun
+CC:D761 head (FLAG_BEEF_IN_BUN): FLAG_BURGER_MADE, 10 for word 6 of gameVars2. A bad answer lets him ask again; giving up ends it
+CC:D761 head (FLAG_MICK_GAVE_UP). On map $435 he has a restaurant.
+CC:D7B6 head Second question after the wrong first answer.
+CC:D7C8 head Answer: give up. FLAG_MICK_GAVE_UP.
+CC:D7D3 head Answer: whole.
+CC:D7DE head Answer: ground. FLAG_BEEF_GROUND.
+CC:D7ED head Question after FLAG_BEEF_GROUND.
+CC:D803 head Answer: lettuce.
+CC:D80E head Answer: bun. FLAG_BEEF_IN_BUN.
+CC:D81D head Question after the lettuce.
+CC:D82F head It is found; the first time 10 for word 6 of gameVars2.
+CC:D8B8 head Talk after an answer, until Ark comes again.
+CC:D8BF head Talk with FLAG_MICK_GAVE_UP.
+CC:D8C6 head On map $435, two texts by turns once.
+CC:DE1A head Header of Nirlake_AmandaScript (docs/actors-spawn.md).
+CC:DE1F head Amanda with her new friend. After FLAG_BELL_ASKED she tells Ark the truth: FLAG_AMANDA_SEEN.
+CC:DE44 head Without that flag, and on map $447.
+CC:DE56 head FLAG_BELL_ASKED: her answer, FLAG_AMANDA_SEEN.
+CC:DE61 head Talk with FLAG_AMANDA_SEEN.
+CC:DFE7 head Header of Nirlake_AmandasFriendScript (docs/actors-spawn.md).
+CC:DFEC head Her new friend; one text.
+CC:DFFF head His text; also part 3 of Nirlake_BurnedPeopleScript.
+CC:E018 head Header of Nirlake_LetterWriterScript (docs/actors-spawn.md).
+CC:E01D head Man after the fire on map $3BA (parameter 1 is another one). With yes he gives nine letters (FLAG_NIRLAKE_LETTERS_GIVEN); any of
+CC:E01D head the flags $210 to $218 shows that one has been read. Later on the maps $435 and $436.
+CC:E030 head The pose with the letter, then eight more.
+CC:E060 head The talk by map, parameter and flags.
+CC:E0A0 head Choice: no.
+CC:E0A7 head Choice: yes, with room.
+CC:E0C6 head No room.
+CC:E0CD head Talk with FLAG_NIRLAKE_LETTERS_GIVEN before a letter has been read.
+CC:E0D4 head A letter has been read.
+CC:E0DB head On map $435.
+CC:E0E2 head On map $436.
+CC:E49B head The other man, before and after a letter has been read.
+CC:E4B8 head After that.
+CC:E594 head Header of Nirlake_BurnedPeopleScript (docs/actors-spawn.md).
+CC:E599 head People after the fire, line by parameter; the lines of the first two change when a letter has been read. On map $43C a guest of
+CC:E599 head the pub.
+CC:E5D9 head Parameter 0 after that.
+CC:E648 head Parameter 1.
+CC:E665 head Parameter 1 after that.
+CC:E700 head Parameter 2.
+CC:E726 head On map $43C.
+CC:E755 head Header of Nirlake_ManInColdCityScript (docs/actors-spawn.md).
+CC:E75A head Man on map $442 who misses the village.
+CC:E801 head Header of Nirlake_MarketClerkScript (docs/actors-spawn.md).
+CC:E806 head Clerk on map $43A.
+CC:E851 head Header of Nirlake_MarketTradersScript (docs/actors-spawn.md).
+CC:E856 head Two traders on map $43A; line by parameter.
+CC:E876 head Line of parameter 1.
+CC:E935 head Header of Bridge_BuilderScript (docs/actors-spawn.md).
+CC:E93A head Man at the river on map $078, from flag $09C until the bridge stands (flag $40B, or $2B1, which sets $40B and $40C). Takes the
+CC:E93A head logs that Ark has in hand one by one and counts them in word 8 of gameVars2; with nine he promises the bridge
+CC:E93A head (FLAG_BRIDGE_PROMISED).
+CC:E953 head His place, talk on.
+CC:E966 head The talk by the flags and the thing in hand.
+CC:E9A2 head Choice: no.
+CC:E9AF head Choice: yes. Asks for the next log at once if Ark has one in hand.
+CC:E9E8 head The ninth.
+CC:FD23 head Header of Cows_GrazeScript (docs/actors-spawn.md).
+CC:FD28 head Cows of Nirlake, Suncoast and map $448; picture and rhythm by parameter, one text.
+CC:FD38 head Parameter 0.
+CC:FD59 head Parameter 3.
+CC:FD6B head Parameter 2.
+CC:FD82 head Parameter 1.
+CC:FD99 head Their text.

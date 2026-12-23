@@ -1,0 +1,88 @@
+# Code map written by tools/dis/trace.py -- do not edit by hand.
+# Change the seeds (db/seeds.txt, trace.txt in this directory) and re-run the tracer.
+# code <range> <A width> <index width> <tier>   tier 1 = reached from a vector or a
+#   hand-verified seed, tier 2/3 = heuristic (see docs/database.md)
+# jumptable <range> ...  16-bit code pointers read by the dispatch at site= (minus1: the byte before,
+#   as RTS takes it)
+# immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
+#   (minus1: of the byte before it)
+# copargs <COP or BRK> +<n> ...  n bytes of parameters behind it; addresses among them at these offsets
+code D7:91F2-D7:91F6 m16 x16 t1
+copargs D7:91F4 +2 bank=97 code16=0
+code D7:91F8-D7:91FA m16 x16 t1
+copargs D7:91F8 +2 bank=97 code16=0
+code D7:91FC-D7:91FE m16 x16 t1
+copargs D7:91FC +1 bank=97
+code D7:91FF-D7:9203 m16 x16 t1
+copargs D7:9201 +4 bank=97 code16=2
+code D7:9207-D7:9209 m16 x16 t1
+copargs D7:9207 +7 bank=97 code16=5
+code D7:9210-D7:9214 m16 x16 t1
+copargs D7:9212 +9 bank=97 code24=0
+code D7:921D-D7:921F m16 x16 t1
+copargs D7:921D +2 bank=97 code16=0
+code D7:9221-D7:9223 m16 x16 t1
+copargs D7:9221 +1 bank=97
+code D7:9224-D7:922A m16 x16 t1
+copargs D7:9228 +3 bank=97 code24=0
+code D7:922D-D7:922F m16 x16 t1
+copargs D7:922D +2 bank=97
+code D7:9231-D7:9233 m16 x16 t1
+copargs D7:9231 +2 bank=97
+code D7:9235-D7:9237 m16 x16 t1
+copargs D7:9235 +2 bank=97
+code D7:9239-D7:923B m16 x16 t1
+copargs D7:9239 +2 bank=97
+code D7:923D-D7:923F m16 x16 t1
+copargs D7:923D +2 bank=97
+code D7:9241-D7:9243 m16 x16 t1
+copargs D7:9241 +2 bank=97
+code D7:9245-D7:9247 m16 x16 t1
+copargs D7:9245 +2 bank=97
+code D7:9249-D7:924B m16 x16 t1
+copargs D7:9249 +1 bank=97
+code D7:924C-D7:9255 m16 x16 t1
+copargs D7:9253 +2 bank=97
+code D7:9257-D7:926B m16 x16 t1
+copargs D7:9269 +2 bank=97
+code D7:926D-D7:9271 m16 x16 t1
+copargs D7:926F +2 bank=97
+code D7:9273-D7:9275 m16 x16 t1
+copargs D7:9273 +2 bank=97 ptr16=0
+code D7:9277-D7:927B m16 x16 t1
+copargs D7:9279 +2 bank=97
+code D7:927D-D7:9286 m16 x16 t1
+copargs D7:9284 +2 bank=97
+code D7:9288-D7:929C m16 x16 t1
+copargs D7:929A +2 bank=97
+code D7:929E-D7:92A2 m16 x16 t1
+copargs D7:92A0 +1 bank=97
+code D7:92A3-D7:92A7 m16 x16 t1
+copargs D7:92A5 +4 bank=97 code24=1
+code D7:92AB-D7:92AD m16 x16 t1
+copargs D7:92AB +2 bank=97
+code D7:92AF-D7:92B4 m16 x16 t1
+copargs D7:92B2 +2 bank=97 ptr16=0
+code D7:92B6-D7:92B9 m16 x16 t1
+code D7:953B-D7:953D m16 x16 t1
+copargs D7:953B +2 bank=97 code16=0
+code D7:953F-D7:9543 m16 x16 t1
+copargs D7:9541 +2 bank=97 code16=0
+code D7:9545-D7:9547 m16 x16 t1
+copargs D7:9545 +1 bank=97
+code D7:9548-D7:954E m16 x16 t1
+copargs D7:954C +2 bank=97 end
+jumptable D7:9550-D7:955C bank=97 m16 x16
+code D7:955C-D7:955E m16 x16 t1
+copargs D7:955C +2 bank=97 ptr16=0
+code D7:9560-D7:9565 m16 x16 t1
+copargs D7:9563 +2 bank=97 ptr16=0
+code D7:9567-D7:956C m16 x16 t1
+copargs D7:956A +2 bank=97 ptr16=0
+code D7:956E-D7:9573 m16 x16 t1
+copargs D7:9571 +2 bank=97 ptr16=0
+code D7:9575-D7:957A m16 x16 t1
+copargs D7:9578 +2 bank=97 ptr16=0
+code D7:957C-D7:9581 m16 x16 t1
+copargs D7:957F +2 bank=97 ptr16=0
+code D7:9583-D7:9586 m16 x16 t1

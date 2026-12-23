@@ -1,0 +1,43 @@
+# <address> head|pre|eol <text>
+D5:E08E head Header of Quintet_TiredProgrammerScript (docs/actors-spawn.md).
+D5:E093 head Programmer who asks for two free days a week; content when they are announced (FLAG_WEEKEND_ANNOUNCED). He and the others work in
+D5:E093 head the offices of the makers in Neotokio, which are empty after flag $0B9 (condition of the actor lists).
+D5:E160 head Header of Quintet_PenguinProgrammerScript (docs/actors-spawn.md).
+D5:E165 head Programmer who wanders about in the development department.
+D5:E1BB head Header of Quintet_PlannerAScript (docs/actors-spawn.md).
+D5:E1C0 head Planner who works on a game with Ark as hero.
+D5:E237 head Header of Quintet_PlannerBScript (docs/actors-spawn.md).
+D5:E23C head Planner who complains of a colleague's excuse.
+D5:E2CB head Header of Quintet_HungryArtistScript (docs/actors-spawn.md).
+D5:E2D0 head Artist who goes to lunch.
+D5:E319 head Header of Quintet_WomanProgrammerScript (docs/actors-spawn.md).
+D5:E31E head Programmer who has just finished her first game.
+D5:E378 head Header of Quintet_PoorArtistScript (docs/actors-spawn.md).
+D5:E37D head Artist without money.
+D5:E3C7 head Header of Quintet_PlannerCScript (docs/actors-spawn.md).
+D5:E3CC head Planner who asks for opinions on the game.
+D5:E422 head Header of Quintet_ComputerArtistScript (docs/actors-spawn.md).
+D5:E427 head Artist who has bought another computer.
+D5:E468 head Header of Quintet_ComposerScript (docs/actors-spawn.md).
+D5:E46D head Composer who asks how Ark likes the music.
+D5:E4BB head Header of Quintet_SoundManScript (docs/actors-spawn.md).
+D5:E4C0 head Man in the sound room who has not been home for a week; his lunch is Food_LunchScript.
+D5:E515 head Header of Quintet_PresidentScript (docs/actors-spawn.md).
+D5:E51A head President of the makers.
+D5:E58B head Header of Quintet_ManagerScript (docs/actors-spawn.md).
+D5:E590 head Head of the general affairs: announces two free days a week (FLAG_WEEKEND_ANNOUNCED).
+D5:E5EB head Header of Quintet_RookieScript (docs/actors-spawn.md).
+D5:E5F0 head New one in the general affairs.
+D5:E652 head Header of Quintet_LabManScript (docs/actors-spawn.md).
+D5:E657 head Man in the laboratory who made the scenes of the resurrection.
+D5:E6EA head Header of Quintet_PetScript (docs/actors-spawn.md).
+D5:E6EF head Secret pet in the laboratory, also on map $3F5 and in the zoo.
+D5:E738 head Header of Quintet_HiddenHelperScript (docs/actors-spawn.md).
+D5:E73D head Invisible helper of the programmers behind a desk.
+D5:E7BD head Header of Quintet_NewWomanScript (docs/actors-spawn.md).
+D5:E7C2 head New one of the general affairs, in the Crashpad.
+D5:E85E head Header of Quintet_SockScript (docs/actors-spawn.md).
+D5:E863 head A sock on the floor of the Crashpad: Ark smells at it and reels.
+D5:E86C head Goes on here after the talk: Quintet_ArkReelsScript, and the sock waits again.
+D5:E87D head Player script: three poses after the smell of the sock, then has his own script again.
+D5:E899 head What happens when Ark talks to the actor of Quintet_SockScript.

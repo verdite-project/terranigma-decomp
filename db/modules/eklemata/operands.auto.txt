@@ -1,0 +1,3 @@
+# Operand expressions derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
+# A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
+D0:E600 .loword(loc_D0E616)  # ptrimm, trace.txt:2167

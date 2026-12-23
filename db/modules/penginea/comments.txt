@@ -1,0 +1,33 @@
+# <address> head|pre|eol <text>
+C9:EA56 head Header of Penginea_PenguinsScript (docs/actors-spawn.md).
+C9:EA5B head Penguins outside who wander; begin when they come on the screen. All of them only make sounds.
+C9:EA8E head Header of Penginea_PenguinAtHutScript (docs/actors-spawn.md).
+C9:EA93 head Penguin in front of a hut. Talked to (flag $002) it writes the tile two cells above itself to 1, which opens the way behind it,
+C9:EA93 head and goes on at the cell beside.
+C9:EAE3 head Header of Penginea_FishingPenguinsScript (docs/actors-spawn.md).
+C9:EAE8 head Penguins with a fishing rod, two outside and one in the hut with the soup, which turns to the pot when Ark has drunk from it (flag
+C9:EAE8 head $001).
+C9:EB43 head Header of Penginea_PenguinParentScript (docs/actors-spawn.md).
+C9:EB48 head Penguin beside the small bed: after 20 rounds (word 0 of gameVars) it moves quickly for a moment and begins again.
+C9:EB97 head Header of Penginea_PenguinChildScript (docs/actors-spawn.md).
+C9:EB9C head The one behind it, which does its own trick at the same moment.
+C9:EBE4 head Header of Penginea_Sled1Script (docs/actors-spawn.md).
+C9:EBE9 head Sled with a rider that crosses the village for ever, four times by turns and each time along another line; hidden while it is put
+C9:EBE9 head to its next place.
+C9:EC70 head Header of Penginea_Sled2Script (docs/actors-spawn.md).
+C9:EC75 head Second sled, other order and places.
+C9:ECFC head Header of Penginea_SoupScript (docs/actors-spawn.md).
+C9:ED01 head Pot in the hut: Ark drinks, his life is full, flag $001 tells the penguin.
+C9:ED0A head Goes on behind the talk: Ark's drinking pose, tile of the empty place, sound, life, end.
+C9:ED2B head Player script: pose, then the player has control again.
+C9:ED3B head What happens when Ark talks to the actor of Penginea_SoupScript.
+C9:ED41 head Header of Penginea_LonelyPenguinScript (docs/actors-spawn.md).
+C9:ED46 head Penguin that walks to and fro before a hut. The Pretty Flower in hand: it gives a Starstone for it (FLAG_PENGUIN_HAS_FLOWER) and
+C9:ED46 head goes into the hut. Without room for the stone nothing is taken.
+C9:ED94 head Goes on behind the talk: end of the pose, FLAG_PENGUIN_HAS_FLOWER, into the hut.
+C9:EDD5 head What happens when Ark talks to the actor of Penginea_LonelyPenguinScript.
+C9:EEB5 head Header of Penginea_PenguinAtHomeScript (docs/actors-spawn.md).
+C9:EEBA head Penguin in that hut; after FLAG_PENGUIN_HAS_FLOWER it kisses the other one.
+C9:EF09 head Header of Penginea_PenguinInLoveScript (docs/actors-spawn.md).
+C9:EF0E head The lonely penguin, now at home beside it.
+C9:EF30 head What happens when Ark talks to the actor of Penginea_PenguinAtHomeScript.

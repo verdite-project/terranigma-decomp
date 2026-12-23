@@ -1,0 +1,122 @@
+# <address> head|pre|eol <text>
+CC:90F8 head Header of Yunkou_TouristsScript (docs/actors-spawn.md).
+CC:90FD head Two tourists who came for Dragoon Castle; two texts by turns.
+CC:91A5 head Header of Yunkou_TourAgentScript (docs/actors-spawn.md).
+CC:91AA head Two people of the travel agency, line by parameter. The first tells that the castle is sold (FLAG_DRAGOON_ASKED), then of its new
+CC:91AA head people, after flag $0C8 of the candle and the vases, after $0B4 of its fall.
+CC:91C7 head Talk of both; the second one goes to Yunkou_SecondAgent.
+CC:91F7 head Choice: not really.
+CC:91FE head Choice: yes.
+CC:9205 head FLAG_DRAGOON_ASKED: strange people at the castle.
+CC:920C head FLAG_DRAGOON_ASKED and flag $0C8.
+CC:9213 head Flag $0B4: the castle has fallen.
+CC:921A head Line of parameter 1.
+CC:948A head Header of Yunkou_CastleGuideScript (docs/actors-spawn.md).
+CC:948F head Former guide of the castle; three texts by turns, the last one on hidden rooms.
+CC:9606 head Header of Yunkou_MasterAtSickRoomScript (docs/actors-spawn.md).
+CC:960B head Man beside the bed of the sick Fyda, between FLAG_WILL_GAVE_UP and flag $0C2. FLAG_SICK_FYDA_SEEN lets the doctor speak of the
+CC:960B head ginseng.
+CC:979F head Header of Yunkou_NightmareColorsScript (docs/actors-spawn.md).
+CC:97A2 head Task: palette animation 76 of the inn room until flag $008.
+CC:97C0 head Header of Yunkou_FydaInBedTalkScript (docs/actors-spawn.md).
+CC:97C5 head The bed of the sick Fyda. After the doctor's advice (FLAG_DOCTOR_ADVISED) Ark can give her the ginseng: it is taken, darkness,
+CC:97C5 head light closes in on her (flag $00A) and Ark is in her nightmare: FLAG_NIGHTMARE_ENTERED, map $00C. When he has comforted her there
+CC:97C5 head (FLAG_FYDA_COMFORTED) she speaks of the castle and is healed: FLAG_FYDA_HEALED.
+CC:97D3 head Talk on, nothing else.
+CC:97DC head Goes on after the nightmare.
+CC:9840 head Goes on behind the yes: ginseng taken.
+CC:984D head The way into the dream; also when Ark comes back after a silent answer there.
+CC:9885 head The talk itself by the flags.
+CC:98AA head FLAG_NIGHTMARE_ENTERED without FLAG_FYDA_COMFORTED: into the dream again.
+CC:98BE head Talk with FLAG_FYDA_HEALED.
+CC:98C5 head The question whether to give it.
+CC:98D7 head Choice: think about it.
+CC:98DE head Choice: give it.
+CC:9AF8 head Header of Yunkou_FydaInBedScript (docs/actors-spawn.md).
+CC:9AFD head The figure in the bed; at flag $00A calls Crysta_LightClosesIn and clears the flag.
+CC:9B23 head Header of Yunkou_PerelScript (docs/actors-spawn.md).
+CC:9B28 head Perel in the street, from FLAG_FYDA_HEALED until FLAG_PEREL_JOINS. Asks what Ark has found out: with an answer he goes ahead to
+CC:9B28 head the castle.
+CC:9B34 head Main loop: six rounds of standing, one trick.
+CC:9B5D head Goes on behind the yes: rides away.
+CC:9B6E head Second actor of the trick: animation 19 until flag $005.
+CC:9B7E head His question, longer the first time.
+CC:9BA2 head Choice: yes, FLAG_PEREL_JOINS.
+CC:9BBA head Choice: do not know, FLAG_PEREL_MET_AGAIN.
+CC:9FDD head Header of Yunkou_InsectAroundArkScript (docs/actors-spawn.md).
+CC:9FE2 head Small thing on map $3CF that circles round Ark at a distance of 48.
+CC:9FFB head Header of Yunkou_ShopkeeperScript (docs/actors-spawn.md).
+CC:A000 head Keeper of the store: tells of his goods or the way to Lon's house.
+CC:A02B head Choice: shopping.
+CC:A032 head Choice: Lon Trading.
+CC:A1BA head Header of Yunkou_LonsServantScript (docs/actors-spawn.md).
+CC:A1BF head Person on the ground floor of Lon's house, before and after FLAG_LON_MET.
+CC:A2AA head Header of Yunkou_LonScript (docs/actors-spawn.md).
+CC:A2AF head Lon. Harsh at first (FLAG_LON_MET); when the doctor has named the ginseng (FLAG_GINSENG_KNOWN) he offers a deal: the story of his
+CC:A2AF head brother Wong (FLAG_LON_TELLS, the same map again as a memory, FLAG_LON_HAS_TOLD), then for a promise the ginseng
+CC:A2AF head (FLAG_GINSENG_GIVEN). After flag $0B4 he mourns.
+CC:A2B7 head His place, talk on.
+CC:A2CA head FLAG_LON_TELLS, map $3CC again.
+CC:A2E9 head After the memory: FLAG_LON_OFFER_HEARD and the question.
+CC:A307 head The pose with the ginseng, FLAG_GINSENG_GIVEN.
+CC:A330 head The talk by the flags.
+CC:A353 head FLAG_LON_OFFER_HEARD: the same question.
+CC:A35F head FLAG_GINSENG_KNOWN: what Ark wants.
+CC:A371 head Choice: nothing.
+CC:A378 head Choice: ginseng; he offers a deal.
+CC:A38A head Choice: hears the story.
+CC:A39E head Choice: no deal.
+CC:A3AB head The promise to look after Wong, with room for the ginseng.
+CC:A3CA head No promise.
+CC:A3DE head Talk with FLAG_GINSENG_GIVEN.
+CC:A3E5 head Talk with flag $0B4.
+CC:A3EC head No room.
+CC:A8E1 head Header of Yunkou_LonsMemoryScript (docs/actors-spawn.md).
+CC:A8E6 head Director of the memory on map $3CC between FLAG_LON_TELLS and FLAG_LON_HAS_TOLD: Ark is hidden, Lon's words, cue $001 and an
+CC:A8E6 head answer at each of $002 to $004; then the present again.
+CC:AA30 head Header of Yunkou_LonInMemoryScript (docs/actors-spawn.md).
+CC:AA35 head Lon in the memory: turns to his brother by the cues.
+CC:AA5E head Header of Yunkou_WongInMemoryScript (docs/actors-spawn.md).
+CC:AA63 head Wong: at cue $001 walks round the table and out, gives $002 to $004, vanishes.
+CC:AACD head Header of Yunkou_GossipScript (docs/actors-spawn.md).
+CC:AAD2 head Man who knows everything: with yes the Speed Shoes, stolen from the castle.
+CC:AAF7 head Choice: yes.
+CC:AAFE head Choice: no.
+CC:AC2B head Header of Yunkou_PatientAtDoctorScript (docs/actors-spawn.md).
+CC:AC30 head Person who praises the doctor; one text.
+CC:AC8B head Header of Yunkou_DoctorScript (docs/actors-spawn.md).
+CC:AC90 head The doctor: after FLAG_SICK_FYDA_SEEN names the ginseng and Lon (FLAG_GINSENG_KNOWN); with it in the bag gives his advice
+CC:AC90 head (FLAG_DOCTOR_ADVISED).
+CC:AF5F head Header of Yunkou_ChijasMotherScript (docs/actors-spawn.md).
+CC:AF64 head Mother of Chija: before, after FLAG_CHIJAS_PARENTS_TOLD, and with Chija at home (flag $200).
+CC:B162 head Header of Yunkou_ChijasFatherScript (docs/actors-spawn.md).
+CC:B167 head Father of Chija. Tells what they did (FLAG_CHIJA_STORY_HEARD); when Ark has met Chija (flag $0ED) he hears it and they leave:
+CC:B167 head FLAG_CHIJAS_PARENTS_TOLD. After flag $200 he offers the blue stone (FLAG_CHIJA_STONE_OFFERED) until it is taken (flag $950).
+CC:B180 head His place and look after flag $200.
+CC:B191 head Talk before that.
+CC:B1AA head FLAG_CHIJA_STORY_HEARD and flag $0ED.
+CC:B1B5 head Talk with FLAG_CHIJAS_PARENTS_TOLD.
+CC:B1BC head Talk after flag $200.
+CC:B413 head Header of Yunkou_StoneGuardScript (docs/actors-spawn.md).
+CC:B418 head Invisible actor that holds the cell in front of the blue stone until FLAG_CHIJA_STONE_OFFERED.
+CC:B429 head Header of Yunkou_ChijaScript (docs/actors-spawn.md).
+CC:B42E head Chija at home, after flag $200.
+CC:B466 head Header of Nightmare_EllesFatherScript (docs/actors-spawn.md).
+CC:B46B head Elle's father, on map $00B in the nightmare; only the figure.
+CC:B46E head Header of Nightmare_EllesMotherScript (docs/actors-spawn.md).
+CC:B473 head Elle's mother: steps forward beside him at cue $001.
+CC:B48A head Header of Nightmare_ColorsScript (docs/actors-spawn.md).
+CC:B48F head Helper of both maps of the nightmare: buttons off, Ark hidden, a colour change of the palette (COP_ADD_TO_PALETTE), deletes
+CC:B48F head itself.
+CC:B4AE head Header of Nightmare_FydaKillsScript (docs/actors-spawn.md).
+CC:B4B3 head Fyda on map $00B: the parents give themselves up and ask for Elle's life; darkness; then she speaks to Ark. If he comforts her:
+CC:B4B3 head FLAG_FYDA_COMFORTED. Back to the sick room on map $3D0 either way.
+CC:B54F head Choice: it is not true.
+CC:B55F head Choice: silence.
+CC:B56B head Map $3D0.
+CC:B8F4 head Header of Nightmare_FydaBeforeKingScript (docs/actors-spawn.md).
+CC:B8F9 head Fyda on map $00C: reports to the King, gets the order (cues $001 to $003), hesitates and goes to map $00B.
+CC:BB87 head Header of Nightmare_KingScript (docs/actors-spawn.md).
+CC:BB8C head The King: comes up to her at cue $002, leaves at $003.
+CC:BBBD head Header of Nightmare_SoldierScript (docs/actors-spawn.md).
+CC:BBC2 head The soldier who leaves at cue $001 to look for the daughter.

@@ -1,0 +1,5 @@
+# <address> <expression>
+D8:C820 ^Monster_ApeThrows
+D8:C82F ^Monster_ApeGetsThrown
+D8:D237 ^Monster_DungunExplodes
+D8:E122 ^Monster_ForestBlobSplits

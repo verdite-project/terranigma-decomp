@@ -1,0 +1,2830 @@
+# Code map written by tools/dis/trace.py -- do not edit by hand.
+# Change the seeds (db/seeds.txt, trace.txt in this directory) and re-run the tracer.
+# code <range> <A width> <index width> <tier>   tier 1 = reached from a vector or a
+#   hand-verified seed, tier 2/3 = heuristic (see docs/database.md)
+# jumptable <range> ...  16-bit code pointers read by the dispatch at site= (minus1: the byte before,
+#   as RTS takes it)
+# immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
+#   (minus1: of the byte before it)
+# copargs <COP or BRK> +<n> ...  n bytes of parameters behind it; addresses among them at these offsets
+code C9:D83F-C9:D843 m16 x16 t1
+copargs C9:D841 +2 bank=89 code16=0
+code C9:D845-C9:D84A m16 x16 t1
+copargs C9:D848 +2 bank=89 ptr16=0
+code C9:D84C-C9:D84F m16 x16 t1
+code C9:D871-C9:D873 m16 x16 t1
+copargs C9:D871 +2 bank=89
+code C9:D875-C9:D877 m16 x16 t1
+copargs C9:D875 +2 bank=89
+code C9:D879-C9:D87D m16 x16 t1
+copargs C9:D87B +2 bank=89
+code C9:D87F-C9:D885 m16 x16 t1
+copargs C9:D883 +2 bank=89
+code C9:D887-C9:D88B m16 x16 t1
+copargs C9:D889 +1 bank=89
+code C9:D88C-C9:D890 m16 x16 t1
+copargs C9:D88E +2 bank=89 ptr16=0
+code C9:D892-C9:D896 m16 x16 t1
+copargs C9:D894 +2 bank=89
+code C9:D898-C9:D89A m16 x16 t1
+copargs C9:D898 +2 bank=89 ptr16=0
+code C9:D89C-C9:D8A0 m16 x16 t1
+copargs C9:D89E +2 bank=89
+code C9:D8A2-C9:D8A4 m16 x16 t1
+copargs C9:D8A2 +1 bank=89
+code C9:D8A5-C9:D8A7 m16 x16 t1
+copargs C9:D8A5 +2 bank=89
+code C9:D8A9-C9:D8AB m16 x16 t1
+copargs C9:D8A9 +2 bank=89
+code C9:D8AD-C9:D8AF m16 x16 t1
+copargs C9:D8AD +1 bank=89
+code C9:D8B0-C9:D8B4 m16 x16 t1
+copargs C9:D8B2 +2 bank=89
+code C9:D8B6-C9:D8BA m16 x16 t1
+copargs C9:D8B8 +1 bank=89
+code C9:D8BB-C9:D8BF m16 x16 t1
+copargs C9:D8BD +2 bank=89 ptr16=0
+code C9:D8C1-C9:D8C5 m16 x16 t1
+copargs C9:D8C3 +2 bank=89
+code C9:D8C7-C9:D8CA m16 x16 t1
+code C9:DAB6-C9:DAB9 m16 x16 t1
+code C9:DABE-C9:DAC0 m16 x16 t1
+copargs C9:DABE +2 bank=89
+code C9:DAC2-C9:DAC4 m16 x16 t1
+copargs C9:DAC2 +3 bank=89
+code C9:DAC7-C9:DAD1 m16 x16 t1
+copargs C9:DACF +1 bank=89
+code C9:DAD2-C9:DAD6 m16 x16 t1
+copargs C9:DAD4 +2 bank=89
+code C9:DAD8-C9:DADA m16 x16 t1
+copargs C9:DAD8 +2 bank=89
+code C9:DADC-C9:DADE m16 x16 t1
+copargs C9:DADC +2 bank=89
+code C9:DAE0-C9:DAE4 m16 x16 t1
+copargs C9:DAE2 +2 bank=89
+code C9:DAE6-C9:DAEA m16 x16 t1
+copargs C9:DAE8 +2 bank=89 ptr16=0
+code C9:DAEC-C9:DAF2 m16 x16 t1
+copargs C9:DAF0 +2 bank=89
+code C9:DAF4-C9:DAF8 m16 x16 t1
+copargs C9:DAF6 +2 bank=89 ptr16=0
+code C9:DAFA-C9:DAFE m16 x16 t1
+copargs C9:DAFC +2 bank=89
+code C9:DB00-C9:DB02 m16 x16 t1
+copargs C9:DB00 +2 bank=89
+code C9:DB04-C9:DB06 m16 x16 t1
+copargs C9:DB04 +8 bank=89
+code C9:DB0E-C9:DB11 m16 x16 t1
+code C9:DB16-C9:DB18 m16 x16 t1
+copargs C9:DB16 +2 bank=89
+code C9:DB1A-C9:DB1C m16 x16 t1
+copargs C9:DB1A +2 bank=89
+code C9:DB1E-C9:DB20 m16 x16 t1
+copargs C9:DB1E +3 bank=89
+code C9:DB23-C9:DB2D m16 x16 t1
+copargs C9:DB2B +1 bank=89
+code C9:DB2E-C9:DB33 m16 x16 t1
+code C9:DB38-C9:DB3A m16 x16 t1
+copargs C9:DB38 +6 bank=89 code16=4
+code C9:DB40-C9:DB42 m16 x16 t1
+copargs C9:DB40 +2 bank=89
+code C9:DB44-C9:DB48 m16 x16 t1
+copargs C9:DB46 +2 bank=89 code16=0
+code C9:DB4A-C9:DB4C m16 x16 t1
+copargs C9:DB4A +3 bank=89 code16=1
+code C9:DB4F-C9:DB51 m16 x16 t1
+copargs C9:DB4F +1 bank=89
+code C9:DB52-C9:DB61 m16 x16 t1
+copargs C9:DB5F +2 bank=89
+code C9:DB63-C9:DB68 m16 x16 t1
+copargs C9:DB66 +2 bank=89 ptr16=0
+code C9:DB6A-C9:DB6D m16 x16 t1
+code C9:DBA8-C9:DBAA m16 x16 t1
+copargs C9:DBA8 +2 bank=89
+code C9:DBAC-C9:DBAE m16 x16 t1
+copargs C9:DBAC +4 bank=89
+code C9:DBB2-C9:DBB6 m16 x16 t1
+copargs C9:DBB4 +2 bank=89 code16=0
+code C9:DBB8-C9:DBBA m16 x16 t1
+copargs C9:DBB8 +2 bank=89 code16=0
+code C9:DBBC-C9:DBBE m16 x16 t1
+copargs C9:DBBC +1 bank=89
+code C9:DBBF-C9:DBC5 m16 x16 t1
+copargs C9:DBC3 +4 bank=89 code16=2
+code C9:DBC9-C9:DBCB m16 x16 t1
+copargs C9:DBC9 +2 bank=89 ptr16=0
+code C9:DBCD-C9:DBD2 m16 x16 t1
+copargs C9:DBD0 +2 bank=89 ptr16=0
+code C9:DBD4-C9:DBD7 m16 x16 t1
+code C9:DCC9-C9:DCCD m16 x16 t1
+copargs C9:DCCB +2 bank=89 code16=0
+code C9:DCCF-C9:DCD1 m16 x16 t1
+copargs C9:DCCF +1 bank=89
+code C9:DCD2-C9:DCD8 m16 x16 t1
+copargs C9:DCD6 +6 bank=89 code16=4
+code C9:DCDE-C9:DCE0 m16 x16 t1
+copargs C9:DCDE +6 bank=89 code16=4
+code C9:DCE6-C9:DCE8 m16 x16 t1
+copargs C9:DCE6 +6 bank=89 code16=4
+code C9:DCEE-C9:DCF0 m16 x16 t1
+copargs C9:DCEE +2 bank=89 ptr16=0
+code C9:DCF2-C9:DCF7 m16 x16 t1
+copargs C9:DCF5 +2 bank=89 ptr16=0
+code C9:DCF9-C9:DCFE m16 x16 t1
+copargs C9:DCFC +2 bank=89 ptr16=0
+code C9:DD00-C9:DD04 m16 x16 t1
+copargs C9:DD02 +2 bank=89 code16=0
+code C9:DD06-C9:DD09 m16 x16 t1
+copargs C9:DD07 +2 bank=89 ptr16=0
+code C9:DD0B-C9:DD0F m16 x16 t1
+copargs C9:DD0D +2 bank=89 code16=0
+code C9:DD11-C9:DD14 m16 x16 t1
+copargs C9:DD12 +2 bank=89 ptr16=0
+code C9:DD16-C9:DD19 m16 x16 t1
+code C9:DFC2-C9:DFC4 m16 x16 t1
+copargs C9:DFC2 +4 bank=89
+code C9:DFC8-C9:DFCC m16 x16 t1
+copargs C9:DFCA +2 bank=89 code16=0
+code C9:DFCE-C9:DFD0 m16 x16 t1
+copargs C9:DFCE +2 bank=89 code16=0
+code C9:DFD2-C9:DFD4 m16 x16 t1
+copargs C9:DFD2 +1 bank=89
+code C9:DFD5-C9:DFD9 m16 x16 t1
+copargs C9:DFD7 +4 bank=89 code16=2
+code C9:DFDD-C9:DFDF m16 x16 t1
+copargs C9:DFDD +4 bank=89 code16=2
+code C9:DFE3-C9:DFE5 m16 x16 t1
+copargs C9:DFE3 +7 bank=89 code16=5
+code C9:DFEC-C9:DFF8 m16 x16 t1
+copargs C9:DFF6 +3 bank=89 code16=1
+code C9:DFFB-C9:DFFD m16 x16 t1
+copargs C9:DFFB +2 bank=89 ptr16=0
+code C9:DFFF-C9:E003 m16 x16 t1
+copargs C9:E001 +2 bank=89
+code C9:E005-C9:E009 m16 x16 t1
+copargs C9:E007 +1 bank=89
+code C9:E00A-C9:E00E m16 x16 t1
+copargs C9:E00C +2 bank=89 ptr16=0
+code C9:E010-C9:E014 m16 x16 t1
+copargs C9:E012 +2 bank=89
+code C9:E016-C9:E01A m16 x16 t1
+copargs C9:E018 +4 bank=89 code16=2
+code C9:E01E-C9:E020 m16 x16 t1
+copargs C9:E01E +2 bank=89 ptr16=0
+code C9:E022-C9:E027 m16 x16 t1
+copargs C9:E025 +2 bank=89 ptr16=0
+code C9:E029-C9:E02C m16 x16 t1
+code C9:E235-C9:E237 m16 x16 t1
+copargs C9:E235 +6 bank=89 code16=4
+code C9:E23D-C9:E23F m16 x16 t1
+copargs C9:E23D +4 bank=89
+code C9:E243-C9:E245 m16 x16 t1
+copargs C9:E243 +4 bank=89
+code C9:E249-C9:E24B m16 x16 t1
+copargs C9:E249 +4 bank=89
+code C9:E24F-C9:E253 m16 x16 t1
+copargs C9:E251 +2 bank=89 code16=0
+code C9:E255-C9:E257 m16 x16 t1
+copargs C9:E255 +2 bank=89 code16=0
+code C9:E259-C9:E25D m16 x16 t1
+copargs C9:E25B +4 bank=89
+code C9:E261-C9:E269 m16 x16 t1
+copargs C9:E267 +4 bank=89 code16=2
+code C9:E26D-C9:E26F m16 x16 t1
+copargs C9:E26D +2 bank=89 ptr16=0
+code C9:E271-C9:E276 m16 x16 t1
+copargs C9:E274 +2 bank=89 ptr16=0
+code C9:E278-C9:E27B m16 x16 t1
+code C9:E31F-C9:E323 m16 x16 t1
+copargs C9:E321 +2 bank=89 code16=0
+code C9:E325-C9:E327 m16 x16 t1
+copargs C9:E325 +4 bank=89 code16=2
+code C9:E32B-C9:E32D m16 x16 t1
+copargs C9:E32B +4 bank=89
+code C9:E331-C9:E333 m16 x16 t1
+copargs C9:E331 +4 bank=89
+code C9:E337-C9:E339 m16 x16 t1
+copargs C9:E337 +3 bank=89
+code C9:E33C-C9:E340 m16 x16 t1
+copargs C9:E33E +2 bank=89 code16=0
+code C9:E342-C9:E346 m16 x16 t1
+copargs C9:E344 +1 bank=89
+code C9:E347-C9:E34D m16 x16 t1
+copargs C9:E34B +2 bank=89 code16=0
+code C9:E34F-C9:E353 m16 x16 t1
+copargs C9:E351 +1 bank=89
+code C9:E354-C9:E35A m16 x16 t1
+copargs C9:E358 +4 bank=89 code16=2
+code C9:E35E-C9:E360 m16 x16 t1
+copargs C9:E35E +3 bank=89 code16=1
+code C9:E363-C9:E365 m16 x16 t1
+copargs C9:E363 +6 bank=89 code16=4
+code C9:E36B-C9:E36D m16 x16 t1
+copargs C9:E36B +4 bank=89 code16=2
+code C9:E371-C9:E373 m16 x16 t1
+copargs C9:E371 +4 bank=89 code16=2
+code C9:E377-C9:E379 m16 x16 t1
+copargs C9:E377 +3 bank=89 code16=1
+code C9:E37C-C9:E37E m16 x16 t1
+copargs C9:E37C +2 bank=89 ptr16=0
+code C9:E380-C9:E385 m16 x16 t1
+copargs C9:E383 +2 bank=89 ptr16=0
+code C9:E387-C9:E38C m16 x16 t1
+copargs C9:E38A +2 bank=89 ptr16=0
+code C9:E38E-C9:E393 m16 x16 t1
+copargs C9:E391 +2 bank=89 ptr16=0
+code C9:E395-C9:E39A m16 x16 t1
+copargs C9:E398 +2 bank=89 ptr16=0
+code C9:E39C-C9:E3A0 m16 x16 t1
+copargs C9:E39E +3 bank=89 ptr16=1 end
+jumptable C9:E3A4-C9:E3AA bank=89 m16 x16
+code C9:E3AA-C9:E3AC m16 x16 t1
+copargs C9:E3AA +2 bank=89 ptr16=0
+code C9:E3AE-C9:E3B2 m16 x16 t1
+copargs C9:E3B0 +2 bank=89
+code C9:E3B4-C9:E3B6 m16 x16 t1
+copargs C9:E3B4 +1 bank=89
+code C9:E3B7-C9:E3B9 m16 x16 t1
+copargs C9:E3B7 +3 bank=89
+code C9:E3BC-C9:E3BF m16 x16 t1
+copargs C9:E3BD +2 bank=89 ptr16=0
+code C9:E3C1-C9:E3C6 m16 x16 t1
+copargs C9:E3C4 +2 bank=89 ptr16=0
+code C9:E3C8-C9:E3CC m16 x16 t1
+copargs C9:E3CA +2 bank=89
+code C9:E3CE-C9:E3D0 m16 x16 t1
+copargs C9:E3CE +1 bank=89
+code C9:E3D1-C9:E3D3 m16 x16 t1
+copargs C9:E3D1 +3 bank=89
+code C9:E3D6-C9:E3D8 m16 x16 t1
+copargs C9:E3D6 +2 bank=89 code16=0
+code C9:E3DA-C9:E3DD m16 x16 t1
+copargs C9:E3DB +2 bank=89 ptr16=0
+code C9:E3DF-C9:E3E2 m16 x16 t1
+code CA:8005-CA:8012 m16 x16 t1
+copargs CA:8010 +2 bank=8A code16=0
+code CA:8014-CA:8016 m16 x16 t1
+copargs CA:8014 +3 bank=8A code16=1
+code CA:8019-CA:801D m16 x16 t1
+copargs CA:801B +1 bank=8A
+code CA:801E-CA:8024 m16 x16 t1
+copargs CA:8022 +1 bank=8A
+code CA:8025-CA:8027 m16 x16 t1
+copargs CA:8025 +2 bank=8A
+code CA:8029-CA:8034 m16 x16 t1
+copargs CA:8032 +2 bank=8A code16=0
+code CA:8036-CA:8038 m16 x16 t1
+copargs CA:8036 +2 bank=8A
+code CA:803A-CA:803C m16 x16 t1
+copargs CA:803A +2 bank=8A
+code CA:803E-CA:8042 m16 x16 t1
+copargs CA:8040 +2 bank=8A
+code CA:8044-CA:804A m16 x16 t1
+copargs CA:8048 +2 bank=8A ptr16=0
+code CA:804C-CA:8050 m16 x16 t1
+copargs CA:804E +3 bank=8A ptr16=1 end
+jumptable CA:8054-CA:805A bank=8A m16 x16
+code CA:805A-CA:805C m16 x16 t1
+copargs CA:805A +2 bank=8A ptr16=0
+code CA:805E-CA:8063 m16 x16 t1
+copargs CA:8061 +6 bank=8A code16=4
+code CA:8069-CA:806B m16 x16 t1
+copargs CA:8069 +5 bank=8A code16=3
+code CA:8070-CA:8072 m16 x16 t1
+copargs CA:8070 +2 bank=8A ptr16=0
+code CA:8074-CA:8078 m16 x16 t1
+copargs CA:8076 +2 bank=8A code16=0
+code CA:807A-CA:807C m16 x16 t1
+copargs CA:807A +2 bank=8A
+code CA:807E-CA:8080 m16 x16 t1
+copargs CA:807E +3 bank=8A code24=0 end
+code CA:8084-CA:8086 m16 x16 t1
+copargs CA:8084 +2 bank=8A ptr16=0
+code CA:8088-CA:808D m16 x16 t1
+copargs CA:808B +2 bank=8A ptr16=0
+code CA:808F-CA:8092 m16 x16 t1
+code CA:821B-CA:821D m16 x16 t1
+copargs CA:821B +3 bank=8A
+code CA:8220-CA:8228 m16 x16 t1
+copargs CA:8226 +2 bank=8A
+code CA:822A-CA:822C m16 x16 t1
+copargs CA:822A +2 bank=8A
+code CA:822E-CA:8232 m16 x16 t1
+copargs CA:8230 +3 bank=8A
+code CA:8235-CA:823D m16 x16 t1
+copargs CA:823B +3 bank=8A
+code CA:8240-CA:824A m16 x16 t1
+copargs CA:8248 +2 bank=8A
+code CA:824C-CA:8250 m16 x16 t1
+copargs CA:824E +3 bank=8A
+code CA:8253-CA:825D m16 x16 t1
+copargs CA:825B +3 bank=8A
+code CA:8260-CA:8268 m16 x16 t1
+copargs CA:8266 +2 bank=8A
+code CA:826A-CA:826E m16 x16 t1
+copargs CA:826C +3 bank=8A
+code CA:8271-CA:8279 m16 x16 t1
+copargs CA:8277 +3 bank=8A
+code CA:827C-CA:8284 m16 x16 t1
+copargs CA:8282 +2 bank=8A
+code CA:8286-CA:828A m16 x16 t1
+copargs CA:8288 +3 bank=8A
+code CA:828D-CA:8295 m16 x16 t1
+copargs CA:8293 +3 bank=8A
+code CA:8298-CA:82A0 m16 x16 t1
+copargs CA:829E +2 bank=8A
+code CA:82A2-CA:82A6 m16 x16 t1
+copargs CA:82A4 +3 bank=8A
+code CA:82A9-CA:82B1 m16 x16 t1
+copargs CA:82AF +3 bank=8A
+code CA:82B4-CA:82BC m16 x16 t1
+copargs CA:82BA +2 bank=8A
+code CA:82BE-CA:82C2 m16 x16 t1
+copargs CA:82C0 +1 bank=8A
+code CA:82C3-CA:82C7 m16 x16 t1
+copargs CA:82C5 +2 bank=8A
+code CA:82C9-CA:82CB m16 x16 t1
+copargs CA:82C9 +3 bank=8A
+code CA:82CE-CA:82D7 m16 x16 t1
+code CA:82DC-CA:82DE m16 x16 t1
+copargs CA:82DC +3 bank=8A
+code CA:82E1-CA:82E9 m16 x16 t1
+copargs CA:82E7 +2 bank=8A
+code CA:82EB-CA:82EF m16 x16 t1
+copargs CA:82ED +3 bank=8A
+code CA:82F2-CA:82FC m16 x16 t1
+copargs CA:82FA +2 bank=8A
+code CA:82FE-CA:8304 m16 x16 t1
+copargs CA:8302 +3 bank=8A
+code CA:8307-CA:830F m16 x16 t1
+copargs CA:830D +2 bank=8A
+code CA:8311-CA:8315 m16 x16 t1
+copargs CA:8313 +3 bank=8A
+code CA:8318-CA:8320 m16 x16 t1
+copargs CA:831E +2 bank=8A
+code CA:8322-CA:8326 m16 x16 t1
+copargs CA:8324 +3 bank=8A
+code CA:8329-CA:8331 m16 x16 t1
+copargs CA:832F +2 bank=8A
+code CA:8333-CA:8337 m16 x16 t1
+copargs CA:8335 +3 bank=8A
+code CA:833A-CA:8344 m16 x16 t1
+copargs CA:8342 +2 bank=8A
+code CA:8346-CA:834A m16 x16 t1
+copargs CA:8348 +1 bank=8A
+code CA:834B-CA:834F m16 x16 t1
+copargs CA:834D +2 bank=8A
+code CA:8351-CA:8354 m16 x16 t1
+code CA:8359-CA:835B m16 x16 t1
+copargs CA:8359 +6 bank=8A code16=4
+code CA:8361-CA:8363 m16 x16 t1
+copargs CA:8361 +2 bank=8A end
+jumptable CA:8365-CA:8367 bank=8A m16 x16
+code CA:8367-CA:8369 m16 x16 t1
+copargs CA:8367 +3 bank=8A
+code CA:836C-CA:8370 m16 x16 t1
+copargs CA:836E +2 bank=8A code16=0
+code CA:8372-CA:8374 m16 x16 t1
+copargs CA:8372 +4 bank=8A code16=2
+code CA:8378-CA:837A m16 x16 t1
+copargs CA:8378 +1 bank=8A
+code CA:837B-CA:837D m16 x16 t1
+copargs CA:837B +2 bank=8A code16=0
+code CA:837F-CA:8381 m16 x16 t1
+copargs CA:837F +1 bank=8A
+code CA:8382-CA:8388 m16 x16 t1
+copargs CA:8386 +1 bank=8A
+code CA:8389-CA:838D m16 x16 t1
+copargs CA:838B +2 bank=8A code16=0
+code CA:838F-CA:8391 m16 x16 t1
+copargs CA:838F +2 bank=8A
+code CA:8393-CA:839A m16 x16 t1
+copargs CA:8398 +2 bank=8A end
+jumptable CA:839C-CA:839E bank=8A m16 x16
+code CA:839E-CA:83A0 m16 x16 t1
+copargs CA:839E +6 bank=8A code16=4
+code CA:83A6-CA:83A8 m16 x16 t1
+copargs CA:83A6 +6 bank=8A code16=4
+code CA:83AE-CA:83B0 m16 x16 t1
+copargs CA:83AE +4 bank=8A code16=2
+code CA:83B4-CA:83B6 m16 x16 t1
+copargs CA:83B4 +4 bank=8A code16=2
+code CA:83BA-CA:83BC m16 x16 t1
+copargs CA:83BA +4 bank=8A code16=2
+code CA:83C0-CA:83C2 m16 x16 t1
+copargs CA:83C0 +2 bank=8A ptr16=0
+code CA:83C4-CA:83C9 m16 x16 t1
+copargs CA:83C7 +2 bank=8A ptr16=0
+code CA:83CB-CA:83D0 m16 x16 t1
+copargs CA:83CE +2 bank=8A ptr16=0
+code CA:83D2-CA:83D7 m16 x16 t1
+copargs CA:83D5 +2 bank=8A ptr16=0
+code CA:83D9-CA:83DE m16 x16 t1
+copargs CA:83DC +2 bank=8A ptr16=0
+code CA:83E0-CA:83E5 m16 x16 t1
+copargs CA:83E3 +2 bank=8A ptr16=0
+code CA:83E7-CA:83EC m16 x16 t1
+copargs CA:83EA +4 bank=8A code16=2
+code CA:83F0-CA:83F2 m16 x16 t1
+copargs CA:83F0 +2 bank=8A ptr16=0
+code CA:83F4-CA:83F9 m16 x16 t1
+copargs CA:83F7 +2 bank=8A ptr16=0
+code CA:83FB-CA:83FE m16 x16 t1
+code CA:869D-CA:869F m16 x16 t1
+copargs CA:869D +4 bank=8A
+code CA:86A3-CA:86A7 m16 x16 t1
+copargs CA:86A5 +4 bank=8A code16=2
+code CA:86AB-CA:86AD m16 x16 t1
+copargs CA:86AB +4 bank=8A
+code CA:86B1-CA:86B3 m16 x16 t1
+copargs CA:86B1 +2 bank=8A code16=0
+code CA:86B5-CA:86B7 m16 x16 t1
+copargs CA:86B5 +2 bank=8A
+code CA:86B9-CA:86BB m16 x16 t1
+copargs CA:86B9 +2 bank=8A code16=0
+code CA:86BD-CA:86C1 m16 x16 t1
+copargs CA:86BF +1 bank=8A
+code CA:86C2-CA:86CA m16 x16 t1
+copargs CA:86C8 +1 bank=8A
+code CA:86CB-CA:86D1 m16 x16 t1
+copargs CA:86CF +2 bank=8A code16=0
+code CA:86D3-CA:86D5 m16 x16 t1
+copargs CA:86D3 +2 bank=8A code16=0
+code CA:86D7-CA:86DB m16 x16 t1
+copargs CA:86D9 +1 bank=8A
+code CA:86DC-CA:86E2 m16 x16 t1
+copargs CA:86E0 +6 bank=8A code16=4
+code CA:86E8-CA:86EA m16 x16 t1
+copargs CA:86E8 +4 bank=8A code16=2
+code CA:86EE-CA:86F0 m16 x16 t1
+copargs CA:86EE +2 bank=8A ptr16=0
+code CA:86F2-CA:86F6 m16 x16 t1
+copargs CA:86F4 +2 bank=8A code16=0
+code CA:86F8-CA:86FB m16 x16 t1
+copargs CA:86F9 +2 bank=8A ptr16=0
+code CA:86FD-CA:8701 m16 x16 t1
+copargs CA:86FF +3 bank=8A ptr16=1 end
+jumptable CA:8705-CA:870B bank=8A m16 x16
+code CA:870B-CA:870D m16 x16 t1
+copargs CA:870B +2 bank=8A ptr16=0
+code CA:870F-CA:8713 m16 x16 t1
+copargs CA:8711 +3 bank=8A ptr16=1 end
+code CA:8717-CA:8719 m16 x16 t1
+copargs CA:8717 +2 bank=8A ptr16=0
+code CA:871B-CA:871E m16 x16 t1
+jumptable CA:871E-CA:8724 bank=8A m16 x16
+code CA:8724-CA:8726 m16 x16 t1
+copargs CA:8724 +2 bank=8A ptr16=0
+code CA:8728-CA:872C m16 x16 t1
+copargs CA:872A +2 bank=8A
+code CA:872E-CA:8730 m16 x16 t1
+copargs CA:872E +2 bank=8A code16=0
+code CA:8732-CA:8735 m16 x16 t1
+copargs CA:8733 +2 bank=8A ptr16=0
+code CA:8737-CA:873C m16 x16 t1
+copargs CA:873A +4 bank=8A code16=2
+code CA:8740-CA:8742 m16 x16 t1
+copargs CA:8740 +2 bank=8A ptr16=0
+code CA:8744-CA:8748 m16 x16 t1
+copargs CA:8746 +2 bank=8A
+code CA:874A-CA:874D m16 x16 t1
+copargs CA:874B +2 bank=8A ptr16=0
+code CA:874F-CA:8754 m16 x16 t1
+copargs CA:8752 +2 bank=8A ptr16=0
+code CA:8756-CA:875B m16 x16 t1
+copargs CA:8759 +4 bank=8A code16=2
+code CA:875F-CA:8761 m16 x16 t1
+copargs CA:875F +2 bank=8A ptr16=0
+code CA:8763-CA:8768 m16 x16 t1
+copargs CA:8766 +2 bank=8A ptr16=0
+code CA:876A-CA:876D m16 x16 t1
+code CA:8D21-CA:8D23 m16 x16 t1
+copargs CA:8D21 +6 bank=8A code16=4
+code CA:8D29-CA:8D2B m16 x16 t1
+copargs CA:8D29 +4 bank=8A code16=2
+code CA:8D2F-CA:8D31 m16 x16 t1
+copargs CA:8D2F +2 bank=8A
+code CA:8D33-CA:8D37 m16 x16 t1
+copargs CA:8D35 +2 bank=8A code16=0
+code CA:8D39-CA:8D3B m16 x16 t1
+copargs CA:8D39 +4 bank=8A code16=2
+code CA:8D3F-CA:8D41 m16 x16 t1
+copargs CA:8D3F +1 bank=8A
+code CA:8D42-CA:8D44 m16 x16 t1
+copargs CA:8D42 +2 bank=8A code16=0
+code CA:8D46-CA:8D48 m16 x16 t1
+copargs CA:8D46 +1 bank=8A
+code CA:8D49-CA:8D4F m16 x16 t1
+copargs CA:8D4D +3 bank=8A
+code CA:8D52-CA:8D56 m16 x16 t1
+copargs CA:8D54 +2 bank=8A code16=0
+code CA:8D58-CA:8D5C m16 x16 t1
+copargs CA:8D5A +3 bank=8A
+code CA:8D5F-CA:8D63 m16 x16 t1
+copargs CA:8D61 +2 bank=8A code16=0
+code CA:8D65-CA:8D70 m16 x16 t1
+copargs CA:8D6E +1 bank=8A
+code CA:8D71-CA:8D75 m16 x16 t1
+copargs CA:8D73 +4 bank=8A code16=2
+code CA:8D79-CA:8D7D m16 x16 t1
+copargs CA:8D7B +2 bank=8A code16=0
+code CA:8D7F-CA:8D81 m16 x16 t1
+copargs CA:8D7F +3 bank=8A
+code CA:8D84-CA:8D86 m16 x16 t1
+copargs CA:8D84 +3 bank=8A
+code CA:8D89-CA:8D91 m16 x16 t1
+copargs CA:8D8F +2 bank=8A
+code CA:8D93-CA:8D97 m16 x16 t1
+copargs CA:8D95 +2 bank=8A code16=0
+code CA:8D99-CA:8D9B m16 x16 t1
+copargs CA:8D99 +3 bank=8A
+code CA:8D9E-CA:8DA4 m16 x16 t1
+copargs CA:8DA2 +2 bank=8A code16=0
+code CA:8DA6-CA:8DAA m16 x16 t1
+copargs CA:8DA8 +3 bank=8A
+code CA:8DAD-CA:8DB3 m16 x16 t1
+copargs CA:8DB1 +2 bank=8A code16=0
+code CA:8DB5-CA:8DC7 m16 x16 t1
+copargs CA:8DC5 +2 bank=8A code16=0
+code CA:8DC9-CA:8DCB m16 x16 t1
+copargs CA:8DC9 +1 bank=8A
+code CA:8DCC-CA:8DD0 m16 x16 t1
+copargs CA:8DCE +2 bank=8A
+code CA:8DD2-CA:8DD7 m16 x16 t1
+copargs CA:8DD5 +6 bank=8A code16=4
+code CA:8DDD-CA:8DDF m16 x16 t1
+copargs CA:8DDD +4 bank=8A code16=2
+code CA:8DE3-CA:8DE5 m16 x16 t1
+copargs CA:8DE3 +6 bank=8A code16=4
+code CA:8DEB-CA:8DED m16 x16 t1
+copargs CA:8DEB +6 bank=8A code16=4
+code CA:8DF3-CA:8DF5 m16 x16 t1
+copargs CA:8DF3 +4 bank=8A code16=2
+code CA:8DF9-CA:8DFB m16 x16 t1
+copargs CA:8DF9 +2 bank=8A ptr16=0
+code CA:8DFD-CA:8E02 m16 x16 t1
+copargs CA:8E00 +2 bank=8A ptr16=0
+code CA:8E04-CA:8E09 m16 x16 t1
+copargs CA:8E07 +2 bank=8A ptr16=0
+code CA:8E0B-CA:8E10 m16 x16 t1
+copargs CA:8E0E +2 bank=8A ptr16=0
+code CA:8E12-CA:8E17 m16 x16 t1
+copargs CA:8E15 +2 bank=8A ptr16=0
+code CA:8E19-CA:8E1C m16 x16 t1
+code CA:8F57-CA:8F59 m16 x16 t1
+copargs CA:8F57 +2 bank=8A
+code CA:8F5B-CA:8F5F m16 x16 t1
+copargs CA:8F5D +2 bank=8A code16=0
+code CA:8F61-CA:8F63 m16 x16 t1
+copargs CA:8F61 +3 bank=8A
+code CA:8F66-CA:8F6C m16 x16 t1
+copargs CA:8F6A +2 bank=8A code16=0
+code CA:8F6E-CA:8F72 m16 x16 t1
+copargs CA:8F70 +3 bank=8A
+code CA:8F75-CA:8F7B m16 x16 t1
+copargs CA:8F79 +2 bank=8A code16=0
+code CA:8F7D-CA:8F83 m16 x16 t1
+copargs CA:8F81 +2 bank=8A ptr16=0
+code CA:8F85-CA:8F88 m16 x16 t1
+code CA:8FBA-CA:8FBE m16 x16 t1
+copargs CA:8FBC +2 bank=8A code16=0
+code CA:8FC0-CA:8FC2 m16 x16 t1
+copargs CA:8FC0 +4 bank=8A code16=2
+code CA:8FC6-CA:8FC8 m16 x16 t1
+copargs CA:8FC6 +4 bank=8A code16=2
+code CA:8FCC-CA:8FCE m16 x16 t1
+copargs CA:8FCC +4 bank=8A code16=2
+code CA:8FD2-CA:8FD4 m16 x16 t1
+copargs CA:8FD2 +2 bank=8A code16=0
+code CA:8FD6-CA:8FDA m16 x16 t1
+copargs CA:8FD8 +1 bank=8A
+code CA:8FDB-CA:8FE3 m16 x16 t1
+copargs CA:8FE1 +2 bank=8A
+code CA:8FE5-CA:8FE7 m16 x16 t1
+copargs CA:8FE5 +1 bank=8A
+code CA:8FE8-CA:8FEC m16 x16 t1
+copargs CA:8FEA +2 bank=8A
+code CA:8FEE-CA:8FF2 m16 x16 t1
+copargs CA:8FF0 +3 bank=8A
+code CA:8FF5-CA:8FFB m16 x16 t1
+copargs CA:8FF9 +2 bank=8A code16=0
+code CA:8FFD-CA:8FFF m16 x16 t1
+copargs CA:8FFD +1 bank=8A
+code CA:9000-CA:9004 m16 x16 t1
+copargs CA:9002 +2 bank=8A
+code CA:9006-CA:900A m16 x16 t1
+copargs CA:9008 +4 bank=8A code16=2
+code CA:900E-CA:9010 m16 x16 t1
+copargs CA:900E +2 bank=8A ptr16=0
+code CA:9012-CA:9017 m16 x16 t1
+copargs CA:9015 +4 bank=8A code16=2
+code CA:901B-CA:901D m16 x16 t1
+copargs CA:901B +4 bank=8A code16=2
+code CA:9021-CA:9023 m16 x16 t1
+copargs CA:9021 +2 bank=8A ptr16=0
+code CA:9025-CA:902A m16 x16 t1
+copargs CA:9028 +2 bank=8A ptr16=0
+code CA:902C-CA:9031 m16 x16 t1
+copargs CA:902F +2 bank=8A ptr16=0
+code CA:9033-CA:9036 m16 x16 t1
+code CA:9167-CA:916B m16 x16 t1
+copargs CA:9169 +4 bank=8A code16=2
+code CA:916F-CA:9171 m16 x16 t1
+copargs CA:916F +2 bank=8A code16=0
+code CA:9173-CA:9175 m16 x16 t1
+copargs CA:9173 +2 bank=8A
+code CA:9177-CA:9179 m16 x16 t1
+copargs CA:9177 +2 bank=8A code16=0
+code CA:917B-CA:917F m16 x16 t1
+copargs CA:917D +1 bank=8A
+code CA:9180-CA:9197 m16 x16 t1
+copargs CA:9195 +3 bank=8A
+code CA:919A-CA:91A0 m16 x16 t1
+copargs CA:919E +2 bank=8A code16=0
+code CA:91A2-CA:91A8 m16 x16 t1
+copargs CA:91A6 +3 bank=8A
+code CA:91AB-CA:91B1 m16 x16 t1
+copargs CA:91AF +2 bank=8A code16=0
+code CA:91B3-CA:91B9 m16 x16 t1
+copargs CA:91B7 +3 bank=8A
+code CA:91BC-CA:91C2 m16 x16 t1
+copargs CA:91C0 +2 bank=8A code16=0
+code CA:91C4-CA:91CA m16 x16 t1
+copargs CA:91C8 +3 bank=8A
+code CA:91CD-CA:91D3 m16 x16 t1
+copargs CA:91D1 +2 bank=8A code16=0
+code CA:91D5-CA:91DB m16 x16 t1
+copargs CA:91D9 +2 bank=8A code16=0
+code CA:91DD-CA:91DF m16 x16 t1
+copargs CA:91DD +2 bank=8A code16=0
+code CA:91E1-CA:91E5 m16 x16 t1
+copargs CA:91E3 +1 bank=8A
+code CA:91E6-CA:91EC m16 x16 t1
+copargs CA:91EA +2 bank=8A ptr16=0
+code CA:91EE-CA:91F3 m16 x16 t1
+copargs CA:91F1 +2 bank=8A ptr16=0
+code CA:91F5-CA:91F8 m16 x16 t1
+code CA:92B3-CA:92B7 m16 x16 t1
+copargs CA:92B5 +2 bank=8A code16=0
+code CA:92B9-CA:92BB m16 x16 t1
+copargs CA:92B9 +2 bank=8A code16=0
+code CA:92BD-CA:92C1 m16 x16 t1
+copargs CA:92BF +1 bank=8A
+code CA:92C2-CA:92C8 m16 x16 t1
+copargs CA:92C6 +2 bank=8A ptr16=0
+code CA:92CA-CA:92CD m16 x16 t1
+code CA:9311-CA:9313 m16 x16 t1
+copargs CA:9311 +4 bank=8A code16=2
+code CA:9317-CA:9319 m16 x16 t1
+copargs CA:9317 +4 bank=8A code16=2
+code CA:931D-CA:931F m16 x16 t1
+copargs CA:931D +2 bank=8A
+code CA:9321-CA:9325 m16 x16 t1
+copargs CA:9323 +2 bank=8A code16=0
+code CA:9327-CA:932B m16 x16 t1
+copargs CA:9329 +2 bank=8A
+code CA:932D-CA:932F m16 x16 t1
+copargs CA:932D +2 bank=8A code16=0
+code CA:9331-CA:9335 m16 x16 t1
+copargs CA:9333 +1 bank=8A
+code CA:9336-CA:934D m16 x16 t1
+copargs CA:934B +3 bank=8A
+code CA:9350-CA:9356 m16 x16 t1
+copargs CA:9354 +2 bank=8A code16=0
+code CA:9358-CA:935E m16 x16 t1
+copargs CA:935C +3 bank=8A
+code CA:9361-CA:9367 m16 x16 t1
+copargs CA:9365 +2 bank=8A code16=0
+code CA:9369-CA:936F m16 x16 t1
+copargs CA:936D +3 bank=8A
+code CA:9372-CA:9378 m16 x16 t1
+copargs CA:9376 +2 bank=8A code16=0
+code CA:937A-CA:9380 m16 x16 t1
+copargs CA:937E +3 bank=8A
+code CA:9383-CA:9389 m16 x16 t1
+copargs CA:9387 +2 bank=8A code16=0
+code CA:938B-CA:9391 m16 x16 t1
+copargs CA:938F +2 bank=8A code16=0
+code CA:9393-CA:9397 m16 x16 t1
+copargs CA:9395 +2 bank=8A code16=0
+code CA:9399-CA:939D m16 x16 t1
+copargs CA:939B +1 bank=8A
+code CA:939E-CA:93A4 m16 x16 t1
+copargs CA:93A2 +2 bank=8A code16=0
+code CA:93A6-CA:93AC m16 x16 t1
+copargs CA:93AA +2 bank=8A ptr16=0
+code CA:93AE-CA:93B3 m16 x16 t1
+copargs CA:93B1 +4 bank=8A code16=2
+code CA:93B7-CA:93B9 m16 x16 t1
+copargs CA:93B7 +2 bank=8A ptr16=0
+code CA:93BB-CA:93BF m16 x16 t1
+copargs CA:93BD +2 bank=8A
+code CA:93C1-CA:93C4 m16 x16 t1
+copargs CA:93C2 +2 bank=8A ptr16=0
+code CA:93C6-CA:93CB m16 x16 t1
+copargs CA:93C9 +2 bank=8A ptr16=0
+code CA:93CD-CA:93D0 m16 x16 t1
+code CA:9580-CA:9584 m16 x16 t1
+copargs CA:9582 +2 bank=8A code16=0
+code CA:9586-CA:9588 m16 x16 t1
+copargs CA:9586 +2 bank=8A code16=0
+code CA:958A-CA:958C m16 x16 t1
+copargs CA:958A +1 bank=8A
+code CA:958D-CA:9593 m16 x16 t1
+copargs CA:9591 +2 bank=8A ptr16=0
+code CA:9595-CA:9598 m16 x16 t1
+code CA:95F5-CA:95F9 m16 x16 t1
+copargs CA:95F7 +2 bank=8A code16=0
+code CA:95FB-CA:95FD m16 x16 t1
+copargs CA:95FB +2 bank=8A code16=0
+code CA:95FF-CA:9603 m16 x16 t1
+copargs CA:9601 +1 bank=8A
+code CA:9604-CA:960A m16 x16 t1
+copargs CA:9608 +2 bank=8A ptr16=0
+code CA:960C-CA:960F m16 x16 t1
+code CA:9675-CA:9679 m16 x16 t1
+copargs CA:9677 +2 bank=8A code16=0
+code CA:967B-CA:967D m16 x16 t1
+copargs CA:967B +2 bank=8A code16=0
+code CA:967F-CA:9683 m16 x16 t1
+copargs CA:9681 +1 bank=8A
+code CA:9684-CA:968A m16 x16 t1
+copargs CA:9688 +2 bank=8A ptr16=0
+code CA:968C-CA:968F m16 x16 t1
+code CA:96D2-CA:96D4 m16 x16 t1
+copargs CA:96D2 +2 bank=8A
+code CA:96D6-CA:96DA m16 x16 t1
+copargs CA:96D8 +2 bank=8A code16=0
+code CA:96DC-CA:96DE m16 x16 t1
+copargs CA:96DC +2 bank=8A code16=0
+code CA:96E0-CA:96E4 m16 x16 t1
+copargs CA:96E2 +1 bank=8A
+code CA:96E5-CA:96EB m16 x16 t1
+copargs CA:96E9 +2 bank=8A ptr16=0
+code CA:96ED-CA:96F0 m16 x16 t1
+code CA:9768-CA:976A m16 x16 t1
+copargs CA:9768 +6 bank=8A code16=4
+code CA:9770-CA:9772 m16 x16 t1
+copargs CA:9770 +4 bank=8A code16=2
+code CA:9776-CA:9778 m16 x16 t1
+copargs CA:9776 +2 bank=8A
+code CA:977A-CA:977E m16 x16 t1
+copargs CA:977C +2 bank=8A code16=0
+code CA:9780-CA:9782 m16 x16 t1
+copargs CA:9780 +2 bank=8A
+code CA:9784-CA:9786 m16 x16 t1
+copargs CA:9784 +4 bank=8A code16=2
+code CA:978A-CA:978C m16 x16 t1
+copargs CA:978A +2 bank=8A code16=0
+code CA:978E-CA:9792 m16 x16 t1
+copargs CA:9790 +1 bank=8A
+code CA:9793-CA:9799 m16 x16 t1
+copargs CA:9797 +2 bank=8A
+code CA:979B-CA:979F m16 x16 t1
+copargs CA:979D +2 bank=8A
+code CA:97A1-CA:97A5 m16 x16 t1
+copargs CA:97A3 +2 bank=8A
+code CA:97A7-CA:97AB m16 x16 t1
+copargs CA:97A9 +3 bank=8A
+code CA:97AE-CA:97B2 m16 x16 t1
+copargs CA:97B0 +2 bank=8A code16=0
+code CA:97B4-CA:97B8 m16 x16 t1
+copargs CA:97B6 +3 bank=8A
+code CA:97BB-CA:97BD m16 x16 t1
+copargs CA:97BB +2 bank=8A
+code CA:97BF-CA:97CC m16 x16 t1
+copargs CA:97CA +2 bank=8A code16=0
+code CA:97CE-CA:97D0 m16 x16 t1
+copargs CA:97CE +1 bank=8A
+code CA:97D1-CA:97D5 m16 x16 t1
+copargs CA:97D3 +7 bank=8A code16=5
+code CA:97DC-CA:97E0 m16 x16 t1
+copargs CA:97DE +2 bank=8A
+code CA:97E2-CA:97E4 m16 x16 t1
+copargs CA:97E2 +2 bank=8A code16=0
+code CA:97E6-CA:97E8 m16 x16 t1
+copargs CA:97E6 +3 bank=8A
+code CA:97EB-CA:97F1 m16 x16 t1
+copargs CA:97EF +2 bank=8A code16=0
+code CA:97F3-CA:97F7 m16 x16 t1
+copargs CA:97F5 +3 bank=8A
+code CA:97FA-CA:9800 m16 x16 t1
+copargs CA:97FE +2 bank=8A code16=0
+code CA:9802-CA:9806 m16 x16 t1
+copargs CA:9804 +3 bank=8A
+code CA:9809-CA:980F m16 x16 t1
+copargs CA:980D +2 bank=8A code16=0
+code CA:9811-CA:9823 m16 x16 t1
+copargs CA:9821 +2 bank=8A code16=0
+code CA:9825-CA:9827 m16 x16 t1
+copargs CA:9825 +1 bank=8A
+code CA:9828-CA:982C m16 x16 t1
+copargs CA:982A +2 bank=8A
+code CA:982E-CA:9833 m16 x16 t1
+copargs CA:9831 +4 bank=8A code16=2
+code CA:9837-CA:9839 m16 x16 t1
+copargs CA:9837 +2 bank=8A ptr16=0
+code CA:983B-CA:9840 m16 x16 t1
+copargs CA:983E +4 bank=8A code16=2
+code CA:9844-CA:9846 m16 x16 t1
+copargs CA:9844 +4 bank=8A code16=2
+code CA:984A-CA:984C m16 x16 t1
+copargs CA:984A +4 bank=8A code16=2
+code CA:9850-CA:9852 m16 x16 t1
+copargs CA:9850 +2 bank=8A ptr16=0
+code CA:9854-CA:9859 m16 x16 t1
+copargs CA:9857 +2 bank=8A ptr16=0
+code CA:985B-CA:9860 m16 x16 t1
+copargs CA:985E +2 bank=8A ptr16=0
+code CA:9862-CA:9867 m16 x16 t1
+copargs CA:9865 +2 bank=8A ptr16=0
+code CA:9869-CA:986E m16 x16 t1
+copargs CA:986C +2 bank=8A ptr16=0
+code CA:9870-CA:9875 m16 x16 t1
+copargs CA:9873 +2 bank=8A ptr16=0
+code CA:9877-CA:987A m16 x16 t1
+code CA:99E1-CA:99E5 m16 x16 t1
+copargs CA:99E3 +2 bank=8A code16=0
+code CA:99E7-CA:99E9 m16 x16 t1
+copargs CA:99E7 +2 bank=8A code16=0
+code CA:99EB-CA:99ED m16 x16 t1
+copargs CA:99EB +1 bank=8A
+code CA:99EE-CA:99F4 m16 x16 t1
+copargs CA:99F2 +4 bank=8A code16=2
+code CA:99F8-CA:99FA m16 x16 t1
+copargs CA:99F8 +4 bank=8A code16=2
+code CA:99FE-CA:9A00 m16 x16 t1
+copargs CA:99FE +4 bank=8A code16=2
+code CA:9A04-CA:9A06 m16 x16 t1
+copargs CA:9A04 +4 bank=8A code16=2
+code CA:9A0A-CA:9A0C m16 x16 t1
+copargs CA:9A0A +4 bank=8A code16=2
+code CA:9A10-CA:9A12 m16 x16 t1
+copargs CA:9A10 +4 bank=8A code16=2
+code CA:9A16-CA:9A18 m16 x16 t1
+copargs CA:9A16 +4 bank=8A code16=2
+code CA:9A1C-CA:9A1E m16 x16 t1
+copargs CA:9A1C +2 bank=8A ptr16=0
+code CA:9A20-CA:9A24 m16 x16 t1
+copargs CA:9A22 +2 bank=8A code16=0
+code CA:9A26-CA:9A29 m16 x16 t1
+copargs CA:9A27 +2 bank=8A ptr16=0
+code CA:9A2B-CA:9A30 m16 x16 t1
+copargs CA:9A2E +2 bank=8A ptr16=0
+code CA:9A32-CA:9A37 m16 x16 t1
+copargs CA:9A35 +2 bank=8A ptr16=0
+code CA:9A39-CA:9A3E m16 x16 t1
+copargs CA:9A3C +2 bank=8A ptr16=0
+code CA:9A40-CA:9A45 m16 x16 t1
+copargs CA:9A43 +2 bank=8A ptr16=0
+code CA:9A47-CA:9A4C m16 x16 t1
+copargs CA:9A4A +2 bank=8A ptr16=0
+code CA:9A4E-CA:9A53 m16 x16 t1
+copargs CA:9A51 +2 bank=8A ptr16=0
+code CA:9A55-CA:9A5A m16 x16 t1
+copargs CA:9A58 +2 bank=8A ptr16=0
+code CA:9A5C-CA:9A5F m16 x16 t1
+code CA:9CD6-CA:9CDA m16 x16 t1
+copargs CA:9CD8 +2 bank=8A code16=0
+code CA:9CDC-CA:9CDE m16 x16 t1
+copargs CA:9CDC +1 bank=8A
+code CA:9CDF-CA:9CE1 m16 x16 t1
+copargs CA:9CDF +2 bank=8A code16=0
+code CA:9CE3-CA:9CE7 m16 x16 t1
+copargs CA:9CE5 +4 bank=8A
+code CA:9CEB-CA:9CF3 m16 x16 t1
+copargs CA:9CF1 +4 bank=8A code16=2
+code CA:9CF7-CA:9CF9 m16 x16 t1
+copargs CA:9CF7 +4 bank=8A code16=2
+code CA:9CFD-CA:9CFF m16 x16 t1
+copargs CA:9CFD +4 bank=8A code16=2
+code CA:9D03-CA:9D05 m16 x16 t1
+copargs CA:9D03 +2 bank=8A end
+jumptable CA:9D07-CA:9D0D bank=8A m16 x16
+code CA:9D0D-CA:9D0F m16 x16 t1
+copargs CA:9D0D +2 bank=8A ptr16=0
+code CA:9D11-CA:9D14 m16 x16 t1
+code CA:9D27-CA:9D29 m16 x16 t1
+copargs CA:9D27 +2 bank=8A ptr16=0
+code CA:9D2B-CA:9D2E m16 x16 t1
+code CA:9D64-CA:9D66 m16 x16 t1
+copargs CA:9D64 +2 bank=8A ptr16=0
+code CA:9D68-CA:9D6B m16 x16 t1
+code CA:9DC2-CA:9DC4 m16 x16 t1
+copargs CA:9DC2 +2 bank=8A ptr16=0
+code CA:9DC6-CA:9DC9 m16 x16 t1
+code CA:9E11-CA:9E13 m16 x16 t1
+copargs CA:9E11 +2 bank=8A end
+jumptable CA:9E15-CA:9E1F bank=8A m16 x16
+code CA:9E1F-CA:9E21 m16 x16 t1
+copargs CA:9E1F +4 bank=8A code16=2
+code CA:9E25-CA:9E27 m16 x16 t1
+copargs CA:9E25 +2 bank=8A ptr16=0
+code CA:9E29-CA:9E2E m16 x16 t1
+copargs CA:9E2C +2 bank=8A ptr16=0
+code CA:9E30-CA:9E33 m16 x16 t1
+code CA:9EE8-CA:9EEA m16 x16 t1
+copargs CA:9EE8 +4 bank=8A code16=2
+code CA:9EEE-CA:9EF0 m16 x16 t1
+copargs CA:9EEE +2 bank=8A ptr16=0
+code CA:9EF2-CA:9EF7 m16 x16 t1
+copargs CA:9EF5 +2 bank=8A ptr16=0
+code CA:9EF9-CA:9EFC m16 x16 t1
+code CA:9F68-CA:9F6A m16 x16 t1
+copargs CA:9F68 +2 bank=8A ptr16=0
+code CA:9F6C-CA:9F6F m16 x16 t1
+code CA:9FDF-CA:9FE1 m16 x16 t1
+copargs CA:9FDF +2 bank=8A ptr16=0
+code CA:9FE3-CA:9FE6 m16 x16 t1
+code CA:A01D-CA:A01F m16 x16 t1
+copargs CA:A01D +2 bank=8A ptr16=0
+code CA:A021-CA:A024 m16 x16 t1
+code CA:A074-CA:A076 m16 x16 t1
+copargs CA:A074 +4 bank=8A code16=2
+code CA:A07A-CA:A07C m16 x16 t1
+copargs CA:A07A +2 bank=8A ptr16=0
+code CA:A07E-CA:A083 m16 x16 t1
+copargs CA:A081 +2 bank=8A ptr16=0
+code CA:A085-CA:A088 m16 x16 t1
+code CA:A13E-CA:A142 m16 x16 t1
+copargs CA:A140 +2 bank=8A code16=0
+code CA:A144-CA:A146 m16 x16 t1
+copargs CA:A144 +2 bank=8A code16=0
+code CA:A148-CA:A14C m16 x16 t1
+copargs CA:A14A +1 bank=8A
+code CA:A14D-CA:A153 m16 x16 t1
+copargs CA:A151 +2 bank=8A ptr16=0
+code CA:A155-CA:A158 m16 x16 t1
+code CA:A1A2-CA:A1A6 m16 x16 t1
+copargs CA:A1A4 +2 bank=8A code16=0
+code CA:A1A8-CA:A1AA m16 x16 t1
+copargs CA:A1A8 +2 bank=8A code16=0
+code CA:A1AC-CA:A1B0 m16 x16 t1
+copargs CA:A1AE +4 bank=8A
+code CA:A1B4-CA:A1BC m16 x16 t1
+copargs CA:A1BA +4 bank=8A code16=2
+code CA:A1C0-CA:A1C2 m16 x16 t1
+copargs CA:A1C0 +4 bank=8A code16=2
+code CA:A1C6-CA:A1C8 m16 x16 t1
+copargs CA:A1C6 +2 bank=8A ptr16=0
+code CA:A1CA-CA:A1CF m16 x16 t1
+copargs CA:A1CD +2 bank=8A ptr16=0
+code CA:A1D1-CA:A1D4 m16 x16 t1
+code CA:A27C-CA:A27E m16 x16 t1
+copargs CA:A27C +2 bank=8A ptr16=0
+code CA:A280-CA:A283 m16 x16 t1
+code CA:A2C7-CA:A2CB m16 x16 t1
+copargs CA:A2C9 +2 bank=8A code16=0
+code CA:A2CD-CA:A2CF m16 x16 t1
+copargs CA:A2CD +2 bank=8A code16=0
+code CA:A2D1-CA:A2D3 m16 x16 t1
+copargs CA:A2D1 +1 bank=8A
+code CA:A2D4-CA:A2DA m16 x16 t1
+copargs CA:A2D8 +4 bank=8A code16=2
+code CA:A2DE-CA:A2E0 m16 x16 t1
+copargs CA:A2DE +2 bank=8A ptr16=0
+code CA:A2E2-CA:A2E6 m16 x16 t1
+copargs CA:A2E4 +2 bank=8A code16=0
+code CA:A2E8-CA:A2EB m16 x16 t1
+copargs CA:A2E9 +2 bank=8A ptr16=0
+code CA:A2ED-CA:A2F2 m16 x16 t1
+copargs CA:A2F0 +2 bank=8A ptr16=0
+code CA:A2F4-CA:A2F7 m16 x16 t1
+code CA:A3B0-CA:A3B4 m16 x16 t1
+copargs CA:A3B2 +2 bank=8A code16=0
+code CA:A3B6-CA:A3B8 m16 x16 t1
+copargs CA:A3B6 +1 bank=8A
+code CA:A3B9-CA:A3BF m16 x16 t1
+copargs CA:A3BD +4 bank=8A code16=2
+code CA:A3C3-CA:A3C5 m16 x16 t1
+copargs CA:A3C3 +2 bank=8A ptr16=0
+code CA:A3C7-CA:A3CB m16 x16 t1
+copargs CA:A3C9 +2 bank=8A code16=0
+code CA:A3CD-CA:A3D0 m16 x16 t1
+copargs CA:A3CE +2 bank=8A ptr16=0
+code CA:A3D2-CA:A3D6 m16 x16 t1
+copargs CA:A3D4 +2 bank=8A code16=0
+code CA:A3D8-CA:A3DB m16 x16 t1
+copargs CA:A3D9 +2 bank=8A ptr16=0
+code CA:A3DD-CA:A3E1 m16 x16 t1
+copargs CA:A3DF +2 bank=8A code16=0
+code CA:A3E3-CA:A3E6 m16 x16 t1
+copargs CA:A3E4 +2 bank=8A ptr16=0
+code CA:A3E8-CA:A3EB m16 x16 t1
+code CA:A4B7-CA:A4BB m16 x16 t1
+copargs CA:A4B9 +2 bank=8A code16=0
+code CA:A4BD-CA:A4BF m16 x16 t1
+copargs CA:A4BD +1 bank=8A
+code CA:A4C0-CA:A4C2 m16 x16 t1
+copargs CA:A4C0 +2 bank=8A code16=0
+code CA:A4C4-CA:A4C6 m16 x16 t1
+copargs CA:A4C4 +1 bank=8A
+code CA:A4C7-CA:A4CB m16 x16 t1
+copargs CA:A4C9 +4 bank=8A code16=2
+code CA:A4CF-CA:A4DE m16 x16 t1
+copargs CA:A4DC +3 bank=8A code24=0
+code CA:A4E1-CA:A4E3 m16 x16 t1
+copargs CA:A4E1 +4 bank=8A
+code CA:A4E7-CA:A4E9 m16 x16 t1
+copargs CA:A4E7 +2 bank=8A
+code CA:A4EB-CA:A4ED m16 x16 t1
+copargs CA:A4EB +1 bank=8A
+code CA:A4EE-CA:A4F0 m16 x16 t1
+copargs CA:A4EE +2 bank=8A
+code CA:A4F2-CA:A4FA m16 x16 t1
+copargs CA:A4F8 +2 bank=8A ptr16=0
+code CA:A4FC-CA:A500 m16 x16 t1
+copargs CA:A4FE +2 bank=8A
+code CA:A502-CA:A504 m16 x16 t1
+copargs CA:A502 +2 bank=8A
+code CA:A506-CA:A508 m16 x16 t1
+copargs CA:A506 +3 bank=8A code24=0 end
+code CA:A50C-CA:A50E m16 x16 t1
+copargs CA:A50C +4 bank=8A code16=2
+code CA:A512-CA:A514 m16 x16 t1
+copargs CA:A512 +2 bank=8A ptr16=0
+code CA:A516-CA:A51A m16 x16 t1
+copargs CA:A518 +3 bank=8A ptr16=1 end
+code CA:A51E-CA:A520 m16 x16 t1
+copargs CA:A51E +2 bank=8A ptr16=0
+code CA:A522-CA:A525 m16 x16 t1
+jumptable CA:A525-CA:A52B bank=8A m16 x16
+code CA:A52B-CA:A52D m16 x16 t1
+copargs CA:A52B +6 bank=8A code16=4
+code CA:A533-CA:A535 m16 x16 t1
+copargs CA:A533 +5 bank=8A code16=3
+code CA:A53A-CA:A53C m16 x16 t1
+copargs CA:A53A +2 bank=8A ptr16=0
+code CA:A53E-CA:A542 m16 x16 t1
+copargs CA:A540 +2 bank=8A code16=0
+code CA:A544-CA:A546 m16 x16 t1
+copargs CA:A544 +2 bank=8A
+code CA:A548-CA:A54A m16 x16 t1
+copargs CA:A548 +3 bank=8A code24=0
+code CA:A54D-CA:A550 m16 x16 t1
+copargs CA:A54E +2 bank=8A ptr16=0
+code CA:A552-CA:A557 m16 x16 t1
+copargs CA:A555 +2 bank=8A ptr16=0
+code CA:A559-CA:A55C m16 x16 t1
+code CA:A725-CA:A727 m16 x16 t1
+copargs CA:A725 +4 bank=8A
+code CA:A72B-CA:A72F m16 x16 t1
+copargs CA:A72D +2 bank=8A code16=0
+code CA:A731-CA:A733 m16 x16 t1
+copargs CA:A731 +4 bank=8A code16=2
+code CA:A737-CA:A739 m16 x16 t1
+copargs CA:A737 +3 bank=8A
+code CA:A73C-CA:A742 m16 x16 t1
+copargs CA:A740 +2 bank=8A code16=0
+code CA:A744-CA:A74A m16 x16 t1
+copargs CA:A748 +2 bank=8A
+code CA:A74C-CA:A74E m16 x16 t1
+copargs CA:A74C +3 bank=8A code16=1
+code CA:A751-CA:A755 m16 x16 t1
+copargs CA:A753 +1 bank=8A
+code CA:A756-CA:A75E m16 x16 t1
+copargs CA:A75C +3 bank=8A
+code CA:A761-CA:A767 m16 x16 t1
+copargs CA:A765 +2 bank=8A code16=0
+code CA:A769-CA:A76F m16 x16 t1
+copargs CA:A76D +2 bank=8A
+code CA:A771-CA:A773 m16 x16 t1
+copargs CA:A771 +3 bank=8A code16=1
+code CA:A776-CA:A77A m16 x16 t1
+copargs CA:A778 +1 bank=8A
+code CA:A77B-CA:A781 m16 x16 t1
+copargs CA:A77F +4 bank=8A code16=2
+code CA:A785-CA:A787 m16 x16 t1
+copargs CA:A785 +3 bank=8A
+code CA:A78A-CA:A790 m16 x16 t1
+copargs CA:A78E +2 bank=8A code16=0
+code CA:A792-CA:A798 m16 x16 t1
+copargs CA:A796 +2 bank=8A
+code CA:A79A-CA:A79C m16 x16 t1
+copargs CA:A79A +3 bank=8A code16=1
+code CA:A79F-CA:A7A3 m16 x16 t1
+copargs CA:A7A1 +1 bank=8A
+code CA:A7A4-CA:A7AA m16 x16 t1
+copargs CA:A7A8 +3 bank=8A
+code CA:A7AD-CA:A7B3 m16 x16 t1
+copargs CA:A7B1 +2 bank=8A code16=0
+code CA:A7B5-CA:A7BB m16 x16 t1
+copargs CA:A7B9 +2 bank=8A
+code CA:A7BD-CA:A7BF m16 x16 t1
+copargs CA:A7BD +3 bank=8A code16=1
+code CA:A7C2-CA:A7C6 m16 x16 t1
+copargs CA:A7C4 +1 bank=8A
+code CA:A7C7-CA:A7D0 m16 x16 t1
+copargs CA:A7CE +3 bank=8A code16=1
+code CA:A7D3-CA:A7D7 m16 x16 t1
+copargs CA:A7D5 +1 bank=8A
+code CA:A7D8-CA:A7DE m16 x16 t1
+copargs CA:A7DC +2 bank=8A ptr16=0
+code CA:A7E0-CA:A7E4 m16 x16 t1
+copargs CA:A7E2 +3 bank=8A ptr16=1 end
+jumptable CA:A7E8-CA:A7EE bank=8A m16 x16
+code CA:A7EE-CA:A7F0 m16 x16 t1
+copargs CA:A7EE +6 bank=8A code16=4
+code CA:A7F6-CA:A7F8 m16 x16 t1
+copargs CA:A7F6 +3 bank=8A code16=1
+code CA:A7FB-CA:A7FD m16 x16 t1
+copargs CA:A7FB +5 bank=8A code16=3
+code CA:A802-CA:A804 m16 x16 t1
+copargs CA:A802 +2 bank=8A ptr16=0
+code CA:A806-CA:A80A m16 x16 t1
+copargs CA:A808 +3 bank=8A ptr16=1 end
+jumptable CA:A80D-CA:A813 bank=8A m16 x16
+code CA:A813-CA:A815 m16 x16 t1
+copargs CA:A813 +2 bank=8A ptr16=0
+code CA:A817-CA:A81C m16 x16 t1
+copargs CA:A81A +2 bank=8A ptr16=0
+code CA:A81E-CA:A823 m16 x16 t1
+copargs CA:A821 +2 bank=8A ptr16=0
+code CA:A825-CA:A82A m16 x16 t1
+copargs CA:A828 +2 bank=8A ptr16=0
+code CA:A82C-CA:A82F m16 x16 t1
+code CA:AAE3-CA:AAE5 m16 x16 t1
+copargs CA:AAE3 +2 bank=8A
+code CA:AAE7-CA:AAEB m16 x16 t1
+copargs CA:AAE9 +2 bank=8A code16=0
+code CA:AAED-CA:AAEF m16 x16 t1
+copargs CA:AAED +1 bank=8A
+code CA:AAF0-CA:AAF2 m16 x16 t1
+copargs CA:AAF0 +2 bank=8A code16=0
+code CA:AAF4-CA:AAF8 m16 x16 t1
+copargs CA:AAF6 +1 bank=8A
+code CA:AAF9-CA:AAFD m16 x16 t1
+copargs CA:AAFB +4 bank=8A code16=2
+code CA:AB01-CA:AB03 m16 x16 t1
+copargs CA:AB01 +4 bank=8A code16=2
+code CA:AB07-CA:AB09 m16 x16 t1
+copargs CA:AB07 +6 bank=8A code16=4
+code CA:AB0F-CA:AB11 m16 x16 t1
+copargs CA:AB0F +6 bank=8A code16=4
+code CA:AB17-CA:AB19 m16 x16 t1
+copargs CA:AB17 +7 bank=8A code16=5
+code CA:AB20-CA:AB24 m16 x16 t1
+copargs CA:AB22 +2 bank=8A
+code CA:AB26-CA:AB28 m16 x16 t1
+copargs CA:AB26 +2 bank=8A
+code CA:AB2A-CA:AB2C m16 x16 t1
+copargs CA:AB2A +3 bank=8A code24=0
+code CA:AB2F-CA:AB31 m16 x16 t1
+copargs CA:AB2F +2 bank=8A
+code CA:AB33-CA:AB35 m16 x16 t1
+copargs CA:AB33 +6 bank=8A code16=4
+code CA:AB3B-CA:AB3D m16 x16 t1
+copargs CA:AB3B +4 bank=8A code16=2
+code CA:AB41-CA:AB43 m16 x16 t1
+copargs CA:AB41 +4 bank=8A code16=2
+code CA:AB47-CA:AB49 m16 x16 t1
+copargs CA:AB47 +2 bank=8A ptr16=0
+code CA:AB4B-CA:AB4F m16 x16 t1
+copargs CA:AB4D +2 bank=8A
+code CA:AB51-CA:AB53 m16 x16 t1
+copargs CA:AB51 +2 bank=8A
+code CA:AB55-CA:AB57 m16 x16 t1
+copargs CA:AB55 +1 bank=8A
+code CA:AB58-CA:AB5C m16 x16 t1
+copargs CA:AB5A +2 bank=8A ptr16=0
+code CA:AB5E-CA:AB62 m16 x16 t1
+copargs CA:AB60 +2 bank=8A
+code CA:AB64-CA:AB66 m16 x16 t1
+copargs CA:AB64 +2 bank=8A
+code CA:AB68-CA:AB6C m16 x16 t1
+copargs CA:AB6A +2 bank=8A ptr16=0
+code CA:AB6E-CA:AB72 m16 x16 t1
+copargs CA:AB70 +2 bank=8A
+code CA:AB74-CA:AB76 m16 x16 t1
+copargs CA:AB74 +2 bank=8A
+code CA:AB78-CA:AB7A m16 x16 t1
+copargs CA:AB78 +2 bank=8A
+code CA:AB7C-CA:AB83 m16 x16 t1
+copargs CA:AB81 +2 bank=8A
+code CA:AB85-CA:AB87 m16 x16 t1
+copargs CA:AB85 +2 bank=8A ptr16=0
+code CA:AB89-CA:AB8D m16 x16 t1
+copargs CA:AB8B +2 bank=8A
+code CA:AB8F-CA:AB91 m16 x16 t1
+copargs CA:AB8F +2 bank=8A
+code CA:AB93-CA:AB95 m16 x16 t1
+copargs CA:AB93 +2 bank=8A
+code CA:AB97-CA:AB99 m16 x16 t1
+copargs CA:AB97 +2 bank=8A
+code CA:AB9B-CA:ABA2 m16 x16 t1
+copargs CA:ABA0 +2 bank=8A
+code CA:ABA4-CA:ABA6 m16 x16 t1
+copargs CA:ABA4 +2 bank=8A ptr16=0
+code CA:ABA8-CA:ABAC m16 x16 t1
+copargs CA:ABAA +2 bank=8A
+code CA:ABAE-CA:ABB0 m16 x16 t1
+copargs CA:ABAE +2 bank=8A
+code CA:ABB2-CA:ABB4 m16 x16 t1
+copargs CA:ABB2 +3 bank=8A
+code CA:ABB7-CA:ABB9 m16 x16 t1
+copargs CA:ABB7 +2 bank=8A
+code CA:ABBB-CA:ABBD m16 x16 t1
+copargs CA:ABBB +2 bank=8A
+code CA:ABBF-CA:ABC6 m16 x16 t1
+copargs CA:ABC4 +2 bank=8A
+code CA:ABC8-CA:ABCA m16 x16 t1
+copargs CA:ABC8 +2 bank=8A ptr16=0
+code CA:ABCC-CA:ABD0 m16 x16 t1
+copargs CA:ABCE +2 bank=8A
+code CA:ABD2-CA:ABD4 m16 x16 t1
+copargs CA:ABD2 +2 bank=8A
+code CA:ABD6-CA:ABD8 m16 x16 t1
+copargs CA:ABD6 +2 bank=8A
+code CA:ABDA-CA:ABDC m16 x16 t1
+copargs CA:ABDA +2 bank=8A
+code CA:ABDE-CA:ABE3 m16 x16 t1
+copargs CA:ABE1 +4 bank=8A code16=2
+code CA:ABE7-CA:ABE9 m16 x16 t1
+copargs CA:ABE7 +4 bank=8A code16=2
+code CA:ABED-CA:ABEF m16 x16 t1
+copargs CA:ABED +6 bank=8A code16=4
+code CA:ABF5-CA:ABF7 m16 x16 t1
+copargs CA:ABF5 +4 bank=8A code16=2
+code CA:ABFB-CA:ABFD m16 x16 t1
+copargs CA:ABFB +6 bank=8A code16=4
+code CA:AC03-CA:AC05 m16 x16 t1
+copargs CA:AC03 +4 bank=8A code16=2
+code CA:AC09-CA:AC0B m16 x16 t1
+copargs CA:AC09 +2 bank=8A ptr16=0
+code CA:AC0D-CA:AC12 m16 x16 t1
+copargs CA:AC10 +2 bank=8A ptr16=0
+code CA:AC14-CA:AC19 m16 x16 t1
+copargs CA:AC17 +2 bank=8A ptr16=0
+code CA:AC1B-CA:AC20 m16 x16 t1
+copargs CA:AC1E +2 bank=8A ptr16=0
+code CA:AC22-CA:AC27 m16 x16 t1
+copargs CA:AC25 +2 bank=8A ptr16=0
+code CA:AC29-CA:AC2E m16 x16 t1
+copargs CA:AC2C +2 bank=8A ptr16=0
+code CA:AC30-CA:AC35 m16 x16 t1
+copargs CA:AC33 +2 bank=8A ptr16=0
+code CA:AC37-CA:AC3A m16 x16 t1
+code CA:B2F0-CA:B2F2 m16 x16 t1
+copargs CA:B2F0 +2 bank=8A
+code CA:B2F4-CA:B2F6 m16 x16 t1
+copargs CA:B2F4 +4 bank=8A code16=2
+code CA:B2FA-CA:B305 m16 x16 t1
+copargs CA:B303 +3 bank=8A
+code CA:B308-CA:B30A m16 x16 t1
+copargs CA:B308 +2 bank=8A
+code CA:B30C-CA:B30E m16 x16 t1
+copargs CA:B30C +2 bank=8A
+code CA:B310-CA:B312 m16 x16 t1
+copargs CA:B310 +2 bank=8A ptr16=0
+code CA:B314-CA:B321 m16 x16 t1
+copargs CA:B31F +3 bank=8A
+code CA:B324-CA:B32C m16 x16 t1
+copargs CA:B32A +3 bank=8A
+code CA:B32F-CA:B337 m16 x16 t1
+copargs CA:B335 +2 bank=8A
+code CA:B339-CA:B33D m16 x16 t1
+copargs CA:B33B +2 bank=8A ptr16=0
+code CA:B33F-CA:B343 m16 x16 t1
+copargs CA:B341 +2 bank=8A
+code CA:B345-CA:B347 m16 x16 t1
+copargs CA:B345 +2 bank=8A
+code CA:B349-CA:B34B m16 x16 t1
+copargs CA:B349 +2 bank=8A
+code CA:B34D-CA:B351 m16 x16 t1
+copargs CA:B34F +1 bank=8A
+code CA:B352-CA:B356 m16 x16 t1
+copargs CA:B354 +2 bank=8A
+code CA:B358-CA:B35C m16 x16 t1
+copargs CA:B35A +2 bank=8A code16=0
+code CA:B35E-CA:B360 m16 x16 t1
+copargs CA:B35E +1 bank=8A
+code CA:B361-CA:B363 m16 x16 t1
+copargs CA:B361 +2 bank=8A code16=0
+code CA:B365-CA:B369 m16 x16 t1
+copargs CA:B367 +1 bank=8A
+code CA:B36A-CA:B370 m16 x16 t1
+copargs CA:B36E +4 bank=8A code16=2
+code CA:B374-CA:B376 m16 x16 t1
+copargs CA:B374 +4 bank=8A code16=2
+code CA:B37A-CA:B37C m16 x16 t1
+copargs CA:B37A +4 bank=8A code16=2
+code CA:B380-CA:B382 m16 x16 t1
+copargs CA:B380 +6 bank=8A code16=4
+code CA:B388-CA:B38A m16 x16 t1
+copargs CA:B388 +2 bank=8A ptr16=0
+code CA:B38C-CA:B391 m16 x16 t1
+copargs CA:B38F +2 bank=8A ptr16=0
+code CA:B393-CA:B398 m16 x16 t1
+copargs CA:B396 +2 bank=8A ptr16=0
+code CA:B39A-CA:B39F m16 x16 t1
+copargs CA:B39D +2 bank=8A ptr16=0
+code CA:B3A1-CA:B3A6 m16 x16 t1
+copargs CA:B3A4 +2 bank=8A ptr16=0
+code CA:B3A8-CA:B3AB m16 x16 t1
+code CA:B5E8-CA:B5EA m16 x16 t1
+copargs CA:B5E8 +4 bank=8A
+code CA:B5EE-CA:B5F0 m16 x16 t1
+copargs CA:B5EE +4 bank=8A
+code CA:B5F4-CA:B5F8 m16 x16 t1
+copargs CA:B5F6 +2 bank=8A code16=0
+code CA:B5FA-CA:B5FF m16 x16 t1
+copargs CA:B5FD +2 bank=8A ptr16=0
+code CA:B601-CA:B605 m16 x16 t1
+copargs CA:B603 +3 bank=8A ptr16=1 end
+jumptable CA:B609-CA:B60F bank=8A m16 x16
+code CA:B60F-CA:B611 m16 x16 t1
+copargs CA:B60F +2 bank=8A ptr16=0
+code CA:B613-CA:B617 m16 x16 t1
+copargs CA:B615 +2 bank=8A
+code CA:B619-CA:B61B m16 x16 t1
+copargs CA:B619 +2 bank=8A
+code CA:B61D-CA:B61F m16 x16 t1
+copargs CA:B61D +2 bank=8A code16=0
+code CA:B621-CA:B624 m16 x16 t1
+copargs CA:B622 +2 bank=8A ptr16=0
+code CA:B626-CA:B62A m16 x16 t1
+copargs CA:B628 +2 bank=8A
+code CA:B62C-CA:B62E m16 x16 t1
+copargs CA:B62C +2 bank=8A
+code CA:B630-CA:B632 m16 x16 t1
+copargs CA:B630 +2 bank=8A code16=0
+code CA:B634-CA:B637 m16 x16 t1
+copargs CA:B635 +3 bank=8A
+code CA:B63A-CA:B63D m16 x16 t1
+code CA:B6F6-CA:B6F8 m16 x16 t1
+copargs CA:B6F6 +2 bank=8A
+code CA:B6FA-CA:B6FC m16 x16 t1
+copargs CA:B6FA +2 bank=8A
+code CA:B6FE-CA:B709 m16 x16 t1
+copargs CA:B707 +3 bank=8A
+code CA:B70C-CA:B716 m16 x16 t1
+copargs CA:B714 +1 bank=8A
+code CA:B717-CA:B71B m16 x16 t1
+copargs CA:B719 +2 bank=8A
+code CA:B71D-CA:B71F m16 x16 t1
+copargs CA:B71D +2 bank=8A ptr16=0
+code CA:B721-CA:B725 m16 x16 t1
+copargs CA:B723 +2 bank=8A
+code CA:B727-CA:B729 m16 x16 t1
+copargs CA:B727 +2 bank=8A
+code CA:B72B-CA:B72D m16 x16 t1
+copargs CA:B72B +3 bank=8A
+code CA:B730-CA:B738 m16 x16 t1
+copargs CA:B736 +1 bank=8A
+code CA:B739-CA:B73D m16 x16 t1
+copargs CA:B73B +2 bank=8A ptr16=0
+code CA:B73F-CA:B743 m16 x16 t1
+copargs CA:B741 +3 bank=8A
+code CA:B746-CA:B750 m16 x16 t1
+copargs CA:B74E +2 bank=8A
+code CA:B752-CA:B758 m16 x16 t1
+copargs CA:B756 +2 bank=8A
+code CA:B75A-CA:B75E m16 x16 t1
+copargs CA:B75C +2 bank=8A ptr16=0
+code CA:B760-CA:B764 m16 x16 t1
+copargs CA:B762 +1 bank=8A
+code CA:B765-CA:B767 m16 x16 t1
+copargs CA:B765 +3 bank=8A
+code CA:B76A-CA:B772 m16 x16 t1
+copargs CA:B770 +2 bank=8A
+code CA:B774-CA:B776 m16 x16 t1
+copargs CA:B774 +2 bank=8A
+code CA:B778-CA:B77A m16 x16 t1
+copargs CA:B778 +2 bank=8A
+code CA:B77C-CA:B77F m16 x16 t1
+code CA:BA14-CA:BA16 m16 x16 t1
+copargs CA:BA14 +4 bank=8A code16=2
+code CA:BA1A-CA:BA1C m16 x16 t1
+copargs CA:BA1A +4 bank=8A code16=2
+code CA:BA20-CA:BA22 m16 x16 t1
+copargs CA:BA20 +4 bank=8A code16=2
+code CA:BA26-CA:BA28 m16 x16 t1
+copargs CA:BA26 +1 bank=8A
+code CA:BA29-CA:BA2D m16 x16 t1
+copargs CA:BA2B +2 bank=8A code16=0
+code CA:BA2F-CA:BA31 m16 x16 t1
+copargs CA:BA2F +2 bank=8A code16=0
+code CA:BA33-CA:BA37 m16 x16 t1
+copargs CA:BA35 +1 bank=8A
+code CA:BA38-CA:BA47 m16 x16 t1
+copargs CA:BA45 +3 bank=8A
+code CA:BA4A-CA:BA4C m16 x16 t1
+copargs CA:BA4A +2 bank=8A
+code CA:BA4E-CA:BA50 m16 x16 t1
+copargs CA:BA4E +4 bank=8A
+code CA:BA54-CA:BA56 m16 x16 t1
+copargs CA:BA54 +1 bank=8A
+code CA:BA57-CA:BA59 m16 x16 t1
+copargs CA:BA57 +4 bank=8A
+code CA:BA5D-CA:BA61 m16 x16 t1
+copargs CA:BA5F +4 bank=8A
+code CA:BA65-CA:BA67 m16 x16 t1
+copargs CA:BA65 +4 bank=8A
+code CA:BA6B-CA:BA76 m16 x16 t1
+copargs CA:BA74 +1 bank=8A
+code CA:BA77-CA:BA79 m16 x16 t1
+copargs CA:BA77 +3 bank=8A
+code CA:BA7C-CA:BA84 m16 x16 t1
+copargs CA:BA82 +3 bank=8A
+code CA:BA87-CA:BA8F m16 x16 t1
+copargs CA:BA8D +1 bank=8A
+code CA:BA90-CA:BA94 m16 x16 t1
+copargs CA:BA92 +4 bank=8A
+code CA:BA98-CA:BA9A m16 x16 t1
+copargs CA:BA98 +4 bank=8A
+code CA:BA9E-CA:BAA0 m16 x16 t1
+copargs CA:BA9E +2 bank=8A
+code CA:BAA2-CA:BAA4 m16 x16 t1
+copargs CA:BAA2 +2 bank=8A ptr16=0
+code CA:BAA6-CA:BAAA m16 x16 t1
+copargs CA:BAA8 +3 bank=8A
+code CA:BAAD-CA:BAB5 m16 x16 t1
+copargs CA:BAB3 +1 bank=8A
+code CA:BAB6-CA:BABA m16 x16 t1
+copargs CA:BAB8 +1 bank=8A
+code CA:BABB-CA:BABD m16 x16 t1
+copargs CA:BABB +2 bank=8A
+code CA:BABF-CA:BAC1 m16 x16 t1
+copargs CA:BABF +1 bank=8A
+code CA:BAC2-CA:BAC4 m16 x16 t1
+copargs CA:BAC2 +2 bank=8A
+code CA:BAC6-CA:BAC8 m16 x16 t1
+copargs CA:BAC6 +4 bank=8A code16=2
+code CA:BACC-CA:BACE m16 x16 t1
+copargs CA:BACC +1 bank=8A
+code CA:BACF-CA:BAD3 m16 x16 t1
+copargs CA:BAD1 +4 bank=8A code16=2
+code CA:BAD7-CA:BAD9 m16 x16 t1
+copargs CA:BAD7 +1 bank=8A
+code CA:BADA-CA:BAE9 m16 x16 t1
+copargs CA:BAE7 +2 bank=8A code16=0
+code CA:BAEB-CA:BAEF m16 x16 t1
+copargs CA:BAED +4 bank=8A code16=2
+code CA:BAF3-CA:BAF5 m16 x16 t1
+copargs CA:BAF3 +4 bank=8A code16=2
+code CA:BAF9-CA:BAFB m16 x16 t1
+copargs CA:BAF9 +4 bank=8A code16=2
+code CA:BAFF-CA:BB01 m16 x16 t1
+copargs CA:BAFF +2 bank=8A ptr16=0
+code CA:BB03-CA:BB08 m16 x16 t1
+copargs CA:BB06 +2 bank=8A ptr16=0
+code CA:BB0A-CA:BB0F m16 x16 t1
+copargs CA:BB0D +2 bank=8A ptr16=0
+code CA:BB11-CA:BB16 m16 x16 t1
+copargs CA:BB14 +2 bank=8A ptr16=0
+code CA:BB18-CA:BB1D m16 x16 t1
+copargs CA:BB1B +2 bank=8A ptr16=0
+code CA:BB1F-CA:BB22 m16 x16 t1
+code CA:BCFE-CA:BD00 m16 x16 t1
+copargs CA:BCFE +4 bank=8A code16=2
+code CA:BD04-CA:BD06 m16 x16 t1
+copargs CA:BD04 +4 bank=8A code16=2
+code CA:BD0A-CA:BD0E m16 x16 t1
+copargs CA:BD0C +2 bank=8A code16=0
+code CA:BD10-CA:BD12 m16 x16 t1
+copargs CA:BD10 +2 bank=8A code16=0
+code CA:BD14-CA:BD16 m16 x16 t1
+copargs CA:BD14 +1 bank=8A
+code CA:BD17-CA:BD1D m16 x16 t1
+copargs CA:BD1B +2 bank=8A
+code CA:BD1F-CA:BD21 m16 x16 t1
+copargs CA:BD1F +3 bank=8A
+code CA:BD24-CA:BD26 m16 x16 t1
+copargs CA:BD24 +2 bank=8A
+code CA:BD28-CA:BD2A m16 x16 t1
+copargs CA:BD28 +2 bank=8A
+code CA:BD2C-CA:BD2E m16 x16 t1
+copargs CA:BD2C +2 bank=8A ptr16=0
+code CA:BD30-CA:BD34 m16 x16 t1
+copargs CA:BD32 +3 bank=8A
+code CA:BD37-CA:BD3F m16 x16 t1
+copargs CA:BD3D +3 bank=8A
+code CA:BD42-CA:BD4C m16 x16 t1
+copargs CA:BD4A +1 bank=8A
+code CA:BD4D-CA:BD51 m16 x16 t1
+copargs CA:BD4F +1 bank=8A
+code CA:BD52-CA:BD54 m16 x16 t1
+copargs CA:BD52 +3 bank=8A code24=0
+code CA:BD57-CA:BD59 m16 x16 t1
+copargs CA:BD57 +3 bank=8A
+code CA:BD5C-CA:BD64 m16 x16 t1
+copargs CA:BD62 +1 bank=8A
+code CA:BD65-CA:BD67 m16 x16 t1
+copargs CA:BD65 +3 bank=8A code24=0
+code CA:BD6A-CA:BD6C m16 x16 t1
+copargs CA:BD6A +2 bank=8A
+code CA:BD6E-CA:BD70 m16 x16 t1
+copargs CA:BD6E +3 bank=8A
+code CA:BD73-CA:BD7B m16 x16 t1
+copargs CA:BD79 +1 bank=8A
+code CA:BD7C-CA:BD7E m16 x16 t1
+copargs CA:BD7C +3 bank=8A code24=0
+code CA:BD81-CA:BD83 m16 x16 t1
+copargs CA:BD81 +2 bank=8A
+code CA:BD85-CA:BD87 m16 x16 t1
+copargs CA:BD85 +3 bank=8A
+code CA:BD8A-CA:BD92 m16 x16 t1
+copargs CA:BD90 +3 bank=8A code24=0
+code CA:BD95-CA:BD97 m16 x16 t1
+copargs CA:BD95 +2 bank=8A
+code CA:BD99-CA:BD9D m16 x16 t1
+copargs CA:BD9B +3 bank=8A code24=0
+code CA:BDA0-CA:BDA2 m16 x16 t1
+copargs CA:BDA0 +2 bank=8A ptr16=0
+code CA:BDA4-CA:BDA8 m16 x16 t1
+copargs CA:BDA6 +2 bank=8A
+code CA:BDAA-CA:BDAC m16 x16 t1
+copargs CA:BDAA +2 bank=8A
+code CA:BDAE-CA:BDB0 m16 x16 t1
+copargs CA:BDAE +2 bank=8A
+code CA:BDB2-CA:BDB6 m16 x16 t1
+copargs CA:BDB4 +1 bank=8A
+code CA:BDB7-CA:BDBB m16 x16 t1
+copargs CA:BDB9 +2 bank=8A ptr16=0
+code CA:BDBD-CA:BDC1 m16 x16 t1
+copargs CA:BDBF +3 bank=8A ptr16=1 end
+jumptable CA:BDC5-CA:BDCB bank=8A m16 x16
+code CA:BDCB-CA:BDCD m16 x16 t1
+copargs CA:BDCB +3 bank=8A code24=0
+code CA:BDD0-CA:BDD4 m16 x16 t1
+copargs CA:BDD2 +2 bank=8A ptr16=0
+code CA:BDD6-CA:BDDA m16 x16 t1
+copargs CA:BDD8 +3 bank=8A code24=0 end
+code CA:BDDE-CA:BDE0 m16 x16 t1
+copargs CA:BDDE +3 bank=8A code24=0
+code CA:BDE3-CA:BDE7 m16 x16 t1
+copargs CA:BDE5 +2 bank=8A ptr16=0
+code CA:BDE9-CA:BDED m16 x16 t1
+copargs CA:BDEB +3 bank=8A code24=0 end
+code CA:BDF1-CA:BDF3 m16 x16 t1
+copargs CA:BDF1 +2 bank=8A
+code CA:BDF5-CA:BDF7 m16 x16 t1
+copargs CA:BDF5 +2 bank=8A ptr16=0
+code CA:BDF9-CA:BDFD m16 x16 t1
+copargs CA:BDFB +1 bank=8A
+code CA:BDFE-CA:BE00 m16 x16 t1
+copargs CA:BDFE +2 bank=8A
+code CA:BE02-CA:BE06 m16 x16 t1
+copargs CA:BE04 +1 bank=8A
+code CA:BE07-CA:BE0B m16 x16 t1
+copargs CA:BE09 +2 bank=8A
+code CA:BE0D-CA:BE0F m16 x16 t1
+copargs CA:BE0D +3 bank=8A
+code CA:BE12-CA:BE1A m16 x16 t1
+copargs CA:BE18 +3 bank=8A
+code CA:BE1D-CA:BE2A m16 x16 t1
+copargs CA:BE28 +3 bank=8A
+code CA:BE2D-CA:BE31 m16 x16 t1
+copargs CA:BE2F +4 bank=8A code24=1
+code CA:BE35-CA:BE3C m16 x16 t1
+copargs CA:BE3A +3 bank=8A
+code CA:BE3F-CA:BE43 m16 x16 t1
+copargs CA:BE41 +4 bank=8A code24=1
+code CA:BE47-CA:BE4E m16 x16 t1
+copargs CA:BE4C +3 bank=8A
+code CA:BE51-CA:BE55 m16 x16 t1
+copargs CA:BE53 +4 bank=8A code24=1
+code CA:BE59-CA:BE5E m16 x16 t1
+copargs CA:BE5C +4 bank=8A code16=2
+code CA:BE62-CA:BE64 m16 x16 t1
+copargs CA:BE62 +4 bank=8A code16=2
+code CA:BE68-CA:BE6A m16 x16 t1
+copargs CA:BE68 +2 bank=8A ptr16=0
+code CA:BE6C-CA:BE70 m16 x16 t1
+copargs CA:BE6E +2 bank=8A code16=0
+code CA:BE72-CA:BE75 m16 x16 t1
+copargs CA:BE73 +2 bank=8A ptr16=0
+code CA:BE77-CA:BE7C m16 x16 t1
+copargs CA:BE7A +2 bank=8A ptr16=0
+code CA:BE7E-CA:BE81 m16 x16 t1
+code CA:C188-CA:C18C m16 x16 t1
+copargs CA:C18A +2 bank=8A code16=0
+code CA:C18E-CA:C190 m16 x16 t1
+copargs CA:C18E +2 bank=8A code16=0
+code CA:C192-CA:C196 m16 x16 t1
+copargs CA:C194 +1 bank=8A
+code CA:C197-CA:C19D m16 x16 t1
+copargs CA:C19B +2 bank=8A ptr16=0
+code CA:C19F-CA:C1A2 m16 x16 t1
+code CA:C1EB-CA:C1EF m16 x16 t1
+copargs CA:C1ED +2 bank=8A code16=0
+code CA:C1F1-CA:C1F3 m16 x16 t1
+copargs CA:C1F1 +1 bank=8A
+code CA:C1F4-CA:C1FA m16 x16 t1
+copargs CA:C1F8 +3 bank=8A code24=0
+code CA:C1FD-CA:C1FF m16 x16 t1
+copargs CA:C1FD +2 bank=8A
+code CA:C201-CA:C203 m16 x16 t1
+copargs CA:C201 +4 bank=8A
+code CA:C207-CA:C209 m16 x16 t1
+copargs CA:C207 +1 bank=8A
+code CA:C20A-CA:C212 m16 x16 t1
+copargs CA:C210 +2 bank=8A
+code CA:C214-CA:C216 m16 x16 t1
+copargs CA:C214 +2 bank=8A ptr16=0
+code CA:C218-CA:C21C m16 x16 t1
+copargs CA:C21A +4 bank=8A
+code CA:C220-CA:C222 m16 x16 t1
+copargs CA:C220 +2 bank=8A ptr16=0
+code CA:C224-CA:C228 m16 x16 t1
+copargs CA:C226 +2 bank=8A
+code CA:C22A-CA:C22C m16 x16 t1
+copargs CA:C22A +4 bank=8A
+code CA:C230-CA:C234 m16 x16 t1
+copargs CA:C232 +3 bank=8A code24=0
+code CA:C237-CA:C239 m16 x16 t1
+copargs CA:C237 +2 bank=8A
+code CA:C23B-CA:C23D m16 x16 t1
+copargs CA:C23B +4 bank=8A
+code CA:C241-CA:C243 m16 x16 t1
+copargs CA:C241 +1 bank=8A
+code CA:C244-CA:C24C m16 x16 t1
+copargs CA:C24A +2 bank=8A
+code CA:C24E-CA:C250 m16 x16 t1
+copargs CA:C24E +2 bank=8A ptr16=0
+code CA:C252-CA:C256 m16 x16 t1
+copargs CA:C254 +2 bank=8A ptr16=0
+code CA:C258-CA:C25C m16 x16 t1
+copargs CA:C25A +2 bank=8A
+code CA:C25E-CA:C260 m16 x16 t1
+copargs CA:C25E +4 bank=8A
+code CA:C264-CA:C268 m16 x16 t1
+copargs CA:C266 +2 bank=8A ptr16=0
+code CA:C26A-CA:C26E m16 x16 t1
+copargs CA:C26C +3 bank=8A ptr16=1 end
+code CA:C272-CA:C274 m16 x16 t1
+copargs CA:C272 +2 bank=8A ptr16=0
+code CA:C276-CA:C27B m16 x16 t1
+copargs CA:C279 +2 bank=8A ptr16=0
+code CA:C27D-CA:C282 m16 x16 t1
+copargs CA:C280 +6 bank=8A code16=4
+code CA:C288-CA:C28A m16 x16 t1
+copargs CA:C288 +5 bank=8A code16=3
+code CA:C28F-CA:C291 m16 x16 t1
+copargs CA:C28F +2 bank=8A ptr16=0
+code CA:C293-CA:C297 m16 x16 t1
+copargs CA:C295 +3 bank=8A code24=0
+code CA:C29A-CA:C29D m16 x16 t1
+copargs CA:C29B +6 bank=8A code16=4
+code CA:C2A3-CA:C2A5 m16 x16 t1
+copargs CA:C2A3 +5 bank=8A code16=3
+code CA:C2AA-CA:C2AC m16 x16 t1
+copargs CA:C2AA +2 bank=8A ptr16=0
+code CA:C2AE-CA:C2B2 m16 x16 t1
+copargs CA:C2B0 +3 bank=8A code24=0
+code CA:C2B5-CA:C2B6 m16 x16 t1
+jumptable CA:C2BD-CA:C2C5 bank=8A m16 x16
+code CA:C3B8-CA:C3BA m16 x16 t1
+copargs CA:C3B8 +3 bank=8A
+code CA:C3BD-CA:C3C1 m16 x16 t1
+copargs CA:C3BF +4 bank=8A code24=1
+code CA:C3C5-CA:C3CA m16 x16 t1
+copargs CA:C3C8 +3 bank=8A
+code CA:C3CD-CA:C3D1 m16 x16 t1
+copargs CA:C3CF +4 bank=8A code24=1
+code CA:C3D5-CA:C3D8 m16 x16 t1
+code CA:C3DD-CA:C3E1 m16 x16 t1
+copargs CA:C3DF +2 bank=8A code16=0
+code CA:C3E3-CA:C3E5 m16 x16 t1
+copargs CA:C3E3 +2 bank=8A code16=0
+code CA:C3E7-CA:C3EB m16 x16 t1
+copargs CA:C3E9 +1 bank=8A
+code CA:C3EC-CA:C3F2 m16 x16 t1
+copargs CA:C3F0 +2 bank=8A ptr16=0
+code CA:C3F4-CA:C3F7 m16 x16 t1
+code CA:C444-CA:C446 m16 x16 t1
+copargs CA:C444 +6 bank=8A code16=4
+code CA:C44C-CA:C44E m16 x16 t1
+copargs CA:C44C +2 bank=8A
+code CA:C450-CA:C452 m16 x16 t1
+copargs CA:C450 +2 bank=8A
+code CA:C454-CA:C458 m16 x16 t1
+copargs CA:C456 +1 bank=8A
+code CA:C459-CA:C45D m16 x16 t1
+copargs CA:C45B +2 bank=8A
+code CA:C45F-CA:C461 m16 x16 t1
+copargs CA:C45F +2 bank=8A ptr16=0
+code CA:C463-CA:C467 m16 x16 t1
+copargs CA:C465 +2 bank=8A
+code CA:C469-CA:C46B m16 x16 t1
+copargs CA:C469 +2 bank=8A
+code CA:C46D-CA:C471 m16 x16 t1
+copargs CA:C46F +2 bank=8A code16=0
+code CA:C473-CA:C475 m16 x16 t1
+copargs CA:C473 +1 bank=8A
+code CA:C476-CA:C47C m16 x16 t1
+copargs CA:C47A +6 bank=8A code16=4
+code CA:C482-CA:C484 m16 x16 t1
+copargs CA:C482 +4 bank=8A code16=2
+code CA:C488-CA:C48A m16 x16 t1
+copargs CA:C488 +4 bank=8A code16=2
+code CA:C48E-CA:C490 m16 x16 t1
+copargs CA:C48E +2 bank=8A ptr16=0
+code CA:C492-CA:C497 m16 x16 t1
+copargs CA:C495 +2 bank=8A ptr16=0
+code CA:C499-CA:C49E m16 x16 t1
+copargs CA:C49C +2 bank=8A ptr16=0
+code CA:C4A0-CA:C4A5 m16 x16 t1
+copargs CA:C4A3 +2 bank=8A ptr16=0
+code CA:C4A7-CA:C4AB m16 x16 t1
+copargs CA:C4A9 +2 bank=8A
+code CA:C4AD-CA:C4AE m16 x16 t1
+code CA:C6A5-CA:C6A7 m16 x16 t1
+copargs CA:C6A5 +4 bank=8A
+code CA:C6AB-CA:C6AD m16 x16 t1
+copargs CA:C6AB +7 bank=8A code16=5
+code CA:C6B4-CA:C6B8 m16 x16 t1
+copargs CA:C6B6 +7 bank=8A code16=5
+code CA:C6BF-CA:C6C2 m16 x16 t1
+copargs CA:C6C0 +2 bank=8A
+code CA:C6C4-CA:C6C6 m16 x16 t1
+copargs CA:C6C4 +3 bank=8A code24=0
+code CA:C6C9-CA:C6CB m16 x16 t1
+copargs CA:C6C9 +8 bank=8A
+code CA:C6D3-CA:C6D9 m16 x16 t1
+code CA:C6DE-CA:C6E0 m16 x16 t1
+copargs CA:C6DE +4 bank=8A
+code CA:C6E4-CA:C6E6 m16 x16 t1
+copargs CA:C6E4 +2 bank=8A
+code CA:C6E8-CA:C6EB m16 x16 t1
+code CA:C6F0-CA:C6F2 m16 x16 t1
+copargs CA:C6F0 +4 bank=8A
+code CA:C6F6-CA:C6FA m16 x16 t1
+copargs CA:C6F8 +2 bank=8A code16=0
+code CA:C6FC-CA:C701 m16 x16 t1
+copargs CA:C6FF +2 bank=8A ptr16=0
+code CA:C703-CA:C707 m16 x16 t1
+copargs CA:C705 +2 bank=8A code16=0
+code CA:C709-CA:C70C m16 x16 t1
+copargs CA:C70A +2 bank=8A ptr16=0
+code CA:C70E-CA:C712 m16 x16 t1
+copargs CA:C710 +2 bank=8A code16=0
+code CA:C714-CA:C717 m16 x16 t1
+copargs CA:C715 +2 bank=8A ptr16=0
+code CA:C719-CA:C71D m16 x16 t1
+copargs CA:C71B +2 bank=8A code16=0
+code CA:C71F-CA:C720 m16 x16 t1
+code CA:C7B5-CA:C7B7 m16 x16 t1
+copargs CA:C7B5 +4 bank=8A
+code CA:C7BB-CA:C7BD m16 x16 t1
+copargs CA:C7BB +2 bank=8A
+code CA:C7BF-CA:C7C7 m16 x16 t1
+copargs CA:C7C5 +3 bank=8A code24=0
+code CA:C7CA-CA:C7CC m16 x16 t1
+copargs CA:C7CA +2 bank=8A
+code CA:C7CE-CA:C7D0 m16 x16 t1
+copargs CA:C7CE +4 bank=8A code24=1
+code CA:C7D4-CA:C7D6 m16 x16 t1
+copargs CA:C7D4 +2 bank=8A
+code CA:C7D8-CA:C7DA m16 x16 t1
+copargs CA:C7D8 +2 bank=8A ptr16=0
+code CA:C7DC-CA:C7E0 m16 x16 t1
+copargs CA:C7DE +2 bank=8A
+code CA:C7E2-CA:C7E4 m16 x16 t1
+copargs CA:C7E2 +2 bank=8A
+code CA:C7E6-CA:C7E9 m16 x16 t1
+code CA:C86C-CA:C86E m16 x16 t1
+copargs CA:C86C +3 bank=8A
+code CA:C871-CA:C875 m16 x16 t1
+code CA:C87A-CA:C87E m16 x16 t1
+copargs CA:C87C +4 bank=8A code16=2
+code CA:C882-CA:C884 m16 x16 t1
+copargs CA:C882 +2 bank=8A code16=0
+code CA:C886-CA:C888 m16 x16 t1
+copargs CA:C886 +2 bank=8A code16=0
+code CA:C88A-CA:C88C m16 x16 t1
+copargs CA:C88A +1 bank=8A
+code CA:C88D-CA:C891 m16 x16 t1
+copargs CA:C88F +2 bank=8A
+code CA:C893-CA:C897 m16 x16 t1
+copargs CA:C895 +2 bank=8A
+code CA:C899-CA:C89F m16 x16 t1
+copargs CA:C89D +3 bank=8A
+code CA:C8A2-CA:C8AA m16 x16 t1
+copargs CA:C8A8 +4 bank=8A
+code CA:C8AE-CA:C8B0 m16 x16 t1
+copargs CA:C8AE +1 bank=8A
+code CA:C8B1-CA:C8B5 m16 x16 t1
+copargs CA:C8B3 +2 bank=8A
+code CA:C8B7-CA:C8B9 m16 x16 t1
+copargs CA:C8B7 +2 bank=8A
+code CA:C8BB-CA:C8BF m16 x16 t1
+copargs CA:C8BD +2 bank=8A code16=0
+code CA:C8C1-CA:C8C3 m16 x16 t1
+copargs CA:C8C1 +2 bank=8A code16=0
+code CA:C8C5-CA:C8C7 m16 x16 t1
+copargs CA:C8C5 +1 bank=8A
+code CA:C8C8-CA:C8CC m16 x16 t1
+copargs CA:C8CA +4 bank=8A code16=2
+code CA:C8D0-CA:C8D2 m16 x16 t1
+copargs CA:C8D0 +7 bank=8A code16=5
+code CA:C8D9-CA:C8DD m16 x16 t1
+copargs CA:C8DB +4 bank=8A code16=2
+code CA:C8E1-CA:C8E3 m16 x16 t1
+copargs CA:C8E1 +2 bank=8A ptr16=0
+code CA:C8E5-CA:C8E9 m16 x16 t1
+copargs CA:C8E7 +2 bank=8A
+code CA:C8EB-CA:C8EF m16 x16 t1
+copargs CA:C8ED +2 bank=8A code16=0
+code CA:C8F1-CA:C8F3 m16 x16 t1
+copargs CA:C8F1 +2 bank=8A code16=0
+code CA:C8F5-CA:C8F9 m16 x16 t1
+copargs CA:C8F7 +1 bank=8A
+code CA:C8FA-CA:C900 m16 x16 t1
+copargs CA:C8FE +2 bank=8A
+code CA:C902-CA:C904 m16 x16 t1
+copargs CA:C902 +3 bank=8A
+code CA:C907-CA:C911 m16 x16 t1
+copargs CA:C90F +2 bank=8A
+code CA:C913-CA:C915 m16 x16 t1
+copargs CA:C913 +2 bank=8A
+code CA:C917-CA:C91C m16 x16 t1
+copargs CA:C91A +4 bank=8A code16=2
+code CA:C920-CA:C922 m16 x16 t1
+copargs CA:C920 +4 bank=8A code16=2
+code CA:C926-CA:C928 m16 x16 t1
+copargs CA:C926 +4 bank=8A code16=2
+code CA:C92C-CA:C92E m16 x16 t1
+copargs CA:C92C +6 bank=8A code16=4
+code CA:C934-CA:C936 m16 x16 t1
+copargs CA:C934 +6 bank=8A code16=4
+code CA:C93C-CA:C93E m16 x16 t1
+copargs CA:C93C +6 bank=8A code16=4
+code CA:C944-CA:C946 m16 x16 t1
+copargs CA:C944 +4 bank=8A code16=2
+code CA:C94A-CA:C94C m16 x16 t1
+copargs CA:C94A +4 bank=8A code16=2
+code CA:C950-CA:C952 m16 x16 t1
+copargs CA:C950 +4 bank=8A code16=2
+code CA:C956-CA:C958 m16 x16 t1
+copargs CA:C956 +2 bank=8A ptr16=0
+code CA:C95A-CA:C95E m16 x16 t1
+copargs CA:C95C +2 bank=8A code16=0
+code CA:C960-CA:C963 m16 x16 t1
+copargs CA:C961 +2 bank=8A ptr16=0
+code CA:C965-CA:C969 m16 x16 t1
+copargs CA:C967 +3 bank=8A ptr16=1 end
+jumptable CA:C96C-CA:C972 bank=8A m16 x16
+code CA:C972-CA:C974 m16 x16 t1
+copargs CA:C972 +2 bank=8A ptr16=0
+code CA:C976-CA:C97A m16 x16 t1
+copargs CA:C978 +2 bank=8A
+code CA:C97C-CA:C97F m16 x16 t1
+copargs CA:C97D +2 bank=8A ptr16=0
+code CA:C981-CA:C985 m16 x16 t1
+copargs CA:C983 +2 bank=8A
+code CA:C987-CA:C98A m16 x16 t1
+copargs CA:C988 +2 bank=8A ptr16=0
+code CA:C98C-CA:C990 m16 x16 t1
+copargs CA:C98E +2 bank=8A
+code CA:C992-CA:C994 m16 x16 t1
+copargs CA:C992 +2 bank=8A code16=0
+code CA:C996-CA:C998 m16 x16 t1
+copargs CA:C996 +3 bank=8A code24=0
+code CA:C99B-CA:C99E m16 x16 t1
+copargs CA:C99C +4 bank=8A code16=2
+code CA:C9A2-CA:C9A4 m16 x16 t1
+copargs CA:C9A2 +3 bank=8A code16=1
+code CA:C9A7-CA:C9A9 m16 x16 t1
+copargs CA:C9A7 +2 bank=8A ptr16=0
+code CA:C9AB-CA:C9B0 m16 x16 t1
+copargs CA:C9AE +2 bank=8A ptr16=0
+code CA:C9B2-CA:C9B7 m16 x16 t1
+copargs CA:C9B5 +2 bank=8A ptr16=0
+code CA:C9B9-CA:C9BE m16 x16 t1
+copargs CA:C9BC +4 bank=8A code16=2
+code CA:C9C2-CA:C9C4 m16 x16 t1
+copargs CA:C9C2 +2 bank=8A ptr16=0
+code CA:C9C6-CA:C9CB m16 x16 t1
+copargs CA:C9C9 +2 bank=8A ptr16=0
+code CA:C9CD-CA:C9D2 m16 x16 t1
+copargs CA:C9D0 +2 bank=8A ptr16=0
+code CA:C9D4-CA:C9D8 m16 x16 t1
+copargs CA:C9D6 +3 bank=8A ptr16=1 end
+jumptable CA:C9DC-CA:C9E2 bank=8A m16 x16
+code CA:C9E2-CA:C9E4 m16 x16 t1
+copargs CA:C9E2 +3 bank=8A code16=1
+code CA:C9E7-CA:C9E9 m16 x16 t1
+copargs CA:C9E7 +2 bank=8A
+code CA:C9EB-CA:C9F3 m16 x16 t1
+copargs CA:C9F1 +2 bank=8A code16=0
+code CA:C9F5-CA:C9F7 m16 x16 t1
+copargs CA:C9F5 +2 bank=8A ptr16=0
+code CA:C9F9-CA:C9FD m16 x16 t1
+copargs CA:C9FB +4 bank=8A
+code CA:CA01-CA:CA03 m16 x16 t1
+copargs CA:CA01 +3 bank=8A code24=0
+code CA:CA06-CA:CA09 m16 x16 t1
+copargs CA:CA07 +2 bank=8A ptr16=0
+code CA:CA0B-CA:CA10 m16 x16 t1
+copargs CA:CA0E +2 bank=8A ptr16=0
+code CA:CA12-CA:CA17 m16 x16 t1
+copargs CA:CA15 +2 bank=8A ptr16=0
+code CA:CA19-CA:CA1E m16 x16 t1
+copargs CA:CA1C +2 bank=8A ptr16=0
+code CA:CA20-CA:CA24 m16 x16 t1
+copargs CA:CA22 +2 bank=8A
+code CA:CA26-CA:CA28 m16 x16 t1
+copargs CA:CA26 +3 bank=8A
+code CA:CA2B-CA:CA2E m16 x16 t1
+copargs CA:CA2C +4 bank=8A code16=2
+code CA:CA32-CA:CA34 m16 x16 t1
+copargs CA:CA32 +3 bank=8A code16=1
+code CA:CA37-CA:CA39 m16 x16 t1
+copargs CA:CA37 +2 bank=8A ptr16=0
+code CA:CA3B-CA:CA40 m16 x16 t1
+copargs CA:CA3E +2 bank=8A ptr16=0
+code CA:CA42-CA:CA46 m16 x16 t1
+copargs CA:CA44 +1 bank=8A
+code CA:CA47-CA:CA49 m16 x16 t1
+copargs CA:CA47 +3 bank=8A
+code CA:CA4C-CA:CA4E m16 x16 t1
+copargs CA:CA4C +2 bank=8A
+code CA:CA50-CA:CA52 m16 x16 t1
+copargs CA:CA50 +2 bank=8A code16=0
+code CA:CA54-CA:CA57 m16 x16 t1
+copargs CA:CA55 +4 bank=8A code16=2
+code CA:CA5B-CA:CA5D m16 x16 t1
+copargs CA:CA5B +2 bank=8A ptr16=0
+code CA:CA5F-CA:CA64 m16 x16 t1
+copargs CA:CA62 +2 bank=8A ptr16=0
+code CA:CA66-CA:CA69 m16 x16 t1
+code CA:D323-CA:D327 m16 x16 t1
+copargs CA:D325 +2 bank=8A code16=0
+code CA:D329-CA:D32E m16 x16 t1
+copargs CA:D32C +2 bank=8A ptr16=0
+code CA:D330-CA:D333 m16 x16 t1
+code CA:D370-CA:D376 m16 x16 t1
+copargs CA:D374 +6 bank=8A code16=4
+code CA:D37C-CA:D37E m16 x16 t1
+copargs CA:D37C +2 bank=8A code16=0
+code CA:D380-CA:D384 m16 x16 t1
+copargs CA:D382 +6 bank=8A code16=4
+code CA:D38A-CA:D38C m16 x16 t1
+copargs CA:D38A +4 bank=8A code16=2
+code CA:D390-CA:D392 m16 x16 t1
+copargs CA:D390 +4 bank=8A code16=2
+code CA:D396-CA:D39A m16 x16 t1
+copargs CA:D398 +2 bank=8A code16=0
+code CA:D39C-CA:D3A1 m16 x16 t1
+code CA:D3A6-CA:D3AC m16 x16 t1
+copargs CA:D3AA +6 bank=8A code16=4
+code CA:D3B2-CA:D3B4 m16 x16 t1
+copargs CA:D3B2 +6 bank=8A code16=4
+code CA:D3BA-CA:D3BC m16 x16 t1
+copargs CA:D3BA +4 bank=8A code16=2
+code CA:D3C0-CA:D3C2 m16 x16 t1
+copargs CA:D3C0 +2 bank=8A code16=0
+code CA:D3C4-CA:D3CB m16 x16 t1
+copargs CA:D3C9 +2 bank=8A code16=0
+code CA:D3CD-CA:D3CF m16 x16 t1
+copargs CA:D3CD +2 bank=8A
+code CA:D3D1-CA:D3D3 m16 x16 t1
+copargs CA:D3D1 +3 bank=8A code24=0
+code CA:D3D6-CA:D3D8 m16 x16 t1
+copargs CA:D3D6 +4 bank=8A
+code CA:D3DC-CA:D3DE m16 x16 t1
+copargs CA:D3DC +2 bank=8A
+code CA:D3E0-CA:D3E2 m16 x16 t1
+copargs CA:D3E0 +1 bank=8A
+code CA:D3E3-CA:D3E5 m16 x16 t1
+copargs CA:D3E3 +2 bank=8A
+code CA:D3E7-CA:D3E9 m16 x16 t1
+copargs CA:D3E7 +2 bank=8A ptr16=0
+code CA:D3EB-CA:D3EF m16 x16 t1
+copargs CA:D3ED +4 bank=8A
+code CA:D3F3-CA:D3FB m16 x16 t1
+copargs CA:D3F9 +2 bank=8A
+code CA:D3FD-CA:D3FF m16 x16 t1
+copargs CA:D3FD +2 bank=8A
+code CA:D401-CA:D403 m16 x16 t1
+copargs CA:D401 +3 bank=8A code24=0 end
+code CA:D407-CA:D409 m16 x16 t1
+copargs CA:D407 +2 bank=8A code16=0
+code CA:D40B-CA:D40D m16 x16 t1
+copargs CA:D40B +2 bank=8A
+code CA:D40F-CA:D411 m16 x16 t1
+copargs CA:D40F +3 bank=8A code24=0
+code CA:D414-CA:D416 m16 x16 t1
+copargs CA:D414 +4 bank=8A
+code CA:D41A-CA:D41C m16 x16 t1
+copargs CA:D41A +2 bank=8A
+code CA:D41E-CA:D420 m16 x16 t1
+copargs CA:D41E +1 bank=8A
+code CA:D421-CA:D423 m16 x16 t1
+copargs CA:D421 +2 bank=8A
+code CA:D425-CA:D427 m16 x16 t1
+copargs CA:D425 +2 bank=8A ptr16=0
+code CA:D429-CA:D42D m16 x16 t1
+copargs CA:D42B +4 bank=8A
+code CA:D431-CA:D433 m16 x16 t1
+copargs CA:D431 +2 bank=8A
+code CA:D435-CA:D437 m16 x16 t1
+copargs CA:D435 +2 bank=8A
+code CA:D439-CA:D43B m16 x16 t1
+copargs CA:D439 +3 bank=8A code24=0 end
+code CA:D43F-CA:D441 m16 x16 t1
+copargs CA:D43F +3 bank=8A
+code CA:D444-CA:D448 m16 x16 t1
+copargs CA:D446 +4 bank=8A code24=1
+code CA:D44C-CA:D451 m16 x16 t1
+copargs CA:D44F +3 bank=8A
+code CA:D454-CA:D458 m16 x16 t1
+copargs CA:D456 +4 bank=8A code24=1
+code CA:D45C-CA:D461 m16 x16 t1
+copargs CA:D45F +3 bank=8A code24=0
+code CA:D464-CA:D467 m16 x16 t1
+copargs CA:D465 +3 bank=8A code24=0
+code CA:D46A-CA:D46B m16 x16 t1
+code CA:D49C-CA:D49E m16 x16 t1
+copargs CA:D49C +2 bank=8A
+code CA:D4A0-CA:D4A4 m16 x16 t1
+copargs CA:D4A2 +2 bank=8A code16=0
+code CA:D4A6-CA:D4A8 m16 x16 t1
+copargs CA:D4A6 +2 bank=8A code16=0
+code CA:D4AA-CA:D4AE m16 x16 t1
+copargs CA:D4AC +1 bank=8A
+code CA:D4AF-CA:D4B5 m16 x16 t1
+copargs CA:D4B3 +4 bank=8A
+code CA:D4B9-CA:D4BB m16 x16 t1
+copargs CA:D4B9 +2 bank=8A
+code CA:D4BD-CA:D4BF m16 x16 t1
+copargs CA:D4BD +3 bank=8A
+code CA:D4C2-CA:D4C6 m16 x16 t1
+copargs CA:D4C4 +2 bank=8A
+code CA:D4C8-CA:D4D0 m16 x16 t1
+copargs CA:D4CE +2 bank=8A
+code CA:D4D2-CA:D4D4 m16 x16 t1
+copargs CA:D4D2 +2 bank=8A
+code CA:D4D6-CA:D4DA m16 x16 t1
+copargs CA:D4D8 +4 bank=8A code16=2
+code CA:D4DE-CA:D4E0 m16 x16 t1
+copargs CA:D4DE +4 bank=8A code16=2
+code CA:D4E4-CA:D4E6 m16 x16 t1
+copargs CA:D4E4 +4 bank=8A code16=2
+code CA:D4EA-CA:D4EC m16 x16 t1
+copargs CA:D4EA +3 bank=8A code16=1
+code CA:D4EF-CA:D4F1 m16 x16 t1
+copargs CA:D4EF +4 bank=8A code16=2
+code CA:D4F5-CA:D4F7 m16 x16 t1
+copargs CA:D4F5 +2 bank=8A ptr16=0
+code CA:D4F9-CA:D4FD m16 x16 t1
+copargs CA:D4FB +2 bank=8A
+code CA:D4FF-CA:D502 m16 x16 t1
+copargs CA:D500 +2 bank=8A ptr16=0
+code CA:D504-CA:D509 m16 x16 t1
+copargs CA:D507 +2 bank=8A ptr16=0
+code CA:D50B-CA:D50F m16 x16 t1
+copargs CA:D50D +3 bank=8A ptr16=1 end
+jumptable CA:D513-CA:D519 bank=8A m16 x16
+code CA:D519-CA:D51B m16 x16 t1
+copargs CA:D519 +2 bank=8A ptr16=0
+code CA:D51D-CA:D521 m16 x16 t1
+copargs CA:D51F +2 bank=8A
+code CA:D523-CA:D526 m16 x16 t1
+copargs CA:D524 +2 bank=8A ptr16=0
+code CA:D528-CA:D52C m16 x16 t1
+copargs CA:D52A +1 bank=8A
+code CA:D52D-CA:D52F m16 x16 t1
+copargs CA:D52D +2 bank=8A
+code CA:D531-CA:D533 m16 x16 t1
+copargs CA:D531 +2 bank=8A code16=0
+code CA:D535-CA:D538 m16 x16 t1
+copargs CA:D536 +2 bank=8A ptr16=0
+code CA:D53A-CA:D53E m16 x16 t1
+copargs CA:D53C +3 bank=8A ptr16=1 end
+code CA:D542-CA:D544 m16 x16 t1
+copargs CA:D542 +6 bank=8A code16=4
+code CA:D54A-CA:D54C m16 x16 t1
+copargs CA:D54A +2 bank=8A ptr16=0
+code CA:D54E-CA:D553 m16 x16 t1
+copargs CA:D551 +3 bank=8A code16=1
+code CA:D556-CA:D55E m16 x16 t1
+copargs CA:D55C +2 bank=8A
+code CA:D560-CA:D562 m16 x16 t1
+copargs CA:D560 +2 bank=8A code16=0
+code CA:D564-CA:D566 m16 x16 t1
+copargs CA:D564 +2 bank=8A ptr16=0
+code CA:D568-CA:D56C m16 x16 t1
+copargs CA:D56A +3 bank=8A code24=0
+code CA:D56F-CA:D572 m16 x16 t1
+copargs CA:D570 +2 bank=8A ptr16=0
+code CA:D574-CA:D579 m16 x16 t1
+copargs CA:D577 +2 bank=8A ptr16=0
+code CA:D57B-CA:D57E m16 x16 t1
+code CA:DA70-CA:DA74 m16 x16 t1
+copargs CA:DA72 +2 bank=8A code16=0
+code CA:DA76-CA:DA78 m16 x16 t1
+copargs CA:DA76 +4 bank=8A code16=2
+code CA:DA7C-CA:DA7E m16 x16 t1
+copargs CA:DA7C +2 bank=8A
+code CA:DA80-CA:DA82 m16 x16 t1
+copargs CA:DA80 +2 bank=8A
+code CA:DA84-CA:DA86 m16 x16 t1
+copargs CA:DA84 +2 bank=8A
+code CA:DA88-CA:DA8A m16 x16 t1
+copargs CA:DA88 +2 bank=8A ptr16=0
+code CA:DA8C-CA:DA90 m16 x16 t1
+copargs CA:DA8E +2 bank=8A
+code CA:DA92-CA:DA94 m16 x16 t1
+copargs CA:DA92 +2 bank=8A
+code CA:DA96-CA:DA98 m16 x16 t1
+copargs CA:DA96 +2 bank=8A code16=0
+code CA:DA9A-CA:DA9E m16 x16 t1
+copargs CA:DA9C +1 bank=8A
+code CA:DA9F-CA:DAA5 m16 x16 t1
+copargs CA:DAA3 +4 bank=8A code16=2
+code CA:DAA9-CA:DAAB m16 x16 t1
+copargs CA:DAA9 +2 bank=8A ptr16=0
+code CA:DAAD-CA:DAB1 m16 x16 t1
+copargs CA:DAAF +2 bank=8A code16=0
+code CA:DAB3-CA:DAB6 m16 x16 t1
+copargs CA:DAB4 +2 bank=8A ptr16=0
+code CA:DAB8-CA:DABD m16 x16 t1
+copargs CA:DABB +2 bank=8A ptr16=0
+code CA:DABF-CA:DAC2 m16 x16 t1
+code CA:DBCB-CA:DBCD m16 x16 t1
+copargs CA:DBCB +2 bank=8A
+code CA:DBCF-CA:DBD1 m16 x16 t1
+copargs CA:DBCF +7 bank=8A code16=5
+code CA:DBD8-CA:DBDA m16 x16 t1
+copargs CA:DBD8 +7 bank=8A code16=5
+code CA:DBE1-CA:DBE5 m16 x16 t1
+copargs CA:DBE3 +1 bank=8A
+code CA:DBE6-CA:DBEC m16 x16 t1
+copargs CA:DBEA +1 bank=8A
+code CA:DBED-CA:DBF3 m16 x16 t1
+copargs CA:DBF1 +1 bank=8A
+code CA:DBF4-CA:DBFA m16 x16 t1
+code CA:DBFF-CA:DC03 m16 x16 t1
+copargs CA:DC01 +2 bank=8A code16=0
+code CA:DC05-CA:DC0A m16 x16 t1
+copargs CA:DC08 +4 bank=8A code16=2
+code CA:DC0E-CA:DC10 m16 x16 t1
+copargs CA:DC0E +2 bank=8A ptr16=0
+code CA:DC12-CA:DC16 m16 x16 t1
+copargs CA:DC14 +2 bank=8A code16=0
+code CA:DC18-CA:DC1A m16 x16 t1
+copargs CA:DC18 +2 bank=8A
+code CA:DC1C-CA:DC1F m16 x16 t1
+copargs CA:DC1D +6 bank=8A code16=4
+code CA:DC25-CA:DC27 m16 x16 t1
+copargs CA:DC25 +2 bank=8A ptr16=0
+code CA:DC29-CA:DC2E m16 x16 t1
+copargs CA:DC2C +2 bank=8A ptr16=0
+code CA:DC30-CA:DC33 m16 x16 t1
+code CA:DE02-CA:DE06 m16 x16 t1
+copargs CA:DE04 +2 bank=8A code16=0
+code CA:DE08-CA:DE0A m16 x16 t1
+copargs CA:DE08 +1 bank=8A
+code CA:DE0B-CA:DE11 m16 x16 t1
+copargs CA:DE0F +4 bank=8A
+code CA:DE15-CA:DE17 m16 x16 t1
+copargs CA:DE15 +2 bank=8A
+code CA:DE19-CA:DE1D m16 x16 t1
+copargs CA:DE1B +2 bank=8A
+code CA:DE1F-CA:DE27 m16 x16 t1
+copargs CA:DE25 +3 bank=8A
+code CA:DE2A-CA:DE2E m16 x16 t1
+copargs CA:DE2C +2 bank=8A
+code CA:DE30-CA:DE32 m16 x16 t1
+copargs CA:DE30 +2 bank=8A
+code CA:DE34-CA:DE36 m16 x16 t1
+copargs CA:DE34 +3 bank=8A code24=0
+code CA:DE39-CA:DE3C m16 x16 t1
+copargs CA:DE3A +4 bank=8A code16=2
+code CA:DE40-CA:DE42 m16 x16 t1
+copargs CA:DE40 +4 bank=8A code16=2
+code CA:DE46-CA:DE48 m16 x16 t1
+copargs CA:DE46 +4 bank=8A code16=2
+code CA:DE4C-CA:DE4E m16 x16 t1
+copargs CA:DE4C +4 bank=8A code16=2
+code CA:DE52-CA:DE54 m16 x16 t1
+copargs CA:DE52 +4 bank=8A code16=2
+code CA:DE58-CA:DE5A m16 x16 t1
+copargs CA:DE58 +4 bank=8A code16=2
+code CA:DE5E-CA:DE60 m16 x16 t1
+copargs CA:DE5E +6 bank=8A code16=4
+code CA:DE66-CA:DE68 m16 x16 t1
+copargs CA:DE66 +4 bank=8A code16=2
+code CA:DE6C-CA:DE6E m16 x16 t1
+copargs CA:DE6C +2 bank=8A ptr16=0
+code CA:DE70-CA:DE74 m16 x16 t1
+copargs CA:DE72 +3 bank=8A ptr16=1 end
+code CA:DE78-CA:DE7A m16 x16 t1
+copargs CA:DE78 +4 bank=8A code16=2
+code CA:DE7E-CA:DE80 m16 x16 t1
+copargs CA:DE7E +4 bank=8A code16=2
+code CA:DE84-CA:DE86 m16 x16 t1
+copargs CA:DE84 +2 bank=8A ptr16=0
+code CA:DE88-CA:DE8B m16 x16 t1
+code CA:DEF3-CA:DEF5 m16 x16 t1
+copargs CA:DEF3 +2 bank=8A ptr16=0
+code CA:DEF7-CA:DEFA m16 x16 t1
+code CA:DF2B-CA:DF2D m16 x16 t1
+copargs CA:DF2B +2 bank=8A ptr16=0
+code CA:DF2F-CA:DF32 m16 x16 t1
+code CA:DFAD-CA:DFAF m16 x16 t1
+copargs CA:DFAD +2 bank=8A ptr16=0
+code CA:DFB1-CA:DFB5 m16 x16 t1
+copargs CA:DFB3 +3 bank=8A ptr16=1 end
+code CA:DFB9-CA:DFBB m16 x16 t1
+copargs CA:DFB9 +2 bank=8A ptr16=0
+code CA:DFBD-CA:DFC2 m16 x16 t1
+copargs CA:DFC0 +2 bank=8A ptr16=0
+code CA:DFC4-CA:DFC9 m16 x16 t1
+copargs CA:DFC7 +2 bank=8A ptr16=0
+code CA:DFCB-CA:DFD0 m16 x16 t1
+copargs CA:DFCE +3 bank=8A code16=1
+code CA:DFD3-CA:DFD5 m16 x16 t1
+copargs CA:DFD3 +2 bank=8A
+code CA:DFD7-CA:DFD9 m16 x16 t1
+copargs CA:DFD7 +2 bank=8A code16=0
+code CA:DFDB-CA:DFE3 m16 x16 t1
+copargs CA:DFE1 +2 bank=8A ptr16=0
+code CA:DFE5-CA:DFE9 m16 x16 t1
+copargs CA:DFE7 +4 bank=8A
+code CA:DFED-CA:DFEF m16 x16 t1
+copargs CA:DFED +3 bank=8A code24=0
+code CA:DFF2-CA:DFF5 m16 x16 t1
+copargs CA:DFF3 +2 bank=8A ptr16=0
+code CA:DFF7-CA:DFFC m16 x16 t1
+copargs CA:DFFA +4 bank=8A code16=2
+code CA:E000-CA:E002 m16 x16 t1
+copargs CA:E000 +3 bank=8A code16=1
+code CA:E005-CA:E007 m16 x16 t1
+copargs CA:E005 +2 bank=8A ptr16=0
+code CA:E009-CA:E00E m16 x16 t1
+copargs CA:E00C +2 bank=8A ptr16=0
+code CA:E010-CA:E013 m16 x16 t1
+jumptable CA:E013-CA:E019 bank=8A m16 x16
+code CA:E019-CA:E01B m16 x16 t1
+copargs CA:E019 +5 bank=8A code16=3
+code CA:E020-CA:E022 m16 x16 t1
+copargs CA:E020 +2 bank=8A
+code CA:E024-CA:E026 m16 x16 t1
+copargs CA:E024 +2 bank=8A ptr16=0
+code CA:E028-CA:E02C m16 x16 t1
+copargs CA:E02A +3 bank=8A code24=0 end
+code CA:E02F-CA:E031 m16 x16 t1
+copargs CA:E02F +2 bank=8A ptr16=0
+code CA:E033-CA:E037 m16 x16 t1
+copargs CA:E035 +3 bank=8A code24=0 end
+code CA:E03A-CA:E03C m16 x16 t1
+copargs CA:E03A +2 bank=8A ptr16=0
+code CA:E03E-CA:E043 m16 x16 t1
+copargs CA:E041 +2 bank=8A ptr16=0
+code CA:E045-CA:E049 m16 x16 t1
+copargs CA:E047 +1 bank=8A
+code CA:E04A-CA:E04C m16 x16 t1
+copargs CA:E04A +3 bank=8A
+code CA:E04F-CA:E051 m16 x16 t1
+copargs CA:E04F +2 bank=8A
+code CA:E053-CA:E055 m16 x16 t1
+copargs CA:E053 +2 bank=8A code16=0
+code CA:E057-CA:E05A m16 x16 t1
+copargs CA:E058 +2 bank=8A ptr16=0
+code CA:E05C-CA:E05F m16 x16 t1
+code CA:E525-CA:E52B m16 x16 t1
+copargs CA:E529 +6 bank=8A code16=4
+code CA:E531-CA:E535 m16 x16 t1
+copargs CA:E533 +6 bank=8A code16=4
+code CA:E53B-CA:E53D m16 x16 t1
+copargs CA:E53B +2 bank=8A code16=0
+code CA:E53F-CA:E543 m16 x16 t1
+copargs CA:E541 +5 bank=8A code16=3
+code CA:E548-CA:E54A m16 x16 t1
+copargs CA:E548 +2 bank=8A code16=0
+code CA:E54C-CA:E54E m16 x16 t1
+copargs CA:E54C +3 bank=8A code24=0 end
+code CA:E551-CA:E553 m16 x16 t1
+copargs CA:E551 +2 bank=8A code16=0
+code CA:E555-CA:E557 m16 x16 t1
+copargs CA:E555 +2 bank=8A
+code CA:E559-CA:E55B m16 x16 t1
+copargs CA:E559 +3 bank=8A code24=0 end
+code CA:E55E-CA:E560 m16 x16 t1
+copargs CA:E55E +2 bank=8A code16=0
+code CA:E562-CA:E564 m16 x16 t1
+copargs CA:E562 +2 bank=8A
+code CA:E566-CA:E568 m16 x16 t1
+copargs CA:E566 +3 bank=8A code24=0
+code CA:E56B-CA:E56D m16 x16 t1
+copargs CA:E56B +4 bank=8A
+code CA:E571-CA:E573 m16 x16 t1
+copargs CA:E571 +2 bank=8A
+code CA:E575-CA:E577 m16 x16 t1
+copargs CA:E575 +1 bank=8A
+code CA:E578-CA:E57A m16 x16 t1
+copargs CA:E578 +2 bank=8A
+code CA:E57C-CA:E57E m16 x16 t1
+copargs CA:E57C +2 bank=8A ptr16=0
+code CA:E580-CA:E584 m16 x16 t1
+copargs CA:E582 +4 bank=8A
+code CA:E588-CA:E590 m16 x16 t1
+copargs CA:E58E +2 bank=8A
+code CA:E592-CA:E594 m16 x16 t1
+copargs CA:E592 +2 bank=8A
+code CA:E596-CA:E59B m16 x16 t1
+copargs CA:E599 +2 bank=8A code16=0
+code CA:E59D-CA:E59F m16 x16 t1
+copargs CA:E59D +3 bank=8A
+code CA:E5A2-CA:E5A4 m16 x16 t1
+copargs CA:E5A2 +2 bank=8A
+code CA:E5A6-CA:E5A8 m16 x16 t1
+copargs CA:E5A6 +3 bank=8A code24=0
+code CA:E5AB-CA:E5AD m16 x16 t1
+copargs CA:E5AB +4 bank=8A
+code CA:E5B1-CA:E5B3 m16 x16 t1
+copargs CA:E5B1 +1 bank=8A
+code CA:E5B4-CA:E5B6 m16 x16 t1
+copargs CA:E5B4 +2 bank=8A
+code CA:E5B8-CA:E5BA m16 x16 t1
+copargs CA:E5B8 +2 bank=8A ptr16=0
+code CA:E5BC-CA:E5C0 m16 x16 t1
+copargs CA:E5BE +4 bank=8A
+code CA:E5C4-CA:E5C6 m16 x16 t1
+copargs CA:E5C4 +2 bank=8A
+code CA:E5C8-CA:E5CA m16 x16 t1
+copargs CA:E5C8 +2 bank=8A
+code CA:E5CC-CA:E5CF m16 x16 t1
+code CA:E5D4-CA:E5D6 m16 x16 t1
+copargs CA:E5D4 +6 bank=8A code16=4
+code CA:E5DC-CA:E5DE m16 x16 t1
+copargs CA:E5DC +2 bank=8A
+code CA:E5E0-CA:E5E2 m16 x16 t1
+copargs CA:E5E0 +2 bank=8A
+code CA:E5E4-CA:E5E6 m16 x16 t1
+copargs CA:E5E4 +2 bank=8A
+code CA:E5E8-CA:E5EA m16 x16 t1
+copargs CA:E5E8 +2 bank=8A ptr16=0
+code CA:E5EC-CA:E5F0 m16 x16 t1
+copargs CA:E5EE +2 bank=8A
+code CA:E5F2-CA:E5F4 m16 x16 t1
+copargs CA:E5F2 +2 bank=8A
+code CA:E5F6-CA:E5FA m16 x16 t1
+copargs CA:E5F8 +2 bank=8A code16=0
+code CA:E5FC-CA:E5FE m16 x16 t1
+copargs CA:E5FC +2 bank=8A code16=0
+code CA:E600-CA:E602 m16 x16 t1
+copargs CA:E600 +1 bank=8A
+code CA:E603-CA:E609 m16 x16 t1
+copargs CA:E607 +4 bank=8A code16=2
+code CA:E60D-CA:E60F m16 x16 t1
+copargs CA:E60D +4 bank=8A code16=2
+code CA:E613-CA:E615 m16 x16 t1
+copargs CA:E613 +4 bank=8A code16=2
+code CA:E619-CA:E61B m16 x16 t1
+copargs CA:E619 +4 bank=8A code16=2
+code CA:E61F-CA:E621 m16 x16 t1
+copargs CA:E61F +2 bank=8A ptr16=0
+code CA:E623-CA:E628 m16 x16 t1
+copargs CA:E626 +2 bank=8A ptr16=0
+code CA:E62A-CA:E62F m16 x16 t1
+copargs CA:E62D +2 bank=8A ptr16=0
+code CA:E631-CA:E636 m16 x16 t1
+copargs CA:E634 +2 bank=8A ptr16=0
+code CA:E638-CA:E63D m16 x16 t1
+copargs CA:E63B +2 bank=8A ptr16=0
+code CA:E63F-CA:E642 m16 x16 t1
+code CA:E85A-CA:E85E m16 x16 t1
+copargs CA:E85C +4 bank=8A code16=2
+code CA:E862-CA:E864 m16 x16 t1
+copargs CA:E862 +2 bank=8A code16=0
+code CA:E866-CA:E868 m16 x16 t1
+copargs CA:E866 +3 bank=8A code16=1
+code CA:E86B-CA:E86D m16 x16 t1
+copargs CA:E86B +1 bank=8A
+code CA:E86E-CA:E874 m16 x16 t1
+copargs CA:E872 +2 bank=8A code16=0
+code CA:E876-CA:E878 m16 x16 t1
+copargs CA:E876 +2 bank=8A code16=0
+code CA:E87A-CA:E87E m16 x16 t1
+copargs CA:E87C +1 bank=8A
+code CA:E87F-CA:E885 m16 x16 t1
+copargs CA:E883 +2 bank=8A
+code CA:E887-CA:E88F m16 x16 t1
+copargs CA:E88D +3 bank=8A
+code CA:E892-CA:E896 m16 x16 t1
+copargs CA:E894 +2 bank=8A code16=0
+code CA:E898-CA:E89A m16 x16 t1
+copargs CA:E898 +2 bank=8A
+code CA:E89C-CA:E89E m16 x16 t1
+copargs CA:E89C +2 bank=8A
+code CA:E8A0-CA:E8A2 m16 x16 t1
+copargs CA:E8A0 +3 bank=8A code24=0
+code CA:E8A5-CA:E8A8 m16 x16 t1
+copargs CA:E8A6 +4 bank=8A code16=2
+code CA:E8AC-CA:E8AE m16 x16 t1
+copargs CA:E8AC +2 bank=8A ptr16=0
+code CA:E8B0-CA:E8B5 m16 x16 t1
+copargs CA:E8B3 +4 bank=8A code16=2
+code CA:E8B9-CA:E8BB m16 x16 t1
+copargs CA:E8B9 +2 bank=8A ptr16=0
+code CA:E8BD-CA:E8C1 m16 x16 t1
+copargs CA:E8BF +3 bank=8A ptr16=1 end
+code CA:E8C5-CA:E8C7 m16 x16 t1
+copargs CA:E8C5 +2 bank=8A ptr16=0
+code CA:E8C9-CA:E8CC m16 x16 t1
+jumptable CA:E8CC-CA:E8D2 bank=8A m16 x16
+code CA:E8D2-CA:E8D4 m16 x16 t1
+copargs CA:E8D2 +2 bank=8A ptr16=0
+code CA:E8D6-CA:E8DA m16 x16 t1
+copargs CA:E8D8 +3 bank=8A ptr16=1 end
+code CA:E8DE-CA:E8E0 m16 x16 t1
+copargs CA:E8DE +2 bank=8A ptr16=0
+code CA:E8E2-CA:E8E5 m16 x16 t1
+jumptable CA:E8E5-CA:E8EB bank=8A m16 x16
+code CA:E8EB-CA:E8ED m16 x16 t1
+copargs CA:E8EB +2 bank=8A ptr16=0
+code CA:E8EF-CA:E8F4 m16 x16 t1
+copargs CA:E8F2 +3 bank=8A code16=1
+code CA:E8F7-CA:E8F9 m16 x16 t1
+copargs CA:E8F7 +2 bank=8A code16=0
+code CA:E8FB-CA:E903 m16 x16 t1
+copargs CA:E901 +2 bank=8A ptr16=0
+code CA:E905-CA:E909 m16 x16 t1
+copargs CA:E907 +2 bank=8A
+code CA:E90B-CA:E90D m16 x16 t1
+copargs CA:E90B +4 bank=8A
+code CA:E911-CA:E913 m16 x16 t1
+copargs CA:E911 +3 bank=8A code24=0
+code CA:E916-CA:E919 m16 x16 t1
+copargs CA:E917 +2 bank=8A ptr16=0
+code CA:E91B-CA:E920 m16 x16 t1
+copargs CA:E91E +2 bank=8A ptr16=0
+code CA:E922-CA:E925 m16 x16 t1
+code CA:ED06-CA:ED0A m16 x16 t1
+copargs CA:ED08 +2 bank=8A code16=0
+code CA:ED0C-CA:ED0E m16 x16 t1
+copargs CA:ED0C +3 bank=8A code16=1
+code CA:ED11-CA:ED13 m16 x16 t1
+copargs CA:ED11 +1 bank=8A
+code CA:ED14-CA:ED1A m16 x16 t1
+copargs CA:ED18 +4 bank=8A code16=2
+code CA:ED1E-CA:ED20 m16 x16 t1
+copargs CA:ED1E +4 bank=8A code16=2
+code CA:ED24-CA:ED26 m16 x16 t1
+copargs CA:ED24 +2 bank=8A ptr16=0
+code CA:ED28-CA:ED2D m16 x16 t1
+copargs CA:ED2B +2 bank=8A ptr16=0
+code CA:ED2F-CA:ED34 m16 x16 t1
+copargs CA:ED32 +2 bank=8A ptr16=0
+code CA:ED36-CA:ED39 m16 x16 t1
+code CA:EE7B-CA:EE7F m16 x16 t1
+copargs CA:EE7D +2 bank=8A code16=0
+code CA:EE81-CA:EE83 m16 x16 t1
+copargs CA:EE81 +3 bank=8A code16=1
+code CA:EE86-CA:EE88 m16 x16 t1
+copargs CA:EE86 +1 bank=8A
+code CA:EE89-CA:EE8F m16 x16 t1
+copargs CA:EE8D +4 bank=8A code16=2
+code CA:EE93-CA:EE95 m16 x16 t1
+copargs CA:EE93 +4 bank=8A code16=2
+code CA:EE99-CA:EE9B m16 x16 t1
+copargs CA:EE99 +2 bank=8A ptr16=0
+code CA:EE9D-CA:EEA2 m16 x16 t1
+copargs CA:EEA0 +2 bank=8A ptr16=0
+code CA:EEA4-CA:EEA9 m16 x16 t1
+copargs CA:EEA7 +2 bank=8A ptr16=0
+code CA:EEAB-CA:EEAE m16 x16 t1
+code CA:EF5D-CA:EF61 m16 x16 t1
+copargs CA:EF5F +4 bank=8A code16=2
+code CA:EF65-CA:EF67 m16 x16 t1
+copargs CA:EF65 +2 bank=8A code16=0
+code CA:EF69-CA:EF6B m16 x16 t1
+copargs CA:EF69 +3 bank=8A code16=1
+code CA:EF6E-CA:EF70 m16 x16 t1
+copargs CA:EF6E +1 bank=8A
+code CA:EF71-CA:EF77 m16 x16 t1
+copargs CA:EF75 +2 bank=8A code16=0
+code CA:EF79-CA:EF7B m16 x16 t1
+copargs CA:EF79 +2 bank=8A code16=0
+code CA:EF7D-CA:EF81 m16 x16 t1
+copargs CA:EF7F +1 bank=8A
+code CA:EF82-CA:EF88 m16 x16 t1
+copargs CA:EF86 +4 bank=8A code16=2
+code CA:EF8C-CA:EF8E m16 x16 t1
+copargs CA:EF8C +2 bank=8A ptr16=0
+code CA:EF90-CA:EF95 m16 x16 t1
+copargs CA:EF93 +2 bank=8A ptr16=0
+code CA:EF97-CA:EF9C m16 x16 t1
+copargs CA:EF9A +2 bank=8A ptr16=0
+code CA:EF9E-CA:EFA1 m16 x16 t1
+code CA:F096-CA:F098 m16 x16 t1
+copargs CA:F096 +2 bank=8A
+code CA:F09A-CA:F09E m16 x16 t1
+copargs CA:F09C +2 bank=8A code16=0
+code CA:F0A0-CA:F0A2 m16 x16 t1
+copargs CA:F0A0 +2 bank=8A code16=0
+code CA:F0A4-CA:F0A8 m16 x16 t1
+copargs CA:F0A6 +1 bank=8A
+code CA:F0A9-CA:F0AF m16 x16 t1
+copargs CA:F0AD +4 bank=8A code16=2
+code CA:F0B3-CA:F0B5 m16 x16 t1
+copargs CA:F0B3 +4 bank=8A code16=2
+code CA:F0B9-CA:F0BB m16 x16 t1
+copargs CA:F0B9 +4 bank=8A code16=2
+code CA:F0BF-CA:F0C1 m16 x16 t1
+copargs CA:F0BF +2 bank=8A ptr16=0
+code CA:F0C3-CA:F0C8 m16 x16 t1
+copargs CA:F0C6 +2 bank=8A end
+jumptable CA:F0CA-CA:F0CC bank=8A m16 x16
+code CA:F0CC-CA:F0CE m16 x16 t1
+copargs CA:F0CC +2 bank=8A ptr16=0
+code CA:F0D0-CA:F0D5 m16 x16 t1
+copargs CA:F0D3 +2 bank=8A ptr16=0
+code CA:F0D7-CA:F0DA m16 x16 t1
+code CA:F19B-CA:F19F m16 x16 t1
+copargs CA:F19D +2 bank=8A code16=0
+code CA:F1A1-CA:F1A3 m16 x16 t1
+copargs CA:F1A1 +2 bank=8A code16=0
+code CA:F1A5-CA:F1A9 m16 x16 t1
+copargs CA:F1A7 +1 bank=8A
+code CA:F1AA-CA:F1B0 m16 x16 t1
+copargs CA:F1AE +2 bank=8A ptr16=0
+code CA:F1B2-CA:F1B5 m16 x16 t1
+code CA:F205-CA:F209 m16 x16 t1
+copargs CA:F207 +2 bank=8A code16=0
+code CA:F20B-CA:F20D m16 x16 t1
+copargs CA:F20B +2 bank=8A code16=0
+code CA:F20F-CA:F213 m16 x16 t1
+copargs CA:F211 +1 bank=8A
+code CA:F214-CA:F21A m16 x16 t1
+copargs CA:F218 +2 bank=8A ptr16=0
+code CA:F21C-CA:F21F m16 x16 t1
+code CA:F267-CA:F26B m16 x16 t1
+copargs CA:F269 +2 bank=8A code16=0
+code CA:F26D-CA:F26F m16 x16 t1
+copargs CA:F26D +2 bank=8A code16=0
+code CA:F271-CA:F275 m16 x16 t1
+copargs CA:F273 +1 bank=8A
+code CA:F276-CA:F27C m16 x16 t1
+copargs CA:F27A +4 bank=8A code16=2
+code CA:F280-CA:F282 m16 x16 t1
+copargs CA:F280 +2 bank=8A ptr16=0
+code CA:F284-CA:F289 m16 x16 t1
+copargs CA:F287 +2 bank=8A ptr16=0
+code CA:F28B-CA:F28E m16 x16 t1
+code CA:F32E-CA:F332 m16 x16 t1
+copargs CA:F330 +2 bank=8A code16=0
+code CA:F334-CA:F336 m16 x16 t1
+copargs CA:F334 +2 bank=8A code16=0
+code CA:F338-CA:F33A m16 x16 t1
+copargs CA:F338 +1 bank=8A
+code CA:F33B-CA:F341 m16 x16 t1
+copargs CA:F33F +3 bank=8A code24=0
+code CA:F344-CA:F346 m16 x16 t1
+copargs CA:F344 +4 bank=8A code16=2
+code CA:F34A-CA:F34C m16 x16 t1
+copargs CA:F34A +2 bank=8A
+code CA:F34E-CA:F350 m16 x16 t1
+copargs CA:F34E +4 bank=8A code16=2
+code CA:F354-CA:F356 m16 x16 t1
+copargs CA:F354 +3 bank=8A code24=0
+code CA:F359-CA:F35B m16 x16 t1
+copargs CA:F359 +2 bank=8A
+code CA:F35D-CA:F35F m16 x16 t1
+copargs CA:F35D +2 bank=8A ptr16=0
+code CA:F361-CA:F365 m16 x16 t1
+copargs CA:F363 +4 bank=8A code24=1
+code CA:F369-CA:F36B m16 x16 t1
+copargs CA:F369 +2 bank=8A
+code CA:F36D-CA:F36F m16 x16 t1
+copargs CA:F36D +2 bank=8A
+code CA:F371-CA:F373 m16 x16 t1
+code CA:F399-CA:F39B m16 x16 t1
+copargs CA:F399 +3 bank=8A code24=0
+code CA:F39E-CA:F3A0 m16 x16 t1
+copargs CA:F39E +2 bank=8A
+code CA:F3A2-CA:F3A4 m16 x16 t1
+copargs CA:F3A2 +2 bank=8A ptr16=0
+code CA:F3A6-CA:F3AA m16 x16 t1
+copargs CA:F3A8 +4 bank=8A code24=1
+code CA:F3AE-CA:F3B0 m16 x16 t1
+copargs CA:F3AE +2 bank=8A
+code CA:F3B2-CA:F3B4 m16 x16 t1
+copargs CA:F3B2 +2 bank=8A
+code CA:F3B6-CA:F3BB m16 x16 t1
+copargs CA:F3B9 +2 bank=8A
+code CA:F3BD-CA:F3C5 m16 x16 t1
+copargs CA:F3C3 +2 bank=8A ptr16=0
+code CA:F3C7-CA:F3CB m16 x16 t1
+copargs CA:F3C9 +3 bank=8A code16=1
+code CA:F3CE-CA:F3D0 m16 x16 t1
+copargs CA:F3CE +2 bank=8A ptr16=0
+code CA:F3D2-CA:F3D6 m16 x16 t1
+copargs CA:F3D4 +4 bank=8A
+code CA:F3DA-CA:F3DC m16 x16 t1
+copargs CA:F3DA +2 bank=8A
+code CA:F3DE-CA:F3E6 m16 x16 t1
+copargs CA:F3E4 +3 bank=8A
+code CA:F3E9-CA:F3ED m16 x16 t1
+copargs CA:F3EB +3 bank=8A
+code CA:F3F0-CA:F3F2 m16 x16 t1
+copargs CA:F3F0 +2 bank=8A
+code CA:F3F4-CA:F3F6 m16 x16 t1
+copargs CA:F3F4 +2 bank=8A
+code CA:F3F8-CA:F3FA m16 x16 t1
+copargs CA:F3F8 +2 bank=8A
+code CA:F3FC-CA:F3FE m16 x16 t1
+copargs CA:F3FC +2 bank=8A
+code CA:F400-CA:F402 m16 x16 t1
+copargs CA:F400 +2 bank=8A
+code CA:F404-CA:F406 m16 x16 t1
+copargs CA:F404 +2 bank=8A
+code CA:F408-CA:F40A m16 x16 t1
+copargs CA:F408 +2 bank=8A
+code CA:F40C-CA:F40E m16 x16 t1
+copargs CA:F40C +2 bank=8A
+code CA:F410-CA:F412 m16 x16 t1
+copargs CA:F410 +2 bank=8A
+code CA:F414-CA:F419 m16 x16 t1
+copargs CA:F417 +2 bank=8A ptr16=0
+code CA:F41B-CA:F41F m16 x16 t1
+copargs CA:F41D +2 bank=8A
+code CA:F421-CA:F429 m16 x16 t1
+copargs CA:F427 +2 bank=8A
+code CA:F42B-CA:F42D m16 x16 t1
+copargs CA:F42B +2 bank=8A
+code CA:F42F-CA:F432 m16 x16 t1
+code CA:F60C-CA:F60E m16 x16 t1
+copargs CA:F60C +3 bank=8A
+code CA:F611-CA:F617 m16 x16 t1
+copargs CA:F615 +4 bank=8A code16=2
+code CA:F61B-CA:F61D m16 x16 t1
+copargs CA:F61B +4 bank=8A code16=2
+code CA:F621-CA:F623 m16 x16 t1
+copargs CA:F621 +4 bank=8A code16=2
+code CA:F627-CA:F629 m16 x16 t1
+copargs CA:F627 +4 bank=8A code16=2
+code CA:F62D-CA:F62F m16 x16 t1
+copargs CA:F62D +2 bank=8A ptr16=0
+code CA:F631-CA:F635 m16 x16 t1
+copargs CA:F633 +3 bank=8A ptr16=1 end
+code CA:F639-CA:F63B m16 x16 t1
+copargs CA:F639 +2 bank=8A ptr16=0
+code CA:F63D-CA:F641 m16 x16 t1
+copargs CA:F63F +1 bank=8A
+code CA:F642-CA:F644 m16 x16 t1
+copargs CA:F642 +3 bank=8A
+code CA:F647-CA:F649 m16 x16 t1
+copargs CA:F647 +2 bank=8A
+code CA:F64B-CA:F64D m16 x16 t1
+copargs CA:F64B +2 bank=8A code16=0
+code CA:F64F-CA:F652 m16 x16 t1
+copargs CA:F650 +2 bank=8A ptr16=0
+code CA:F654-CA:F657 m16 x16 t1
+jumptable CA:F657-CA:F65D bank=8A m16 x16
+code CA:F65D-CA:F65F m16 x16 t1
+copargs CA:F65D +2 bank=8A ptr16=0
+code CA:F661-CA:F666 m16 x16 t1
+copargs CA:F664 +2 bank=8A ptr16=0
+code CA:F668-CA:F66C m16 x16 t1
+copargs CA:F66A +2 bank=8A code16=0
+code CA:F66E-CA:F670 m16 x16 t1
+copargs CA:F66E +2 bank=8A
+code CA:F672-CA:F674 m16 x16 t1
+copargs CA:F672 +3 bank=8A code24=0
+code CA:F677-CA:F67A m16 x16 t1
+copargs CA:F678 +4 bank=8A code16=2
+code CA:F67E-CA:F680 m16 x16 t1
+copargs CA:F67E +3 bank=8A code16=1
+code CA:F683-CA:F685 m16 x16 t1
+copargs CA:F683 +2 bank=8A ptr16=0
+code CA:F687-CA:F68C m16 x16 t1
+copargs CA:F68A +3 bank=8A code16=1
+code CA:F68F-CA:F691 m16 x16 t1
+copargs CA:F68F +2 bank=8A code16=0
+code CA:F693-CA:F69B m16 x16 t1
+copargs CA:F699 +2 bank=8A ptr16=0
+code CA:F69D-CA:F6A1 m16 x16 t1
+copargs CA:F69F +2 bank=8A
+code CA:F6A3-CA:F6A5 m16 x16 t1
+copargs CA:F6A3 +3 bank=8A code24=0
+code CA:F6A8-CA:F6AB m16 x16 t1
+copargs CA:F6A9 +2 bank=8A ptr16=0
+code CA:F6AD-CA:F6B2 m16 x16 t1
+copargs CA:F6B0 +4 bank=8A code16=2
+code CA:F6B6-CA:F6B8 m16 x16 t1
+copargs CA:F6B6 +3 bank=8A code16=1
+code CA:F6BB-CA:F6BD m16 x16 t1
+copargs CA:F6BB +2 bank=8A ptr16=0
+code CA:F6BF-CA:F6C4 m16 x16 t1
+copargs CA:F6C2 +2 bank=8A ptr16=0
+code CA:F6C6-CA:F6C9 m16 x16 t1
+code CA:F99D-CA:F99F m16 x16 t1
+copargs CA:F99D +1 bank=8A
+code CA:F9A0-CA:F9D0 m16 x16 t1
+copargs CA:F9CE +0 bank=8A end
+code CA:F9D5-CA:F9D9 m16 x16 t1
+copargs CA:F9D7 +2 bank=8A code16=0
+code CA:F9DB-CA:F9DD m16 x16 t1
+copargs CA:F9DB +2 bank=8A code16=0
+code CA:F9DF-CA:F9E3 m16 x16 t1
+copargs CA:F9E1 +1 bank=8A
+code CA:F9E4-CA:F9EA m16 x16 t1
+copargs CA:F9E8 +2 bank=8A end
+jumptable CA:F9EC-CA:F9EE bank=8A m16 x16
+code CA:F9EE-CA:F9F0 m16 x16 t1
+copargs CA:F9EE +2 bank=8A ptr16=0
+code CA:F9F2-CA:F9F7 m16 x16 t1
+copargs CA:F9F5 +2 bank=8A ptr16=0
+code CA:F9F9-CA:F9FC m16 x16 t1
+code CA:FA60-CA:FA64 m16 x16 t1
+copargs CA:FA62 +2 bank=8A code16=0
+code CA:FA66-CA:FA68 m16 x16 t1
+copargs CA:FA66 +2 bank=8A code16=0
+code CA:FA6A-CA:FA6E m16 x16 t1
+copargs CA:FA6C +1 bank=8A
+code CA:FA6F-CA:FA75 m16 x16 t1
+copargs CA:FA73 +2 bank=8A ptr16=0
+code CA:FA77-CA:FA7A m16 x16 t1
+code CA:FAD9-CA:FADB m16 x16 t1
+copargs CA:FAD9 +2 bank=8A
+code CA:FADD-CA:FAE1 m16 x16 t1
+copargs CA:FADF +2 bank=8A code16=0
+code CA:FAE3-CA:FAE5 m16 x16 t1
+copargs CA:FAE3 +2 bank=8A code16=0
+code CA:FAE7-CA:FAEB m16 x16 t1
+copargs CA:FAE9 +1 bank=8A
+code CA:FAEC-CA:FAF2 m16 x16 t1
+copargs CA:FAF0 +2 bank=8A ptr16=0
+code CA:FAF4-CA:FAF7 m16 x16 t1
+code CA:FB9F-CA:FBA3 m16 x16 t1
+copargs CA:FBA1 +2 bank=8A code16=0
+code CA:FBA5-CA:FBA7 m16 x16 t1
+copargs CA:FBA5 +2 bank=8A code16=0
+code CA:FBA9-CA:FBAD m16 x16 t1
+copargs CA:FBAB +1 bank=8A
+code CA:FBAE-CA:FBB4 m16 x16 t1
+copargs CA:FBB2 +4 bank=8A code16=2
+code CA:FBB8-CA:FBBA m16 x16 t1
+copargs CA:FBB8 +3 bank=8A code16=1
+code CA:FBBD-CA:FBBF m16 x16 t1
+copargs CA:FBBD +2 bank=8A ptr16=0
+code CA:FBC1-CA:FBC6 m16 x16 t1
+copargs CA:FBC4 +2 bank=8A ptr16=0
+code CA:FBC8-CA:FBCC m16 x16 t1
+copargs CA:FBCA +2 bank=8A
+code CA:FBCE-CA:FBD0 m16 x16 t1
+copargs CA:FBCE +1 bank=8A
+code CA:FBD1-CA:FBD3 m16 x16 t1
+copargs CA:FBD1 +3 bank=8A
+code CA:FBD6-CA:FBD8 m16 x16 t1
+copargs CA:FBD6 +2 bank=8A code16=0
+code CA:FBDA-CA:FBDD m16 x16 t1
+copargs CA:FBDB +2 bank=8A ptr16=0
+code CA:FBDF-CA:FBE2 m16 x16 t1
+code CA:FD50-CA:FD54 m16 x16 t1
+copargs CA:FD52 +2 bank=8A code16=0
+code CA:FD56-CA:FD58 m16 x16 t1
+copargs CA:FD56 +2 bank=8A code16=0
+code CA:FD5A-CA:FD5E m16 x16 t1
+copargs CA:FD5C +1 bank=8A
+code CA:FD5F-CA:FD65 m16 x16 t1
+copargs CA:FD63 +2 bank=8A ptr16=0
+code CA:FD67-CA:FD6A m16 x16 t1
+code CA:FD9D-CA:FDA1 m16 x16 t1
+copargs CA:FD9F +2 bank=8A code16=0
+code CA:FDA3-CA:FDA5 m16 x16 t1
+copargs CA:FDA3 +2 bank=8A code16=0
+code CA:FDA7-CA:FDAB m16 x16 t1
+copargs CA:FDA9 +4 bank=8A
+code CA:FDAF-CA:FDB7 m16 x16 t1
+copargs CA:FDB5 +2 bank=8A ptr16=0
+code CA:FDB9-CA:FDBC m16 x16 t1
+code CA:FDFD-CA:FE00 m16 x16 t1
+code CA:FE05-CA:FE09 m16 x16 t1
+copargs CA:FE07 +2 bank=8A code16=0
+code CA:FE0B-CA:FE0D m16 x16 t1
+copargs CA:FE0B +1 bank=8A
+code CA:FE0E-CA:FE10 m16 x16 t1
+copargs CA:FE0E +2 bank=8A code16=0
+code CA:FE12-CA:FE16 m16 x16 t1
+copargs CA:FE14 +4 bank=8A
+code CA:FE1A-CA:FE22 m16 x16 t1
+copargs CA:FE20 +2 bank=8A end
+jumptable CA:FE24-CA:FE2A bank=8A m16 x16
+code CA:FE2A-CA:FE2C m16 x16 t1
+copargs CA:FE2A +2 bank=8A ptr16=0
+code CA:FE2E-CA:FE33 m16 x16 t1
+copargs CA:FE31 +2 bank=8A ptr16=0
+code CA:FE35-CA:FE3A m16 x16 t1
+copargs CA:FE38 +2 bank=8A ptr16=0
+code CA:FE3C-CA:FE41 m16 x16 t1
+copargs CA:FE3F +2 bank=8A ptr16=0
+code CA:FE43-CA:FE46 m16 x16 t1
+code CB:F2A8-CB:F2AA m16 x16 t1
+copargs CB:F2A8 +2 bank=8B
+code CB:F2AC-CB:F2AE m16 x16 t1
+copargs CB:F2AC +3 bank=8B code16=1
+code CB:F2B1-CB:F2B3 m16 x16 t1
+copargs CB:F2B1 +3 bank=8B code16=1
+code CB:F2B6-CB:F2B8 m16 x16 t1
+copargs CB:F2B6 +3 bank=8B code16=1
+code CB:F2BB-CB:F2BD m16 x16 t1
+copargs CB:F2BB +4 bank=8B
+code CB:F2C1-CB:F2C3 m16 x16 t1
+copargs CB:F2C1 +2 bank=8B
+code CB:F2C5-CB:F2C8 m16 x16 t1

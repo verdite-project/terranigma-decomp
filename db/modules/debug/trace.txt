@@ -1,0 +1,5 @@
+# Trace lines of the module. Format: docs/database.md of the toolkit.
+seed 93:E1E3 m16 x16
+codetable D3:E1FB +8 m16 x16 bank=93   # COP $1A at D3:E1F6
+seed 93:E326 m16 x16
+codetable D3:E345 +8 m16 x16 bank=93   # COP $1A at D3:E340

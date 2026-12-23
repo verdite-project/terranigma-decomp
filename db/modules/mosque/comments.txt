@@ -1,0 +1,23 @@
+# <address> head|pre|eol <text>
+CC:BBF1 head Header of Mosque_StartsWavesScript (docs/actors-spawn.md).
+CC:BBF6 head Helper of map $40C: starts the task MapWave_Main and deletes itself.
+CC:BC44 head Header of Mosque_WanderingBelieversScript (docs/actors-spawn.md).
+CC:BC49 head Three believers who wander over the square; line by parameter.
+CC:BCC8 head Line of parameter 1.
+CC:BD0D head Header of Mosque_BelieversScript (docs/actors-spawn.md).
+CC:BD12 head Believers in front of the houses, line by parameter; on map $410 the one who asks whether Ark seeks the word of Beruga.
+CC:BD9E head Line of parameter 1.
+CC:BDF1 head On map $410.
+CC:BE03 head Choice: yes.
+CC:BE0A head Choice: no.
+CC:BE9F head Header of Mosque_MotherOnDisciplesScript (docs/actors-spawn.md).
+CC:BEA4 head Woman who explains the white disciples.
+CC:BF41 head Header of Mosque_ChildOfBelieversScript (docs/actors-spawn.md).
+CC:BF46 head Child who wants to be one (map $40F); on map $412 the same script makes a man who waits for Beruga's return.
+CC:BFAE head Line on map $412.
+CC:C02A head Header of Mosque_SickWomanScript (docs/actors-spawn.md).
+CC:C02F head Woman in bed: only the figure.
+CC:C036 head Header of Mosque_SickWomanTalkScript (docs/actors-spawn.md).
+CC:C03B head Her bed: one text.
+CC:C0BD head Header of Mosque_StandingFigureScript (docs/actors-spawn.md).
+CC:C0C2 head Person without talk, on the maps $40E and $3D6 (store of Yunkou).

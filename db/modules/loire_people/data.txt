@@ -1,0 +1,10 @@
+# <range> <type>
+# parameters of COP
+D6:921B +1 bytes cols=1
+D6:9291 +1 bytes cols=1
+D6:92E6 +1 bytes cols=1
+D6:92ED +2 words cols=1
+D6:92F3 +2 words cols=1
+D6:9375 +1 bytes cols=1
+D6:937C +2 words cols=1
+D6:9382 +2 words cols=1

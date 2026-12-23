@@ -1,0 +1,8 @@
+# Constants of the module; FLAG_*: story flags.
+FLAG_WIND_BACK           $040 StoryFlag   # the spirit of Windvale is awake, the wind blows again: set by Windvale_SpiritWakes
+FLAG_SENT_TO_WINDVALE    $041 StoryFlag   # the King of the Kingbirds has told Ark of Windvale: set by Kingnest_KingTalk
+FLAG_WIND_PIN_GIVEN      $043 StoryFlag   # the King has given the WindPin, the gulls fly to all continents: set by Kingnest_KingGivesPin
+FLAG_SAFARIUM_SEEN       $044 StoryFlag   # Ark and the gull have found Safarium empty: set by Safarium_GullScript
+FLAG_GULL_FELT_WIND      $0AF StoryFlag   # the gull in Windvale has flown Ark back with the news: set by Windvale_GullTalk
+FLAG_SAD_BIRD_MET        $235 StoryFlag   # the bird outside Sanctuar has told of the lost paradise: set by Sanctuar_SadBirdTalk
+FLAG_WIND_PIN_WAITS      $245 StoryFlag   # Ark had no room for the WindPin: set by Kingnest_KingTalk

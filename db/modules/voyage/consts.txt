@@ -1,0 +1,7 @@
+# Constants of the module; FLAG_*: story flags.
+FLAG_ELLE_SAVED_AT_SEA      $097 StoryFlag   # Elle has spoken with Ark after the fight on deck: set by Voyage_ElleAfterFightScript
+FLAG_SAILED                 $09F StoryFlag   # the ship has crossed the sea: set by Voyage_CabinBedScript; condition in the list of map $3AC
+FLAG_NIGHT_AT_SEA           $0A7 StoryFlag   # Ark has slept on the ship, it is night: set by Voyage_CabinBedScript
+FLAG_SCREAM_HEARD           $0AA StoryFlag   # the scream has woken Ark: set by Voyage_ArkHearsScream
+FLAG_ARRIVED                $0AD StoryFlag   # the ship lies in Freedom: set by Voyage_YomiWakesArkScript
+FLAG_ELLE_ON_DECK_SEEN      $25D StoryFlag   # Ark has talked to Elle on deck: set by Voyage_ElleOnDeckScript; now he can sleep

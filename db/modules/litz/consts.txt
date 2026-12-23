@@ -1,0 +1,13 @@
+# Constants of the module; FLAG_*: story flags.
+FLAG_LITZ_MASTER_MET        $091 StoryFlag   # the master of the inn has greeted Ark: set by Litz_InnMasterScript
+FLAG_LITZ_BED_PAID          $092 StoryFlag   # the bed is paid: set by Litz_BedPaid, cleared by Litz_ArkSleeps
+FLAG_FYDA_COMES             $094 StoryFlag   # Ark sleeps in the night in which Fyda comes: set by Litz_ArkSleeps; condition in the list of map $391
+FLAG_FYDA_ASKED             $095 StoryFlag   # Ark has promised to take Elle along: set by Litz_FydaAccepted; the ship is ready
+FLAG_ELLE_ON_BOARD          $096 StoryFlag   # Fyda has sent Elle on board: set by Harbour_FydaSendsElle
+FLAG_COLUMBUS_RESTS         $0B2 StoryFlag   # Columbus has told that he has taught the sailors: set by Litz_ColumbusTalkScript; medicine at the hospital, people prepare for the voyage
+FLAG_CRYSTAL_GIVEN          $0B6 StoryFlag   # the potter has the Crystal: set by Litz_CrystalGiven; windows in the church
+FLAG_TIN_GIVEN              $0B7 StoryFlag   # the fisherman has the Tin Sheet: set by Litz_TinSheetGiven
+FLAG_SARDINES_GIVEN         $0DF StoryFlag   # the fisherman has given Tinned Sardines: set by Litz_FishermanGivesTin
+FLAG_CANNERY_BUSY           $20E StoryFlag   # everybody wants tinned sardines: set by Litz_FishermanScript; a condition of the growth of Litz (D4:FC73)
+FLAG_CANNERY_PAYS_NIRLAKE   $217 StoryFlag   # the fisherman has read the letter of Nirlake: set by Litz_FishermanScript
+FLAG_EMILIO_WORRIED         $239 StoryFlag   # Emilio has told of Columbus and Neotokio: set by Litz_EmilioScript

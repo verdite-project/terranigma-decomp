@@ -1,0 +1,80 @@
+# <address> head|pre|eol <text>
+C8:D63F head Header of Shop_ClerkGoodsScript (docs/actors-spawn.md).
+C8:D644 head Clerk behind a counter (picture only, the talk is that of Shop_KeeperScript): turns to the front while the player is within five
+C8:D644 head tiles.
+C8:D6A2 head Header of Shop_ClerkWeaponsScript (docs/actors-spawn.md).
+C8:D6A7 head Clerk who gets up when the player comes within four tiles, waits, and sits down when he has gone.
+C8:D6F1 head Header of Shop_ClerkArmorScript (docs/actors-spawn.md).
+C8:D6F6 head Clerk who goes through three movements while alone and stands still while the player is near.
+C8:D744 head Header of Shop_MagirockIntroScript (docs/actors-spawn.md).
+C8:D749 head Invisible keeper of the first Magirock shop as long as the player has no Magirock (counterTotal 0): says what it is for.
+C8:D75A head Header of Shop_ClerkMagirockScript (docs/actors-spawn.md).
+C8:D75F head Picture of the Magirock dealer. Parameter 1: at his place; else 8 pixels lower.
+C8:D76B head Shows animation 0 for ever.
+C8:D772 head What happens when Ark talks to the actor of Shop_MagirockIntroScript.
+C8:D812 head Header of Shop_MagirockBallScript (docs/actors-spawn.md).
+C8:D817 head The thing in front of the dealer, animation 1 for ever, in front of the others.
+D2:E2F3 head End of the spawner's list: takes X back from the stack and deletes the spawner.
+D2:E2F7 head Header of Shop_SpawnerScript (docs/actors-spawn.md).
+D2:E2FC head On every map with a shop. Starts one Shop_KeeperScript for each record of Shop_Records whose map is currentMap and whose flag is 0
+D2:E2FC head or set, with the offset of the record as spawnParam, then deletes itself. Without a free actor record it would hang at
+D2:E2FC head noActorLeft.
+D2:E2FC head Record of 9 bytes: w map (negative = end), w flag, w list of goods, b x, b y in tiles, b kind of keeper (3 = sells magic for
+D2:E2FC head Magirock).
+D2:E33C head Deletes the actor; also for a keeper without goods.
+D2:E33F head The keeper: an invisible actor on his tile. In: spawnParam = offset of the record. Takes list (counter = offset in Shop_Records),
+D2:E33F head kind (spawnParam from now on) and place from it, a box of 16 by 16, counts the goods (helperPhase), and waits to be talked to.
+D2:E33F head Record of one thing, 4 bytes: b item ($FF = end), w price in BCD, b not 0 = is sold once only.
+D2:E3D4 head Talk when everything that is sold once has been bought.
+D2:E3E2 head Talk routine and whole dialogue of the shop. Finds the first thing on sale, puts it into the carried actor over Ark's hands and
+D2:E3E2 head starts Shop_ThingNameScript, whose number is kept in startY2. Then goes on at Shop_ChooseNext.
+D2:E43A head After a purchase: price of the thing on show, the question again.
+D2:E444 head A new thing is on show: price, picture, colours. Then the loop.
+D2:E454 head One frame each time: B leaves, A asks and buys, left and right change the thing, up and down the number, L shows the description
+D2:E454 head while it is held.
+D2:E48F head Button A. Looks whether Ark may buy (Shop_MayBuy) and asks.
+D2:E4AF head Choice: yes. Gives chosenItem chosenCount times, takes the money, with keeper 3 also the Magirock; Ark holds the thing up for 60
+D2:E4AF head frames. Leaves when nothing is left.
+D2:E53A head Ends both windows, hides the carried thing, closes the text.
+D2:E56E head In: A = reason from Shop_MayBuy, Z = A is 0. One text for each reason, then the question again: 0 no money, 1 more than nine, 2 no
+D2:E56E head Magirock, 3 no room.
+D2:E583 head Choice: no. The question again, back to the loop.
+D2:E58D head Reasons 2 and 3 of Shop_Refuse. In: A = reason - 1.
+D2:E5A2 head One frame of the game inside the talk (Frame_RunNested). 16-bit A before and after.
+D2:E5AB head In: A = height to add to Ark's y. Puts the carried actor on Ark. Out: Y = carriedActor. Keeps A and X.
+D2:E5C5 head The same, 16 pixels further left.
+D2:E5D3 head In: A = padHeld, X = keeper. Left and right: next thing in level, round the ends, without those that Shop_IsSoldOut leaves out;
+D2:E5D3 head sound, the button is ignored until it is released and repeats. Out: carry set = another thing; else A = padHeld.
+D2:E630 head Out: A = padHeld.
+D2:E634 head In: A = padHeld, X = keeper. Up and down: chosenCount from 1 to 9, round the ends; not for a thing that is sold once. Then the sum
+D2:E634 head in moneyAmount (6 digits BCD, price times number) and with keeper 3 the Magirock in counterAmount. Out: A = padHeld.
+D2:E6CD head In: A = number of the thing in the list, X = keeper. Out: carry set = it is sold once and Ark has it. Keeps A and X; changes
+D2:E6CD head nothing else but flags and what Item_Count uses.
+D2:E6F5 head In: X = keeper, level = number of the thing. Out: A = last byte of its record, Z = 0 is sold again and again. Keeps X.
+D2:E70A head In: X = keeper. Looks for the first thing that is not sold out. Out: carry clear = found, chosenItem and level set; carry set =
+D2:E70A head nothing left. Keeps X; uses $00.
+D2:E750 head In: X = keeper, level. Out: chosenItem, shopPrice, moneyAmount = price of one, chosenCount = 1, with keeper 3 counterAmount from
+D2:E750 head Shop_SpellCosts. Keeps X; destroys A. 16-bit A and index.
+D2:E792 head Out: carry clear = Ark may buy chosenCount of chosenItem; carry set = no, A = reason: 0 not enough money, 1 he would have more
+D2:E792 head than nine, 2 not enough Magirock, 3 no room for it.
+D2:E7EC head Colours of the thing over Ark's hands (Item_LoadPalette), half as bright when he may not buy it.
+D2:E802 head Actor that writes the name of the thing: stands 16 pixels left of and 48 above Ark, starts Shop_PriceWindowScript (its number in
+D2:E802 head helperPhase), then writes the name in text 2 whenever chosenItem changes, in the middle by the width that ItemNamesCentered gives.
+D2:E874 head Set by Shop_Leave as its script: sends the price window to Shop_ClearWindowScript and deletes the actor.
+D2:E881 head Actor of the number beside the thing and the window with price and money, with three helpers for pictures beside it. Works out the
+D2:E881 head place of the window in windowMap (startY2 = row, spawnParam = cell) and draws the frame of it. Every frame: the number, better or
+D2:E881 head worse than what Ark wears, and what has changed of money, sum, Magirock price and Magirock; then the rows go to VRAM.
+D2:EA18 head In: X = window actor. Queues $180 bytes of windowMap from the row in startY2 on for VRAM $6800, and clears helperPhase. Out: carry
+D2:EA18 head clear = done; set = the queue is full, try again. 16-bit A and index; destroys A and Y. Ends with RTL.
+D2:EA57 head Clears the cells of the window (12 columns with keeper 3, else 7), queues it and deletes the actor and its family.
+D2:EAAF head Only for weapons ($80-$9F) and armour ($A0-$BF) that Ark does not wear. Out: carry set = compare: $00 = value of chosenItem, $02 =
+D2:EAAF head value of the worn one or 0; carry clear = nothing to compare.
+D2:EAF9 head In: $00 and $02 from Shop_CompareWithWorn, X = window actor. Draws the difference over Ark, rising with NumberSprite_DrawBetter or
+D2:EAF9 head falling with NumberSprite_DrawWorse by frameCounter. The place of the actor is kept. Destroys A, Y, $12, $22.
+D2:EB6E head Helper above Ark: the signs between thing, number and price (animation 14 of the common effect set).
+D2:EB9E head Helper with keeper 3 only: Magirock picture at Ark's height, 72 pixels right.
+D2:EBB1 head The same 32 pixels above Ark.
+D2:EBC6 head Rest of both: animation 17 of the common effect set, again every 60 frames.
+D2:EBEC head Other keepers: deletes the helper.
+D2:EC0F head Rest of the bank. Nothing reads it, neither in the code nor in the merged log of the emulator runs: zeros, and between them pieces
+D2:EC0F head of other data in steps of 128 bytes.

@@ -1,0 +1,161 @@
+# <address> head|pre|eol <text>
+D5:8000 head Header of BeastGame_PrizeGuardScript (docs/actors-spawn.md).
+D5:8005 head Invisible guard in front of the prize of the game on map $057: solid, and says that the prize is his. Gone when the prize is won
+D5:8005 head (FLAG_BEASTS_WON) or taken (FLAG_BEAST_PRIZE_TAKEN).
+D5:8041 head Header of BeastGame_HostScript (docs/actors-spawn.md).
+D5:8046 head Host of the game on map $057, in which beasts come out of their holes and are hit. Asks whether Ark wants to play and tells the
+D5:8046 head rule; flag $002: a round was agreed, $001: it runs.
+D5:804C head Loop in which the actor of BeastGame_HostScript stays until something happens; other routines come back to it.
+D5:8057 head Goes on here after the yes (resume address): starts BeastGame_ClockScript, plays the song of the game, sets flag $001 and takes
+D5:8057 head the item and menu buttons away until the end.
+D5:8093 head What happens when Ark talks to the actor of BeastGame_HostScript.
+D5:8182 head Header of BeastGame_BeastScript (docs/actors-spawn.md).
+D5:8187 head One of the beasts, hidden and without collision until flag $001. Comes up at random (1 frame in 64) in one of three ways: with
+D5:8187 head palette 2 and slowly, with palette 2 and quickly, or with palette 0. Hit: BeastGame_BadBeastHitScript for palette 2, else
+D5:8187 head BeastGame_BeastHitScript.
+D5:81D8 head The beast is down: hidden, without collision, cells free; after 20 frames BeastGame_BeastScript begins anew.
+D5:81EC head The quick way up for a beast in palette 2.
+D5:81F6 head The quick way up for a beast in palette 0; stays 20 frames.
+D5:81FF head Animation of going down, then BeastGame_BeastHides.
+D5:8206 head A beast in palette 2 was hit: one point less, not below 0. (Subtracts two and goes on in the next routine without its addition.)
+D5:8213 head A beast was hit: one point more; it goes down.
+D5:8216 head Common end of both hit scripts: no more collision, and down.
+D5:8222 head Clock of a round, started by BeastGame_StartRound: 30 seconds of 60 frames. Shows time and score whenever one of them changes. At
+D5:8222 head the end a score of 30 or more sets FLAG_BEASTS_WON, unless it is set; then song and buttons are as before.
+D5:83BB head Header of Races_BookmakerScript (docs/actors-spawn.md).
+D5:83C0 head Bookmaker of the chicken races. Draws the odds and the winner of the next race, takes bets of 50 gems on one of four chickens,
+D5:83C0 head follows the race with the camera and pays 50 gems times the odds. Races_ChickenScript helps the winner; the tip that the tipster
+D5:83C0 head sells is right in one of four draws and else a chicken at random.
+D5:83CF head Draws the next race: a row of Races_Odds into raceOdds, the winner by Races_WinnerWeights, and the tip, which names the winner in
+D5:83CF head one of four cases.
+D5:843D head The bet is placed: Ark stands still, flag $001 starts the race, the camera goes along the track to the goal and waits for flag
+D5:843D head $003 (all are in). Pays or not, and draws the next race.
+D5:850A head Player script during a race: Ark stands and looks.
+D5:8513 head Player script after a race: gives the player back his own script.
+D5:851C head Actor that shows the text with the sum won and deletes itself.
+D5:8525 head Actor that shows the text of a lost bet and deletes itself.
+D5:852E head What happens when Ark talks to the actor of Races_BookmakerScript.
+D5:853A head Answer no: he says good-bye.
+D5:8541 head Answer yes, with 50 gems at least: shows the four odds and asks for the chicken. Four texts, because the odds of the chickens 1
+D5:8541 head and 3 take one digit or two.
+D5:8591 head Not enough money for a bet.
+D5:8598 head Answer in the middle: explains the bets and asks again.
+D5:85A4 head Takes 50 gems and writes the bet on chicken 1.
+D5:85C5 head The same for chicken 3.
+D5:85E6 head The same for chicken 2.
+D5:8607 head The same for chicken 4.
+D5:8628 head Where Races_BookmakerTalk goes on after its choice: B button, then the answers from the first.
+D5:8630 head Where Races_AskForBet goes on after its choice: B button, then the answers from the first.
+D5:887F head Header of Races_AnnouncerScript (docs/actors-spawn.md).
+D5:8884 head Announcer of the races: puts four chickens at the start, waits for the start (flag $001), comments, and works out which chicken is
+D5:8884 head in front and which one behind as long as nobody is in the goal (flag $002). After the last one (flag $003) begins anew.
+D5:8951 head Actor: every 64 frames one of 16 comments at random, until flag $002 or while another text stands.
+D5:8982 head Actor: the call at the start.
+D5:8B7B head A chicken of the race. Before the start it pecks or looks round. Then three stretches: five steps at random; twice five steps, in
+D5:8B7B head which the one that shall win or is behind stumbles less; and three steps near the goal in which all but that one stop when they
+D5:8B7B head are too far ahead. Mistakes: turns round, stands, runs on the spot. The first in the goal sets flag $002, the last flag $003.
+D5:8D1C head Out: A = xPos of this chicken minus xPos of the one that shall win (N and Z from it). Y changed. 16-bit A, X, Y.
+D5:8D27 head Actor: comment on a chicken that turns round close to the goal, unless a text stands or the race is over.
+D5:8D3E head Actor: waits until no text stands, then tells who has won.
+D5:8D54 head Actor that deletes itself at once; started where a chicken turns round early in the race.
+D5:8DC3 head Header of Races_TipsterScript (docs/actors-spawn.md).
+D5:8DC8 head Sells a tip on the next race for 10 gems.
+D5:8ED1 head Header of Races_GamblerScript (docs/actors-spawn.md).
+D5:8ED6 head Gambler. Which of his two texts he has (always wins, always loses) is decided by the frame counter when the map loads.
+D5:8F86 head Header of Races_DreamerScript (docs/actors-spawn.md).
+D5:8F8B head Boy who looks at the chickens and speaks a name.
+D5:8FB2 head Header of Races_VisitorScript (docs/actors-spawn.md).
+D5:8FB7 head Visitor who wanders about and finds that boy strange.
+D5:9014 head For each of the eight rows of Races_Odds the chances of the four chickens in sixteenths: a random value of 0-15 is reduced by one
+D5:9014 head after the other, and the chicken at which it falls below 0 wins.
+D5:9034 head Eight rows with the odds of the chickens 1-4; Races_BookmakerScript draws one.
+D5:9054 head Header of CakeContest_PrizeGuardScript (docs/actors-spawn.md).
+D5:9059 head Invisible guard of the prize of the speed eating (map $0BD, castle of Loire): like BeastGame_PrizeGuardScript, with FLAG_CAKES_WON
+D5:9059 head and FLAG_CAKE_PRIZE_TAKEN.
+D5:90A8 head Header of CakeContest_HostScript (docs/actors-spawn.md).
+D5:90AD head Host of the speed eating. A talk starts a round; flag $001: it runs, $002: Ark has eaten already, until the map is left. Another
+D5:90AD head text for the winner (FLAG_CAKES_WON).
+D5:9232 head Clock of a round: 60 seconds of 60 frames, shows time and score whenever one of them changes. A score of 25 or more sets
+D5:9232 head FLAG_CAKES_WON when it was clear. Then the player script Food_ArkDoneEatingScript, song and buttons as before, flag $002.
+D5:93AE head Header of CakeContest_CakeAScript (docs/actors-spawn.md).
+D5:93B3 head A dish on the table worth 1 point; Ark eats it with one of two longer player scripts. Gone, and not there after a reload of the
+D5:93B3 head area, when its tile is the empty dish ($1FA).
+D5:93FB head Header of CakeContest_BigCakeScript (docs/actors-spawn.md).
+D5:9400 head A dish worth 3 points; else like CakeContest_CakeBScript.
+D5:9410 head Header of CakeContest_CakeBScript (docs/actors-spawn.md).
+D5:9415 head A dish worth 1 point, eaten to the left or right. All dishes answer only while the round runs.
+D5:9423 head Common part of both kinds: sets the talk script and waits.
+D5:942A head Goes on here when Ark takes a dish (resume address): pose, empty tile, points added, and deletes itself.
+D5:9450 head The dish is empty: its actor deletes itself.
+D5:9453 head Talk of a dish while no round runs: Ark shall wait for the signal.
+D5:9460 head Talk of CakeContest_BigCakeScript and CakeContest_CakeBScript: during a round the dish is eaten.
+D5:946C head The same text for the winner (FLAG_CAKES_WON).
+D5:94C6 head Header of FootRace_PrizeGuardScript (docs/actors-spawn.md).
+D5:94CB head Invisible guard of the prize of the foot race (map $049): like BeastGame_PrizeGuardScript, with FLAG_FOOT_RACE_WON and
+D5:94CB head FLAG_FOOT_PRIZE_TAKEN.
+D5:94F6 head Header of FootRace_StarterScript (docs/actors-spawn.md).
+D5:94FB head Lion at the start of the foot race: asks, tells the rule, says go. Another offer after a victory; none while the prize lies there
+D5:94FB head untaken. Flag $001: the race runs.
+D5:9501 head Loop in which the actor of FootRace_StarterScript stays until something happens; other routines come back to it.
+D5:950C head Goes on here after the yes: song of the game, item and menu buttons off, FootRace_ClockScript.
+D5:9533 head What happens when Ark talks to the actor of FootRace_StarterScript.
+D5:9560 head Answer yes: ready, go; flag $001, and FootRace_StartRace in the next frame.
+D5:9570 head Answer no; the winner is only told to come again.
+D5:9584 head Talk of the starter while the race runs.
+D5:958B head Where FootRace_StarterTalk goes on after its choice: B button, then the answers from the first.
+D5:96FE head Header of FootRace_GoalScript (docs/actors-spawn.md).
+D5:9703 head The one at the goal. During a race turns what is left on the clock into the time needed and tells it: below 1500 frames the prize
+D5:9703 head (FLAG_FOOT_RACE_WON), and other texts below 2400, below 3600 and above.
+D5:98E6 head Clock of the race, an actor: counts frames up, and seconds and minutes down from ten minutes. After ten minutes Ark is out.
+D5:98E6 head Deletes itself when flag $001 is clear.
+D5:9951 head Header of FootRace_ShortCutScript (docs/actors-spawn.md).
+D5:9956 head Task of the race course: when Ark is at tiles 20-23, 22-24, copies a piece of the map that opens the way there.
+D5:9975 head Header of CreamACat_PrizeGuardScript (docs/actors-spawn.md).
+D5:997A head Guard of the prize of Cream-a-Cat in Liotto: like BeastGame_PrizeGuardScript, with FLAG_CATS_WON and FLAG_CAT_PRIZE_TAKEN.
+D5:99CD head Header of CreamACat_HostScript (docs/actors-spawn.md).
+D5:99D2 head Host of Cream-a-Cat in Liotto: twelve cats on shelves are to be hit with eight throws. Offers a round, sets up the cats, waits for
+D5:99D2 head flag $001 (end; $002: all hit). All hit sets FLAG_CATS_WON. The song of the game stays until the talk after it, and he waits at
+D5:99D2 head his place until Ark comes near the stand again.
+D5:99DE head CreamACat_AfterLostRound goes on here: the player is in that area.
+D5:99EB head Goes on here after the yes: song, buttons, twelve CreamACat_CatScript and CreamACat_CountThrowsScript as family, Ark gets ready.
+D5:9ACA head After the talk that follows a lost round: old song and buttons; he can be asked again when Ark has left the stand.
+D5:9AF6 head After the talk that follows a won round: waits until the prize is taken (FLAG_CAT_PRIZE_TAKEN), then as after a lost one.
+D5:9B2F head What happens when Ark talks to the actor of CreamACat_HostScript.
+D5:9B4D head Answer in a choice of CreamACat_HostTalk.
+D5:9B54 head Answer in a choice of CreamACat_HostTalk.
+D5:9B5B head Talk after the prize was taken, until the host can be asked again.
+D5:9B62 head Answer yes: tells the rule; the round begins.
+D5:9B6E head Answer no.
+D5:9B75 head Talk during the round.
+D5:9B7C head Where CreamACat_HostTalk goes on after its choice: B button, then the answers from the first.
+D5:9B82 head Where CreamACat_HostTalk goes on after its choice: B button, then the answers from the first.
+D5:9B88 head Talk after a won round: one text for the first time, one when the prize was taken before, one for a winner of old.
+D5:9BB0 head Talk after a lost round.
+D5:9BBC head Talk while the prize that was won is not taken.
+D5:9BC3 head Player script: Ark makes himself ready, then has his own script again.
+D5:9F41 head One of the twelve cats: when a thing hits it, both go, its tile changes and the counter goes down. The last one sets the flags
+D5:9F41 head $001 and $002.
+D5:9F8A head Actor that counts the throws (Ark has something in his hands, then nothing) and ends the round after the eighth: flag $001 set,
+D5:9F8A head $002 cleared.
+D5:9FBA head Header of Noodles_PrizeGuardScript (docs/actors-spawn.md).
+D5:9FBF head Guard of the prize of the noodle contest in Neotokio: like BeastGame_PrizeGuardScript, with FLAG_NOODLE_KING and
+D5:9FBF head FLAG_NOODLE_PRIZE_TAKEN.
+D5:9FFC head Header of Noodles_JudgeScript (docs/actors-spawn.md).
+D5:A001 head Judge of the noodle contest: 1800 frames against a rival who empties a bowl every 64 frames. As many bowls as he or more make Ark
+D5:A001 head the Noodle King (FLAG_NOODLE_KING); as king he defends the title and can lose it, once the prize is taken.
+D5:A007 head Loop in which the actor of Noodles_JudgeScript stays until something happens; other routines come back to it.
+D5:A00E head Goes on here after the talk: waits until Ark stands at the counter (tile 25, 6), then runs the contest and tells the result.
+D5:A0E0 head Player script of the contest: Ark eats; each finished bowl (flag $002) shows the pose for the next one.
+D5:A0FF head Actor: five times A and then B make a bowl. Adds it and sets flag $002.
+D5:A135 head What happens when Ark talks to the actor of Noodles_JudgeScript.
+D5:A160 head Actor: text with both counts, titles by FLAG_NOODLE_KING, then deletes itself.
+D5:A3E8 head Header of Noodles_ArkBowlScript (docs/actors-spawn.md).
+D5:A3ED head Ark's bowl on the counter: empty for a moment at every flag $002.
+D5:A414 head Header of Noodles_RivalBowlScript (docs/actors-spawn.md).
+D5:A419 head The rival's bowl: empty for 20 frames at every flag $003.
+D5:A441 head Header of Noodles_TraineeScript (docs/actors-spawn.md).
+D5:A446 head Man at the counter who gives advice, and trains to beat Ark when he is king (FLAG_NOODLE_KING).
+D5:A4DE head Header of Noodles_EaterScript (docs/actors-spawn.md).
+D5:A4E3 head Guest who wants to eat without end.
+D5:A516 head Header of Noodles_FullEaterScript (docs/actors-spawn.md).
+D5:A51B head Guest who has eaten too much.

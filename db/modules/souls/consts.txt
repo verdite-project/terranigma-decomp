@@ -1,0 +1,3 @@
+# Constants of the module; FLAG_*: story flags.
+FLAG_SOUL_LEADS          $713 StoryFlag   # the soul of the cave has gone ahead: set by Souls_LeaderScript
+FLAG_LILY_SAVED          $1A0 StoryFlag   # the soul on map $139 is free, Lily blooms: set by Souls_LilySoulScript

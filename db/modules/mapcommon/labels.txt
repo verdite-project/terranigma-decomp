@@ -1,0 +1,16 @@
+# <address> <kind> <name>     (docs/database.md of the toolkit)
+C8:E40F data SavePoint_OnTableHeader
+C8:E414 routine SavePoint_OnTableScript
+C8:E426 data SavePoint_OnGroundHeader
+C8:E42B routine SavePoint_OnGroundScript
+C8:E43D entry SavePoint_Talk
+C8:E443 entry SavePoint_SparkleScript
+C8:E454 local animate
+C9:D7C5 data Airport_CounterHeader
+C9:D7CA routine Airport_CounterScript
+C9:D7E3 entry Airport_LitzCounter
+C9:D7EF local playerThere
+C9:D800 entry Airport_FreedomCounter
+C9:D80C local playerThere
+C9:D81D entry Airport_LiottoCounter
+C9:D829 local playerThere

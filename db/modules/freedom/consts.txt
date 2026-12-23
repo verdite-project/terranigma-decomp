@@ -1,0 +1,23 @@
+# Constants of the module; FLAG_*: story flags.
+FLAG_TAKEN_FOR_KIDSGART     $098 StoryFlag   # the landlady takes Ark for one of Kidsgart: set by Freedom_ArkIsOfKidsgart
+FLAG_NOT_OF_KIDSGART        $099 StoryFlag   # Ark has told her that he is not: set by Freedom_ArkIsNotOfKidsgart
+FLAG_PEREL_MET              $09A StoryFlag   # Perel has shown his skateboard and gone home: set by Freedom_PerelRunsHome
+FLAG_EDDY_HELPED            $09B StoryFlag   # Eddy's first machine has blown up and given him an idea: set by Freedom_EddyHasIdea
+FLAG_PEREL_LEFT_KIDSGART    $09C StoryFlag   # Perel has introduced the children and looks for Anita: set by Kidsgart_PerelIntroducesScript
+FLAG_ROYAL_LETTER_GIVEN     $09D StoryFlag   # the sailor has given the Royal Letter: set by Freedom_SailorWithLetterScript
+FLAG_WINE_FAMOUS            $0D9 StoryFlag   # the lady in the pub has tried the Wine: set by Pub_WineTasted; the winery of Loire is busy
+FLAG_BELL_ASKED             $202 StoryFlag   # Bell has asked Ark to look after Amanda: set by Freedom_BellAccepted
+FLAG_BELL_HEARTBROKEN       $204 StoryFlag   # Bell knows the truth of Amanda: set by Freedom_BellHearsTruth; he is in the pub
+FLAG_BELL_DECEIVED          $206 StoryFlag   # Bell believes the lie: set by Freedom_BellBelievesLie
+FLAG_BELL_RECOVERED         $207 StoryFlag   # Bell has left the pub: set by Pub_BellGoesHome
+FLAG_BELL_SEEN_IN_PUB       $208 StoryFlag   # Ark has seen Bell in the pub: set by Pub_BellScript
+FLAG_MEAT_TASTED            $20B StoryFlag   # Stoma likes the Tasty Meat: set by Freedom_StomaEats
+FLAG_SARDINES_TASTED        $20C StoryFlag   # Stoma likes the Tinned Sardines: set by Freedom_StomaEats
+FLAG_FIRST_LIGHT            $20F StoryFlag   # Eddy's lamp burns: set by Freedom_EddyLightsLamp
+FLAG_EDDY_PAYS_NIRLAKE      $213 StoryFlag   # Eddy has read the letter of Nirlake: set by Freedom_EddyLaterScript
+FLAG_BELL_PAYS_NIRLAKE      $214 StoryFlag   # Bell has read the letter of Nirlake: set by Freedom_BellScript
+FLAG_BELLS_GIRL_FRIEND_MET  $228 StoryFlag   # Ark has met Bell's new girl friend: set by Freedom_BellsNewGirlFriendScript
+FLAG_PHONE_INVENTED         $229 StoryFlag   # Bell has shown the telephone: set by Freedom_BellScript
+FLAG_PHONE_TRIED            $22A StoryFlag   # Ark has listened to the telephone: set by Freedom_TelephoneScript
+FLAG_TEACHER_MET            $236 StoryFlag   # Ark has met the teacher of Kidsgart: set by Kidsgart_TeacherScript
+FLAG_GIRLS_HAVE_CLOTHES     $2A5 StoryFlag   # the three girls wear Marily's clothes: set by Freedom_GirlsKissArk; the seamstresses leave Papilo

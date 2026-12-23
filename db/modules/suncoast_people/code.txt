@@ -1,0 +1,152 @@
+# Code map written by tools/dis/trace.py -- do not edit by hand.
+# Change the seeds (db/seeds.txt, trace.txt in this directory) and re-run the tracer.
+# code <range> <A width> <index width> <tier>   tier 1 = reached from a vector or a
+#   hand-verified seed, tier 2/3 = heuristic (see docs/database.md)
+# jumptable <range> ...  16-bit code pointers read by the dispatch at site= (minus1: the byte before,
+#   as RTS takes it)
+# immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
+#   (minus1: of the byte before it)
+# copargs <COP or BRK> +<n> ...  n bytes of parameters behind it; addresses among them at these offsets
+code D6:B0F7-D6:B0FB m16 x16 t1
+copargs D6:B0F9 +2 bank=96 code16=0
+code D6:B0FD-D6:B0FF m16 x16 t1
+copargs D6:B0FD +2 bank=96 code16=0
+code D6:B101-D6:B105 m16 x16 t1
+copargs D6:B103 +1 bank=96
+code D6:B106-D6:B10C m16 x16 t1
+copargs D6:B10A +4 bank=96 code16=2
+code D6:B110-D6:B112 m16 x16 t1
+copargs D6:B110 +4 bank=96 code16=2
+code D6:B116-D6:B118 m16 x16 t1
+copargs D6:B116 +2 bank=96 ptr16=0
+code D6:B11A-D6:B11F m16 x16 t1
+copargs D6:B11D +6 bank=96 code16=4
+code D6:B125-D6:B127 m16 x16 t1
+copargs D6:B125 +2 bank=96 ptr16=0
+code D6:B129-D6:B12E m16 x16 t1
+copargs D6:B12C +2 bank=96 ptr16=0
+code D6:B130-D6:B133 m16 x16 t1
+code D6:B2AB-D6:B2AF m16 x16 t1
+copargs D6:B2AD +2 bank=96 code16=0
+code D6:B2B1-D6:B2B3 m16 x16 t1
+copargs D6:B2B1 +2 bank=96 code16=0
+code D6:B2B5-D6:B2B9 m16 x16 t1
+copargs D6:B2B7 +1 bank=96
+code D6:B2BA-D6:B2C0 m16 x16 t1
+copargs D6:B2BE +2 bank=96 ptr16=0
+code D6:B2C2-D6:B2C5 m16 x16 t1
+code D6:B33E-D6:B342 m16 x16 t1
+copargs D6:B340 +2 bank=96 code16=0
+code D6:B344-D6:B346 m16 x16 t1
+copargs D6:B344 +2 bank=96 code16=0
+code D6:B348-D6:B34C m16 x16 t1
+copargs D6:B34A +1 bank=96
+code D6:B34D-D6:B353 m16 x16 t1
+copargs D6:B351 +2 bank=96 ptr16=0
+code D6:B355-D6:B358 m16 x16 t1
+code D6:B38C-D6:B390 m16 x16 t1
+copargs D6:B38E +2 bank=96 code16=0
+code D6:B392-D6:B394 m16 x16 t1
+copargs D6:B392 +1 bank=96
+code D6:B395-D6:B397 m16 x16 t1
+copargs D6:B395 +2 bank=96 code16=0
+code D6:B399-D6:B39D m16 x16 t1
+copargs D6:B39B +4 bank=96
+code D6:B3A1-D6:B3A9 m16 x16 t1
+copargs D6:B3A7 +2 bank=96 end
+jumptable D6:B3AB-D6:B3B3 bank=96 m16 x16
+code D6:B3B3-D6:B3B5 m16 x16 t1
+copargs D6:B3B3 +2 bank=96 ptr16=0
+code D6:B3B7-D6:B3BC m16 x16 t1
+copargs D6:B3BA +2 bank=96 ptr16=0
+code D6:B3BE-D6:B3C3 m16 x16 t1
+copargs D6:B3C1 +2 bank=96 ptr16=0
+code D6:B3C5-D6:B3CA m16 x16 t1
+copargs D6:B3C8 +4 bank=96 code16=2
+code D6:B3CE-D6:B3D0 m16 x16 t1
+copargs D6:B3CE +2 bank=96 ptr16=0
+code D6:B3D2-D6:B3D7 m16 x16 t1
+copargs D6:B3D5 +4 bank=96 code16=2
+code D6:B3DB-D6:B3DD m16 x16 t1
+copargs D6:B3DB +2 bank=96 ptr16=0
+code D6:B3DF-D6:B3E4 m16 x16 t1
+copargs D6:B3E2 +2 bank=96 ptr16=0
+code D6:B3E6-D6:B3E9 m16 x16 t1
+code D6:B434-D6:B436 m16 x16 t1
+copargs D6:B434 +2 bank=96 ptr16=0
+code D6:B438-D6:B43B m16 x16 t1
+code D6:B5CA-D6:B5CC m16 x16 t1
+copargs D6:B5CA +2 bank=96
+code D6:B5CE-D6:B5D0 m16 x16 t1
+copargs D6:B5CE +2 bank=96
+code D6:B5D2-D6:B5D6 m16 x16 t1
+copargs D6:B5D4 +2 bank=96 code16=0
+code D6:B5D8-D6:B5DD m16 x16 t1
+copargs D6:B5DB +4 bank=96 code16=2
+code D6:B5E1-D6:B5E3 m16 x16 t1
+copargs D6:B5E1 +2 bank=96 ptr16=0
+code D6:B5E5-D6:B5E9 m16 x16 t1
+copargs D6:B5E7 +2 bank=96 code16=0
+code D6:B5EB-D6:B5EE m16 x16 t1
+copargs D6:B5EC +2 bank=96 ptr16=0
+code D6:B5F0-D6:B5F4 m16 x16 t1
+copargs D6:B5F2 +2 bank=96 code16=0
+code D6:B5F6-D6:B5F9 m16 x16 t1
+copargs D6:B5F7 +2 bank=96 ptr16=0
+code D6:B5FB-D6:B5FE m16 x16 t1
+code D6:B69F-D6:B6A3 m16 x16 t1
+copargs D6:B6A1 +2 bank=96 code16=0
+code D6:B6A5-D6:B6A7 m16 x16 t1
+copargs D6:B6A5 +2 bank=96 code16=0
+code D6:B6A9-D6:B6AD m16 x16 t1
+copargs D6:B6AB +1 bank=96
+code D6:B6AE-D6:B6B4 m16 x16 t1
+copargs D6:B6B2 +4 bank=96 code16=2
+code D6:B6B8-D6:B6BA m16 x16 t1
+copargs D6:B6B8 +3 bank=96 code16=1
+code D6:B6BD-D6:B6BF m16 x16 t1
+copargs D6:B6BD +2 bank=96 ptr16=0
+code D6:B6C1-D6:B6C6 m16 x16 t1
+copargs D6:B6C4 +2 bank=96 ptr16=0
+code D6:B6C8-D6:B6CC m16 x16 t1
+copargs D6:B6CA +3 bank=96 ptr16=1 end
+jumptable D6:B6D0-D6:B6D6 bank=96 m16 x16
+code D6:B6D6-D6:B6D8 m16 x16 t1
+copargs D6:B6D6 +2 bank=96 ptr16=0
+code D6:B6DA-D6:B6DF m16 x16 t1
+copargs D6:B6DD +3 bank=96 code16=1
+code D6:B6E2-D6:B6E4 m16 x16 t1
+copargs D6:B6E2 +2 bank=96 ptr16=0
+code D6:B6E6-D6:B6EA m16 x16 t1
+copargs D6:B6E8 +2 bank=96 code16=0
+code D6:B6EC-D6:B6EE m16 x16 t1
+copargs D6:B6EC +1 bank=96
+code D6:B6EF-D6:B6F1 m16 x16 t1
+copargs D6:B6EF +2 bank=96
+code D6:B6F3-D6:B6F6 m16 x16 t1
+copargs D6:B6F4 +2 bank=96 ptr16=0
+code D6:B6F8-D6:B6FD m16 x16 t1
+copargs D6:B6FB +2 bank=96 ptr16=0
+code D6:B6FF-D6:B704 m16 x16 t1
+copargs D6:B702 +2 bank=96 ptr16=0
+code D6:B706-D6:B709 m16 x16 t1
+code D6:B985-D6:B987 m16 x16 t1
+copargs D6:B985 +4 bank=96 code16=2
+code D6:B98B-D6:B996 m16 x16 t1
+copargs D6:B994 +2 bank=96
+code D6:B998-D6:B99D m16 x16 t1
+copargs D6:B99B +3 bank=96
+code D6:B9A0-D6:B9A4 m16 x16 t1
+copargs D6:B9A2 +2 bank=96 code16=0
+code D6:B9A6-D6:B9A8 m16 x16 t1
+copargs D6:B9A6 +2 bank=96 code16=0
+code D6:B9AA-D6:B9AE m16 x16 t1
+copargs D6:B9AC +1 bank=96
+code D6:B9AF-D6:B9B3 m16 x16 t1
+code D6:B9B8-D6:B9BC m16 x16 t1
+copargs D6:B9BA +2 bank=96 code16=0
+code D6:B9BE-D6:B9C3 m16 x16 t1
+copargs D6:B9C1 +2 bank=96 ptr16=0
+code D6:B9C5-D6:B9CA m16 x16 t1
+copargs D6:B9C8 +2 bank=96 ptr16=0
+code D6:B9CC-D6:B9CF m16 x16 t1

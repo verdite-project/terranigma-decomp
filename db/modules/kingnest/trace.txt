@@ -1,0 +1,2 @@
+# Seeds and addresses that no traced code shows. Format: docs/database.md of the toolkit.
+seed 98:892B m16 x16 t2       # script behind a header that no list names

@@ -1,0 +1,2 @@
+# RAM cells that the rooms of the Jewel Box use in their own way
+7E:04BC 2 tourStep            in=C9:CB3E-C9:D7C5 note=step of the tour of the box: odd = Yomi may fly to the next thing, even = he has arrived

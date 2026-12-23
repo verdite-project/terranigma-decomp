@@ -1,0 +1,2 @@
+# Seeds and addresses that no traced code shows. Format: docs/database.md of the toolkit.
+seed 96:BF8E m16 x16 t2       # text, wait, RTL that nothing reaches

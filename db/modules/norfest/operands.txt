@@ -1,0 +1,25 @@
+# Operand expressions. Format: docs/database.md of the toolkit.
+# <address of the instruction> <expression>
+D1:8095 AF_COLLIDES
+D1:809B PS_LOCKED
+D1:80B8 PS_LOCKED
+D1:8109 .loword(~AF_HIDDEN)
+D1:8137 .loword(~AF_COLLIDES)
+D1:8140 AF_NO_HIT
+D1:8146 PS_LOCKED
+D1:83B9 .loword(~(AF_NO_TOUCH_ATTACK | AF_HIDDEN))
+D1:83E1 AF_NO_TOUCH_ATTACK
+D1:8752 .loword(~AF_HIDDEN)
+D1:8765 ^Norfest_BeastADies & $BF
+D1:878C .loword(~AF_HIDDEN)
+D1:879F ^Norfest_BeastBDies & $BF
+D1:87C6 .loword(~AF_HIDDEN)
+D1:87D9 ^Norfest_BeastCDies & $BF
+D1:8AA6 AF_COLLIDES
+D1:8E33 .loword(~AF_HIDDEN)
+D1:8EEF .loword(~AF_HIDDEN)
+D1:8F65 .loword(~AF_HIDDEN)
+D1:8FDB .loword(~AF_HIDDEN)
+D1:9053 .loword(~AF_HIDDEN)
+D1:90CB .loword(~AF_HIDDEN)
+D1:D864 AF_COLLIDES
