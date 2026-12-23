@@ -103,7 +103,7 @@ Each layer has a target (`cameraX`..), a scroll position (`scrollX`..) and a map
 builds one column or row of 32 map words for the NMI (`Scroll_BuildColumn`, `Scroll_BuildRow`). The cells of a layer lie at the same distance: layer X = 0 or 2 is an index into words, and the builders set D = $0800 + X.
 
 `Scroll_MoveSecondLayer` sets the target of layer 2 by the settings of the map: a ratio of layer 1, `LAYER_DRIFT` (its own speed besides that of layer 1), or `LAYER_LIST` (steps from a list, set by a script).
-`Camera_SetLimits` takes the limits from D9:C57A.
+`Camera_SetLimits` takes the limits from `Camera_Limits` (D9:C57A, [formats/mapdata.md](formats/mapdata.md)).
 
 ## Palette and tile animations
 
@@ -181,4 +181,4 @@ Every routine has a name. Open are:
 
 ## Neighbours
 
-Menus, saved games and the plan of the dungeons: [menus.md](menus.md). Fights, status display and spells: [battle.md](battle.md). C6:BB4A-E7EE and C6:E932-C7:0000 hold the scripts of the title, the intro and some scenes.
+Menus, saved games and the plan of the dungeons: [menus.md](menus.md). Fights, status display and spells: [battle.md](battle.md). Prologue, title, the descent to the first tower and the pictures of the revival of the world: [opening.md](opening.md).

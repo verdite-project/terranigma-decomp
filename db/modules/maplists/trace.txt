@@ -1,0 +1,8 @@
+# Unused ends of banks: runs of zeros in them are room for lists and tables that grow in a modified build.
+filler C1:FC93-C2:0000
+filler C2:F978-C3:0000
+filler C3:F94B-C4:0000
+filler D9:FDE0-DA:0000
+# Two addresses in a table that nothing reads (MapRecords_Unused).
+ptrfield C1:F3F2 ptr16 bank=81
+ptrfield C1:F3F8 ptr16 bank=81

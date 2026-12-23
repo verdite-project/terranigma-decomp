@@ -1,0 +1,10 @@
+# Written by `python tools/formats/mapdata/cli.py manifest`; docs/formats/mapdata.md describes the codec.
+!build {python} tools/formats/mapdata/cli.py build --build-dir {build}
+D9:C2AE  +$2CC  {build}/assets/mapdata/Screen_Settings.bin  label=Screen_Settings
+D9:C57A  +$8AC  {build}/assets/mapdata/Camera_Limits.bin  label=Camera_Limits
+D9:D4E7  +$372  {build}/assets/mapdata/Map_FlagChanges.bin  label=Map_FlagChanges
+D9:D859  +$CAE  {build}/assets/mapdata/Map_Chests.bin  label=Map_Chests
+D9:FADA  +$19  {build}/assets/mapdata/World_Landings.bin  label=World_Landings
+D9:FAF3  +$207  {build}/assets/mapdata/World_Ports.bin  label=World_Ports
+D9:FCFA  +$32  {build}/assets/mapdata/World_Routes.bin  label=World_Routes
+D9:FD2C  +$6C  {build}/assets/mapdata/World_Flights.bin  label=World_Flights

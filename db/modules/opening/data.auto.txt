@@ -1,5 +1,51 @@
 # Pointer fields derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
 # Words/longs inside data or codec ranges that the generator writes as label references.
+C6:EAD7 +$2 ptr16 bank=92  # ptrfield, trace.txt:385
+C6:EAD7 +$2 ptr16 bank=D2  # text: COP $6C
+C6:EAE2 +$2 ptr16 bank=92  # ptrfield, trace.txt:386
+C6:EAE2 +$2 ptr16 bank=D2  # text: COP $6C
+C6:EAED +$2 ptr16 bank=92  # ptrfield, trace.txt:387
+C6:EAED +$2 ptr16 bank=D2  # text: COP $6C
+C6:EAF8 +$2 ptr16 bank=92  # ptrfield, trace.txt:388
+C6:EAF8 +$2 ptr16 bank=D2  # text: COP $6C
+C6:EBED +$2 ptr16 bank=92  # ptrfield, trace.txt:389
+C6:EBED +$2 ptr16 bank=D2  # text: COP $6C
+C6:EBF8 +$2 ptr16 bank=92  # ptrfield, trace.txt:390
+C6:EBF8 +$2 ptr16 bank=D2  # text: COP $6C
+C6:EC03 +$2 ptr16 bank=92  # ptrfield, trace.txt:391
+C6:EC03 +$2 ptr16 bank=D2  # text: COP $6C
+C6:ECFB +$2 ptr16 bank=92  # ptrfield, trace.txt:392
+C6:ECFB +$2 ptr16 bank=D2  # text: COP $6C
+C6:ED06 +$2 ptr16 bank=92  # ptrfield, trace.txt:393
+C6:ED06 +$2 ptr16 bank=D2  # text: COP $6C
+C6:ED11 +$2 ptr16 bank=92  # ptrfield, trace.txt:394
+C6:ED11 +$2 ptr16 bank=D2  # text: COP $6C
+C6:EDA9 +$2 ptr16 bank=92  # ptrfield, trace.txt:395
+C6:EDA9 +$2 ptr16 bank=D2  # text: COP $6C
+C6:EDB4 +$2 ptr16 bank=92  # ptrfield, trace.txt:396
+C6:EDB4 +$2 ptr16 bank=D2  # text: COP $6C
+C6:EE4C +$2 ptr16 bank=92  # ptrfield, trace.txt:397
+C6:EE4C +$2 ptr16 bank=D2  # text: COP $6C
+C6:EE57 +$2 ptr16 bank=92  # ptrfield, trace.txt:398
+C6:EE57 +$2 ptr16 bank=D2  # text: COP $6C
+C6:EF8B +$2 ptr16 bank=92  # ptrfield, trace.txt:399
+C6:EF8B +$2 ptr16 bank=D2  # text: COP $6C
+C6:EF96 +$2 ptr16 bank=92  # ptrfield, trace.txt:400
+C6:EF96 +$2 ptr16 bank=D2  # text: COP $6C
+C6:EFA8 +$2 ptr16 bank=92  # ptrfield, trace.txt:401
+C6:EFA8 +$2 ptr16 bank=D2  # text: COP $6C
+C6:EFB3 +$2 ptr16 bank=92  # ptrfield, trace.txt:402
+C6:EFB3 +$2 ptr16 bank=D2  # text: COP $6C
+C6:F0EC +$3 ptr24  # ptrfield, trace.txt:884
+C6:F0F6 +$3 ptr24  # ptrfield, trace.txt:885
+C6:F3D6 +$3 ptr24  # ptrfield, trace.txt:895
+C6:F580 +$3 ptr24  # ptrfield, trace.txt:896
+C6:F586 +$3 ptr24  # ptrfield, trace.txt:896
+C6:F6F0 +$3 ptr24  # ptrfield, trace.txt:899
+C6:F73B +$3 ptr24  # ptrfield, trace.txt:900
+C6:F74B +$3 ptr24  # ptrfield, trace.txt:901
+C6:F7D0 +$3 ptr24  # ptrfield, trace.txt:902
+C6:FAAC +$3 ptr24  # ptrfield, trace.txt:904
 C7:9875 +$2 ptr16 bank=92  # ptrfield, trace.txt:453
 C7:9875 +$2 ptr16 bank=D2  # text: COP $1C
 C7:F395 +$2 ptr16 bank=92  # ptrfield, trace.txt:459

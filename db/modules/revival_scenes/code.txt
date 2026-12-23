@@ -1,0 +1,598 @@
+# Code map written by tools/dis/trace.py -- do not edit by hand.
+# Change the seeds (db/seeds.txt, trace.txt in this directory) and re-run the tracer.
+# code <range> <A width> <index width> <tier>   tier 1 = reached from a vector or a
+#   hand-verified seed, tier 2/3 = heuristic (see docs/database.md)
+# jumptable <range> ...  16-bit code pointers read by the dispatch at site= (minus1: the byte before,
+#   as RTS takes it)
+# immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
+#   (minus1: of the byte before it)
+# copargs <COP or BRK> +<n> ...  n bytes of parameters behind it; addresses among them at these offsets
+code C6:BB4F-C6:BD12 m16 x16 t1
+copargs C6:BD10 +3 bank=86 code24=0
+code C6:BD15-C6:BD17 m16 x16 t1
+copargs C6:BD15 +3 bank=86 code24=0
+code C6:BD1A-C6:BD1C m16 x16 t1
+copargs C6:BD1A +2 bank=86
+code C6:BD1E-C6:BD31 m16 x16 t1
+copargs C6:BD2F +2 bank=86
+code C6:BD33-C6:BDCD m16 x16 t1
+copargs C6:BDCB +3 bank=86 code24=0
+code C6:BDD0-C6:BDD2 m16 x16 t1
+copargs C6:BDD0 +3 bank=86 code24=0
+code C6:BDD5-C6:BDE2 m16 x16 t1
+copargs C6:BDE0 +2 bank=86
+code C6:BDE4-C6:BDF7 m16 x16 t1
+copargs C6:BDF5 +2 bank=86
+code C6:BDF9-C6:BDFB m16 x16 t1
+copargs C6:BDF9 +1 bank=86
+code C6:BDFC-C6:BF43 m16 x16 t1
+copargs C6:BF41 +3 bank=86 code24=0
+code C6:BF46-C6:BF48 m16 x16 t1
+copargs C6:BF46 +3 bank=86 code24=0
+code C6:BF4B-C6:BF4D m16 x16 t1
+copargs C6:BF4B +3 bank=86 code24=0
+code C6:BF50-C6:BF52 m16 x16 t1
+copargs C6:BF50 +2 bank=86
+code C6:BF54-C6:BF5C m16 x16 t1
+copargs C6:BF5A +2 bank=86
+code C6:BF5E-C6:BF60 m16 x16 t1
+copargs C6:BF5E +2 bank=86
+code C6:BF62-C6:BF76 m16 x16 t1
+copargs C6:BF74 +2 bank=86
+code C6:BF78-C6:BF7A m16 x16 t1
+copargs C6:BF78 +3 bank=86 code24=0
+code C6:BF7D-C6:BF90 m16 x16 t1
+copargs C6:BF8E +2 bank=86
+code C6:BF92-C6:BFE8 m16 x16 t1
+copargs C6:BFE6 +1 bank=86
+code C6:BFE9-C6:BFEB m16 x16 t1
+copargs C6:BFE9 +2 bank=86
+code C6:BFED-C6:C234 m16 x16 t1
+copargs C6:C232 +3 bank=86 code24=0
+code C6:C237-C6:C24F m16 x16 t1
+copargs C6:C24D +2 bank=86
+code C6:C251-C6:C253 m16 x16 t1
+copargs C6:C251 +2 bank=86
+code C6:C255-C6:C25B m16 x16 t1
+copargs C6:C259 +2 bank=86
+code C6:C25D-C6:C277 m16 x16 t1
+copargs C6:C275 +2 bank=86
+code C6:C279-C6:C27E m16 x16 t1
+copargs C6:C27C +2 bank=86
+code C6:C280-C6:C284 m16 x16 t1
+copargs C6:C282 +2 bank=86
+code C6:C286-C6:C2E2 m16 x16 t1
+copargs C6:C2E0 +3 bank=86
+code C6:C2E5-C6:C2E9 m16 x16 t1
+copargs C6:C2E7 +3 bank=86 code24=0
+code C6:C2EC-C6:C2EE m16 x16 t1
+copargs C6:C2EC +3 bank=86 code24=0
+code C6:C2F1-C6:C2FC m16 x16 t1
+copargs C6:C2FA +3 bank=86
+code C6:C2FF-C6:C303 m16 x16 t1
+copargs C6:C301 +3 bank=86 code24=0
+code C6:C306-C6:C308 m16 x16 t1
+copargs C6:C306 +3 bank=86 code24=0
+code C6:C30B-C6:C316 m16 x16 t1
+copargs C6:C314 +3 bank=86
+code C6:C319-C6:C31D m16 x16 t1
+copargs C6:C31B +3 bank=86 code24=0
+code C6:C320-C6:C322 m16 x16 t1
+copargs C6:C320 +3 bank=86 code24=0
+code C6:C325-C6:C330 m16 x16 t1
+copargs C6:C32E +3 bank=86
+code C6:C333-C6:C337 m16 x16 t1
+copargs C6:C335 +3 bank=86 code24=0
+code C6:C33A-C6:C33C m16 x16 t1
+copargs C6:C33A +3 bank=86 code24=0
+code C6:C33F-C6:C34A m16 x16 t1
+copargs C6:C348 +3 bank=86
+code C6:C34D-C6:C351 m16 x16 t1
+copargs C6:C34F +3 bank=86 code24=0
+code C6:C354-C6:C356 m16 x16 t1
+copargs C6:C354 +3 bank=86 code24=0
+code C6:C359-C6:C362 m16 x16 t1
+code C6:C362-C6:C376 m16 x16 t2
+code C6:C376-C6:C3DD m16 x16 t1
+copargs C6:C3DB +0 bank=86 end
+code C6:C3DD-C6:C534 m16 x16 t1
+copargs C6:C532 +3 bank=86 code24=0
+code C6:C537-C6:C539 m16 x16 t1
+copargs C6:C537 +3 bank=86 code24=0
+code C6:C53C-C6:C53E m16 x16 t1
+copargs C6:C53C +3 bank=86 code24=0
+code C6:C541-C6:C543 m16 x16 t1
+copargs C6:C541 +1 bank=86
+code C6:C544-C6:C546 m16 x16 t1
+copargs C6:C544 +3 bank=86 code24=0
+code C6:C549-C6:C54B m16 x16 t1
+copargs C6:C549 +2 bank=86
+code C6:C54D-C6:C552 m16 x16 t1
+copargs C6:C550 +2 bank=86
+code C6:C554-C6:C578 m16 x16 t1
+copargs C6:C576 +2 bank=86
+code C6:C57A-C6:C57E m16 x16 t1
+copargs C6:C57C +2 bank=86
+code C6:C580-C6:C582 m16 x16 t1
+copargs C6:C580 +3 bank=86 code24=0
+code C6:C585-C6:C5AA m16 x16 t1
+copargs C6:C5A8 +1 bank=86
+code C6:C5AB-C6:C5C3 m16 x16 t1
+copargs C6:C5C1 +3 bank=86 code24=0
+code C6:C5C6-C6:C5D5 m16 x16 t1
+copargs C6:C5D3 +3 bank=86 ptr24=0
+code C6:C5D8-C6:C5DA m16 x16 t1
+copargs C6:C5D8 +4 bank=86 ptr24=1
+code C6:C5DE-C6:C5E0 m16 x16 t1
+copargs C6:C5DE +1 bank=86
+code C6:C5E1-C6:C614 m16 x16 t1
+copargs C6:C612 +2 bank=86
+code C6:C616-C6:C61C m16 x16 t1
+copargs C6:C61A +2 bank=86
+code C6:C61E-C6:C624 m16 x16 t1
+copargs C6:C622 +2 bank=86
+code C6:C626-C6:C62C m16 x16 t1
+copargs C6:C62A +2 bank=86
+code C6:C62E-C6:C640 m16 x16 t1
+copargs C6:C63E +1 bank=86
+code C6:C641-C6:C74A m16 x16 t1
+copargs C6:C748 +1 bank=86
+code C6:C74B-C6:C74D m16 x16 t1
+copargs C6:C74B +3 bank=86 code24=0
+code C6:C750-C6:C752 m16 x16 t1
+copargs C6:C750 +2 bank=86
+code C6:C754-C6:C788 m16 x16 t1
+copargs C6:C786 +1 bank=86
+code C6:C789-C6:C78B m16 x16 t1
+copargs C6:C789 +3 bank=86 code24=0
+code C6:C78E-C6:C790 m16 x16 t1
+copargs C6:C78E +2 bank=86
+code C6:C792-C6:C794 m16 x16 t1
+copargs C6:C792 +1 bank=86
+code C6:C795-C6:C797 m16 x16 t1
+copargs C6:C795 +3 bank=86 code24=0
+code C6:C79A-C6:C79C m16 x16 t1
+copargs C6:C79A +2 bank=86
+code C6:C79E-C6:C7D2 m16 x16 t1
+copargs C6:C7D0 +1 bank=86
+code C6:C7D3-C6:C7D5 m16 x16 t1
+copargs C6:C7D3 +3 bank=86 code24=0
+code C6:C7D8-C6:C7DA m16 x16 t1
+copargs C6:C7D8 +2 bank=86
+code C6:C7DC-C6:C7DE m16 x16 t1
+copargs C6:C7DC +1 bank=86
+code C6:C7DF-C6:C7E1 m16 x16 t1
+copargs C6:C7DF +3 bank=86 code24=0
+code C6:C7E4-C6:C7E6 m16 x16 t1
+copargs C6:C7E4 +2 bank=86
+code C6:C7E8-C6:C7EA m16 x16 t1
+copargs C6:C7E8 +1 bank=86
+code C6:C7EB-C6:C7ED m16 x16 t1
+copargs C6:C7EB +3 bank=86 code24=0
+code C6:C7F0-C6:C815 m16 x16 t1
+copargs C6:C813 +2 bank=86
+code C6:C817-C6:C857 m16 x16 t1
+copargs C6:C855 +2 bank=86
+code C6:C859-C6:C868 m16 x16 t1
+copargs C6:C866 +1 bank=86
+code C6:C869-C6:C900 m16 x16 t1
+copargs C6:C8FE +3 bank=86 code24=0
+code C6:C903-C6:C905 m16 x16 t1
+copargs C6:C903 +3 bank=86 code24=0
+code C6:C908-C6:C90A m16 x16 t1
+copargs C6:C908 +3 bank=86 code24=0
+code C6:C90D-C6:C90F m16 x16 t1
+copargs C6:C90D +2 bank=86
+code C6:C911-C6:C916 m16 x16 t1
+copargs C6:C914 +2 bank=86
+code C6:C918-C6:C93C m16 x16 t1
+copargs C6:C93A +2 bank=86
+code C6:C93E-C6:C942 m16 x16 t1
+copargs C6:C940 +2 bank=86
+code C6:C944-C6:C946 m16 x16 t1
+copargs C6:C944 +3 bank=86 code24=0
+code C6:C949-C6:C975 m16 x16 t1
+copargs C6:C973 +1 bank=86
+code C6:C976-C6:C98B m16 x16 t1
+copargs C6:C989 +1 bank=86
+code C6:C98C-C6:C9A1 m16 x16 t1
+copargs C6:C99F +1 bank=86
+code C6:C9A2-C6:C9B7 m16 x16 t1
+copargs C6:C9B5 +1 bank=86
+code C6:C9B8-C6:CB00 m16 x16 t1
+copargs C6:CAFE +3 bank=86 code24=0
+code C6:CB03-C6:CB05 m16 x16 t1
+copargs C6:CB03 +1 bank=86
+code C6:CB06-C6:CB08 m16 x16 t1
+copargs C6:CB06 +3 bank=86 code24=0
+code C6:CB0B-C6:CB0D m16 x16 t1
+copargs C6:CB0B +2 bank=86
+code C6:CB0F-C6:CB11 m16 x16 t1
+copargs C6:CB0F +2 bank=86
+code C6:CB13-C6:CB1A m16 x16 t1
+copargs C6:CB18 +2 bank=86
+code C6:CB1C-C6:CB1E m16 x16 t1
+copargs C6:CB1C +3 bank=86 code24=0
+code C6:CB21-C6:CB97 m16 x16 t1
+code C6:CBA4-C6:CBB1 m16 x16 t1
+copargs C6:CBAF +1 bank=86
+code C6:CBB2-C6:CCD6 m16 x16 t1
+copargs C6:CCD4 +3 bank=86 code24=0
+code C6:CCD9-C6:CCDB m16 x16 t1
+copargs C6:CCD9 +3 bank=86 code24=0
+code C6:CCDE-C6:CCE0 m16 x16 t1
+copargs C6:CCDE +3 bank=86 code24=0
+code C6:CCE3-C6:CCE5 m16 x16 t1
+copargs C6:CCE3 +2 bank=86
+code C6:CCE7-C6:CCE9 m16 x16 t1
+copargs C6:CCE7 +3 bank=86 code24=0
+code C6:CCEC-C6:CD09 m16 x16 t1
+copargs C6:CD07 +3 bank=86 ptr24=0
+code C6:CD0C-C6:CD0E m16 x16 t1
+copargs C6:CD0C +1 bank=86
+code C6:CD0F-C6:CD11 m16 x16 t1
+copargs C6:CD0F +1 bank=86
+code C6:CD12-C6:CD77 m16 x16 t1
+copargs C6:CD75 +1 bank=86
+code C6:CD78-C6:CEAE m16 x16 t1
+copargs C6:CEAC +3 bank=86 code24=0
+code C6:CEB1-C6:CEB3 m16 x16 t1
+copargs C6:CEB1 +3 bank=86 code24=0
+code C6:CEB6-C6:CEB8 m16 x16 t1
+copargs C6:CEB6 +3 bank=86 code24=0
+code C6:CEBB-C6:CEBD m16 x16 t1
+copargs C6:CEBB +3 bank=86 code24=0
+code C6:CEC0-C6:CEC2 m16 x16 t1
+copargs C6:CEC0 +2 bank=86
+code C6:CEC4-C6:CEC6 m16 x16 t1
+copargs C6:CEC4 +3 bank=86 code24=0
+code C6:CEC9-C6:CF09 m16 x16 t1
+code C6:CF24-C6:CFA4 m16 x16 t1
+copargs C6:CFA2 +1 bank=86
+code C6:CFA5-C6:CFA9 m16 x16 t1
+code C6:CFA9-C6:D1AA m16 x16 t1
+copargs C6:D1A8 +3 bank=86 code24=0
+code C6:D1AD-C6:D1AF m16 x16 t1
+copargs C6:D1AD +3 bank=86 code24=0
+code C6:D1B2-C6:D1B4 m16 x16 t1
+copargs C6:D1B2 +3 bank=86 code24=0
+code C6:D1B7-C6:D1B9 m16 x16 t1
+copargs C6:D1B7 +1 bank=86
+code C6:D1BA-C6:D1BC m16 x16 t1
+copargs C6:D1BA +3 bank=86 code24=0
+code C6:D1BF-C6:D1C1 m16 x16 t1
+copargs C6:D1BF +2 bank=86
+code C6:D1C3-C6:D1C5 m16 x16 t1
+copargs C6:D1C3 +3 bank=86 code24=0
+code C6:D1C8-C6:D1CA m16 x16 t1
+copargs C6:D1C8 +3 bank=86 code24=0
+code C6:D1CD-C6:D1DA m16 x16 t1
+copargs C6:D1D8 +3 bank=86 code24=0
+code C6:D1DD-C6:D1EA m16 x16 t1
+copargs C6:D1E8 +2 bank=86
+code C6:D1EC-C6:D25C m16 x16 t1
+copargs C6:D25A +3 bank=86 code24=0
+code C6:D25F-C6:D261 m16 x16 t1
+copargs C6:D25F +3 bank=86 code24=0
+code C6:D264-C6:D271 m16 x16 t1
+copargs C6:D26F +3 bank=86 code24=0
+code C6:D274-C6:D281 m16 x16 t1
+copargs C6:D27F +3 bank=86 code24=0
+code C6:D284-C6:D286 m16 x16 t1
+copargs C6:D284 +2 bank=86
+code C6:D288-C6:D28A m16 x16 t1
+copargs C6:D288 +3 bank=86 code24=0
+code C6:D28D-C6:D2A8 m16 x16 t1
+copargs C6:D2A6 +1 bank=86
+code C6:D2A9-C6:D42F m16 x16 t1
+copargs C6:D42D +3 bank=86 code24=0
+code C6:D432-C6:D434 m16 x16 t1
+copargs C6:D432 +3 bank=86 code24=0
+code C6:D437-C6:D439 m16 x16 t1
+copargs C6:D437 +3 bank=86 code24=0
+code C6:D43C-C6:D43E m16 x16 t1
+copargs C6:D43C +3 bank=86 code24=0
+code C6:D441-C6:D443 m16 x16 t1
+copargs C6:D441 +3 bank=86 code24=0
+code C6:D446-C6:D448 m16 x16 t1
+copargs C6:D446 +2 bank=86
+code C6:D44A-C6:D44C m16 x16 t1
+copargs C6:D44A +2 bank=86
+code C6:D44E-C6:D456 m16 x16 t1
+copargs C6:D454 +2 bank=86
+code C6:D458-C6:D460 m16 x16 t1
+copargs C6:D45E +2 bank=86
+code C6:D462-C6:D47D m16 x16 t1
+copargs C6:D47B +2 bank=86
+code C6:D47F-C6:D481 m16 x16 t1
+copargs C6:D47F +3 bank=86 code24=0
+code C6:D484-C6:D486 m16 x16 t1
+copargs C6:D484 +3 bank=86 code24=0
+code C6:D489-C6:D48B m16 x16 t1
+copargs C6:D489 +2 bank=86
+code C6:D48D-C6:D4D8 m16 x16 t1
+code C6:D4E4-C6:D56D m16 x16 t1
+code C6:D56D-C6:D588 m8 x16 t2
+code C6:D588-C6:D58A m16 x16 t1
+copargs C6:D588 +3 bank=86 code24=0
+code C6:D58D-C6:D59B m16 x16 t1
+copargs C6:D599 +3 bank=86 ptr24=0
+code C6:D59E-C6:D5A0 m16 x16 t1
+copargs C6:D59E +1 bank=86
+code C6:D5A1-C6:D5A3 m16 x16 t1
+copargs C6:D5A1 +1 bank=86
+code C6:D5A4-C6:D5CE m16 x16 t1
+copargs C6:D5CC +3 bank=86 ptr24=0
+code C6:D5D1-C6:D5D3 m16 x16 t1
+copargs C6:D5D1 +1 bank=86
+code C6:D5D4-C6:D5E2 m16 x16 t1
+copargs C6:D5E0 +1 bank=86
+code C6:D5E3-C6:D5F2 m16 x16 t1
+copargs C6:D5F0 +1 bank=86
+code C6:D5F3-C6:D608 m16 x16 t1
+copargs C6:D606 +2 bank=86
+code C6:D60A-C6:D60E m16 x16 t1
+copargs C6:D60C +1 bank=86
+code C6:D60F-C6:D613 m16 x16 t1
+copargs C6:D611 +2 bank=86
+code C6:D615-C6:D619 m16 x16 t1
+copargs C6:D617 +2 bank=86
+code C6:D61B-C6:D625 m16 x16 t1
+copargs C6:D623 +1 bank=86
+code C6:D626-C6:D635 m16 x16 t1
+copargs C6:D633 +2 bank=86
+code C6:D637-C6:D639 m16 x16 t1
+copargs C6:D637 +1 bank=86
+code C6:D63A-C6:D647 m16 x16 t1
+copargs C6:D645 +2 bank=86
+code C6:D649-C6:D667 m16 x16 t1
+copargs C6:D665 +3 bank=86 code24=0
+code C6:D66A-C6:D67C m16 x16 t1
+copargs C6:D67A +3 bank=86 ptr24=0
+code C6:D67F-C6:D681 m16 x16 t1
+copargs C6:D67F +1 bank=86
+code C6:D682-C6:D6AA m16 x16 t1
+copargs C6:D6A8 +1 bank=86
+code C6:D6AB-C6:D6B2 m16 x16 t1
+copargs C6:D6B0 +2 bank=86
+code C6:D6B4-C6:D6D2 m16 x16 t1
+copargs C6:D6D0 +3 bank=86 code24=0
+code C6:D6D5-C6:D6E7 m16 x16 t1
+copargs C6:D6E5 +3 bank=86 ptr24=0
+code C6:D6EA-C6:D6EC m16 x16 t1
+copargs C6:D6EA +4 bank=86 ptr24=1
+code C6:D6F0-C6:D6F2 m16 x16 t1
+copargs C6:D6F0 +1 bank=86
+code C6:D6F3-C6:D701 m16 x16 t1
+copargs C6:D6FF +1 bank=86
+code C6:D702-C6:D728 m16 x16 t1
+copargs C6:D726 +3 bank=86 code24=0
+code C6:D72B-C6:D74C m16 x16 t1
+copargs C6:D74A +3 bank=86 ptr24=0
+code C6:D74F-C6:D751 m16 x16 t1
+copargs C6:D74F +4 bank=86 ptr24=1
+code C6:D755-C6:D757 m16 x16 t1
+copargs C6:D755 +1 bank=86
+code C6:D758-C6:D777 m16 x16 t1
+copargs C6:D775 +1 bank=86
+code C6:D778-C6:D785 m16 x16 t1
+copargs C6:D783 +1 bank=86
+code C6:D786-C6:D793 m16 x16 t1
+copargs C6:D791 +1 bank=86
+code C6:D794-C6:D7A1 m16 x16 t1
+copargs C6:D79F +1 bank=86
+code C6:D7A2-C6:D7AF m16 x16 t1
+copargs C6:D7AD +1 bank=86
+code C6:D7B0-C6:D7BD m16 x16 t1
+copargs C6:D7BB +1 bank=86
+code C6:D7BE-C6:D84A m16 x16 t1
+copargs C6:D848 +1 bank=86
+code C6:D84B-C6:D863 m16 x16 t1
+copargs C6:D861 +1 bank=86
+code C6:D864-C6:D86C m16 x16 t1
+code C6:D86C-C6:D917 m16 x16 t1
+copargs C6:D915 +3 bank=86 code24=0
+code C6:D91A-C6:D91C m16 x16 t1
+copargs C6:D91A +2 bank=86
+code C6:D91E-C6:D920 m16 x16 t1
+copargs C6:D91E +2 bank=86
+code C6:D922-C6:D956 m16 x16 t1
+copargs C6:D954 +2 bank=86
+code C6:D958-C6:D95A m16 x16 t1
+copargs C6:D958 +2 bank=86
+code C6:D95C-C6:D990 m16 x16 t1
+copargs C6:D98E +2 bank=86
+code C6:D992-C6:D994 m16 x16 t1
+copargs C6:D992 +2 bank=86
+code C6:D996-C6:D9CA m16 x16 t1
+copargs C6:D9C8 +2 bank=86
+code C6:D9CC-C6:D9CE m16 x16 t1
+copargs C6:D9CC +2 bank=86
+code C6:D9D0-C6:DA04 m16 x16 t1
+copargs C6:DA02 +2 bank=86
+code C6:DA06-C6:DA08 m16 x16 t1
+copargs C6:DA06 +2 bank=86
+code C6:DA0A-C6:DA3E m16 x16 t1
+copargs C6:DA3C +2 bank=86
+code C6:DA40-C6:DA42 m16 x16 t1
+copargs C6:DA40 +3 bank=86 code24=0
+code C6:DA45-C6:DB69 m16 x16 t1
+copargs C6:DB67 +3 bank=86 code24=0
+code C6:DB6C-C6:DB6E m16 x16 t1
+copargs C6:DB6C +3 bank=86 code24=0
+code C6:DB71-C6:DB73 m16 x16 t1
+copargs C6:DB71 +2 bank=86
+code C6:DB75-C6:DB77 m16 x16 t1
+copargs C6:DB75 +3 bank=86 code24=0
+code C6:DB7A-C6:DB92 m16 x16 t1
+copargs C6:DB90 +2 bank=86
+code C6:DB94-C6:DB96 m16 x16 t1
+copargs C6:DB94 +3 bank=86 code24=0
+code C6:DB99-C6:DC4E m16 x16 t1
+copargs C6:DC4C +3 bank=86 code24=0
+code C6:DC51-C6:DC53 m16 x16 t1
+copargs C6:DC51 +1 bank=86
+code C6:DC54-C6:DC56 m16 x16 t1
+copargs C6:DC54 +3 bank=86 code24=0
+code C6:DC59-C6:DC5B m16 x16 t1
+copargs C6:DC59 +2 bank=86
+code C6:DC5D-C6:DC5F m16 x16 t1
+copargs C6:DC5D +3 bank=86 code24=0
+code C6:DC62-C6:DC64 m16 x16 t1
+copargs C6:DC62 +2 bank=86
+code C6:DC66-C6:DC68 m16 x16 t1
+copargs C6:DC66 +3 bank=86 code24=0
+code C6:DC6B-C6:DC6D m16 x16 t1
+copargs C6:DC6B +3 bank=86 code24=0
+code C6:DC70-C6:DC72 m16 x16 t1
+copargs C6:DC70 +2 bank=86
+code C6:DC74-C6:DC76 m16 x16 t1
+copargs C6:DC74 +8 bank=86
+code C6:DC7E-C6:DCA3 m16 x16 t1
+copargs C6:DCA1 +2 bank=86
+code C6:DCA5-C6:DCBC m16 x16 t1
+copargs C6:DCBA +3 bank=86 ptr24=0
+code C6:DCBF-C6:DCC1 m16 x16 t1
+copargs C6:DCBF +1 bank=86
+code C6:DCC2-C6:DCF0 m16 x16 t1
+copargs C6:DCEE +2 bank=86
+code C6:DCF2-C6:DD01 m16 x16 t1
+copargs C6:DCFF +2 bank=86
+code C6:DD03-C6:DD1F m16 x16 t1
+copargs C6:DD1D +3 bank=86 code24=0
+code C6:DD22-C6:DD31 m16 x16 t1
+copargs C6:DD2F +3 bank=86 ptr24=0
+code C6:DD34-C6:DD36 m16 x16 t1
+copargs C6:DD34 +4 bank=86 ptr24=1
+code C6:DD3A-C6:DD3C m16 x16 t1
+copargs C6:DD3A +1 bank=86
+code C6:DD3D-C6:DD5D m16 x16 t1
+copargs C6:DD5B +2 bank=86
+code C6:DD5F-C6:DD65 m16 x16 t1
+copargs C6:DD63 +2 bank=86
+code C6:DD67-C6:DD6D m16 x16 t1
+copargs C6:DD6B +2 bank=86
+code C6:DD6F-C6:DD74 m16 x16 t1
+code C6:DD74-C6:DD87 m16 x16 t1
+copargs C6:DD85 +1 bank=86
+code C6:DD88-C6:DE4E m16 x16 t1
+copargs C6:DE4C +3 bank=86 code24=0
+code C6:DE51-C6:DE59 m16 x16 t1
+copargs C6:DE57 +3 bank=86 code24=0
+code C6:DE5C-C6:DE5E m16 x16 t1
+copargs C6:DE5C +2 bank=86
+code C6:DE60-C6:DE62 m16 x16 t1
+copargs C6:DE60 +3 bank=86 code24=0
+code C6:DE65-C6:DE6D m16 x16 t1
+copargs C6:DE6B +3 bank=86 code24=0
+code C6:DE70-C6:DE72 m16 x16 t1
+copargs C6:DE70 +2 bank=86
+code C6:DE74-C6:DE76 m16 x16 t1
+copargs C6:DE74 +3 bank=86 code24=0
+code C6:DE79-C6:DE81 m16 x16 t1
+copargs C6:DE7F +3 bank=86 code24=0
+code C6:DE84-C6:DE86 m16 x16 t1
+copargs C6:DE84 +3 bank=86 code24=0
+code C6:DE89-C6:DE9F m16 x16 t1
+copargs C6:DE9D +3 bank=86 code24=0
+code C6:DEA2-C6:DEA4 m16 x16 t1
+copargs C6:DEA2 +2 bank=86
+code C6:DEA6-C6:DEBC m16 x16 t1
+copargs C6:DEBA +2 bank=86
+code C6:DEBE-C6:DEC0 m16 x16 t1
+copargs C6:DEBE +3 bank=86 code24=0
+code C6:DEC3-C6:DFEC m16 x16 t1
+copargs C6:DFEA +2 bank=86
+code C6:DFEE-C6:DFF0 m16 x16 t1
+copargs C6:DFEE +2 bank=86
+code C6:DFF2-C6:E003 m16 x16 t1
+copargs C6:E001 +3 bank=86 code24=0
+code C6:E006-C6:E008 m16 x16 t1
+copargs C6:E006 +2 bank=86
+code C6:E00A-C6:E00C m16 x16 t1
+copargs C6:E00A +3 bank=86 code24=0
+code C6:E00F-C6:E011 m16 x16 t1
+copargs C6:E00F +2 bank=86
+code C6:E013-C6:E015 m16 x16 t1
+copargs C6:E013 +3 bank=86 code24=0
+code C6:E018-C6:E01A m16 x16 t1
+copargs C6:E018 +2 bank=86
+code C6:E01C-C6:E01E m16 x16 t1
+copargs C6:E01C +3 bank=86 code24=0
+code C6:E021-C6:E023 m16 x16 t1
+copargs C6:E021 +2 bank=86
+code C6:E025-C6:E027 m16 x16 t1
+copargs C6:E025 +3 bank=86 code24=0
+code C6:E02A-C6:E02C m16 x16 t1
+copargs C6:E02A +2 bank=86
+code C6:E02E-C6:E030 m16 x16 t1
+copargs C6:E02E +3 bank=86 code24=0
+code C6:E033-C6:E035 m16 x16 t1
+copargs C6:E033 +2 bank=86
+code C6:E037-C6:E039 m16 x16 t1
+copargs C6:E037 +3 bank=86 code24=0
+code C6:E03C-C6:E03E m16 x16 t1
+copargs C6:E03C +3 bank=86 code24=0
+code C6:E041-C6:E043 m16 x16 t1
+copargs C6:E041 +2 bank=86
+code C6:E045-C6:E047 m16 x16 t1
+copargs C6:E045 +2 bank=86
+code C6:E049-C6:E04B m16 x16 t1
+copargs C6:E049 +8 bank=86
+code C6:E053-C6:E05B m16 x16 t1
+copargs C6:E059 +2 bank=86
+code C6:E05D-C6:E066 m16 x16 t1
+copargs C6:E064 +2 bank=86
+code C6:E068-C6:E071 m16 x16 t1
+copargs C6:E06F +2 bank=86
+code C6:E073-C6:E085 m16 x16 t1
+copargs C6:E083 +3 bank=86 ptr24=0
+code C6:E088-C6:E08A m16 x16 t1
+copargs C6:E088 +4 bank=86 ptr24=1
+code C6:E08E-C6:E090 m16 x16 t1
+copargs C6:E08E +1 bank=86
+code C6:E091-C6:E0DA m16 x16 t1
+code C6:E0DA-C6:E0FC m16 x16 t2
+copargs C6:E0FA +2 bank=86
+code C6:E0FE-C6:E114 m16 x16 t2
+code C6:E114-C6:E1E1 m16 x16 t1
+code C6:E221-C6:E259 m16 x16 t1
+copargs C6:E257 +2 bank=86
+code C6:E25B-C6:E2B0 m16 x16 t1
+copargs C6:E2AE +2 bank=86
+code C6:E2B2-C6:E2CF m16 x16 t1
+copargs C6:E2CD +2 bank=86
+code C6:E2D1-C6:E2EE m16 x16 t1
+copargs C6:E2EC +3 bank=86 ptr24=0
+code C6:E2F1-C6:E2F3 m16 x16 t1
+copargs C6:E2F1 +1 bank=86
+code C6:E2F4-C6:E471 m16 x16 t1
+copargs C6:E46F +2 bank=86
+code C6:E473-C6:E475 m16 x16 t1
+copargs C6:E473 +2 bank=86
+code C6:E477-C6:E490 m16 x16 t1
+copargs C6:E486 +0 bank=86 end
+copargs C6:E48E +2 bank=86
+code C6:E492-C6:E494 m16 x16 t1
+copargs C6:E492 +2 bank=86
+code C6:E496-C6:E4CC m16 x16 t1
+copargs C6:E4A5 +0 bank=86 end
+copargs C6:E4CA +2 bank=86
+code C6:E4CE-C6:E523 m16 x16 t1
+copargs C6:E4FC +0 bank=86 end
+copargs C6:E521 +2 bank=86
+code C6:E525-C6:E55E m16 x16 t1
+copargs C6:E55C +0 bank=86 end
+code C6:E563-C6:E565 m16 x16 t1
+copargs C6:E563 +1 bank=86
+code C6:E566-C6:E5AA m16 x16 t1
+code C6:E5AF-C6:E5B1 m16 x16 t1
+copargs C6:E5AF +1 bank=86
+code C6:E5B2-C6:E5FA m16 x16 t1
+code C6:E5FF-C6:E601 m16 x16 t1
+copargs C6:E5FF +1 bank=86
+code C6:E602-C6:E64A m16 x16 t1
+code C6:E64F-C6:E651 m16 x16 t1
+copargs C6:E64F +1 bank=86
+code C6:E652-C6:E69A m16 x16 t1
+code C6:E69A-C6:E7EE m16 x16 t2

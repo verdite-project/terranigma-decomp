@@ -100,7 +100,7 @@ The status display shows one picture at a time, that of the highest bit.
 `Carried_Main` is one actor for all things. `liftedKind` is a record of five bytes that says what is in the hands, and `playerState` has `PS_HOLDS`. The body script of each step also gives the thing its script (`Carried_SetScript`),
 so the thing always moves with the pose. Throws: standing or walking, running, in a jump, in a run jump.
 
-A chest is a record in the table at D9:D859, one list for each map: x, y, flags, item word, own flag; $FF ends the list. Bit 7 of the flags adds a word with a flag that must be set, bit 6 a second item and a flag that chooses between them, so a
+A chest is a record in the table `Map_Chests` (D9:D859, [formats/mapdata.md](formats/mapdata.md)), one list for each map: x, y, flags, item word, own flag; $FF ends the list. Bit 7 of the flags adds a word with a flag that must be set, bit 6 a second item and a flag that chooses between them, so a
 record has 7, 9 or 11 bytes. Bit 15 of the item word = money. Opened chests are flags from $8500 on (`chestFlag`).
 
 ## Travel over the world
@@ -110,9 +110,9 @@ Map 2 is the world on foot and by ship, map 5 the flights. Flags say what is und
 | Way | Scripts | Data |
 |---|---|---|
 | on foot | `WorldWalk_..`, `WorldWalkPose_..` | A on a tile $90-$9F asks for the plane (`World_RequestPlane`) |
-| ship | `WorldShip_..`; by itself on a route: `WorldRoute_Begin`, `WorldRoute_Step` | ports D9:FAF3, 14 bytes each; routes D9:FCFA, legs of tiles and direction, $FFFF, then the map change |
-| plane | `WorldPlane_..` | landing places D9:FADA, 8 bytes each. `planeHeight` 0 to 2 with R and L, `planeSpeed` with Y and B |
-| bird | `WorldBird_..` | flights D9:FD2C. It steers itself: 32 headings, `birdHeading`, one step at a time |
+| ship | `WorldShip_..`; by itself on a route: `WorldRoute_Begin`, `WorldRoute_Step` | ports `World_Ports`, 14 bytes each; routes `World_Routes`, legs of tiles and direction, $FFFF, then the map change |
+| plane | `WorldPlane_..` | landing places `World_Landings`, 8 bytes each. `planeHeight` 0 to 2 with R and L, `planeSpeed` with Y and B |
+| bird | `WorldBird_..` | flights `World_Flights`. It steers itself: 32 headings, `birdHeading`, one step at a time |
 
 `World_FindPort` could send the ship to a map of its own for each port. In this ROM all sixteen records name map 0, so it never does.
 

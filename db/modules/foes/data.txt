@@ -1,0 +1,4 @@
+# Types of the tables of the module foes. Format: docs/database.md of the toolkit.
+D9:A42F-D9:A43B words cols=6       # Boss_Shadowkeeper_LampRows
+D9:A81C-D9:A823 bytes cols=7       # Boss_Shadowkeeper_LampMasks
+D9:B7C9-D9:B7CF words cols=3       # Boss_WarMachine_FootBits

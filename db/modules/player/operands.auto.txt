@@ -95,5 +95,5 @@ C7:96CD .loword(Extra_FramesF287D9)  # ptrimm, trace.txt:912
 C7:96D5 .loword(Extra_FramesF287D9)  # ptrimm, trace.txt:913
 C7:96DD .loword(Extra_FramesF287D9)  # ptrimm, trace.txt:914
 C7:970A .loword(Extra_TilesE6C278)  # ptrimm, trace.txt:915
-C7:C863 .loword(data_D9D859)  # ptrimm, trace.txt:920
+C7:C863 .loword(Map_Chests)  # ptrimm, trace.txt:920
 C7:C915 .loword(Player_CrawlStart)  # ptrimm, trace.txt:1962

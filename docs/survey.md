@@ -65,7 +65,7 @@ All of it is tier 1: `trace.py` reports 0 bytes of tier 2 and 3 and 0 operand-wi
 |---|---|---|
 | C0 | packed data | vectors' entry points (8000-8016, run in bank 00), the engine ([engine.md](engine.md)), ROM header |
 | C1 | packed data | table of the exits of each map (81:8000, 1110 words), their lists up to F3EE (`tools/game/tables.py`), a small table without a reader, sines (F422: 320 bytes, 256 steps; F562: 640 words, 512 steps) |
-| C2, C3 | packed data | actor lists and map names (C2:8000-E96D, C3:8000-EB8C), graphics sets behind them |
+| C2, C3 | packed data | actor lists and map names (C2:8000-E96D, C3:8000-EB8C), graphics sets behind them: module `maplists` |
 | C4 | packed data | scripts of the player |
 | C5 | packed data | text windows (85:869B, 85:915A), menus, fights (C5:D319, D3A4), status display, NMI (C5:FA27) |
 | C6 | packed data | pads, multiply and divide, unpacker (86:83BE), start-up (86:B8D6), sound upload (`sound` module), scene loader (86:9010) with its two tables of addresses (86:959C, 86:A28C) |
@@ -75,7 +75,7 @@ All of it is tier 1: `trace.py` reports 0 bytes of tier 2 and 3 and 0 operand-wi
 | CE, CF | packed data | scripts of the enemies and bosses ([enemies.md](enemies.md)) |
 | D0, D1, D3-D8 | packed data | scripts of the maps with their texts |
 | D2 | data | tables of texts (92:81A4, 8EA4, C5CD, C793, D2BB), map regions with their names (92:BC4B), the menus (92:C407), little code |
-| D9 | data | a few long scripts, data of the scene (99:C2AE, 99:F046), song table (D9:F9EE) |
+| D9 | data | enemies and bosses of the towers (`foes`), tables by map number (`maplists`: D9:C2AE), song table (D9:F9EE) |
 | DA-FF | packed data, songs, samples | the same |
 
 "Packed data" means that graphics sets of the actors or scene data name addresses there; `python tools/game/survey.py --packed` prints the range for each bank. What each piece holds is the business of the format documents.
@@ -150,7 +150,7 @@ These half banks move in none of the builds `rotate`, `rotate=256` and `pad=16,d
 | D9:0000, DB:8000 | world map, `fixed` |
 | DD:8000, DE:8000, E1:8000, E2:8000, F5:0000 | one unit or one object fills the half bank |
 | FA:8000, FB:8000, FC:8000, FD:8000-FD:8D37 | the stream of samples starts in FA and goes on at $8000 of each bank (C6:AB1E); a file of its own holds the end of it, so that the rest of FD moves |
-| F7:8000, F8:8000 | no reader is known, so nothing can go wrong there |
+| F7:8000, F8:8000 | font of the Japanese edition (`Font_Kanji1`, `Font_Kanji2`); no reader is known, so nothing can go wrong there |
 | FE:0000, FF:0000 | filler |
 
 ## Code that nothing reaches

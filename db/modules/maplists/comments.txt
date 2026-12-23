@@ -1,0 +1,27 @@
+# Comments of the module maplists.
+# <address> head|pre|eol <text>
+D9:E507 head Sets of 15 bytes for the maps: map, address of the set in MapExtra_Values; a negative map ends the list.
+D9:E507 head Copied to mapExtraValues by MapExtra_LoadScript; no reader of that copy is known.
+D9:E8E1 head 27 sets of 15 bytes, meaning unknown (see MapExtra_ValuesOfMap).
+D9:FD98 head Left over: the last 71 bytes of World_Flights (flights 3-8) as they were when an entry stood one byte further on.
+D9:FD98 head Flights 9 and higher would read here; no script asks for them.
+D9:FDE0 head Not read by anything: zeros with single bits set. The build may take its zeros as room for the tables in front.
+C1:F3EE head Not read by anything: a table of map number, 0 and address, ended by $FFFF, with two lists of 6-byte
+C1:F3EE head records (two places in blocks, sizes in pixels, a word) for the maps $01E and $04D.
+C1:FA62 head Not read by anything: the end of the sine of 512 steps (from C1:F831 on) a second time.
+C1:FC93 head Not read by anything: zeros with single bits set. Room for more exits.
+C2:8000 head For each map the address of its list in this bank, or 0. A map that exists has its list either here or in
+C2:8000 head MapActors_Table2 (Map_SpawnActors). A list: 2 bytes of header, entries up to $FF, name of the map
+C2:8000 head (docs/formats/maplists.md).
+C3:8000 head The same as MapActors_Table1 for the lists in this bank.
+C2:E96D head Graphics sets that the actor lists name, one behind the other; Gfx_LoadRecord reads one. Four parts, each
+C2:E96D head may be the word $FFFF for nothing. Frames: address (packed), 2 bytes, the first with the place of the
+C2:E96D head movement table in its low 3 bits of the high half. Movement: address (packed); missing when that place is
+C2:E96D head 2. Colours: a byte, with bit 7 a number in Gfx_CommonPalettes, else an address behind it; then a byte and
+C2:E96D head a word. Tiles: 3 bytes, address; with bit 7 of the third byte one byte instead, the offset of an entry of
+C2:E96D head Gfx_CommonTiles.
+C2:F327 head A word $FFFF between two sets; no list names it.
+C2:F978 head Not read by anything: zeros with single bits set. The build may take them as room.
+C3:EB8C head Goes on from bank C2 with the next number: see ActorGfx_000.
+C3:F941 head Not read by anything: the end of the last set a second time.
+C3:F94B head Not read by anything: zeros with single bits set. The build may take them as room.
