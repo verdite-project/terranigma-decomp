@@ -45,3 +45,8 @@ C7:8F23 .loword(~AF_HIDDEN)
 C7:8F2C AF2_SORT_LAST
 C7:8F67 .loword(~AF_HIDDEN)
 C7:8F70 AF2_SORT_LAST
+# the number of a song * 4 is the index, and song 1 is the first of the table
+C7:883D $800000 | ($3FFFFF & (Sound_SongTable-4))
+C7:8845 $800000 | ($3FFFFF & (Sound_SongTable-2))
+C7:889B $800000 | ($3FFFFF & (Sound_SongTable-4))
+C7:88A3 $800000 | ($3FFFFF & (Sound_SongTable-2))

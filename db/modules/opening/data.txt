@@ -1,0 +1,2 @@
+# Data of the module opening. Format: docs/database.md of the toolkit.
+C6:F4B5-C6:F535 words cols=8

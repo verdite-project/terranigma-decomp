@@ -160,11 +160,11 @@ C5:E796 head $1C.
 C5:E7AE head Makes windowMap empty but for the frame of the screen, draws the status display on maps with fights, and
 C5:E7AE head copies the map to VRAM $6800 (forced blank). Not on maps with MAPF_4000 or MAPF_NO_STATUS. Any widths; D =
 C5:E7AE head 0, DB = $81. Keeps P, X; clobbers A, Y.
-C5:E82F head Draws the frame of the display for statusLayout from the stored maps at CD:2CF5 into windowMap; when the
+C5:E82F head Draws the frame of the display for statusLayout from Status_FrameCells into windowMap; when the
 C5:E82F head layout has changed it clears the old places first. Then all values anew (Status_Update). Layout 0: left and
 C5:E82F head right upper corner, 1 and 3: two rows at the top, 2: two rows at the bottom, which are also put into
 C5:E82F head savedStatusMap. Any widths, DB = $81. Keeps P, X; clobbers A, Y.
-C5:E976 head For each layout the offset of its record from here; a record is source (from CD:2CF5), destination (in
+C5:E976 head For each layout the offset of its record from here; a record is source (from Status_FrameCells), destination (in
 C5:E976 head windowMap), bytes.
 C5:E996 head Empty cells for the frame: blank tile $2820.
 C5:E9D6 head The status display, once a frame: gives one point of pendingLife (sound $29 every 4 frames), tests for a new
@@ -278,7 +278,7 @@ CD:B841 head Maps with extra pictures: map (word), packed pictures (far address)
 CD:B841 head one entry.
 CD:B848 head Script of an actor that a map starts (C4:A12E): for a map in MapExtra_PicturesOfMap it unpacks the pictures
 CD:B848 head to 7E:5000 and copies them to 7F:E000, unless mapExtraPictures says that they are there; then it copies the
-CD:B848 head 15 bytes for the map from the list D9:E507 to mapExtraValues. Deletes itself. In: 16-bit A and index, D = 0,
+CD:B848 head 15 bytes for the map from MapExtra_ValuesOfMap to mapExtraValues. Deletes itself. In: 16-bit A and index, D = 0,
 CD:B848 head DB = $81, X = actor. Nothing was found that reads either of the two.
 CD:B907 head The same actor without anything to do: only deletes itself.
 CD:B90A head Map changes that a script takes by number (Cop_ChangeMapByTable). Number 0 is empty.

@@ -37,7 +37,8 @@ def record(rom, job, state, out):
     os._exit(0)
 
 
-def one(job, name, rom, states, folder):
+def play(job, name, rom, states, folder):
+    """[frames x bytes of VRAM, CGRAM, OAM] of the job on the original and on `rom`, both named in `states`."""
     arrays = []
     for tag, r in (("base", os.path.join(ROOT, "baserom.sfc")), (name, rom)):
         out = os.path.join(folder, "%s.%s.npy" % (job["id"], tag))
@@ -45,19 +46,25 @@ def one(job, name, rom, states, folder):
         subprocess.run([sys.executable, os.path.abspath(__file__), "--record", r, json.dumps(job), state, out], check=True)
         arrays.append(np.load(out))
         os.remove(out)
-    a, b = arrays
+    return arrays
+
+
+def place(at):
+    """Column of such an array -> (memory, address)"""
+    for mem, size in SIZES:
+        if at < size:
+            return mem, at
+        at -= size
+
+
+def one(job, name, rom, states, folder):
+    a, b = play(job, name, rom, states, folder)
     n = min(len(a), len(b))
     diff = a[:n] != b[:n]
     out = []
     for i in np.flatnonzero(diff.any(axis=0)):
-        at, rest = int(i), None
-        for mem, size in SIZES:
-            if at < size:
-                rest = mem, at
-                break
-            at -= size
         f = int(np.argmax(diff[:, i]))
-        out.append((rest[0], rest[1], int(diff[:, i].sum()), f, int(a[f, i]), int(b[f, i])))
+        out.append((*place(int(i)), int(diff[:, i].sum()), f, int(a[f, i]), int(b[f, i])))
     return job["id"], out
 
 

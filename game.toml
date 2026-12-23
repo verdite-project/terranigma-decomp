@@ -25,6 +25,7 @@ numbers = 2048     # build/ holds the generated source, not git: data without a 
 [emulator]
 wram_exclude = "inputs/wram_exclude.txt"   # pages that hold addresses of the code: learned from the rotated ROM
 boot = ["inputs/start.inp"]
+sample = "tools/emu/joblists/sample.txt"   # jobs for every day: make sample
 
 [plugins]
 emulator = "tools/game/emu.py"

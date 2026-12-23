@@ -12,5 +12,5 @@ CD:895B-CD:8985 ptr24 to=code      # Map_LeaveScripts
 CD:8985-CD:89C1 words cols=2       # Map_ArrivalShifts
 CD:89C1-CD:89C9 bytes cols=8       # Map_LeaveDelays
 CD:9790-CD:979F bytes cols=15      # Item_PlacesOfFirst
-CD:A078-CD:A07F bytes cols=8       # Map_BitMasks
+CD:A078-CD:A080 bytes cols=8       # Map_BitMasks
 CD:AED2-CD:AEE2 bytes cols=16      # Follow_AnimKinds

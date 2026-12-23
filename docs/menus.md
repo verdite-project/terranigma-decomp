@@ -17,7 +17,7 @@ Module `menu`: the box that Select opens, with its rooms, windows and doors; the
 | cursor, cursor_moves, worn_mark | C5:C675, CB47, D0A3 | the cursor, its flight, the mark on what is worn |
 | door_leaves, doors | C5:C784, CCC5 | the doors and the way through them |
 | trash_rules, item_icons | C5:CEE8, CF36 | what cannot be thrown away; pictures of the things |
-| plan_picture | CD:A07F | draws the plan, finds rooms and areas |
+| plan_picture | CD:A080 | draws the plan, finds rooms and areas |
 | save_ram | CD:A6FB | saved games: write, read, copy, check |
 
 `python tools/show.py --unnamed menu` prints the names that are missing: 0.
@@ -124,7 +124,7 @@ bands behind the options and the status page, 7E:3F00 the blocks of the icons.
 - `Save_Read` does not try the second copy.
 - `Menu_LoadScreen` with 6, 7 or 8 would crash; nobody passes these. Number 11 is a second entry for the closing loader and is not used.
 - The table of the item scripts (CD:C71C) has 11 entries, $10 to $1A. $1B to $2F have a placeholder as their name; the menu lets the player use one, and the game crashes.
-- No path leads to the BRK at C5:CED2. The byte at CD:A07F is not read.
+- No path leads to the BRK at C5:CED2.
 
 ## Runs
 

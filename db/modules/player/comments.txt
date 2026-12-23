@@ -926,7 +926,7 @@ C7:9313 head another talk routine in the actor's bank, else one of the short ref
 C7:9313 head routine ends with RTL and comes back to local talked (the pushed address).
 C7:939A head The chest cannot be opened (its first flag is clear), or a thing is already lifted: back to
 C7:939A head Player_ReturnControl.
-C7:939E head In: X = record of the chest (offset at D9:D859), $00 = kind from Cell_FindUsable: 0 = a thing to
+C7:939E head In: X = record of the chest (offset in Map_Chests), $00 = kind from Cell_FindUsable: 0 = a thing to
 C7:939E head lift, the tile number at $01; 1 = chest on the ground, 2 = chest in front (tile $F0); 3 = plate
 C7:939E head (Player_PushPlateUp). $02 bit 15 = the chest stands behind a wall edge.
 C7:939E head Chest: PS_LOCKED, stunTimer $300. The record: x, y, flags, then with bit 7 of the flags a flag that

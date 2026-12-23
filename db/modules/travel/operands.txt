@@ -37,3 +37,5 @@ C4:FBF7 MAPF_WATER_VEHICLE
 C4:FC0B .loword(~AF_HIDDEN)
 C4:FC34 MAPF_WATER_VEHICLE
 C4:FCAE MAPF_WATER_VEHICLE
+# behind the end mark of a route, which routeRecord has already passed
+C4:FCFE $800000 | ($3FFFFF & (World_Routes-1))

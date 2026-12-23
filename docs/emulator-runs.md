@@ -7,12 +7,23 @@ Everything below works from the tracked files, the ROM (`baserom.sfc`) and `make
 ## In short
 
 ```
-python tools/emu/mkstate.py --rom baserom.sfc --states build/emu/states     # the start states of the jobs (13 s)
+make sample                     # 59 jobs on the original and on two moved ROMs, about 3 minutes (3 and a half in a clean clone, where the original has to be played too)
+make milestone                  # 452 jobs, 10 to 15 minutes
 python tools/emu/jobcmp.py lint tools/emu/joblists/maps.jsonl               # checks a list without an emulator
 ```
 
-A short sample for every day and one for milestones are not chosen yet: `jobcmp.py sample` wants the result of the
-original for every job of the lists, and the full lists have been compared in part only (below).
+Both build the ROMs `rot` and `pad`, make the start states, play the jobs with 8 emulators and end with one line per ROM: identical, shifted, explained, different
+([below](#three-verdicts)). Exit status 0: no job is different and each did what it has to do. A run that was stopped goes on with the same command.
+
+| list | jobs | frames per ROM | code bytes run | of those of all lists |
+|---|---:|---:|---:|---:|
+| `sample.txt` | 59 | 49,747 | 105,293 | 63 % |
+| `milestone.txt` | 452 | 308,751 | 160,391 | 96 % |
+| all | 1,957 | 1,241,840 | 166,259 | |
+
+`python tools/emu/jobcmp.py sample tools/emu/joblists/{maps,flags,extra,legit,menu,spells}.jsonl --states build/cmp/states --out FILE --jobs N` chose them
+(N = 55 and 450; it prints these numbers) from the stored results of the original for all jobs: first the cheapest jobs that show every kind of action, then those that run the most new code per frame.
+The lines `by hand` in the two files are jobs that show something which the choice does not look for; the code bytes are without them. How many wrong pointers the lists would find has not been measured (`faults.py`).
 
 ## Input scripts
 
@@ -38,10 +49,12 @@ them, because each moved ROM would have to play the whole script first.
 |---|---:|---:|---|---|
 | `maps.jsonl` | 911 | 546,600 | forced | one per map that has a list of actors: the game's own map change to the first door that leads there, armed; then from one actor to the next |
 | `flags.jsonl` | 911 | 546,600 | forced | the same with three in eight of the story flags set at random |
-| `extra.jsonl` | 86 | 63,960 | forced | the menu (12), every item (53), fights with eight weapons, the maps of eight strong enemies, loading, copying and erasing saved games, the title sequence, a defeat |
+| `extra.jsonl` | 86 | 63,960 | forced | the menu (12), every item (53), fights with eight weapons (strength 64, so that each is won), the maps of eight strong enemies, loading, copying and erasing saved games, the title sequence, a defeat |
 | `legit.jsonl` | 7 | 6,100 | legit | from the start states with nothing but the pad |
+| `menu.jsonl` | 27 | 29,540 | forced | the rooms of the box, a shop ([menus.md](menus.md)) |
+| `spells.jsonl` | 15 | 19,500 | forced | the 15 spells ([battle.md](battle.md)) |
 
-`python tools/emu/joblists/make.py` prints the first three number columns; `python tools/emu/jobcmp.py lint LIST` checks a list.
+`python tools/emu/joblists/make.py` prints the first three number columns of its four lists; `python tools/emu/jobcmp.py lint LIST` checks a list.
 
 `legit` means that only the pad was used: what such a run shows can happen in the game. Everything that begins with an
 action or writes to work RAM is `forced`: it shows what the code does when it is started, not that a player gets there.
@@ -49,7 +62,7 @@ The two coverage sets are kept in separate files, `merged.cov.tsv` and `merged_f
 
 Every job with an action has a requirement that proves it: the map ran with the change to it finished, the thing is
 in the bag, the menu's own loop ran, experience was won, the enemy with that number was there,
-the list of saved games and then the saved room ran. Three maps (15F, 1EB, 3FB) ask for the next one before the change to them is over; there the next one has to run (`PASSES_ON`). A job whose requirement is not met has failed, whatever else it did.
+the list of saved games and then the saved room ran. Three maps (15F, 1EB, 3FB; with the flags of its job also 005) ask for the next one before the change to them is over; there the next one has to run (`PASSES_ON`). A job whose requirement is not met has failed, whatever else it did.
 
 ### Maps
 
@@ -60,45 +73,70 @@ the corner, where the player may stand outside of the picture.
 ## How much of the code runs
 
 ```
-for s in start walk scout story; do python tools/emu/run.py --rom baserom.sfc --inputs inputs/$s.inp --name $s --trace; done
-for l in maps flags extra legit; do mkdir -p build/emu/batch/$l; cp tools/emu/joblists/$l.jsonl build/emu/batch/$l/jobs.jsonl
-    python tools/emu/batch.py run $l --workers 4; done
-python tools/emu/coverage.py merge; python tools/emu/coverage.py report
+for l in maps flags extra legit menu spells; do
+    python tools/emu/jobcmp.py run tools/emu/joblists/$l.jsonl build/cmp/base/$l --states build/cmp/states --workers 8; done
+python tools/emu/joblists/coderun.py build/cmp/base/*
 ```
 
-The long ones are `story.inp` (14 minutes traced) and the lists `maps` and `flags` (about 50 minutes each with three
-workers). A batch can be stopped (`build/emu/batch/NAME/STOP`) and goes on with the same command. Do not make start states
-while a batch runs: a job whose state is missing at that moment goes on from the job before it.
+Without `--b` only the original is played; `maps` and `flags` take 7 to 8 minutes each. Of the 291,234 bytes of code in the code map 166,240 ran (57.1 %). `coderun.py` prints the share of each module; the large ones:
 
-Of the 81,314 bytes of code in the code map at 5481e7f these ran:
+| Modules | Share |
+|---|---|
+| `world`, `sound`, `menu` | 95 to 100 % |
+| `common`, `effects`, `system`, `scene`, `screen` | 86 to 87 % |
+| `text`, `save`, `battle` | 77 to 80 % |
+| `player` | 66 % |
+| `enemy`, `foes` | 44 % |
+| `travel`, `opening`, `ending` | 21 to 28 % |
+| scripts of the maps | from 5 % (`canyon`) to 100 % (`loire_people`); what they lack are mostly scenes that start at one point of the story |
 
-| set | bytes | share |
-|---|---:|---:|
-| `legit`: the four scripts and `legit.jsonl` | 49,914 | 61.4 % |
-| both sets | 64,650 | 79.5 % |
+One executed byte is not in the code map, C5:D26F: the second byte of the `BRK` at C5:D26E, a trap for a weapon that is worn and in no place of the bag. `flags_015` runs into it because the job
+puts the weapon on without having it.
 
-`flags.jsonl` is in these numbers with 455 of its 911 jobs. Besides, 37,546 instructions (85,201 bytes with their operands) ran
-that the code map does not have, most of them scripts of actors, and 146 instructions ran with other register widths than
-the code map says. The report lists both.
+What a player can reach with the pad alone is in `legit.jsonl` and in the scripts: `story.inp` traced with `python tools/emu/run.py ... --trace` (14 minutes), then `python tools/emu/coverage.py merge` and `report`.
+Which instruction ran with which register widths only a trace says; `python tools/emu/batch.py run NAME` makes one of a list.
 
 ## The same jobs on moved ROMs
+
+`make sample` does all of this for its list. By hand, for a complete list and for a third ROM:
 
 ```
 make moved BUILD=build/play                     # build/play-rot and build/play-pad
 python tools/build.py --build-dir build/play-r256 --shift rotate=256
 python tools/emu/mkstate.py --rom baserom.sfc --states build/cmp/states/base
 for r in rot pad r256; do python tools/emu/mkstate.py --rom build/play-$r/terranigma.sfc --states build/cmp/states/$r; done
-python tools/emu/jobcmp.py run tools/emu/joblists/maps.jsonl build/cmp/maps --states build/cmp/states \
-    --b rot=build/play-rot/terranigma.sfc --b pad=build/play-pad/terranigma.sfc --b r256=build/play-r256/terranigma.sfc --workers 4
-python tools/emu/jobcmp.py summary build/cmp/maps
-python tools/emu/firstdiff.py build/cmp/maps --states build/cmp/states --b r256=build/play-r256/terranigma.sfc
+B="--b rot=build/play-rot/terranigma.sfc --b pad=build/play-pad/terranigma.sfc"
+python tools/emu/jobcmp.py run tools/emu/joblists/maps.jsonl build/cmp/maps --states build/cmp/states $B --workers 8
+python tools/emu/joblists/verdict.py build/cmp/maps $B --known tools/emu/joblists/stray_bytes.txt --apart C5:FB8A \
+    --explained tools/emu/joblists/explained.txt
 ```
 
-Four tools say why a job differs:
+A run can be split: `touch build/cmp/maps/STOP` ends it after the jobs that are being played, and the same command without that file goes on. `--ids @FILE` plays a part of a list,
+and `verdict.py` takes several folders. `maps.jsonl` on two ROMs takes 17 to 26 minutes with 8 workers.
+
+### Three verdicts
+
+`jobcmp.py` compares frame by frame. Moved code takes another number of cycles, so on `rot` nearly three quarters of the map jobs differ in some frame. `verdict.py` decides from the values of all frames whether the ROM does something else:
+
+- **identical**: no difference in any channel.
+- **shifted**: the same pictures in the same order, the same maps, the running hash of all writes to the sound ports equal again at an equal number of writes, and VRAM, CGRAM and OAM equal again, both within the last 30 frames.
+- **different**: anything else. Only this counts.
+
+Two options replay a job that is different, to test one cause each. `--known`: bytes of picture memory that are explained. `--apart C5:FB8A`: the NMI writes `$2142` in every frame; when a wait for the sound CPU
+ends a frame earlier, that write stands at another place among the others. The job is shifted when all other writes are the same in the same order. `explained.txt` holds what is left, with the cause: two jobs.
+
+One thing the rule lets pass: bytes of picture memory that differ for a while, are never seen in the picture and are written anew before the end. On `rotate=256`, where timing hardly plays a part, `ppubytes.py` lists every byte that
+ever differs, and that check finds them.
+
+The rule finds real faults. A fade that read the word behind a palette (`map_115` on pad) and a row built from the bytes behind a map (`spell_02` on rot) were `different` by their picture memory alone, with the same picture in every frame.
+Both ranges are units now ([survey.md](survey.md#what-keeps-its-place)). In `map_38D` on pad the sound CPU got another song: C7:883D reads the table of songs from 4 bytes in front of it, and the database took that address for the end of the table before.
+
+Five tools say why a job differs:
 
 | Tool | Says |
 |---|---|
 | `tools/emu/firstdiff.py` | the first instruction that is not the same place in both, jobs in groups |
+| `tools/emu/joblists/verdict.py OUT` | which jobs do something else, and in which channel from which frame on |
 | `tools/emu/joblists/auditjobs.py LIST` | addresses that the jobs use on the original and the database does not know, without a moved ROM. Finds a missing table in one run, with the line for `db/` |
 | `tools/emu/joblists/ppubytes.py OUT --b NAME=ROM --known tools/emu/joblists/stray_bytes.txt` | every byte of VRAM, CGRAM and OAM that ever differs in the jobs whose `ppu` differs, and which jobs have others than the known ones |
 | `tools/emu/diverge.py` | one job or script in detail |
@@ -107,26 +145,44 @@ On `rotate=256` every address keeps its low byte. What differs on `rotate` and n
 
 ### State
 
-Every eighth job of `maps.jsonl` and the maps 101, 106 and 170 (117 jobs, 600 frames each), `extra.jsonl` and `legit.jsonl`: jobs identical in `video`, `apu`, `spc`, `map`, `ppu` and `spcio`.
+The complete lists were played at commit 9607480: all of `maps.jsonl`, `extra.jsonl`, `legit.jsonl`, `menu.jsonl` and `spells.jsonl`, and 329 of the 911 jobs of `flags.jsonl` (every fourth and those of the two short lists):
 
-| ROM | maps, 117 | extra, 86 | legit, 7 | in the others |
-|---|---:|---:|---:|---|
-| pad | 117 | 86 | 7 | |
-| rotate=256 | 75 | 53 | 7 | `ppu` at the two known bytes (all others, `ppubytes.py`), and `spc` for one or two frames in two of them |
-| rot | 29 | 51 | 7 | the differences below; `video` in two of them |
+| List | Jobs | pad: identical | explained | rot: identical | shifted | explained |
+|---|---:|---:|---:|---:|---:|---:|
+| `maps.jsonl` | 911 | 911 | | 249 | 661 | 1 |
+| `flags.jsonl`, part | 329 | 328 | 1 | 97 | 231 | 1 |
+| `extra.jsonl` | 86 | 86 | | 51 | 35 | |
+| `legit.jsonl` | 7 | 7 | | 7 | | |
+| `menu.jsonl` | 27 | 27 | | 26 | 1 | |
+| `spells.jsonl` | 15 | 15 | | 15 | | |
+
+No job is `different`. The two short lists were played again at commit c722060, whose moved ROMs lay the files out differently (`make sample`, `make milestone`):
+
+| List | Jobs | pad: identical | explained | rot: identical | shifted | explained |
+|---|---:|---:|---:|---:|---:|---:|
+| `sample.txt` | 59 | 59 | | 25 | 33 | 1 |
+| `milestone.txt` | 452 | 451 | 1 | 164 | 286 | 2 |
+
+The other 582 jobs of `flags.jsonl` have been played on the original only. On `rotate=256` (9607480) the 452 jobs of `milestone.txt`: 316 identical, 135 shifted, 1 explained (flags_112).
+Of the 136 that differ there, 133 differ at the two known bytes of VRAM only. The others are flags_112 and two that are never seen in the picture:
+
+- **flags_026**: 8 bytes of VRAM for 56 frames. CD:850A copies rows of a world map from the bank in `$0883`, and on this map that is 0: the rows come from bank 0, where work RAM and code lie, on the original too.
+- **flags_2CD**: 14 bytes in one frame that ends while the row of a world map is on its way to VRAM (C6:A66E).
 
 `start.inp`, `scout.inp` and `walk.inp` with `python tools/emu/compare.py --a baserom.sfc --b ROM --inputs inputs/NAME.inp --channels video,apu,spc,ppu,wram_safe`: no difference on the three ROMs.
-The complete lists `maps.jsonl` and `flags.jsonl` have been played on the original, by `auditjobs.py`, which found no address that the database does not know; on the moved ROMs not yet.
+`auditjobs.py` over `maps.jsonl` and `flags.jsonl` (at commit ecaf47a) found no address that the database does not know.
 
 ### Differences that remain, and why
 
-- **`apu`, `spc`, `spcio` on rot, and `ppu` in single frames there.** Of the 86 jobs of the sample that differ on rot, `firstdiff.py` finds in 81 the same instructions in both ROMs, or detours after which both go on alike,
-  in four the loop at 86:9207 (`Cache_TestTiles`) and in one another place of an interrupt (map_181). The loop looks in the asset cache at `$041E` for free slots, and a dropped slot keeps the low byte of an old address, so it runs
+- **`apu`, `spc`, `spcio` on rot, and `ppu` in single frames there** (shifted). Where `firstdiff.py` was run, it finds the same instructions in both ROMs or detours after which both go on alike, but for the loop at 86:9207 (`Cache_TestTiles`).
+  It looks in the asset cache at `$041E` for free slots, and a dropped slot keeps the low byte of an old address, so it runs
   another number of rounds. The sound CPU is spoken to some cycles earlier or later, and a transfer that is under way at the end of a frame has got to another byte.
-- **`video` on rot in map_38D and map_2C5.** In map_38D the paths part in the loop that waits for the sound CPU (86:AB4F), and what follows comes two frames apart; in map_2C5 the same pictures come one frame apart.
-  Both jobs have the same picture on r256 in every frame.
-- **`ppu` on r256 and rot, VRAM $82D4 and $8254 only.** One byte of the address of the last glyph, read from work RAM by a copy that runs over the end of bank A2 ([survey.md](survey.md#what-keeps-its-place)).
-- **`spc` for one or two frames on r256** (map_181, map_2C5) with the same `spcio` and `apu`: the sound CPU got the same bytes in the same order and stands at another instruction when the frame ends.
+- **map_38D on rot** (explained). C7:8817 runs frames until the sound driver takes a command, and on rot that is two frames fewer. The 6,031 writes of the others are the same. The pictures come two frames earlier; for 20 frames
+  those that also depend on `frameCounter` are other ones.
+- **flags_112 on pad and rot** (explained). An actor is drawn once before its first animation has given it a list of pieces. `Oam_Build` (C0:EE68) then takes the list from address $000C of work RAM, counts 256 pieces and
+  gets into the stack, where return addresses lie: some stray sprites for one frame, on the original too, and other ones when the code has moved.
+- **flags_1EB, flags_3D9 on rot** (shifted with `--apart`). A transfer to the sound CPU begins at another place between two writes of the NMI; the picture is the same in every frame.
+- **`ppu` on r256 and rot, VRAM $82D4 and $8254 only.** One byte of the address of the last glyph, read from work RAM by a copy that runs over the end of bank A2 ([survey.md](survey.md#what-keeps-its-place)). The DMA at C5:FC7C sends it.
 - **`wram_safe` in the job lists** is shown by `jobcmp.py` and not judged: `inputs/wram_exclude.txt` was learned from the scripts, and the jobs use more cells for addresses.
 
 ## Cells and tables that the plug-in relies on

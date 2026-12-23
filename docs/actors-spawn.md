@@ -15,6 +15,7 @@ python tools/game/actors.py --write      # db/actors/trace.txt; --check compares
 
 `Map_SpawnActors` (80:F3F1) takes the map number times 2 from $0480 and reads one word from the table at 82:8000 and one from the table at 83:8000. Both have 1110 words.
 For a map that exists exactly one of the two is not 0; it is the address of the list in the bank of its table. The lists fill C2:8000-C2:E96D and C3:8000-C3:EB8C completely (the tool stops when a byte is left over).
+As files to read and to edit: codec `maplists`, [formats/maplists.md](formats/maplists.md).
 
 A list is two bytes of header, entries up to $FF, then the name of the map, a text that ends with $D4. The address behind $FF goes to 7F:0806 for the script 85:8008, which shows it.
 
@@ -34,7 +35,7 @@ A list is two bytes of header, entries up to $FF, then the name of the map, a te
 | $F0 | b, b, b, data l | 4 | turned background of a mode 7 map |
 | $FF | - | | end |
 
-The words of a condition ($FA) end with the first one that has bit 15 set or none of the bits $7800. The address behind them is in the bank of the list. Some of these targets lie behind the last list of the bank: the
+The words of a condition ($FA) end with the first one that has bit 15 set or none of the bits $7800; bits 12-14 say how a flag goes with the next one ([formats/maplists.md](formats/maplists.md)). The address behind them is in the bank of the list. Some of these targets lie behind the last list of the bank: the
 continuation of a list whose own place was too short. The tool follows them, so those pieces count as part of the list.
 
 ## Script addresses

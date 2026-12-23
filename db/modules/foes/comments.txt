@@ -1,0 +1,388 @@
+# Comments of the module foes.
+# <address> head|pre|eol <text>
+D9:8000 head Header of Enemy_HuballScript (docs/actors-spawn.md).
+D9:8005 head Huball, a round head that hops about (monster 1, purple; Tower 1 and 2). Starts when it is on the screen. It
+D9:8005 head only wanders: a jump or a rest in place, by randomState.
+D9:806A pre Player within $20 pixels: a jump in any direction but the one towards the player.
+D9:80E0 head Header of Enemy_RollingHuballScript (docs/actors-spawn.md).
+D9:80E5 head Huball that rolls at the player (monster 1 or 22; Tower 2 and 3). Starts when it is on the screen.
+D9:80E8 head Hops about, about one time in eight it lies in wait (Enemy_RollingHuball_LieInWait).
+D9:8156 head Turns round on the spot, up to four rounds of four looks. With the player on its level and in sight it rolls
+D9:8156 head (Enemy_RollingHuball_Attack), else it goes on with Enemy_RollingHuball_Wander. The turn goes left or right by
+D9:8156 head randomState. Also the wall, tile, hit and parry script of the roll: that is how a roll ends.
+D9:822A head Rolls to the place where the player is now, along the longer axis: gathers itself, sound $35, then COP_MOVE_TO
+D9:822A head with speed 3, during which hits do no harm (AF2_NO_DAMAGE).
+D9:82C1 head In: X = actor. Sets AF_PARRYABLE, makes Enemy_RollingHuball_LieInWait the wall, tile, hit and parry script, and
+D9:82C1 head the player's place the goal (workX, workY). Clobbers A.
+D9:82F2 head Header of Enemy_RedHuballScript (docs/actors-spawn.md).
+D9:82F7 head The red Huball (monster 22; Tower 4). Starts when it is on the screen.
+D9:82FA head Entry for the Huballs that leave the troupe on map 11B (Foe_HuballTroupe_Hit): takes the values of monster 22
+D9:82FA head and velocity table 2.
+D9:8300 head Main loop: with the player in sight it rolls at the player; else one or three jumps in a direction by
+D9:8300 head randomState and a rest. Also the wall, tile, hit and parry script of the roll.
+D9:8407 head The same as Enemy_RollingHuball_PrepareRoll, with Enemy_RedHuball_Act as the script that ends the roll.
+D9:8438 head Header of Enemy_FlareScript (docs/actors-spawn.md).
+D9:843D head A star of flames that comes out of the ground and shoots in four directions (monster 2; Tower 1 and 2). Hidden
+D9:843D head until it is on the screen with the player on its level and within $60 pixels.
+D9:8453 head Hidden: moves on unseen (Enemy_Flare_MoveHidden) while the player is on another level or nearer than $30 pixels,
+D9:8453 head else it comes up and flies at the player.
+D9:84A9 pre Player within $40 pixels: four shots at once.
+D9:8511 head One move in a direction by randomState, then Enemy_Flare_Act.
+D9:8547 head Shot of a flare: flies downwards until it is off the screen. Attack 1 of monster 2.
+D9:8573 head The same upwards.
+D9:85A2 head The same to the left.
+D9:85D1 head The same to the right.
+D9:8600 head Header of Enemy_SparkScript (docs/actors-spawn.md).
+D9:8605 head A spark that lies hidden in the ice and flies at the player (monster 41; maps 195 to 19F, where several lie
+D9:8605 head together). Starts when it is on the screen and the player is within $60 pixels, after a random time below 64
+D9:8605 head frames.
+D9:863D head Aims at the player for 6 frames (COP_CHASE_INIT, speed 3) and flies on until it is off the screen; then it is
+D9:863D head deleted. A hit starts it again.
+D9:8660 head Helper: the light at the place where a spark appears.
+D9:866D head Header of Enemy_FlareVolleyScript (docs/actors-spawn.md).
+D9:8672 head The stronger flare (monster 2; Tower 3 to 5 and maps 12B, 214, 215): the four shots come one after the other.
+D9:8672 head Hidden until the player is on its level and within $60 pixels.
+D9:8688 head As Enemy_Flare_Act.
+D9:86B5 head Flies at the player; within $40 pixels it shoots. A hit starts it again.
+D9:8722 head As Enemy_Flare_MoveHidden.
+D9:8758 head Helper that stays with its parent: a shot up, left, down and right, 10 frames apart. The first time it finds the
+D9:8758 head parent in ActorMotion::parent, then in the link prev: it stands right behind the parent in the list.
+D9:87E4 head Header of Enemy_CadetScript (docs/actors-spawn.md).
+D9:87E9 head Cadet, a mage with a pointed hat (monster 3; Tower 2 to 4). Starts when it is on the screen.
+D9:87EC head Sets the hooks: a hit starts Enemy_Cadet_Hit, a wall, slope or ledge this routine again.
+D9:880C head One step or one look, by randomState, then Enemy_Cadet_ChoosePlace.
+D9:8856 head Picks one of four places round the player (spawnParam 0 below, 1 above, 2 left, 3 right).
+D9:8863 head Flies there with speed 1 while the player is on its level, with the picture for the longer axis, then
+D9:8863 head Enemy_Cadet_Aim.
+D9:892F head Shoots when it stands in line with the player (8 pixels), else it flies again. onHitScript is off here.
+D9:89F6 head The player looks at the Cadet from within $50 pixels while it wants to cast: the glance. Nothing happens when
+D9:89F6 head another text is on the screen or the player is busy. Three outcomes by randomState: the player cannot move for
+D9:89F6 head 160 frames (half of the time), nothing, or the Cadet itself blinks for 60 frames. One time in 32 it is the
+D9:89F6 head "sexy" look, which always holds.
+D9:8B5F head One of six stars that circle in towards the player from $80 pixels, 60 degrees apart (ORBIT, 1024 steps).
+D9:8BFB head The same six stars round the Cadet, when the glance is returned.
+D9:8C97 head A star that flies from the player to the point half way to the Cadet, and bursts there.
+D9:8CF1 head A star that flies from the Cadet to the same point.
+D9:8D3B head The heart that rises from the Cadet with the "sexy" look.
+D9:8D56 head In: X = actor. Drawn in front (AF2_SORT_FIRST), frame set Extra_FramesE4C000. Clobbers A.
+D9:8D65 head Helper: takes the buttons away for 80 rounds of two frames, in which the player blinks; ends at once when the
+D9:8D65 head player dies.
+D9:8D93 head Missile of Enemy_Cadet_Aim and of the High Cadet: flies downwards until it is off the screen.
+D9:8DAF head The same upwards.
+D9:8DCB head The same to the side: the new actor is mirrored as its parent is.
+D9:8DE7 head onHitScript while it flies: turns to the player by the player's direction and aims at once.
+D9:8DFB head Header of Enemy_GuardnerScript (docs/actors-spawn.md).
+D9:8E00 head Guardner, a ghostly face on the wall (monster 4; Tower 3 to 5). spawnParam of the script: 0 the breath is under
+D9:8E00 head way, 1 the player sleeps, 2 the breath is gone.
+D9:8E14 head Hidden until it is on the screen with the player on its level and at most $60 pixels aside and $A0 away. Then it
+D9:8E14 head appears with its message and breathes (Enemy_Guardner_Breath).
+D9:8E83 head onHitScript, and the end of an attack: hides, waits 90 frames, then Enemy_Guardner_Wait.
+D9:8E9A head The player sleeps: starts Enemy_Guardner_Vacuum and waits until the player is awake or gone.
+D9:8EDA head Helper: pulls the sleeping player one pixel each second frame, first in x, then in y to the mouth. There the
+D9:8EDA head message comes and the map changes by the number that belongs to this actor (mapChangeNo, copied from the parent,
+D9:8EDA head COP_CHANGE_MAP_BY_TABLE).
+D9:8F66 head A spark from below, up to 28 pixels aside, that flies to the mouth. For the left half the value is x - (28 - r),
+D9:8F66 head made in a round-about way.
+D9:8FC0 head The breath: comes down and flies at the player. Hitting the player starts Enemy_Guardner_BreathHits; parried or
+D9:8FC0 head missed it reports 2.
+D9:9007 head Reports 2 to the parent and is deleted.
+D9:9017 head onHitTarget: with the Sleepless Seal (item $59) in use nothing more happens; else the player falls asleep with a
+D9:9017 head chance of 1/2, when nothing else holds the player. Reports 1.
+D9:905F head Player script: bit $0400 of playerRequest for the time of the sleep, out of reach (no hit, no attack), three
+D9:905F head rounds of the picture; then control comes back.
+D9:909B head Helper: when the player's script is no longer in bank $99, or playerState is not 0, it takes the request back
+D9:909B head and is deleted.
+D9:90C0 head No caller: waits until no text is on the screen and shows the message of the vacuum.
+D9:90D2 head The end of the message helpers.
+D9:90EA head Shows the message if no other text is on the screen.
+D9:9111 head The same for the message of the appearance.
+D9:9134 head Header of Enemy_HighCadetScript (docs/actors-spawn.md).
+D9:9139 head The trial of map 113: three High Cadets, one of them "real" (hidden manager; flag $001 starts it). They have to
+D9:9139 head be found out three times: hp of the manager counts down from 3.
+D9:9148 pre Makes the three and gives each $6000 hit points, so that no hit kills it.
+D9:91BA pre Third time: flag $002 is set and the manager dies.
+D9:91C3 head The one that stands above the player. Which of them is real is not known before the hit: each hit decides anew
+D9:91C3 head (Enemy_HighCadet_Hit).
+D9:92A3 head The one to the left of the player.
+D9:9389 head The one to the right, mirrored. It uses the pictures for casting downwards ($0C, $0F, $12), where the left one
+D9:9389 head has those for the side ($0E, $11, $14).
+D9:9471 head Hit and death script: with a chance of 1/2 it is the real one, else a fake.
+D9:948E pre The trio ends (4 in spawnParam of the manager) and a common Cadet with 10 hit points takes its place. When that
+D9:948E pre one is dead, the manager makes a new trio (1).
+D9:950F pre Reports 3 to the manager.
+D9:9529 head Shows its message if no other text is on the screen, after 20 frames.
+D9:95B4 head Header of Enemy_HuballTroupeScript (docs/actors-spawn.md).
+D9:95B9 head The dancing Huballs of map 11B (hidden manager at 0, 0). spawnParam = Huballs left, 8 at the start. Loads the
+D9:95B9 head golden colours into sprite palette 6, waits 240 frames and shows the first message.
+D9:95E4 head Five rows run across the room one after the other, for ever. Each has the Huballs that are left: the golden one,
+D9:95E4 head which alone can be hit, comes last (in the fifth row at the end of the column). Without a Huball left:
+D9:95E4 head Enemy_HuballTroupe_End.
+D9:95FA head Loop body: one purple Huball each 3 frames, loopsLeft of them.
+D9:961C head The golden one, then 160 frames with a test for the end.
+D9:966F head The same, 280 frames.
+D9:96C2 head The same, 240 frames.
+D9:9715 head The same, 240 frames, then the column of row 5, all at once from below.
+D9:97B8 head All are gone: starts Enemy_HuballTroupe_Farewell and dies.
+D9:97C2 head Waits for the end of the fight (D7:BC0C), shows the last message and sets flag $001.
+D9:97DB head Golden Huball of row 1: palette 6, hits come to Enemy_HuballTroupe_Hit, $6200 hit points. Then it dances as the
+D9:97DB head others.
+D9:9803 head The way of row 1: right, down, left, up, right. Deletes itself at the end.
+D9:9858 head The way of row 2, from the right.
+D9:98CD head The way of row 3, from below.
+D9:9938 head The way of row 4, from the left.
+D9:999D head The way of the column: up, then to the side. With fewer than six Huballs left it goes up one step more, with
+D9:999D head fewer than three two.
+D9:99D7 head Hit and death script of the golden ones: spawnParam of the manager - 1, and a golden Huball with 10 hit points
+D9:99D7 head that acts by itself (Enemy_RedHuball_Start) takes its place, thrown back at once (stunTimer = -60).
+D9:9A1F head Shows the message if no other text is on the screen.
+D9:9A97 head Header of Foe_GuardianScript (docs/actors-spawn.md).
+D9:9A9C head The Guardian on map 122, who sends the player to the last fight of Tower 5. Hidden at (382, 108) until the
+D9:9A9C head player's x is 297 or more; then the player walks up to him (Foe_Guardian_PlayerWalks), he appears, speaks, and
+D9:9A9C head FLAG_GUARDIAN_MET keeps him away from then on. No enemy: he takes no hits and does no harm.
+D9:9B36 head Player script: runs, stops with sound $0D, looks up; guardianScene = 0 at the end.
+D9:9B59 head Header of Boss_ShadowkeeperScript (docs/actors-spawn.md).
+D9:9B5E head Shadowkeeper, a giant spider with two claws and a tail (map 123, monster 60; the room is
+D9:9B5E head enemy/shadowkeeper_room.s). The parts read their orders from keeperOrder (KEEPER_*), 0 = taken. The fight begins
+D9:9B5E head with flag $001; without flag $109 only. Orders that a part does not know are taken by another one.
+D9:9BEA head Helper, later the legs: makes legs and tail, opens the round window around the boss in 70 frames,
+D9:9BEA head with embers, and closes it again. Then it goes on as Boss_Shadowkeeper_Legs.
+D9:9C78 head Helper: the player cannot leave the picture. Above cameraY + $60 the player's y is set there at once, below
+D9:9C78 head cameraY + $E0 it is counted down by one each frame.
+D9:9C9C head Main loop while a claw is left. spawnParam: bit 0 left claw lost, bit 1 right claw lost. In this order: breaks a
+D9:9C9C head lamp that burns beside it; spits while the player is $40 pixels or more away (one time in eight it steps nearer
+D9:9C9C head instead); near the player it stabs with both claws or, with one claw left, swipes when the player is on the side
+D9:9C9C head of that claw. After an attack it steps forward with a chance of 1/2 or less, down to y $390.
+D9:9D35 head Second half, both claws are gone: monstersLeft + 1, death starts Boss_Shadowkeeper_FirstDeath. The tail comes
+D9:9D35 head over the head (KEEPER_TAIL_SHOW, .._TAIL_RAISE), only then can the body be hit. The tail swings and strikes by
+D9:9D35 head itself; the body spits in between and walks back up to y $C0.
+D9:9D74 pre The tail strikes (KEEPER_TAIL_STRIKES): stand still until it is back.
+D9:9DF1 head deathScript: an explosion, then the body lives on with 100 hit points; the next death is
+D9:9DF1 head Boss_Shadowkeeper_Death.
+D9:9E1F head The end: order KEEPER_DIES to the parts, no buttons, all actors stand still, effect $2A, a large explosion. Dies
+D9:9E1F head as an enemy (Death_EnemyScript); its helper counts bossesDead.
+D9:9E61 head Helper: bossesDead + 1 after 60 frames.
+D9:9E6B head COP_CALL_SCRIPT: one step towards the player.
+D9:9E7E head End of the calls: order KEEPER_REST, one frame, COP_RETURN.
+D9:9E88 head COP_CALL_SCRIPT: both claws, 120 frames.
+D9:9E94 head COP_CALL_SCRIPT: one claw, 120 frames.
+D9:9EA0 head COP_CALL_SCRIPT: a claw breaks the lamp beside it, 90 frames.
+D9:9EAC head COP_CALL_SCRIPT: opens the mouth and spits four times three drops, 6 to 9 frames apart. Then, with the player
+D9:9EAC head right under the mouth (16 pixels), a swipe with the claw on the player's side.
+D9:9F02 head COP_CALL_SCRIPT: the tail goes in behind the body and is hidden.
+D9:9F1B head Loop of the legs: stays at the body and turns keeperOrder into a picture (Boss_Shadowkeeper_LegsStep and
+D9:9F1B head following). facing holds the record of the legs.
+D9:9F2D head Script of the legs for keeperOrder 1 to 17.
+D9:9F76 head Two explosions, one by the legs' actor, one by this one.
+D9:9F92 head Sound $0C and a large explosion, then deleted.
+D9:9FAE head The tail: makes ten links and the sting. They stand behind it in the list, the sting first, so the links are
+D9:9FAE head reached through the field next.
+D9:9FEC head Its loop: places the links (Boss_Shadowkeeper_PlaceTail) and answers to keeperOrder.
+D9:9FFE head The same for the tail.
+D9:A020 head KEEPER_SEEN: all links lose their sprite priority.
+D9:A038 head KEEPER_TAIL_IN: Boss_Shadowkeeper_StingIn for the sting.
+D9:A045 head KEEPER_TAIL_HIDE.
+D9:A068 head KEEPER_TAIL_SHOW: all links at the back of the body, seen again.
+D9:A0A8 head KEEPER_TAIL_RAISE: Boss_Shadowkeeper_StingRaise for the sting.
+D9:A0B5 head KEEPER_TAIL_SWING: Boss_Shadowkeeper_StingSwing for the sting.
+D9:A0C2 head KEEPER_DIES: the links explode one after the other, 3 frames apart, then the tail itself.
+D9:A0FA head Sound $0C and a small explosion, then deleted.
+D9:A116 head The sting at the beginning of the fight: circles beside the body, the radii grow from 1 to 32.
+D9:A172 head Goes to the back of the body; tailBusy = 0 there.
+D9:A197 head Goes aside and then over the head; tailBusy = 0 after 16 more frames.
+D9:A1DF head Tells the body to stand (KEEPER_TAIL_STRIKES), glows (Boss_Shadowkeeper_StingGlow), strikes at the place of the
+D9:A1DF head player, goes back over the head and on with Boss_Shadowkeeper_StingSwing.
+D9:A236 head Swings over the head on a flat figure (radii 50 and 25, the angle of y runs twice as fast). At one of its two
+D9:A236 head ends, with the player on that side and in reach, it strikes.
+D9:A277 head Thin link of the tail.
+D9:A28B head Thick link.
+D9:A29F head Helper: glow at the sting before the strike, six rounds with sound $2D. spawnParam of the scripts: helperPhase =
+D9:A29F head record of the sting.
+D9:A2E0 head Helper: where the sting hits the ground, sound $38.
+D9:A30D head Makes the two claws; their records are in level (right) and facing (left).
+D9:A323 head Loop of the claws: places them at the body, takes keeperOrder (all but KEEPER_TAIL_STRIKES are cleared here) and
+D9:A323 head gives the claws their scripts.
+D9:A34C head The same for the claws.
+D9:A36E head KEEPER_SEEN: both lose their sprite priority.
+D9:A383 head Default: both at rest, the right one two frames later.
+D9:A39A head KEEPER_STAB.
+D9:A3B1 head KEEPER_SWIPE_NEAR: the claw on the player's side swipes.
+D9:A3B9 head KEEPER_SWIPE: the left claw, or the right one when the left is lost.
+D9:A3D5 head KEEPER_BREAK_LAMP: finds the row of lamps at the height of the body (16 pixels). Even rows belong to the left
+D9:A3D5 head claw, odd ones to the right. A lost claw breaks nothing.
+D9:A42F head Heights of the six lamps, from above; the same order as Boss_Shadowkeeper_LampMasks.
+D9:A43B head The legs of the beginning: they move all the time.
+D9:A460 head deathScript: reports bit 1 to the body, takes its record out of the claws' loop, falls apart.
+D9:A47B head The same with bit 0.
+D9:A494 head Five explosions, one frame apart.
+D9:A4EC head Small explosion, drawn in front, then deleted.
+D9:A52A head The right claw (mirrored picture): values of monster 70, can be hit.
+D9:A55D head The left claw.
+D9:A5D1 head Helper of a stab: after 48 frames the light in front of the claw, sound $20, and the quake.
+D9:A5FA head Shakes the screen for 60 frames.
+D9:A609 head Helper: shakes the screen and lets nine stones fall.
+D9:A647 head A stone at a random place of the picture; which of two kinds comes from the frame counter ($42).
+D9:A699 head Helper of a swipe: the light behind the claw after 42 frames.
+D9:A6BD head Helper: the light when the claw hits the lamp.
+D9:A6E1 head One of the three drops of Boss_Shadowkeeper_Spit.
+D9:A6F0 head In: A = 0 middle, 1 left, 2 right. Flies downwards; deleted when it is off the screen and below the player.
+D9:A747 head Helper: after 54 frames, if the left claw still lives, Boss_Shadowkeeper_LampGoesOut.
+D9:A758 head The same for the right claw.
+D9:A769 head Toggles the bit of the lamp in keeperLamps (the room gets darker there, enemy/shadowkeeper_room.s) and puts the
+D9:A769 head tiles of a broken lamp into the map. Original bug: the table of COP_SWITCH_PARAM claims 8 entries and has 7; the
+D9:A769 head number is never above 7.
+D9:A81C head Bit of each lamp in keeperLamps; the last byte is for "no row found".
+D9:A823 head In: X = record of the tail. Puts the tail at the back of the body and its links on a curve from there to the
+D9:A823 head sting. Clobbers A, Y, spawnParam, $00-$10, $1C-$24. tailShape is always 1 (Boss_Shadowkeeper_InitScreen); 0
+D9:A823 head would leave the links alone, 2 to 5 do the same as 1.
+D9:A850 head The links stand on a quarter of an ellipse whose radii are the distances of the sting from the root, at equal
+D9:A850 head steps of the angle. In: helperPhase = links and sting (11).
+D9:A8BD head In: Y = record in front of the next link, $00 = angle * 256, $04 = step, $06 = side (sign), $0E = links left.
+D9:A8BD head Clobbers A, Y.
+D9:A8E7 head In: X. Goal (workX, workY) 32 pixels above the point of the body. Clobbers A, Y.
+D9:A8FF head In: X. Goal 24 pixels above the player. Clobbers A.
+D9:A912 head In: X, $1C, $22 = centre of the swing. Carry clear = the sting is at the angle $DC (5 steps), the player is
+D9:A912 head right of the centre and in reach. Clobbers A.
+D9:A933 head The same at the angle $5C for a player left of the centre.
+D9:A953 head In: $22. Carry clear = playerTop is within 24 pixels of $22 + 48. Clobbers A.
+D9:A96A head In: X. Carry set = the player is within 16 pixels of the point 48 below the body, in both directions. Clobbers
+D9:A96A head A.
+D9:A996 head In: X. Carry set = y is $390 or more. Clobbers A.
+D9:A99D head In: X. Carry set = y is $C0 or more. Clobbers A.
+D9:A9A4 head In: X. Out: A = 1, zero clear = the lamp at the height of the body (16 pixels) burns; A = 0 no. Clobbers Y.
+D9:A9E1 head In: Y = record. The sprite priority bits of oamAttr become 0. Clobbers A.
+D9:A9EB head Gives another actor a script. In: Y = its record or 0, A = address in the bank the actor runs in. Out: carry set
+D9:A9EB head = Y was 0. Clobbers A.
+D9:A9FD head In: X = manager; its facing and level = records of two parts or 0. Puts both parts at the place of the body.
+D9:A9FD head Out: $1C, $22 = that place. Clobbers A, Y, $00.
+D9:A9FF head The same, $00 pixels lower (input).
+D9:AA34 head Backdrop colour, window registers, shows the actor X; tailShape = 1. Clobbers A.
+D9:AA56 head Places the actor Y on an ellipse: x = $1C - or + sin * $1E, y = $22 - or + cos * $24. In: $10 = angle (256
+D9:AA56 head steps), N flag = side of x (clear: x = $1C - sin..). The registers D and Y are used so that the results go
+D9:AA56 head straight into xPos and yPos. Clobbers A.
+D9:AB3C head Places the actor Y: x = $1C + cos($00) * $1E, y = $22 + sin($02) * $24, with an angle of its own for each
+D9:AB3C head direction. Clobbers A.
+D9:ABA5 head Header of Boss_WarMachineScript (docs/actors-spawn.md).
+D9:ABAA head The war machine of map 231 (monster 69; it has no name in the game). Its trunk is layer 2, moved to the place of
+D9:ABAA head this actor (Boss_WarMachine_PlaceLayer2). Arms, shoulders and feet are actors of three hidden managers
+D9:ABAA head (machineShoulders, machineFeet, machineArms). A searchlight looks for the player for 592 frames, then the
+D9:ABAA head machine comes (machineBusy = 1 starts Boss_WarMachine_FeetArrive).
+D9:AC45 head Given by Boss_WarMachine_FeetArrive: comes down, song 5 and the first message, then arms and feet are ready.
+D9:ACB9 head Main loop. All three feet dead: Boss_WarMachine_LastTrick. Player in sight within $60 by $80 pixels:
+D9:ACB9 head @playerNear. Within $60 by $F0, one time in two: the long whip. Else the lightning ("judgment"), one time in 16
+D9:ACB9 head missiles.
+D9:AD14 pre Flies off with the burner, out of the picture, and comes down where the player is; when the player is not inside
+D9:AD14 pre the hall ($9B-$174, $EC-$175) at a place by randomState. Original bug: the values 1 and 2 both take the middle,
+D9:AD14 pre the place at x $160 is never used.
+D9:AE24 pre After a whip (helperPhase = 4) comes the burner. One time in eight the whip together with missiles. Original
+D9:AE24 pre bug: A is 0 at the test that shall choose between lightning and missiles, so it is always missiles.
+D9:AE7B head The end: a ball that sends out seven bombs (Boss_WarMachine_BombBay), the feet, shoulders and arms fall off, two
+D9:AE7B head actors explode sixteen times each, and layer 2 is switched off.
+D9:AEFF head Helper: sixteen explosions at random within 16 pixels.
+D9:AF5C head A large explosion, drawn in front.
+D9:AF6D head The same for an actor that has the frame set already.
+D9:AF78 head The last trick: opens, lets seven bombs fly, 10 frames apart, and waits until all are destroyed (machineBusy
+D9:AF78 head counts down). Then flag $0FF is cleared, FLAG_WAR_MACHINE_DEAD and $2C2 (two parts of the map) are set.
+D9:B025 head Flies in an arc to the player's place, then it can be hit (monster 70) and slides about at random. With the
+D9:B025 head player in line within 24 pixels it slides that way until a wall stops it.
+D9:B166 head In: X = machine; helperPhase = attack (1 lightning, 2 missiles, 4 whip). Starts the lightning of the right arm.
+D9:B166 head Clobbers A, Y.
+D9:B17C head The missiles of the right arm; the left shoulder moves with it.
+D9:B19B head The whip of the left arm.
+D9:B1BA head The whip that is thrown as far as the player. It leaves helperPhase as it is.
+D9:B1D3 head The fire of the burner under the machine: three rounds without harm, then it burns.
+D9:B225 head Five rounds without harm, then deleted.
+D9:B246 head In: X. 56 pixels below the machine. Clobbers A, Y, $1C, $22.
+D9:B258 head Hidden manager: makes both arms (records in workX right, workY left). familyRoot = the machine, parent = 0.
+D9:B281 head Its loop: keeps the arms at the machine.
+D9:B29F head No caller: both arms at rest.
+D9:B304 head COP_CALL_SCRIPT: makes the three feet; records in onWallLeft (left), onWallRight (right) and onWallDown (middle)
+D9:B304 head of the manager. familyRoot = the machine.
+D9:B33C head First manager of the feet: waits for machineBusy, then moves the machine down over the player and away again
+D9:B33C head (Boss_WarMachine_GlideIn and .._GlideOut give the speed), gives it Boss_WarMachine_Land and is deleted.
+D9:B399 head Second manager of the feet, for the fight.
+D9:B3BD head After a flight: stretched feet give way, then they can be hit again.
+D9:B3C8 head The feet stay on the ground while the machine rises, up to $30 pixels.
+D9:B3D0 head The feet hang down in flight.
+D9:B402 head All three can be hit.
+D9:B41D head In: Y = foot. Clobbers A.
+D9:B424 head In: X = manager. All three: Boss_WarMachine_FootTouchDown. Clobbers A, Y.
+D9:B43D head In: Y = foot. Clobbers A.
+D9:B450 head The same with Boss_WarMachine_FootTouchDownOpen.
+D9:B47C head In: X = manager. All three may hurt (AF_NO_ATTACK off). Clobbers A, Y.
+D9:B495 head In: Y = foot. Clobbers A.
+D9:B49F head COP_CALL_SCRIPT: holds the feet $28 pixels down until machineBusy = 0.
+D9:B4B7 head COP_CALL_SCRIPT: the middle foot stays where it is as long as it is less than $31 pixels under its place; the
+D9:B4B7 head stretch is in spawnParam. Until machineBusy = 0.
+D9:B4EF head In: X = manager. All three: Boss_WarMachine_FootClosed. Clobbers A, Y.
+D9:B511 head COP_CALL_SCRIPT: the feet stand on the ground, the machine comes down on them; spawnParam = the stretch that is
+D9:B511 head left. Until machineBusy = 0.
+D9:B546 head COP_CALL_SCRIPT: moves the machine by helperPhase pixels a frame until machineBusy = 0.
+D9:B56A head In: X. The machine and $22 go down by helperPhase; spawnParam = $200 - yPos of the manager (stretch of the
+D9:B56A head feet). Clobbers A, Y.
+D9:B586 head Helper: an arc, used as a table of speeds: the change of its y goes into helperPhase of the parent. 128 frames,
+D9:B586 head then machineBusy = 0.
+D9:B5D7 head The same with the other half of an arc, 32 frames.
+D9:B628 head Hidden manager: makes both shoulders (records in workX left, workY right).
+D9:B653 head Its loop: keeps them at the machine.
+D9:B659 head The left shoulder moves; it goes on as the script of the right one, which does the same.
+D9:B666 head The left shoulder moves.
+D9:B68C head Helper: song 5 and the first message, then waits 300 frames.
+D9:B6C6 head Bit 0 of feetDead; a foot that was dead before stays dead.
+D9:B6DC head Bit 1.
+D9:B6F2 head Bit 2.
+D9:B706 head In: A = number 1 to 3 (kept in helperPhase). Values of monster 69, can be hit.
+D9:B72C head Loop: the picture for the stretch in spawnParam of the manager: below 8, $18, $28 pixels, and more (that one
+D9:B72C head stays).
+D9:B76A head The same; the foot can be hit again.
+D9:B7A1 head Cannot be hit and does no harm.
+D9:B7AC head deathScript: its bit in feetDead, smoke, and it goes on as a dead foot.
+D9:B7CF head Last trick: explosions, 15 rounds of its picture, then it falls down.
+D9:B81D head Helper: sixteen explosions round its parent.
+D9:B868 head Helper: smoke that stays at a dead foot (record in spawnParam).
+D9:B883 head In: X. Place of the foot, and its AF_ENEMY and AF_NO_ATTACK; never to be hit. Clobbers A, Y.
+D9:B89F head The right arm with the launcher.
+D9:B8E7 head The left arm with the whip.
+D9:B931 head Helper: the whip strikes the ground, and blades fly off to both sides, straight, down and up (attack 3). Changes
+D9:B931 head the tiles of the left shoulder on layer 2 for the time of the attack. One of the blades is made twice.
+D9:B99F head Helper: the same, but the blades start where the player is.
+D9:B9C6 head Flies down to the height of the player, if that is more than 32 pixels away, and splits into the six blades.
+D9:BA3A head Mirrored, then as Boss_WarMachine_BladeRight.
+D9:BA3C head One round of its flight, attack 3.
+D9:BA6E head The same two, upside down.
+D9:BA8A head Helper: 16 missiles fly up out of the launcher. Changes the tiles of the right shoulder meanwhile.
+D9:BAAE head Helper: one missile every two frames.
+D9:BAC5 head Flies up out of the picture, is hidden for 30 frames, and falls on a place within 31 pixels of the player. There
+D9:BAC5 head it explodes and can hurt (attack 1).
+D9:BB76 head Helper: four bolts of lightning, one for each diagonal (attack 2).
+D9:BBBE head Flies until its parent deletes the family.
+D9:BBD6 head Last trick: the arm goes down with explosions, then it is deleted.
+D9:BC72 head A small explosion within 8 pixels.
+D9:BCD1 head 30 rounds of the moving picture. Then the shoulder goes on with the script of the right one.
+D9:BCD9 head The same; it goes on with the script of the left one.
+D9:BD05 head Helper: six explosions at its parent.
+D9:BD3C head COP_CALL_SCRIPT: eight tiles of the trunk at the left shoulder, as they are at rest.
+D9:BD6E head The same tiles during an attack of the left arm.
+D9:BE04 head Helper: the circle of light goes about in the hall (five arcs), comes to the player, and closes.
+D9:BE89 head In: X = manager. All three: Boss_WarMachine_FootIdle. Clobbers A, Y.
+D9:BEA2 head In: Y = foot. Clobbers A.
+D9:BEB5 head In: X. Its place becomes ($200, $200), the arc goes to ($200, $200 - counter). Clobbers A, Y.
+D9:BED0 head In: X = machine. cameraX2 = $180 - xPos + cameraX, cameraY2 the same with yPos: the trunk stands at the actor.
+D9:BED0 head Clobbers A.
+D9:BEF5 head In: X = manager. Feet under the machine, spawnParam pixels lower. Clobbers A, Y, $08, $1C, $22.
+D9:BEFD head In: $1C, $22 = place of the machine, $08 = stretch.
+D9:BF17 head The left and right foot: 28 pixels aside, 24 higher than the middle one. $22 = height of the middle foot without
+D9:BF17 head the stretch.
+D9:BF4C head In: X = manager. Arms 56 pixels aside, 32 lower. Clobbers A, Y, $1C, $22.
+D9:BF86 head In: X = manager. Both shoulders at the place of the machine. Clobbers A, Y, $1C, $22.
+D9:BFA8 head In: X; familyRoot = machine. X, $1C and $22 get its place. Clobbers A, Y.
+D9:BFBE head In: X; familyRoot = machine. Out: $1C, $22 = its place. Clobbers A, Y.
+D9:BFCE head In: A = number of a palette (16 colours). Halves its colours in paletteBuffer. Clobbers A, Y.
+D9:BFEB head This and the next ones: helper that shows a message if no other text is on the screen.
+D9:C165 head Helper: gives the player Boss_WarMachine_PlayerWaits after two frames.
+D9:C171 head Player script: walks to ($100, $170) and stands there for 976 frames, drawn behind all others.
+D9:C1C0 head Clears $600 bytes of the tile map of layer 2 (mapWords2 + $1800), where the machine will be. Clobbers A.
+D9:C1D4 head Task: draws the circle at its actor (TaskMotion, 7F:0100) as window 1 by HDMA, from two buffers in turn. Ends
+D9:C1D4 head when beamSize is 0.
+D9:C213 head Header of Map173_LayerSplitTask (docs/actors-spawn.md).
+D9:C216 head Task of map 173: layer 1 is shown only above the line y = $E0 of the map (main screen $17 above, $16 below), by
+D9:C216 head an HDMA table for $212C that is built anew in each frame, in two buffers in turn (7E:5000, 7E:5100).

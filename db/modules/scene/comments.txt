@@ -65,7 +65,7 @@ C6:8BD1 head tilemap of layer 1. Reached by JMP.
 C6:8C17 head Commands with first byte $08: display, goto, song, if, then, call, return; all others are labels
 C6:8C17 head and do nothing. A label or a goto ends a call whose number had bit 15 set. Reached by JMP.
 C6:8C61 head Sets the PPU for a map: A = settings byte. Bits 6-7 = layout (Screen_SetLayout), bits 0-5 = number
-C6:8C61 head of the record in the table D9:C2AE: main and sub screen, colour math, a flag byte, sizes of the BG
+C6:8C61 head of the record in the table Screen_Settings: main and sub screen, colour math, a flag byte, sizes of the BG
 C6:8C61 head maps, BG mode, movement of the second layer. All registers with a screen* copy go there too. Flag
 C6:8C61 head byte: bit 0, 1 = the tiles of BG1, BG2 have priority (layerTileBits); bits 4-5 = kept in
 C6:8C61 head screenFlagBits; bit 6 = screenHeight $100 instead of $E0; bit 7 clear = these priority bits are
@@ -138,7 +138,7 @@ C6:9305 head when copied, else blockFlags. The same registers; clobbers X, $66-$
 C6:9332 head Makes the map words of layer X complete: a word is the block number (9 bits) and above it the 7
 C6:9332 head bits of the block's attribute. In: 16-bit index, D = 0, DB = $81. 8-bit A afterwards. Keeps Y, DB;
 C6:9332 head clobbers A, X, $0E, $10, $66, $68.
-C6:9371 head Camera limits of the map from the table D9:C57A (left, width, top, height in screens; $FF = the
+C6:9371 head Camera limits of the map from the table Camera_Limits (left, width, top, height in screens; $FF = the
 C6:9371 head whole map), and the camera at their upper left corner. In: 8-bit A, 16-bit index, DB = $81.
 C6:9371 head Clobbers A, X, Y.
 C6:93F8 head Works out what the other routines need from the size of layer X (0 or 2) in screens: masks for x,
@@ -300,7 +300,7 @@ CD:8DF8 head attribute; when that place is on the screen, its four map words go 
 CD:8DF8 head by half. Out: Y and tileQueueEnd behind them. In: 16-bit index, D = 0, DB = $81; any width of A.
 CD:8DF8 head Keeps X, P; clobbers A, $00.
 CD:8ED6 head The same for layer 2.
-CD:8FB4 head Applies the changes of the map for which a flag is set. The list D9:D4E7 has 8 bytes for each
+CD:8FB4 head Applies the changes of the map for which a flag is set. The list Map_FlagChanges has 8 bytes for each
 CD:8FB4 head piece: map number (bit 13 = in layer 2, bit 14 = belongs to the flag of the piece before, bit 15 =
 CD:8FB4 head end), then either x, y of the source, width, height, x, y of the target (blocks, one byte each),
 CD:8FB4 head or $FFFF, a block number and x, y for one block. The first group belongs to flag $280, each next
@@ -312,7 +312,7 @@ CD:90A1 head 7E:0914, size in 7E:0912, 0913 (blocks). 16-bit index, D = 0, DB = 
 CD:90A1 head $04-$12, $1C, $22.
 CD:9105 head Copies one map word of layer $02 from offset $04 to $08. 8-bit A before and after.
 CD:912B head Shows the chests of the map as open whose flag ($500 + number) is set. The list from the table
-CD:912B head D9:D859 has entries of 7, 9 or 11 bytes, by bits 7 and 6 of the third byte. In: 16-bit index, D =
+CD:912B head Map_Chests has entries of 7, 9 or 11 bytes, by bits 7 and 6 of the third byte. In: 16-bit index, D =
 CD:912B head 0, DB = $81. Keeps P; clobbers A, X, $00, $1C, $22.
 CD:91A2 head Puts the picture of the opened chest at the place of entry X: block $F1 for $F0, else $F9; nothing
 CD:91A2 head when it is $F1 already. 16-bit A and index. Keeps X.

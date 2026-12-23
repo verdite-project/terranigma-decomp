@@ -2,7 +2,7 @@
 PYTHON ?= python
 BUILD  ?= build/default
 
-.PHONY: all setup build check trace lint moved moved-rot moved-pad sample clean
+.PHONY: all setup build check trace lint moved moved-rot moved-pad sample milestone clean
 
 all: build
 
@@ -37,9 +37,17 @@ moved-rot:
 moved-pad:
 	$(PYTHON) tools/build.py --build-dir $(BUILD)-pad --shift pad=16,data=16
 
-# the jobs of [emulator] sample in game.toml, on the original and on both moved ROMs
+# jobs on the original and on both moved ROMs: does each do the same things in the same order? (docs/emulator-runs.md)
+VERDICT = $(PYTHON) tools/emu/joblists/verdict.py --moved $(BUILD)-moved --workers 8 \
+	--known tools/emu/joblists/stray_bytes.txt --apart C5:FB8A --explained tools/emu/joblists/explained.txt
+
+# [emulator] sample in game.toml, for every day
 sample:
-	$(PYTHON) tools/emu/movedcheck.py $(BUILD)-moved --sample
+	$(VERDICT)
+
+# the long list, before a milestone
+milestone:
+	$(VERDICT) --jobs tools/emu/joblists/milestone.txt
 
 clean:
 	$(PYTHON) tools/build.py --build-dir $(BUILD) --clean -q

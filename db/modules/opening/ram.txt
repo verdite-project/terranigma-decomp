@@ -1,3 +1,7 @@
 # RAM of the opening module. Format: docs/database.md of the toolkit.
 7E:04BC 2 logoShineDone       in=C7:979F-C7:987C note=1 = the colours of the second sign have run through
 7E:04BC 2 jumpsSeen           in=C7:F357-C7:F64E note=landings of the player in the demo
+7E:04CA 2 introStep           in=C6:E932-C6:FDF2 note=what the scripts of the prologue may do, see Prologue_Main, Descent_Main, Tower_IntroMain
+7E:04BC 2 introWatch          in=C6:E932-C6:FDF2 note=orders for the watch, see Prologue_WatchMover
+7E:04BE 2 introBrightness     in=C6:E932-C6:FDF2 note=0-16; negative = Prologue_SkipScript has taken over
+7E:04C0 2 introLightGone      in=C6:E932-C6:FDF2 note=1 = the light has faded, the next one may come
