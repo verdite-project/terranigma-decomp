@@ -163,7 +163,7 @@ No job is `different`. The two short lists were played again at commit c722060, 
 | `sample.txt` | 59 | 59 | | 25 | 33 | 1 |
 | `milestone.txt` | 452 | 451 | 1 | 164 | 286 | 2 |
 
-The other 582 jobs of `flags.jsonl` have been played on the original only. On `rotate=256` (9607480) the 452 jobs of `milestone.txt`: 316 identical, 135 shifted, 1 explained (flags_112).
+The other 582 jobs of `flags.jsonl` were compared after the merge of all modules (c722060): pad 582 identical; rot 156 identical, 425 shifted, 1 explained (flags_38C). On `rotate=256` (9607480) the 452 jobs of `milestone.txt`: 316 identical, 135 shifted, 1 explained (flags_112).
 Of the 136 that differ there, 133 differ at the two known bytes of VRAM only. The others are flags_112 and two that are never seen in the picture:
 
 - **flags_026**: 8 bytes of VRAM for 56 frames. CD:850A copies rows of a world map from the bank in `$0883`, and on this map that is 0: the rows come from bank 0, where work RAM and code lie, on the original too.
