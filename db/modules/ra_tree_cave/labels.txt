@@ -23,8 +23,8 @@ D7:C3D1 local talk
 D7:C3F6 data RaTreeCave_EvegreenTellerHeader
 D7:C3FB routine RaTreeCave_EvegreenTellerScript
 D7:C404 local talk
-D7:C442 data RaTreeCave_PoisonedPlantHeader
-D7:C447 entry RaTreeCave_PoisonedPlantScript
+D7:C442 data RaTreeCave_UnusedPoisonedPlantHeader
+D7:C447 entry RaTreeCave_UnusedPoisonedPlantScript
 D7:C450 local talk
 D7:C48B data RaTreeCave_LilyHeader
 D7:C490 routine RaTreeCave_LilyScript

@@ -73,7 +73,7 @@ struct ActorHooks size=$40
   $10 2 onHitTarget    # EV_HIT_TARGET: its attack met a target
   $12 2 deathScript    # EV_DEATH; 0 = 85:E313
   $14 2 deathScriptBank
-  $16 2 onHitScript    # EV_HIT: hit without harm; $FFFF = 87:CA22
+  $16 2 onHitScript    # EV_HIT: hit that it survives, with or without harm; $FFFF = 87:CA22
   $18 2 breakScript    # EV_BREAK and COP_RUN_BREAK_SCRIPT; third long word of the spawn list entry, or COP_SET_HIT_SCRIPTS
   $1A 2 breakScriptBank
   $1C 2 clearedFlag    # number of the monster-cleared flag from the spawn list

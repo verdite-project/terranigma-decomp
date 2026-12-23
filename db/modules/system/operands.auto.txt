@@ -1,7 +1,7 @@
 # Operand expressions derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
-C0:81F4 .loword(sub_C0808D)  # ptrimm, seeds.txt:92
-C0:81FE .loword(sub_C080BE)  # ptrimm, seeds.txt:93
+C0:81F4 .loword(Main_FrameSpell)  # ptrimm, seeds.txt:92
+C0:81FE .loword(Main_FrameMenu)  # ptrimm, seeds.txt:93
 C0:8205 .loword(Main_FrameNormal)  # ptrimm, seeds.txt:147
 C0:821D .loword(Main_FrameNormal)  # ptrimm, seeds.txt:148
 C0:90DA .loword(SongChange_Init)  # ptrimm, trace.txt:1826
@@ -33,14 +33,14 @@ C0:C56C .loword(SineBytes)  # ptrimm, seeds.txt:254
 C0:C5E7 .loword(SineBytes)  # ptrimm, seeds.txt:255
 C0:C716 .loword(loc_C0C753-1)  # retaddr pushed for RTS/RTL, $C752+1 is a labelled instruction
 C0:C735 .loword(loc_C0C75D-1)  # retaddr pushed for RTS/RTL, $C75C+1 is a labelled instruction
-C0:C7A8 .loword(loc_C0C7D7-1)  # retaddr pushed for RTS/RTL, $C7D6+1 is a labelled instruction
-C0:C7C2 .loword(loc_C0C7D7-1)  # retaddr pushed for RTS/RTL, $C7D6+1 is a labelled instruction
-C0:C813 .loword(loc_C0C843-1)  # retaddr pushed for RTS/RTL, $C842+1 is a labelled instruction
-C0:C832 .loword(loc_C0C84D-1)  # retaddr pushed for RTS/RTL, $C84C+1 is a labelled instruction
-C0:C889 .loword(loc_C0C8C6-1)  # retaddr pushed for RTS/RTL, $C8C5+1 is a labelled instruction
-C0:C8A8 .loword(loc_C0C8D0-1)  # retaddr pushed for RTS/RTL, $C8CF+1 is a labelled instruction
+C0:C7A8 .loword(RunSpellFrame_Move-1)  # retaddr pushed for RTS/RTL, $C7D6+1 is a labelled instruction
+C0:C7C2 .loword(RunSpellFrame_Move-1)  # retaddr pushed for RTS/RTL, $C7D6+1 is a labelled instruction
+C0:C813 .loword(RunMenuFrame_MoveHidden-1)  # retaddr pushed for RTS/RTL, $C842+1 is a labelled instruction
+C0:C832 .loword(RunMenuFrame_Move-1)  # retaddr pushed for RTS/RTL, $C84C+1 is a labelled instruction
+C0:C889 .loword(RunNested_MoveHidden-1)  # retaddr pushed for RTS/RTL, $C8C5+1 is a labelled instruction
+C0:C8A8 .loword(RunNested_Move-1)  # retaddr pushed for RTS/RTL, $C8CF+1 is a labelled instruction
 C0:C90F .loword(Actor_RunWhileLoadingMove-1)  # retaddr pushed for RTS/RTL, $C94B+1 is a labelled instruction
-C0:C92E .loword(loc_C0C956-1)  # retaddr pushed for RTS/RTL, $C955+1 is a labelled instruction
+C0:C92E .loword(RunWhileLoading_Move-1)  # retaddr pushed for RTS/RTL, $C955+1 is a labelled instruction
 C0:C9FA .loword(Death_EnemyScript)  # ptrimm, trace.txt:1847
 C0:CA4B .loword(Hurt_EnemyScript)  # ptrimm, trace.txt:1848
 C0:CA66 .loword(Hurt_PlayerSideScript)  # ptrimm, trace.txt:1849

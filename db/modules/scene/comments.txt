@@ -17,9 +17,9 @@ C6:83BE head of parts (byte; 0 and 1 both mean one), then for each part its unpa
 C6:83BE head bytes. The bits in front of the bytes, eight at a time, say: 1 = one byte follows; 00 and two bits
 C6:83BE head = copy 2-5 bytes from 1-256 bytes back; 01 = copy with a distance of 13 bits and a length of 3
 C6:83BE head bits (3-9 bytes), or, when these are 0, a length byte (0 = end of the part). Every part starts at
-C6:83BE head unpackTo again. 16-bit index, any width of A; D = 0. Out: packedSize. Keeps X, Y, DB, P; clobbers
+C6:83BE head unpackTo again. 16-bit index, any width of A; D = 0. Out: unpackSize. Keeps X, Y, DB, P; clobbers
 C6:83BE head A, packedSource.
-C6:83D4 head One part and those behind it: unpackPartsLeft and packedSize are set, the caller has pushed P, DB,
+C6:83D4 head One part and those behind it: unpackPartsLeft and unpackSize are set, the caller has pushed P, DB,
 C6:83D4 head X, Y.
 C6:84AD head For Unpack_ToVram, four bytes for each mode: VMAIN, unused, DMAP, BBAD. 0 = tile data (words), 1 =
 C6:84AD head the high bytes only (tiles of mode 7), 2 = the low bytes only (map of mode 7).
@@ -30,7 +30,7 @@ C6:84E1 head go through unpackRing, and each full ring is sent with DMA channel 
 C6:84E1 head - loadFrom is the number of bytes to send, whatever the size in the data says. Whole pages only: a
 C6:84E1 head rest below 256 bytes is not sent. For forced blank. Any width of A, 16-bit index, D = 0, DB = $81.
 C6:84E1 head Keeps X, Y, DB, P; clobbers A, packedSource; VMAIN = $80 afterwards.
-C6:865D head Sends the ring, $2000 bytes or what is left of packedSize (its high byte counts, so whole pages).
+C6:865D head Sends the ring, $2000 bytes or what is left of unpackSize (its high byte counts, so whole pages).
 C6:865D head When that was all, or when the ring is a buffer (unpackTo not 0), it leaves Unpack_ToVram at once.
 C6:865D head 8-bit A, 16-bit index, D = 0. Clobbers A, X.
 C6:86A8 head The same in the middle of a copy that crosses the end of the ring. Out: carry set = that was all.
@@ -154,8 +154,8 @@ C6:94CD head registers.
 C6:9536 head Notes the size of the map for layer X: $01 screens wide, $03 high. A map of more than 16 screens
 C6:9536 head in layer 1 also covers the place of the stored map, which is forgotten then; in layer 2 the game
 C6:9536 head stops here in an endless loop. 8-bit A, 16-bit index, D = 0, DB = $81. Clobbers A.
-C6:955C head Reads the two bytes in front of the actor list of the map mapIndex (list tables C2:8000 and
-C6:955C head C3:8000): the first goes to the upper half of mapFlags, the second is the settings byte for
+C6:955C head Reads the two bytes in front of the actor list of the map mapIndex (list tables MapActors_Table1 and
+C6:955C head MapActors_Table2): the first goes to the upper half of mapFlags, the second is the settings byte for
 C6:955C head Screen_ApplySettings. gameVars+6 is cleared, but on maps with MAPF_4000. A map without a list or
 C6:955C head with $FF keeps all. In: 16-bit index, D = 0, DB = $81. 8-bit A afterwards. Clobbers A, X, $6E,
 C6:955C head $70.
@@ -243,7 +243,7 @@ CD:86F8 head (unless mapLoading+1 is set). In: 8-bit A, 16-bit index, D = 0, DB 
 CD:8756 head Is the player's tile in one of the exits of the map? Carry clear = yes. Nothing calls it, and it
 CD:8756 head expects DB = $C1.
 CD:8797 head Looks whether the player stands on an exit of the map and takes it then (Map_TakeExit). The list
-CD:8797 head Map_Exits has 12 bytes for each exit, $FF ends it; the player must be in the area by tiles and
+CD:8797 head in Map_Exits (MapExit) has 12 bytes for each exit, $FF ends it; the player must be in the area by tiles and
 CD:8797 head also with playerMapX, playerMapY less than its size - 15 pixels from its corner. Not while a spell
 CD:8797 head is cast. In: 16-bit index, D = 0, DB = $81; 8-bit A afterwards. Clobbers all.
 CD:883E head Takes the exit X: sets nextMap, mapChangeKind, arrivalX, arrivalY, arrivalAnim, plays a sound and
@@ -260,7 +260,7 @@ CD:8911 head index; keeps P but carry. Clobbers A.
 CD:895B head Scripts with which the player leaves the map, three bytes each, for the numbers 1-14.
 CD:8985 head Shift in x and y for the numbers 0-14.
 CD:89C1 head Frames for the player's script before the screen gets dark, for each mapChangeKind.
-CD:89C9 head Makes the screen dark in the way of mapChangeKind (MAPCHANGE_*), after mapLeaveDelay frames; each
+CD:89C9 head Makes the screen dark in the way of mapChangeKind (CHANGE_*), after mapLeaveDelay frames; each
 CD:89C9 head frame runs in Frame_RunNested. In: 8-bit A, 16-bit index, DB = $81. Clobbers A.
 CD:8A01 head Kind 1: five frames for each step of brightness.
 CD:8A15 head Kinds 2 and 3.
@@ -332,7 +332,7 @@ CD:9628 head $00, $04.
 CD:9653 head Puts one of itemNumber into inventory. Out: carry set = no free place, or there are nine already.
 CD:9653 head In: 16-bit index, D = 0, DB = $81; any width of A. Keeps X, P but carry; clobbers A, $00, $04.
 CD:96A0 head Takes one of itemNumber out of inventory; when it was the last one and it is activeItem, that is
-CD:96A0 head put away too (84:D606). Item 0 does nothing. Out: carry set = the player has none. The same
+CD:96A0 head put away too (Item_LoadIcon3). Item 0 does nothing. Out: carry set = the player has none. The same
 CD:96A0 head registers.
 CD:96ED head Is there room for item A? Out: carry clear = yes; carry set = no, and itemFull = the item when
 CD:96ED head there are nine already, else 0. In: 16-bit A and index, D = 0, DB = $81. Keeps X, P but carry;

@@ -1,9 +1,9 @@
 # <address> head|pre|eol <text>
-D0:DBC5 head Map $18A, once: hero at the warm water, by touch or talk; FLAG_HOT_SPRING_FOUND ($1A7).
+D0:DBC5 head Map $18A, once: Ark at the warm water, by touch or talk; FLAG_HOT_SPRING_FOUND ($1A7).
 D0:DBC5 head Map $18A. Tests FLAG_HOT_SPRING_FOUND ($1A7). Sets FLAG_HOT_SPRING_FOUND ($1A7).
 D0:DBE9 head Yomi comes out of the box after FLAG_HOT_SPRING_FOUND ($1A7) and explains the hot spring.
 D0:DBE9 head Map $18A. Tests FLAG_HOT_SPRING_FOUND ($1A7).
-D0:DE1D head The hurt Yeti in the hot spring until FLAG_YETI_HEALED ($12F): when the hero has used the Snowgrass Leaf on it, the leaf is gone,
+D0:DE1D head The hurt Yeti in the hot spring until FLAG_YETI_HEALED ($12F): when Ark has used the Snowgrass Leaf on it, the leaf is gone,
 D0:DE1D head its colour comes back and it walks away.
 D0:DE1D head Map $18A. Tests FLAG_YETI_HEALED ($12F). Takes item $33.
 D0:DEE5 head Snow plant on map $172, talks until FLAG_DARK_MORPH_BEATEN ($161).
@@ -12,38 +12,41 @@ D0:DF3D head Snow plant on map $189, talks about the Yeti until FLAG_DARK_MORPH_
 D0:DF3D head Map $189.
 D0:DF90 head Snowgrass on map $18A, until FLAG_DARK_MORPH_BEATEN ($161): gives a leaf (item $33) to one who has none.
 D0:DF90 head Map $18A. Gives item $33.
-D0:E126 head The Yeti at the south side of the gap on map $173, after FLAG_YETI_HEALED ($12F): asks, and throws the hero across to the north.
+D0:E126 head The Yeti at the south side of the gap on map $173, after FLAG_YETI_HEALED ($12F): asks, and throws Ark across to the north.
 D0:E126 head Map $173. Tests FLAG_YETI_HEALED ($12F).
-D0:E138 head The Yeti at the north side: throws the hero back. Also before FLAG_YETI_HEALED ($12F).
+D0:E138 head The Yeti at the north side: throws Ark back. Also before FLAG_YETI_HEALED ($12F).
 D0:E138 head Map $173.
-D0:E339 head Left ice slide on map $17F: the hero who steps on it is carried along until a wall stops him (Eklemata_SlideLeftHeroSlides). If that
+D0:E339 head Left ice slide on map $17F: Ark who steps on it is carried along until a wall stops him (Eklemata_SlideLeftArkSlides). If that
 D0:E339 head is above row $150, ice falls and a way opens at the top, once; FLAG_EKLEMATA_ICE_LEFT ($294).
 D0:E339 head Map $17F. Tests FLAG_EKLEMATA_ICE_LEFT ($294). Sets FLAG_EKLEMATA_ICE_LEFT ($294).
 D0:E42E head Right ice slide on map $17F; FLAG_EKLEMATA_ICE_RIGHT ($295).
 D0:E42E head Map $17F. Tests FLAG_EKLEMATA_ICE_RIGHT ($295). Sets FLAG_EKLEMATA_ICE_RIGHT ($295).
-D0:E4F0 head Not used, no actor list names it: two ice slides as rectangles in which the hero moves 3 pixels up in each frame.
-D0:E51F head Map $17C: carries the hero up the ice slope, one pixel faster every 16 frames up to 8 pixels; not while he uses a spell.
+D0:E4F0 head Not used, no actor list names it: two ice slides as rectangles in which Ark moves 3 pixels up in each frame.
+D0:E51F head Map $17C: carries Ark up the ice slope, one pixel faster every 16 frames up to 8 pixels; not while he uses a spell.
 D0:E51F head Map $17C.
-D0:E56D head Map $178, when the hero comes in at the left: he slides into the wall (@heroSlides), the ground shakes, and an avalanche on the
+D0:E56D head Map $178, when Ark comes in at the left: he slides into the wall (@arkSlides), the ground shakes, and an avalanche on the
 D0:E56D head second layer follows him down. When it reaches him: map $187.
 D0:E56D head Map $178. Goes to map $187.
-D0:E651 head The mountain goat in the closed cave $187 until FLAG_GOAT_CAVE_NIGHT_OVER ($16C): wakes the hero, tells of her dead husband, it
+D0:E651 head The mountain goat in the closed cave $187 until FLAG_GOAT_CAVE_NIGHT_OVER ($16C): wakes Ark, tells of her dead husband, it
 D0:E651 head grows night (Eklemata_GoatEveningNightTask), they talk in the dark; FLAG_GOAT_CAVE_NIGHT_OVER ($16C), and the same map again in the
 D0:E651 head morning.
 D0:E651 head Map $187. Sets FLAG_GOAT_CAVE_TALKED ($297), FLAG_GOAT_CAVE_NIGHT_OVER ($16C). Goes to map $187.
-D0:EBC8 head The goat in the cave after FLAG_GOAT_CAVE_NIGHT_OVER ($16C): she knocks at the ice and wakes the hero; shows him what there is to
+D0:EBC8 head The goat in the cave after FLAG_GOAT_CAVE_NIGHT_OVER ($16C): she knocks at the ice and wakes Ark; shows him what there is to
 D0:EBC8 head eat ($001, Eklemata_GoatMorningFoodTalk); at last she breaks the thin ice, FLAG_GOAT_CAVE_OPEN ($29C).
 D0:EBC8 head Map $187. Tests FLAG_GOAT_CAVE_OPEN ($29C). Sets FLAG_GOAT_CAVE_OPEN ($29C).
-D0:EEC5 head The goat on map $188 until FLAG_DARK_MORPH_BEATEN ($161): only the hero can climb out from here. She sees it, says farewell and
+D0:EEC5 head The goat on map $188 until FLAG_DARK_MORPH_BEATEN ($161): only Ark can climb out from here. She sees it, says farewell and
 D0:EEC5 head sends him on; FLAG_GOAT_FAREWELL ($16D).
 D0:EEC5 head Map $188. Tests FLAG_DARK_MORPH_BEATEN ($161), FLAG_GOAT_FAREWELL ($16D). Sets FLAG_GOAT_FAREWELL ($16D).
-D0:F05E head The dead husband in the cave. In the morning the hero is asked to eat of him ($001) and cannot.
+D0:F05E head The dead husband in the cave. In the morning Ark is asked to eat of him ($001) and cannot.
 D0:F05E head Map $187 (2). Tests FLAG_GOAT_CAVE_NIGHT_OVER ($16C).
 D0:F135 head After FLAG_DARK_MORPH_BEATEN ($161): a second goat lies dead beside the husband.
 D0:F135 head Map $187. Tests FLAG_DARK_MORPH_BEATEN ($161).
 D0:F147 head Map $18B, until FLAG_DARK_MORPH_BEATEN ($161), when only one monster is left: fanfare, the voice, FLAG_DARK_MORPH_BEATEN ($161),
 D0:F147 head $2C3, $400; then map $094.
 D0:F147 head Map $18B. Tests FLAG_DARK_MORPH_BEATEN ($161). Sets FLAG_DARK_MORPH_BEATEN ($161), $2C3, $400. Clears $0FF. Goes to map $094.
-D0:F725 head Map $174, once: the hero says that the avalanche has filled the place; from the north side the camera shows it.
+D0:F725 head Map $174, once: Ark says that the avalanche has filled the place; from the north side the camera shows it.
 D0:F725 head FLAG_EKLEMATA_LAKE_FILLED ($1B8).
 D0:F725 head Map $174. Tests FLAG_EKLEMATA_LAKE_FILLED ($1B8). Sets FLAG_EKLEMATA_LAKE_FILLED ($1B8).
+D9:C213 head Header of Eklemata_LayerSplitTask (docs/actors-spawn.md).
+D9:C216 head Task of map 173: layer 1 is shown only above the line y = $E0 of the map (main screen $17 above, $16 below), by
+D9:C216 head an HDMA table for $212C that is built anew in each frame, in two buffers in turn (7E:5000, 7E:5100).

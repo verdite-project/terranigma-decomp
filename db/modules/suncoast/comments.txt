@@ -35,7 +35,7 @@ CC:F160 head Talk with FLAG_SUNCOAST_THANKS.
 CC:F54C head Header of Suncoast_CouncilmenScript (docs/actors-spawn.md).
 CC:F551 head Three men at the mayor's table; line by parameter. The second wishes for flying machines when Will's plane is ready:
 CC:F551 head FLAG_SUNCOAST_WANTS_PLANES.
-CC:F56C head Parameter 2: place and look.
+CC:F56C head Parameter 2: stands looking to the right (animation 2), turns to Ark for the talk (Suncoast_Councilman2Talk).
 CC:F57D head Parameter 1: place and look, mirrored.
 CC:F58E head His talk by FLAG_SUNCOAST_HAS_PLANS.
 CC:F614 head His talk by FLAG_SUNCOAST_HAS_PLANS and FLAG_WILLS_PLANE_READY.
@@ -51,3 +51,25 @@ CC:F911 head FLAG_MEAT_TASTED and FLAG_SUNCOAST_HAS_PLANS.
 CC:F91E head Choice: no.
 CC:F925 head Choice: yes, with room.
 CC:FC6F head Flag $416.
+# <address> head|pre|eol <text>
+D6:B0F2 head Header of Suncoast_AirsrockTellerScript (docs/actors-spawn.md).
+D6:B0F7 head Man who tells of Airsrock (maps $3F9 and $408), of the zoo (map $408 unless flag $0B9 is set and $178 clear) and against the
+D6:B0F7 head tourists (map $3F5).
+D6:B2A6 head Header of Suncoast_TouristFromLitzScript (docs/actors-spawn.md).
+D6:B2AB head Tourist from Litz (map $3F3).
+D6:B339 head Header of Suncoast_HisFriendScript (docs/actors-spawn.md).
+D6:B33E head His friend.
+D6:B387 head Header of Suncoast_WalkersScript (docs/actors-spawn.md).
+D6:B38C head People in the streets of Suncoast before (map $3EC) and after its growth (map $3FA), text by the parameter 1-5.
+D6:B434 head Text of a walker on map $3EC, before the growth of the town.
+D6:B5C5 head Header of Suncoast_PhoneCallerScript (docs/actors-spawn.md).
+D6:B5CA head Tourist at the telephone (map $400), there after flag $22A; text by flag $201, then he feels watched.
+D6:B69A head Header of Suncoast_BrideScript (docs/actors-spawn.md).
+D6:B69F head Wife on her honeymoon (map $404) whose husband has a fever. Ark can hand her the Fever Medicine (item $5B chosen).
+D6:B6DD head Answer yes: she gives the WaterPin (item $0F) for the medicine, when there is room for it; FLAG_FEVER_HEALED.
+D6:B702 head Text when the husband is well.
+D6:B980 head Header of Suncoast_HusbandScript (docs/actors-spawn.md).
+D6:B985 head The husband: a shape in the bed, and after FLAG_FEVER_HEALED on his feet.
+D6:B9B3 head Header of Suncoast_SickHusbandScript (docs/actors-spawn.md).
+D6:B9B8 head The place where the sick husband can be talked to.
+D6:B9C8 head Talk of the husband who is well.

@@ -1,13 +1,13 @@
 # <address> head|pre|eol <text>
 D3:B2F6 head Two robots on map $25A that walk to and fro between two walls.
 D3:B2F6 head Map $25A (2).
-D3:B30F head Meilin in front of the tower, until FLAG_MEILIN_WENT_IN ($174): when the hero stands at the door she follows, runs in first and
+D3:B30F head Meilin in front of the tower, until FLAG_MEILIN_WENT_IN ($174): when Ark stands at the door she follows, runs in first and
 D3:B30F head calls him.
 D3:B30F head Map $258 Labtower. Tests FLAG_MEILIN_WENT_IN ($174). Sets FLAG_MEILIN_WENT_IN ($174).
 D3:B49B head Meilin on map $259, once: speaks about the camera and goes ahead; FLAG_MEILIN_PAST_CAMERA ($175).
 D3:B49B head Map $259. Tests FLAG_MEILIN_PAST_CAMERA ($175). Sets FLAG_MEILIN_PAST_CAMERA ($175).
 D3:B577 head Meilin on map $25A, until FLAG_BERUGA_DEAD ($196): warns of the robots (FLAG_ROBOT_MIRAGE ($176)), walks to her place and makes a
-D3:B577 head circle of light, inside which the hero is safe.
+D3:B577 head circle of light, inside which Ark is safe.
 D3:B577 head Map $25A. Tests FLAG_BERUGA_DEAD ($196), FLAG_ROBOT_MIRAGE ($176). Sets FLAG_ROBOT_MIRAGE ($176).
 D3:B5D8 head Child of LabTower_MeilinMirageScript: window colour math, and COLDATA goes up to 7 in steps of four frames.
 D3:B69B head Meilin at the first of four switches ($26E); other text after FLAG_SHUTTERS_OPEN ($2A8).
@@ -17,19 +17,19 @@ D3:B755 head for Perel.
 D3:B755 head Map $258 Labtower. Tests FLAG_LAB_TOWER_BEGUN ($173). Sets FLAG_LAB_TOWER_BEGUN ($173).
 D3:B98A head Meihou at the second switch ($26D); other text after FLAG_SHUTTERS_OPEN ($2A8).
 D3:B98A head Map $26D. Tests FLAG_SHUTTERS_OPEN ($2A8).
-D3:BA6A head Perel in front of the tower: follows Meihou at $001 and gives the hero his control back.
+D3:BA6A head Perel in front of the tower: follows Meihou at $001 and gives Ark his control back.
 D3:BA6A head Map $258 Labtower. Tests FLAG_LAB_TOWER_BEGUN ($173).
 D3:BB49 head Perel at the third switch ($270); other text after FLAG_SHUTTERS_OPEN ($2A8).
 D3:BB49 head Map $270. Tests FLAG_SHUTTERS_OPEN ($2A8).
 D3:BC10 head The fourth switch ($26F), until FLAG_SHUTTERS_OPEN ($2A8): talking to it lets all four press at the same time and the shutters open.
 D3:BC10 head Map $26F. Tests FLAG_SHUTTERS_OPEN ($2A8). Sets FLAG_SHUTTERS_OPEN ($2A8).
-D3:BCBA head The crane on map $25B, until FLAG_BERUGA_DEAD ($196): comes down over the hero when he steps on the belt, takes him up
+D3:BCBA head The crane on map $25B, until FLAG_BERUGA_DEAD ($196): comes down over Ark when he steps on the belt, takes him up
 D3:BCBA head (LabTower_CarriedByCrane moves him with it until $001), carries him to the other side and lets him go.
 D3:BCBA head Map $25B. Tests FLAG_BERUGA_DEAD ($196).
-D3:BDB0 head Child of the crane: keeps the hero $1C pixels under it until $001.
-D3:BDDF head Child of the crane: the cry of the hero, if no other text stands.
-D3:BE10 head Royd on map $26A, until FLAG_ROYD_SHOT_WALL ($2A7): when the hero comes he goes to the guns, speaks, the camera shows the wall, $001
-D3:BE10 head fires. After it he sends the hero on.
+D3:BDB0 head Child of the crane: keeps Ark $1C pixels under it until $001.
+D3:BDDF head Child of the crane: the cry of Ark, if no other text stands.
+D3:BE10 head Royd on map $26A, until FLAG_ROYD_SHOT_WALL ($2A7): when Ark comes he goes to the guns, speaks, the camera shows the wall, $001
+D3:BE10 head fires. After it he sends Ark on.
 D3:BE10 head Map $26A. Tests FLAG_ROYD_SHOT_WALL ($2A7).
 D3:BF2F head A second gun on map $26A, only a picture.
 D3:BF2F head Map $26A.

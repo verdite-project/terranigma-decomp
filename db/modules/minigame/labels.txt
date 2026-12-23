@@ -61,8 +61,8 @@ D5:85A4 routine Races_BetOnChicken1
 D5:85C5 routine Races_BetOnChicken3
 D5:85E6 routine Races_BetOnChicken2
 D5:8607 routine Races_BetOnChicken4
-D5:8628 data Races_BookmakerTalkChoices
-D5:8630 data Races_AskForBetChoices
+D5:8628 data Races_BookmakerTalkAnswers
+D5:8630 data Races_AskForBetAnswers
 D5:887F data Races_AnnouncerHeader
 D5:8884 routine Races_AnnouncerScript
 D5:8887 local loop
@@ -193,7 +193,7 @@ D5:9560 routine FootRace_StarterYes
 D5:9570 routine FootRace_StarterNo
 D5:957D local footRaceWon
 D5:9584 entry FootRace_HurryTalk
-D5:958B data FootRace_StarterTalkChoices
+D5:958B data FootRace_StarterTalkAnswers
 D5:96FE data FootRace_GoalHeader
 D5:9703 routine FootRace_GoalScript
 D5:9709 local stand
@@ -228,14 +228,14 @@ D5:9AF6 entry CreamACat_AfterWonRound
 D5:9B03 local catPrizeTaken
 D5:9B2F entry CreamACat_HostTalk
 D5:9B41 local catsWon
-D5:9B4D routine CreamACat_HostTalkCancelled
+D5:9B4D routine CreamACat_HostTalkCanceled
 D5:9B54 routine CreamACat_HostTalkChoice2
 D5:9B5B entry CreamACat_AfterPrizeTalk
 D5:9B62 routine CreamACat_ExplainRule
 D5:9B6E routine CreamACat_RoundDeclined
 D5:9B75 entry CreamACat_AdviceTalk
-D5:9B7C data CreamACat_HostTalkChoices
-D5:9B82 data CreamACat_HostTalkChoices2
+D5:9B7C data CreamACat_HostTalkAnswers
+D5:9B82 data CreamACat_HostTalkAnswers2
 D5:9B88 entry CreamACat_WonTalk
 D5:9B9C local notCatPrizeTaken
 D5:9BA4 local catsWon

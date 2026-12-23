@@ -2,8 +2,8 @@
 D0:AC4F data Zue_StormMasterBeatenHeader
 D0:AC54 routine Zue_StormMasterBeatenScript
 D0:AC65 local beaten
-D0:AC9C data Zue_HeroInFrontHeader
-D0:ACA1 routine Zue_HeroInFrontScript
+D0:AC9C data Zue_ArkInFrontHeader
+D0:ACA1 routine Zue_ArkInFrontScript
 D0:ADA1 data Zue_WeatherHeader
 D0:ADA6 routine Zue_WeatherScript
 D0:ADEA local part1
@@ -32,8 +32,8 @@ D0:B11E routine Zue_WeakWallHintScript
 D0:B12E local speaks
 D0:B1AA data Zue_TalkingPlantHeader
 D0:B1AF routine Zue_TalkingPlantScript
-D0:B1BB local sways
-D0:B1D4 local talk
+D0:B1BB entry Zue_PlantSways
+D0:B1D4 entry Zue_PlantTalk
 D0:B28C data Zue_UnusedPlantHeader
 D0:B291 routine Zue_UnusedPlantScript
 D0:B2A0 local talk
@@ -42,7 +42,7 @@ D0:B2C3 routine Zue_RainBeginsScript
 D0:B316 local camera
 D0:B351 data Zue_Altar1Header
 D0:B356 routine Zue_Altar1Script
-D0:B366 local heroAtAltar
+D0:B366 local arkAtAltar
 D0:B3B9 local soulsMissing
 D0:B3C2 entry Zue_Altar1RisingLight
 D0:B46D data Zue_AltarSouls1Header
@@ -96,7 +96,7 @@ D0:B88E data Zue_StumpInRiverHeader
 D0:B893 routine Zue_StumpInRiverScript
 D0:B8AB data Zue_WeakWallHeader
 D0:B8B0 routine Zue_WeakWallScript
-D0:B8C4 local heroNear
+D0:B8C4 local arkNear
 D0:B8CD local breaks
 D0:B944 entry Zue_WeakWallDust
 D0:B954 data Zue_StumpLeftHeader

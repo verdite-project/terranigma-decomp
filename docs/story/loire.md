@@ -1,5 +1,7 @@
 # Loire
 
+The castle: [loire_castle.md](loire_castle.md). The flat, the furniture and the people of the grown town: [people_of_the_towns.md](people_of_the_towns.md).
+
 Module `loire`, banks C9 (`$D83A`-`$E881`), CA and `CB:F2A3`. The castle is another module.
 
 | Maps | Time |

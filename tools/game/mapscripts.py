@@ -3,8 +3,10 @@
     python tools/game/mapscripts.py table C8:8000-C9:0000        one line for each script whose header lies in the range
     python tools/game/mapscripts.py list C8:8000-C8:9000         the code in short form, texts beside the call that shows them
     python tools/game/mapscripts.py list C8:8000-C8:9000 --text 0     without texts (N = most characters of each)
+    python tools/game/mapscripts.py list C8:8000-C8:9000 --callers    with the places that name each label
     python tools/game/mapscripts.py maps [10-20]                 the maps with their names and the scripts of their lists
-    python tools/game/mapscripts.py flags 21 [22 ..]             every place in the game that sets, clears or tests a story flag
+    python tools/game/mapscripts.py who 34B [..]                 the actor list of a map: who stands where, and under which condition
+    python tools/game/mapscripts.py flags 21 [22 ..]             every place in the game that sets, clears or tests a story flag; without number all
     python tools/game/mapscripts.py map 21 [22 ..]               every place that goes to a map or tests its number
     python tools/game/mapscripts.py looks C9:B57F [C9:8000-C9:A000]   the graphics of the actors and every other script that wears them
 
@@ -42,7 +44,7 @@ MENUS = 0x12C407
 SPEAKERS = 0x12C5CD
 BRANCH = {"bpl", "bmi", "bvc", "bvs", "bcc", "bcs", "bne", "beq"}
 END = {"rts", "rtl", "rti", "jmp", "jml", "bra", "brl", "brk", "stp"}
-ENGINE = {"system", "scene", "screen", "sound", "text", "menu", "battle", "world", "player"}
+ENGINE = {"system", "scene", "screen", "sound", "text", "menu", "battle", "player"}
 
 
 def place(text):
@@ -157,11 +159,11 @@ class Book:
 
 # ---------------------------------------------------------------- the lists of the maps
 
-Entry = collections.namedtuple("Entry", "map kind x y param script cond gfx", defaults=(0,))
+Entry = collections.namedtuple("Entry", "map kind x y param script cond gfx breaks", defaults=(0, 0))
 
 
 def map_entries():
-    """All entries of all maps and the name of each map."""
+    """All entries of all maps, with the conditions that lead to them, and the name of each map."""
     out, names = [], {}
     for bank in (0x82, 0x83):
         base = off(bank << 16 | 0x8000)
@@ -169,31 +171,24 @@ def map_entries():
             v = w16(base + 2 * m)
             if not v:
                 continue
-            todo, seen, gfx = [(base & 0x3F0000 | v, 2, "")], set(), 0
+            todo, seen, found, gfx = [((base & 0x3F0000 | v) + 2, ())], set(), {}, 0
             while todo:
-                o, skip, cond = todo.pop()
-                o += skip
-                while o not in seen:
-                    seen.add(o)
-                    k = R[o]
+                o, cond = todo.pop()
+                while (o, cond) not in seen:
+                    seen.add((o, cond))
+                    k, entry, size = R[o], None, 0
                     if k == 0xFF:
                         if m not in names or not names[m]:
                             names[m] = text_of(o + 1, "sprite", 60).strip() if R[o + 1] != NAME_END else ""
                         break
                     if k == 0xFC:
-                        o += 1
-                        k = R[o]
-                    if k == 0xFE:
-                        out.append(Entry(m, "helper", None, None, R[o + 1], w24(o + 2), cond))
-                        o += 5
+                        size = 1
+                    elif k in (0xFE, 0xFB):
+                        size, entry = 5, ("helper" if k == 0xFE else "task", None, None, R[o + 1], w24(o + 2))
                     elif k == 0xFD:
-                        out.append(Entry(m, "helper", R[o + 1], R[o + 2], R[o + 3], w24(o + 4), cond))
-                        o += 7
-                    elif k == 0xFB:
-                        out.append(Entry(m, "task", None, None, R[o + 1], w24(o + 2), cond))
-                        o += 5
+                        size, entry = 7, ("helper", R[o + 1], R[o + 2], R[o + 3], w24(o + 4))
                     elif k == 0xF0:
-                        o += 7
+                        size = 7
                     elif k == 0xFA:
                         q, words = o + 1, []
                         while True:
@@ -202,15 +197,40 @@ def map_entries():
                             q += 2
                             if w & 0x8000 or not w & 0xF800:
                                 break
-                        yes = expression(words)
-                        todo.append((o & 0x3F0000 | w16(q), 0, yes))        # what stands behind the jump: only when not
-                        cond = (cond + "," if cond else "") + "else " + yes
-                        o = q + 2
+                        way = expression(words)
+                        todo.append((o & 0x3F0000 | w16(q), cond + ((way, True),)))
+                        cond += ((way, False),)
+                        size = q + 2 - o
                     else:
+                        size, entry = 16 if R[o + 3] & 0xC0 == 0xC0 else 10, ("actor", R[o + 1], R[o + 2], R[o + 3], w24(o + 4))
                         gfx = w24(o + 7) or gfx                           # 0: those of the entry before
-                        out.append(Entry(m, "actor", R[o + 1], R[o + 2], R[o + 3], w24(o + 4), cond, gfx))
-                        o += 16 if R[o + 3] & 0xC0 == 0xC0 else 10
+                    if entry:
+                        found.setdefault(o, (entry, gfx if entry[0] == "actor" else 0, w24(o + 10) if size == 16 else 0, set()))[3].add(cond)
+                    o += size
+            for o, (entry, g, breaks, conds) in sorted(found.items()):
+                out.append(Entry(m, *entry, joined(conds), g, breaks))
     return out, names
+
+
+def joined(conds):
+    """The ways to an entry as text; a condition both of whose sides lead to the entry is none."""
+    again = True
+    while again:
+        again = False
+        for c in sorted(conds):
+            for n, (words, yes) in enumerate(c):
+                other = c[:n] + ((words, not yes),) + c[n + 1:]
+                if other in conds:
+                    conds = conds - {c, other} | {c[:n] + c[n + 1:]}
+                    again = True
+                    break
+            if again:
+                break
+    return " or ".join(" and ".join(w if yes else opposite(w) for w, yes in c) for c in sorted(conds))
+
+
+def opposite(words):
+    return words[1:].removeprefix("(").removesuffix(")") if words[0] == "!" else "!" + (words if words.isalnum() else "(" + words + ")")
 
 
 def expression(words):
@@ -278,7 +298,7 @@ def text_of(o, kind, limit, depth=0):
 # ---------------------------------------------------------------- one instruction in short form
 
 class Reader:
-    def __init__(self, limit=240):
+    def __init__(self, limit=240, callers=False):
         self.b = Book()
         self.limit = limit
         self.entries, self.names = map_entries()
@@ -288,7 +308,8 @@ class Reader:
         self.head = {off(a): h for a, h in actors.parse().scripts.items()}
         self.starts = {o + h: o for o, h in self.head.items()}
         self.items = self.item_names()
-        self._shared = None
+        self._shared = self._callers = None
+        self.with_callers = callers
 
     def item_names(self):
         out = {}
@@ -312,6 +333,8 @@ class Reader:
         here = o & 0x3F0000
         code = [here | w16(q + p) if s == 16 else off(w24(q + p)) for p, k, s in refs if k == "code"]
         facts, out = [], []
+        if n in (0x39, 0x3A):                       # there: goes on behind COP_ANIM_WAIT, COP_OCCUPY_CELLS and the way back
+            code.append(q + 3 + (10 if R[q] & 0x80 else 6))
         if n in (0x09, 0x47):
             words = []
             while True:
@@ -332,7 +355,7 @@ class Reader:
         if n == 0x22:
             first, last = R[q], R[q + 1]
             to = [here | w16(q + 2 + 2 * i) for i in range(last - first + 1)]
-            return "SWITCH_PARAM(%X..%X: %s)" % (first, last, ", ".join(name(t)[3:] for t in to)), to, ends, facts
+            return "SWITCH_PARAM(%X..%X: %s)" % (first, last, ", ".join(name(t)[3:] for t in to)), to + [q + 2 + 2 * len(to)], ends, facts
         for kind, field, _dots in par:
             if q >= end:
                 break
@@ -347,8 +370,12 @@ class Reader:
                     facts.append(("test", v & 0xFFF))
                     out.append(("!" if v & 0x8000 else "") + "%03X" % (v & 0xFFF))
                 else:
-                    facts.append(("test", v & 0xFFF))
+                    if v != 0xFFFF:                                       # none
+                        facts.append(("test", v & 0xFFF))
                     out.append(("" if v & 0x8000 else "!") + "%03X" % (v & 0xFFF))
+            elif n == 0x74 and field == "action" and v < 0x8000:
+                facts.append(("set", v & 0xFFF))
+                out.append("+%03X" % v)
             elif field == "item":
                 facts.append(({0x54: "give", 0x60: "give", 0x55: "take"}.get(n, "has"), v))
                 out.append("%02X %s" % (v, self.items.get(v, "")))
@@ -404,7 +431,7 @@ class Reader:
             if ix and v & 0xFFFFC0 in (0x7F0000, 0x7F1000, 0x7F2000):
                 s = {0: "ActorMotion", 1: "ActorHooks", 2: "ActorWork"}[v >> 12 & 3]
                 return ["m.", "h.", "w."][v >> 12 & 3] + f[s].get(v & 0x3F, "%02X" % (v & 0x3F)) + ("" if ix == ",x" else ix)
-            return self.b.ram.get(v, self.b.labels.get(off(v)) if v & 0x7FFFFF >= 0x408000 or v >> 16 not in (0x7E, 0x7F) else None) or "$%06X%s" % (v, ix)
+            return (self.b.ram.get(v, self.b.labels.get(off(v)) if v & 0x7FFFFF >= 0x408000 or v >> 16 not in (0x7E, 0x7F) else None) or "$%06X" % v) + ix
         if n == 3:
             if ix and v < 0x40:
                 return "." + f["Actor"].get(v, "%02X" % v) + ("" if ix == ",x" else ix)
@@ -481,9 +508,8 @@ class Reader:
                     facts[kind].append(v)
         where = collections.OrderedDict()
         for e in self.by_script[head]:
-            cond = ",".join(c for c in e.cond.split(",") if c and not c.startswith("else"))
             p = "%s%s" % ("" if e.x is None else "%d,%d" % (e.x, e.y), " p%X" % e.param if e.param else "")
-            where.setdefault((e.map, self.names.get(e.map, "")), []).append(p + (" if " + cond if cond else ""))
+            where.setdefault((e.map, self.names.get(e.map, "")), []).append(p + (" if " + e.cond if e.cond else ""))
         text = "%s %4d %-28s" % (name(head), size, self.b.labels.get(head, "") or self.b.labels.get(head + self.head[head], "-"))
         maps = list(where.items())
         text += " | " + "; ".join("%03X %s (%s)" % (m, n, " / ".join(p[:4])) for (m, n), p in maps[:5]) + (" +%d maps" % (len(maps) - 5) if len(maps) > 5 else "")
@@ -503,6 +529,18 @@ class Reader:
         if new:
             text += " | new " + " ".join(new[:6])
         return text
+
+    def callers(self, o):
+        """Where the code names the address `o`: branches, calls, COP parameters, stored script addresses, tables."""
+        if self._callers is None:
+            self._callers = collections.defaultdict(list)
+            for p in self.b.order:
+                for t in self.one(p)[1]:
+                    self._callers[t].append(p)
+            for table, to in self.b.tables.items():
+                for t in to:
+                    self._callers[t].append(table)
+        return self._callers.get(o, [])
 
     def listing(self, a, b, out):
         ops = self.b.order[bisect.bisect_left(self.b.order, a):bisect.bisect_left(self.b.order, b)]
@@ -535,6 +573,9 @@ class Reader:
             text, _to, facts, falls, n = self.one(o)
             if o in aims or o in self.b.labels or not line:
                 flush()
+                who = [name(p) for p in self.callers(o)] if self.with_callers and o in self.b.labels else []
+                if who:
+                    out.write("    <- %s%s\n" % (" ".join(who[:8]), " .. %d" % len(who) if len(who) > 8 else ""))
                 line = "%s%s %s" % (name(o)[3:], ":" if o in aims else " ", ("<%s> " % self.b.labels[o]) if o in self.b.labels else "")
             line += text + "; "
             shown = [v for k, v in facts if k == "text"]
@@ -550,12 +591,13 @@ class Reader:
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("what", choices=("table", "list", "maps", "flags", "map", "looks"))
+    ap.add_argument("what", choices=("table", "list", "maps", "who", "flags", "map", "looks"))
     ap.add_argument("where", nargs="*")
     ap.add_argument("--text", type=int, default=240, help="most characters of a text in `list`; 0 = none")
+    ap.add_argument("--callers", action="store_true", help="`list`: the places that name each label")
     args = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    r = Reader(args.text)
+    r = Reader(args.text, args.callers)
     if args.what == "table":
         for w in args.where:
             a, b = span(w)
@@ -584,24 +626,36 @@ def main():
         for m in sorted(lists):
             if a <= m <= b:
                 print("%03X %-24s %s" % (m, r.names.get(m, ""), " ".join(collections.OrderedDict.fromkeys(lists[m]))))
-    else:
+    elif args.what == "who":
         for w in args.where:
-            n = int(w, 16)
-            kinds = ("set", "clear", "test") if args.what == "flags" else ("go", "map")
-            print("%s %03X" % ("flag" if args.what == "flags" else "map", n))
-            starts = sorted(list(r.starts) + [o for o, k in r.b.kind.items() if k == "routine"])
-            for o in r.b.order:
-                if OPS[R[o]][0] != "cop":
-                    continue
+            m = int(w, 16)
+            print("map %03X %s" % (m, r.names.get(m, "")))
+            for e in r.entries:
+                if e.map == m:
+                    at = "" if e.x is None else "%d,%d" % (e.x, e.y)
+                    print("  %-6s %-7s p%02X %s %s%s%s" % (e.kind, at, e.param, name(off(e.script)),
+                                                        r.b.label(off(e.script) + r.head[off(e.script)]),
+                                                        ", breaks: " + r.ref(off(e.breaks)) if e.breaks else "",
+                                                        "  if " + e.cond if e.cond else ""))
+    else:
+        kinds = ("set", "clear", "test") if args.what == "flags" else ("go", "map")
+        starts = sorted(list(r.starts) + [o for o, k in r.b.kind.items() if k == "routine"])
+        uses = collections.defaultdict(list)
+        for o in r.b.order:
+            if OPS[R[o]][0] == "cop":
                 text, _to, facts, _falls, _n = r.one(o)
-                if any(k in kinds and v == n for k, v in facts):
+                for v in sorted({v for k, v in facts if k in kinds}):
                     s = starts[max(0, bisect.bisect_right(starts, o) - 1)]
                     maps = sorted({e.map for e in r.by_script.get(r.starts.get(s, s), [])})
-                    print("  %s in %-32s %-14s %s" % (name(o), r.ref(s), ",".join("%03X" % m for m in maps[:3]), text))
-            if args.what == "flags":
-                for e in r.entries:
-                    if re.search(r"\b%03X\b" % n, e.cond) and not e.cond.startswith("else"):
-                        print("  list of map %03X %s: %s if %s" % (e.map, r.names.get(e.map, ""), r.ref(off(e.script)), e.cond))
+                    uses[v].append("%s in %-32s %-14s %s" % (name(o), r.ref(s), ",".join("%03X" % m for m in maps[:3]), text))
+        if args.what == "flags":
+            for e in r.entries:
+                for v in sorted({int(x, 16) for x in re.findall(r"\b[0-9A-F]{3}\b", e.cond)}):
+                    uses[v].append("list of map %03X %s: %s if %s" % (e.map, r.names.get(e.map, ""), r.ref(off(e.script)), e.cond))
+        for n in [int(w, 16) for w in args.where] or sorted(uses):
+            print("%s %03X" % ("flag" if args.what == "flags" else "map", n))
+            for u in uses[n]:
+                print("  " + u)
 
 
 if __name__ == "__main__":

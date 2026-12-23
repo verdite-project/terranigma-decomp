@@ -55,8 +55,9 @@ C9:C987 head Temjin's grave in the cemetery of the dead town, there only with FL
 C9:CA22 head Header of Louran_ManInStorageScript (docs/actors-spawn.md).
 C9:CA27 head Man in the storage room; one text about weapons and what they are good against.
 C9:CB05 head Header of Louran_ThingInGuestRoomScript (docs/actors-spawn.md).
-C9:CB0A head Thing on the table of the guest room in the dead town that twitches until flag $132 is set (D3:8491), shows its last animation and
+C9:CB0A head Thing on the table of the guest room in the dead town that twitches until flag $132 is set (LouranNight_WakeUpHeader), shows
+C9:CB0A head its last animation and
 C9:CB0A head is gone.
 C9:CB1D head End of both things on the tables: last animation, deleted.
 C9:CB25 head Header of Louran_ThingOnFrontDeskScript (docs/actors-spawn.md).
-C9:CB2A head The same kind of thing on the desk of the inn, until flag $142 (D3:853E).
+C9:CB2A head The same kind of thing on the desk of the inn, until flag $142 (LouranNight_FirstLookHeader).

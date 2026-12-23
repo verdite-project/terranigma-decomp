@@ -69,7 +69,7 @@ D3:BDDF routine LabTower_CraneCry
 D3:BDE7 local skip
 D3:BE0B data LabTower_RoydAtGunsHeader
 D3:BE10 routine LabTower_RoydAtGunsScript
-D3:BE20 local heroComes
+D3:BE20 local arkComes
 D3:BF2A data LabTower_StillGunHeader
 D3:BF2F routine LabTower_StillGunScript
 D3:BF32 data LabTower_GunHeader

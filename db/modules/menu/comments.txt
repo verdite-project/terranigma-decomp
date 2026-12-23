@@ -4,12 +4,12 @@ C5:A188 head The player's figure sets the box down: animation $1C, also in neste
 C5:A188 head Its facing is kept in menuSavedFacing for the compass of the plan. Script, X = the player's figure;
 C5:A188 head 16-bit A and index.
 C5:A1AB head The figure takes the box up again: animation $1D and a sparkle. Then the game goes on (PS_MENU and
-C5:A1AB head actorsFrozen cleared) and the controller gets its normal script 84:87C1, or, with PS_SPELL set,
+C5:A1AB head actorsFrozen cleared) and the controller gets its normal script Player_Stand, or, with PS_SPELL set,
 C5:A1AB head Menu_PlayerCastsScript follows. Script, X = the player's figure; 16-bit A and index.
-C5:A1D3 head The menu was left to cast a spell: the controller gets the spell script CD:D95A, with 84:87C1 as the
+C5:A1D3 head The menu was left to cast a spell: the controller gets the spell script SpellMenu_CastScript, with Player_Stand as the
 C5:A1D3 head script it goes on with (turnTime and velNumber of the controller), and the status display comes
 C5:A1D3 head back. Script, X = the player's figure; 16-bit A and index.
-C5:A1F8 head The sparkle where the box vanishes: animation $41 of the frame set at E4:C000, in front of
+C5:A1F8 head The sparkle where the box vanishes: animation $41 of the frame set at Extra_FramesE4C000, in front of
 C5:A1F8 head everything, once. Script of an actor of its own (X); 16-bit A and index.
 C5:A211 head Select on the map, called as a script part: opens the box when an actor record is free and script
 C5:A211 head flag $FE is set (the player has the box). Otherwise Select is ignored until it is released and the
@@ -17,7 +17,7 @@ C5:A211 head caller goes on (COP_RETURN). Script, X = the controller; 16-bit A a
 C5:A226 head Opens the box: freezes the actors, shows the figure opening it for 16 frames, sets FM_MENU, fades
 C5:A226 head out, saves the scene (Menu_SaveScene, the 106 bytes from polygonFrame on, layout of the status
 C5:A226 head display, attributes of the figure), clears the text streams and starts Menu_Script and the task
-C5:A226 head C5:D286, which animates the tiles. A menuScreen from MENU_SCREENS on becomes 0. Goes on with
+C5:A226 head MenuTiles_Animate, which animates the tiles. A menuScreen from MENU_SCREENS on becomes 0. Goes on with
 C5:A226 head Menu_EnterScreen. Script, X = the controller; 16-bit A and index.
 C5:A2DE head Shows the picture of the screen menuScreen and then keeps the status display going. The menu actor
 C5:A2DE head gives this script to the controller each time the screen changes. In: menuScreen below MENU_SCREENS.
@@ -28,7 +28,7 @@ C5:A300 head the controller; 16-bit A and index.
 C5:A319 head Loads what all rooms share and the main room. Script, X = the controller; 16-bit A and index.
 C5:A329 head The same for the item, armour or weapon room: the main room is loaded first, then the room on top.
 C5:A329 head Script, X = the controller; 16-bit A and index.
-C5:A33E head Switches the screen on after two frames and draws the status display in every frame (C5:E9D6, which
+C5:A33E head Switches the screen on after two frames and draws the status display in every frame (Status_Update, which
 C5:A33E head also gives HP while healing is left). Script, X = the controller; 16-bit A and index.
 C5:A352 head Loads the page of the spells, without status display. Script, X = the controller; 16-bit A and
 C5:A352 head index.
@@ -76,7 +76,7 @@ C5:A809 head to the side. In: X = actor (kept), forced blank. 16-bit A and index
 C5:A809 head and the scratch cells of the loaders.
 C5:A8A9 head Loader for opening the box: 32 tiles to VRAM $5A00. Called once by Menu_OpenScript. 16-bit A and
 C5:A8A9 head index, D = 0, DB = $81. Clobbers A, Y and the scratch cells of the loaders.
-C5:A8DA head Loader of what all rooms share: status display (C5:E82F), tiles, blocks, maps and colours, the
+C5:A8DA head Loader of what all rooms share: status display (Status_DrawFrame), tiles, blocks, maps and colours, the
 C5:A8DA head picture of the equipped item with its colours. In: X = actor (kept), forced blank. 16-bit A and
 C5:A8DA head index, D = 0, DB = $81. Clobbers A, Y and the scratch cells of the loaders.
 C5:A97E head Loader for closing the box: tiles at VRAM $4200, playerPalette = $FFFF, so that the colours of the
@@ -174,18 +174,18 @@ C5:B002 head No: closes the window. Script, X = menu actor; 16-bit A and index.
 C5:B00B head Put on the armour? Script, X = menu actor; 16-bit A and index.
 C5:B017 head No: closes the window. Script, X = menu actor; 16-bit A and index.
 C5:B020 head Scripts of a choice: no answer, first word, second word. All eight tables are like this.
-C5:B050 head Takes one piece and runs the script of the item, CD:C6FD; then as after ItemRoom_ThrowAway. Goes to
+C5:B050 head Takes one piece and runs the script of the item, ItemUse_AtOnceScript; then as after ItemRoom_ThrowAway. Goes to
 C5:B050 head ItemRoom_Script itself. Script, X = menu actor; 16-bit A and index.
 C5:B080 head activeItem = 0. Script, X = menu actor; 16-bit A and index.
 C5:B08F head activeItem = chosenItem. Script, X = menu actor; 16-bit A and index.
-C5:B09E head activeWeapon = 0. The room works out the new values afterwards (C5:F555). Script, X = menu actor;
+C5:B09E head activeWeapon = 0. The room works out the new values afterwards (Player_ComputeStats). Script, X = menu actor;
 C5:B09E head 16-bit A and index.
 C5:B0AD head activeWeapon = chosenItem. Script, X = menu actor; 16-bit A and index.
 C5:B0BC head activeArmor = 0. Script, X = menu actor; 16-bit A and index.
 C5:B0CB head activeArmor = chosenItem. Script, X = menu actor; 16-bit A and index.
 C5:B0DA head Closes the window and starts the armour room again. Script, X = menu actor; 16-bit A and index.
 C5:B0E1 head The armour room, as ItemRoom_Script with armorCursor; B goes to the right door. After each action
-C5:B0E1 head C5:F555 works out attack and defence. Script, X = menu actor; 16-bit A and index.
+C5:B0E1 head Player_ComputeStats works out attack and defence. Script, X = menu actor; 16-bit A and index.
 C5:B166 head The trash of the armour room; besides ItemRoom_Trash it keeps the last piece of armour. Script, X =
 C5:B166 head menu actor; 16-bit A and index.
 C5:B1CD head Scripts for no answer, "Yes", "No".
@@ -215,10 +215,10 @@ C5:B3B6 head is held, B leaves. Script, X = menu actor; 16-bit A and index.
 C5:B3F0 head Waits until L is released. Script, X = menu actor; 16-bit A and index.
 C5:B3FE head Back to the main room. Script, X = menu actor; 16-bit A and index.
 C5:B418 head A on a spell: asks whether to cast it. Not when the player has none, when it has no use on a map
-C5:B418 head without MAPF_ACTION (CD:DAED), or while script flag $FF is set. Script, X = menu actor; 16-bit A and
+C5:B418 head without MAPF_ACTION (Spell_IsForbiddenHere), or while script flag $FF is set. Script, X = menu actor; 16-bit A and
 C5:B418 head index.
 C5:B440 head Scripts for no answer, "No", "Yes".
-C5:B446 head Casts activeSpell when it would do something now (CD:D8FB): PS_SPELL is set and the box closes;
+C5:B446 head Casts activeSpell when it would do something now (Spell_IsUseless): PS_SPELL is set and the box closes;
 C5:B446 head Menu_PlayerCastsScript does the rest. Script, X = menu actor; 16-bit A and index.
 C5:B462 head The spell has no use here. Script, X = menu actor; 16-bit A and index.
 C5:B46C head Script flag $FF is set: no spells here. Script, X = menu actor; 16-bit A and index.
@@ -238,7 +238,7 @@ C5:B50C head The same for the armour room. Script, X = menu actor; 16-bit A and 
 C5:B51D head The description of chosenItem. Script, X = menu actor; 16-bit A and index.
 C5:B524 head Waits until L is released, then COP_RETURN. Script, X = menu actor; 16-bit A and index.
 C5:B531 head The book of attacks: the player's figure shows the attack under attackCursor when A is pressed; a
-C5:B531 head text says how it is done. L = help, B = back. The figure gets colour set 3 (C5:D290). Script, X =
+C5:B531 head text says how it is done. L = help, B = back. The figure gets colour set 3 (PlayerPalette_Set). Script, X =
 C5:B531 head menu actor; 16-bit A and index.
 C5:B5C0 head The figure stands and waits. Script, X = the player's figure; 16-bit A and index.
 C5:B5CC head The figure shows attack number attackCursor for ever, until it gets another script. Script, X = the
@@ -332,10 +332,10 @@ C5:BF8F head Every button gets its own action again. Out: carry set. 16-bit A an
 C5:BF8F head X, Y; clobbers A.
 C5:BFBE head Pad bit of the action for each row from BUTTONROW_FIRST on.
 C5:BFC8 head In: pad1Raw. Out: carry set = exactly one of the buttons B, Y, A, X, R is down, Y = address of its
-C5:BFC8 head buttonAction cell. Carry clear: none or more than one. L is not asked for, so it always keeps its
+C5:BFC8 head cell from buttonActionA on. Carry clear: none or more than one. L is not asked for, so it always keeps its
 C5:BFC8 head action. 16-bit A and index, D = 0, DB = $81. Keeps X; clobbers A.
 C5:C001 head Gives the button at Y the action A; the button that had this action gets that of Y. In: A = pad bit
-C5:C001 head of an action, Y = a buttonAction cell. 16-bit A and index, D = 0, DB = $81. Keeps X, Y; clobbers A.
+C5:C001 head of an action, Y = a cell from buttonActionA on. 16-bit A and index, D = 0, DB = $81. Keeps X, Y; clobbers A.
 C5:C06C head Colours the chosen word of the row "buttons" in windowMap: palette bits 10-12 cleared for both
 C5:C06C head words, bit 10 set for the chosen one. 16-bit A and index, D = 0, DB = $81. Keeps X, Y; clobbers A.
 C5:C0D9 head The same for the row "memory". 16-bit A and index, D = 0, DB = $81. Keeps X, Y; clobbers A.
@@ -485,9 +485,9 @@ C5:CFE7 head The icon of item A for the place Y / 2: colours into itemIconBlocks
 C5:CFE7 head 0: the empty icon. In: A = item in the low byte, Y = place * 2, forced blank. 16-bit A and index, D
 C5:CFE7 head = 0. Keeps Y, DB; clobbers A, X, $00.
 C5:D0A3 head Child of the cursor. In the armour and weapon rooms: marks what is worn, and shows whether the thing
-C5:D0A3 head under the cursor is better or worse than it (C5:D197). Script of an actor of its own (X); 16-bit A
+C5:D0A3 head under the cursor is better or worse than it (MenuMark_DrawDifference). Script of an actor of its own (X); 16-bit A
 C5:D0A3 head and index.
-C5:D15F head Armor_Defence for other banks (shops).
+C5:D15F head Armor_Defense for other banks (shops).
 C5:D163 head Defence of armour A (10 bits). In: A = item from ITEM_FIRST_ARMOR on. 16-bit A and index. Keeps X,
 C5:D163 head Y.
 C5:D174 head Weapon_Attack for other banks (shops).
@@ -526,7 +526,7 @@ CD:A6FB head 7E:0600-07FF and 7F:8000-82F9 to the slot, the sums are made, and t
 CD:A6FB head behind. The number goes to lastSaveSlot. In: saveSlot = 0-2, 16-bit index, DB = $81. Keeps X, D, DB,
 CD:A6FB head P; clobbers A, Y, $0E, $1C, $22.
 CD:A764 head Loads slot saveSlot into the cells it was made from. Out: carry set = the sums are wrong and nothing
-CD:A764 head was loaded; the second copy is not tried here (the list of files does that, C7:CB08). In: saveSlot,
+CD:A764 head was loaded; the second copy is not tried here (the list of files does that, SaveSlots_CheckAndShow). In: saveSlot,
 CD:A764 head 16-bit index. Keeps X, D, DB, P; clobbers A, Y, $0E, $1C, $22.
 CD:A7A5 head Copies one slot to another, with its second copy, by way of 7E:5000. In: 16-bit A: high byte = from,
 CD:A7A5 head low byte = to. Out: carry set = the source is damaged and nothing was copied. 16-bit index. Keeps X,
@@ -541,7 +541,7 @@ CD:A867 head on. In: X = offset of the slot. 16-bit A and index, D = 0. Keeps Y;
 C5:A2D8 eol no use: Menu_EnterScreen reads the cell again
 C5:CED2 pre no door leads to another screen
 C5:D197 head Draws the difference that a piece of equipment would make beside its place in the menu: number and arrow,
-C5:D197 head moving up and down with frameCounter. In: 16-bit A and index, D = 0; X = offset of the place in D2:BE51 (x,
+C5:D197 head moving up and down with frameCounter. In: 16-bit A and index, D = 0; X = offset of the place in Menu_PlaceLists (x,
 C5:D197 head y), Y = actor whose place and attributes are used, $00 = new value, $02 = value now. A smaller new value:
 C5:D197 head arrow down (NumberSprite_DrawWorse), else arrow up. Clobbers A, X, Y, $00, $12, $14, $1C, $22.
 C5:D1EB head Draws the mark of the worn armour at its place in the inventory. In: 16-bit A and index, X = actor for the

@@ -1,10 +1,10 @@
 # Liotto
 
-Module `liotto_people`, bank D6. Town with carnival, port, inn and Corcobad Hill (`$3BD`). Who hurts animals finds a barrier in the streets.
+Module `liotto`, bank D6. Town with carnival, port, inn and Corcobad Hill (`$3BD`). Who hurts animals finds a barrier in the streets.
 
 ## The evening at the hill
 
-1. Meilin catches up with the hero and follows him (`$0A1` `FLAG_MEILIN_FOLLOWS`). Until the hill is seen she lets him out of no exit and into no house.
+1. Meilin catches up with Ark and follows him (`$0A1` `FLAG_MEILIN_FOLLOWS`). Until the hill is seen she lets him out of no exit and into no house.
 2. The hill: she says what she feels (`$0A2` `FLAG_HILL_VISITED`).
 3. Night in the inn (`$0A0` `FLAG_LIOTTO_NIGHT_FREE`): at the hill Elle waits, speaks of Crysta and dissolves; it was an illusion. Meilin was behind it, comes and goes (`$0A3` `FLAG_ELLE_SEEN_AT_HILL`).
 

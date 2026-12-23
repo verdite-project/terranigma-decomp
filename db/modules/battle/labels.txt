@@ -514,6 +514,7 @@ C5:F9EC local left
 C5:F9F7 routine Actor_ClearHooks
 # --- map_extras
 CD:B841 data MapExtra_PicturesOfMap
+CD:B843 data    MapExtra_PicturesAddress
 CD:B848 routine MapExtra_LoadScript
 CD:B84C local nextPicture
 CD:B85E local mapFound

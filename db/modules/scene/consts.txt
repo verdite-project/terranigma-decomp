@@ -18,5 +18,5 @@ CONTROL_SONG           $FC Control
 CONTROL_GOTO           $FF Control
 SCRIPT_IN_CALL         $4000 ScriptCall  # bit of scriptCall
 # first word of a record in D9:D4E7
-CHANGE_LAYER2          $2000 MapChange
-CHANGE_SAME_FLAG       $4000 MapChange   # belongs to the flag of the record before
+PIECE_LAYER2           $2000 MapPiece
+PIECE_SAME_FLAG        $4000 MapPiece   # belongs to the flag of the record before

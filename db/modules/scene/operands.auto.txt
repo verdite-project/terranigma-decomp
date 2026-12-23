@@ -5,8 +5,8 @@ C6:8700 .loword(Scene_NextCommand-1)  # retaddr pushed for RTS/RTL, $86F8+1 is a
 C6:8C83 .loword(Screen_Settings)  # ptrimm, trace.txt:702
 C7:C272 .loword(Chase_Aim)  # ptrimm, seeds.txt:81
 C7:C28F .loword(Chase_LastStep)  # ptrimm, seeds.txt:82
-C7:C6CC .loword(data_C1F663)  # ptrimm, seeds.txt:259
-C7:C6FA .loword(data_C1F563)  # ptrimm, seeds.txt:260
+C7:C6CC .loword(CosineWordsHigh)  # ptrimm, seeds.txt:259
+C7:C6FA .loword(SineWordsHigh)  # ptrimm, seeds.txt:260
 C7:CDFE .loword(CosineBytes)  # ptrimm, seeds.txt:261
 CD:875F .loword(Map_Exits)  # ptrimm, seeds.txt:262
 CD:87B2 .loword(Map_Exits)  # ptrimm, seeds.txt:164

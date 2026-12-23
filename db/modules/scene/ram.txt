@@ -6,7 +6,7 @@
 7E:00B2 1 unpackBits
 7E:00B3 2 unpackLength        note=bytes to copy - 1
 7E:00B5 2 unpackDistance      note=negative distance of the copy
-7E:00B7 2 packedSize          note=size of the part, from the data
+7E:00B7 2 unpackSize          note=size of the part, from the data
 7E:00B9 2 unpackTo
 7E:00BB 2 unpackToBank
 7E:5000 $2000 unpackRing      in=C6:84B9-C6:86ED note=ring through which data goes into VRAM

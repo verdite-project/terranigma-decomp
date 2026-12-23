@@ -1,0 +1,2 @@
+# Operands written by name. Format: docs/database.md of the toolkit.
+CB:DDF8 .loword(~AF_HIDDEN)

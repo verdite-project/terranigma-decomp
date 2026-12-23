@@ -1,2 +1,0 @@
-# <address of the instruction> <expression>
-CD:8565 World_PieceLists

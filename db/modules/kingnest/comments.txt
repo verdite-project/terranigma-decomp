@@ -5,14 +5,14 @@ D8:8888 head Header of Kingnest_BirdFliesPastScript (docs/actors-spawn.md).
 D8:888D head Bird that flies over the nest, right and back, with 120 frames between.
 D8:88D7 head Header of Kingnest_BirdFliesPastBScript (docs/actors-spawn.md).
 D8:88DC head The same in the lower part of the map, 360 frames between.
-D8:8926 head Header of Kingnest_OldBirdScript.
+D8:8926 head Header of Kingnest_UnusedBirdScript.
 D8:892B head Not used: a bird with the texts of the singing birds (Sanctuar_SingingBirdsTalk).
 D8:8942 head Header of Kingnest_MerchantScript (docs/actors-spawn.md).
 D8:8947 head Merchant bird behind its counter. While Ark is near it stops and shows by the flags $01B-$01F of the shop how the trade goes.
 D8:8947 head Another text after FLAG_DARK_MORPH_BEATEN: it still understands humans.
 D8:8C2D head Header of Kingnest_KingbirdsScript (docs/actors-spawn.md).
 D8:8C32 head Kingbirds; text by the parameter 1, 2, else.
-D8:8D9B head Header of Kingnest_KingsNeighbourScript (docs/actors-spawn.md).
+D8:8D9B head Header of Kingnest_KingsNeighborScript (docs/actors-spawn.md).
 D8:8DA0 head Bird that shows the way to the King.
 D8:8E35 head Header of Kingnest_ChickAtHomeScript (docs/actors-spawn.md).
 D8:8E3A head Chick that stays at home alone.

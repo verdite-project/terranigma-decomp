@@ -1,3 +1,5 @@
 # Register contexts. Format: docs/database.md of the toolkit.
 # Scripts run with X = record of the actor; Y is the record of another actor (the player, a new actor) wherever it is used as an index.
 CC:ED4F-CC:FD23 D=$0000 DB=$81 X=Actor Y=Actor
+# Scripts run with X = record of the actor; Y is the record of another actor wherever it is used as an index.
+D6:B0F2-D6:BA14 X=Actor Y=Actor

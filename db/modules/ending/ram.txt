@@ -1,5 +1,5 @@
 # RAM of the ending module. Format: docs/database.md of the toolkit.
-7E:04CA 2 endingStep          in=C7:CEB1-C7:EBFD note=what the scripts of the ending may do, see Ending_Main
+7E:04CA 2 endingStep          in=C7:CEB1-C7:EBFD note=what the scripts of the ending may do, see Ending_Script
 7E:04BC 2 endHeading          in=C7:CEB1-C7:EBFD note=wanted heading of the bird, 32nds; negative = none, bit 14 = soar
 7E:04BE 2 endPoseMode         in=C7:CEB1-C7:EBFD note=who places the picture of the bird
 7E:04C0 2 endCameraOff        in=C7:CEB1-C7:EBFD

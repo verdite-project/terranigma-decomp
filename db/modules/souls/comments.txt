@@ -1,6 +1,6 @@
 # <address> head|pre|eol <text>
 D7:C93C head Header of Souls_SoulScript (docs/actors-spawn.md).
-D7:C941 head Light of a soul on many maps: makes a pushable partner (D0:F9F0) and is deleted.
+D7:C941 head Light of a soul on many maps: makes a pushable partner (Prop_PushFromMiddleScript) and is deleted.
 D7:C94B head Loop of a soul: animation 19 of the frame set of lights.
 D7:C952 head A soul after its words: twice more, animation 20, gone.
 D7:C966 head Its last animation.

@@ -13,7 +13,10 @@ Texts that nothing names are added from the bytes between them (UNUSED and `left
 
     collect(rom) -> Inventory
 """
+import bisect
 import collections
+import glob
+import os
 import re
 
 import textstream as S
@@ -64,6 +67,22 @@ class Text:
         self.refs = []                  # (why, offset of the 16-bit field or None)
 
 
+def code_map():
+    """(sorted ranges of traced code, places of the COP instructions with parameters), from the code maps in db/modules."""
+    code, known = [], set()
+    for path in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../db/modules/*/code.txt")):
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                m = re.match(r"(code|copargs) (\w\w):(\w{4})(?:-\w\w:(\w{4}))?", line)
+                if m:
+                    bank, a = (int(m[2], 16) & 0x3F) << 16, int(m[3], 16)
+                    if m[1] == "copargs":
+                        known.add(bank | a)
+                    else:
+                        code.append((bank | a, bank + (int(m[4], 16) or 0x10000)))
+    return sorted(code), known
+
+
 class Inventory:
     def __init__(self, rom):
         self.rom = rom
@@ -110,11 +129,16 @@ class Inventory:
 
     # -- the kinds of reference
     def cops(self):
+        """Pairs of bytes $02 n. Inside the code that the code map knows, only the starts of COP instructions count."""
         rom = self.rom
+        code, known = code_map()
         for bank in SCRIPT_BANKS:
             for m in re.finditer(rb"(?=\x02([\x1b\x1d\x6b\x1c\x1e\x6c]))", rom[bank << 16 | 0x8000:(bank + 1) << 16]):
                 o = (bank << 16 | 0x8000) + m.start()
                 n = rom[o + 1]
+                k = bisect.bisect_right(code, (o, 1 << 24)) - 1
+                if k >= 0 and o < code[k][1] and o not in known:
+                    continue
                 if n in NEAR:
                     field, to, kind = o + 2, bank << 16 | u16(rom, o + 2), NEAR[n]
                 elif rom[o + 2] & 0xC0 == 0x80:

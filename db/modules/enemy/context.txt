@@ -14,3 +14,16 @@ CF:EAB6-CF:EAD1 X=Task scope=task
 # indices of tables
 CF:82BC-CF:82C5 DB=$7F X=?
 CF:8D6D-CF:8D75 DB=$7E X=? Y=?
+# Scripts run with X = record of the actor; Y is the record of another actor wherever it is used as an index.
+D9:8000-D9:C213 D=$0000 DB=$81 X=Actor Y=Actor
+# tasks
+D9:C1D4-D9:C213 X=Task scope=task
+# indices of tables
+D9:A3D5-D9:A3F7 X=?
+D9:A769-D9:A79D X=?
+D9:A9A4-D9:A9E1 X=?
+D9:B7AD-D9:B7BD X=?
+D9:BFD5-D9:BFEB X=?
+D9:C1C0-D9:C1D4 X=?
+# Scripts run with X = record of the actor; Y is the record of another actor wherever it is used as an index.
+D8:BAEA-D8:E3B4 X=Actor Y=Actor

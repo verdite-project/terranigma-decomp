@@ -24,8 +24,8 @@ D3:8103 local splinter4
 D3:810B data LouranNight_UnusedDoorStoneHeader
 D3:8110 routine LouranNight_UnusedDoorStoneScript
 D3:8120 local wait
-D3:812C local heroAtDoor
-D3:8135 routine LouranNight_UnusedDoorStoneHeroGoes
+D3:812C local arkAtDoor
+D3:8135 routine LouranNight_UnusedDoorStoneArkGoes
 D3:8157 data LouranNight_UnusedShopRemarkHeader
 D3:815C routine LouranNight_UnusedShopRemarkScript
 D3:816F local speaks
@@ -54,9 +54,10 @@ D3:8614 local item34
 D3:86EC data LouranNight_UnusedMeilinHeader
 D3:86F1 routine LouranNight_UnusedMeilinScript
 D3:86F6 local wait
-D3:8706 local heroSeen
+D3:8706 local arkSeen
 D3:8708 local walks
 D3:8713 local talk
+D3:8723 data    LouranNight_UnusedMeilinAnswers
 D3:8729 routine LouranNight_UnusedMeilinBringsDog
 D3:888D data LouranNight_TurboAtGraveHeader
 D3:8892 routine LouranNight_TurboAtGraveScript

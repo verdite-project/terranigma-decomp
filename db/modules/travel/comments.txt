@@ -1,7 +1,7 @@
 # Header and line comments. Format: docs/database.md of the toolkit.
-C4:DEA5 head Actor header of WorldWalker_Main.
+C4:DEA5 head Actor header of WorldWalker_Script.
 C4:DEAA head The player on foot on the world map (map 2): worldWalker = this record, palette, the control actor
-C4:DEAA head WorldWalk_Start and the actor of 87:8FDE. Hidden until flag $0F2 (on board of the ship) is clear.
+C4:DEAA head WorldWalk_Start and the actor of Camera_FollowPlayer. Hidden until flag $0F2 (on board of the ship) is clear.
 C4:DEAA head Seen in a run: the walking picture belongs to this record.
 C4:DED4 head Script without work: set for the walker when the ship reaches a port and the map changes.
 C4:DED7 head Body scripts of the player on the world map: stands, by direction (graphics set 6, animations 0 to
@@ -17,8 +17,8 @@ C4:DF12 head Body script: walks to the right on the world map, as WorldWalkPose_
 C4:DF16 head Body script: walks to the left on the world map, as WorldWalkPose_WalkDown.
 C4:DF18 head Loop of left and right; the mirror bit is set before.
 C4:DF21 head Body scripts: after 16 frames walks once down, up, right or left on board, stands, is hidden; then
-C4:DF21 head camera and playerActor are the ship's record and the controller goes on with WorldShip_StandDown
-C4:DF21 head (.._StandUp, .._StandRight, .._StandLeft).
+C4:DF21 head camera and playerActor are the ship's record and the controller goes on with WorldShip_RestDown
+C4:DF21 head (.._RestUp, .._RestRight, .._RestLeft).
 C4:DF50 head Body script: goes on board up, as WorldWalkPose_BoardDown; the controller goes on with
 C4:DF50 head WorldShip_RestUp.
 C4:DF91 head Body script: goes on board to the right, as WorldWalkPose_BoardDown; the controller goes on with
@@ -40,10 +40,6 @@ C4:E0AE head The pad tests of WorldWalk_StandLeft alone.
 C4:E0CD head Control script: walks on the world map tile by tile while the direction is held. A blocked half
 C4:E0CD head makes the player slide to the other side, a landing tile ($88 to $8F) starts WorldWalk_DownToShip.
 C4:E0D3 head The test of the way; its parameters are the four words that follow.
-C4:E0D5 head Parameter: where to go when both halves are blocked.
-C4:E0D7 head Parameter: only the left half is free.
-C4:E0D9 head Parameter: only the right half is free.
-C4:E0DB head Parameter: a landing tile ahead.
 C4:E0DD head 8 frames of 2 pixels each are one tile; then the pad again.
 C4:E0FC head One tile to the side around a corner, then on.
 C4:E10E head One tile to the side around a corner, then on.
@@ -51,10 +47,6 @@ C4:E120 head Landing tile: World_FindPort; without a port the player stands, els
 C4:E120 head (WorldWalkPose_BoardDown ..) and World_EnterShip.
 C4:E13C head As WorldWalk_Down.
 C4:E142 head The test of the way.
-C4:E144 head Parameter: where to go when both halves are blocked.
-C4:E146 head Parameter: only the left half is free.
-C4:E148 head Parameter: only the right half is free.
-C4:E14A head Parameter: a landing tile ahead.
 C4:E14C head 8 frames of 2 pixels each are one tile; then the pad again.
 C4:E16B head One tile to the side around a corner, then on.
 C4:E17D head One tile to the side around a corner, then on.
@@ -62,10 +54,6 @@ C4:E18F head Landing tile: World_FindPort; without a port the player stands, els
 C4:E18F head (WorldWalkPose_BoardDown ..) and World_EnterShip.
 C4:E1AB head As WorldWalk_Down.
 C4:E1B1 head The test of the way.
-C4:E1B3 head Parameter: where to go when both halves are blocked.
-C4:E1B5 head Parameter: only the upper half is free.
-C4:E1B7 head Parameter: only the lower half is free.
-C4:E1B9 head Parameter: a landing tile ahead.
 C4:E1BB head 8 frames of 2 pixels each are one tile; then the pad again.
 C4:E1DA head One tile to the side around a corner, then on.
 C4:E1EC head One tile to the side around a corner, then on.
@@ -73,10 +61,6 @@ C4:E1FE head Landing tile: World_FindPort; without a port the player stands, els
 C4:E1FE head (WorldWalkPose_BoardDown ..) and World_EnterShip.
 C4:E21A head As WorldWalk_Down.
 C4:E220 head The test of the way.
-C4:E222 head Parameter: where to go when both halves are blocked.
-C4:E224 head Parameter: only the upper half is free.
-C4:E226 head Parameter: only the lower half is free.
-C4:E228 head Parameter: a landing tile ahead.
 C4:E22A head 8 frames of 2 pixels each are one tile; then the pad again.
 C4:E249 head One tile to the side around a corner, then on.
 C4:E25B head One tile to the side around a corner, then on.
@@ -100,11 +84,11 @@ C4:E33C head Loop of the two last poses.
 C4:E346 head Called script part (COP_CALL_SCRIPT): mapIndex is 0 for 16 frames, kept in helperPhase, so no exit
 C4:E346 head works; controller, player and the actor behind the player get AF_RUN_NESTED for that time. Clobbers
 C4:E346 head A, Y, spawnParam of the controller.
-C4:E3A6 head Actor header of ViewCentre_Main.
+C4:E3A6 head Actor header of ViewCenter_Script.
 C4:E3AB head Actor script: stays in the picture at 128, 53 pixels from the corner of the camera.
-C4:E3C2 head Not referenced: a press on the second pad (bit 6 of 7E:0458) exchanges bit 0 of ActorWork::counter
+C4:E3C2 head Not used: a press on the second pad (bit 6 of 7E:0458) exchanges bit 0 of ActorWork::counter
 C4:E3C2 head of the controller's record, once a press (spawnParam of the actor waits for the release).
-C4:E3E8 head Actor header of WorldShip_Main.
+C4:E3E8 head Actor header of WorldShip_Script.
 C4:E3ED head The ship on the world map: worldShip = this record. With flag $0F2 (the map begins on board) it
 C4:E3ED head takes the player's place and arrival animation, becomes playerActor and cameraActor, and mapFlags
 C4:E3ED head bit $2000 is set. Shown while the flag is set. Seen in a run.
@@ -133,10 +117,6 @@ C4:E57B head Control script: the ship rests, bow to the left, as WorldShip_RestD
 C4:E59C head Control script: steers the ship on the world map, tile by tile, as WorldWalk_Down. Seen in a run. A
 C4:E59C head landing tile starts WorldShip_DownToLand.
 C4:E5A2 head The test of the way; its parameters are the four words that follow.
-C4:E5A4 head Parameter: where to go when both halves are blocked.
-C4:E5A6 head Parameter: only the left half is free.
-C4:E5A8 head Parameter: only the right half is free.
-C4:E5AA head Parameter: a landing tile ahead.
 C4:E5AC head 8 frames of 2 pixels each are one tile; then the pad again.
 C4:E5CB head One tile to the side around a corner, then on.
 C4:E5DD head One tile to the side around a corner, then on.
@@ -144,10 +124,6 @@ C4:E5EF head Landing tile: World_FindPort (it leaves this script when the port h
 C4:E5EF head ship rests, else World_LeaveShip and the player walks ashore.
 C4:E61B head As WorldShip_Down.
 C4:E621 head The test of the way.
-C4:E623 head Parameter: where to go when both halves are blocked.
-C4:E625 head Parameter: only the left half is free.
-C4:E627 head Parameter: only the right half is free.
-C4:E629 head Parameter: a landing tile ahead.
 C4:E62B head 8 frames of 2 pixels each are one tile; then the pad again.
 C4:E64A head One tile to the side around a corner, then on.
 C4:E65C head One tile to the side around a corner, then on.
@@ -155,10 +131,6 @@ C4:E66E head Landing tile: World_FindPort (it leaves this script when the port h
 C4:E66E head ship rests, else World_LeaveShip and the player walks ashore.
 C4:E69A head As WorldShip_Down.
 C4:E6A0 head The test of the way.
-C4:E6A2 head Parameter: where to go when both halves are blocked.
-C4:E6A4 head Parameter: only the upper half is free.
-C4:E6A6 head Parameter: only the lower half is free.
-C4:E6A8 head Parameter: a landing tile ahead.
 C4:E6AA head 8 frames of 2 pixels each are one tile; then the pad again.
 C4:E6C9 head One tile to the side around a corner, then on.
 C4:E6DB head One tile to the side around a corner, then on.
@@ -166,10 +138,6 @@ C4:E6ED head Landing tile: World_FindPort (it leaves this script when the port h
 C4:E6ED head ship rests, else World_LeaveShip and the player walks ashore.
 C4:E719 head As WorldShip_Down.
 C4:E71F head The test of the way.
-C4:E721 head Parameter: where to go when both halves are blocked.
-C4:E723 head Parameter: only the upper half is free.
-C4:E725 head Parameter: only the lower half is free.
-C4:E727 head Parameter: a landing tile ahead.
 C4:E729 head 8 frames of 2 pixels each are one tile; then the pad again.
 C4:E748 head One tile to the side around a corner, then on.
 C4:E75A head One tile to the side around a corner, then on.
@@ -195,7 +163,7 @@ C4:E86A head WorldShip_RestRight.
 C4:E87C head Control script by arrival animation: the ship moves to the left, as WorldShip_ArriveDown; then
 C4:E87C head WorldShip_RestLeft.
 C4:E88C head Loop of the two last poses.
-C4:E895 head Actor header of WorldPlane_Main.
+C4:E895 head Actor header of WorldPlane_Script.
 C4:E89A head The aeroplane over the world (map 5), not when flag $0F3 (flight of the bird) is set. Spawns its
 C4:E89A head control (WorldPlane_Start), the horizon (WorldPlane_Horizon) and the shadow (WorldPlane_Shadow).
 C4:E89A head spawnParam is the animation of the shadow. Seen in a run.
@@ -217,7 +185,7 @@ C4:EA0D head Body script: rolls on the ground (animation 8), before the take-off
 C4:EA1C head Control script of the plane: controllerActor = this record. With flag $0F1 WorldPlane_TakeOff, else
 C4:EA1C head in the air at once: tilt of the floor, planeHeight 1, planeShadowGap 48, WorldPlane_HoverUp.
 C4:EA4C head The take-off: no pad, planeHeight = $FFFF, flag $014 set. Rolls faster and faster, then the floor
-C4:EA4C head (worldFloorStep, worldFloorDistance, worldFloorTop) is tilted and the gap to the shadow grows, the
+C4:EA4C head (floorStep, floorDistance, floorTop) is tilted and the gap to the shadow grows, the
 C4:EA4C head picture goes dark and comes again in flight; flags $0F1 and $014 clear, pad on, WorldPlane_HoverUp.
 C4:EC11 head Control scripts of the plane at rest: directions = WorldPlane_FlyDown .., R higher, L lower, A
 C4:EC11 head lands.
@@ -260,18 +228,18 @@ C4:EE9D head the map script goes back to map 2.
 C4:F044 head The plane one pixel up. Clobbers A, Y.
 C4:F04F head Called script part: planeHeight + 1 up to 2, in 16 frames: the floor and the shadow's gap change.
 C4:F071 head Called script part: planeHeight - 1 down to 0, in 16 frames.
-C4:F090 head Called script part: planeSpeed down to 0 by one level (3) every 4 frames.
+C4:F090 head Called script part: planeSpeed down to 0 by one level (3) every 5 frames.
 C4:F0A5 head Actor script: the shadow. Its animation is spawnParam of the plane, stepped by itself (helperPhase
 C4:F0A5 head counts), its place is planeShadowGap pixels under the plane. Seen in a run.
 C4:F0F2 head In: X = shadow. The place of playerActor, planeShadowGap higher in the picture. Clobbers A, Y.
 C4:F106 head Actor script: scrolls the sky (cameraX2, cameraY2): one pixel for every 8 of the camera, and down
-C4:F106 head with worldFloorTop.
-C4:F159 head Actor header of WorldSmallMap_Main.
+C4:F106 head with floorTop.
+C4:F159 head Actor header of WorldSmallMap_Script.
 C4:F15E head The small map in the corner, on the world map only on board of the ship (flag $0F2), in the plane
 C4:F15E head while planeHeight is not negative. Seen in runs of both.
 C4:F1BF head Actor script: the point on it: a quarter of the player's tile place, from the corner of the small
 C4:F1BF head map (the actor before, in spawnParam).
-C4:F214 head Actor header of WorldBird_Main.
+C4:F214 head Actor header of WorldBird_Script.
 C4:F219 head The flight on the bird (map 5, flag $0F3) to the place worldPlace5: this actor is playerActor, the
 C4:F219 head player hanging below the bird; the bird itself is WorldBird_Bird. It spawns the control
 C4:F219 head (WorldBird_Control), the horizon and the bird. Seen in a run with place 0.
@@ -349,9 +317,9 @@ C4:F525 head Animation 2: beats its wings in a long turn, during which it climbs
 C4:F52F head Animation 3: leans to the right.
 C4:F539 head The same mirrored.
 C4:F543 head Actor script: camera and course of the flight. First the view tilts from straight above to the
-C4:F543 head horizon (worldFloorStep, worldFloorDistance, worldFloorTop), then WorldBird_Steer again and again.
+C4:F543 head horizon (floorStep, floorDistance, floorTop), then WorldBird_Steer again and again.
 C4:F5EB head WorldBird_Steer says birdTurn: 0 straight on for 40 frames, else one step of birdHeading and the
-C4:F5EB head turn of the floor (worldFloorAngle) in the time of the pose: 8 frames when the same turn goes on,
+C4:F5EB head turn of the floor (floorAngle) in the time of the pose: 8 frames when the same turn goes on,
 C4:F5EB head the first ones slower.
 C4:F6E6 head Script for WorldBird_Control at the goal: birdPhase 2, the slower flight by birdHeading, the view
 C4:F6E6 head sinks; birdPhase 3 then lets WorldBird_ChangeMap do its work.
@@ -362,7 +330,7 @@ C4:F7C6 head Actor script: holds the bird above the player; the distance (helper
 C4:F7C6 head player is picked up. In long turns the view rises (level up to 16), on straight ways it sinks again.
 C4:F7C6 head When WorldBird_AtGoal says so 76 frames more, then WorldBird_ChangeMap and the player drops out of
 C4:F7C6 head the picture.
-C4:F8CE head Actor script: scrolls the sky by worldFloorAngle (one pixel for 4 steps) and worldFloorTop.
+C4:F8CE head Actor script: scrolls the sky by floorAngle (one pixel for 4 steps) and floorTop.
 C4:F91D head Velocity lists of the plane by planeSpeed and spawnParam (0 down, 1 up, 2 side): number from
 C4:F91D head WorldPlane_SpeedTable. In: X = plane. Clobbers A, Y, $3A.
 C4:F94E head Velocity numbers, three for each speed.
@@ -406,5 +374,5 @@ C4:FEA0 head birdAtGoal). Out: carry set = third visit: WorldBird_Control goes o
 C4:FEA0 head WorldBird_Follow's record. Clobbers A, Y, $1C, $22.
 C4:FF0C head When birdPhase is 3: requests the map of the flight record and sets the second return place
 C4:FF0C head (returnMap2 = 2, below the goal). Clobbers A; keeps X.
-C4:FF71 head Not referenced: left-over piece of the end of WorldBird_ChangeMap.
-C4:FFC4 head Not referenced: bytes behind the code of the bank.
+C4:FF71 head Not used: left-over piece of the end of WorldBird_ChangeMap.
+C4:FFC4 head Not used: bytes behind the code of the bank.

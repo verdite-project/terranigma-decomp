@@ -1,13 +1,16 @@
 # Header and line comments of the engine. Format: docs/database.md of the toolkit.
 C0:8017 head Start after the reset: native mode, 16-bit A and index, D = 0, stack at $01FF, DB = $81; PPU and CPU
-C0:8017 head registers (86:B9CB), RAM (86:B8D6), sound program (86:AA9C). Then loads map 1 (nextMap = 1, mapLoading)
-C0:8017 head with 8D:86F8 and falls into Main_Loop.
-C0:8043 head One frame: waits for the vertical blank and reads the pads (86:8000), pause (Main_CheckPause), new HDMA
-C0:8043 head list, early tasks, map change if nextMap is set (8D:86F8), exits of the map (8D:8797), then through
+C0:8017 head registers (Hardware_SetFirstValues), RAM (Memory_Clear), sound program (Sound_UploadDriver). Then loads map 1 (nextMap = 1,
+C0:8017 head mapLoading)
+C0:8017 head with Map_ChangeIfWanted and falls into Main_Loop.
+C0:8043 head One frame: waits for the vertical blank and reads the pads (Frame_WaitVblank), pause (Main_CheckPause), new HDMA
+C0:8043 head list, early tasks, map change if nextMap is set (Map_ChangeIfWanted), exits of the map (Map_CheckExits), then through
 C0:8043 head mainFrame to the part for the current frameMode, which jumps back here.
-C0:805D head Normal frame, NMI off: all actors, drawing order, both fight tests (85:D319 player's side attacks,
-C0:805D head 85:D3A4 enemies attack), scrolling, late tasks, sprite list, status display, song request, choice of the
+C0:805D head Normal frame, NMI off: all actors, drawing order, both fight tests (Hits_TestPlayerSide player's side attacks,
+C0:805D head Hits_TestEnemies enemies attack), scrolling, late tasks, sprite list, status display, song request, choice of the
 C0:805D head next mode; NMI on again.
+C0:808D head Main loop while a spell runs (FM_SPELL): only the actors of the spell, colours of the picture darkened.
+C0:80BE head Main loop while a menu is open (FM_MENU): actors with AF_RUN_IN_MENU, tasks with TF_RUN_IN_MENU, no hits.
 C0:80DF head One frame inside a script that keeps the CPU (map change, COP_RUN_TEXT, pause ..): A (both halves), X, Y
 C0:80DF head and DB are kept. Runs only actors with AF_RUN_NESTED, drawing, scrolling, late tasks, the sprite list,
 C0:80DF head waits for the vertical blank and runs the early tasks. In spell frames (FM_SPELL) the actors of the
@@ -17,16 +20,17 @@ C0:8150 head TF_RUN_IN_MENU run; without it the same as Frame_RunNested. Keeps A
 C0:818F head Frame that the NMI runs while the main program uploads a song: early tasks, actors without
 C0:818F head AF2_NOT_WHILE_LOADING, drawing, fight tests, scrolling, late tasks, sprite list. Clobbers all registers
 C0:818F head but P.
-C0:81BF head Moves both layers towards their cameras (8D:8071) and fills new map rows and columns (8D:837A), unless
-C0:81BF head SCROLL_OFF is set. In: 8-bit A, 16-bit index. Clobbers A, X. The second call of 8D:8071 (BG2) has no
-C0:81BF head 8D:837A behind it.
-C0:81DA head Scrolling in spell frames: with FM_SPELL_SCROLL as usual, else 8D:9BC9 for both layers. In: 8-bit A,
+C0:81BF head Moves both layers towards their cameras (Scroll_FollowCamera) and fills new map rows and columns (Scroll_MoveSecondLayer),
+C0:81BF head unless
+C0:81BF head SCROLL_OFF is set. In: 8-bit A, 16-bit index. Clobbers A, X. The second call of Scroll_FollowCamera (BG2) has no
+C0:81BF head Scroll_MoveSecondLayer behind it.
+C0:81DA head Scrolling in spell frames: with FM_SPELL_SCROLL as usual, else Spell_ScrollLayer for both layers. In: 8-bit A,
 C0:81DA head 16-bit index.
-C0:81EF head mainFrame = part of the main loop for frameMode: spell frames (80:808D), menu frames (80:80BE) or
+C0:81EF head mainFrame = part of the main loop for frameMode: Main_FrameSpell, Main_FrameMenu or
 C0:81EF head Main_FrameNormal. In: 8-bit A, 16-bit index. Clobbers A, X.
 C0:820C head Pause: when Start is down, pauseBlockers is 0, the normal frame runs and the player is not PS_LOCKED,
-C0:820C head darkens the screen to $0A and stays here, turning the status display with 85:EE4E, until Start is
-C0:820C head pressed again; waveCounter is kept, the play clock stands still (inc of 7E:062C against 86:8164). In and
+C0:820C head darkens the screen to $0A and stays here, turning the status display with Status_ChangeLayout, until Start is
+C0:820C head pressed again; waveCounter is kept, the play clock stands still (inc of 7E:062C against PlayClock_Step). In and
 C0:820C head out: 8-bit A, 16-bit index.
 C0:8378 head Handler of every COP #n: jumps through Cop_Handlers. In: Y = record of the caller (actor or task; it
 C0:8378 head normally holds the same as X), 16-bit A and index, D = 0. Makes A and the index 16-bit, sets copParams
@@ -101,7 +105,7 @@ C0:8A23 head COP #$14 w map, b kind, b arrival, w x, w y (8 bytes)
 C0:8A23 head Requests a map change: nextMap, mapChangeKind, arrivalAnim, arrivalX, arrivalY. The main loop carries it
 C0:8A23 head out.
 C0:8A58 head COP #$15 (0 bytes)
-C0:8A58 head The same from record number 7F:101E (low byte) of the table at 8D:B90A (8 bytes: map, kind, arrival, x,
+C0:8A58 head The same from record number 7F:101E (low byte) of the table at MapChange_Records (8 bytes: map, kind, arrival, x,
 C0:8A58 head y); number 0 does nothing.
 C0:8A95 head COP #$16 w map, b facing, w x, w y (7 bytes)
 C0:8A95 head Stores a place in the second return record (7E:0608).
@@ -181,11 +185,11 @@ C0:90AC head Jumps when any button of mask is down.
 C0:90C0 head COP #$2F w mask, w target (4 bytes)
 C0:90C0 head Jumps when no button of mask is down.
 C0:90D4 head COP #$30 b song (1 byte)
-C0:90D4 head Starts an actor right behind this one that stops the music and loads and starts the song (8D:950A).
+C0:90D4 head Starts an actor right behind this one that stops the music and loads and starts the song (SongChange_Init).
 C0:90D6 head Second half of COP_PLAY_SONG, also used by COP_GIVE_ITEM_POSE. In: X = record, the same value on top of
 C0:90D6 head the stack; copParams at the song number.
 C0:9107 head COP #$31 b song (1 byte)
-C0:9107 head The same with the actor script 8D:94C5 (APU command $F1 instead of $F0).
+C0:9107 head The same with the actor script SongChangeB_Script (APU command $F1 instead of $F0).
 C0:913C head COP #$32 b song (1 byte)
 C0:913C head COP_PLAY_SONG for song + 1 and keeps song in mapSong; $FF plays mapSong again.
 C0:918F head COP #$33 (0 bytes)
@@ -278,7 +282,7 @@ C0:9991 head 7E:4500 / 4504); the phase moves on every frames + 1 calls.
 C0:99EB head COP #$54 b item, w target (3 bytes)
 C0:99EB head Adds one item to the inventory; jumps when there is no room.
 C0:9A04 head COP #$60 b item, w hideTime, b song (4 bytes)
-C0:9A04 head Adds the item, lets the player hold it up (player script 84:BEA2, controller parked at 84:B7E3),
+C0:9A04 head Adds the item, lets the player hold it up (player script PlayerPose_GetItem, controller parked at Player_ControlParked),
 C0:9A04 head stunTimer of the player = hideTime, then as COP_PLAY_SONG.
 C0:9A5E head COP #$55 b item (1 byte)
 C0:9A5E head Removes one of the item.
@@ -313,24 +317,25 @@ C0:9C67 head velocity lists have ended, then takes the branch.
 C0:9C94 head COP #$62 b frames (1 byte)
 C0:9C94 head stunTimer = frames (positive: AF_FROZEN is cleared at its end).
 C0:9CA5 head COP #$63 b kind, b size (2 bytes)
-C0:9CA5 head Starts one of four window effect tasks (87:A418, A43A, A614, A636) for this actor; windowEffectSize =
+C0:9CA5 head Starts one of four window effect tasks (WindowCircle_RoundInit, WindowCircle_Round, WindowCircle_ClippedInit,
+C0:9CA5 head WindowCircle_Clipped) for this actor; windowEffectSize =
 C0:9CA5 head size, windowEffectActor = the actor. Y = task.
 C0:9CE6 head COP #$64 b kind, b size (2 bytes)
-C0:9CE6 head The same with 87:A206 (0) or A228 (else).
+C0:9CE6 head The same with WindowCircle_FlatInit (0) or WindowCircle_Flat (else).
 C0:9D25 head COP #$65 w onHit, l onBreak (5 bytes)
 C0:9D25 head Makes the actor an object without stats that can be hit: AF_ENEMY, statRecord = 0, onHitScript (hit
 C0:9D25 head without effect) and breakScript (EV_BREAK, COP_RUN_BREAK_SCRIPT).
 C0:9D5A head COP #$66 (0 bytes)
 C0:9D5A head Goes on at breakScript in the same frame. Never goes on behind the parameters.
 C0:9D72 head COP #$67 b shape (1 byte)
-C0:9D72 head Loads the shape of the round window (8D:B038, 4 bytes each).
+C0:9D72 head Loads the shape of the round window (Polygon_Shapes, 4 bytes each).
 C0:9D83 head COP #$68 (0 bytes)
 C0:9D83 head Draws the round window around the actor every frame; never goes on by itself. Repeats itself, one try a
 C0:9D83 head frame, until done; then goes on in the same frame.
 C0:9DAF head COP #$69 (0 bytes)
 C0:9DAF head Draws the round window around the actor for this frame.
 C0:9DD6 head COP #$6A b shape, b growth (2 bytes)
-C0:9DD6 head Loads the shape and starts a task (8D:AFA1) that draws it around the actor and adds growth to its size
+C0:9DD6 head Loads the shape and starts a task (Polygon_Script) that draws it around the actor and adds growth to its size
 C0:9DD6 head every frame. Y = task. Runs into BRK when no task is free.
 C0:9E14 head COP #$6B w text (2 bytes)
 C0:9E14 head Starts text in stream 2 (sprite text) and goes on; waits while it is busy or a menu is open. Swallows A
@@ -344,6 +349,7 @@ C0:9EAF head COP_WAIT_TEXT for stream 2. Repeats itself, one try a frame, until 
 C0:9ED9 head COP #$6F (0 bytes)
 C0:9ED9 head Shakes both layers for 7F:201A frames (adds 1, 0, 2, 0 to the camera targets in turn). Repeats itself,
 C0:9ED9 head one try a frame, until done; then goes on in the same frame.
+C0:9F15 head Camera offsets of COP_SHAKE_SCREEN, by the lowest two bits of the frames left.
 C0:9F21 head COP #$70 w cell, w anims (4 bytes)
 C0:9F21 head Moves the actor one step after the actor whose record number stands in the word at cell, on its trail;
 C0:9F21 head anims = table of animation numbers by direction. Its own address stays the resume address, so it runs
@@ -359,7 +365,8 @@ C0:A016 head COP #$71 w mask2, w mask, w target (6 bytes)
 C0:A016 head Jumps when the player's events are locked, AF_INACTIVE is set or AF_COLLIDES clear in the player's
 C0:A016 head flags, or a bit of mask2 is set in playerRequest or of mask in playerState.
 C0:A05B head COP #$72 w type, b size (3 bytes)
-C0:A05B head Starts a window task (87:A916 with $0004, 87:A922, or 87:A94C with $0010) that follows the actor;
+C0:A05B head Starts a window task (BeamWindow_MainInverted with $0004, BeamWindow_MainInside, or BeamWindow_Main with $0010) that follows
+C0:A05B head the actor;
 C0:A05B head beamSize = size. Y = task.
 C0:A0AC head COP #$73 b delta, w limit (3 bytes)
 C0:A0AC head beamSize += delta every frame until it reaches limit. Repeats itself, one try a frame, until done; then
@@ -390,7 +397,7 @@ C0:A1DE head The same with velocity number vel.
 C0:A200 head COP #$88 b loops, b anim, b set (3 bytes)
 C0:A200 head loopCount, then COP_ANIM_GFX.
 C0:A20A head COP #$83 b anim, b set (2 bytes)
-C0:A20A head COP_ANIM and graphics set number set (table 80:A24F: frame set for frameSet / frameSetBank).
+C0:A20A head COP_ANIM and graphics set number set (table GfxSet_Table: frame set for frameSet / frameSetBank).
 C0:A24F head Graphics sets for COP_ANIM_GFX: three bytes each, address and bank of a frame set. Stream_CollectTiles
 C0:A24F head reads the entry behind it as the tile data (gfxSet * 6 + 3).
 C0:A28B head COP #$89 b loops, b anim, b vel, b set (4 bytes)
@@ -543,7 +550,7 @@ C0:ABA6 head COP #$C6 (0 bytes)
 C0:ABA6 head Reads the tile types under the actor's collision box (world map: the tile under the player). The result
 C0:ABA6 head stays in 7E:003E: the first type above 1, or the last read.
 C0:ABBF head COP #$C7 w target [, w left, w right, w landing] (2 or 8 bytes)
-C0:ABBF head Jumps when the way of the player is blocked above (types of 80:E85C). On the world map three more words
+C0:ABBF head Jumps when the way of the player is blocked above (types of TileSolid_Table). On the world map three more words
 C0:ABBF head follow: jumps when only the left or only the right half is free, and, if not 0, for a landing tile
 C0:ABBF head ($88-$8F).
 C0:AC3F head COP #$C8 w target [, w left, w right, w landing] (2 or 8 bytes)
@@ -572,7 +579,7 @@ C0:B074 head Prepares the pursuit of the actor whose record number stands in the
 C0:B074 head (negative = no end), turnTime frames flown straight after each aim, speed (low byte) and pause (high
 C0:B074 head byte). Short form with frames = 0: w 0, w frames, w speed resumes a pursuit with new values.
 C0:B127 head COP #$CF (0 bytes)
-C0:B127 head One step of the pursuit (87:C0D6). Repeats itself, one try a frame, until done; then goes on in the same
+C0:B127 head One step of the pursuit (Chase_Step). Repeats itself, one try a frame, until done; then goes on in the same
 C0:B127 head frame.
 C0:B136 head COP #$D0 w anim, w cell, w dx, w dy, w angle, w radius, b angleStep, b radiusStep, w end (16 bytes)
 C0:B136 head Prepares a circle around the actor whose record number stands in the word at cell (cell 0 = the parent),
@@ -590,10 +597,10 @@ C0:B362 head behind the parameters.
 C0:B38A head COP #$D4 w near, w above, w middle, w below (8 end bytes)
 C0:B38A head The same for y. Never goes on behind the parameters.
 C0:B3B6 head COP #$D5 b dy, b attr (2 bytes)
-C0:B3B6 head Number popping up from the actor (script 87:A17C), dy pixels lower, OAM attribute attr, value 7F:201A in
+C0:B3B6 head Number popping up from the actor (script NumberPop_Main), dy pixels lower, OAM attribute attr, value 7F:201A in
 C0:B3B6 head BCD.
 C0:B426 head COP #$77 (0 bytes)
-C0:B426 head Number popping up from the actor (script 87:A1BB), value 7F:201A in BCD, OAM attribute $3800.
+C0:B426 head Number popping up from the actor (script NumberPop_MainB), value 7F:201A in BCD, OAM attribute $3800.
 C0:B474 head COP #$D6 b distance, w target (3 bytes)
 C0:B474 head Jumps when the player is at most distance pixels away on both axes.
 C0:B4B1 head COP #$D7 w horizontal, w vertical (4 end bytes)
@@ -602,7 +609,7 @@ C0:B4B1 head parameters.
 C0:B4DF head COP #$D8 l frames (3 bytes)
 C0:B4DF head frameSet / frameSetBank = frames; clears bit 8 of oamAttr.
 C0:B501 head COP #$D9 b monster (1 byte)
-C0:B501 head statRecord = entry of the monster table (8D:BCC3) and hp = its full value; with bit 7 hp stays.
+C0:B501 head statRecord = entry of the monster table (Monster_Records) and hp = its full value; with bit 7 hp stays.
 C0:B530 head COP #$DA w script (2 bytes)
 C0:B530 head The same script for all four walls (onWallLeft, onWallRight, onWallUp, onWallDown).
 C0:B54C head COP #$DB b walk, b idle, b vel, w flag, w target (7 bytes)
@@ -610,21 +617,21 @@ C0:B54C head Takes one step towards the player: animation walk + 0, 1, 2 (down, 
 C0:B54C head 0. Near enough or blocked: stands with idle + side and loopCount 10. Goes on behind the parameters
 C0:B54C head (resume address), or jumps when the flag is set or the actor is off the screen.
 C0:B68E head COP #$DC b again, b absolute, b x, b y, b vel (5 bytes)
-C0:B68E head Moves the camera to tile x, y (absolute) or by that distance, with a helper actor (script 87:C9A2) kept
+C0:B68E head Moves the camera to tile x, y (absolute) or by that distance, with a helper actor (script Camera_FlyScroll) kept
 C0:B68E head in 7F:2000. again = 0 creates it, else waits for it and gives it a new target. Repeats itself, one try a
 C0:B68E head frame, until done; then goes on in the same frame.
 C0:B729 head Ends the frame for a service of one parameter byte that has to try again: makes the COP the resume
 C0:B729 head address (copParams - 3). In: X = record on the stack in front of the COP frame, copParams behind the
 C0:B729 head byte.
 C0:B735 head COP #$DD b again, b absolute [, b x0, b y0], b x, b y, b vel (7 or 5 bytes)
-C0:B735 head The same with an invisible actor that the camera follows (script 87:C91D). With again = 0 the start
+C0:B735 head The same with an invisible actor that the camera follows (script Camera_FlyActor). With again = 0 the start
 C0:B735 head place x0, y0 follows. Repeats itself, one try a frame, until done; then goes on in the same frame.
 C0:B7D6 head COP #$DE b vel (1 byte)
 C0:B7D6 head Waits for the helper, sends it back to where it began with velocity vel, waits again and goes on; the
 C0:B7D6 head helper then deletes itself. Repeats itself, one try a frame, until done; then goes on in the same frame.
 C0:B827 head COP #$DF l script (3 bytes)
 C0:B827 head Waits until no menu and no spell runs (playerState & $0810 = 0), then gives the player's record this
-C0:B827 head script, parks the controller (84:B7E3), playerMoveModes = 0 and drops what the player carries. Repeats
+C0:B827 head script, parks the controller (Player_ControlParked), playerMoveModes = 0 and drops what the player carries. Repeats
 C0:B827 head itself, one try a frame, until done; then goes on in the same frame.
 C0:B885 head COP #$E1 b loops, b anim (2 bytes)
 C0:B885 head (task) COP_TILE_ANIM_LOOP likewise. Ends the frame.
@@ -715,7 +722,7 @@ C0:C387 head The same to the right, cell (x + 8, y - $10).
 C0:C440 head Second look when the way is closed: on foot (no MAPF_WATER_VEHICLE) tests the cell under the actor ($1E,
 C0:C440 head $24 = its x, y) with World_TestVehicleCell, so that a landing tile under the feet also counts. In the
 C0:C440 head vehicle returns at once. Out: Z set = landing tile. Keeps pointX, pointY.
-C0:C469 head In: X = map offset of a world map cell (8D:8D6D). On foot: carry set = tile number $A0 or more (water),
+C0:C469 head In: X = map offset of a world map cell (World_CellOffset). On foot: carry set = tile number $A0 or more (water),
 C0:C469 head Z clear. In the vehicle: World_TestVehicleCell. A = 1 or 0.
 C0:C47F head Tile $A0-$BF (water): carry clear. $88-$8F: carry set and Z set (landing place). All others: carry set,
 C0:C47F head Z clear.
@@ -741,7 +748,9 @@ C0:C6F0 head be reached.
 C0:C76E head Pass for the spell frames: while actorsFrozen is set only actors with AF2_SPELL; actors with
 C0:C76E head AF2_SPELL_EFFECT are deleted when spellOver is set. Hidden actors move as well here.
 C0:C7E8 head Pass for the menu frames: only actors with AF_RUN_IN_MENU.
+C0:C843 head Where the script of a hidden actor returns to.
 C0:C85E head Pass for nested frames: only actors with AF_RUN_NESTED.
+C0:C8C6 head Where the script of a hidden actor returns to.
 C0:C8E1 head Pass for the frames run by the NMI during a song upload: all actors without AF2_NOT_WHILE_LOADING.
 C0:C8E1 head Actors that are not yet due rest completely when they are hidden.
 C0:C94C head Where the script of a hidden actor returns to.
@@ -749,6 +758,26 @@ C0:C967 head Takes the event of the highest bit in events and clears all: jumps 
 C0:C967 head actor. The handlers point script and scriptBank to the hook that belongs to the event. In: A = events,
 C0:C967 head not 0. With EV_LOCKED nothing happens. Clobbers A, Y.
 C0:C9C1 head Address - 1 for each event from EV_DEATH down to bit 0, and one more for no bit.
+C0:C9DF head EV_DEATH: deathScript, or Death_EnemyScript without one. The player only loses its hooks.
+C0:CA1A head EV_BREAK: breakScript.
+C0:CA29 head EV_HURT: keeps the script in savedScript and starts Hurt_EnemyScript or, on the side of the player,
+C0:CA29 head Hurt_PlayerSideScript. Nothing for the player.
+C0:CA6D head EV_HIT: onHitScript; $FFFF there = Actor_TalkBreak.
+C0:CA8E head EV_PARRIED: onParried. A missile (AF_MISSILE) gets inactive before, and bursts (Missile_BurstScript) when
+C0:CA8E head it has no script for it.
+C0:CAD5 head EV_HIT_TARGET: onHitTarget.
+C0:CAE5 head EV_LEDGE: onLedge.
+C0:CAF5 head EV_SLOPE: onSlope.
+C0:CAFE head EV_TILE_CD: onTileCd.
+C0:CB07 head EV_MISSILE_WALL: onWallLeft, once; without one the missile bursts (Event_BurstMissile).
+C0:CB1C head EV_WALL_LEFT: onWallLeft, once.
+C0:CB2C head EV_WALL_RIGHT: onWallRight, once.
+C0:CB3C head EV_WALL_UP: onWallUp, once.
+C0:CB4C head EV_WALL_DOWN: onWallDown, once.
+C0:CB5C head Bit 0, which has no meaning, and no bit at all.
+C0:CB5D head Common end: scriptBank = ownBank.
+C0:CB65 head The missile gets inactive, passes through walls and starts Missile_BurstScript. For an actor without
+C0:CB65 head AF_MISSILE: a write to the ROM address FF:8000, which does nothing on the console, as in Brk_Handler.
 C0:CB91 head What the player stands on; returns at once for every other actor. Moves the two status bits of
 C0:CB91 head playerStatus on, reads the tile types under the four corners of the body box and starts the controller
 C0:CB91 head scripts that follow from them: ledge ($08, $1F), hole ($14), water ($13), landing after a ledge drop,
@@ -765,8 +794,8 @@ C0:CE4B head the cells above the upper corners. Out: carry clear, A = level + 1;
 C0:CE4B head tileTopLeft .., pixelInCellX. Keeps X. A comes back with 16 bits, its high byte is 0.
 C0:CED1 head Out: carry set = both upper corners, or with pixelInCellY > 8 both lower corners, are on tiles of
 C0:CED1 head TileLedge_Table (types 8, $14, $1F) and not both on a hole ($14). Clobbers A; keeps X.
-C0:CF50 head Unless jumping or locked: sets PS_LEDGE_DROP and starts the drop script for the facing: up 84:9ECC, else
-C0:CF50 head 84:9EBC. In: X = player.
+C0:CF50 head Unless jumping or locked: sets PS_LEDGE_DROP and starts the drop script for the facing: up Player_LetGoUp, else
+C0:CF50 head Player_LetGoDown. In: X = player.
 C0:CF79 head Out: carry set and A = 1 (Z clear): all four corners on water ($13). Carry set and A = 0: two
 C0:CF79 head neighbouring corners are; the controller's facing is then set to that side. Carry clear: less. Clobbers
 C0:CF79 head A, Y.
@@ -790,7 +819,7 @@ C0:D295 head Tests the row of cells at the upper edge of the body box after a st
 C0:D295 head left edge, pointY = upper edge after the step, tileRules. Out: carry clear = free (level taken from the
 C0:D295 head tile), carry set = closed and A = corrected y. Clobbers Y, $00, $02, cellsLeft. For ordinary actors
 C0:D295 head every cell counts by TileRules; a closed one raises the event of Collide_UpEvents. AF_PLAYER_SIDE actors
-C0:D295 head use the finer code from C0:D344 on: at most two cells, sliding along the diagonal walls (types 6 and 7)
+C0:D295 head use the finer code from Collide_UpFine on: at most two cells, sliding along the diagonal walls (types 6 and 7)
 C0:D295 head and round corners.
 C0:D2E4 head Tile types 0 and 1 seen from Collide_UpEvents: free.
 C0:D30C head Closed, event EV_WALL_UP.
@@ -813,7 +842,7 @@ C0:D3E6 head Closed, but moves the actor one pixel to the right when its left ed
 C0:D3F1 head The same to the left when the edge is in the left half.
 C0:D3FD head Closed: player reaction (Player_BlockedUp), y back to the cell border or to the place before the step.
 C0:D422 head Diagonal wall of type 6 (runs from lower left to upper right) met on the way up: the actor slides to the
-C0:D422 head right by the depth it is inside. Entered at D424 for one cell.
+C0:D422 head right by the depth it is inside. Collide_UpDiagonal6One: with one cell.
 C0:D440 head Left cell of type 6.
 C0:D486 head Diagonal wall of type 7 (upper left to lower right): slides to the left.
 C0:D4A0 head Left cell of type 7: slides when it is the only one. With a wall other than type $1A to the right it
@@ -843,7 +872,7 @@ C0:D827 head Left cell of type 7.
 C0:D868 head Diagonal wall of type 6: slides to the left.
 C0:D882 head Left cell of type 6: slides when it is the only one. With a wall other than type 8 to the right it
 C0:D882 head counts as Collide_DownSpecial, else as Collide_DownNudge.
-C0:DA28 head In: X = map offset of a cell (8D:8C7E). Out: A = tile type 0-$1F. Keeps X.
+C0:DA28 head In: X = map offset of a cell (Map_CellOffset). Out: A = tile type 0-$1F. Keeps X.
 C0:DA31 head Collide_Up for a step to the left: tests the column of cells at the left edge of the body box. In: X =
 C0:DA31 head actor, A = pointY = upper edge, pointX = left edge after the step. Out: carry clear = free; carry set =
 C0:DA31 head closed, A = corrected x.
@@ -906,16 +935,18 @@ C0:E1D2 head with only the velocity list ended.
 C0:E1DF head What the player does when the way up is closed ($00 = left cell in front, pointX). Only for an actor
 C0:E1DF head that looks up and while the player is not dropping, falling or locked. Takes the cell under the middle
 C0:E1DF head of the box: its class from TileClass_Table and playerMoveModes choose a script for the controller. Class
-C0:E1DF head 1 with PM_PUSH: 84:8CEF after 30 frames without left or right. Class 9 with PM_TILE_15: 84:8C5F, or
-C0:E1DF head 84:B2D4 while carrying. Class $A with PM_LEDGE: 84:8979. Everything else, with PM_BUMP or PM_LEDGE: the
-C0:E1DF head script onWallUp of the player, or without one the bump sound $4F and the standing script 84:8D9D
-C0:E1DF head (84:AB40 while carrying; not when jumping, swimming or locked); without both bits nothing. Class 9
+C0:E1DF head 1 with PM_PUSH: Player_PushUp after 30 frames without left or right. Class 9 with PM_TILE_15: Player_StrainUp, or
+C0:E1DF head Player_DropAtWall while carrying. Class $A with PM_LEDGE: Player_CrashUp. Everything else, with PM_BUMP or PM_LEDGE: the
+C0:E1DF head script onWallUp of the player, or without one the bump sound $4F and the standing script Player_WalkUp
+C0:E1DF head (Player_CarryBlockedUp while carrying; not when jumping, swimming or locked); without both bits nothing. Class 9
 C0:E1DF head without PM_TILE_15 and PM_BUMP, and an occupied cell, take the standing script without the sound. In: X
 C0:E1DF head = player; other AF_PLAYER_SIDE actors come here as well. Keeps X, clobbers A, Y.
-C0:E32E head Player_BlockedUp for the way down: 84:8CDE, 8C3A, 8854, 8D22 (AB32), onWallDown.
-C0:E47A head The same to the left ($00 = upper cell, pointY; up or down instead of left or right): 84:8D11, 8CA9,
-C0:E47A head 8B4F, 8E93 (AB5C), onWallLeft.
-C0:E5CC head The same to the right: 84:8D00, 8C84, 8A64, 8E18 (AB4E), onWallRight.
+C0:E32E head Player_BlockedUp for the way down: Player_PushDown, Player_StrainDown, Player_CrashDown, Player_WalkDown
+C0:E32E head (Player_CarryBlockedDown), onWallDown.
+C0:E47A head The same to the left ($00 = upper cell, pointY; up or down instead of left or right): Player_PushLeft, Player_StrainLeft,
+C0:E47A head Player_CrashLeft, Player_WalkLeft (Player_CarryBlockedLeft), onWallLeft.
+C0:E5CC head The same to the right: Player_PushRight, Player_StrainRight, Player_CrashRight, Player_WalkRight (Player_CarryBlockedRight),
+C0:E5CC head onWallRight.
 C0:E71B head In: X = map offset. Out: Z clear = occupied by an actor; A = attribute byte of the cell. Keeps X.
 C0:E723 head In: A = attribute byte of a cell. Out: A = class from TileClass_Table. Clobbers X.
 C0:E730 head Class of the 32 tile types for Player_BlockedUp and its siblings: 1 can be pushed (type 5), 9 type $15,
@@ -974,7 +1005,7 @@ C0:ED51 head lists and the last velocities are cleared. Returns with carry set.
 C0:ED75 head Shows the next step of actor X's animation. The frame set starts with one offset per animation; a step
 C0:ED75 head is four bytes: time, facing, offset of the frame; a negative time ends the list. Sets wait, facing (3
 C0:ED75 head becomes 2 when the picture is flipped), pieces, the four extents (exchanged when flipped) and animStep +
-C0:ED75 head 1; at step 0 also the body box (86:BAEF). Out: carry clear = shown, carry set = Anim_End. Keeps X, DB;
+C0:ED75 head 1; at step 0 also the body box (Actor_SetBodyBox). Out: carry clear = shown, carry set = Anim_End. Keeps X, DB;
 C0:ED75 head clobbers A, Y.
 C0:EE1A head Adds the sprites of actor X. In: X = record, Y = write offset, $1E, $24 = scroll position - 16. Out: Y.
 C0:EE1A head carriedActor is moved by carriedHeight. Each piece has seven bytes: size bit, x and x when flipped, y
@@ -1008,14 +1039,14 @@ C0:F251 head behind it is the address to go on with. x is negated when the actor
 C0:F251 head vertically. Also sets xVel, yVel. With velTableBank != 0 the lists are in that bank and relative to
 C0:F251 head velListBase (from C0:F313 on). Clobbers A, velListPtr; keeps X.
 C0:F3F1 head Creates the actors of the map: clears list and monstersLeft, takes the spawn list of mapIndex from the
-C0:F3F1 head table at 82:8000, or 83:8000 when the first has 0 there, and reads entry after entry until $FF; then
+C0:F3F1 head table at MapActors_Table1, or MapActors_Table2 when the first has 0 there, and reads entry after entry until $FF; then
 C0:F3F1 head Map_AddStartActor. An entry $FC puts the one behind it directly behind the player in the list (or behind
 C0:F3F1 head the first actor). An entry with AF_PLAYER_SIDE is the player (Player_Init). Keeps P; clobbers the rest.
 C0:F3F1 head If both tables have an entry the code stops in an endless loop (C0:F40C).
-C0:F4AC head Adds a last, hidden actor that runs 85:8008; the address behind the spawn list is left at 7F:0806 for
+C0:F4AC head Adds a last, hidden actor that runs MapHelper_Script; the address behind the spawn list is left at 7F:0806 for
 C0:F4AC head it. Out: X = record.
 C0:F4EA head Fills record X from the spawn list entry at spawnListPtr and moves the pointer on. First byte: $FE no
-C0:F4EA head place, $FD place without graphics (both hidden helpers with frame set 9C:D000), $FB a task, $FA a flag
+C0:F4EA head place, $FD place without graphics (both hidden helpers with frame set Extra_FramesDCD000), $FB a task, $FA a flag
 C0:F4EA head expression as in COP_IF_FLAGS and an address: goes on there when it is true, $F0 settings of the mode 7
 C0:F4EA head map; else priority, flip and tile bit of oamAttr (mask $C1). Then x and y in cells, spawnParam, the far
 C0:F4EA head address of the script header (animation, flags, flags2, code), the far address of the graphics record,
@@ -1029,7 +1060,7 @@ C0:F7F3 head groups of colours chosen by bit 0 and MAPF_ACTION, and the palette 
 C0:F7F3 head Clobbers A.
 C0:F94C head For an actor with stats: spawnParam bit 7 counts it in monstersLeft; hp = full value of statRecord;
 C0:F94C head spawnParam = 0. With spawnParam $FF and its clearedFlag set in clearedFlags the monster does not come
-C0:F94C head back: the record becomes an object that runs breakScript, with frame set A4:C000, animation $13. In: X =
+C0:F94C head back: the record becomes an object that runs breakScript, with frame set Extra_FramesE4C000, animation $13. In: X =
 C0:F94C head record. Clobbers A, Y.
 C0:F9F7 head level of actor X = SpawnLevel_Table entry of the tile type under it. Clobbers A, Y stays.
 C0:FA4E head Loads the graphics record at spawnGfxPtr for actor X: frame set, velocity table, palette, tiles. Without
@@ -1049,7 +1080,7 @@ C0:FBE4 head the record. Sets pieceOldPalette, pieceNewPalette. $FFFF = none.
 C0:FC72 head Far addresses, three bytes each.
 C0:FCD2 head Last part: source tile, target tile, size (three bytes in units of $40), then a far address or, with bit
 C0:FCD2 head 7 of the size, a number in Gfx_CommonTiles. Unpacks the tiles to 7E:5000 unless they are there already
-C0:FCD2 head (86:9145 with the cache at 7E:0433) and copies them to VRAM in blocks that do not cross a row of tiles.
+C0:FCD2 head (Cache_Test with the cache at 7E:0433) and copies them to VRAM in blocks that do not cross a row of tiles.
 C0:FCD2 head Sets pieceOldTile, pieceNewTile. $FFFF = none.
 C0:FDA4 head Far addresses, three bytes each.
 C0:FE04 head Out: A = next byte of the graphics record * $40; Y + 1.

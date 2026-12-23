@@ -45,9 +45,9 @@ D7:D2D4 entry Astarica_ElleWaitsTalk
 D7:D2DE entry Astarica_ElleOffersTalk
 D7:D2E5 entry Astarica_FullGobletScript
 D7:D2F5 entry Astarica_DrinkGoblet
-D7:D32B entry Astarica_OldArkDrinksScript
+D7:D32B entry Astarica_UnusedArkDrinksScript
 D7:D346 local animate
-D7:D37E entry Astarica_JudgementLightScript
+D7:D37E entry Astarica_JudgmentLightScript
 D7:D3C5 local next
 D7:D3EC entry Astarica_LightFlickersTask
 D7:D425 data Astarica_LightWhite

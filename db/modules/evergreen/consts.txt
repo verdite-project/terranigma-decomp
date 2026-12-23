@@ -1,8 +1,0 @@
-# Constants of the module; FLAG_*: story flags.
-FLAG_VOICES_HEARD        $038 StoryFlag   # the plants have called Ark three times on map $046: set by Evergreen_VoicesScript
-FLAG_RA_TREE_LIT         $039 StoryFlag   # light has fallen on the Ra Tree, the plants can be seen: set by Evergreen_FallingLightScript
-FLAG_GRASS_PIN_GIVEN     $03A StoryFlag   # Ra Tree has given the GrassPin: set by Evergreen_RaTreeGivesPin
-FLAG_PLANTS_BACK         $15E StoryFlag   # the plants of the world are back: set by the scene of the continents (C6:D489)
-FLAG_BIRDS_BACK          $15F StoryFlag   # the birds are back: set by the same scene (C6:DC70)
-FLAG_ANIMALS_BACK        $160 StoryFlag   # the animals are back: set by the same scene (C6:E041)
-FLAG_RA_TREE_TALK        $293 StoryFlag   # Ra Tree has told of the world: set with FLAG_GRASS_PIN_GIVEN

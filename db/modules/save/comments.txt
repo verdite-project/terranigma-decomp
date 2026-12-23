@@ -1,5 +1,5 @@
 # Header and line comments. Format: docs/database.md of the toolkit.
-C7:8000 head Actor header (docs/actors-spawn.md) of SaveSelect_Main.
+C7:8000 head Actor header (docs/actors-spawn.md) of SaveSelect_Script.
 C7:8005 head Script of map 004, the list of the saved games: loads the letters, shows the list
 C7:8005 head (SaveSlots_ShowAll), the cursor and the scroll, and lets the player choose (local label choose):
 C7:8005 head entries 0 to 2 = saved games, 3 = new game, 4 = copy, 5 = erase. menuRow is the entry; it begins
@@ -19,7 +19,7 @@ C7:853E head The same for the lower one, at 128, 228.
 C7:8590 head Script part for a save point (called by COP_CALL_SCRIPT from maps, returns to the caller): keeps the
 C7:8590 head picture (menu tiles, palettes, scroll values, sprites off), builds the list "record", and runs in
 C7:8590 head nested menu frames until B is pressed or a game is written. A writes the game to slot menuRow
-C7:8590 head (CD:A6FB) with the clock limited to 99:59, plays song $35 as jingle, then the song of the map again;
+C7:8590 head (Save_Write) with the clock limited to 99:59, plays song $35 as jingle, then the song of the map again;
 C7:8590 head then the picture is restored. Clobbers A, Y; the world stands still. Seen in a run.
 C7:89EF head Script part: the name of the player, up to five letters, into playerName. Keys: pad = next key (the
 C7:89EF head hand glides by 4 pixels a frame), A = letter, B = delete, START = end. The key table NameEntry_Keys
@@ -47,7 +47,7 @@ C7:CA62 head Writes the list of the three games into the text map (the text in Y
 C7:CA62 head with DB = bank 92). In: Y = text of the frame of the list, 16-bit A and index. Keeps X, DB.
 C7:CA76 head Name of the present game, level (playerLevel) and play time (playSeconds) into line $15 of the text
 C7:CA76 head map. In: Y = text. Keeps X; clobbers A, Y, $00, $08, $12, $66, $68.
-C7:CB08 head For each of the three games of $500 bytes at 30:6100: if its sum is right (CD:A82E) it is copied
+C7:CB08 head For each of the three games of $500 bytes at 30:6100: if its sum is right (Save_Check) it is copied
 C7:CB08 head over its second copy at +$1000, else the copy is taken when that is right. A bad game: text "empty".
 C7:CB08 head A good one: name, level, hours and minutes in its line. lastSaveSlot at 30:7FFE becomes 0 when no
 C7:CB08 head game is there, else keeps 0 to 3. DB = bank 92. Clobbers A, X, Y, $00 to $12, $46, $66.

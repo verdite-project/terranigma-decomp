@@ -9,7 +9,7 @@ D7:C26A head Deletes the actor; end of the shot, and of a plant without place.
 D7:C26D head Header of RaTreeCave_WaterTilesScript (docs/actors-spawn.md).
 D7:C270 head Task of the cave: tile animation 4 without end.
 D7:C277 head Header of RaTreeCave_WayOpensScript (docs/actors-spawn.md).
-D7:C27C head Map $137: when the monsters are beaten eight explosions, and a piece of the map is replaced (COPY_TILE_BLOCK);
+D7:C27C head Map $137: when the monsters are beaten eight explosions, and a piece of the map is replaced (COP_COPY_TILE_BLOCK);
 D7:C27C head FLAG_RA_CAVE_137_OPEN.
 D7:C2B7 head Header of RaTreeCave_DewdropGiverScript (docs/actors-spawn.md).
 D7:C2BC head Plant on map $13E: gives the Ra Dewdrop (item $3F) unless Ark has it.
@@ -19,7 +19,7 @@ D7:C3C3 head Header of RaTreeCave_HuskHintScript (docs/actors-spawn.md).
 D7:C3C8 head Plant on map $13F that points at the husk beside it.
 D7:C3F6 head Header of RaTreeCave_EvegreenTellerScript (docs/actors-spawn.md).
 D7:C3FB head Plant on map $13F that tells of Evegreen.
-D7:C442 head Header of RaTreeCave_PoisonedPlantScript.
+D7:C442 head Header of RaTreeCave_UnusedPoisonedPlantScript.
 D7:C447 head Not used: plant that complains of the poisonous ones.
 D7:C48B head Header of RaTreeCave_LilyScript (docs/actors-spawn.md).
 D7:C490 head Lily on map $13B, there when her soul is free (FLAG_LILY_SAVED); without her the tile stays open.
@@ -31,7 +31,7 @@ D7:C59F head FLAG_YOMI_ABOUT_SWIMMING.
 D7:C5EC head The talk, with song $31.
 D7:C6B2 head Header of RaTreeCave_BeamPlantScript (docs/actors-spawn.md).
 D7:C6B7 head Plant that lights a beam every 240 frames.
-D7:C6D4 head The beam (START_BEAM): 32 frames wider, 15 frames darker.
+D7:C6D4 head The beam (COP_START_BEAM): 32 frames wider, 15 frames darker.
 D7:C707 head Header of RaTreeCave_FallArrivalScript (docs/actors-spawn.md).
 D7:C70C head Map $132, when Ark enters at x $288, y $68: RaTreeCave_ArkFallsScript.
 D7:C733 head Player script: Ark falls into the map, bounces twice, gets up; the playerState bits $8002 are set meanwhile.

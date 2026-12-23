@@ -21,3 +21,9 @@ FLAG_PHONE_INVENTED         $229 StoryFlag   # Bell has shown the telephone: set
 FLAG_PHONE_TRIED            $22A StoryFlag   # Ark has listened to the telephone: set by Freedom_TelephoneScript
 FLAG_TEACHER_MET            $236 StoryFlag   # Ark has met the teacher of Kidsgart: set by Kidsgart_TeacherScript
 FLAG_GIRLS_HAVE_CLOTHES     $2A5 StoryFlag   # the three girls wear Marily's clothes: set by Freedom_GirlsKissArk; the seamstresses leave Papilo
+# Constants of the module; FLAG_*: story flags.
+FLAG_KING_BIRD_FREED     $258 StoryFlag   # Ark has bought the big bird on the black market so that it is set free: set by Freedom_PayForBird
+# Constants of the module; FLAG_*: story flags.
+FLAG_LOTTERY1_WON        $24F StoryFlag   # first prize of the lottery on map $34B is gone (NiceSuit): set by Lottery_FirstPrize
+FLAG_LOTTERY2_WON        $260 StoryFlag   # first prize on map $356 is gone (ThunPike): set by Lottery_FirstPrize
+FLAG_LOTTERY3_WON        $261 StoryFlag   # first prize on map $36F is gone (X-Spear): set by Lottery_FirstPrize

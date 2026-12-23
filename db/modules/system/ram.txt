@@ -1,8 +1,8 @@
 # RAM used by the engine itself: direct-page cells that other code uses for other things. Format: docs/database.md of the toolkit.
 7E:0036 2 copParams           in=C0:8378-C0:C440 note=address of the next parameter byte of the COP in progress
 7E:0038 2 copBank             in=C0:8378-C0:C440 note=bank of the COP in progress
-7E:001C 2 pointX              in=C0:89DA-C0:EC1C,C0:F9F7-C0:FA26 note=map point in pixels for 8D:8C7E (map offset of a point)
-7E:0022 2 pointY              in=C0:89DA-C0:EC1C,C0:F9F7-C0:FA26
+7E:001C 2 pointX              in=C4:8000-C4:87C1,C4:9BC6-C4:DEA5,C7:9160-C7:979F,C7:C740-C7:C91D,C0:89DA-C0:EC1C,C0:F9F7-C0:FA26 note=map point in pixels: for the tile tests, in the actions of the player the point in front of the player
+7E:0022 2 pointY              in=C4:8000-C4:87C1,C4:9BC6-C4:DEA5,C7:9160-C7:979F,C7:C740-C7:C91D,C0:89DA-C0:EC1C,C0:F9F7-C0:FA26
 7E:003A 3 velListPtr          in=C0:8F32-C0:8F85,C0:B6F9-C0:B729,C0:B7F0-C0:B816,C0:BBDB-C0:BC2F,C0:F251-C0:F3F1 note=entry of a velocity table or list; bank normally $7F
 # --- wall code
 7E:0066 3 tileRules           in=C0:D101-C0:E15C note=80:E11C, one word per tile type: negative = stops, bit 0 = sprite priority 3
@@ -47,9 +47,6 @@
 7E:0066 3 spawnGfxPtr         in=C0:F4EA-C0:FA6E note=graphics record of the entry
 7E:006A 3 gfxRecordPtr        in=C0:FA6E-C0:FE0E note=graphics record being loaded, Y = offset
 7E:0066 3 unpackSource        in=C0:9B29-C0:9B57,C0:FA90-C0:FBA0,C0:FBE4-C0:FE0E note=source of 86:83BE and 86:84B9
-7E:00B7 2 unpackSize          in=C0:9B29-C0:9B57,C0:FA4E-C0:FE8F note=bytes unpacked
-7E:00B9 2 unpackDest          in=C0:9B29-C0:9B57,C0:FA4E-C0:FE8F
-7E:00BB 2 unpackDestBank      in=C0:9B29-C0:9B57,C0:FA4E-C0:FE8F
 7E:00BD 2 frameHeapEnd        in=C0:FA4E-C0:FF0E note=used bytes of the frame sets at 7E:7000
 7E:00BF 2 frameHeapLast       in=C0:FA4E-C0:FF0E note=start of the frame set loaded last
 7E:00C1 2 velHeapEnd          in=C0:FA4E-C0:FF0E note=used bytes of the velocity tables at 7F:4000

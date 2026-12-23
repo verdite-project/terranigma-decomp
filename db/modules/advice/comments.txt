@@ -1,6 +1,6 @@
 # <address> head|pre|eol <text>
 D6:EEFE head Header of Advice_FortuneTellerScript (docs/actors-spawn.md).
-D6:EF03 head Fortune teller, one in Crysta, Loire, Liotto and Yunkou, each behind a desk (Advice_FortuneDesk). The text depends on how far the
+D6:EF03 head Fortune teller, one in Crysta, Loire, Liotto and Yunkou, each behind a desk (Advice_FortuneDeskScript). The text depends on how far the
 D6:EF03 head story is: all five stones found, flag $0B9, else on the map and there on one flag.
 D6:EF05 head The teller waits again.
 D6:EF44 head Goes on here after the talk, or when the desk was asked (flag $001): the ball, the fortune, buttons on.

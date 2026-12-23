@@ -22,8 +22,6 @@ ELEMENTS_ARE_TYPES     $0400 Element   # the word holds attack types
 ELEMENT_FLAGS          $F800 Element
 DEGREE_BITS            $03FF Element
 POWER_MASK             $03FF Power
-FIRST_WEAPON           $0080 Item
-FIRST_ARMOR            $00A0 Item
 MAX_DAMAGE             9999  Damage
 MAX_LIFE               999   Damage
 AF2_SPELL_NO_SCRIPT    $0008 ActorFlag2  # a spell does not start its onHitScript (Hit_NoteHitScript)

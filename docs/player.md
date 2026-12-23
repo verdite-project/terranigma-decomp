@@ -116,14 +116,14 @@ Map 2 is the world on foot and by ship, map 5 the flights. Flags say what is und
 
 `World_FindPort` could send the ship to a map of its own for each port. In this ROM all sixteen records name map 0, so it never does.
 
-In a flight the ground is a mode 7 picture with a size for each line. `worldFloorStep`, `worldFloorDistance`, `worldFloorTop` and `worldFloorAngle` are its four values; the ending uses the same ones.
+In a flight the ground is a mode 7 picture with a size for each line. `floorStep`, `floorDistance`, `floorTop` and `floorAngle` are its four values; the ending uses the same ones.
 
 ## Bank C7 besides the player
 
-- **Saved games.** `SaveSelect_Main` is the script of map 004, `SaveRecord_Main` the save point of the maps. Both use `menuRow`. `NameEntry_Main` enters the name; `NewGame_InitRam` writes the first values of a new game.
+- **Saved games.** `SaveSelect_Script` is the script of map 004, `SaveRecord_Main` the save point of the maps. Both use `menuRow`. `NameEntry_Main` enters the name; `NewGame_InitRam` writes the first values of a new game.
 - **Camera.** `Camera_FollowPlayer` is an actor of every map with a player: it keeps the scroll values at `cameraActor`, so scripts move the camera by changing that cell.
 - **Demo.** `DemoPlay_Main` plays a recorded pad on map 025; the persons there wait for landings of the player (`jumpsSeen`).
-- **Ending.** `Ending_Main` loads one picture after the other, and `endingStep` tells the bird, train, airship and names what they may do. The bird is two records too, as the player.
+- **Ending.** `Ending_Script` loads one picture after the other, and `endingStep` tells the bird, train, airship and names what they may do. The bird is two records too, as the player.
 - **Effects.** Most are tasks that write a table for each line of the screen and put it on the HDMA list in every frame. The spells (`SpellFx_..`) share `effectStep` with their script in bank CD.
 
 ## Seen in runs
@@ -149,7 +149,7 @@ Not seen: rapid thrusts and lunge in all four directions, teetering, pushing, th
 
 ## Defects of the original
 
-- PS bit $0200 (`PS_CARRYING_2`) is tested in many places and set nowhere, so the scripts `Player_CarryPress..` never run.
+- PS bit $0200 (`PS_CARRYING_2`) is tested in many places and set nowhere, so the scripts `Player_CarryPressDown`, `..Up`, `..Right` and `..Left` never run.
 - `AilmentIcon_Limits`: the word for the curse does not fit into the row. While its picture is shown, confusion or a poison that comes alone does not change the picture.
 - `Player_CarryLandRunUp`: with UP still held it runs down for one frame.
 - `Player_TestLadderAbove` takes x from the controller, not from the body.
@@ -157,7 +157,7 @@ Not seen: rapid thrusts and lunge in all four directions, teetering, pushing, th
 - On the way down a passage the test of the next cell is jumped over; on the way up it is made.
 - Tests that never hold or change nothing: `playerFacing` = 8 in `PlayerWatch_Main`, a mask of 0 in `Player_ConfusePad`, `playerMoveModes` in `Player_RunJumpAttack`, equal ways in `Player_DropAtWall`.
 - `SpellFx_StretchBg1` copies 256 bytes of a curve of 128; the rest is the code behind it.
-- Left over from development: `PlayerDebug_Pad2` (second pad: full hit points, walk through walls), an older run jump over walls (`PlayerOld_RunJumpDown` ..), older scripts of carried things.
+- Left over from development: `PlayerDebug_Pad2` (second pad: full hit points, walk through walls), an older run jump over walls (`PlayerUnused_RunJumpDown` ..), older scripts of carried things.
 
 ## Open
 

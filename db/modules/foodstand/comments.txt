@@ -1,6 +1,6 @@
 # <address> head|pre|eol <text>
 D5:A57A head Header of Food_RiceBrothSellerScript (docs/actors-spawn.md).
-D5:A57F head Seller of rice broth in Yunkou, 10 gems. Two bowls at most (CHANGE_VAR counts them), then he refuses. Food of all stands gives
+D5:A57F head Seller of rice broth in Yunkou, 10 gems. Two bowls at most (COP_CHANGE_VAR counts them), then he refuses. Food of all stands gives
 D5:A57F head back the whole life.
 D5:A589 head Loop in which the actor of Food_RiceBrothSellerScript stays until something happens; other routines come back to it.
 D5:A590 head Goes on here when the broth is paid: bowl off the counter, life filled, one of two poses and comments, bowl back.
@@ -53,7 +53,7 @@ D5:B342 head Loop in which the actor of Food_CoconutSellerScript stays until som
 D5:B34D head Goes on here when the juice is paid.
 D5:B381 head What happens when Ark talks to the actor of Food_CoconutSellerScript.
 D5:B4D1 head Header of Food_LitzCoffeeSellerScript (docs/actors-spawn.md).
-D5:B4D6 head Seller of coffee in Litz, 10 gems.
+D5:B4D6 head Seller of coffee in Litz, 10 gems; the coffee gives Ark all his life back (Food_ArkDrinksLitzCoffee).
 D5:B4E0 head Loop in which the actor of Food_LitzCoffeeSellerScript stays until something happens; other routines come back to it.
 D5:B4EB head Goes on here when the coffee is paid.
 D5:B525 head What happens when Ark talks to the actor of Food_LitzCoffeeSellerScript.

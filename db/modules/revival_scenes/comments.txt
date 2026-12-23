@@ -1,6 +1,6 @@
 # Comments of the module revival_scenes.
 # <address> head|pre|eol <text>
-C6:BB4A head Header of Revival_Main (docs/actors-spawn.md), entry $FE in the list of map 007.
+C6:BB4A head Header of Revival_Script (docs/actors-spawn.md), entry $FE in the list of map 007.
 C6:BB4F head Main script of map 007: the pictures after a step of the revival of the world. revivalScene says which: 0-4 the
 C6:BB4F head five continents after the towers, 5 the plants, 6 the birds, 7 the animals. For a continent: its coast from near
 C6:BB4F head above, from which the view moves away until all is white, the earth from space in the same way, the continent
@@ -15,7 +15,7 @@ C6:BFCD head counted up, so the sheet has the living continent, and the bare one
 C6:BFCD head (Revival_DarkenColors). Then the message that the continent is resurrected, dark, Revival_ReloadText, and
 C6:BFCD head nextMap = $3C-$40. In: X = actor, A16, X16.
 C6:C362 head No caller: revivalScene from 9 on back to 0, then map 007 again: all pictures in a circle.
-C6:C376 head Script part for COP_CALL_SCRIPT, also of the opening (Intro_SkipScript): the pictures have overwritten the
+C6:C376 head Script part for COP_CALL_SCRIPT, also of the opening (Prologue_SkipScript): the pictures have overwritten the
 C6:C376 head letters of the text windows and their colours; waits for the vertical blank, turns screen and HDMA off, loads
 C6:C376 head the tiles to VRAM $4000 and the colours of the text (palettes 9, 10), and sets mapLoading so that the next map
 C6:C376 head fades in. Leaves the screen dark.
@@ -65,7 +65,7 @@ C6:CFA9 head dandelion; the rain ends; wind with dust takes the petals; the seed
 C6:CFA9 head flower is open, 3 rain gone, 4 the dust is loaded, 5 it is there, 6 the petals are gone, 7 the dust is gone, 8
 C6:CFA9 head seeds ready. Then the flight of one seed over a red burnt plain; revivalStep 1: the green comes from the horizon
 C6:CFA9 head to the front (Revival_GreenTask). At the end the view goes down to the ground. Sets flag $15E, map $047.
-C6:D496 head Task of the flight: the floor of mode 7 moves 2 pixels forward each frame and sideways with worldFloorAngle
+C6:D496 head Task of the flight: the floor of mode 7 moves 2 pixels forward each frame and sideways with floorAngle
 C6:D496 head ($54), which also turns it; sky in mode 1 above line 71 by HDMA on BGMODE, BG1VOFS by the second table.
 C6:D4D8 head HDMA table for BGMODE: 71 lines mode 1, then mode 7.
 C6:D4DD head Indirect HDMA table for BG1VOFS: 71 lines the word $090E (nothing writes it: 0), then the cell $0822 (scrollY).
@@ -119,7 +119,7 @@ C6:E0DA head then gets smaller faster and faster.
 C6:E114 head Size + 0-3 and back over 8 frames, mosaic 0-3 with it; centre of mode 7 in the middle of the screen. In: mode7A
 C6:E114 head = size.
 C6:E13D head The rest of Revival_PulseCells: centre only.
-C6:E150 head Task: the floor of cells is seen below its horizon (worldFloorTop) only, by HDMA on TM, table at 7E:45E4; its
+C6:E150 head Task: the floor of cells is seen below its horizon (floorTop) only, by HDMA on TM, table at 7E:45E4; its
 C6:E150 head lines wave up and down (BG1VOFS, 14 times 16 lines from 7E:5C00, table at 7E:4616, waves from Revival_CellWave).
 C6:E1E1 head Added to the vertical scroll: one wave of 16 lines, -1 to 1, twice.
 C6:E221 head Helper: the mode 7 picture gets smaller, faster and faster: mode7A, mode7D + n each frame, n + 1 every 8 frames;
@@ -131,7 +131,7 @@ C6:E2A0 head As Revival_WhitenCoast, one step each frame.
 C6:E2CD head Helper of Revival_ShowMap: 256 frames mode7A, mode7D + 1, then revivalStep = $15.
 C6:E2E0 head The continent in the middle of the spiral: one still picture, animation number = revivalScene.
 C6:E30E head Helper: turns the mode 7 picture by one of 512 steps every 4 frames, scale 3/1024 of the table (3/4 of full size
-C6:E30E head inverted: larger than the picture). Ends when revivalStep is $0D, which nothing sets; Revival_ClearScripts
+C6:E30E head inverted: larger than the picture). Ends when revivalStep is $0D, which nothing sets; Script_ClearOthers
 C6:E30E head deletes it.
 C6:E377 head Colours 1-127 of paletteBuffer one step brighter, each part up to 31. In: A16, X16. Changes A, $00, $02; keeps
 C6:E377 head X.

@@ -4,7 +4,7 @@ Modules `underworld`, `towers` and `revival`, banks D0 and D3. Maps `$127` Hole,
 
 ## The towers
 
-Every gate asks for the tower before it (flag `$100` + parameter, `Tower_GateScript`); at Tower 1 a face questions the hero first (`$115` `FLAG_TOWER1_GATE_SPOKE`). At the end of each tower a door opens to the shrine. `Tower_StarShrineScript` finds out from the map before which continent comes back, and world map scene 7 sets the flag of the tower.
+Every gate asks for the tower before it (flag `$100` + parameter, `Tower_GateScript`); at Tower 1 a face questions Ark first (`$115` `FLAG_TOWER1_GATE_SPOKE`). At the end of each tower a door opens to the shrine. `Tower_StarShrineScript` finds out from the map before which continent comes back, and world map scene 7 sets the flag of the tower.
 
 | Tower | Way | Trial at the end |
 |---|---|---|
@@ -18,12 +18,12 @@ Souls with a hint sit in things that break: `$10B` `FLAG_TOWER1_SOUL1_MET`, `$11
 
 ## To the surface
 
-1. The Elder waits at the Hole. He lets the hero jump only after the farewell to Elle (`$247`).
+1. The Elder waits at the Hole. He lets Ark jump only after the farewell to Elle (`$247`).
 2. `$201`: a fall through a spiral in mode 7, then `$129` with the title of the chapter. The same script shows all four titles (`$06F` `FLAG_CHAPTER2_SHOWN`, `$070` `FLAG_CHAPTER3_SHOWN`, `$186`).
-3. Portal: the hero wakes in the red desert (`$15D` `FLAG_PORTAL_WAKE_SHOWN`), Yomi explains (`$19D` `FLAG_PORTAL_YOMI_SPOKE`).
+3. Portal: Ark wakes in the red desert (`$15D` `FLAG_PORTAL_WAKE_SHOWN`), Yomi explains (`$19D` `FLAG_PORTAL_YOMI_SPOKE`).
 
-Later: after `$2AF` the hero comes back to an empty Hole (`$198` `FLAG_HOLE_LATE_RETURN`); the Elder is then at the Portal, and the way down opens there (`$1AF` `FLAG_ELDER_AT_PORTAL_MET`, `Portal_ElderScript`).
+Later: after `$2AF` Ark comes back to an empty Hole (`$198` `FLAG_HOLE_LATE_RETURN`); the Elder is then at the Portal, and the way down opens there (`$1AF` `FLAG_ELDER_AT_PORTAL_MET`, `Portal_ElderScript`).
 
 ## The end of chapter 2
 
-After Dark Morph (see [eklemata.md](eklemata.md)) flower, yak, bird, a small animal and a Huball pass the wall on `$094`, each calls the next with the flags `$001`-`$00B`; the hero comes last and lies down. Then the title of chapter 3.
+After Dark Morph (see [eklemata.md](eklemata.md)) flower, yak, bird, a small animal and a Huball pass the wall on `$094`, each calls the next with the flags `$001`-`$00B`; Ark comes last and lies down. Then the title of chapter 3.

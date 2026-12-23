@@ -4,7 +4,7 @@ D7:BD5A head Stone on the maps $12A (Mu) and $12B (Polynese). When all monsters 
 D7:BD5A head $109) a voice sends him away; after it FLAG_RESURRECTION_SHOWN is set and the map loaded again, which gives the picture
 D7:BD5A head (Mu_ShowPicture).
 D7:BDBE head With FLAG_RESURRECTION_SHOWN: unpacks the tiles of the picture to VRAM $4000, sets PPU and palettes, song 2; flag $001 shows the
-D7:BDBE head picture (Mu_Picture…Script), text; sets the flag of the land and $40E (Mu) or $40D (Polynese) and goes to the world view (map
+D7:BDBE head picture (Mu_PictureTopLeftScript and the three behind it), text; sets the flag of the land and $40E (Mu) or $40D (Polynese) and goes to the world view (map
 D7:BDBE head $003).
 D7:BEC2 head Before the fifth tower: the voice sends Ark away.
 D7:BF91 head Header of Mu_PictureTopLeftScript (docs/actors-spawn.md).

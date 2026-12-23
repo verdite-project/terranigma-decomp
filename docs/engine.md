@@ -37,18 +37,18 @@ work in tasks too. `wait` is at $0E in both as well.
 ### Events
 
 Other parts of the engine never change the script of an actor themselves; they set a bit in `ActorWork::events`. The next actor pass calls `Actor_RunEvent`, which takes the highest bit, clears all, and
-puts the hook that belongs to it into `script`. With `EV_LOCKED` nothing happens. The handlers behind `Actor_EventHandlers` are at C0:C9DF-C0:CB91:
+puts the hook that belongs to it into `script`. With `EV_LOCKED` nothing happens. The handlers are the routines `Event_On..` of the table `Actor_EventHandlers`:
 
 | Bit | Event | What starts |
 |---|---|---|
-| `EV_DEATH` | no hit points left | `deathScript`, or 85:E313 |
+| `EV_DEATH` | no hit points left | `deathScript`, or `Death_EnemyScript` |
 | `EV_BREAK` | broken | `breakScript` |
-| `EV_HURT` | hit and thrown back | 85:E0D5 (85:E191 for the player's side); the script is kept in `savedScript` |
-| `EV_HIT` | hit without harm | `onHitScript`; $FFFF = 87:CA22 |
+| `EV_HURT` | hit and thrown back | `Hurt_EnemyScript` (`Hurt_PlayerSideScript` for the player's side); the script is kept in `savedScript` |
+| `EV_HIT` | hit that it survives, with or without harm | `onHitScript`; $FFFF = `Actor_TalkBreak` |
 | `EV_PARRIED` | own attack was parried | `onParried` |
 | `EV_HIT_TARGET` | own attack met | `onHitTarget` |
 | `EV_LEDGE`, `EV_SLOPE`, `EV_TILE_CD` | walked against such a tile | `onLedge`, `onSlope`, `onTileCd` |
-| `EV_MISSILE_WALL` | a missile met a wall | `onWallLeft`, or it bursts (85:E5D7) |
+| `EV_MISSILE_WALL` | a missile met a wall | `onWallLeft`, or it bursts (`Missile_BurstScript`) |
 | `EV_WALL_LEFT` .. `EV_WALL_DOWN` | way closed | `onWallLeft` .. `onWallDown`, each used once |
 
 ## One frame
@@ -60,7 +60,7 @@ puts the hook that belongs to it into `script`. With `EV_LOCKED` nothing happens
 3. Map change when `nextMap` is not 0 (`CD:86F8`), exits of the map (`CD:8797`).
 4. Then, with the NMI off:
 
-| | `Main_FrameNormal` | spell (C0:808D) | menu (C0:80BE) |
+| | `Main_FrameNormal` | `Main_FrameSpell` | `Main_FrameMenu` |
 |---|---|---|---|
 | actors | `Actor_RunAll` | `Actor_RunSpellFrame` | `Actor_RunMenuFrame` |
 | drawing order | `Draw_Collect` | `Draw_CollectSpellFrame` | `Draw_CollectMenuFrame` |
@@ -157,7 +157,7 @@ Every routine of the module has a name. Open are:
 
 - C0:8297-C0:8378 (not reached by any traced code): writes numbers into 7F:D294 and waits for 7F:0CB4. It looks like a test display of the map number; no caller was found.
 - C0:C746, C0:C8B9 and C0:C93F: three times the same 13 bytes, which clear `xStep` and `yStep`. No path leads there.
-- Bit 14 of a map word: `Cells_ReadBox` returns it as bit 5 of the type; what sets it was not looked for outside the module.
+- Bit 14 of a map word: `Cells_ReadBox` returns it as bit 5 of the type; it comes from the attribute of the block, and in the data of the maps one single block has it.
 - `Player_UpdateTerrain` loads `playerState` at C0:CCF6 and overwrites it in the next instruction.
 - `Scroll_UpdateLayers` calls 8D:837A (new rows and columns) only once, behind the first layer.
 

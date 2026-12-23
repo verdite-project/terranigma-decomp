@@ -24,6 +24,7 @@
 7E:0DF4 2 carriedActor        note=companion record that follows the player (84:D6C1 gives it a script)
 7E:0DF8 2 spellActor          note=attacker of the spell collision test 85:D42B
 # --- frame
+7E:003E 2 tileUnder          in=C4:9BC6-C4:DEA5,CE:8000-CE:FE5F,CF:8000-CF:EAE4,C4:DEA5-C4:F214,D8:BAEA-D8:E3B4 note=answer of COP $C6 (COP_TEST_CELLS): tile type below the actor
 7E:0042 2 frameCounter        note=counted up by the NMI
 7E:0044 2 waveCounter         note=counted up by the NMI, kept over the pause; drives the wave tables
 7E:0488 2 mapLoading          note=map change in progress: no text and no poison steps
@@ -156,7 +157,7 @@
 7E:0952 2 playerLeft          note=player x - 8
 7E:0954 2 playerTop           note=player y - 16
 7E:0956 2 playerFacing        note=copy of the player's facing
-7E:0958 2 safeX               note=last place on firm ground
+7E:0958 2 safeX               note=place of the player, kept while he is over a hole or cliff
 7E:095A 2 safeY
 7E:095C 2 safeFacing
 7E:0962 2 playerTileX
@@ -179,7 +180,7 @@
 7E:065D 2 playerHp
 7E:066C 2 playerAilments      note=status bits, highest first with one timer each at 0670
 # --- game data
-7E:0640 $40 gameVars          note=BCD words for COP_IF_VAR and COP_CHANGE_VAR; the money and the statistics lie in the same space
+7E:0640 8 gameVars            note=BCD words for COP_IF_VAR and COP_CHANGE_VAR, which could also reach the values of the player behind them, up to 7E:067F
 7E:0648 2 activeItem
 7E:064A 2 activeWeapon
 7E:064C 2 activeArmor

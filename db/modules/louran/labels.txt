@@ -24,6 +24,8 @@ C9:B8D3 routine Louran_MotherIsGreeted
 C9:B8DE routine Louran_MotherShowsWay
 C9:B8E9 routine Louran_MotherSendsToFather
 C9:B8F0 entry Louran_MotherRepeatsWay
+C9:B8F7 data    Louran_MeilinsMotherAnswers
+C9:B8FD data    Louran_MeilinsMotherAnswers2
 C9:B903 entry Louran_MotherApologizes
 C9:BBA9 data Louran_MeilinsFatherHeader
 C9:BBAE routine Louran_MeilinsFatherScript
@@ -65,6 +67,7 @@ C9:C1B2 data Louran_OldManAtGateHeader
 C9:C1B7 routine Louran_OldManAtGateScript
 C9:C1BD local stand
 C9:C1CA local talk
+C9:C1D6 data    Louran_OldManAtGateAnswers
 C9:C1DC routine Louran_OldManShowsMeilins
 C9:C1E3 routine Louran_OldManShowsInn
 C9:C39B data Louran_MonkHeader
@@ -76,8 +79,10 @@ C9:C508 data Louran_TemjinHeader
 C9:C50D routine Louran_TemjinScript
 C9:C513 local stand
 C9:C51E local talk
+C9:C536 data    Louran_TemjinAnswers
 C9:C53C routine Louran_TemjinAsks
 C9:C548 routine Louran_TemjinIsRefused
+C9:C54F data    Louran_TemjinAsksAnswers
 C9:C555 routine Louran_TemjinIsAdvised
 C9:C560 routine Louran_TemjinIsAnnoyed
 C9:C56B entry Louran_TemjinIsContent
