@@ -4,7 +4,7 @@ C5:A1E6 .loword(Player_Stand)  # ptrimm, trace.txt:1946
 C5:A3D6 .loword(MenuTiles_End)  # ptrimm, trace.txt:1947
 C5:A525 .loword(Extra_TilesEBF02F)  # ptrimm, trace.txt:684
 C5:A52A ^Extra_TilesEBF02F  # ptr24 bank byte of the pointer at C5:A525
-C5:A5AF .loword(Map004_Tiles0)  # ptrimm, seeds.txt:459
+C5:A5AF .loword(Map004_Tiles0)  # ptrimm, seeds.txt:227
 C5:A5B4 ^Map004_Tiles0  # ptr24 bank byte of the pointer at C5:A5AF
 C5:A5D1 .loword(Extra_TilesED9543)  # ptrimm, trace.txt:685
 C5:A5D6 ^Extra_TilesED9543  # ptr24 bank byte of the pointer at C5:A5D1
@@ -41,9 +41,9 @@ C5:C610 .loword(MenuWave_NoWindowLines)  # ptrarg Y of the call at C5:C613
 C5:CA44 .loword(Extra_TilesE48000)  # ptrimm, trace.txt:2
 C5:CCB4 .loword(Cursor_FlyScript)  # ptrimm, trace.txt:1954
 C5:CE7B .loword(Cursor_GoHomeScript)  # ptrimm, trace.txt:1955
-C5:CEF1 .loword(ItemDescriptions)  # ptrimm, seeds.txt:403
+C5:CEF1 .loword(ItemDescriptions)  # ptrimm, seeds.txt:171
 C5:D04D .loword(Extra_FramesEA8000)  # xptr adc base, then the index of C5:D051
 C5:D055 .loword(Extra_FramesEA8000)  # xptr adc base, then the index of C5:D059
-C5:D05D .loword(Extra_FramesEA8000)  # ptrimm, seeds.txt:422
+C5:D05D .loword(Extra_FramesEA8000)  # ptrimm, seeds.txt:190
 C5:D073 .loword(Extra_TilesE48000)  # ptr24 table base added to an offset, stored to [$4302] (bank $A4)
-C5:D22A .loword(Menu_PlaceLists)  # ptrimm, seeds.txt:405
+C5:D22A .loword(Menu_PlaceLists)  # ptrimm, seeds.txt:173

@@ -1,14 +1,14 @@
 # RAM of the screen module. Format: docs/database.md of the toolkit.
 7E:008C $23 hdmaSlots          of=HdmaSlot note=tables for the HDMA channels 1-7
-7E:0056 2 mode7A               in=C5:FA27-C5:FDBA,C6:8000-C6:82EB,C6:A8EB-C6:AA9C note=matrix that the NMI writes
-7E:0058 2 mode7B               in=C5:FA27-C5:FDBA,C6:8000-C6:82EB,C6:A8EB-C6:AA9C
-7E:005A 2 mode7C               in=C5:FA27-C5:FDBA,C6:8000-C6:82EB,C6:A8EB-C6:AA9C
-7E:005C 2 mode7D               in=C5:FA27-C5:FDBA,C6:8000-C6:82EB,C6:A8EB-C6:AA9C
-7E:005E 2 mode7CenterX         in=C5:FA27-C5:FDBA,C6:8000-C6:82EB
-7E:0060 2 mode7CenterY         in=C5:FA27-C5:FDBA,C6:8000-C6:82EB
-7E:0050 2 mode7ScaleX          in=C6:A8EB-C6:AA9C
-7E:0052 2 mode7ScaleY          in=C6:A8EB-C6:AA9C
-7E:0054 2 mode7Angle           in=C6:A8EB-C6:AA9C
+7E:0056 2 mode7A               in=C5:FA27-C5:FDBA,C6:8000-C6:82EB,C6:A8EB-C6:AA9C,C6:BB4A-C6:E7EE,C6:E932-C6:FDF2 note=matrix that the NMI writes
+7E:0058 2 mode7B               in=C5:FA27-C5:FDBA,C6:8000-C6:82EB,C6:A8EB-C6:AA9C,C6:BB4A-C6:E7EE,C6:E932-C6:FDF2
+7E:005A 2 mode7C               in=C5:FA27-C5:FDBA,C6:8000-C6:82EB,C6:A8EB-C6:AA9C,C6:BB4A-C6:E7EE,C6:E932-C6:FDF2
+7E:005C 2 mode7D               in=C5:FA27-C5:FDBA,C6:8000-C6:82EB,C6:A8EB-C6:AA9C,C6:BB4A-C6:E7EE,C6:E932-C6:FDF2
+7E:005E 2 mode7CenterX         in=C5:FA27-C5:FDBA,C6:8000-C6:82EB,C6:BB4A-C6:E7EE,C6:E932-C6:FDF2
+7E:0060 2 mode7CenterY         in=C5:FA27-C5:FDBA,C6:8000-C6:82EB,C6:BB4A-C6:E7EE,C6:E932-C6:FDF2
+7E:0050 2 mode7ScaleX          in=C6:A8EB-C6:AA9C,C6:E932-C6:FDF2
+7E:0052 2 mode7ScaleY          in=C6:A8EB-C6:AA9C,C6:E932-C6:FDF2
+7E:0054 2 mode7Angle           in=C6:A8EB-C6:AA9C,C6:E932-C6:FDF2
 7E:004E 2 floorStep            in=C6:A6C6-C6:A8EB note=growth of the distance for each line, 1/256
 7E:0050 2 floorDistance        in=C6:A6C6-C6:A8EB
 7E:0052 2 floorTop             in=C6:A6C6-C6:A8EB note=first line of the plane

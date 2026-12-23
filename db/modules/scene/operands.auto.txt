@@ -2,16 +2,16 @@
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
 C6:86A4 .loword(Unpack_VramDone-1)  # retaddr pushed for RTS/RTL, $8619+1 is a labelled instruction
 C6:8700 .loword(Scene_NextCommand-1)  # retaddr pushed for RTS/RTL, $86F8+1 is a labelled instruction
-C6:8C83 .loword(data_D9C2AE)  # ptrimm, trace.txt:702
-C7:C272 .loword(Chase_Aim)  # ptrimm, seeds.txt:313
-C7:C28F .loword(Chase_LastStep)  # ptrimm, seeds.txt:314
-C7:C6CC .loword(data_C1F663)  # ptrimm, seeds.txt:491
-C7:C6FA .loword(data_C1F563)  # ptrimm, seeds.txt:492
-C7:CDFE .loword(CosineBytes)  # ptrimm, seeds.txt:493
-CD:875F .loword(data_C18000)  # ptrimm, seeds.txt:494
-CD:87B2 .loword(data_C18000)  # ptrimm, seeds.txt:396
+C6:8C83 .loword(Screen_Settings)  # ptrimm, trace.txt:702
+C7:C272 .loword(Chase_Aim)  # ptrimm, seeds.txt:81
+C7:C28F .loword(Chase_LastStep)  # ptrimm, seeds.txt:82
+C7:C6CC .loword(data_C1F663)  # ptrimm, seeds.txt:259
+C7:C6FA .loword(data_C1F563)  # ptrimm, seeds.txt:260
+C7:CDFE .loword(CosineBytes)  # ptrimm, seeds.txt:261
+CD:875F .loword(Map_Exits)  # ptrimm, seeds.txt:262
+CD:87B2 .loword(Map_Exits)  # ptrimm, seeds.txt:164
 CD:88C4 .loword(Carried_Drop)  # ptrimm, trace.txt:1967
-CD:8B50 .loword(Main_FrameNormal)  # ptrimm, seeds.txt:397
-CD:8FF4 .loword(data_D9D4EB)  # ptrimm, trace.txt:1020
-CD:8FFE data_D9D4EB,$810000  # mvn bank of CD:8FFE
-CD:9136 .loword(data_D9D859)  # ptrimm, trace.txt:1021
+CD:8B50 .loword(Main_FrameNormal)  # ptrimm, seeds.txt:165
+CD:8FF4 .loword(Map_FlagChanges+4)  # ptrimm, trace.txt:1020
+CD:8FFE Map_FlagChanges+4,$810000  # mvn bank of CD:8FFE
+CD:9136 .loword(Map_Chests)  # ptrimm, trace.txt:1021

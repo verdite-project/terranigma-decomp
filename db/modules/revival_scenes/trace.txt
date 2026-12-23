@@ -1,0 +1,11 @@
+# Code that nothing refers to, between traced code. Format: docs/database.md of the toolkit.
+# end of the choice of the text in Revival_ShowMap, never reached: it would count revivalScene in a circle
+seed 86:C362 m16 x16 t2
+seed 86:D56D m8 x16 t2
+seed 86:E0DA m16 x16 t2
+# a reader of lists of pictures and three copies to the tile map
+seed 86:E69A m16 x16 t2
+seed 86:E6CD m16 x16 t2
+seed 86:E713 m16 x16 t2
+seed 86:E752 m16 x16 t2
+seed 86:E7EC m16 x16 t2

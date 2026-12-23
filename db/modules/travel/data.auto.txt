@@ -2,4 +2,4 @@
 # Words/longs inside data or codec ranges that the generator writes as label references.
 C4:DEB0 +$2 ptr16 bank=B3  # ptrfield, trace.txt:155
 C4:DEB0 +$2 ptr16 bank=B3  # ptrfield, trace.txt:678
-C4:FC46 +$C ptr24  # ptrfield, seeds.txt:299
+C4:FC46 +$C ptr24  # ptrfield, seeds.txt:67

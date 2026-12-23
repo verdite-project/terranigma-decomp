@@ -71,7 +71,28 @@ Unused scripts, with a header that no actor list and no script names, have `Unus
 | `dark_gaia` | Dark Gaia*, first form | 64 | 280 |
 | `dark_gaia_final` | Dark Gaia*, last form | 65 | 281 |
 
-`boss_shared` has the explosions of dying bosses, `boss_report` the report of a boss's death, `player_state` a test that several share. The bosses that are not here have their scripts in the banks of the events (D0-D9, module `unsorted`), among them the Shadowkeeper.
+`boss_shared` has the explosions of dying bosses, `boss_report` the report of a boss's death, `player_state` a test that several share. The fights of the towers and the war machine are in the module `foes` (below); the others stand with the scripts of their maps (banks D0-D8).
+
+## The towers and the war machine: module `foes`
+
+Bank D9:8000-C2AE, runs as $99. Names, headers and patterns as in `enemy`.
+
+| File | Look | Monster | Maps | What it does |
+|---|---|---|---|---|
+| `huball` | Huball*, a round head: purple | 1 | 049 101 102 103 104 108 109 | hops about, does not look for the player |
+| | the same, rolling | 1 22 | 10A 10F 110 112 | rolls at the player |
+| | red | 22 | 116 117 119 11A | rolls as soon as it sees the player |
+| `flare` | a star of flames | 2 | 102 108 109 10A 12B | hidden until the player is near; four shots at once |
+| | the stronger one | 2 | 10F 111 112 116 117 119 11E 12B 214 215 | the shots one after the other |
+| | a spark in the ice | 41 | 195 19A 19D 19E 19F | several lie together and fly at the player |
+| `cadet` | Cadet*, a mage with a pointed hat | 3 | 109 10A 111 112 117 118 119 11F | walks about and casts at the player |
+| `guardner` | Guardner*, a ghostly face on the wall | 4 | 110 111 116 117 119 11A 120 | its breath puts the player to sleep |
+| `high_cadet` | High Cadet*, three of them | - | 113 | a hit decides by chance whether that was the real one; three times ends the trial |
+| `huball_troupe` | eight dancing Huballs, golden | 22 | 11B | hidden manager; `spawnParam` = how many are left |
+| `guardian` | the Guardian*, no enemy | - | 122 | speaks before the last fight and is gone afterwards (`FLAG_GUARDIAN_MET`) |
+| `shadowkeeper` | Shadowkeeper*, a spider with claws and a tail | 60 | 123 | see [Bosses](#bosses) |
+| `war_machine` | a machine on three feet; the game gives no name | 69 70 | 231 | see [Bosses](#bosses) |
+| `snow_layers` | no enemy: the task that splits the layers of map 173 | - | 173 | |
 
 ## Common patterns
 
@@ -114,7 +135,10 @@ The names mean the same everywhere.
 
 **Dark Gaia, last form** (map 281). Body and tail are actors, head and trunk are layer 2, moved to the actor's place. `gaiaPose` tells the four arms what to show. Missiles from one, two or four hands (plain, fire = attack 1, ice = attack 2), falling or along the ground; after an attack a red laser with a chance of 1/8, 1/4 or 1/2 by the attack; and the cone of light, which halves the life about every 50 frames unless the player guards upwards. Its missiles use the tiles of spell 5, so each attack ends the shield of that spell. Death: flags $FE, $FF off, $1B1 on, map 00A.
 
-**Shadowkeeper** (map 123). Here is only the room: rows of the tile map light up while the player climbs.
+**Shadowkeeper** (map 123, `foes/shadowkeeper.s`; the room, whose rows light up while the player climbs, is `enemy/shadowkeeper_room.s`). Body, claws, legs and tail are actors that take their orders from one cell, `keeperOrder` (`KEEPER_..`).
+First part: it breaks a burning lamp beside it, spits while the player is far away, stabs with both claws or swipes with the one that is left. When both claws are gone the tail comes over the head; only now the body can be hit, and the tail strikes by itself. The fight begins with flag $001 and only while $109 is clear.
+
+**War machine** (map 231, `foes/war_machine.s`). A searchlight looks for the player, then the machine comes down. The trunk is layer 2; arms, shoulders and three feet are actors of three hidden managers. Only the feet can be hit. Lightning, missiles, whip or the long whip, by the distance of the player. With all feet dead it opens a ball with seven bombs; when those are destroyed `FLAG_WAR_MACHINE_DEAD` is set and flag $2C2 opens the map.
 
 **Seen in runs.** `python tools/game/bosses.py --missing` plays each of these fights twice and prints which routines ran, and with `last gaia --seed 2`, `--seed 3` some more of the last two. Together:
 
@@ -143,6 +167,10 @@ The other rows that are missing are named `..Unused..`, and none of the routines
 - Crested bird: the feather for a player below has no attack number, the one for a player above has attack 1.
 - Miserly ghost: `Enemy_MiserlyGhost_LastSpeech` (and `.._UnusedSpeech`) tests `textBank` the wrong way round: it waits for a text to begin instead of its end.
 - Watch out when reading: branches that nothing reaches (`..Unused..`), the pictures of arms that no pose of the last boss uses, and the ends of both banks, which hold pieces of the same scripts from an earlier link.
+- Shadowkeeper: the switch at D9:A79D says that it has eight entries and has seven; the eighth number would jump into the code behind the table.
+- War machine: `Boss_WarMachine_Act` draws a random place that it never uses (D9:ADAA); the attack behind the long whip is always the missiles (D9:AE24); one blade of the whip is made twice (D9:B972).
+- High Cadet: the one on the right has the pictures for casting downwards when it casts.
+- `foes` has five pieces that nothing reaches: D9:8F4F, 90C0, ADAA, B29F, B6C3.
 
 ## Open points
 

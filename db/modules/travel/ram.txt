@@ -12,8 +12,8 @@
 7E:00E3 2 birdAtGoal          in=C4:F214-C4:F91D,C4:FD10-C5:0000
 7E:00E1 2 routeSteps          in=C4:DEA5-C4:E895,C4:FA52-C4:FD10 note=steps left of the present leg of a sea route
 7E:00E3 2 routeRecord         in=C4:DEA5-C4:E895,C4:FA52-C4:FD10 note=place in the list of routes
-7E:004E 2 worldFloorStep       in=C4:E895-C5:0000,C7:9E2D-C7:9F49,C7:CEB1-C7:EBFD note=as in the screen module: tilt of the mode 7 floor
-7E:0050 2 worldFloorDistance       in=C4:E895-C5:0000,C7:9E2D-C7:9F49,C7:CEB1-C7:EBFD
-7E:0052 2 worldFloorTop         in=C4:E895-C5:0000,C7:9E2D-C7:9F49,C7:CEB1-C7:EBFD note=first line of the floor
-7E:0054 2 worldFloorAngle        in=C4:E895-C5:0000,C7:9E2D-C7:9F49,C7:CEB1-C7:EBFD note=512 steps
+7E:004E 2 worldFloorStep       in=C4:E895-C5:0000,C7:9E2D-C7:9F49,C7:CEB1-C7:EBFD,C6:BB4A-C6:E7EE note=as in the screen module: tilt of the mode 7 floor
+7E:0050 2 worldFloorDistance       in=C4:E895-C5:0000,C7:9E2D-C7:9F49,C7:CEB1-C7:EBFD,C6:BB4A-C6:E7EE
+7E:0052 2 worldFloorTop         in=C4:E895-C5:0000,C7:9E2D-C7:9F49,C7:CEB1-C7:EBFD,C6:BB4A-C6:E7EE note=first line of the floor
+7E:0054 2 worldFloorAngle        in=C4:E895-C5:0000,C7:9E2D-C7:9F49,C7:CEB1-C7:EBFD,C6:BB4A-C6:E7EE note=512 steps
 7E:003E 2 worldTileUnder        in=C4:DEA5-C4:F214 note=answer of COP $C6: tile type below the actor

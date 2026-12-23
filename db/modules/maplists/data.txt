@@ -1,0 +1,6 @@
+# Data of the module maplists. Format: docs/database.md of the toolkit.
+D9:E8E1-D9:EA76 bytes cols=15
+D9:FD98-D9:FDE0 bytes cols=12
+C1:F3FC-C1:F414 bytes cols=6
+C1:F415-C1:F421 bytes cols=6
+C1:FA63-C1:FC93 words

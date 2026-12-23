@@ -60,10 +60,11 @@ callers, or every use of a RAM address.
 | ROM | byte-identical | `python tools/build.py --build-dir build/x --strict-assets` |
 | Data | 3,351 ranges rebuilt from decoded files | the same |
 | Code found | 290,746 bytes | `python tools/dis/trace.py` |
-| Names | 21,037 of 26,596 labels | `python tools/lint.py` |
+| Names | 20,955 of 26,467 labels | `python tools/lint.py` |
 
 - Without names yet: title and intro, bank D9, the lists of exits and actors in banks C1-C3.
-- Calls of the engine (`COP #n`) still stand as bytes in the generated source, not by name.
+- Calls of the engine (`COP #n`) are one line each, by name: `COP_WAIT 60`, `COP_IF_FLAG SET | FLAG_X, @target`. The services are declared in
+  `db/services.txt`. Maps, items, songs and sounds in them are still numbers.
 - Code and data can move. ROMs with everything moved play the test scripts like the original. Of the 911 maps a part has been compared so far; three
   maps ($115, $18B, $38D) still show a fault in one of the moved ROMs.
 - Many headers rest on reading the code alone; the pages say what was seen in a run.

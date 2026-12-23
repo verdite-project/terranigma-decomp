@@ -81,8 +81,8 @@ D8:D5F5 .loword(Monster_CrystalPicksCircle)  # ptrimm, trace.txt:2269
 D8:D5FC .loword(Monster_CrystalPicksCircle)  # ptrimm, trace.txt:2270
 D8:D603 .loword(Monster_CrystalPicksCircle)  # ptrimm, trace.txt:2271
 D8:D621 .loword(Monster_CrystalLeaderScript)  # ptrimm, trace.txt:2272
-D8:D6E2 .loword(data_C1F663)  # ptrimm, seeds.txt:499
-D8:D71E .loword(data_C1F563)  # ptrimm, seeds.txt:500
+D8:D6E2 .loword(data_C1F663)  # ptrimm, seeds.txt:267
+D8:D71E .loword(data_C1F563)  # ptrimm, seeds.txt:268
 D8:DD7F .loword(Monster_MortarSoldierFires)  # ptrimm, trace.txt:2273
 D8:DE5C .loword(Monster_ShellMeets)  # ptrimm, trace.txt:2274
 D8:DE9E .loword(Monster_ShellMeets)  # ptrimm, trace.txt:2275

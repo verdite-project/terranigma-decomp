@@ -1,14 +1,16 @@
 """The COP services of the game: COP #n calls 80:8378, which takes n through the table at 80:83B2.
 
     python tools/game/cops.py handlers 1A 22       the code of these handlers, up to their first end
-    python tools/game/cops.py lengths              parameter bytes each handler steps over, against the `cop` lines
+    python tools/game/cops.py lengths              parameter bytes each handler steps over, against the declarations
     python tools/game/cops.py ran                  the same against a recorded run (tools/emu/run.py --trace, coverage.py merge)
     python tools/game/cops.py sites [--write]      db/cops/trace.txt: what depends on the parameters of one call,
                                                    and the code addresses that are stored in the fields of an actor
     python tools/game/cops.py sites --check        exit status 1 when that file is not what ROM and code map give
+    python tools/game/cops.py doc [--check]        docs/cop-services.md: numbers, names, parameters and bytes of its table
+                                                   from db/services.txt; --check: exit status 1 when they differ
     python tools/game/cops.py all                  actors.py, trace.py and `sites` in turn until nothing changes
 
-The `cop` lines of db/seeds.txt hold what is the same for every call of a service. `lengths` finds the numbers by
+db/services.txt holds what is the same for every call of a service. `lengths` finds the numbers by
 walking the handler and following the parameter pointer in $36 to its RTI; services with more than one way out
 are read by hand. `sites` does the rest, for every call the code map has (so it grows with the map):
 
@@ -33,6 +35,7 @@ import sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from snesdis import db as dbmod
 from snesdis.c816 import OPS, oplen
 import actors
 from actors import R, name, w16, w24
@@ -40,6 +43,7 @@ from actors import R, name, w16, w24
 T = 0x83B2                      # table of the handlers, a file offset in bank C0
 MENUS = 0x12C407                # 92:C407: a word for each menu, then the menus
 OUT = os.path.join(ROOT, "db", "cops", "trace.txt")
+DOC = os.path.join(ROOT, "docs", "cop-services.md")
 
 
 def handler(n):
@@ -126,24 +130,17 @@ def walk(h):
 
 
 def cop_lines():
-    """{number: [(condition or None, bytes, [offsets of code addresses], returns)]} of db/seeds.txt; a condition is
-    (bytes compared, value)"""
-    out = {}
-    for l in open(os.path.join(ROOT, "db", "seeds.txt"), encoding="utf-8"):
-        t = l.split("#")[0].split()
-        if t and t[0] == "cop":
-            kv = dict(p.split("=") for p in t[3:] if "=" in p)
-            code = [int(x) for k in ("code16", "code24") if k in kv for x in kv[k].split(",")]
-            when = next(((s, int(kv[k].lstrip("$"), 16 if "$" in kv[k] else 10)) for k, s in (("when8", 1), ("when16", 2)) if k in kv), None)
-            out.setdefault(int(t[1][1:], 16), []).append((when, int(t[2]), code, "end" not in t[3:]))
-    return out
+    """{number: [(condition or None, bytes, [offsets of code addresses], returns)]} as the trace takes it from db/services.txt and
+    the `cop` lines of db/seeds.txt; a condition is (bytes compared, value, their offset)"""
+    return {n: [(s.when, s.size, [o for o, _size in s.code], s.returns) for s in lines]
+            for (op, n), lines in dbmod.DB(load_code=False).services.items() if op == 0x02 and n is not None}
 
 
 def behind(L, o, n):
     """Where the call of COP n at o goes on, by its line in L = cop_lines(); None when it does not"""
     best = None
     for when, size, _code, returns in L.get(n, ()):
-        if when is None and best is None or when and int.from_bytes(R[o + 2:o + 2 + when[0]], "little") == when[1]:
+        if when is None and best is None or when and int.from_bytes(R[o + 2 + when[2]:o + 2 + when[2] + when[0]], "little") == when[1]:
             best = o + 2 + size if returns else -1
     return best if best and best > 0 else None
 
@@ -409,6 +406,50 @@ def do_ran(_a):
     return 0
 
 
+def doc_cells(forms):
+    """What the table in DOC says of a service in its columns for name, parameters and bytes"""
+    def one(q):
+        return "%s %s%s" % ({1: "b", 2: "w", 3: "l"}[q.size], q.name, ".." if q.mask or q.table else "")
+    forms = sorted(forms, key=lambda f: f.when is not None)
+    params = [", ".join(map(one, f.params)) for f in forms]
+    if len(forms) == 2:                             # one with some more in the middle or at the end: `b a [, b more], w c`
+        less, more = sorted((list(map(one, f.params)) for f in forms), key=len)
+        k = next((i for i, (a, b) in enumerate(zip(less, more)) if a != b), len(less))
+        n = len(more) - len(less)
+        if n and more[:k] + more[k + n:] == less:
+            params = [", ".join(more[:k]) + " [, " + ", ".join(more[k:k + n]) + "]" + "".join(", " + x for x in more[k + n:])]
+    size = ["list" if f.has_list else "%d + table" % f.size if f.has_table else "%d" % f.size for f in forms]
+    return ["`%s`" % forms[0].name, " / ".join(params) or "-", " or ".join(size) + ("" if forms[0].returns else " end")]
+
+
+def do_doc(a):
+    db = dbmod.DB(load_code=False)
+    left = {n: fs for (op, n), fs in db.forms.items() if op == 0x02}
+    out, changed = [], 0
+    with open(DOC, encoding="utf-8") as f:
+        lines = f.read().split("\n")
+    for l in lines:
+        m = re.match(r"\| \$([0-9A-F]{2}) \|", l)
+        if m:
+            c, fs = l.split(" | "), left.pop(int(m[1], 16), None)
+            if fs is None:
+                print("cops: $%s has a row and no line in db/services.txt" % m[1])
+                changed += 1
+            elif c[1:4] != doc_cells(fs):
+                changed += 1
+                print("cops: $%s: %s -> %s" % (m[1], " | ".join(c[1:4]), " | ".join(doc_cells(fs))))
+                c[1:4] = doc_cells(fs)
+                l = " | ".join(c)
+        out.append(l)
+    for n in left:
+        print("cops: %s ($%02X) has no row" % (left[n][0].name, n))
+    if not a.check:
+        with open(DOC, "w", encoding="utf-8", newline="\n") as f:
+            f.write("\n".join(out))
+    print("cops: docs/cop-services.md against db/services.txt: %d row(s) differ, %d missing" % (changed, len(left)))
+    return int(bool(left) or a.check and changed > 0)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -418,6 +459,7 @@ def main():
     s = sub.add_parser("sites")
     s.add_argument("--write", action="store_true")
     s.add_argument("--check", action="store_true")
+    sub.add_parser("doc").add_argument("--check", action="store_true")
     sub.add_parser("all")
     a = ap.parse_args()
     if a.cmd == "handlers":
@@ -429,7 +471,7 @@ def main():
     if a.cmd == "sites":
         changed = do_sites(a)
         return int(changed and a.check)
-    return {"lengths": do_lengths, "ran": do_ran, "all": do_all}[a.cmd](a)
+    return {"lengths": do_lengths, "ran": do_ran, "doc": do_doc, "all": do_all}[a.cmd](a)
 
 
 if __name__ == "__main__":

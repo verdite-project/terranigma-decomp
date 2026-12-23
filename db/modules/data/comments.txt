@@ -1,2 +1,7 @@
 DA:0000 head Lists of the pieces of the world map that flags change (World_ApplyPieces): from DA:0002 on a word for
 DA:0000 head each row of cells, 0 or the address of its list; the lists follow, then the cells.
+CD:2CF5 head Tile words of the frame of the status display, in rows of 32; Status_FramePlaces says which part each
+CD:2CF5 head layout takes.
+F7:8000 head Font of the Japanese edition: characters of 16 by 16 pixels, 2 bits for each pixel. No reader is known in
+F7:8000 head this one. It goes on at Font_Kanji2.
+F8:8000 head Second part of Font_Kanji1.
