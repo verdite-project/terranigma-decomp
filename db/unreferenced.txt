@@ -39,7 +39,6 @@ CD:8DC0  code   Map_NextLeftUnused
 CD:8DDA  code   Map_NextDownUnused
 CD:8DE9  code   Map_NextUpUnused
 CD:91EB  code   Map_SetBlockAtActor
-CD:A07F  typed  Plan_UnusedByte
 CD:AB5F  code   Actor_StepFarVelLists
 CE:8589  code   Enemy_SandMound_Unused8589
 CE:8731  code   Enemy_SandMound_Unused8731

@@ -13,7 +13,6 @@ C5:C671-C5:C675 bytes cols=3
 C5:C9EC-C5:C9F2 struct of=ScreenPoint
 C5:C9F2-C5:CA12 struct of=ZoomWay
 C5:CB81-C5:CB95 words cols=10      # Cursor_ScreenCells: addresses in bank $7E, by menuScreen - 1
-CD:A07F-CD:A080 bytes
 CD:A35F-CD:A39F struct of=PlanBlocks
 # parameters of COP and of the routines that read theirs behind the call
 C5:A1B7-C5:A1B9 words cols=1

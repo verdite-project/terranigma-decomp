@@ -494,7 +494,6 @@ C5:D174 head Weapon_Attack for other banks (shops).
 C5:D178 head Attack of weapon A (10 bits). In: A = item from ITEM_FIRST_WEAPON on. 16-bit A and index. Keeps X,
 C5:D178 head Y.
 C5:D189 head A = offset of the list of menuScreen from Menu_PlaceLists. 16-bit A and index. Keeps Y; clobbers X.
-CD:A07F head Nothing reads this byte.
 CD:A080 head Out: carry set = this map has a plan and it may be shown: a map with MAPF_ACTION, from map $100 on,
 CD:A080 head and a number that is not 0 in Plan_OfMap; the script flag there is asked for only below PLAN_NO_FLAG
 CD:A080 head (the original has none). Carry clear: menuScreen = 0 as well. 16-bit A and index, D = 0, DB = $81.

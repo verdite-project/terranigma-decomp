@@ -42,3 +42,5 @@ C4:F1BF AF_RUN_NESTED
 C4:F1C5 AF2_SORT_FIRST
 C4:F4FD AF_RUN_NESTED
 C4:F8CE AF_RUN_NESTED | AF_HIDDEN
+# behind the end mark of a route, which routeRecord has already passed
+C4:FCFE $800000 | ($3FFFFF & (World_Routes-1))

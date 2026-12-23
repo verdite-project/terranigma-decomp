@@ -595,7 +595,6 @@ C5:D174 routine Weapon_AttackFar
 C5:D178 routine Weapon_Attack
 C5:D189 routine Cursor_ListOffset
 # --- plan of a dungeon: its picture
-CD:A07F data Plan_UnusedByte
 CD:A080 routine Plan_IsAvailable
 CD:A0B4 local answer
 CD:A0B6 local none

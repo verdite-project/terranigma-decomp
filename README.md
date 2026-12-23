@@ -60,13 +60,14 @@ callers, or every use of a RAM address. The source is sorted in folders: `engine
 | | | Printed by |
 |---|---|---|
 | ROM | byte-identical | `python tools/build.py --build-dir build/x --strict-assets` |
-| Data | 3,351 ranges rebuilt from decoded files | the same |
-| Code found | 290,746 bytes | `python tools/dis/trace.py` |
-| Names | 20,962 of 26,467 labels | `python tools/lint.py` |
+| Data | 4,347 ranges rebuilt from decoded files | the same |
+| Code found | 291,234 bytes | `python tools/dis/trace.py` |
+| Names | 23,594 of 25,299 labels | `python tools/lint.py` |
 
-- Without names yet: title and intro, bank D9, the lists of exits and actors in banks C1-C3.
+- All code is sorted into modules with names. The labels without a name are mostly data and branch targets.
 - Calls of the engine (`COP #n`) are one line each, by name: `COP_WAIT 60`, `COP_IF_FLAG SET | FLAG_X, @target`. The services are declared in
   `db/services.txt`. Maps, items, songs and sounds in them are still numbers.
-- Code and data can move. ROMs with everything moved play the test scripts like the original. Of the 911 maps a part has been compared so far; three
-  maps ($115, $18B, $38D) still show a fault in one of the moved ROMs.
+- Code and data can move. On a ROM with everything moved and on one with bytes inserted, all 911 maps, hundreds of them again with other story
+  flags, and the menus, items, spells, fights and saved games were compared with the original. No open fault is known: what differs is timing, or has a
+  known cause (`make sample`, `make milestone`; [docs/emulator-runs.md](docs/emulator-runs.md)).
 - Many headers rest on reading the code alone; the pages say what was seen in a run.
