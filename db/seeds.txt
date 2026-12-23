@@ -175,7 +175,7 @@ ptrimm D2:E352 bank=99      # 99:CE26
 ptrimm D2:E84A bank=92      # 92:81A4
 # That index has 16 bits: a record below its table would be looked for in the next bank. So table and records stay together:
 unit D2:81A4-D2:8EA4        # names of items
-unit D2:8EA4-D2:A423        # descriptions of items
+unit D2:8EA4-D2:A438        # descriptions of items: table and texts, one codec range, so the texts may change their length
 unit D2:BE51-D2:C407        # places of the box's menus
 unit CD:BCC3-CD:C6FD        # values of enemies
 unit D9:C2AE-D9:C57A        # screen settings

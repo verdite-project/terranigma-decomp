@@ -43,7 +43,6 @@ ptrfield C1:8818 ptr16 bank=81 stride=2 count=68
 unit D2:81A4-D2:85A4
 ptrfield D2:81A4 ptr16 bank=92 stride=2 count=512
 # 92:8EA4: 200 words, texts by number, read at 85:CEEB
-unit D2:8EA4-D2:9034
 ptrfield D2:8EA4 ptr16 bank=92 stride=2 count=200
 # 92:BE51: 11 words, lists of a menu, read at 85:D18E
 unit D2:BE51-D2:BE67
