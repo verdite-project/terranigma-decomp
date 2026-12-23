@@ -1,0 +1,14 @@
+# Pointer fields derived by tools/dis/reloc.py (tools/snesdis/model/ptrs.py) -- do not edit.
+# Words/longs inside data or codec ranges that the generator writes as label references.
+CC:BC6C +$2 ptr16 bank=CC  # text: COP $1B
+CC:BCCA +$2 ptr16 bank=CC  # text: COP $1B
+CC:BD36 +$2 ptr16 bank=CC  # text: COP $1B
+CC:BD5A +$2 ptr16 bank=D6  # text: text
+CC:BDA0 +$2 ptr16 bank=CC  # text: COP $1B
+CC:BDF3 +$2 ptr16 bank=CC  # text: COP $1B
+CC:BE05 +$2 ptr16 bank=CC  # text: COP $1B
+CC:BE0C +$2 ptr16 bank=CC  # text: COP $1B
+CC:BEB9 +$2 ptr16 bank=CC  # text: COP $1B
+CC:BF61 +$2 ptr16 bank=CC  # text: COP $1B
+CC:BFB0 +$2 ptr16 bank=CC  # text: COP $1B
+CC:C046 +$2 ptr16 bank=CC  # text: COP $1B

@@ -1,0 +1,9 @@
+# Constants of the module; FLAG_*: story flags.
+FLAG_MEILIN_MET             $050 StoryFlag   # Meilin has sent Ark out of her room: set by Louran_MeilinScript
+FLAG_MEILIN_ROOM_TOLD       $051 StoryFlag   # her mother has told of the way through the chimney: set by Louran_MotherShowsWay
+FLAG_SLEPT_IN_LOURAN        $052 StoryFlag   # Ark has gone to sleep in the inn: set by Louran_InnBedScript
+FLAG_LOURAN_BED_READY       $053 StoryFlag   # the bed in the inn is made: set by Louran_InnkeeperScript
+FLAG_MEILINS_MOTHER_MET     $054 StoryFlag   # Meilin's mother has named the family: set by Louran_MotherIsGreeted
+FLAG_TEMJIN_TAKES_MONEY     $22C StoryFlag   # Temjin takes his money into the grave: set by Louran_TemjinIsAdvised
+FLAG_TEMJIN_ANGRY           $22D StoryFlag   # Temjin does not talk to Ark any more: set by Louran_TemjinIsAnnoyed
+FLAG_TEMJIN_GRAVE_EMPTY     $22E StoryFlag   # the 500 gems were taken: set by Louran_TemjinsGraveScript

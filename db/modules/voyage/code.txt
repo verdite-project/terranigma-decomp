@@ -1,0 +1,309 @@
+# Code map written by tools/dis/trace.py -- do not edit by hand.
+# Change the seeds (db/seeds.txt, trace.txt in this directory) and re-run the tracer.
+# code <range> <A width> <index width> <tier>   tier 1 = reached from a vector or a
+#   hand-verified seed, tier 2/3 = heuristic (see docs/database.md)
+# jumptable <range> ...  16-bit code pointers read by the dispatch at site= (minus1: the byte before,
+#   as RTS takes it)
+# immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
+#   (minus1: of the byte before it)
+# copargs <COP or BRK> +<n> ...  n bytes of parameters behind it; addresses among them at these offsets
+code CB:EFDD-CB:EFDF m16 x16 t1
+copargs CB:EFDD +4 bank=8B
+code CB:EFE3-CB:EFE5 m16 x16 t1
+copargs CB:EFE3 +2 bank=8B
+code CB:EFE7-CB:EFE9 m16 x16 t1
+copargs CB:EFE7 +3 bank=8B code24=0
+code CB:EFEC-CB:EFEE m16 x16 t1
+copargs CB:EFEC +2 bank=8B
+code CB:EFF0-CB:EFF2 m16 x16 t1
+copargs CB:EFF0 +2 bank=8B ptr16=0
+code CB:EFF4-CB:EFF8 m16 x16 t1
+copargs CB:EFF6 +2 bank=8B
+code CB:EFFA-CB:EFFC m16 x16 t1
+copargs CB:EFFA +2 bank=8B
+code CB:EFFE-CB:F000 m16 x16 t1
+copargs CB:EFFE +2 bank=8B
+code CB:F002-CB:F004 m16 x16 t1
+copargs CB:F002 +3 bank=8B code24=0
+code CB:F007-CB:F009 m16 x16 t1
+copargs CB:F007 +2 bank=8B
+code CB:F00B-CB:F00D m16 x16 t1
+copargs CB:F00B +2 bank=8B ptr16=0
+code CB:F00F-CB:F013 m16 x16 t1
+copargs CB:F011 +3 bank=8B code24=0
+code CB:F016-CB:F018 m16 x16 t1
+copargs CB:F016 +2 bank=8B
+code CB:F01A-CB:F01C m16 x16 t1
+copargs CB:F01A +3 bank=8B code24=0
+code CB:F01F-CB:F021 m16 x16 t1
+copargs CB:F01F +2 bank=8B
+code CB:F023-CB:F025 m16 x16 t1
+copargs CB:F023 +3 bank=8B code24=0
+code CB:F028-CB:F02A m16 x16 t1
+copargs CB:F028 +2 bank=8B
+code CB:F02C-CB:F02E m16 x16 t1
+copargs CB:F02C +2 bank=8B ptr16=0
+code CB:F030-CB:F034 m16 x16 t1
+copargs CB:F032 +2 bank=8B
+code CB:F036-CB:F038 m16 x16 t1
+copargs CB:F036 +2 bank=8B ptr16=0
+code CB:F03A-CB:F03E m16 x16 t1
+copargs CB:F03C +2 bank=8B
+code CB:F040-CB:F042 m16 x16 t1
+copargs CB:F040 +2 bank=8B ptr16=0
+code CB:F044-CB:F048 m16 x16 t1
+copargs CB:F046 +2 bank=8B
+code CB:F04A-CB:F04C m16 x16 t1
+copargs CB:F04A +2 bank=8B
+code CB:F04E-CB:F050 m16 x16 t1
+copargs CB:F04E +4 bank=8B code24=1
+code CB:F054-CB:F056 m16 x16 t1
+copargs CB:F054 +2 bank=8B
+code CB:F058-CB:F05B m16 x16 t1
+code CB:F166-CB:F168 m16 x16 t1
+copargs CB:F166 +4 bank=8B
+code CB:F16C-CB:F173 m16 x16 t1
+copargs CB:F171 +4 bank=8B
+code CB:F177-CB:F17B m16 x16 t1
+copargs CB:F179 +4 bank=8B code24=1
+code CB:F17F-CB:F182 m16 x16 t1
+code CB:F187-CB:F189 m16 x16 t1
+copargs CB:F187 +4 bank=8B
+code CB:F18D-CB:F18F m16 x16 t1
+copargs CB:F18D +4 bank=8B code16=2
+code CB:F193-CB:F195 m16 x16 t1
+copargs CB:F193 +4 bank=8B code16=2
+code CB:F199-CB:F19B m16 x16 t1
+copargs CB:F199 +4 bank=8B code16=2
+code CB:F19F-CB:F1A3 m16 x16 t1
+copargs CB:F1A1 +1 bank=8B
+code CB:F1A4-CB:F1AA m16 x16 t1
+copargs CB:F1A8 +1 bank=8B
+code CB:F1AB-CB:F1B1 m16 x16 t1
+copargs CB:F1AF +2 bank=8B
+code CB:F1B3-CB:F1B7 m16 x16 t1
+copargs CB:F1B5 +5 bank=8B
+code CB:F1BC-CB:F1BE m16 x16 t1
+copargs CB:F1BC +1 bank=8B
+code CB:F1BF-CB:F1C1 m16 x16 t1
+copargs CB:F1BF +1 bank=8B
+code CB:F1C2-CB:F1C4 m16 x16 t1
+copargs CB:F1C2 +5 bank=8B
+code CB:F1C9-CB:F1CB m16 x16 t1
+copargs CB:F1C9 +1 bank=8B
+code CB:F1CC-CB:F1CE m16 x16 t1
+copargs CB:F1CC +1 bank=8B
+code CB:F1CF-CB:F1D7 m16 x16 t1
+copargs CB:F1D5 +1 bank=8B
+code CB:F1D8-CB:F1DD m16 x16 t1
+code CB:F1E2-CB:F1E4 m16 x16 t1
+copargs CB:F1E2 +2 bank=8B
+code CB:F1E6-CB:F1E8 m16 x16 t1
+copargs CB:F1E6 +10 bank=8B
+code CB:F1F2-CB:F200 m16 x16 t1
+copargs CB:F1FE +2 bank=8B
+code CB:F202-CB:F206 m16 x16 t1
+copargs CB:F204 +2 bank=8B
+code CB:F208-CB:F20E m16 x16 t1
+copargs CB:F20C +2 bank=8B
+code CB:F210-CB:F214 m16 x16 t1
+copargs CB:F212 +3 bank=8B
+code CB:F217-CB:F21B m16 x16 t1
+copargs CB:F219 +2 bank=8B
+code CB:F21D-CB:F221 m16 x16 t1
+copargs CB:F21F +3 bank=8B
+code CB:F224-CB:F228 m16 x16 t1
+copargs CB:F226 +5 bank=8B
+code CB:F22D-CB:F22F m16 x16 t1
+copargs CB:F22D +2 bank=8B
+code CB:F231-CB:F235 m16 x16 t1
+copargs CB:F233 +2 bank=8B ptr16=0
+code CB:F237-CB:F23B m16 x16 t1
+copargs CB:F239 +5 bank=8B
+code CB:F240-CB:F242 m16 x16 t1
+copargs CB:F240 +5 bank=8B
+code CB:F247-CB:F249 m16 x16 t1
+copargs CB:F247 +2 bank=8B
+code CB:F24B-CB:F24D m16 x16 t1
+copargs CB:F24B +6 bank=8B
+code CB:F253-CB:F255 m16 x16 t1
+copargs CB:F253 +3 bank=8B code24=0
+code CB:F258-CB:F25B m16 x16 t1
+code CB:F282-CB:F284 m16 x16 t1
+copargs CB:F282 +1 bank=8B
+code CB:F285-CB:F287 m16 x16 t1
+copargs CB:F285 +2 bank=8B
+code CB:F289-CB:F28D m16 x16 t1
+copargs CB:F28B +1 bank=8B
+code CB:F28E-CB:F293 m16 x16 t1
+code CB:F298-CB:F29A m16 x16 t1
+code CB:F29F-CB:F2A3 m16 x16 t1
+code CB:F2CD-CB:F2CF m16 x16 t1
+copargs CB:F2CD +2 bank=8B
+code CB:F2D1-CB:F2D3 m16 x16 t1
+copargs CB:F2D1 +2 bank=8B
+code CB:F2D5-CB:F2D7 m16 x16 t1
+copargs CB:F2D5 +6 bank=8B code16=4
+code CB:F2DD-CB:F2E1 m16 x16 t1
+copargs CB:F2DF +7 bank=8B code16=5
+code CB:F2E8-CB:F2EB m16 x16 t1
+copargs CB:F2E9 +3 bank=8B code24=0
+code CB:F2EE-CB:F2F0 m16 x16 t1
+copargs CB:F2EE +4 bank=8B code16=2
+code CB:F2F4-CB:F2F6 m16 x16 t1
+copargs CB:F2F4 +2 bank=8B
+code CB:F2F8-CB:F2FA m16 x16 t1
+copargs CB:F2F8 +4 bank=8B code16=2
+code CB:F2FE-CB:F300 m16 x16 t1
+copargs CB:F2FE +8 bank=8B
+code CB:F308-CB:F30D m16 x16 t1
+copargs CB:F30B +2 bank=8B
+code CB:F30F-CB:F311 m16 x16 t1
+copargs CB:F30F +8 bank=8B
+code CB:F319-CB:F31E m16 x16 t1
+copargs CB:F31C +2 bank=8B
+code CB:F320-CB:F322 m16 x16 t1
+copargs CB:F320 +2 bank=8B
+code CB:F324-CB:F326 m16 x16 t1
+copargs CB:F324 +3 bank=8B code24=0
+code CB:F329-CB:F32B m16 x16 t1
+copargs CB:F329 +2 bank=8B
+code CB:F32D-CB:F32F m16 x16 t1
+copargs CB:F32D +2 bank=8B ptr16=0
+code CB:F331-CB:F335 m16 x16 t1
+copargs CB:F333 +2 bank=8B
+code CB:F337-CB:F339 m16 x16 t1
+copargs CB:F337 +4 bank=8B code24=1
+code CB:F33D-CB:F33F m16 x16 t1
+copargs CB:F33D +2 bank=8B
+code CB:F341-CB:F343 m16 x16 t1
+copargs CB:F341 +2 bank=8B ptr16=0
+code CB:F345-CB:F349 m16 x16 t1
+copargs CB:F347 +2 bank=8B
+code CB:F34B-CB:F34D m16 x16 t1
+copargs CB:F34B +2 bank=8B
+code CB:F34F-CB:F352 m16 x16 t1
+code CB:F3A6-CB:F3CD m16 x16 t1
+code CB:F3D2-CB:F3D4 m16 x16 t1
+copargs CB:F3D2 +2 bank=8B
+code CB:F3D6-CB:F3D8 m16 x16 t1
+copargs CB:F3D6 +14 bank=8B
+code CB:F3E6-CB:F3E8 m16 x16 t1
+copargs CB:F3E6 +2 bank=8B
+code CB:F3EA-CB:F3EC m16 x16 t1
+copargs CB:F3EA +1 bank=8B
+code CB:F3ED-CB:F3EF m16 x16 t1
+copargs CB:F3ED +1 bank=8B
+code CB:F3F0-CB:F3F4 m16 x16 t1
+copargs CB:F3F2 +3 bank=8B code16=1
+code CB:F3F7-CB:F3FB m16 x16 t1
+copargs CB:F3F9 +2 bank=8B
+code CB:F3FD-CB:F3FF m16 x16 t1
+copargs CB:F3FD +1 bank=8B
+code CB:F400-CB:F404 m16 x16 t1
+copargs CB:F402 +2 bank=8B
+code CB:F406-CB:F40A m16 x16 t1
+copargs CB:F408 +5 bank=8B
+code CB:F40F-CB:F411 m16 x16 t1
+copargs CB:F40F +1 bank=8B
+code CB:F412-CB:F414 m16 x16 t1
+copargs CB:F412 +1 bank=8B
+code CB:F415-CB:F417 m16 x16 t1
+copargs CB:F415 +2 bank=8B
+code CB:F419-CB:F41B m16 x16 t1
+copargs CB:F419 +2 bank=8B
+code CB:F41D-CB:F41F m16 x16 t1
+copargs CB:F41D +2 bank=8B
+code CB:F421-CB:F424 m16 x16 t1
+code CB:F429-CB:F42D m16 x16 t1
+copargs CB:F42B +2 bank=8B code16=0
+code CB:F42F-CB:F431 m16 x16 t1
+copargs CB:F42F +2 bank=8B code16=0
+code CB:F433-CB:F435 m16 x16 t1
+copargs CB:F433 +1 bank=8B
+code CB:F436-CB:F43C m16 x16 t1
+copargs CB:F43A +2 bank=8B ptr16=0
+code CB:F43E-CB:F442 m16 x16 t1
+copargs CB:F440 +2 bank=8B
+code CB:F444-CB:F445 m16 x16 t1
+code CB:F4B8-CB:F4BA m16 x16 t1
+copargs CB:F4B8 +4 bank=8B code16=2
+code CB:F4BE-CB:F4C2 m16 x16 t1
+copargs CB:F4C0 +2 bank=8B
+code CB:F4C4-CB:F4C6 m16 x16 t1
+copargs CB:F4C4 +2 bank=8B
+code CB:F4C8-CB:F4CA m16 x16 t1
+copargs CB:F4C8 +1 bank=8B
+code CB:F4CB-CB:F4D1 m16 x16 t1
+copargs CB:F4CF +2 bank=8B code16=0
+code CB:F4D3-CB:F4D5 m16 x16 t1
+copargs CB:F4D3 +2 bank=8B code16=0
+code CB:F4D7-CB:F4DB m16 x16 t1
+copargs CB:F4D9 +1 bank=8B
+code CB:F4DC-CB:F4E2 m16 x16 t1
+copargs CB:F4E0 +4 bank=8B code16=2
+code CB:F4E6-CB:F4E8 m16 x16 t1
+copargs CB:F4E6 +2 bank=8B
+code CB:F4EA-CB:F4EC m16 x16 t1
+copargs CB:F4EA +2 bank=8B ptr16=0
+code CB:F4EE-CB:F4F2 m16 x16 t1
+copargs CB:F4F0 +3 bank=8B ptr16=1 end
+jumptable CB:F4F6-CB:F4FC bank=8B m16 x16
+code CB:F4FC-CB:F4FE m16 x16 t1
+copargs CB:F4FC +2 bank=8B ptr16=0
+code CB:F500-CB:F504 m16 x16 t1
+copargs CB:F502 +3 bank=8B ptr16=1 end
+code CB:F508-CB:F50A m16 x16 t1
+copargs CB:F508 +2 bank=8B ptr16=0
+code CB:F50C-CB:F510 m16 x16 t1
+copargs CB:F50E +3 bank=8B ptr16=1 end
+jumptable CB:F514-CB:F51A bank=8B m16 x16
+code CB:F51A-CB:F51C m16 x16 t1
+copargs CB:F51A +2 bank=8B ptr16=0
+code CB:F51E-CB:F523 m16 x16 t1
+copargs CB:F521 +2 bank=8B ptr16=0
+code CB:F525-CB:F52A m16 x16 t1
+copargs CB:F528 +2 bank=8B ptr16=0
+code CB:F52C-CB:F52F m16 x16 t1
+code CB:F98D-CB:F991 m16 x16 t1
+copargs CB:F98F +2 bank=8B code16=0
+code CB:F993-CB:F995 m16 x16 t1
+copargs CB:F993 +2 bank=8B code16=0
+code CB:F997-CB:F99B m16 x16 t1
+copargs CB:F999 +1 bank=8B
+code CB:F99C-CB:F9A2 m16 x16 t1
+copargs CB:F9A0 +2 bank=8B end
+jumptable CB:F9A4-CB:F9A6 bank=8B m16 x16
+code CB:F9A6-CB:F9A8 m16 x16 t1
+copargs CB:F9A6 +2 bank=8B ptr16=0
+code CB:F9AA-CB:F9AF m16 x16 t1
+copargs CB:F9AD +2 bank=8B ptr16=0
+code CB:F9B1-CB:F9B4 m16 x16 t1
+code CB:FA66-CB:FA6A m16 x16 t1
+copargs CB:FA68 +2 bank=8B code16=0
+code CB:FA6C-CB:FA6E m16 x16 t1
+copargs CB:FA6C +2 bank=8B code16=0
+code CB:FA70-CB:FA74 m16 x16 t1
+copargs CB:FA72 +1 bank=8B
+code CB:FA75-CB:FA7B m16 x16 t1
+copargs CB:FA79 +2 bank=8B ptr16=0
+code CB:FA7D-CB:FA80 m16 x16 t1
+code CB:FABF-CB:FAC3 m16 x16 t1
+copargs CB:FAC1 +2 bank=8B code16=0
+code CB:FAC5-CB:FAC7 m16 x16 t1
+copargs CB:FAC5 +2 bank=8B code16=0
+code CB:FAC9-CB:FACD m16 x16 t1
+copargs CB:FACB +1 bank=8B
+code CB:FACE-CB:FAD4 m16 x16 t1
+copargs CB:FAD2 +4 bank=8B code16=2
+code CB:FAD8-CB:FADA m16 x16 t1
+copargs CB:FAD8 +2 bank=8B ptr16=0
+code CB:FADC-CB:FADF m16 x16 t1
+code CB:FB65-CB:FB67 m16 x16 t1
+copargs CB:FB65 +4 bank=8B code16=2
+code CB:FB6B-CB:FB6D m16 x16 t1
+copargs CB:FB6B +2 bank=8B ptr16=0
+code CB:FB6F-CB:FB72 m16 x16 t1
+code CB:FB9C-CB:FB9E m16 x16 t1
+copargs CB:FB9C +2 bank=8B ptr16=0
+code CB:FBA0-CB:FBA3 m16 x16 t1

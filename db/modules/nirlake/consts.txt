@@ -1,0 +1,16 @@
+# Constants of the module; FLAG_*: story flags.
+FLAG_ANITA_FOUND            $09E StoryFlag   # Ark has found Anita at Will's workshop: set by Nirlake_AnitaScript
+FLAG_WILL_GAVE_UP           $0B3 StoryFlag   # Will has told why he cannot go on: set by Nirlake_WillScript; from now on Fyda lies sick in Yunkou
+FLAG_WILLS_PLANE_READY      $0B5 StoryFlag   # the plane flies: set by Nirlake_WillShowsPlane, together with $409
+FLAG_NIRLAKE_LETTERS_GIVEN  $0DD StoryFlag   # Ark has the nine letters: set by Nirlake_NineLettersGiven
+FLAG_AIRFIELD_PLANS_GIVEN   $0E7 StoryFlag   # Will has given the Airfield Plans: set by Nirlake_WillGivesPlans
+FLAG_BRIDGE_PROMISED        $0E9 StoryFlag   # the bridge builder has nine logs: set by Bridge_AllLogsGiven
+FLAG_BURGER_MADE            $0EA StoryFlag   # Mick has found his dish: set by Nirlake_MickHasBurger
+FLAG_AMANDA_SEEN            $203 StoryFlag   # Amanda has told that she has left Bell: set by Nirlake_AmandaScript
+FLAG_BRIDGE_BUILDER_MET     $205 StoryFlag   # the bridge builder has told what he needs: set by Bridge_BuilderTalk
+FLAG_WILL_PAYS_NIRLAKE      $218 StoryFlag   # Will has read the letter of Nirlake: set by Nirlake_WillAfterFire
+FLAG_BEEF_GROUND            $21A StoryFlag   # Mick grinds the beef: set by Nirlake_MickGrindsBeef
+FLAG_BEEF_IN_BUN            $21B StoryFlag   # Mick puts it in a bun: set by Nirlake_MickTriesBun
+FLAG_MICK_ASKED_FIRST       $21C StoryFlag   # Mick's first question has been asked: set by Nirlake_MickScript
+FLAG_MICK_ASKED_SECOND      $21D StoryFlag   # his second question has been asked: set by Nirlake_MickHasGroundBeef
+FLAG_MICK_GAVE_UP           $21E StoryFlag   # Mick only cooks for himself: set by Nirlake_MickIsDiscouraged

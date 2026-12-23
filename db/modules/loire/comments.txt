@@ -1,0 +1,387 @@
+# <address> head|pre|eol <text>
+C9:D83A head Header of Norfest_SignToStorkolmScript (docs/actors-spawn.md).
+C9:D83F head Sign in the forest: how far to Storkolm.
+C9:D86C head Header of Storkolm_KingSeesTheDeadScript (docs/actors-spawn.md).
+C9:D871 head The King of Loire in the dream of Storkolm (map $204). Looks round, calls Elle (flag $001: her parents come), and when they stand
+C9:D871 head there (flag $002) says what he did to the village (flag $003).
+C9:DAB1 head Header of Storkolm_ElleScript (docs/actors-spawn.md).
+C9:DAB6 head Elle beside him; stands still.
+C9:DAB9 head Header of Storkolm_EllesMotherScript (docs/actors-spawn.md).
+C9:DABE head The mother walks up (flag $002), answers the King after flag $003, speaks to Elle and ends the dream: flag $06D, back to the
+C9:DABE head chamber (map $0A8).
+C9:DB11 head Header of Storkolm_EllesFatherScript (docs/actors-spawn.md).
+C9:DB16 head The father follows her and stands by.
+C9:DB33 head Header of Tollgate_GuardScript (docs/actors-spawn.md).
+C9:DB38 head Soldier who lets nobody through without a permit. When FLAG_LOIRE_KING_DEAD is set he hides and notes that in flag $083.
+C9:DBA3 head Header of Tollgate_SoldierIndoorsScript (docs/actors-spawn.md).
+C9:DBA8 head Soldier in the house at the gate; two texts by FLAG_LOIRE_KING_DEAD. Gone after flags $078 or $082 with $083.
+C9:DCC4 head Header of Forest_MollyScript (docs/actors-spawn.md).
+C9:DCC9 head Molly in the hut in the forest. By the state of the story (flags $061, $064, $06E, $0E9): the two ways, the medicine mushrooms,
+C9:DCC9 head Storkolm in two parts, the spirit of the forest.
+C9:DCFC head First part of the text about Storkolm: flag $064 is set, $06E not.
+C9:DD07 head Second part of the text about Storkolm; next time the first again.
+C9:DD12 head The spirit of the forest: flag $06E is set, $0E9 not.
+C9:DFBD head Header of Norfest_RoydAtEntranceScript (docs/actors-spawn.md).
+C9:DFC2 head Royd at the entrance of Norfest Forest, from flag $061 to flag $299. Speaks to Ark when he goes north: a warning, or respect if he
+C9:DFC2 head has the Protect Bell (FLAG_ROYD_LET_PASS). Not when Ark comes out of the forest (previous map $194).
+C9:E230 head Header of Rich_ServantScript (docs/actors-spawn.md).
+C9:E235 head Servant in the house of Rich, below and above. On map $44B the script also hangs up the later pictures (tiles) once flags $407 and
+C9:E235 head $0DC are set.
+C9:E31A head Header of Rich_RichScript (docs/actors-spawn.md).
+C9:E31F head Rich, the patron. The painting of Matis in hand: he buys it for 1000 gems (FLAG_MATIS_PAINTING_SOLD, picture on the wall, he
+C9:E31F head stands elsewhere). The letter of Nirlake in hand: he pays for the town (FLAG_RICH_PAYS_NIRLAKE, 10 for word 6 of gameVars2). Later
+C9:E31F head he speaks of Matis' career by flags $0DC and $407.
+C9:E3AA head Choice: sold. FLAG_MATIS_PAINTING_SOLD, item taken, 1000 gems.
+C9:E3BD head Choice: no.
+C9:E3C4 head The letter: FLAG_RICH_PAYS_NIRLAKE, item taken.
+CA:8000 head Header of Loire_AccordionPlayerScript (docs/actors-spawn.md).
+CA:8005 head Accordion player in the park: a song for 3 gems (song 27), after which he goes on playing and does not want to be disturbed.
+CA:8022 head Goes on behind the talk: starts the song, plays for ever, buttons back.
+CA:8048 head What happens when Ark talks to the actor of Loire_AccordionPlayerScript.
+CA:805A head Choice: no.
+CA:8061 head Choice: yes. Needs 3 gems and takes them.
+CA:808B head What happens when Ark talks to the actor of Loire_AccordionPlays.
+CA:8216 head Header of Loire_WomanWalksDogScript (docs/actors-spawn.md).
+CA:821B head Woman who walks her round through the park, 24 stations in all, and waits at the end of it. Flag $006 is cleared at the start of a
+CA:821B head round and set at its end, so that the dog waits for her.
+CA:82D7 head Header of Loire_DogOnWalkScript (docs/actors-spawn.md).
+CA:82DC head Her dog, one step behind on the same round; begins again when flag $006 is set.
+CA:8354 head Header of Loire_TwoMenAtSquareScript (docs/actors-spawn.md).
+CA:8359 head Two men at the square. The first one (parameter 0 or 2) comments on the search for a groom, the King's death and the election by
+CA:8359 head the flags of the time; the second (parameter 1) is gone when FLAG_LOIRE_KING_DEAD is set and no winner stands yet. Both look on,
+CA:8359 head without talk, while a speech runs (flag $00A).
+CA:836C head Either man at his place: talk on, looks on; flag $00A set = talk off until it is clear again.
+CA:8395 head The second man between the King's death and the election: deletes himself.
+CA:8398 head Talk of both; the second man goes to Loire_SecondManTalk.
+CA:83EA head Talk of the man with parameter 1.
+CA:8698 head Header of Loire_LouisScript (docs/actors-spawn.md).
+CA:869D head Louis at home. A drunkard who tells, over two choices, how he once betrayed Storkolm to the King (FLAG_LOUIS_CONFESSED), then of
+CA:869D head the Protect Bell (FLAG_LOUIS_TOLD_BELL). After FLAG_LOIRE_KING_DEAD he is sober and has other texts. Not at home from the speeches
+CA:869D head on until his time as leader begins (FLAG_JEAN_SPOKE xor FLAG_LOUIS_ERA).
+CA:870B head Choice: yes. Second question.
+CA:8717 head Choice: no.
+CA:8724 head Second choice: yes. FLAG_LOUIS_CONFESSED.
+CA:8733 head Second choice: no.
+CA:873A head The bell he gave to the King, FLAG_LOUIS_TOLD_BELL; from the second time on where it may be now.
+CA:8752 head Flag $148 is set: he thanks.
+CA:8759 head Talk after the King's death; another text as the leader (FLAG_LOUIS_WON).
+CA:8D1C head Header of Loire_ManAtForestEdgeScript (docs/actors-spawn.md).
+CA:8D21 head Man in the village. Before the King's death at the edge of the forest, after it at the square; while the election runs
+CA:8D21 head (FLAG_JEAN_SPOKE without FLAG_VOTER_WENT) he stands in the queue at the ballot box, and walks back when it moves.
+CA:8D33 head Goes on after a speech (flag $00A is clear again).
+CA:8D39 head Stands, turns to Ark, and stops for a speech.
+CA:8D4D head His place after the King's death.
+CA:8D5A head He stands second in the queue, his cells solid; waits for FLAG_VOTER_WENT.
+CA:8DC5 head A speech runs: no talk, looks up.
+CA:8DD5 head What he says by the state of the story.
+CA:8E07 head What happens when Ark talks to the actor of Loire_ManInQueue.
+CA:8E0E head What happens when Ark talks to the actor of Loire_ManInQueue.
+CA:8E15 head The result stands.
+CA:8F52 head Header of Loire_MadManScript (docs/actors-spawn.md).
+CA:8F57 head Man who came back out of his mind from Norfest Forest; walks to and fro between the others. Gone after FLAG_LOIRE_KING_DEAD.
+CA:8FB5 head Header of Loire_WomanAtMadManScript (docs/actors-spawn.md).
+CA:8FBA head Woman beside him; after FLAG_LOIRE_KING_DEAD at the square. Turns aside when the girl beside her does (flag $001).
+CA:9162 head Header of Loire_JeansHelperScript (docs/actors-spawn.md).
+CA:9167 head Helper in Jean's house: walks between four places by chance; on the later map $323 stands still.
+CA:92AE head Header of Loire_ClerkAtJeansScript (docs/actors-spawn.md).
+CA:92B3 head Clerk in Jean's house as it is later; one text.
+CA:930C head Header of Loire_JeanScript (docs/actors-spawn.md).
+CA:9311 head Jean, who will lead the village. Before the King's death he walks in his study; on map $0E0 he is the elected leader and speaks of
+CA:9311 head what is to be done (FLAG_JEAN_VISITED shortens it); on map $324 he looks back.
+CA:957B head Header of Loire_JeanUnderLouisScript (docs/actors-spawn.md).
+CA:9580 head Jean at home in Louis' time: does not believe in it.
+CA:95F0 head Header of Loire_FollowerUnderLouis1Script (docs/actors-spawn.md).
+CA:95F5 head First of his followers there.
+CA:9670 head Header of Loire_FollowerUnderLouis2Script (docs/actors-spawn.md).
+CA:9675 head Second one.
+CA:96CD head Header of Loire_WomanAtProclamationScript (docs/actors-spawn.md).
+CA:96D2 head Woman at the board before the King's death; one text.
+CA:9763 head Header of Loire_JeansAdmirerScript (docs/actors-spawn.md).
+CA:9768 head Girl who admires Jean. Before the King's death beside the mad man, where she turns aside every 120 rounds (flag $001 tells the
+CA:9768 head woman). In the election she stands at the ballot box, first in the queue, and writes until Ark comes near; then she walks off
+CA:9768 head (FLAG_VOTER_WENT). Later texts by who has won.
+CA:977A head Goes on after a speech (flag $00A is clear again).
+CA:9780 head Stands, turns to Ark, every 120 rounds aside, and stops for a speech.
+CA:97A9 head Her place after the King's death.
+CA:97B6 head She stands at the ballot box; Ark beside her makes her go.
+CA:9821 head A speech runs: no talk, looks up.
+CA:9831 head What she says before the King's death.
+CA:983E head What she says after it.
+CA:985E head What happens when Ark talks to the actor of Loire_AdmirerVotes.
+CA:9865 head What happens when Ark talks to the actor of Loire_AdmirerVotes.
+CA:986C head FLAG_JEAN_WON is set.
+CA:9873 head FLAG_LOUIS_WON is set.
+CA:99DC head Header of Loire_LouisFriendScript (docs/actors-spawn.md).
+CA:99E1 head Boy who believes in Louis; the text goes with each step of the story, and on the maps of the grown town he tells how Louis helps
+CA:99E1 head Jean.
+CA:9CD1 head Header of Loire_TownspeopleScript (docs/actors-spawn.md).
+CA:9CD6 head People and a dog who wander through the town as it grows, also in front of the house of Rich. Parameter and map choose the text;
+CA:9CD6 head parameter 0 is the dog on the maps before the last growth.
+CA:9D27 head Line of parameter 3: progress under Jean.
+CA:9D64 head Line of parameter 2: the castle is open.
+CA:9DC2 head Line of parameter 1: praise of Jean.
+CA:9E11 head Talk on the maps $0D4 and $0F1; the parameters 1 to 5 have lines of their own.
+CA:9EE8 head Line of parameter 5: Pierre, after FLAG_CAMERA_GIVEN his Camera.
+CA:9F68 head Line of parameter 4: the rich man in the north.
+CA:9FDF head Line of parameter 3: life without a King.
+CA:A01D head Line of parameter 2: the Princess is missing.
+CA:A074 head Line of parameter 1: the contest, after flag $0B9 a girl seen near the forest.
+CA:A139 head Header of Loire_ManOnBalconyScript (docs/actors-spawn.md).
+CA:A13E head Man on the balcony above the town; one text.
+CA:A19D head Header of Loire_GranddaughterOfServantScript (docs/actors-spawn.md).
+CA:A1A2 head Child of the family of the Queen's old servant; three maps, one text each (village, town, after the old woman's death).
+CA:A27C head On map $336.
+CA:A2C2 head Header of Loire_DaughterOfServantScript (docs/actors-spawn.md).
+CA:A2C7 head Her mother; on map $335 she mourns.
+CA:A3AB head Header of Loire_OldServantScript (docs/actors-spawn.md).
+CA:A3B0 head The Queen's old servant, who remembers the massacre; three texts by turns, one on map $0E7 after the King's death.
+CA:A4B2 head Header of Loire_BreadSellerScript (docs/actors-spawn.md).
+CA:A4B7 head Man who sells fresh bread for 10 gems. Eating it fills Ark's life; until he is off the screen again (flag $002) there is no more.
+CA:A4B7 head The purse is tested for 2 gems only, the payment itself fails without 10.
+CA:A4DC head Goes on behind the talk: Ark eats, tile and sound, life to maxHp, flag $002.
+CA:A50C head What happens when Ark talks to the actor of Loire_BreadSellerScript.
+CA:A52B head Choice: buy.
+CA:A54E head Choice: no.
+CA:A555 head Loire_BreadPaid goes on here: the test COP_IF_MONEY holds.
+CA:A720 head Header of Loire_FlowerGirlScript (docs/actors-spawn.md).
+CA:A725 head Girl who sells Pretty Flowers for 5 gems, as many as Ark wants; walks round the square and stops at each corner, on map $0D3
+CA:A725 head stands still. Not there between the King's death and the election's end (FLAG_LOIRE_KING_DEAD xor FLAG_ELECTION_OVER).
+CA:A7EE head Choice: buy. The item goes first, so a full bag costs nothing.
+CA:A813 head Choice: no.
+CA:A81A head Choice after the first one: no more.
+CA:A821 head Not enough money; also when the payment fails.
+CA:A828 head No room for the flower.
+CA:AADE head Header of Loire_JeanElectionScript (docs/actors-spawn.md).
+CA:AAE3 head Jean at the square after the King's death; the course of the election. When Ark stands on tiles 31-35, 31-33 the next step runs,
+CA:AAE3 head with the buttons off and flag $00A for the audience:
+CA:AAE3 head first, Jean's speech and that of Louis (Loire_LouisElectionScript, flags $003 and $004): FLAG_JEAN_SPOKE, the ballot box opens;
+CA:AAE3 head after Ark's vote (FLAG_ARK_VOTED) the count begins: FLAG_VOTES_COUNTED, and flag $009 makes Ark leave the map before
+CA:AAE3 head the result: 25 to 24 for the one Ark has voted for. FLAG_JEAN_WON (20 for word 0 of gameVars2) or FLAG_LOUIS_WON, with
+CA:AAE3 head FLAG_ELECTION_OVER.
+CA:AAED head He stands and tests whether Ark is in front of him and a step is open.
+CA:AB7F head Second step: FLAG_VOTES_COUNTED, flag $009.
+CA:AB9E head Third step after a vote for Jean.
+CA:ABC2 head Third step after a vote for Louis.
+CA:ABE1 head What he says between the steps.
+CA:B2EB head Header of Loire_LouisElectionScript (docs/actors-spawn.md).
+CA:B2F0 head Louis at the square. Hidden until Jean's speech (flag $003): then he calls out, walks up, speaks and tells Jean with flag $004.
+CA:B2F0 head Afterwards he stands beside him.
+CA:B36E head What he says by the state of the election.
+CA:B5E3 head Header of Loire_BallotBoxScript (docs/actors-spawn.md).
+CA:B5E8 head The ballot box, from FLAG_JEAN_SPOKE until FLAG_ARK_VOTED. The choice sets FLAG_ARK_VOTED and one of FLAG_VOTED_JEAN and
+CA:B5E8 head FLAG_VOTED_LOUIS.
+CA:B60F head Choice 1.
+CA:B622 head Choice 2.
+CA:B635 head Nothing chosen: the window closes.
+CA:B6F1 head Header of Bounty_FydaScript (docs/actors-spawn.md).
+CA:B6F6 head Lady Fyda, guard of the Princess, stops the cheating of Ark at Bounty's Inn: waits for flag $003, walks in, warns Bounty (flag
+CA:B6F6 head $004), speaks to Ark and leaves. FLAG_FYDA_HELPED; the player has his buttons again.
+CA:BA0F head Header of Bounty_DancerScript (docs/actors-spawn.md).
+CA:BA14 head Dancer of the inn. In the scene she comes out of the door after flag $001, puts two cups on the table and dances from flag $002
+CA:BA14 head until Fyda comes (flag $003). Afterwards, on map $0D9 and in the bar ($0F9, where she dances always) she only talks.
+CA:BA29 head Stands and turns to Ark; every time but in the scene and in the bar.
+CA:BA3C head The scene: door tiles, way to the table, cups, dance.
+CA:BAC6 head Two steps for ever; stops for flag $003.
+CA:BADE head On map $0F9: dances for ever.
+CA:BAED head What she says at the inn.
+CA:BB1B head What happens when Ark talks to the actor of Bounty_DancerInBar.
+CA:BCF9 head Header of Bounty_BountyScript (docs/actors-spawn.md).
+CA:BCFE head Bounty, the innkeeper. Ark's first visit is a trap: greeting, he pushes Ark to the table, wine and dance, and a bill of a million
+CA:BCFE head gems. Both answers lead to the same threat, and Fyda enters (flag $003). After it (FLAG_FYDA_HELPED) he stands about and is
+CA:BCFE head friendly.
+CA:BD0A head His place and talk outside of the scene.
+CA:BD1B head The scene; begins with the buttons off.
+CA:BDCB head Choice 1.
+CA:BDDE head Choice 2.
+CA:BDF1 head Behind both: Fyda's voice, her song, flag $003.
+CA:BE26 head Player script: Ark is pushed one tile to the right, then the player's own script again.
+CA:BE38 head Player script: Ark stands and looks right, then the player's own script.
+CA:BE4A head Player script: Ark stands and looks up, then the player's own script. Also used at the election and in the castle.
+CA:BE5C head What happens when Ark talks to the actor of Bounty_BountyStands.
+CA:C183 head Header of Bounty_GuestInBarScript (docs/actors-spawn.md).
+CA:C188 head Guest in the bar; one text.
+CA:C1E6 head Header of Cafe_WaiterScript (docs/actors-spawn.md).
+CA:C1EB head Man behind the counter of the cafe: coffee or a sandwich for 10 gems each, paid first. Either one fills Ark's life.
+CA:C1F1 head Stands behind the counter.
+CA:C1F8 head Goes on behind the talk: tiles of the cup, sound, life to maxHp, remark.
+CA:C232 head The same with the plate.
+CA:C266 head What happens when Ark talks to the actor of Cafe_WaiterScript.
+CA:C272 head Nothing is paid; also when COP_PAY_MONEY fails.
+CA:C279 head Choice: no.
+CA:C280 head Choice: coffee.
+CA:C29B head Choice: sandwich.
+CA:C3B8 head Player script: pose of drinking, then the player's own script.
+CA:C3C8 head Player script: pose of eating, then the player's own script.
+CA:C3D8 head Header of Cafe_GuestScript (docs/actors-spawn.md).
+CA:C3DD head Guest at a table; one text.
+CA:C43F head Header of Bounty_LandladyScript (docs/actors-spawn.md).
+CA:C444 head Landlady of the rooms upstairs. The morning after the King's death she tells of it when Ark comes down (FLAG_KINGS_DEATH_HEARD).
+CA:C444 head Later: the new rooms (flag $078), and that Meilin has left (FLAG_MEILIN_LEFT_LOIRE).
+CA:C6A0 head Header of Bounty_ArksBedScript (docs/actors-spawn.md).
+CA:C6A5 head Ark's bed at the inn: steps into it, FLAG_SLEPT_AT_BOUNTYS, sleeps, the map is loaded again. If he lies in it when the map begins,
+CA:C6A5 head the script ends. Not between flag $071 and FLAG_KINGS_DEATH_HEARD.
+CA:C6D9 head Header of Bounty_MeilinAsleepScript (docs/actors-spawn.md).
+CA:C6DE head Meilin in the bed of the other room in the night after the King's death (flag $071 until flag $083); only the picture.
+CA:C6EB head Header of Bounty_MeilinAsleepTalkScript (docs/actors-spawn.md).
+CA:C6F0 head Her bed: three lines in her sleep by turns.
+CA:C7B0 head Header of Bounty_ArkWakesAfterDreamScript (docs/actors-spawn.md).
+CA:C7B5 head Task on map $0C6: Ark wakes after the dream of the geniuses, thinks of it, FLAG_LOIRE_KING_DEAD. From this flag on the village
+CA:C7B5 head knows of the death and the toll gate is open.
+CA:C86C head Player script: Ark lies in bed.
+CA:C875 head Header of Loire_MatisScript (docs/actors-spawn.md).
+CA:C87A head Matis, the painter. He gives Ark a drink and asks for his opinion (FLAG_MATIS_CRITICIZED or FLAG_MATIS_PRAISED). In the grown town
+CA:C87A head he asks Ark to show a painting elsewhere: gives Matis' Painting (FLAG_MATIS_PAINTING_GIVEN). When Rich has bought it
+CA:C87A head (FLAG_MATIS_PAINTING_SOLD) he tells of it once (FLAG_MATIS_SUPPORTED, 20 for word 0 of gameVars2). The letter of Nirlake in hand:
+CA:C87A head he pays too (FLAG_MATIS_PAYS_NIRLAKE, 10 for word 6 of gameVars2).
+CA:C89D head Goes on behind the talk: walks to the table, cup on it, flag $001; then stands there and says goodbye once when Ark goes (flag
+CA:C89D head $002).
+CA:C8ED head On map $0F3: famous and unhappy.
+CA:C8FE head Goes on behind the talk: end of the pose, FLAG_MATIS_PAINTING_GIVEN.
+CA:C91A head What he says; flags from the latest to the earliest.
+CA:C972 head Choice 1: FLAG_MATIS_PRAISED.
+CA:C97D head Other choices: FLAG_MATIS_CRITICIZED.
+CA:C988 head Second talk: goes to fetch it (Loire_MatisBringsCup).
+CA:C99C head Talk on map $0F3.
+CA:C9AE head FLAG_MATIS_PRAISED is set.
+CA:C9B5 head FLAG_MATIS_CRITICIZED is set.
+CA:C9BC head FLAG_LOIRE_KING_DEAD and his question was answered; another text with FLAG_LOUIS_ERA.
+CA:C9D0 head The town has grown (flag $078), the painting is still here: may Ark take it along?
+CA:C9E2 head Choice: yes, if there is room.
+CA:CA0E head Choice: no.
+CA:CA15 head FLAG_MATIS_PAINTING_GIVEN is set.
+CA:CA1C head FLAG_MATIS_PAINTING_SOLD is set: sets FLAG_MATIS_SUPPORTED, adds 20 to word 0 of gameVars2.
+CA:CA2C head FLAG_MATIS_SUPPORTED is set.
+CA:CA3E head The letter of Nirlake: FLAG_MATIS_PAYS_NIRLAKE.
+CA:D31E head Header of Loire_ServantAtMatisScript (docs/actors-spawn.md).
+CA:D323 head Servant in Matis' later house; one text.
+CA:D36B head Header of Loire_CupAtMatisScript (docs/actors-spawn.md).
+CA:D370 head The cup on Matis' table: solid from the start, waits until he has put it there (the tile above it is not 0).
+CA:D37C head Ark may drink; while the cup is empty (tile 273) it waits, and it ends when Ark has given his opinion of the paintings.
+CA:D3A1 head Header of Bounty_CupsOnTableScript (docs/actors-spawn.md).
+CA:D3A6 head The two cups on Bounty's table: once FLAG_FYDA_HELPED is set Ark can drink them; deleted when the tile is an empty cup or no cup
+CA:D3A6 head at all.
+CA:D3A8 head Waits for the end of the scene and offers the cup.
+CA:D3C9 head Goes on behind the talk to a cup: Ark drinks, likes it, the cup is empty, life to maxHp. Goes on at Loire_CupOffered.
+CA:D407 head The same with a bad drink: no life. Goes on at Bounty_CupWaits.
+CA:D43F head Player script: drinks, looking down; then the player's own script.
+CA:D44F head Player script: drinks, looking up; then the player's own script.
+CA:D45F head Talk of the cup at Matis': goes on with Cup_ArkEnjoysScript.
+CA:D465 head Talk of the cups at Bounty's: goes on with Cup_ArkDislikesScript.
+CA:D497 head Header of Bounty_ChemistScript (docs/actors-spawn.md).
+CA:D49C head Chemist at the inn who looks for a Mushroom. Shown one he asks for it; given (FLAG_MUSHROOM_GIVEN) he makes the Sleep Potion,
+CA:D49C head ready when Ark has heard the rules of the search for a groom at the castle (flag $061): FLAG_SLEEP_POTION_GIVEN.
+CA:D49C head FLAG_MUSHROOM_REFUSED leaves out the first part of the question. Gone when the potion was used (flag $065).
+CA:D4A0 head Stands and turns to Ark.
+CA:D4B3 head Goes on behind the talk: the pose with the potion, FLAG_SLEEP_POTION_GIVEN.
+CA:D4D8 head What the chemist says.
+CA:D519 head Choice: no, FLAG_MUSHROOM_REFUSED.
+CA:D524 head Choice: yes, item taken, FLAG_MUSHROOM_GIVEN.
+CA:D536 head FLAG_MUSHROOM_REFUSED is set.
+CA:D542 head FLAG_MUSHROOM_GIVEN is set: ready or not?
+CA:D54A head The potion needs more time.
+CA:D551 head Hands the potion over if there is room.
+CA:D577 head FLAG_SLEEP_POTION_GIVEN is set.
+CA:DA6B head Header of Loire_SimonesBrotherScript (docs/actors-spawn.md).
+CA:DA70 head Boy who takes Ark for White Wind when he comes in for the first time (FLAG_SIMONES_BROTHER_SPOKE); friendlier texts after
+CA:DA70 head FLAG_SIMONE_HEARD.
+CA:DBC6 head Header of Loire_SimoneScript (docs/actors-spawn.md).
+CA:DBCB head Simone, ill in bed: only the picture; she turns her head to Ark when he is near.
+CA:DBFA head Header of Loire_SimoneTalkScript (docs/actors-spawn.md).
+CA:DBFF head Her bed: tells of White Wind the thief (FLAG_SIMONE_HEARD), worries, and is glad after FLAG_LOIRE_KING_DEAD.
+CA:DDFD head Header of Winery_BossScript (docs/actors-spawn.md).
+CA:DE02 head Boss of the winery, on three maps. Poor under the King, dull in Louis' time. In the grown town (flag $078) he lets Ark try his new
+CA:DE02 head drink (FLAG_WINE_TRIED): the first is bad (word 4 of gameVars is 1 after it), the second good (FLAG_WINE_LIKED), and he gives a
+CA:DE02 head bottle of Wine (FLAG_WINE_GIVEN). After flag $0D9 he is rich; shown the letter of Nirlake he pays (FLAG_WINERY_PAYS_NIRLAKE, 10
+CA:DE02 head for word 6 of gameVars2).
+CA:DE08 head Stands behind the counter.
+CA:DE0F head Goes on behind the talk: puts the cup on the counter, flag $001.
+CA:DE1B head Goes on behind the talk: end of the pose, FLAG_WINE_GIVEN.
+CA:DE3A head What he says.
+CA:DE78 head Talk before flag $078.
+CA:DEF3 head FLAG_KINGS_DEATH_HEARD is set.
+CA:DF2B head FLAG_LOUIS_ERA is set.
+CA:DFAD head FLAG_WINE_TRIED is set: the next mixture.
+CA:DFB9 head The cup is full (flag $001).
+CA:DFC0 head Ark disliked it (flag $002).
+CA:DFC7 head The empty cup still stands there.
+CA:DFCE head FLAG_WINE_LIKED is set: gives the bottle if there is room.
+CA:DFFA head Flag $0D9 is set.
+CA:E00C head FLAG_WINE_GIVEN is set.
+CA:E019 head Choice: yes. FLAG_WINE_TRIED.
+CA:E03A head Choice: no.
+CA:E041 head The letter of Nirlake: FLAG_WINERY_PAYS_NIRLAKE.
+CA:E520 head Header of Winery_CupScript (docs/actors-spawn.md).
+CA:E525 head The cup on his counter; waits until it is full and Ark drinks from it.
+CA:E551 head Second time: buttons off, then Winery_ArkEnjoysScript.
+CA:E55E head FLAG_WINE_LIKED, Ark drinks, life to maxHp.
+CA:E599 head First time: word 4 of gameVars becomes 1, flag $002, Ark drinks and dislikes it.
+CA:E5CF head Header of Papilo_PapiloScript (docs/actors-spawn.md).
+CA:E5D4 head Mme. Papilo, who makes clothes for the court. Sends Ark to the back door when he comes in for the first time
+CA:E5D4 head (FLAG_PAPILO_GREETED); her texts follow the King's death, the loss of her workers (flag $2A5) and Louis' time.
+CA:E855 head Header of Papilo_MarilyScript (docs/actors-spawn.md).
+CA:E85A head Marily, seamstress at Papilo's. In the grown town she asks Ark to show her clothes elsewhere: gives the Fancy Clothes
+CA:E85A head (FLAG_FANCY_CLOTHES_GIVEN).
+CA:E872 head Her state in the grown town: off the loom, other talk.
+CA:E883 head Goes on behind the talk: end of the pose, FLAG_FANCY_CLOTHES_GIVEN.
+CA:E8A6 head What happens when Ark talks to the actor of Papilo_MarilyScript.
+CA:E8B3 head What happens when Ark talks to the actor of Papilo_MarilyStands.
+CA:E8D2 head Choice: Ark listens; second question.
+CA:E8DE head Choice: no.
+CA:E8EB head Second choice: no.
+CA:E8F2 head Second choice: yes, if there is room.
+CA:E917 head Papilo_MarilyTalk goes on here when FLAG_LOUIS_ERA is set.
+CA:E91E head Papilo_ClothesTaken goes on here: no room for the thing.
+CA:ED01 head Header of Papilo_Seamstress1Script (docs/actors-spawn.md).
+CA:ED06 head Seamstress; three texts: before the growth, after it, in Louis' time.
+CA:EE76 head Header of Papilo_Seamstress2Script (docs/actors-spawn.md).
+CA:EE7B head Seamstress; the same three times.
+CA:EF58 head Header of Papilo_Seamstress3Script (docs/actors-spawn.md).
+CA:EF5D head Seamstress who praises Marily; leaves the loom in the grown town.
+CA:F091 head Header of Winery_WorkersScript (docs/actors-spawn.md).
+CA:F096 head Workers and guests of the winery when the Wine is sold everywhere (flag $0D9); text by map and parameter.
+CA:F196 head Header of Winery_ManUpstairsScript (docs/actors-spawn.md).
+CA:F19B head Man on the upper floor later; one text.
+CA:F200 head Header of Loire_CustomerAtWindowScript (docs/actors-spawn.md).
+CA:F205 head Customer; one text about old fashioned clothes.
+CA:F262 head Header of Poultry_OwnerScript (docs/actors-spawn.md).
+CA:F267 head Man who breeds chickens with money from the state; after flag $2BD he has opened a race track.
+CA:F329 head Header of Loire_PierreScript (docs/actors-spawn.md).
+CA:F32E head Pierre, the inventor. Lets Ark sit for his machine: the first two times it explodes (FLAG_CAMERA_FAILED_1, FLAG_CAMERA_FAILED_2, a
+CA:F32E head new try after the map was left), the third time it works and he gives the Camera (FLAG_CAMERA_GIVEN, 20 for word 0 of gameVars2,
+CA:F32E head flags $2B2 and $2B6 to $2BA). Without room it waits (FLAG_CAMERA_WAITS). On map $0F5 he sells them. Shown the letter of Nirlake he
+CA:F32E head pays (FLAG_PIERRE_PAYS_NIRLAKE, 10 for word 6 of gameVars2).
+CA:F33F head Goes on behind the talk: the flash (Loire_CameraFlash), then what comes of it.
+CA:F399 head FLAG_CAMERA_FAILED_1 is set: second explosion.
+CA:F3B9 head FLAG_CAMERA_FAILED_2 is set: the picture is good, the Camera for Ark.
+CA:F3D4 head The pose with the Camera and the flags.
+CA:F417 head No room: FLAG_CAMERA_WAITS.
+CA:F60C head Player script: Ark after the first explosion.
+CA:F615 head What he says.
+CA:F639 head The letter of Nirlake: FLAG_PIERRE_PAYS_NIRLAKE.
+CA:F65D head Choice: no.
+CA:F664 head Choice: yes.
+CA:F678 head FLAG_CAMERA_GIVEN is set.
+CA:F68A head FLAG_CAMERA_WAITS is set: hands it over if there is room.
+CA:F6B0 head On map $0F5.
+CA:F6C2 head Flag $001: the machine has just exploded.
+CA:F99D head Script part (COP_CALL_SCRIPT): the flash. Sound, then the palette goes to white in 17 frames, each one a nested frame of its own
+CA:F99D head (Frame_RunNestedMenu), and back at once. In: X = actor, 16-bit A and index; its bit $1000 of flags is off meanwhile and restored.
+CA:F9D0 head Header of Loire_VisitorsAtPierresScript (docs/actors-spawn.md).
+CA:F9D5 head Two visitors in Pierre's later shop; text by parameter.
+CA:FA5B head Header of Loire_CameraLoverScript (docs/actors-spawn.md).
+CA:FA60 head Visitor who admires the Camera; one text.
+CA:FAD4 head Header of Police_OfficerScript (docs/actors-spawn.md).
+CA:FAD9 head Officer of the police station; one text. Sets flag $08D when he appears, which nothing in the game tests.
+CA:FB9A head Header of Marily_MarilyScript (docs/actors-spawn.md).
+CA:FB9F head Marily in her own shop. Shown the letter of Nirlake she pays (FLAG_MARILY_PAYS_NIRLAKE, 10 for word 6 of gameVars2).
+CA:FD4B head Header of Marily_FormerSeamstressesScript (docs/actors-spawn.md).
+CA:FD50 head Seamstresses who left Papilo's for her; one text.
+CA:FD98 head Header of Marily_ShopGirlScript (docs/actors-spawn.md).
+CA:FD9D head Girl who walks through the later shop; one text.
+CA:FDF8 head Header of Marily_TailorScript (docs/actors-spawn.md).
+CA:FDFD head Third woman behind the counter; does nothing.
+CA:FE00 head Header of Loire_VillagersUnderLouisScript (docs/actors-spawn.md).
+CA:FE05 head Four villagers in Louis' time, by the list only with FLAG_LOUIS_ERA; one line each by the parameter.
+CB:F2A3 head Header of Castle_RefillsBulbChestScript (docs/actors-spawn.md).
+CB:F2A8 head Helper of the pantry of the castle and of map $41D: if the chest with the bulb was opened (flag $512) and Ark has no bulb of any
+CB:F2A8 head size, the chest is closed again: its tile is put back and the flag cleared.

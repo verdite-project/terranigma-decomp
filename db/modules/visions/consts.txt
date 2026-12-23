@@ -1,0 +1,3 @@
+# Constants of the module; FLAG_*: story flags.
+FLAG_GENIUS_CALL_HEARD      $25B StoryFlag   # the dream of the geniuses was shown: set by Visions_CallForGeniusesScript; condition in the list of map $094
+FLAG_ELDER_BETRAYED_ARK     $25F StoryFlag   # the scene of Ark's death was shown: set by Visions_ElderBetraysArkScript; condition in the list of map $094

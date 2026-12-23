@@ -1,0 +1,7 @@
+# Register contexts. Format: docs/database.md of the toolkit.
+# Scripts run with X = record of the actor; Y is the record of another actor (the player, a new actor) wherever it is used as an index.
+C8:D63F-C8:D825 D=$0000 DB=$81 X=Actor Y=Actor
+D2:E2F3-D2:EA18 D=$0000 DB=$81 X=Actor Y=Actor
+# Y is a record of the VRAM queue
+D2:EA18-D2:EA57 D=$0000 DB=$81 X=Actor
+D2:EA57-D2:EC0F D=$0000 DB=$81 X=Actor Y=Actor

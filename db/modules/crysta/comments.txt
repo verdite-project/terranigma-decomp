@@ -1,0 +1,289 @@
+# <address> head|pre|eol <text>
+C8:8000 head Actor of the night: layer 2, sprites and BG3 go to the subtraction of a fixed colour, which makes the village dark. Then deletes
+C8:8000 head itself.
+C8:8029 head Actor that sets COLDATA, CGWSEL and WOBJSEL for the rooms under the ground (glow of the blue crystal) and deletes itself.
+C8:8038 head Header of Crysta_NightScript (docs/actors-spawn.md).
+C8:803D head Helper on every map of Crysta. In the night of the cape (FLAG_CAPE_NIGHT without FLAG_CAPE_MORNING) starts
+C8:803D head Crysta_NightColorsScript; by day deletes itself.
+C8:805D head Header of Crysta_GlowScript (docs/actors-spawn.md).
+C8:8062 head Helper of the box room, the cellar and other glowing rooms: starts Crysta_DayColorsScript once.
+C8:806C head Header of Crysta_LockedDoorScript (docs/actors-spawn.md).
+C8:8071 head Two doors that are locked in the night of the cape: solid, a knocking sound every four seconds, a text when Ark tries one. By day
+C8:8071 head deletes itself.
+C8:80A9 head Header of Crysta_ChickenScript (docs/actors-spawn.md).
+C8:80AE head Chicken in the yard, also in the poultry house: wanders, cackles when talked to, flies up when a pot hits it. Frozen while the
+C8:80AE head village is (FLAG_CRYSTA_FROZEN until FLAG_TOWER5_DONE).
+C8:80FB head What happens when Ark talks to the actor of Crysta_ChickenScript.
+C8:80FF head Header of Crysta_PeckingChickenScript (docs/actors-spawn.md).
+C8:8104 head Second chicken: wanders like Crysta_ChickenScript, and between two walks pecks four times, looking down, up and to the side.
+C8:81E6 head Header of Crysta_RoofChickenScript (docs/actors-spawn.md).
+C8:81EB head Chicken on the roof of the poultry house, in front of everything: turns round six times, then pecks ten times to each side, for
+C8:81EB head ever.
+C8:8236 head Header of Crysta_VoiceBehindDoorScript (docs/actors-spawn.md).
+C8:823B head Three invisible people behind doors (parameter 1-3). Each has another line; the third says after the freeze that the light came
+C8:823B head from the Elder's house.
+C8:824C head Talk of the third voice (parameter 3).
+C8:8270 head Talk of the second voice.
+C8:827F head Talk of the first voice.
+C8:8341 head Header of Crysta_JumpingChildrenScript (docs/actors-spawn.md).
+C8:8346 head The two children who play jumping, here and later on maps $35C and $375. Both go through the same round (four hops, a pause, a run
+C8:8346 head of four jumps) and begin at different points of it. Parameter 1: Crysta_JumpingChildBScript, else the next.
+C8:834C head The child that begins with the hops. Frozen with the village; texts for the other maps and for FLAG_TOWER5_DONE.
+C8:8366 head Round of the jumping children: four hops on the spot.
+C8:8379 head Second half of the round: stands (and answers), then four jumps along velocity list $69.
+C8:83AB head What happens when Ark talks to the actor of Crysta_JumpingChildAScript.
+C8:8429 head Crysta_JumpingChildATalk goes on here on every map but $00A.
+C8:8462 head The child that begins with the pause; else like the first.
+C8:84E1 head Crysta_JumpingChildBScript goes on here on every map but $00A.
+C8:850E head Header of Crysta_GateHoleScript (docs/actors-spawn.md).
+C8:8511 head Task: animates the hole in the ground that leads out of the village, and rests while flag $001 is set. The first time that Ark
+C8:8511 head stands there after the Elder allowed it (FLAG_ELDER_AGREED, not yet FLAG_HOLE_SEEN) he talks to himself and jumps back.
+C8:8563 head Player script of that scene: Ark jumps up, lands and looks down.
+C8:8608 head Header of Crysta_FarmerScript (docs/actors-spawn.md).
+C8:860D head Farmer who wanders through his field; talks of the blue crystal, after the towers of a cold. Frozen with the village.
+C8:86C4 head Header of Crysta_PlayfulChildScript (docs/actors-spawn.md).
+C8:86C9 head Child that asks Ark to play and then runs after him until something is in the way (Crysta_FollowArkScript). Frozen with the
+C8:86C9 head village.
+C8:86DE head Crysta_PlayfulChildScript goes on here when this holds: not (FLAG_CRYSTA_FROZEN xor FLAG_TOWER5_DONE).
+C8:86EB head The child stands and turns to Ark; the script it goes back to when it was hit or ran against a wall. Behind it
+C8:86EB head Crysta_FollowArkScript.
+C8:86F6 head The child runs after Ark, one COP_STEP_TO_PLAYER after the other. A wall or an edge ends it.
+C8:8710 head What happens when Ark talks to the actor of Crysta_PlayfulChildAwake.
+C8:873C head Header of Crysta_FisherScript (docs/actors-spawn.md).
+C8:8741 head Man who fishes at the pond. Three texts: by day, in the night of the cape, after the towers. Frozen with the village.
+C8:87FA head Header of Crysta_ManAtPoolScript (docs/actors-spawn.md).
+C8:87FF head Man who sees a town in the pool; after the towers he finds Ark grown up. Frozen with the village.
+C8:88C6 head Header of Crysta_ChildAtCrystalScript (docs/actors-spawn.md).
+C8:88CB head Child that sees things in the blue crystal; after the towers it has seen Ark fight. Frozen with the village.
+C8:89D2 head Header of Crysta_GirlWaiting1Script (docs/actors-spawn.md).
+C8:89D7 head One of two girls who wait for Elle in front of the weavers' hall. After the towers two texts, the second from then on. Frozen with
+C8:89D7 head the village.
+C8:8AEB head Header of Crysta_GirlWaiting2Script (docs/actors-spawn.md).
+C8:8AF0 head The other girl; same course as Crysta_GirlWaiting1Script.
+C8:8BCE head Header of Crysta_ArkBedScript (docs/actors-spawn.md).
+C8:8BD3 head Ark's bed: when Ark steps into it (tiles 18-19, 6-7) after Elle has woken him, he sleeps and his life is full again. With the
+C8:8BD3 head thread given to Elle (FLAG_THREAD_GIVEN) sleeping begins the night of the cape; when he has talked to Elle in that night it begins
+C8:8BD3 head the next morning. Each time the map is loaded again, and this script lets him get up (FLAG_NIGHT_WAKE_SHOWN,
+C8:8BD3 head FLAG_MORNING_WAKE_SHOWN).
+C8:8C9F head Player script: Ark sleeps for a short time and gets up.
+C8:8CAF head Player script: Ark goes to sleep and stays so until the map changes.
+C8:8CBA head Player script: Ark gets up in the night of the cape.
+C8:8CCB head Player script: Ark gets up in the morning after it.
+C8:8D06 head Header of Crysta_ElderAtEntranceScript (docs/actors-spawn.md).
+C8:8D0B head The Elder in the entrance of his house while the village is frozen and he has not been met (FLAG_CRYSTA_FROZEN, not
+C8:8D0B head FLAG_ELDER_MET_FROZEN). Tells Ark that he brought it about; the choice "I will do it" sets FLAG_ELDER_AGREED. Then he goes to his
+C8:8D0B head room.
+C8:8D26 head The Elder leaves the entrance and is deleted.
+C8:8D32 head What happens when Ark talks to the actor of Crysta_ElderAtEntranceScript.
+C8:8D48 head Ark agrees: text, FLAG_ELDER_AGREED, and the Elder leaves (resume address in Crysta_ElderAtEntranceScript).
+C8:8D5C head Ark refuses: text, the Elder leaves all the same.
+C8:9022 head Header of Crysta_ElderScript (docs/actors-spawn.md).
+C8:9027 head The Elder in his room. Not there between the talk with the boys at the blue door and the freeze, and never again after
+C8:9027 head FLAG_ELDER_LEFT. First visit: scolds Ark for the weavings and wants an apology (FLAG_ELDER_SCOLDED). After the freeze asks again
+C8:9027 head for help; with FLAG_ELDER_AGREED a menu: towers, box, healing. After the towers (FLAG_TOWER5_DONE) he sends Ark on
+C8:9027 head (FLAG_ELDER_LEFT, flag $402) and leaves.
+C8:9031 head The Elder stands in his room; at the first visit he calls Ark first.
+C8:904F head The Elder stands and turns to Ark (animations 6-8).
+C8:905D head Text after the answer "apologize": he sends Ark to the weavers.
+C8:906D head Text after the excuse: the same order, with reproaches.
+C8:907D head Player script: Ark stands, looks down, and the player has control again.
+C8:908D head Healing by the Elder: Heal_ArkByPersonPart (C9:845C), then a text on other ways to get well.
+C8:90A5 head The Elder walks out of his room for ever.
+C8:90B5 head Talk of the Elder. Order of the tests: FLAG_TOWER5_DONE, FLAG_ELDER_AGREED, FLAG_ELDER_MET_FROZEN, FLAG_WEAVERS_APOLOGY,
+C8:90B5 head FLAG_ELDER_SCOLDED. The test of $03B leads to the next instruction either way.
+C8:90EE head Answer "make an excuse", also for B: the Elder goes on at the excuse text.
+C8:90F4 head Answer "apologize".
+C8:90FA head Crysta_ElderTalk goes on here when FLAG_ELDER_SCOLDED is set.
+C8:910B head Answer "where are the weavers".
+C8:9112 head Answer "nothing".
+C8:9119 head Crysta_ElderTalk goes on here when FLAG_WEAVERS_APOLOGY is set.
+C8:9120 head Crysta_ElderTalk goes on here when FLAG_ELDER_MET_FROZEN is set.
+C8:9132 head Ark wants to save the people: FLAG_ELDER_AGREED.
+C8:913D head Ark does not.
+C8:9144 head What the Elder offers while the towers are not done: towers, box, healing.
+C8:9158 head Menu of the Elder: nothing more.
+C8:9163 head Menu of the Elder: the box.
+C8:916A head Menu of the Elder: the towers.
+C8:9171 head Menu of the Elder: healing; goes on at Crysta_ElderHealsArk.
+C8:9195 head Last talk, after the fifth tower: FLAG_ELDER_LEFT and flag $402, then Crysta_ElderLeavesScript.
+C8:9A76 head Header of Crysta_ElderChestScript (docs/actors-spawn.md).
+C8:9A7B head Invisible guard in front of each of the two chests in the Elder's room: as long as the Elder is there and Ark has not agreed to
+C8:9A7B head go, a text instead of the chest, another one from behind. With FLAG_ELDER_AGREED or FLAG_ELDER_LEFT it gives way
+C8:9A7B head (FLAG_ELDER_CHESTS_FREE).
+C8:9B7C head Header of Crysta_ElleWakesArkScript (docs/actors-spawn.md).
+C8:9B81 head First scene of the game in Ark's room: Elle talks to him at the bed and walks out. Gives the Jewel Box and the clothes, sets both
+C8:9B81 head return places and FLAG_ARK_WOKEN. Deletes itself when that is set.
+C8:9D51 head Header of Crysta_SleepyManScript (docs/actors-spawn.md).
+C8:9D56 head Man in the house of the sleepers; in the night of the cape he lies on the floor. Reacts to a hit (Crysta_ManHitScript); frozen
+C8:9D56 head until FLAG_TOWER4_DONE.
+C8:9DD2 head What happens when Ark talks to the actor of Crysta_SleepyManScript.
+C8:9E5A head Header of Crysta_SleepyWomanScript (docs/actors-spawn.md).
+C8:9E5F head Woman beside him; in the night she lies in the bed. Frozen until FLAG_TOWER4_DONE.
+C8:9F25 head Header of Crysta_VoiceInBedScript (docs/actors-spawn.md).
+C8:9F2A head Invisible sleeper in the bed of the same house with one text.
+C8:9F4D head Header of Crysta_BoyLeaderScript (docs/actors-spawn.md).
+C8:9F52 head Leader of the three boys at the blue door. Asks Ark to open it (FLAG_BOYS_ASKED). Ark says yes: he waits (flag $02E, never
+C8:9F52 head tested), and when the door is broken comes the scene with the voice from inside, after which the boys run away. Ark refuses twice
+C8:9F52 head (FLAG_DOOR_REFUSED): the boys push the door themselves and vanish through it; later they stand frozen in the cellar maps. Before
+C8:9F52 head the apology at the weavers and after the freeze he only talks.
+C8:A029 head Ark has agreed: the boy walks to his place and waits for the door (flags $001 cracked, $002 broken).
+C8:A04A head The leader stands beside the door and teases Ark; with flag $001 (crack) he is silent until it is over, with flag $002 (broken)
+C8:A04A head the scene with the voice runs.
+C8:A116 head Ark has refused: the leader walks to the door, gives the sign (flag $009), and light comes out of it (Crysta_DoorLightScript, flag
+C8:A116 head $00A).
+C8:A175 head Child of the leader: sends out one after the other the six balls of light of Crysta_LightBall1Script and the following, for ever.
+C8:A1BB head Darkens the room in seven steps of the fixed colour, sets flag $004, waits for flag $005, makes it light again and sets flag $006.
+C8:A239 head What happens when Ark talks to the actor of Crysta_BoyLeaderScript.
+C8:A246 head Talk of the boys while Ark has not yet broken the door: two texts by turns.
+C8:A25C head Crysta_BoyLeaderTalk goes on here when FLAG_TOWER4_DONE is set.
+C8:A269 head First answer "no": the boy asks once more.
+C8:A27B head Second "no": FLAG_DOOR_REFUSED, then Crysta_BoysPushDoor.
+C8:A28C head "Yes": flag $02E, then Crysta_BoyLeaderWaits.
+C8:A299 head "Yes" at the second question, with another text.
+C8:A7E8 head Header of Crysta_BoySecondScript (docs/actors-spawn.md).
+C8:A7ED head Second boy, same states as Crysta_BoyLeaderScript. In the scene he is the first to run (sets flag $008).
+C8:A9A6 head Header of Crysta_BoyThirdScript (docs/actors-spawn.md).
+C8:A9AB head Third boy; runs after the second (sets flag $009, on which the leader waits).
+C8:ABB9 head Header of Crysta_GirlAtBlueDoorScript (docs/actors-spawn.md).
+C8:ABBE head Girl near the blue door who hears a voice from it. In the scene she runs out. When the boys have vanished she wakes Ark up
+C8:ABBE head (FLAG_BOYS_VANISHED_SEEN); text by FLAG_DOOR_REFUSED, FLAG_BLUE_DOOR_OPEN and FLAG_TOWER4_DONE.
+C8:AC98 head Player script of that scene: Ark lies on the floor, wakes up and hears what happened. Sets flag $00B for the girl.
+C8:ACD4 head What happens when Ark talks to the actor of Crysta_GirlAtBlueDoorScript.
+C8:AFBE head Header of Crysta_GirlInElderHouseScript (docs/actors-spawn.md).
+C8:AFC3 head Girl in the entrance of the Elder's house: wanders, and as long as he has not scolded Ark (FLAG_ELDER_SCOLDED) calls after him
+C8:AFC3 head when he leaves by the stairs. Text by FLAG_MILL_STOPPED. Frozen until FLAG_TOWER4_DONE.
+C8:B1A2 head Header of Crysta_ElderHouseBarrierScript (docs/actors-spawn.md).
+C8:B1A7 head Invisible barrier in the same entrance until FLAG_ELDER_SCOLDED: nobody leaves before the talk with the Elder.
+C8:B1B0 head Header of Crysta_WomanWithVaseScript (docs/actors-spawn.md).
+C8:B1B5 head Woman in house $011 who wants a vase brought. Watches Ark carry and throw (playerState $0300) and scolds him; flag $001 from
+C8:B1B5 head Crysta_ForbiddenPotScript does the same. Frozen until FLAG_TOWER4_DONE.
+C8:B327 head Header of Crysta_BlueDoorScript (docs/actors-spawn.md).
+C8:B32C head The blue door, there after the apology at the weavers (FLAG_WEAVERS_APOLOGY) until it is open (FLAG_BLUE_DOOR_OPEN). A thing
+C8:B32C head thrown at it counts: the first hit cracks it (flag $001), the second breaks it (flag $002, FLAG_BLUE_DOOR_OPEN). Pushing for 40
+C8:B32C head frames gives a text. With flag $00A (the boys push) light fills the picture and the map is loaded again, with Ark lying at the
+C8:B32C head place where he stood (FLAG_ARK_STOOD_ASIDE).
+C8:B502 head Header of Crysta_VoiceAtBlueDoorScript (docs/actors-spawn.md).
+C8:B507 head Before the apology: a voice asks for help when Ark comes to the door (tiles 10-13, 23-24). Once for each visit.
+C8:B550 head Header of Crysta_SealedBoxScript (docs/actors-spawn.md).
+C8:B555 head The box in the cellar. As long as it is sealed it stands in a turning light and throws Ark back like a monster (no damage); a hit
+C8:B555 head sets flag $001. After the text of Crysta_BoxVoiceScript (flag $002) it opens when Ark comes within a tile: FLAG_BOX_UNSEALED, and
+C8:B555 head the map is loaded again over white.
+C8:B585 head The sealed box turns in its light until it was hit (flag $001), the voice has spoken (flag $002) and Ark stands beside it; then it
+C8:B585 head opens.
+C8:B5C4 head Hook onHitTarget of the sealed box: Ark was thrown back. Sets flag $001; from now on the box is no enemy (AF_ENEMY cleared) but
+C8:B5C4 head solid.
+C8:B5D5 head FLAG_BOX_UNSEALED is set: only the colours of the room, no box.
+C8:B5DF head Header of Crysta_BoxVoiceScript (docs/actors-spawn.md).
+C8:B5E4 head The voice in the box: asks to be taken down, and after the first hit tells how the seal is broken (flag $002). Gone with
+C8:B5E4 head FLAG_BOX_UNSEALED.
+C8:B6E3 head Header of Crysta_YomiAppearsScript (docs/actors-spawn.md).
+C8:B6E8 head Yomi comes out of the box: four texts, then the first visit in the box (map $041). Only between FLAG_BOX_UNSEALED and
+C8:B6E8 head FLAG_BOX_TOUR_DONE. Flag $00A: Yomi speaks.
+C8:B73C head Header of Crysta_YomiScript (docs/actors-spawn.md).
+C8:B741 head Yomi's figure over the box after that, with other pictures while he speaks (flag $00A). After the tour (FLAG_BOX_TOUR_DONE) the
+C8:B741 head scene with Elle: flag $003 calls her, flag $002 says that she is frozen. Ends with FLAG_CRYSTA_FROZEN and FLAG_HAS_BOX.
+C8:B7D4 head Player script: Ark stands turned to the right.
+C8:B7E6 head Player script: Ark stands and looks down.
+C8:B7F6 head Player script: Ark jumps, looks up and down for the vanished Yomi.
+C8:BCF3 head Header of Crysta_ElleFreezesScript (docs/actors-spawn.md).
+C8:BCF8 head Elle in the cellar. When Yomi calls (flag $003) she comes in, is afraid, and light closes in on her until she is frozen (flag
+C8:BCF8 head $002). With FLAG_CRYSTA_FROZEN she stands there frozen, until FLAG_TOWER1_DONE.
+C8:BDA9 head Part of a script (COP_CALL_SCRIPT): six balls of light that circle in on this actor.
+C8:BF66 head Part of a script (COP_CALL_SCRIPT): the picture goes to white in $25 steps while the other actors rest, stays so for a second and
+C8:BF66 head comes back at once.
+C8:BFA9 head Not referenced: switches the mosaic of layer 1 between two sizes and off, for ever.
+C8:BFD2 head Ball of light that circles in from 128 pixels on its parent and is gone in the middle. The six scripts differ in the angle at
+C8:BFD2 head which they start.
+C8:BFEC head The same, a sixth of a circle further.
+C8:C006 head The same, two sixths.
+C8:C020 head The same, three sixths.
+C8:C03A head The same, four sixths.
+C8:C054 head The same, five sixths.
+C8:C06E head Gives the actor X the frame set of the light and draws it in front of all others (AF2_SORT_FIRST). Called with jsr, 16-bit A;
+C8:C06E head clobbers A.
+C8:C07D head Header of Crysta_WeaverForewomanScript (docs/actors-spawn.md).
+C8:C082 head Woman who watches the weavers' hall. Ark has to apologize to her (FLAG_WEAVERS_APOLOGY). Later texts by FLAG_BOYS_ASKED,
+C8:C082 head FLAG_TOWER1_DONE and FLAG_ELDER_LEFT. Not there in the night of the cape; frozen until FLAG_TOWER1_DONE.
+C8:C0F0 head Answer "no", also for B: flag $001, so that the next question is shorter.
+C8:C0FB head Answer "apologize": FLAG_WEAVERS_APOLOGY.
+C8:C10A head Talk after the apology.
+C8:C111 head Talk once Elle has gone to her room (FLAG_BOYS_ASKED).
+C8:C118 head Talk after she was frozen, until the last tower is done.
+C8:C11F head Talk after FLAG_ELDER_LEFT: Elle cries in her room.
+C8:C48B head Header of Crysta_ElleAtWeaversScript (docs/actors-spawn.md).
+C8:C490 head Elle in the hall on the first day, until the boys have asked Ark (FLAG_BOYS_ASKED). Text by FLAG_WEAVERS_APOLOGY and flag $001.
+C8:C566 head Header of Crysta_WeaverUpstairsScript (docs/actors-spawn.md).
+C8:C56B head Weaver who walks about on the upper floor and says where Elle is.
+C8:C5EA head Header of Crysta_Embroiderer1Script (docs/actors-spawn.md).
+C8:C5EF head First of the four women at the looms: embroiders. Text by FLAG_TOWER1_DONE.
+C8:C617 head Talk of three of the embroidering women.
+C8:C6E7 head Header of Crysta_ElleAdmirerScript (docs/actors-spawn.md).
+C8:C6EC head Woman who wants to weave like Elle. After FLAG_TOWER1_DONE she still sleeps until Ark talks to her (flag $001).
+C8:C7ED head Header of Crysta_Embroiderer2Script (docs/actors-spawn.md).
+C8:C7F2 head Another embroidering woman, on the left.
+C8:C81C head Header of Crysta_Embroiderer3Script (docs/actors-spawn.md).
+C8:C821 head The same on the right, mirrored.
+C8:C84D head Header of Crysta_ElleInWeavingScript (docs/actors-spawn.md).
+C8:C852 head Elle in her room, from FLAG_BOYS_ASKED on, not while she is frozen. Before the freeze: talks of the Elder's order. After
+C8:C852 head FLAG_TOWER1_DONE she weaves the cape. When the four towers and the thread are there (flags $101, $103, $105, $107, $589) she takes
+C8:C852 head the Crystal Thread (FLAG_THREAD_GIVEN). In the night of the cape first her prayer (FLAG_PRAYER_HEARD), then a talk with a choice
+C8:C852 head (FLAG_CAPE_NIGHT_TALK). In the morning she gives the ElleCape (FLAG_CAPE_GIVEN).
+C8:C86A head Crysta_ElleAfterCape makes this the place where its actor goes on in the next frame.
+C8:C875 head After FLAG_TOWER1_DONE: Elle sits at the loom. In the night a round window of light around her and, once, the prayer
+C8:C875 head (FLAG_PRAYER_HEARD).
+C8:C8BD head She weaves, with the sound of the loom, and answers.
+C8:C8CC head The talk of the night, with music and a choice. FLAG_CAPE_NIGHT_TALK is set at its start.
+C8:C8EB head Answer "I do not know", also for B.
+C8:C8FC head Answer "I am not going".
+C8:C90D head After the pose with the cape: text, FLAG_CAPE_GIVEN, buttons free again.
+C8:C92F head Talk of Elle: FLAG_CAPE_MORNING, FLAG_CAPE_NIGHT_TALK, FLAG_PRAYER_HEARD, then the first day (flag $024: the second text).
+C8:C959 head Talk while she weaves: thanks; when the four towers and the thread are there she takes it (Crystal Thread, FLAG_THREAD_GIVEN) and
+C8:C959 head sends Ark to bed.
+C8:C994 head Talk in the night after the prayer: goes on at Crysta_ElleNightTalk in the actor's own script.
+C8:C9A2 head Talk in the rest of that night.
+C8:C9A9 head Talk in the morning: gives the ElleCape with a pose (goes on at Crysta_ElleAfterCape), when there is room for it.
+C8:C9D4 head Talk when the cape is given.
+C8:C9DB head Talk in the morning when the bag is full.
+C8:D25A head Header of Crysta_MillerScript (docs/actors-spawn.md).
+C8:D25F head Miller: walks between his sacks, stands when the mill does not turn (FLAG_MILL_STOPPED). Other text in the night of the cape.
+C8:D25F head Frozen until FLAG_TOWER2_DONE.
+C8:D464 head Header of Crysta_MillHandScript (docs/actors-spawn.md).
+C8:D469 head His helper, who dreams at work. Not there in the night; frozen until FLAG_TOWER2_DONE.
+C8:D58E head Header of Crysta_MillLeverScript (docs/actors-spawn.md).
+C8:D593 head Lever of the mill: each use stops the wheels or lets them run (FLAG_MILL_STOPPED).
+C8:D5D2 head Header of Crysta_MillColorsScript (docs/actors-spawn.md).
+C8:D5D5 head Task: palette animation 8 of the mill while it runs; colours from bank $9C.
+C8:D5F3 head Header of Crysta_MillWheelsScript (docs/actors-spawn.md).
+C8:D5F6 head Task: tile animation $12 of the mill while it runs.
+C8:D825 head Header of Crysta_ForbiddenPotScript (docs/actors-spawn.md).
+C8:D82A head A pot in the houses $011 and $01B that Ark should leave alone: looking at it, he breaks it, his life is full, and flag $001 tells
+C8:D82A head the woman of the house. Gone when the block above shows it broken.
+C8:D83B head Ark breaks the pot: block $03C appears above, life full, flag $001.
+C8:D85C head Player script: animation $21, then control again.
+C8:D86C head The pot is broken already: deletes the actor.
+C8:D86F head What happens when Ark talks to the actor of Crysta_ForbiddenPotScript.
+C8:D875 head Header of Crysta_WomanOfDomicileScript (docs/actors-spawn.md).
+C8:D87A head Mother in the domicile: wanders, and scolds Ark when he has broken her pot (flag $001). Frozen until FLAG_TOWER3_DONE.
+C8:D965 head Header of Crysta_ChildIndoorsScript (docs/actors-spawn.md).
+C8:D96A head Her child, which is not allowed out; when it was hit (Crysta_ChildHitScript, flag $001) it calls Ark mean. Frozen until
+C8:D96A head FLAG_TOWER3_DONE.
+C8:DA0C head Header of Crysta_DreamingChildTalkScript (docs/actors-spawn.md).
+C8:DA11 head Invisible: the talk of the child in the bed, two dreams, before and after FLAG_TOWER3_DONE.
+C8:DA22 head Header of Crysta_DreamingChildScript (docs/actors-spawn.md).
+C8:DA27 head Picture of the child in the bed: turns to the side on which Ark stands. Frozen until FLAG_TOWER3_DONE.
+C8:DA6A head Text of the child in the bed, by FLAG_TOWER3_DONE.
+C8:DEED head A person of the village was hit by a thrown thing: turns round, a text, and back to its own script (COP_RUN_BREAK_SCRIPT). For
+C8:DEED head grown men and boys.
+C8:DF51 head The same for the forewoman of the weavers, with her own pictures and text.
+C8:DFBD head The same for the girl in the Elder's house.
+C8:E085 head The same for chickens: one jump, no text.
+C8:E08D head The same for the child in the domicile; sets flag $001.
+C8:E0E1 head Everybody who is frozen: stands with AF2_TURNED, and Ark talks to him (Crysta_FrozenPersonTalk).
+C8:E0F1 head The same for Elle, with Crysta_FrozenElleTalk.
+C8:E101 head After the first talk to the frozen Elle: Ark thinks of the Elder. Sets FLAG_FROZEN_ELLE_SEEN.
+C8:E117 head What Ark says to a frozen person: as soon as one tower is done a promise; before that by turns with Crysta_FrozenPersonTalk2. In
+C8:E117 head the cellar maps $00E and $020, before the box is open, texts for the vanished boys.
+C8:E13A head The second of these talks; with another text at the blue door.
+C8:E162 head What Ark says to the boys who vanished through the door, in the cellar: twice by flag $001, and once more after FLAG_BOX_UNSEALED.
+C8:E18B head What Ark says to the frozen Elle; the first time Crysta_ArkThinksOfElderScript follows.
+C8:E1BD head Ark's promise to a frozen person once a tower is done.

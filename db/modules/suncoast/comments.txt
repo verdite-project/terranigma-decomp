@@ -1,0 +1,53 @@
+# <address> head|pre|eol <text>
+CC:ED4F head Header of Suncoast_SunbathersScript (docs/actors-spawn.md).
+CC:ED54 head People in the sun, in the village and the resort; line by parameter.
+CC:ED93 head Line of parameter 1.
+CC:EDAD head Header of Suncoast_ManWithColdScript (docs/actors-spawn.md).
+CC:EDB2 head Man who has a cold and a bleeding nose.
+CC:EE10 head Header of Suncoast_CoupleScript (docs/actors-spawn.md).
+CC:EE15 head Couple on holiday; line by parameter.
+CC:EE74 head Line of parameter 1.
+CC:EEE6 head Header of Suncoast_ZooCrierScript (docs/actors-spawn.md).
+CC:EEEB head Man who calls people into the zoo.
+CC:EF3B head Header of Zoo_VisitorsScript (docs/actors-spawn.md).
+CC:EF40 head Visitors of the zoo; line by parameter.
+CC:EF62 head Line of parameter 1.
+CC:EF69 head Line of parameter 2.
+CC:EFF4 head Header of Zoo_MonkeyScript (docs/actors-spawn.md).
+CC:EFF9 head Monkey in the zoo and on map $3C5, which can be hit with a thrown thing: the owner complains and FLAG_MONKEY_HIT is set. The
+CC:EFF9 head movement by parameter.
+CC:F00C head Parameters 0 and 2: sits and plays, for ever.
+CC:F02C head Parameter 1: dances. Also the script after the hit.
+CC:F03F head Hit script: the thrown thing breaks, buttons off, the owner's text, COP_RUN_BREAK_SCRIPT.
+CC:F096 head Header of Zoo_RhinocerosScript (docs/actors-spawn.md).
+CC:F09B head Rhinoceros: only the picture.
+CC:F0A9 head Header of Zoo_SmallAnimalsScript (docs/actors-spawn.md).
+CC:F0AE head Two small birds that wander in their enclosure.
+CC:F0BA head Header of Suncoast_MayorScript (docs/actors-spawn.md).
+CC:F0BF head Mayor of Suncoast. The Airfield Plans in hand: a choice, taken, FLAG_SUNCOAST_HAS_PLANS, 20 for word 10 of gameVars2. When the
+CC:F0BF head airfield is built (flag $40F) thanks; on map $405 he offers a stone the first time (FLAG_SUNCOAST_THANKS), if it is not taken yet
+CC:F0BF head (flag $956).
+CC:F110 head Choice: no.
+CC:F117 head Choice: yes.
+CC:F12A head On map $405.
+CC:F153 head The stone is taken.
+CC:F160 head Talk with FLAG_SUNCOAST_THANKS.
+CC:F54C head Header of Suncoast_CouncilmenScript (docs/actors-spawn.md).
+CC:F551 head Three men at the mayor's table; line by parameter. The second wishes for flying machines when Will's plane is ready:
+CC:F551 head FLAG_SUNCOAST_WANTS_PLANES.
+CC:F56C head Parameter 2: place and look.
+CC:F57D head Parameter 1: place and look, mirrored.
+CC:F58E head His talk by FLAG_SUNCOAST_HAS_PLANS.
+CC:F614 head His talk by FLAG_SUNCOAST_HAS_PLANS and FLAG_WILLS_PLANE_READY.
+CC:F6DE head One text.
+CC:F722 head Header of Suncoast_MayorsWifeScript (docs/actors-spawn.md).
+CC:F727 head The mayor's wife, who likes it quiet; another text on map $405.
+CC:F898 head Header of Suncoast_RancherScript (docs/actors-spawn.md).
+CC:F89D head Rancher who wants his beef to be known: gives the Tasty Meat (FLAG_MEAT_GIVEN). When Stoma has tasted it he worries about the
+CC:F89D head transport; with FLAG_SUNCOAST_HAS_PLANS that is solved. After flag $416 he has moved.
+CC:F8B0 head The pose with the meat, FLAG_MEAT_GIVEN; then the script begins again at its header.
+CC:F8DD head The talk by the flags.
+CC:F911 head FLAG_MEAT_TASTED and FLAG_SUNCOAST_HAS_PLANS.
+CC:F91E head Choice: no.
+CC:F925 head Choice: yes, with room.
+CC:FC6F head Flag $416.

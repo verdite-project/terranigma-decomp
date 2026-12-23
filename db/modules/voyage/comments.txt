@@ -1,0 +1,43 @@
+# <address> head|pre|eol <text>
+CB:EFD8 head Header of Voyage_YomiWakesArkScript (docs/actors-spawn.md).
+CB:EFDD head Arrival in Freedom, once (FLAG_ARRIVED): in the cabin Yomi wakes Ark, who misses Elle. Flags $001 and $002 lead Voyage_YomiScript.
+CB:F166 head Player script: Ark lies asleep.
+CB:F171 head Player script: Ark sits up, then the player's own script.
+CB:F182 head Header of Voyage_YomiScript (docs/actors-spawn.md).
+CB:F187 head Yomi in that scene: jumps at Ark twice at flag $002, looks down at flag $001, hides at FLAG_ARRIVED.
+CB:F1DD head Header of Voyage_LandInSightScript (docs/actors-spawn.md).
+CB:F1E2 head A sailor sees land, on map $3AC after FLAG_SAILED: he looks out, calls, the camera moves over the ship, and the map goes to the
+CB:F1E2 head world (COP_ENTER_WORLD_MAP2). Ark is hidden.
+CB:F27D head Header of Voyage_SailorTurnsScript (docs/actors-spawn.md).
+CB:F282 head Sailor who turns to that call when he comes on the screen.
+CB:F293 head Header of Voyage_SailorTurns2Script (docs/actors-spawn.md).
+CB:F298 head The same with another first picture.
+CB:F29A head Header of Voyage_SailorTurns3Script (docs/actors-spawn.md).
+CB:F29F head The same, mirrored.
+CB:F2C8 head Header of Voyage_CabinBedScript (docs/actors-spawn.md).
+CB:F2CD head Ark's bed on the ship. Before he has talked to Elle on deck (FLAG_ELLE_ON_DECK_SEEN) it does nothing. Then the first sleep makes
+CB:F2CD head it night (FLAG_NIGHT_AT_SEA); he wakes from a scream (FLAG_SCREAM_HEARD); the second sleep, after the monster is beaten and Elle
+CB:F2CD head has spoken (FLAG_ELLE_SAVED_AT_SEA), ends the voyage: FLAG_SAILED, map $3AC.
+CB:F31C head FLAG_NIGHT_AT_SEA without FLAG_ELLE_SAVED_AT_SEA: the scream, once.
+CB:F3A1 head Header of Voyage_NightScreensScript (docs/actors-spawn.md).
+CB:F3A6 head Helper of the deck by night: main screen $17, subscreen $07, CGWSEL $82, CGADSUB $70, each with its shadow; deletes itself.
+CB:F3CD head Header of Voyage_MonsterLeapsUpScript (docs/actors-spawn.md).
+CB:F3D2 head The monster over Elle on the deck until it is beaten (flag $0AB). Sets both return places to this map; when Ark is near it leaps
+CB:F3D2 head away, song 5, flag $001 starts the fight.
+CB:F424 head Header of Voyage_ElleOnDeckScript (docs/actors-spawn.md).
+CB:F429 head Elle on deck by day; does not speak. FLAG_ELLE_ON_DECK_SEEN.
+CB:F4B3 head Header of Voyage_ElleAfterFightScript (docs/actors-spawn.md).
+CB:F4B8 head Elle on deck after the fight: gets up, and speaks for the first time with Ark in two choices (FLAG_ELLE_SAVED_AT_SEA).
+CB:F4FC head First question, choice 1 or cancelled.
+CB:F508 head First question, choice 2.
+CB:F51A head Second question, other choices.
+CB:F521 head Second question, choice 1.
+CB:F528 head Talk with FLAG_ELLE_SAVED_AT_SEA.
+CB:F988 head Header of Voyage_SailorsScript (docs/actors-spawn.md).
+CB:F98D head Two sailors on deck; line by parameter.
+CB:FA61 head Header of Voyage_SailorAtMastScript (docs/actors-spawn.md).
+CB:FA66 head Sailor; one text.
+CB:FABA head Header of Voyage_OfficerScript (docs/actors-spawn.md).
+CB:FABF head Officer at the wheel, one text; on map $3C5 the script makes the owner of a dancing monkey, who is angry after FLAG_MONKEY_HIT.
+CB:FB65 head The same script on map $3C5: the owner of the monkey.
+CB:FB9C head His talk with FLAG_MONKEY_HIT.

@@ -1,0 +1,2 @@
+# Constants of the module; FLAG_*: story flags.
+FLAG_PENGUIN_HAS_FLOWER     $0E0 StoryFlag   # the penguin has the Pretty Flower and Ark its Starstone: set by Penginea_PenguinTakesFlower

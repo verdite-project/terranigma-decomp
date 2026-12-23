@@ -1,0 +1,186 @@
+# <address> head|pre|eol <text>
+CB:8000 head Header of Freedom_SailorWithLetterScript (docs/actors-spawn.md).
+CB:8005 head Sailor on the quay of Freedom when Ark comes ashore. Bars the way until Ark walks up to him, then gives the Royal Letter that Elle
+CB:8005 head has left (FLAG_ROYAL_LETTER_GIVEN) and steps out of the way. Without room for it Ark cannot pass.
+CB:81B1 head Header of Freedom_SailorOnQuayScript (docs/actors-spawn.md).
+CB:81B6 head Second sailor; one text.
+CB:8209 head Header of Freedom_StomaScript (docs/actors-spawn.md).
+CB:820E head Stoma, the gourmet, on three maps. Tastes what Ark holds in his hand: the Tasty Meat (FLAG_MEAT_TASTED, 20 for word 10 of
+CB:820E head gameVars2) or the Tinned Sardines (FLAG_SARDINES_TASTED, 50 for word 2), 100 gems each. Flag $001 = it is the sardines.
+CB:8221 head Goes on behind the talk: looks, smells and eats with a text each, 100 gems, the flag.
+CB:8267 head Script part (COP_CALL_SCRIPT) between his texts: moves three times and stands still.
+CB:8274 head What happens when Ark talks to the actor of Freedom_StomaScript.
+CB:82CB head Choice: no; flag $001 off.
+CB:82D6 head Choice: yes. Takes the meat, or the sardines when flag $001 is set.
+CB:8746 head Header of Freedom_ThreeGirlsTalkScript (docs/actors-spawn.md).
+CB:874B head The talk of the three girls who want to be in fashion, on three maps; an invisible actor on each of their places. Flag $001 makes
+CB:874B head them all turn to each other. The Fancy Clothes in hand: they take them, kiss Ark (FLAG_GIRLS_HAVE_CLOTHES, flags $2BB and $005, 20
+CB:874B head for word 0 of gameVars2).
+CB:8751 head Main loop of the talk actor: does nothing.
+CB:8755 head Goes on behind the first text: they speak by turns, buttons back.
+CB:879A head Goes on behind the yes: sound, Ark's pose, flags, item taken.
+CB:87DB head Goes on behind the talk of the time after it.
+CB:8805 head Player script: Ark after the kisses.
+CB:8810 head Talk of the three: flag $005 = just after the gift, FLAG_GIRLS_HAVE_CLOTHES = they show the clothes, Fancy Clothes in hand = the
+CB:8810 head question, else the talk of fashion.
+CB:884D head Choice: no.
+CB:8854 head Choice: yes.
+CB:8868 head Talk right after the gift.
+CB:886F head Talk with FLAG_GIRLS_HAVE_CLOTHES; Freedom_GirlsShowClothes goes on.
+CB:8B87 head Header of Freedom_GirlLeftScript (docs/actors-spawn.md).
+CB:8B8C head First of the girls: only the picture, turns to Ark, or to the others while flag $001 is set.
+CB:8BAA head Header of Freedom_GirlMiddleScript (docs/actors-spawn.md).
+CB:8BAF head Second girl.
+CB:8BCD head Header of Freedom_GirlRightScript (docs/actors-spawn.md).
+CB:8BD2 head Third girl, the first one mirrored.
+CB:8BF2 head Header of Freedom_HousemanScript (docs/actors-spawn.md).
+CB:8BF7 head Man who does the work in the house; one text.
+CB:8C81 head Header of Freedom_NativeScript (docs/actors-spawn.md).
+CB:8C86 head Man who wanders at the south edge of the town; one text for each of its three sizes.
+CB:8D1C head The same man on map $356.
+CB:8D8B head The same man on map $36F.
+CB:8DD1 head Header of Freedom_LandladyOfKidsgartScript (docs/actors-spawn.md).
+CB:8DD6 head Woman who waits for the rent of Kidsgart. A choice: Ark is new there (FLAG_TAKEN_FOR_KIDSGART) or not (FLAG_NOT_OF_KIDSGART);
+CB:8DD6 head praises the children when Will's plane has flown (FLAG_WILLS_PLANE_READY).
+CB:8E27 head Choice 1.
+CB:8E32 head Other choices.
+CB:8FFD head Header of Freedom_WomanAtStomasScript (docs/actors-spawn.md).
+CB:9002 head Woman in front of Stoma's house; of Perel until FLAG_PEREL_MET.
+CB:9135 head Player script: Ark stands and looks up, for ever. Used by other events too.
+CB:9141 head Player script: Ark stands and looks right, for ever.
+CB:914D head Player script: Ark stands and looks left, for ever.
+CB:9159 head Header of Freedom_PerelScript (docs/actors-spawn.md).
+CB:915E head Perel with his skateboard on the square, until FLAG_PEREL_MET. He practises by chance; talked to, he shows Ark everything he can
+CB:915E head (song 26, flag $001) and asks what he thinks. Then he asks him to Kidsgart, FLAG_PEREL_MET, runs there, opens the door and is gone
+CB:915E head (flag $006).
+CB:9168 head Main loop: stands for six rounds, then one of four tricks by chance.
+CB:916C head Inner loop: turns to Ark when he is near.
+CB:91CA head Goes on behind the talk: the whole show.
+CB:92AC head Goes on behind either answer.
+CB:9318 head Second actor of one of his jumps: shows animation 19 at his place until flag $005.
+CB:9328 head First talk: starts Freedom_PerelPerforms.
+CB:933C head First question.
+CB:934E head Answer: not better.
+CB:935A head Answer: better.
+CB:936C head Second question: no.
+CB:937C head Second question: yes.
+CB:938C head Talk while he runs, after no.
+CB:9393 head Talk while he runs, after yes.
+CB:973B head Header of Freedom_KidsgartDoorScript (docs/actors-spawn.md).
+CB:9740 head The closed door of Kidsgart: a voice, until Perel opens it (flag $006) or FLAG_PEREL_MET.
+CB:9790 head Header of Kidsgart_Children1Script (docs/actors-spawn.md).
+CB:9795 head Three of the children; line by parameter. On the first visit they line up when Perel calls (flag $001) and wander again after
+CB:9795 head FLAG_PEREL_LEFT_KIDSGART.
+CB:97A1 head Kidsgart_ChildInLine goes on here.
+CB:97F1 head A child at its place in the line: waits for FLAG_PEREL_LEFT_KIDSGART, clears flag $001 and wanders again.
+CB:9800 head Kidsgart_Children1Script goes on here on every map but $34E.
+CB:9812 head What happens when Ark talks to the actor of Kidsgart_Children1Script.
+CB:9916 head Header of Kidsgart_ReadingChildScript (docs/actors-spawn.md).
+CB:991B head Child with a book that Will has bought.
+CB:9988 head Header of Kidsgart_Children2Script (docs/actors-spawn.md).
+CB:998D head Two children after Will's plane has flown; line by parameter.
+CB:9A11 head The one with parameter 1.
+CB:9A6C head Header of Kidsgart_TeacherScript (docs/actors-spawn.md).
+CB:9A71 head Woman who looks after the children later. Is cross when she is hit with a pot. FLAG_TEACHER_MET, set at the first talk, allows the
+CB:9A71 head later text on map $375.
+CB:9A8B head Break script: buttons off, she holds her head, scolds, buttons on.
+CB:9AA6 head Her talk, by map and FLAG_TEACHER_MET.
+CB:9BA4 head Header of Kidsgart_ChildrenAtTvScript (docs/actors-spawn.md).
+CB:9BA9 head Two children in front of the television; line by parameter.
+CB:9BEA head The one with parameter 1.
+CB:9C0E head Header of Kidsgart_PerelIntroducesScript (docs/actors-spawn.md).
+CB:9C13 head Ark's first visit: Perel calls the children (flag $001), introduces them, finds that Anita is missing and runs out to look for
+CB:9C13 head her. FLAG_PEREL_LEFT_KIDSGART.
+CB:9E8F head Header of Freedom_EddyFirstScript (docs/actors-spawn.md).
+CB:9E94 head Eddy at his first machine. Asks Ark to push it; when it has blown up (flag $002) he has an idea: FLAG_EDDY_HELPED, 20 for word 4
+CB:9E94 head of gameVars2.
+CB:9EB6 head Main loop at the table; flag $002 leads to Freedom_EddyHasIdea.
+CB:9EC9 head Goes on behind the yes: steps aside, flag $003 frees the machine.
+CB:9EDA head After the explosion.
+CB:9F01 head The question for help.
+CB:9F13 head Talk after the yes.
+CB:9F1A head Talk with FLAG_EDDY_HELPED.
+CB:9F27 head Choice: no.
+CB:9F2E head Choice: yes.
+CB:A15C head Header of Freedom_EddyLaterScript (docs/actors-spawn.md).
+CB:A161 head Eddy at the lamp (map $357) and on map $371. With Ark at the switch on the left he counts, lightning, and the first light burns:
+CB:A161 head FLAG_FIRST_LIGHT, 20 for word 4 of gameVars2. Later he doubts; the letter of Nirlake in hand: FLAG_EDDY_PAYS_NIRLAKE, 10 for word
+CB:A161 head 6.
+CB:A17E head Flag $001: waits until Ark stands on tiles 17-18, 22-23.
+CB:A194 head The experiment.
+CB:A203 head Talk of the later Eddy, by map and flags.
+CB:A25F head Choice: yes, flag $001.
+CB:A26A head Choice: no.
+CB:A79C head Actor of the lamp's light: shows its animation from the common effect set and gives off a ring of six sparks again and again.
+CB:A7E7 head First of the six sparks that run outward from the lamp, 170 of 1024 apart; deletes itself at the end.
+CB:A801 head Second spark.
+CB:A81B head Third spark.
+CB:A835 head Fourth spark.
+CB:A84F head Fifth spark.
+CB:A869 head Sixth spark.
+CB:A883 head jsr by the six. In: X = actor. Sets bit $4000 of its flags2, gives it the common effect set. A is changed; 16-bit A, X, Y.
+CB:A892 head Actor of the round window of light round the lamp (COP_WINDOW_EFFECT_ACTOR).
+CB:A8A5 head Actor that sets CGWSEL, CGADSUB and COLDATA for the light and deletes itself.
+CB:A8B4 head Header of Freedom_EddysMachineScript (docs/actors-spawn.md).
+CB:A8B9 head The machine of the first visit, until FLAG_EDDY_HELPED. From flag $003 on it counts the frames in which Ark pushes it from below
+CB:A8B9 head (word 0 of gameVars): a text at 100 (flag $001), at 250 it explodes, Ark is thrown back, flag $002.
+CB:A8D3 head Main loop of the machine: looks for Ark beside it.
+CB:A8DB head Ark stands beside it: counts when the pad holds up and Ark's picture is that of pushing (graphics set 1, animation 4).
+CB:A922 head Four explosions, Ark's fall, flag $002.
+CB:A96A head One explosion: sound and animation from the common effect set.
+CB:A98C head Player script: Ark is thrown back and lies.
+CB:A9BF head Header of Freedom_EddysHelpersScript (docs/actors-spawn.md).
+CB:A9C4 head Two helpers in Eddy's later house; line by parameter.
+CB:AA3E head Talk of both; line by parameter.
+CB:AAA1 head Header of Freedom_TelephoneScript (docs/actors-spawn.md).
+CB:AAA6 head The telephone in the back room, there from FLAG_PHONE_INVENTED on: Bell's voice; the first time FLAG_PHONE_TRIED and 20 for word 4
+CB:AAA6 head of gameVars2.
+CB:AB34 head Header of Freedom_BellsGiftScript (docs/actors-spawn.md).
+CB:AB39 head Helper in Bell's old room: waits until the stone that he gives as thanks is taken (flag $954, in clearedFlags) and adds 20 to word
+CB:AB39 head 4 of gameVars2. Not before FLAG_BELL_RECOVERED.
+CB:AB51 head Header of Freedom_BellScript (docs/actors-spawn.md).
+CB:AB56 head Bell, the inventor of the telephone, on three maps. First he asks Ark to look after his girl friend Amanda (FLAG_BELL_ASKED).
+CB:AB56 head After FLAG_AMANDA_SEEN (Ark has seen her) a choice: the truth breaks his heart and he goes to the pub (FLAG_BELL_HEARTBROKEN); the
+CB:AB56 head lie, twice, gives 100 gems (FLAG_BELL_DECEIVED). Not at home between FLAG_BELL_HEARTBROKEN and FLAG_BELL_RECOVERED. On map $359
+CB:AB56 head the telephone (FLAG_PHONE_INVENTED), on map $372 the letter of Nirlake (FLAG_BELL_PAYS_NIRLAKE, 10 for word 6) and his joy when
+CB:AB56 head the town is rebuilt.
+CB:AB6F head Goes on behind the truth: takes his things together and leaves.
+CB:AC35 head What he says.
+CB:AC73 head First question: no.
+CB:AC7A head First question: yes, FLAG_BELL_ASKED.
+CB:AC85 head Talk with FLAG_BELL_ASKED, before Ark has seen Amanda.
+CB:AC8C head Talk with FLAG_AMANDA_SEEN: the question what Ark has seen.
+CB:AC9E head Second question: a lie; he doubts.
+CB:ACB0 head A lie again: FLAG_BELL_DECEIVED, 100 gems.
+CB:ACC0 head The truth: FLAG_BELL_HEARTBROKEN.
+CB:ACD8 head Talk with FLAG_BELL_DECEIVED.
+CB:ACDF head Talk after FLAG_BELL_RECOVERED until the stone (flag $954) is taken.
+CB:ACE6 head Talk with FLAG_BELL_RECOVERED after that.
+CB:ACF1 head Talk on map $359.
+CB:AE76 head Talk on map $372.
+CB:AF69 head The Nirlake Letter in hand: taken, FLAG_BELL_PAYS_NIRLAKE, 10 for word 6 of gameVars2.
+CB:AF7C head Talk with FLAG_BELL_PAYS_NIRLAKE until flag $0EC.
+CB:AF83 head Talk with flag $0EC, once: sets flag $23A.
+CB:B63C head Header of Freedom_BellsNewGirlFriendScript (docs/actors-spawn.md).
+CB:B641 head His new girl friend on map $373 (FLAG_BELLS_GIRL_FRIEND_MET, which gives Bell one more text).
+CB:B75A head Header of Pub_KeeperScript (docs/actors-spawn.md).
+CB:B75F head Keeper of the pub, three maps; lets Bell drink in peace.
+CB:B875 head Header of Pub_LazyHusbandScript (docs/actors-spawn.md).
+CB:B87A head Man who drinks at noon. On map $34F his boasting brings his wife in (flag $001), who pulls him out (flag $002).
+CB:B9D3 head Header of Pub_WifeScript (docs/actors-spawn.md).
+CB:B9D8 head His wife: comes in at flag $001, scolds, takes hold of him (flag $002) and goes.
+CB:BA77 head Header of Pub_LadyWithTasteScript (docs/actors-spawn.md).
+CB:BA7C head Lady who wants a milder drink. The Wine in hand: she tries it and tells her friends (FLAG_WINE_FAMOUS, 20 for word 0 of
+CB:BA7C head gameVars2).
+CB:BAC6 head Choice: no.
+CB:BACD head Choice: yes.
+CB:BAE0 head Talk with FLAG_WINE_FAMOUS.
+CB:BD1E head Header of Pub_BellScript (docs/actors-spawn.md).
+CB:BD23 head Bell in the pub, between FLAG_BELL_HEARTBROKEN and FLAG_BELL_RECOVERED. Silent on the first visit (FLAG_BELL_SEEN_IN_PUB); when
+CB:BD23 head Ark comes again he has recovered, tells of his plan and goes home.
+CB:BD3C head Goes on behind the talk: walks out, FLAG_BELL_RECOVERED.
+CB:BD66 head His talk: by FLAG_BELL_SEEN_IN_PUB.
+CB:BF90 head Header of BlackMarket_BigBirdScript (docs/actors-spawn.md).
+CB:BF95 head The big bird in the cage, until Ark has bought its freedom (flag $258).
+CB:BFA0 head Header of BlackMarket_EyesInCageScript (docs/actors-spawn.md).
+CB:BFA5 head Two pairs of eyes in the dark of the other cage.

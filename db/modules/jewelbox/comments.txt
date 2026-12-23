@@ -1,0 +1,39 @@
+# <address> head|pre|eol <text>
+C9:CB3E head Header of JewelBox_LoadPicturesScript (docs/actors-spawn.md).
+C9:CB43 head Task of the central room: unpacks its tiles E3:5DD5 to VRAM $0000, copies seven palettes, and makes the drawing forget the tiles
+C9:CB43 head that it held (Cache_ForgetTiles).
+C9:CB9D head Header of JewelBox_YomiScript (docs/actors-spawn.md).
+C9:CBA2 head Yomi inside the box. In the central room he flies from one thing to the next while he explains them on the first visit: tourStep
+C9:CBA2 head ($04BC) counts, the odd numbers are his cue, the even ones that he has arrived. In the other rooms, and after FLAG_BOX_ROOMS_SEEN,
+C9:CBA2 head he only hovers.
+C9:CC92 head Hovers.
+C9:CC97 head Hovers.
+C9:CC9C head Hovers.
+C9:CCA1 head Header of JewelBox_TourScript (docs/actors-spawn.md).
+C9:CCA6 head The tour of the box, once (FLAG_BOX_TOUR_DONE): centre (box, handbook, mirror, memo, map, guide book), room of items, room of
+C9:CCA6 head weapons, room of armour, centre again. Each room shows its texts and changes the map to the next; FLAG_BOX_ROOMS_SEEN is set on
+C9:CCA6 head the way back, the second time in the centre ends it and the player may walk.
+C9:CD73 head Back in the centre: last text, buttons on, FLAG_BOX_TOUR_DONE.
+C9:CD8C head Room of items, then to the room of weapons.
+C9:CDB1 head Room of weapons, then to the room of armour.
+C9:CDD6 head Room of armour, then back to the centre with FLAG_BOX_ROOMS_SEEN.
+C9:D3FC head Header of JewelBox_SpearLightScript (docs/actors-spawn.md).
+C9:D401 head Light over the spear in the room of weapons until it was taken (FLAG_CRYSPEAR_TAKEN).
+C9:D415 head Header of JewelBox_SpearScript (docs/actors-spawn.md).
+C9:D41A head The voice of the Crystal Spear, the first weapon. A choice; to accept (FLAG_CRYSPEAR_ACCEPTED) and talk to it again gives the
+C9:D41A head spear (FLAG_CRYSPEAR_TAKEN), Yomi remarks on it, and Ark is put outside to the box room of Crysta (map $021), where the guards
+C9:D41A head come. FLAG_CRYSPEAR_HEARD shortens the first speech.
+C9:D423 head Goes on behind the talk: the pose with the spear, Yomi's text, map $021.
+C9:D459 head What happens when Ark talks to the actor of JewelBox_SpearScript.
+C9:D487 head Choice: no.
+C9:D48E head Choice: yes, FLAG_CRYSPEAR_ACCEPTED.
+C9:D499 head JewelBox_SpearTalk goes on here when FLAG_CRYSPEAR_ACCEPTED is set.
+C9:D731 head Header of JewelBox_DoorToCentreScript (docs/actors-spawn.md).
+C9:D736 head Door of the box rooms: when an actor cell of value $F7 is at its place (Ark has walked into the open door) the buttons go off and
+C9:D736 head the map changes to the central room.
+C9:D756 head Header of JewelBox_DoorToWeaponsScript (docs/actors-spawn.md).
+C9:D75B head The same, to the room of weapons.
+C9:D77B head Header of JewelBox_DoorToArmourScript (docs/actors-spawn.md).
+C9:D780 head The same, to the room of armour.
+C9:D7A0 head Header of JewelBox_DoorToItemsScript (docs/actors-spawn.md).
+C9:D7A5 head The same, to the room of items.
